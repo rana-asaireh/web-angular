@@ -19,6 +19,7 @@ export class ReferCandidateModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {};
 	cvInput?: DynamicInput;
+	personalInfoFields: DynamicInput[] = [];
 	isLoading = false;
 
 	constructor(
@@ -31,6 +32,7 @@ export class ReferCandidateModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.initializeCvInput();
 		this.initializeModalSchema();
+		this.personalInfoFields = this.referCandidateFieldService.getPersonalInfoFields();
 	}
 
 	initializeModalSchema(): void {
@@ -39,10 +41,6 @@ export class ReferCandidateModalComponent implements OnInit {
 			type: 'submit',
 			submitLabel: 'job_seeker.upload_now',
 			closeLabel: 'others.cancel',
-			withPadding: true,
-			scrollable: true,
-			isSubmitButtonShown: true,
-			isCloseButtonShown: true,
 		};
 	}
 
@@ -57,7 +55,6 @@ export class ReferCandidateModalComponent implements OnInit {
 				accept: '.pdf,.doc,.docx',
 				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			},
-			validations: { exists: false },
 		};
 	}
 

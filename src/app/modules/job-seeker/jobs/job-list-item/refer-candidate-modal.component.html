@@ -2,36 +2,15 @@
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
 			<div class="row mb-3 mx-n2">
-				<div class="col-md-6 col-lg-4 my-2 px-2">
-					<hyr-dynamic-input-painter
-						[inputData]="referCandidateFieldService.firstNameField"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div class="col-md-6 col-lg-4 my-2 px-2">
-					<hyr-dynamic-input-painter
-						[inputData]="referCandidateFieldService.lastNameField"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div class="col-md-6 col-lg-4 my-2 px-2">
-					<hyr-dynamic-input-painter
-						[inputData]="referCandidateFieldService.emailField"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div class="col-md-6 col-lg-4 my-2 px-2">
-					<hyr-dynamic-input-painter
-						[inputData]="referCandidateFieldService.phoneField"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
+				<div class="col-md-6 col-lg-4 my-2 px-2" *ngFor="let field of personalInfoFields">
+					<hyr-dynamic-input-painter [inputData]="field" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 				</div>
 			</div>
 
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex gap-3 light-bg mb-4 p-4">
-						<div class="w-100 mt-n1">
+						<div class="w-100">
 							<label class="mb-2">{{ 'job_seeker.summary' | translate }}</label>
 							<hyr-dynamic-input-painter
 								[inputData]="referCandidateFieldService.summaryField"

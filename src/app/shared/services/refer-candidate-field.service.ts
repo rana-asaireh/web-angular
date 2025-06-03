@@ -61,6 +61,10 @@ export class ReferCandidateFieldService {
 
 	constructor(private http: HttpClient) {}
 
+	getPersonalInfoFields(): DynamicInput[] {
+		return [this.firstNameField, this.lastNameField, this.emailField, this.phoneField];
+	}
+
 	addCandidateReferral({ payload }: addCandidateReferralPayload): Observable<UploadCandidateCVForJobResponse> {
 		const { firstName, lastName, email, phone, summary, cv, jobPostId } = payload;
 		const candidateData = objectWithoutNullableData({

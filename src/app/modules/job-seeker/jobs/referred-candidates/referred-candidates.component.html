@@ -1,41 +1,32 @@
 <div class="d-flex flex-wrap">
-	<hyr-primary-card-wrapper
-		[showHeader]="false"
-		[withH100]="true"
-		*ngIf="searchData && canShowFilterForNonLoggedInUser"
-		[withPadding]="false"
-		class="col-12 col-md-4 px-0"
-	>
-		<ng-template #itemTemplate>
-			<div class="d-flex justify-content-between align-items-center w-100 p-3 border-bottom">
-				<h6 class="m-0">{{ 'others.filter' | translate }}</h6>
-				<hyr-button
-					icon="ri-filter-line"
-					size="btn-lg"
-					type="btn-secondary"
-					class="d-inline d-md-none align-self-end ml-3"
-					(clicked)="isfilterSectionCollapsed = !isfilterSectionCollapsed"
-				>
-				</hyr-button>
-			</div>
-			<div class="p-3">
-				<hyr-search-schema-builder
-					[searchData]="searchData"
-					[withSearchFilter]="true"
-					[withDynamicFilter]="withDynamicFilter"
-					[searchSchema]="searchSchema"
-					[websiteSettings]="websiteSettings"
-					[customizedFilter]="true"
-					[listOfCustomizedFilters]="listOfCustomizedFilters"
-					[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
-				></hyr-search-schema-builder>
-			</div>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+	<ng-template #itemTemplate>
+		<div class="d-flex justify-content-between align-items-center w-100 p-3 border-bottom">
+			<h6 class="m-0">{{ 'others.filter' | translate }}</h6>
+			<hyr-button
+				icon="ri-filter-line"
+				size="btn-lg"
+				type="btn-secondary"
+				class="d-inline d-md-none align-self-end ml-3"
+				(clicked)="isfilterSectionCollapsed = !isfilterSectionCollapsed"
+			>
+			</hyr-button>
+		</div>
+		<div class="p-3">
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withSearchFilter]="true"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="searchSchema"
+				[websiteSettings]="websiteSettings"
+				[customizedFilter]="true"
+				[listOfCustomizedFilters]="listOfCustomizedFilters"
+				[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
+			></hyr-search-schema-builder>
+		</div>
+	</ng-template>
 
 	<div class="d-flex flex-column w-100">
 		<hyr-page-header-wrapper
-			*ngIf="canShowFilterForloggedInUser"
 			[canShowFilter]="true"
 			[canShowSearch]="true"
 			[customizedFilter]="true"
