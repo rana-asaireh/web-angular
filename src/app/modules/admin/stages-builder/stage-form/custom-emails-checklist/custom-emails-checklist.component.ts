@@ -88,7 +88,8 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.move_next_stage_candidate_custom_email',
 		options: [],
-		config: {},
+		config: { removeControllerOnDestroy: true },
+		validations: { exists: true },
 	};
 	inchargeCandidateLevel2CandidateCustomEmail: DynamicInput = {
 		key: 'incharge_level2_candidate_custom_email',
@@ -152,13 +153,11 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			this.keyReference = Math.random();
 		}
 	}
-
 	// TODO : remove the initialization
 	initializeFormData(): void {
 		this.form.addControl('shared_with_agency_custom_email', new FormControl(''));
 		this.form.addControl('move_next_stage_incharge_custom_email', new FormControl(''));
 		this.form.addControl('move_next_stage_incharge_second_Level_custom_email', new FormControl(''));
-		this.form.addControl('move_next_stage_candidate_custom_email', new FormControl(''));
 		this.form.addControl('medical_checkup_hospital_custom_email', new FormControl(''));
 		this.form.addControl('medical_checkup_candidate_custom_email', new FormControl(''));
 		this.form.addControl('agency_custom_email_enabled', new FormControl(''));
