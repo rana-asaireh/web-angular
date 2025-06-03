@@ -38,6 +38,7 @@ export class SideMenuComponent implements OnInit {
 			content: '',
 			name: '',
 			subject: '',
+			dateTime: '',
 			email_variables: [
 				'user_name',
 				'company_name',
@@ -65,6 +66,7 @@ export class SideMenuComponent implements OnInit {
 			email_enabled: true,
 			notification_enabled: false,
 			pre_defined: false,
+			enable_send_email: false,
 		});
 	}
 }

@@ -192,6 +192,7 @@
             "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.delete_text_confirm": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
+            "roles.created_success_message":"تم إنشاء الدور بنجاح",
             "roles.edited_success_message":"تم تعديل الدور بنجاح",
             "roles.role_name": "اسم الدور",
             "status_key": "الحالة",
@@ -1429,7 +1430,17 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
-            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل"
+            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
+            "email_timing": "توقيت البريد الإلكتروني",
+            "date_time": "التاريخ والوقت",
+            "before": "قبل",
+            "after": "بعد",
+            "joining_date_time": "تاريخ و وقت الانضمام",
+             "email_trigger_based_on": "اختيار النقطة المرجعية",
+             "num_of_days": "عدد الأيام",
+             "num_of_hours": "عدد الساعات",
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

@@ -20,6 +20,7 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
+import { removeCookie, setCookieValue } from '@shared/utilities/cookies';
 
 declare global {
 	interface Window {
@@ -228,12 +229,25 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
+
+			this.setUserDataCookie({ userData, noOfDays: 30 });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
+			this.setUserDataCookie({ userData });
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
+
+	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
+		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
+		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
+	};
+
+	clearUserDataCookie = () => {
+		removeCookie({ cookieName: 'CURRENT_USER' });
+	};
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
@@ -327,6 +341,7 @@ export class CurrentUserService {
 			});
 		}
 		this.removeUserDataFromLocalStorage();
+		this.clearUserDataCookie();
 		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		if (withNavigationToAuth) {
 			window.location.href = `${window.location.origin}${path}`;

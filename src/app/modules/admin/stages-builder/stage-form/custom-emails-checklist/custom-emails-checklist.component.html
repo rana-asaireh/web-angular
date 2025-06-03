@@ -34,7 +34,8 @@
 			(hasInchargeCandidate && (!form.value.two_way_upload || !form.value.document)) ||
 			(form.value.two_way_upload &&
 				form.value.document &&
-				form.value.level1_incharge?.includes(IN_CHARGE.CANDIDATE))
+				form.value.level1_incharge?.includes(IN_CHARGE.CANDIDATE)) ||
+			form?.value?.inputTypes === REFERENCE_CHECK
 		"
 	>
 		<hyr-dynamic-input-painter
@@ -77,12 +78,13 @@
 	</div>
 	<div
 		*ngIf="
-			form.value?.document &&
-			form.value?.two_way_upload &&
-			(form.value?.level2_incharge?.includes(IN_CHARGE.RECRUITER) ||
-				form.value?.level2_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
-				form.value?.level2_incharge?.includes(IN_CHARGE.OFFICER) ||
-				form.value?.level2_incharge?.includes(IN_CHARGE.AGENCY))
+			(form.value?.document &&
+				form.value?.two_way_upload &&
+				(form.value?.level2_incharge?.includes(IN_CHARGE.RECRUITER) ||
+					form.value?.level2_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
+					form.value?.level2_incharge?.includes(IN_CHARGE.OFFICER) ||
+					form.value?.level2_incharge?.includes(IN_CHARGE.AGENCY))) ||
+			form?.value?.inputTypes === REFERENCE_CHECK
 		"
 		class="d-flex flex-column row-gap-1 col-12 col-md-6"
 	>

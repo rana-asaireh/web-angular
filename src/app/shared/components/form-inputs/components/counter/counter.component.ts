@@ -40,8 +40,11 @@ export class CounterComponent implements OnInit, OnChanges {
 	}
 
 	increment(): void {
-		this.counterValue++;
-		this.inputIncremented.emit();
+		const max = this.input.config?.max;
+		if (!max || this.counterValue < max) {
+			this.counterValue++;
+			this.inputIncremented.emit();
+		}
 	}
 
 	decrement(): void {
