@@ -285,6 +285,8 @@
         },
         "total_salary": "الراتب الإجمالي",
         "joining_date": "تاريخ الانضمام",
-        "job_post_units": "وحدات الوظيفة"
+        "job_post_units": "وحدات الوظيفة",
+        "job_creation_date": "تاريخ إنشاء الوظيفة",
+        "job_expiration_date": "تاريخ انتهاء صلاحية الوظيفة"
         }
 }
