@@ -262,6 +262,12 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			);
 		}
 
+		if (this.slots.length === 1) {
+			this.slotForm.patchValue({
+				slotsRadio: this.slots[0]._id,
+			});
+		}
+
 		if (this.interview.additional_information) {
 			this.extraFieldsService.parseValues(this.interview.additional_information);
 		}
