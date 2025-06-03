@@ -859,6 +859,10 @@
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
         "reference_check": "Reference Check",
-        "print_interview": "Print interview"
+        "print_interview": "Print interview",
+        "interview_index":"Interview #{{interviewIndex}}",
+        "interviewer":"Interviewer",
+        "recommendation":"Recommendation",
+        "general_comments":"General Comments"
     }
 }

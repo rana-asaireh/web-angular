@@ -855,6 +855,10 @@
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
         "reference_check": "التحقق من المرجع",
-        "print_interview": "طباعة المقابلة"
+        "print_interview": "طباعة المقابلة",
+        "interview_index":"المقابلة #{{interviewIndex}}",
+        "interviewer":"المحاور",
+        "recommendation":"التوصية",
+        "general_comments":"تعليقات عامة"
     }
 }

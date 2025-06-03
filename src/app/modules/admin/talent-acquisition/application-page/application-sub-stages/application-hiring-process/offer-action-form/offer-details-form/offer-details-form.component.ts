@@ -53,6 +53,10 @@ import { isNotNullable } from '@shared/utilities/object';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
+import { RecommendationOption } from '@shared/models/evaluation-forms.model';
+import { OfferDetailsFormService } from './offer-details-form.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -73,6 +77,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		public salaryRangeService: SalaryRangeService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private offerDetailsFormService: OfferDetailsFormService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1170,6 +1175,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const highestEducation = this.getHighestEducationInformation(
 			this.application?.jobseeker?.education_information || [],
 		);
+		const interviewDetails = this.application?.interviews;
 		const customFields = this.application?.jobseeker?.custom_fields ?? {};
 		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
 		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
@@ -1557,6 +1563,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Last_Salary_Scale_Unit}',
 				value: this.getLastSelectedSalaryScaleUnit(),
+			},
+			{
+				name: '${Interviews_Result}',
+				value: this.offerDetailsFormService.generateInterviewResultTable({ interviewDetails }),
+			},
+			{
+				name: '${Role_Description}',
+				value: this.offerDetailsFormService.generateRoleDescription({
+					roleDescription: this.jobPost?.extra_details?.job_description,
+				}),
 			},
 		];
 
