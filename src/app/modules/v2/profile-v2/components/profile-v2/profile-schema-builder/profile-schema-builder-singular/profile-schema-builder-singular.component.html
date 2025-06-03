@@ -14,11 +14,7 @@
 				}}
 			</h5>
 			<hyr-button
-				*ngIf="
-					canEdit &&
-					((schema.editModalButtonType === 'perCard' && !isComposite) ||
-						(isComposite && compositeIndex === 0))
-				"
+				*ngIf="canEdit && schema.editModalButtonType === 'perCard' && !isComposite"
 				class="mb-2"
 				icon="ri-pencil-fill"
 				type="btn-outline-dark"
@@ -101,7 +97,7 @@
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
 		<span
 			[innerHTML]="
-				((schema?.section === 'custom_fields' &&
+				((schema?.section === CUSTOM_FIELDS &&
 					field?.config?.translationsPrefix &&
 					field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST) ||
 				((field.type === INPUT_BUILDER_TYPES?.MULTIPLE_CHOICES ||

@@ -9,6 +9,7 @@ import { isVideo } from '@shared/utilities/download-file';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { decodeHtmlEntities } from '@shared/utilities/string';
+import { CUSTOM_FIELDS } from '@shared/constants/profile';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -29,7 +30,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
 	seconderyInputsValues: string[] = [];
-
+	CUSTOM_FIELDS = CUSTOM_FIELDS;
 	currentLanguage = this.currentUserService.getCurrentLanguage();
 	LANGUAGE = LANGUAGE;
 
@@ -68,12 +69,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	}
 
 	openModalClicked(): void {
-		let clonedSchema = JSON.parse(JSON.stringify(this.schema));
-		if (this.isComposite) {
-			clonedSchema = { ...clonedSchema, fields: [this.compositeField] };
-		} else {
-			clonedSchema = { ...clonedSchema, fields: [this.field] };
-		}
+		const clonedSchema = { ...JSON.parse(JSON.stringify(this.schema)), fields: [this.field] };
 		this.openModalButtonClicked.emit({ schema: clonedSchema });
 	}
 	checkIfVideo(fieldValue: string): boolean {
