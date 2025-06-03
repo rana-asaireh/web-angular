@@ -192,6 +192,7 @@
             "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.delete_text_confirm": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
+            "roles.created_success_message":"تم إنشاء الدور بنجاح",
             "roles.edited_success_message":"تم تعديل الدور بنجاح",
             "roles.role_name": "اسم الدور",
             "status_key": "الحالة",
