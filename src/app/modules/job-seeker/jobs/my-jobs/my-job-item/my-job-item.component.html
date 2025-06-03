@@ -146,7 +146,7 @@
 			></hyr-logo>
 		</div>
 		<div class="d-flex flex-wrap flex-row-reverse flex-lg-row gap-1 align-items-baseline">
-			<hyr-job-render-action [actions]="userActions">
+			<hyr-job-render-action [actions]="userActions" (actionClicked)="actionClicked($event)">
 				<ng-template #jobRenderActionsTemplate>
 					<ng-container *ngFor="let action of userActions">
 						<hyr-button
