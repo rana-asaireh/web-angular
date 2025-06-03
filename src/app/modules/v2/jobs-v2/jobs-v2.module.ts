@@ -20,9 +20,16 @@ import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offers-v2.module';
 import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
 import { JobSubmitV2Module } from '@v2/jobs-v2/job-submit-v2/job-submit-v2.module';
+import { ReferredCandidatesComponent } from '@modules/job-seeker/jobs/referred-candidates/referred-candidates.component';
 
 @NgModule({
-	declarations: [JobsRoutingListComponent, StagesV2Component, AllJobsV2Component, MyJobsV2Component],
+	declarations: [
+		JobsRoutingListComponent,
+		StagesV2Component,
+		AllJobsV2Component,
+		MyJobsV2Component,
+		ReferredCandidatesComponent,
+	],
 	imports: [
 		CommonModule,
 		SearchV2Module,

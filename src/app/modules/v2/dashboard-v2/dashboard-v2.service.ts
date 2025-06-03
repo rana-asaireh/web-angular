@@ -153,6 +153,10 @@ export class DashboardV2Service {
 			const applicantData = applicant?._source;
 			const jobseeker = applicantData?.jobseeker;
 			const jobPost = applicantData?.job_post;
+			const { current_stage } = applicantData || {};
+			const { stage } = current_stage || {};
+			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
+
 			return {
 				ref_number: jobseeker?.job_seeker_sequential_id,
 				candidate_name: jobseeker?.full_name,
@@ -169,6 +173,8 @@ export class DashboardV2Service {
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
+				current_status: stageName,
+				referred_by: applicantData?.uploaded_by?.name || '',
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -824,5 +830,48 @@ export class DashboardV2Service {
 
 	destroyApiCall(): void {
 		this.isDestroyed.next(true);
+	}
+
+	openReferredCandidatesModal(): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
+		modal.componentInstance.title = 'dashboard.referred_candidates';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_candidate_name';
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.ref_number',
+				key: 'ref_number',
+			},
+			{
+				header: 'dashboard.candidate_name_v2',
+				key: 'candidate_name',
+			},
+			{
+				header: 'dashboard.referred_by',
+				key: 'referred_by',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.current_status',
+				key: 'current_status',
+			},
+			{
+				header: 'dashboard.candidate_profile',
+				key: 'candidate_profile',
+			},
+		];
+		modal.componentInstance.loading = false;
+		return modal;
+	}
+
+	getReferredCandidates({ params }: { params: { [key: string]: string | number } }): Observable<ElasticResponse> {
+		return this.http.get<ElasticResponse>(`${apiPaths.dashboard.getReferredCandidates}`, {
+			params,
+		});
 	}
 }

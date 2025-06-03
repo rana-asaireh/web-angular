@@ -20,6 +20,7 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Router } from '@angular/router';
 import { decodeHtmlEntities } from '@shared/utilities/string';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,6 +34,7 @@ export class JobSeekerJobsService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 		private modalService: NgbModal,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private router: Router,
@@ -256,5 +258,12 @@ export class JobSeekerJobsService {
 
 	navigateToJobDetails({ jobPostId }: { jobPostId: string }): void {
 		this.router.navigateByUrl(`/jobs/details/${jobPostId}`);
+	}
+
+	shouldDisplayReferredCandidates(): boolean {
+		return !!(
+			this.websiteSettingsService.getWebsiteSettings()?.show_referred_candidates_from_candidate_side &&
+			this.currentUserService.getUserData()?.user?.is_internal
+		);
 	}
 }

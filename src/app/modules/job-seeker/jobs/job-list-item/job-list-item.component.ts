@@ -6,6 +6,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { decodeHtmlEntities } from '@shared/utilities/string';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReferCandidateModalComponent } from './refer-candidate-modal.component';
+
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -26,12 +29,14 @@ export class JobListItemComponent implements OnInit {
 	orgStructureUnitsName = '';
 	canDisplayMonthlySalaryRange = false;
 	decodedCurrencyAbbreviation = '';
+	shouldShowReferCandidateButton = false;
 
 	constructor(
 		public translateService: TranslateService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		public jobSeekerJobsService: JobSeekerJobsService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -45,6 +50,7 @@ export class JobListItemComponent implements OnInit {
 			!this.websiteSettingsService.isHiddenField('monthly_salary_range') &&
 			(this.monthlySalaryRange || this.convertedMonthlySalaryRange)
 		);
+		this.shouldShowReferCandidateButton = this.jobSeekerJobsService.shouldDisplayReferredCandidates();
 		if (this.isOrgStructureUnitsVisible) {
 			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
 		}
@@ -82,5 +88,12 @@ export class JobListItemComponent implements OnInit {
 
 	checkStartDateBiggerThanTodayDate(): boolean {
 		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
+	}
+
+	openReferCandidateModal({ event }: { event: MouseEvent }): void {
+		event.stopPropagation();
+		const modalRef = this.modalService.open(ReferCandidateModalComponent, { size: 'xl' });
+		modalRef.componentInstance.jobPostId = this.jobPost._id;
+		modalRef.componentInstance.websiteSettings = this.websiteSettings;
 	}
 }

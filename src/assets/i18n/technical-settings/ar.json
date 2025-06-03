@@ -329,6 +329,7 @@
             "deleted_successfully" : "تم حذف سعر صرف العملة بنجاح",
             "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
-        }
+        },
+        "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح"
     }
 }

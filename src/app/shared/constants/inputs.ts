@@ -156,6 +156,7 @@ export enum DROPDOWN_VALUES {
 	HUB_COMPANY_SIZE = 'hub_company_size',
 	COMMUNICATION_CHANNEL = 'communication_channel',
 	COMPANY = 'company',
+	REFERRED_BY = 'referred_by',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {

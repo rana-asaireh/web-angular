@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "export_referred_candidates_to_excel": "Generating referred candidates report, it will be sent to your email.",
         "candidate_joining_date":"Candidate Joining Date",
         "job_id": "Job Id",
         "candidate": "Candidate",
@@ -322,6 +323,7 @@
         "joining_date":"Joining Date",
         "job_post_units": "Job Post Units",
         "job_creation_date": "Job Creation Date",
-        "job_expiration_date": "Job Expiration Date"
+        "job_expiration_date": "Job Expiration Date",
+        "referred_candidates": "Referred Candidates",
         }
 }

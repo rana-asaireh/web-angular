@@ -669,6 +669,7 @@
         "internal": "داخلي",
         "external": "خارجي",
         "referred_by": " رشح من قبل {{name}}",
+        "candidate_referred_by": "رشح من قبل - {{name}}",
         "registration_form": "نموذج التسجيل",
         "date_from": "التاريخ من",
         "date_to": "التاريح الى",
