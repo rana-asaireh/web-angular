@@ -1,30 +1,4 @@
 <div class="d-flex flex-wrap">
-	<ng-template #itemTemplate>
-		<div class="d-flex justify-content-between align-items-center w-100 p-3 border-bottom">
-			<h6 class="m-0">{{ 'others.filter' | translate }}</h6>
-			<hyr-button
-				icon="ri-filter-line"
-				size="btn-lg"
-				type="btn-secondary"
-				class="d-inline d-md-none align-self-end ml-3"
-				(clicked)="isfilterSectionCollapsed = !isfilterSectionCollapsed"
-			>
-			</hyr-button>
-		</div>
-		<div class="p-3">
-			<hyr-search-schema-builder
-				[searchData]="searchData"
-				[withSearchFilter]="true"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="searchSchema"
-				[websiteSettings]="websiteSettings"
-				[customizedFilter]="true"
-				[listOfCustomizedFilters]="listOfCustomizedFilters"
-				[schemaBuilderFormGroup]="searchInputAndSchemaBuilderFormGroup"
-			></hyr-search-schema-builder>
-		</div>
-	</ng-template>
-
 	<div class="d-flex flex-column w-100">
 		<hyr-page-header-wrapper
 			[canShowFilter]="true"
