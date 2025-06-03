@@ -53,9 +53,6 @@ import { isNotNullable } from '@shared/utilities/object';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
-import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
-import { RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { OfferDetailsFormService } from './offer-details-form.service';
 @Component({
 	selector: 'hyr-offer-details-form',
