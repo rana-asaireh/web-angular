@@ -247,6 +247,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				...(inputDefinition?.config || {}),
 				hideTopLabel: false,
 				markForCheck: true,
+				enum: true,
 			},
 			validations: {
 				...inputDefinition?.validations,
@@ -1130,7 +1131,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (
 			updateChecklistItemPayload.input_definition &&
 			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
+				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
+				this.item.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST)
 		) {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
