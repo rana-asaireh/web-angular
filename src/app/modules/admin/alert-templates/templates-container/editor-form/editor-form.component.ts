@@ -440,6 +440,9 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					content: this.editorContent,
 				},
 			};
+			if (this.formGroup.get('enable_send_email')?.value) {
+				this.saveAutomatedEmailValues();
+			}
 		} else if (this.alertType === NOTIFICATION) {
 			this.templateData.notification_translations = {
 				...notification_translations,
@@ -449,21 +452,23 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					notification_content: this.editorContent,
 				},
 			};
-
-			const when = this.formGroup.get('emailTiming')?.value || '';
-			const reference_point = this.formGroup.get('referencePoint')?.value || '';
-			const scheduleLabel = this.emailScheduleLabel || '';
-			const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
-			const days = Number(daysRaw);
-			const hours = Number(hoursRaw);
-
-			this.templateData.schedule_email_config = {
-				when,
-				reference_point,
-				days,
-				hours,
-			};
 		}
+	}
+
+	saveAutomatedEmailValues(): void {
+		const when = this.formGroup.get('emailTiming')?.value || '';
+		const reference_point = this.formGroup.get('referencePoint')?.value || '';
+		const scheduleLabel = this.emailScheduleLabel || '';
+		const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
+		const days = Number(daysRaw);
+		const hours = Number(hoursRaw);
+
+		this.templateData.schedule_email_config = {
+			when,
+			reference_point,
+			days,
+			hours,
+		};
 	}
 
 	onDateTimeClicked(): void {
