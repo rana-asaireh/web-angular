@@ -1,0 +1,17 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<div *ngIf="isFormInitalized" class="pb-3">
+			<div
+				*ngFor="let category of stage?.categories; let i = index; let isLast = last"
+				class="px-3"
+				[ngClass]="{ 'border-bottom pb-3 mb-3': !isLast }"
+			>
+				<hyr-edit-approvers-category
+					[category]="category"
+					[formGroup]="getCategoryFormGroup({ categoryIndex: i })"
+					[officerOptions]="officerOptions"
+				></hyr-edit-approvers-category>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -671,6 +671,7 @@
         "candidateSearch_export_to_excel": "Candidate Search - Export to Excel",
         "dashboardItems_view_export_to_excel": "View Export to Excel",
         "jobPost_copy":"Job Post - Copy",
+        "jobPost_update_checklist_approvers":"Job Post - Update Approvers on Onboarding Stage",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",

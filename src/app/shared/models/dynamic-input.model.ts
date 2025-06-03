@@ -84,6 +84,7 @@ export interface DynamicInputConfigs {
 	orderMaxLimit?: number;
 	radioListClasses?: string;
 	translationsPrefix?: string;
+	labelTranslationVariables?: { [key: string]: string | number };
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
 	with_bar?: boolean;

@@ -8,9 +8,11 @@
 		*ngIf="!input?.config?.hideTopLabel"
 	>
 		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}</span
+			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate: labelTranslationVariables }}</span
 		>
-		<span *ngIf="!input?.config?.translationsPrefix"> {{ getInputLabel() | translate }}</span>
+		<span *ngIf="!input?.config?.translationsPrefix">
+			{{ getInputLabel() | translate: labelTranslationVariables }}</span
+		>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<hyr-required-field-indicator
 			*ngIf="
@@ -175,9 +177,10 @@
 				<span class="m-1">
 					{{
 						input?.config?.translationsPrefix && input?.label
-							? (input?.config?.translationsPrefix + '.' + input.label | translate)
+							? (input?.config?.translationsPrefix + '.' + input.label
+							  | translate: labelTranslationVariables)
 							: input?.label
-							? (input.label | translate)
+							? (input.label | translate: labelTranslationVariables)
 							: input?.key?.split('_')?.join(' ')
 					}}
 					{{
@@ -199,8 +202,8 @@
 		>
 			{{
 				input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input.label | translate)
-					: (input.label | translate)
+					? (input?.config?.translationsPrefix + '.' + input.label | translate: labelTranslationVariables)
+					: (input.label | translate: labelTranslationVariables)
 			}}
 			{{
 				'validation.maximum_value_should_be_or_less'
@@ -214,8 +217,8 @@
 		>
 			{{
 				input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input.label | translate)
-					: (input.label | translate)
+					? (input?.config?.translationsPrefix + '.' + input.label | translate: labelTranslationVariables)
+					: (input.label | translate: labelTranslationVariables)
 			}}
 			{{ 'validation.maximum_value_should_be_v1' | translate }}
 			{{ form!.controls[controlName ? controlName : input.key]?.errors?.max.max }}
@@ -226,8 +229,8 @@
 		>
 			{{
 				input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input.label | translate)
-					: (input.label | translate)
+					? (input?.config?.translationsPrefix + '.' + input.label | translate: labelTranslationVariables)
+					: (input.label | translate: labelTranslationVariables)
 			}}
 			{{ 'validation.should_be_at_least_characters' | translate: { value: input.validation?.min } }}
 		</div>
@@ -256,8 +259,8 @@
 		>
 			{{
 				input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input.label | translate)
-					: (input.label | translate)
+					? (input?.config?.translationsPrefix + '.' + input.label | translate: labelTranslationVariables)
+					: (input.label | translate: labelTranslationVariables)
 			}}
 			{{ 'validation.should_be_num_characters' | translate: { value: input.validation?.number_of_characters } }}
 		</div>

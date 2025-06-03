@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "approver":"Approver {{index}}",
         "education_information" : "Education Information",
         "submission_date" : "Submission Date",
         "schedule_interview" : "Schedule Interview",

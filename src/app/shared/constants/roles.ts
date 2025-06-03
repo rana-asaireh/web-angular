@@ -151,6 +151,7 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
 	JOB_POST_TAB_VIEW: 'jobPost_tab_view',
 	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE: 'jobPost_update_checklist_approvers',
 	JOB_POST_DETAILS: 'jobPost_details',
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',

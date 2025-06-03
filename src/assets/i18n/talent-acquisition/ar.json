@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "approver": "الموافق {{index}}",
         "education_information" : "معلومات التعليم",
         "submission_date" : "تاريخ الإرسال",
         "schedule_interview" : "جدولة مقابلة",

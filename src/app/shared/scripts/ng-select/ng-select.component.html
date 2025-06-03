@@ -78,7 +78,7 @@
 		<span class="ng-clear fs-24" aria-hidden="true">×</span>
 	</span>
 	<span class="ng-arrow-wrapper fs-24 d-flex justify-content-center align-items-center">
-		<span class="ri-arrow-down-s-line"></span>
+		<span [ngClass]="[isOpen ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line']"></span>
 	</span>
 </div>
 
