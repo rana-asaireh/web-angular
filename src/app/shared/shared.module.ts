@@ -378,6 +378,7 @@ const components = [
 		ConvertScorePipe,
 		getFieldTranslationPipe,
 		DecimalPipe,
+		LocalizedDatePipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

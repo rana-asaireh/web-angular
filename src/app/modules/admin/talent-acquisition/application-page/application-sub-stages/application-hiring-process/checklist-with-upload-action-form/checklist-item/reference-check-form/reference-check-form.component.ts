@@ -8,6 +8,8 @@ import { ALPHA_REGEX } from '@shared/constants/regex';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -90,11 +92,17 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
-
-	constructor(private fb: FormBuilder, private localizedDatePipe: LocalizedDatePipe) {}
+	isJobseeker = false;
+	USER_TYPES = USER_TYPES;
+	constructor(
+		private fb: FormBuilder,
+		private localizedDatePipe: LocalizedDatePipe,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.completedForms = [];
+		this.isJobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
@@ -131,18 +139,20 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			[this.referrerFeedback.key]: [referenceCheck?.reference_feedback ?? '', requiredValidation],
-			[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
-			[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
-			[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
-			[this.submissionDate.key]: [
-				referenceCheck?.reference_submission_date
-					? this.localizedDatePipe.transform(
-							referenceCheck?.reference_submission_date,
-							DEFAULT_DATE_TIME_FORMAT,
-					  )
-					: '',
-			],
+			...(!this.isJobseeker && {
+				[this.referrerFeedback.key]: [referenceCheck?.reference_feedback ?? '', requiredValidation],
+				[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
+				[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
+				[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
+				[this.submissionDate.key]: [
+					referenceCheck?.reference_submission_date
+						? this.localizedDatePipe.transform(
+								referenceCheck?.reference_submission_date,
+								DEFAULT_DATE_TIME_FORMAT,
+						  )
+						: '',
+				],
+			}),
 		});
 
 		this.referrerFormArray.push(formToAdd);
