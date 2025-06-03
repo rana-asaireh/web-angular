@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, REFERENCE_CHECK } from '@shared/constants/inputs';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 import { IN_CHARGE } from '@shared/constants/users';
 import { InchargeFormModel } from '@shared/models/checklist.mode';
@@ -19,6 +19,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 	@Input() customEmailsOptions?: Option[];
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	IN_CHARGE = IN_CHARGE;
+	REFERENCE_CHECK = REFERENCE_CHECK;
 	medicalCheckupCustomEmailCheckbox: DynamicInput = {
 		key: 'medical_checkup_cutom_email_enabled',
 		label: 'settings.stages_builder.medical_checkup_cutom_email_enabled',
@@ -287,8 +288,8 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 	}
 
 	get canShowMoveToNextInchargeUser(): boolean {
-		const { inchargeLevels, two_way_upload, document } = this.form?.value;
-		return inchargeLevels?.length > 1 && !two_way_upload && !document;
+		const { inchargeLevels, two_way_upload, document, inputTypes } = this.form?.value;
+		return inchargeLevels?.length > 1 && !two_way_upload && !document && inputTypes !== REFERENCE_CHECK;
 	}
 
 	get hasInchargeRecruiter(): boolean {
