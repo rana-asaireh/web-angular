@@ -70,5 +70,6 @@
 			(clicked)="delete.emit(id || label)"
 		></hyr-button>
 		<hyr-button *ngIf="canDownload" (clicked)="download.emit(id || label)" icon="ri-download-fill"> </hyr-button>
+		<ng-container [ngTemplateOutlet]="actionsTemplateRef"></ng-container>
 	</div>
 </div>

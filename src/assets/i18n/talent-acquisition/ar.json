@@ -856,6 +856,11 @@
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
         "reference_check": "التحقق من المرجع",
-        "print_interview": "طباعة المقابلة"
+        "print_interview": "طباعة المقابلة",
+        "requester_name": "اسم صاحب الطلب",
+        "requester_email": "البريد الالكتروني",
+        "request_date": "تاريخ الطلب",
+        "this_admin_access_request_was_accepted_by": "تم قبول طلب الوصول الإداري هذا من قبل {{by}}",
+        "this_admin_access_request_was_rejected_by": "تم رفض طلب الوصول الإداري هذا من قبل {{by}}"
     }
 }

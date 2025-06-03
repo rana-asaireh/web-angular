@@ -7,6 +7,7 @@ import { FilterOptions, PermissionCategory, Role } from '@shared/models/user.mod
 import { properCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -78,5 +79,15 @@ export class RolesService {
 		const categorySection = permissionCategories.find(category => category.key === categoryKey);
 		//Get Permssion Id
 		return categorySection?.permissions.find(permission => permission.name === permissionName)?._id || '';
+	}
+
+	mapRolesToOptions({ roles }: { roles: Role[] }): Option[] {
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return roles.map(({ _id, name, translations }) => {
+			return {
+				_id,
+				option: translations?.[currentLanguage]?.name || name,
+			};
+		});
 	}
 }

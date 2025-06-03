@@ -222,7 +222,24 @@
         "delegate_period":"Delegate Period",
         "delegate":"Delegate",
         "not_specified":"Not Specified",
-        "edit_user_delegation":"Edit User Delegation"
+        "edit_user_delegation":"Edit User Delegation",
+        "access_requests": {
+            "access_requests": "Access Requests",
+            "accept": "Accept",
+            "reject": "Reject",
+            "reason": "Reason",
+            "roles": "Roles",
+            "update_success": "Request status has been updated successfully!",
+            "pending": "Pending",
+            "rejected": "Rejected",
+            "accepted": "Accepted",
+            "accept_admin_access_request": "Accept Admin Access Request",
+            "reject_admin_access_request": "Reject Admin Access Request",
+            "admin_access_request_accepted_confirm_msg": "Are you sure you want to accept this admin request?",
+            "admin_access_request_rejected_confirm_msg": "Are you sure you want to reject this admin request?",
+            "admin_access_request_accepted": "Admin access request accepted successfully!",
+            "admin_access_request_rejected": "Admin access request rejected successfully!"
+        }
     },
     "dropdown_values": {
         "coordinator_name" :"Coordinator’s Name",
@@ -970,7 +987,10 @@
         "company_delete": "Company - Delete",
         "jobVacancyRequisitions": "Job Vacancy Requisition",
         "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update",
-        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate"
+        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate",
+        "adminAccessRequest": "Admin Access Request",
+        "adminAccessRequest_update_status": "Admin Access Request - Update Status",
+        "adminAccessRequest_list": "Admin Access Request - List"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
