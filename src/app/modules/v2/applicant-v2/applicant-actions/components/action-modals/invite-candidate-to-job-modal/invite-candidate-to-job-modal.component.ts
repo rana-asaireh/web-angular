@@ -20,6 +20,7 @@ import { ModalService } from '@shared/components/modal/modal.service';
 export class InviteCandidateToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
 	@Input() isBulkAction = false;
+	@Input() userId? = '';
 	@Output() invitedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	currentUserLanguage = '';
@@ -63,7 +64,7 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	// get list of jobs to select the applied stage destination
 	getJobsList(event?: any): any {
 		this.candidateSearchService
-			.getJobsList({ jobPostId: this.currentJobPost || '', term: event?.data?.term })
+			.getJobsList({ jobPostId: this.currentJobPost || '', userId: this.userId || '', term: event?.data?.term })
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {
