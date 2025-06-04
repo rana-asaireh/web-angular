@@ -170,10 +170,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
 		return (
-			!this.enabledChecklistItem ||
-			(this.isFirstLevelInCharge && !this.currentUserService.isSuperAdmin()) ||
-			!this.lastAction ||
-			this.completedForms[index]
+			!this.enabledChecklistItem || this.isFirstLevelInCharge || !this.lastAction || this.completedForms[index]
 		);
 	}
 }

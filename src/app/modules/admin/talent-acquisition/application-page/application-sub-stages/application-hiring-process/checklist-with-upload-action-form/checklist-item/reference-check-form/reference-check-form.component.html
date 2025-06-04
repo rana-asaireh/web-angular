@@ -21,22 +21,23 @@
 			[disabled]="!enabledChecklistItem || isSecondLevelInCharge || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
+		{{ isSecondLevelInCharge }} {{ referrerForm.get('reference_company_name')?.value }}
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || (!isJobseeker && (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name))"
+			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_company_name')?.value"
 			[inputData]="companyNameInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || (!isJobseeker &&  (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name))"
+			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_job_title')?.value"
 			[inputData]="jobTitleInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || (!isJobseeker &&(lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name))"
+			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_phone_number')?.value"
 			[inputData]="mobileNumberInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
@@ -50,7 +51,7 @@
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || (!isJobseeker && (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name))"
+			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_feedback')?.value"
 			[inputData]="referrerFeedback"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
