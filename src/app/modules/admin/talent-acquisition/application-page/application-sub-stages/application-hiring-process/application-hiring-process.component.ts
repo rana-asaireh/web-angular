@@ -660,26 +660,28 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			}) => {
 				this.isLoading = true;
 				const { setModalLoadingFalse } = result;
-				this.talentAcquisitionService.moveToStage(result).subscribe(
-					() => {
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-							{
-								classname: 'bg-success text-light',
-							},
-						);
-						this.checkIfStageHasAnyDocuments();
-						this.modalService.dismissAll();
-					},
-					() => {
-						this.isLoading = false;
-					},
-					() => {
+				this.talentAcquisitionService
+					.moveToStage(result)
+					.subscribe(
+						() => {
+							this.toastService.show(
+								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+								{
+									classname: 'bg-success text-light',
+								},
+							);
+							this.checkIfStageHasAnyDocuments();
+							this.modalService.dismissAll();
+						},
+						() => {
+							this.isLoading = false;
+						},
+					)
+					.add(() => {
 						if (setModalLoadingFalse) {
 							setModalLoadingFalse();
 						}
-					},
-				);
+					});
 			},
 		);
 	}
