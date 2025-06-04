@@ -113,7 +113,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	ngOnChanges() {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
-		console.log('isFirstLevelInCharge', this.isFirstLevelInCharge, this.item.incharge, this.item.incharge_levels);
 		if (this.formGroup.get('referrersFormArray')) {
 			this.completedForms = [];
 			(this.formGroup.get('referrersFormArray') as FormArray)?.clear();
