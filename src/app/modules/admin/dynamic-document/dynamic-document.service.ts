@@ -835,6 +835,7 @@ export class DynamicDocumentService {
 									imageContainer.innerHTML = this.generateImageElement({
 										fileKey: result.body.file_key,
 									});
+									this.createCancelButton({ input, imageContainer });
 									uploadInput.value = '';
 								}
 							},
