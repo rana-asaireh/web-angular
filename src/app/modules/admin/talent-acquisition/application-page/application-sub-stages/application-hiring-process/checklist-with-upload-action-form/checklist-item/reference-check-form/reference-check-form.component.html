@@ -22,21 +22,21 @@
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_company_name')?.value"
+			*ngIf="isSecondLevelInCharge || (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name)"
 			[inputData]="companyNameInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_job_title')?.value"
+			*ngIf="isSecondLevelInCharge || (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name)"
 			[inputData]="jobTitleInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_phone_number')?.value"
+			*ngIf="isSecondLevelInCharge || (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name)"
 			[inputData]="mobileNumberInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
@@ -50,7 +50,7 @@
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="isSecondLevelInCharge || referrerForm.get('reference_feedback')?.value"
+			*ngIf="isSecondLevelInCharge || (lastAction?.reference_check && lastAction?.reference_check?.[index]?.reference_email && lastAction?.reference_check?.[index]?.reference_name)"
 			[inputData]="referrerFeedback"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
