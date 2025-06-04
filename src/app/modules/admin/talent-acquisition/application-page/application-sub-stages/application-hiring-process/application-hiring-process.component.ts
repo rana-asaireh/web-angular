@@ -656,9 +656,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				notifyCandidate: boolean;
 				htmlProfile: string;
 				check_list_items_approvers: EditApprovalsModalResultData;
+				setModalLoadingFalse?: () => void;
 			}) => {
 				this.isLoading = true;
-
+				const { setModalLoadingFalse } = result;
 				this.talentAcquisitionService.moveToStage(result).subscribe(
 					() => {
 						this.toastService.show(
@@ -672,6 +673,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 					},
 					() => {
 						this.isLoading = false;
+					},
+					() => {
+						if (setModalLoadingFalse) {
+							setModalLoadingFalse();
+						}
 					},
 				);
 			},
