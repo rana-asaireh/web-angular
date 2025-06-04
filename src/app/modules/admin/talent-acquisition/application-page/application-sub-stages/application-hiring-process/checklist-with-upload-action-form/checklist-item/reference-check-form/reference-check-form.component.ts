@@ -93,7 +93,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
 	isJobseeker = false;
-	isAdmin = false;
 
 	USER_TYPES = USER_TYPES;
 	constructor(
@@ -105,7 +104,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.completedForms = [];
 		this.isJobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
@@ -173,7 +171,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
 		return (
 			!this.enabledChecklistItem ||
-			(this.isFirstLevelInCharge && !this.isAdmin) ||
+			(this.isFirstLevelInCharge && !this.currentUserService.isSuperAdmin()) ||
 			!this.lastAction ||
 			this.completedForms[index]
 		);
