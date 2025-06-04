@@ -23,6 +23,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class EditApproversModalComponent implements OnInit {
 	@Input() stage!: Stage;
 	@Input() applicantIds: string[] = [];
+	@Input() loading = false;
 	@Output() formSubmitted = new EventEmitter<EditApprovalsModalResultData>();
 
 	form!: FormGroup;

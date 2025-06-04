@@ -6,7 +6,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
@@ -179,16 +179,19 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		});
 
 		modalRef.componentInstance.formSubmitted.subscribe((checkListItemApprovers: EditApprovalsModalResultData) => {
-			this.closeConfirmationModal({ checkListItemApprovers });
+			modalRef.componentInstance.loading = true;
+			this.closeConfirmationModal({ checkListItemApprovers, modalRef });
 		});
 	}
 
 	closeConfirmationModal({
 		htmlProfile,
 		checkListItemApprovers,
+		modalRef,
 	}: {
 		htmlProfile?: string;
 		checkListItemApprovers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
 	} = {}): void {
 		const { notify_candidate: notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
 		const result = {
@@ -199,6 +202,11 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			htmlProfile,
 			check_list_items_approvers: checkListItemApprovers,
 			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
+			...(modalRef && {
+				setModalLoadingFalse: () => {
+					modalRef.componentInstance.loading = false;
+				},
+			}),
 		};
 		this.formSubmitted.emit(result);
 		this.candidateMovedToNextStage.emit(result);
