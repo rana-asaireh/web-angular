@@ -341,15 +341,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
-				const lastInput = this.lastAction?.input_definition;
-				const itemInput = this.item?.input_definition;
-				if (lastInput?.answer?.length) {
-					itemInput.answer = lastInput.answer;
-					itemInput.comment = lastInput.comment;
-				} else {
-					this.formGroup?.get(itemInput?.label)?.reset();
-					this.formGroup?.get('referrersFormArray')?.reset();
-				}
+				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 				setTimeout(() => {
 					if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 						// reload visa after answer change
