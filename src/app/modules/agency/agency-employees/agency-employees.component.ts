@@ -24,6 +24,7 @@ export class AgencyEmployeesComponent implements OnInit {
 		status: FilterStatusOptions.ACTIVE,
 	};
 	form: FormGroup = new FormGroup({});
+	paramPage = 1;
 
 	constructor(
 		private agencyEmployeeService: AgencyEmployeeService,
@@ -44,14 +45,18 @@ export class AgencyEmployeesComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				query: queryParams?.term || '',
 			};
-			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.setParamPage({ page: +(params.get('page') || '1') });
 			this.loadEmployees();
 		});
 	}
 
+	setParamPage({ page }: { page: number }) {
+		this.paramPage = page;
+	}
+
 	loadEmployees(): void {
 		this.searchQuery.parent = this.agencyId;
-		this.searchQuery.page = this.paginationService.pagination.page;
+		this.searchQuery.page = this.paramPage;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
 			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
