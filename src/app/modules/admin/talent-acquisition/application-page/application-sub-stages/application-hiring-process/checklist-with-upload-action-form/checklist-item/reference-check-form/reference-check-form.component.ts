@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
@@ -141,7 +141,10 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
 			...(!this.isJobseeker && {
-				[this.referrerFeedback.key]: [referenceCheck?.reference_feedback ?? '', requiredValidation],
+				[this.referrerFeedback.key]: [
+					referenceCheck?.reference_feedback ?? '',
+					[requiredValidation, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
+				],
 				[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
 				[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
 				[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
