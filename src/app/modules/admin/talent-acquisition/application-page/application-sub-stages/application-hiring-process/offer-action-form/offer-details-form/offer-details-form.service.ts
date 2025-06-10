@@ -21,11 +21,11 @@ export class OfferDetailsFormService {
 		}
 
 		return interviewDetails
-			.map((interviewDetail, index) => this._generateInterviewSection({ interviewDetail, interviewIndex: index }))
+			.map((interviewDetail, index) => this.generateInterviewSection({ interviewDetail, interviewIndex: index }))
 			.join('');
 	}
 
-	private _generateInterviewSection({
+	private generateInterviewSection({
 		interviewDetail,
 		interviewIndex,
 	}: {
@@ -38,11 +38,11 @@ export class OfferDetailsFormService {
 			interviewIndex: interviewIndex + 1,
 		});
 
-		const tableHeaders = this.__generateTableHeaders();
+		const tableHeaders = this.generateTableHeaders();
 
 		const rowsHtml = interviewDetail.interviewers
 			?.map((interviewerData, interviewerIndex) =>
-				this._generateInterviewerRow({
+				this.generateInterviewerRow({
 					interviewerData,
 					evaluation: interviewDetail.evaluation?.[interviewerIndex],
 				}),
@@ -62,7 +62,7 @@ export class OfferDetailsFormService {
     `;
 	}
 
-	private __generateTableHeaders(): string {
+	private generateTableHeaders(): string {
 		const translate = this.translateService.instant.bind(this.translateService);
 		const interviewerLabel = translate('talent_acquisition.interviewer');
 		const ratingLabel = translate('talent_acquisition.rating');
@@ -81,7 +81,7 @@ export class OfferDetailsFormService {
     `;
 	}
 
-	private _generateInterviewerRow({
+	private generateInterviewerRow({
 		interviewerData,
 		evaluation,
 	}: {
