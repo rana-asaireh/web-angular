@@ -10,6 +10,7 @@
 		[required]="input.validation?.required"
 		#intlTelInput
 		(change)="onChange()"
+		(keydown.enter)="onChange()"
 		(keypress)="numberInputValidator($event)"
 		[attr.disabled]="input?.config?.isDisabled ? input?.config?.isDisabled : null"
 		(blur)="isValidNumber()"
