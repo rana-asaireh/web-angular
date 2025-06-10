@@ -185,6 +185,10 @@ export const SHARED_ITEM_STATUS = {
 	WAITING: 3,
 	SKIPPED: 5,
 	EXPIRED: 6,
+};
+
+export const OFFER_APPROVAL_STATUS = {
+	...SHARED_ITEM_STATUS,
 	APPROVED: 4,
 };
 
