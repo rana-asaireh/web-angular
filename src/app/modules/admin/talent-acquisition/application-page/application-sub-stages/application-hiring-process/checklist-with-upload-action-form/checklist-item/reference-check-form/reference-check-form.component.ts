@@ -10,6 +10,7 @@ import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -92,7 +93,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
-	isJobseeker = false;
+	canViewReferenceDetails = false;
 
 	USER_TYPES = USER_TYPES;
 	constructor(
@@ -103,12 +104,16 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.completedForms = [];
-		this.isJobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
 	ngOnChanges() {
+		this.canViewReferenceDetails =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer();
+
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 		if (this.formGroup.get('referrersFormArray')) {
@@ -140,7 +145,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			...(!this.isJobseeker && {
+			...(this.canViewReferenceDetails && {
 				[this.referrerFeedback.key]: [
 					referenceCheck?.reference_feedback ?? '',
 					[requiredValidation, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
