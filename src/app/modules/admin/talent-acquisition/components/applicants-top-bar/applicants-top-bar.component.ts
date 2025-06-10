@@ -156,7 +156,9 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	updateCanShowShareWithClientCondition(): void {
 		this.canShareWithClient =
-			this.hasAtleastOneApplicantSelected && this.isShareWithClientEnabled && this.canShareWithClients();
+			this.hasAtleastOneApplicantSelected &&
+			this.isShareWithClientEnabled &&
+			this.isUserAllowedToShareWithClients();
 	}
 
 	assignValuesFromWebsiteSettings(): void {
@@ -250,7 +252,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.questionnaireFilterSubmitted.emit(questionnairesFilter);
 	}
 
-	canShareWithClients(): boolean {
+	isUserAllowedToShareWithClients(): boolean {
 		return (
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
