@@ -158,7 +158,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.canShareWithClient =
 			this.hasAtleastOneApplicantSelected &&
 			this.isShareWithClientEnabled &&
-			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+			this.isUserAllowedToShareWithClients();
 	}
 
 	assignValuesFromWebsiteSettings(): void {
@@ -250,6 +250,16 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
 		this.questionnairesFilters = questionnairesFilter;
 		this.questionnaireFilterSubmitted.emit(questionnairesFilter);
+	}
+
+	isUserAllowedToShareWithClients(): boolean {
+		return (
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+		);
 	}
 
 	canViewSuggestedCandidates(): boolean {
