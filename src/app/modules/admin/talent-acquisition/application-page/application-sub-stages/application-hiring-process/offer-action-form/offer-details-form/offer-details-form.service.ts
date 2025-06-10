@@ -89,7 +89,7 @@ export class OfferDetailsFormService {
 		evaluation?: Evaluation;
 	}): string {
 		const evaluationScore = this.websiteSettingsService?.getWebsiteSettings()?.evaluation_form_score;
-		const fullName = interviewerData.interviewer?.full_name || 'N/A';
+		const fullName = interviewerData.interviewer?.full_name || this.translateService.instant('others.not_found');
 
 		const score = convertEvaluationScoreFrom100({
 			score: evaluation?.score ?? 0,
