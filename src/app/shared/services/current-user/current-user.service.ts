@@ -341,7 +341,7 @@ export class CurrentUserService {
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
 			});
 		}
-		this.logOutSession({}).subscribe(() => {
+		this.logOutSession({ refresh_token: this.getUserData()?.refresh_token }).subscribe(() => {
 			this.removeUserDataFromLocalStorage();
 			this.clearUserDataCookie();
 			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
@@ -350,15 +350,23 @@ export class CurrentUserService {
 			}
 		});
 	}
-	logOutSession({ sessionId }: { sessionId?: string }): Observable<ApiResponse> {
+	logOutSession({
+		sessionId,
+		refresh_token,
+	}: {
+		sessionId?: string;
+		refresh_token?: string;
+	}): Observable<ApiResponse> {
 		const currentUserId = this.getUserData()?.user?._id;
 		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		// If refresh_token is passed to the method, we are logging out the current session.
+		// Otherwise, we are logging out another session.
 		// If sessionId is not passed to the method, we are logging out the current session.
 		// Otherwise, we are logging out another session.
 		if (sessionId) {
 			url += `?session_id=${sessionId}`;
 		}
-		return this.http.put(url, {});
+		return this.http.put(url, { refresh_token });
 	}
 
 	logOutAllSessions(): Observable<ApiResponse> {
