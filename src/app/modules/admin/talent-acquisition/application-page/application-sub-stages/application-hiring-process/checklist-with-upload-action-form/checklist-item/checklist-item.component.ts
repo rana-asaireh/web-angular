@@ -1128,11 +1128,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			additional_data: additionalData || [],
 		};
 		// multiple or single choice and comment exists send comment
+		const typeInputDefinition = this.item.input_definition?.type;
 		if (
 			updateChecklistItemPayload.input_definition &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST)
+			typeInputDefinition &&
+			[
+				INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			].includes(typeInputDefinition)
 		) {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';

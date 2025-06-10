@@ -535,14 +535,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 		const item = inputData.options?.find((option: Option) => {
 			return option.option === $event.id;
 		});
-		if (item) {
-			if (item.with_comment) {
-				this.addCommentControl();
-			} else {
-				this.formGroup.removeControl(this.inputData?.label + '_comment');
-			}
-			this.isCommentBoxShown = item.with_comment || false;
+		if (item?.with_comment) {
+			this.addCommentControl();
+		} else {
+			this.formGroup.removeControl(this.inputData?.label + '_comment');
 		}
+		this.isCommentBoxShown = item?.with_comment || false;
 		this.dropDownChanged.emit({ event: $event, input: inputData });
 	}
 
@@ -551,7 +549,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	dropDownItemCleared($event: any, inputData: DynamicInput): void {
-		const commentControlName = this.inputData?.label ? `${this.inputData.label}_comment` : null;
+		const labelInput = this.inputData?.label;
+		const commentControlName = labelInput ? `${labelInput}_comment` : null;
 		if (commentControlName && this.formGroup.controls[commentControlName]) {
 			this.formGroup.removeControl(commentControlName);
 			this.isCommentBoxShown = false;
