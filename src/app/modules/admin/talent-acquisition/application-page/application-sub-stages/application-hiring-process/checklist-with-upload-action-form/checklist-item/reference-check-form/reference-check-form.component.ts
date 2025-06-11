@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -10,6 +10,7 @@ import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { deepEqual } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -108,13 +109,19 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
-	ngOnChanges() {
-		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
-		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
-		if (this.formGroup.get('referrersFormArray')) {
-			this.completedForms = [];
-			(this.formGroup.get('referrersFormArray') as FormArray)?.clear();
-			this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
+	ngOnChanges(changes: SimpleChanges) {
+		if (changes?.lastAction && !deepEqual(changes?.lastAction?.previousValue, changes?.lastAction?.currentValue)) {
+			this.isFirstLevelInCharge = this.item.incharge.includes(
+				this.item.incharge_levels?.[0]?.incharge?.[0] || '',
+			);
+			this.isSecondLevelInCharge = this.item.incharge.includes(
+				this.item.incharge_levels?.[1]?.incharge?.[0] || '',
+			);
+			if (this.formGroup.get('referrersFormArray')) {
+				this.completedForms = [];
+				(this.formGroup.get('referrersFormArray') as FormArray)?.clear();
+				this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
+			}
 		}
 	}
 
