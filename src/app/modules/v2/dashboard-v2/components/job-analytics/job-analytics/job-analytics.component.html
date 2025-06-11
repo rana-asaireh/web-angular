@@ -884,10 +884,11 @@
 					"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.multi_employer_enabled">
+			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.multi_employer_enabled && isSiteManager">
 				<hyr-dynamic-input-painter
 					[inputData]="hiringStatusEmployer"
 					[formGroup]="formGroup"
+					(dropDownSearch)="getHiringStatusEmployers($event)"
 					(dropDownChanged)="
 						sectionsFilterApiTemplate({
 							sectionKey: 'hiringStatusEmployerParams',
@@ -962,10 +963,11 @@
 					"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.multi_employer_enabled">
+			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.multi_employer_enabled && isSiteManager">
 				<hyr-dynamic-input-painter
 					[inputData]="lastStageStatusEmployer"
 					[formGroup]="formGroup"
+					(dropDownSearch)="getLastStageStatusEmployers($event)"
 					(dropDownChanged)="
 						sectionsFilterApiTemplate({
 							sectionKey: 'lastStageStatusEmployerParams',
