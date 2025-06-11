@@ -1108,6 +1108,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 						name: selectedAdmin.name || '',
 						admins: (selectedAdmin.admins ?? []).map(admin => admin._id),
 					},
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewerId}`],
 					listener: !!formValue?.evaluationForms?.[`listener${interviewerId}`],
 				});
 			} else {
