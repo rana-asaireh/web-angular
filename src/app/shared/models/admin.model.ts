@@ -24,7 +24,7 @@ export interface Admin {
 	last_sign_in_ip?: string;
 	preferred_lang?: string;
 	org_structures: any[];
-	job_seeker_sequential_id?: number;
+	jssi?: number;
 	admin_org_structures: any[];
 	__v: number;
 	can_request_job?: boolean;

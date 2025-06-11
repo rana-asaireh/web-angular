@@ -40,7 +40,7 @@ export class EvaluationResultsService {
 			comment,
 		} = evaluation_form;
 		const { jobseeker, job_post } = application;
-		const { first_name, last_name, job_seeker_sequential_id } = jobseeker;
+		const { first_name, last_name, jssi } = jobseeker;
 		const { basic_details, extra_details } = job_post || {};
 		const { title: positionTitle } = basic_details || {};
 		const { job_post_number = '', basic_details: interviewBasicDetails, extra_details: interviewExtraDetails } =
@@ -75,7 +75,7 @@ export class EvaluationResultsService {
 		modal.componentInstance.showComment = show_comment;
 		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
 		modal.componentInstance.interviewers = interviewers;
-		modal.componentInstance.candidate_reference_no = `${job_seeker_sequential_id}`;
+		modal.componentInstance.candidate_reference_no = `${jssi}`;
 		modal.componentInstance.jobseeker = application.jobseeker;
 		modal.componentInstance.layoutVariables = {
 			position: positionTitle,

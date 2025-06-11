@@ -461,7 +461,7 @@ export class InterviewService {
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			size: 'xl',
 		});
-		const { first_name, last_name, job_seeker_sequential_id } = interview.job_application.jobseeker;
+		const { first_name, last_name, jssi } = interview.job_application.jobseeker;
 		const { categories, evaluation_marking_criteria, recommendation_options, name, show_comment } =
 			evaluationForm || {};
 		const { job_post_number, basic_details, extra_details } = interview?.job_post || {};
@@ -472,7 +472,7 @@ export class InterviewService {
 		modal.componentInstance.recommendationOptions = recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
-		modal.componentInstance.candidate_reference_no = job_seeker_sequential_id;
+		modal.componentInstance.candidate_reference_no = jssi;
 		modal.componentInstance.position_id = job_post_number || '';
 		modal.componentInstance.position_title = basic_details?.title || '';
 		modal.componentInstance.level = salary_scale_units?.[0]?.translations?.[currentLang]?.name || '';
