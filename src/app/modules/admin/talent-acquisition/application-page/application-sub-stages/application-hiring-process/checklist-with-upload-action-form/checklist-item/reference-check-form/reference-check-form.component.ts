@@ -109,7 +109,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
 	ngOnChanges() {
-		this.hasPermissionToViewReferenceDetails = this.hasPermissionViewReferenceDetails();
+		this.hasPermissionToViewReferenceDetails = this.checkIfHasPermissionToViewReferenceDetails();
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 		if (this.formGroup.get('referrersFormArray')) {
@@ -119,7 +119,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	hasPermissionViewReferenceDetails(): boolean {
+	checkIfHasPermissionToViewReferenceDetails(): boolean {
 		return (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin() ||
