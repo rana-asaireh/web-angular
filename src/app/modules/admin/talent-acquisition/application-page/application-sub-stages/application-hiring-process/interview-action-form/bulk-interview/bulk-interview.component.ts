@@ -71,6 +71,7 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { print } from '@shared/utilities/print';
+import { AdminMember, ExtendedInterviewerSuggestedDatesItem } from '@shared/models/user-group.model';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -460,7 +461,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
 			placeholder: 'others.select',
-
 			config: {
 				multiple: true,
 				isSearchable: true,
@@ -468,24 +468,54 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isWithCancelSelectedItemConfirmation: true,
 				cancelConfirmationMessage: 'talent_acquisition.cancel_interviewer_confirmation_message',
 				canClearAll: false,
-				currentOption: this.interviewersSuggestedDatesList.map((item, index) => {
-					return {
-						id: index,
-						key: item.interviewer._id,
-						value: item.interviewer.name ?? item.interviewer.full_name ?? '',
-					};
-				}),
+				currentOption: (this.interviewersSuggestedDatesList as ExtendedInterviewerSuggestedDatesItem[]).map(
+					(item, index) => {
+						if (item.interviewer_group) {
+							return {
+								id: index,
+								key: item.interviewer_group._id,
+								value: item.interviewer_group.name || '',
+								isGroup: true,
+								members: item.interviewer_group.admins.map(admin => ({
+									id: admin._id,
+									name:
+										admin.full_name || `${admin.first_name || ''} ${admin.last_name || ''}`.trim(),
+								})),
+							};
+						} else {
+							return {
+								id: index,
+								key: item.interviewer._id,
+								value: item.interviewer.name ?? item.interviewer.full_name ?? '',
+							};
+						}
+					},
+				),
 			},
 			validation: {
 				required: true,
 			},
-			options: this.adminsList?.docs?.map((admin, index) => {
-				return {
-					id: index,
-					key: admin._id,
-					value: admin.name ?? admin.full_name ?? '',
-				};
-			}),
+			options:
+				this.adminsList?.docs?.map((admin, index) => {
+					if (admin.type === 'admin_group') {
+						return {
+							id: index,
+							key: admin._id,
+							value: admin.name || '',
+							isGroup: true,
+							members: (admin.admins || []).map((member: AdminMember) => ({
+								id: member._id,
+								name: member.full_name || `${member.first_name || ''} ${member.last_name || ''}`.trim(),
+							})),
+						};
+					} else {
+						return {
+							id: index,
+							key: admin._id,
+							value: admin.name ?? admin.full_name ?? '',
+						};
+					}
+				}) || [],
 		});
 		this.interviewChannel = new Radio({
 			key: 'interviewChannel',
@@ -708,28 +738,33 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const selectedInterviewers: string[] = [];
 		const interviewersLabels: string[] = [];
 
-		this.interviewersSuggestedDatesList?.forEach(interviewerSuggestedDatesItem => {
-			const interviewerId = interviewerSuggestedDatesItem.interviewer._id;
-			selectedInterviewers.push(interviewerId);
-			interviewersLabels.push(
-				interviewerSuggestedDatesItem.interviewer.name ??
-					interviewerSuggestedDatesItem.interviewer.full_name ??
-					'',
-			);
-			evaluationFormInputs.push(
-				this.generateEvaluationFormInput({
-					interviewerId,
-					isDisabled: interviewerSuggestedDatesItem.listener,
-					value: interviewerSuggestedDatesItem.evaluation_form?._id || '',
-				}),
-			);
-			interviewListenersFormInputs.push(
-				this.generateInterviewListenerinput({
-					interviewerId,
-					value: interviewerSuggestedDatesItem.listener,
-				}),
-			);
-		});
+		this.interviewersSuggestedDatesList?.forEach(
+			(interviewerSuggestedDatesItem: ExtendedInterviewerSuggestedDatesItem) => {
+				const interviewerId =
+					interviewerSuggestedDatesItem.interviewer_group?._id ||
+					interviewerSuggestedDatesItem.interviewer._id;
+				selectedInterviewers.push(interviewerId);
+				interviewersLabels.push(
+					interviewerSuggestedDatesItem.interviewer_group?.name ||
+						interviewerSuggestedDatesItem.interviewer.name ||
+						interviewerSuggestedDatesItem.interviewer.full_name ||
+						'',
+				);
+				evaluationFormInputs.push(
+					this.generateEvaluationFormInput({
+						interviewerId,
+						isDisabled: interviewerSuggestedDatesItem.listener,
+						value: interviewerSuggestedDatesItem.evaluation_form?._id || '',
+					}),
+				);
+				interviewListenersFormInputs.push(
+					this.generateInterviewListenerinput({
+						interviewerId,
+						value: interviewerSuggestedDatesItem.listener,
+					}),
+				);
+			},
+		);
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
 		this.interviewersLabels = [...interviewersLabels];
@@ -1063,8 +1098,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	generateInterviewers(): InterviewerPayload[] {
 		const interviewers: InterviewerPayload[] = [];
 		const formValue = this.interviewForm.value;
-		formValue?.interviewers?.forEach((interviewer: string) => {
-			const selectedAdmin = this.adminsList?.docs?.find(admin => admin._id === interviewer);
+		formValue?.interviewers?.forEach((interviewerId: string) => {
+			const selectedAdmin = this.adminsList?.docs?.find(admin => admin._id === interviewerId);
 			if (selectedAdmin?.type === 'admin_group') {
 				// admin group
 				interviewers.push({
@@ -1072,14 +1107,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 						name: selectedAdmin.name || '',
 						admins: (selectedAdmin.admins ?? []).map(admin => admin._id),
 					},
-					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewerId}`],
 				});
 			} else {
-				// regular interviewer
 				interviewers.push({
-					interviewer,
-					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
-					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+					interviewer: interviewerId,
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewerId}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewerId}`],
 				});
 			}
 		});
