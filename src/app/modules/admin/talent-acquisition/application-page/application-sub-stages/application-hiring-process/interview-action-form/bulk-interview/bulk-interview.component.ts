@@ -474,7 +474,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 							return {
 								id: index,
 								key: item.interviewer_group._id,
-								value: item.interviewer_group.name || '',
+								value: item.interviewer_group.name ? `${item.interviewer_group.name} (group)` : '',
 								isGroup: true,
 								members: item.interviewer_group.admins.map(admin => ({
 									id: admin._id,
@@ -501,7 +501,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 						return {
 							id: index,
 							key: admin._id,
-							value: admin.name || '',
+							value: admin.name ? `${admin.name} (group)` : '',
 							isGroup: true,
 							members: (admin.admins || []).map((member: AdminMember) => ({
 								id: member._id,
@@ -745,10 +745,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					interviewerSuggestedDatesItem.interviewer._id;
 				selectedInterviewers.push(interviewerId);
 				interviewersLabels.push(
-					interviewerSuggestedDatesItem.interviewer_group?.name ||
-						interviewerSuggestedDatesItem.interviewer.name ||
-						interviewerSuggestedDatesItem.interviewer.full_name ||
-						'',
+					interviewerSuggestedDatesItem.interviewer_group
+						? `${interviewerSuggestedDatesItem.interviewer_group.name} (group)`
+						: interviewerSuggestedDatesItem.interviewer.name ||
+								interviewerSuggestedDatesItem.interviewer.full_name ||
+								'',
 				);
 				evaluationFormInputs.push(
 					this.generateEvaluationFormInput({
