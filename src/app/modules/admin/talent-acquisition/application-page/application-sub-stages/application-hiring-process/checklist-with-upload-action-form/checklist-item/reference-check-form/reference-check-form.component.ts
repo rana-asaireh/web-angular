@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
@@ -10,6 +10,7 @@ import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -92,7 +93,8 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
-	isJobseeker = false;
+	hasPermissionToViewReferenceDetails = false;
+
 	USER_TYPES = USER_TYPES;
 	constructor(
 		private fb: FormBuilder,
@@ -101,8 +103,8 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.hasPermissionToViewReferenceDetails = this.checkIfHasPermissionToViewReferenceDetails();
 		this.completedForms = [];
-		this.isJobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
@@ -115,6 +117,14 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			(this.formGroup.get('referrersFormArray') as FormArray)?.clear();
 			this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		}
+	}
+
+	checkIfHasPermissionToViewReferenceDetails(): boolean {
+		return (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer()
+		);
 	}
 
 	addReferrers({ referenceCheck }: { referenceCheck?: ReferenceCheckEasyApprovalDetails[] }): void {
@@ -139,8 +149,11 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			...(!this.isJobseeker && {
-				[this.referrerFeedback.key]: [referenceCheck?.reference_feedback ?? '', requiredValidation],
+			...(this.hasPermissionToViewReferenceDetails && {
+				[this.referrerFeedback.key]: [
+					referenceCheck?.reference_feedback ?? '',
+					[requiredValidation, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
+				],
 				[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
 				[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
 				[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
