@@ -320,7 +320,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		show_gulf_icon: false,
 	};
 	hasJobSourcingData = false;
-	isSiteManager = false;
 	showEmployerDropdown = false;
 
 	constructor(
@@ -400,19 +399,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					});
 					this[stageTemplateInput] = { ...this[stageTemplateInput] };
 				});
-				const hiringStatusEmployerOptions = this.mapEmployerOptions(this.allData?.hiring_status_employer);
-				this.hiringStatusEmployer = {
-					...this.hiringStatusEmployer,
-					options: hiringStatusEmployerOptions,
-				};
 
-				const lastStageStatusEmployerOptions = this.mapEmployerOptions(
-					this.allData?.last_stage_status_employer,
-				);
-				this.lastStageStatusEmployer = {
-					...this.lastStageStatusEmployer,
-					options: lastStageStatusEmployerOptions,
-				};
+				this.assignDropdownOptions('lastStageStatusEmployer', 'last_stage_status_employer');
+				this.assignDropdownOptions('hiringStatusEmployer', 'hiring_status_employer');
 
 				this.jobDetails = [
 					{
@@ -495,6 +484,13 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				this.generateJobSourcingChannelsData(this.allData?.job_sourcing_channels?.docs);
 			});
 		this.socialMediaSettings = this.websiteSettings?.social_media;
+	}
+	assignDropdownOptions(inputKey: string, dataKey: string): void {
+		const options = this.mapEmployerOptions(this.allData?.[dataKey]);
+		this[inputKey] = {
+			...this[inputKey],
+			options,
+		};
 	}
 	mapEmployerOptions(data: ElasticResponse): Option[] {
 		const formattedData = this.filtersV2Service.formatElasticHits(data?.hits);
