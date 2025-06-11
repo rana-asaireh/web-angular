@@ -103,13 +103,13 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.hasPermissionToViewReferenceDetails = this.checkIfHasPermissionToViewReferenceDetails();
 		this.completedForms = [];
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
 	ngOnChanges() {
-		this.hasPermissionToViewReferenceDetails = this.checkIfHasPermissionToViewReferenceDetails();
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 		if (this.formGroup.get('referrersFormArray')) {
