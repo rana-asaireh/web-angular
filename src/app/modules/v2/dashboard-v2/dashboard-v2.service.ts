@@ -395,6 +395,11 @@ export class DashboardV2Service {
 					{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
 					'current_hiring_status',
 				);
+				this.templateApi(
+					apiPaths.multiEmployer.company.getAll,
+					{ ...filterParams, ...sectionsParams.hiringStatusEmployerParams },
+					'hiring_status_employer',
+				);
 			}
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL]) {
@@ -426,6 +431,11 @@ export class DashboardV2Service {
 					apiPaths.dashboard.getLastStageStatus,
 					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
 					'last_stage_status',
+				);
+				this.templateApi(
+					apiPaths.multiEmployer.company.getAll,
+					{ ...filterParams, ...sectionsParams.lastStageStatusEmployerParams },
+					'last_stage_status_employer',
 				);
 			}
 

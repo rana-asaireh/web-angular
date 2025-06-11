@@ -29,11 +29,12 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { OrgStructure } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { UsersList } from '@shared/models/user.model';
+import { User, UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { FilterPayload, LastStageJobsResponse, JobSourcingItem } from '@shared/models/dashboard-data.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 @Component({
 	selector: 'hyr-job-analytics',
 	templateUrl: './job-analytics.component.html',
@@ -245,6 +246,24 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			classes: 'h-md',
 		},
 	};
+	hiringStatusEmployer: DynamicInput = {
+		key: 'hiring_status_employer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
+	lastStageStatusEmployer: DynamicInput = {
+		key: 'last_stage_status_employer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
 	lastStageStatusTemplate: DynamicInput = {
 		key: 'last_stage_status_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -275,6 +294,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		funnelAnalytics: {},
 		recruitmentConversions: {},
 		lastStageStatusParams: {},
+		hiringStatusEmployerParams: {},
+		lastStageStatusEmployerParams: {},
 	};
 	isFilterLoaded = false;
 	allDataSubscription: Subscription | undefined;
@@ -308,6 +329,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		private orgStructureService: OrgStructureService,
 		private usersService: UsersService,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -369,6 +391,19 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					});
 					this[stageTemplateInput] = { ...this[stageTemplateInput] };
 				});
+				const hiringStatusEmployerOptions = this.mapEmployerOptions(this.allData?.hiring_status_employer);
+				this.hiringStatusEmployer = {
+					...this.hiringStatusEmployer,
+					options: hiringStatusEmployerOptions,
+				};
+
+				const lastStageStatusEmployerOptions = this.mapEmployerOptions(
+					this.allData?.last_stage_status_employer,
+				);
+				this.lastStageStatusEmployer = {
+					...this.lastStageStatusEmployer,
+					options: lastStageStatusEmployerOptions,
+				};
 
 				this.jobDetails = [
 					{
@@ -452,7 +487,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 		this.socialMediaSettings = this.websiteSettings?.social_media;
 	}
-
+	private mapEmployerOptions(data: any): Option[] {
+		const formattedData = this.filtersV2Service.formatElasticHits(data?.hits);
+		return (
+			formattedData?.docs?.map((employer: User) => ({
+				_id: employer._id,
+				option: employer.full_name,
+				label: employer.full_name,
+			})) ?? []
+		);
+	}
 	generateLastStageStatusSummary(): void {
 		this.lastStageStatusSummary = (this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || []).map(
 			({ value, order, key }: AggregationBucket & { order: number; key: string }) => {
@@ -958,6 +1002,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			custom_from,
 			custom_to,
 			hiring_status_stage_template,
+			hiring_status_employer,
+			last_stage_status_employer,
 			funnel_analytics_stage_template,
 			last_stage_status_template,
 		} = this.formGroup.getRawValue();
@@ -989,6 +1035,12 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			},
 			currentHiringStatusParams: {
 				...(hiring_status_stage_template && { hiring_status_stage_template }),
+			},
+			hiringStatusEmployerParams: {
+				...(hiring_status_employer && { hiring_status_employer }),
+			},
+			lastStageStatusEmployerParams: {
+				...(last_stage_status_employer && { last_stage_status_employer }),
 			},
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
