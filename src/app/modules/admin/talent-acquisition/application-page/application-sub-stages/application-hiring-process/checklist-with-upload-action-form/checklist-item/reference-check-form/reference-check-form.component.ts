@@ -10,6 +10,7 @@ import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { deepEqual } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -109,7 +110,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
 	ngOnChanges(changes: SimpleChanges) {
-		if (changes?.lastAction?.currentValue) {
+		if (changes?.lastAction && !deepEqual(changes?.lastAction?.previousValue, changes?.lastAction?.currentValue)) {
 			this.isFirstLevelInCharge = this.item.incharge.includes(
 				this.item.incharge_levels?.[0]?.incharge?.[0] || '',
 			);
