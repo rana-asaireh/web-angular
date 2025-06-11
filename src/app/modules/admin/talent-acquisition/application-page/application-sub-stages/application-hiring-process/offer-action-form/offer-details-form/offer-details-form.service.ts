@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
 
@@ -39,12 +39,10 @@ export class OfferDetailsFormService {
 		});
 
 		const tableHeaders = this.generateTableHeaders();
-
-		const rowsHtml = interviewDetail.interviewers
-			?.map((interviewerData, interviewerIndex) =>
+		const rowsHtml = interviewDetail.evaluation
+			?.map((evaluationData: Evaluation) =>
 				this.generateInterviewerRow({
-					interviewerData,
-					evaluation: interviewDetail.evaluation?.[interviewerIndex],
+					evaluationData,
 				}),
 			)
 			.join('');
@@ -81,25 +79,19 @@ export class OfferDetailsFormService {
     `;
 	}
 
-	private generateInterviewerRow({
-		interviewerData,
-		evaluation,
-	}: {
-		interviewerData: Interviewer;
-		evaluation?: Evaluation;
-	}): string {
+	private generateInterviewerRow({ evaluationData }: { evaluationData: Evaluation }): string {
 		const evaluationScore = this.websiteSettingsService?.getWebsiteSettings()?.evaluation_form_score;
-		const fullName = interviewerData.interviewer?.full_name || this.translateService.instant('others.not_found');
+		const fullName = evaluationData?.by?.full_name || this.translateService.instant('others.not_found');
 
 		const score = convertEvaluationScoreFrom100({
-			score: evaluation?.score ?? 0,
+			score: evaluationData?.score ?? 0,
 			toScale: evaluationScore,
 		});
 
 		const recommendation =
-			evaluation?.evaluation_form?.recommendation_options?.find(opt => opt.selected)?.name || '';
+			evaluationData?.evaluation_form?.recommendation_options?.find(opt => opt.selected)?.name || '';
 
-		const comment = evaluation?.evaluation_form?.comment || '';
+		const comment = evaluationData?.evaluation_form?.comment || '';
 
 		return `
       <tr>
