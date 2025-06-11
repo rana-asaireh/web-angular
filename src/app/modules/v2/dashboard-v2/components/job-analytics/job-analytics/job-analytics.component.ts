@@ -35,6 +35,8 @@ import { takeUntil } from 'rxjs/operators';
 import { FilterPayload, LastStageJobsResponse, JobSourcingItem } from '@shared/models/dashboard-data.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { MultiEmployerService } from 'src/app/modules/v2/multi-Employer/service/multi-employer.service'; // Import MultiEmployerService
+
 @Component({
 	selector: 'hyr-job-analytics',
 	templateUrl: './job-analytics.component.html',
@@ -253,6 +255,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		config: {
 			hideTopLabel: true,
 			classes: 'h-md',
+			isSearchable: true,
 		},
 	};
 	lastStageStatusEmployer: DynamicInput = {
@@ -262,6 +265,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		config: {
 			hideTopLabel: true,
 			classes: 'h-md',
+			isSearchable: true,
 		},
 	};
 	lastStageStatusTemplate: DynamicInput = {
@@ -316,6 +320,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		show_gulf_icon: false,
 	};
 	hasJobSourcingData = false;
+	isSiteManager = false;
+	showEmployerDropdown = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -330,6 +336,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		private usersService: UsersService,
 		public paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
+		private multiEmployerService: MultiEmployerService,
 	) {}
 
 	ngOnInit(): void {
@@ -343,6 +350,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 	initData(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showEmployerDropdown =
+			this.websiteSettings?.multi_employer_enabled && this.currentUserService.isSiteManager();
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
@@ -487,14 +496,17 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 		this.socialMediaSettings = this.websiteSettings?.social_media;
 	}
-	private mapEmployerOptions(data: any): Option[] {
+	mapEmployerOptions(data: ElasticResponse): Option[] {
 		const formattedData = this.filtersV2Service.formatElasticHits(data?.hits);
 		return (
-			formattedData?.docs?.map((employer: User) => ({
-				_id: employer._id,
-				option: employer.full_name,
-				label: employer.full_name,
-			})) ?? []
+			formattedData?.docs?.map(({ _id, employer_info }: User) => {
+				const companyName = employer_info?.employer_company?.name ?? '';
+				return {
+					_id,
+					option: companyName,
+					label: companyName,
+				};
+			}) ?? []
 		);
 	}
 	generateLastStageStatusSummary(): void {
@@ -943,6 +955,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					}),
 				};
 			});
+	}
+
+	getHiringStatusEmployers(event?: { data: { term: string } }): void {
+		const searchTerm = event?.data?.term || '';
+		this.multiEmployerService.getEmployersList({ term: searchTerm }).subscribe(data => {
+			this.hiringStatusEmployer = {
+				...this.hiringStatusEmployer,
+				options: this.mapEmployerOptions(data),
+			};
+		});
+	}
+
+	getLastStageStatusEmployers(event?: { data: { term: string } }): void {
+		const searchTerm = event?.data?.term || '';
+		this.multiEmployerService.getEmployersList({ term: searchTerm }).subscribe(data => {
+			this.lastStageStatusEmployer = {
+				...this.lastStageStatusEmployer,
+				options: this.mapEmployerOptions(data),
+			};
+		});
 	}
 
 	getJobstitlesList(event?: { data: { term: string } }): void {

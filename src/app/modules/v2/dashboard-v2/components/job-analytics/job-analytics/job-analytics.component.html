@@ -884,7 +884,7 @@
 					"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.multi_employer_enabled && isSiteManager">
+			<div class="col-12 col-lg-2" *ngIf="showEmployerDropdown">
 				<hyr-dynamic-input-painter
 					[inputData]="hiringStatusEmployer"
 					[formGroup]="formGroup"
@@ -963,7 +963,7 @@
 					"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.multi_employer_enabled && isSiteManager">
+			<div class="col-12 col-lg-2" *ngIf="showEmployerDropdown">
 				<hyr-dynamic-input-painter
 					[inputData]="lastStageStatusEmployer"
 					[formGroup]="formGroup"
