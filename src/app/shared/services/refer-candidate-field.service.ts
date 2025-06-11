@@ -74,6 +74,7 @@ export class ReferCandidateFieldService {
 			mobile_number: phone,
 			summary,
 			cv_link: cv,
+			cvs: cv ? [{ file: cv, default: true }] : [],
 		});
 
 		return this.referCandidate({
