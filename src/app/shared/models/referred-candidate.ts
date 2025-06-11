@@ -23,11 +23,21 @@ export interface ReferredCandidateSource {
 		basic_details?: {
 			title?: string;
 		};
+		translations?: {
+			[key: string]: {
+				title: string;
+			};
+		};
 	};
 	current_stage?: {
 		stage?: {
 			name?: string;
 			order?: number;
+			translations?: {
+				[key: string]: {
+					name: string;
+				};
+			};
 		};
 	};
 	uploaded_by?: {
