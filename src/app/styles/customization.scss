@@ -19,3 +19,7 @@
 .form-control::-ms-input-placeholder {
 	color: var(--placeholder-color);
 }
+
+.tooltip {
+	pointer-events: none !important;
+}

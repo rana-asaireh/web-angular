@@ -4,7 +4,11 @@
 	class="d-flex align-items-end no-gutters flex-grow-1"
 >
 	<ng-container *ngIf="canShowSearch">
-		<div class="flex-grow-1 search-input">
+		<div
+			class="flex-grow-1 search-input"
+			[ngbTooltip]="searchInputTooltip ? (searchInputTooltip | translate) : ''"
+			[placement]="tooltipPlacement"
+		>
 			<hyr-form-input [input]="inputSchema" [form]="searchInputFormGroup" size="lg"></hyr-form-input>
 		</div>
 
