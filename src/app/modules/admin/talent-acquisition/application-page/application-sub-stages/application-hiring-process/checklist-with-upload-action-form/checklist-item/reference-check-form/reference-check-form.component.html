@@ -23,7 +23,7 @@
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			*ngIf="
-				(isSecondLevelInCharge || referrerForm.get('reference_company_name')?.value) && canViewReferenceDetails
+				canViewReferenceDetails && (isSecondLevelInCharge || referrerForm.get('reference_company_name')?.value)
 			"
 			[inputData]="companyNameInputData"
 			[formGroup]="$any(referrerForm)"
@@ -31,7 +31,7 @@
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="(isSecondLevelInCharge || referrerForm.get('reference_job_title')?.value) && canViewReferenceDetails"
+			*ngIf="canViewReferenceDetails && (isSecondLevelInCharge || referrerForm.get('reference_job_title')?.value)"
 			[inputData]="jobTitleInputData"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
@@ -39,7 +39,7 @@
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			*ngIf="
-				(isSecondLevelInCharge || referrerForm.get('reference_phone_number')?.value) && canViewReferenceDetails
+				canViewReferenceDetails && (isSecondLevelInCharge || referrerForm.get('reference_phone_number')?.value)
 			"
 			[inputData]="mobileNumberInputData"
 			[formGroup]="$any(referrerForm)"
@@ -47,14 +47,14 @@
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="referrerForm.get('submission_date')?.value && canViewReferenceDetails"
+			*ngIf="canViewReferenceDetails && referrerForm.get('submission_date')?.value"
 			[inputData]="submissionDate"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="true"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="(isSecondLevelInCharge || referrerForm.get('reference_feedback')?.value) && canViewReferenceDetails"
+			*ngIf="canViewReferenceDetails && (isSecondLevelInCharge || referrerForm.get('reference_feedback')?.value)"
 			[inputData]="referrerFeedback"
 			[formGroup]="$any(referrerForm)"
 			[disabled]="isSecondLevelFeildsDisabled({index})"
