@@ -93,7 +93,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
-	canViewReferenceDetails = false;
+	hasPermissionToViewReferenceDetails = false;
 
 	USER_TYPES = USER_TYPES;
 	constructor(
@@ -109,7 +109,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
 	}
 	ngOnChanges() {
-		this.canViewReferenceDetails = this.checkCanViewReferenceDetails();
+		this.hasPermissionToViewReferenceDetails = this.hasPermissionViewReferenceDetails();
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
 		if (this.formGroup.get('referrersFormArray')) {
@@ -119,7 +119,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	checkCanViewReferenceDetails(): boolean {
+	hasPermissionViewReferenceDetails(): boolean {
 		return (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin() ||
@@ -149,7 +149,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			...(this.canViewReferenceDetails && {
+			...(this.hasPermissionToViewReferenceDetails && {
 				[this.referrerFeedback.key]: [
 					referenceCheck?.reference_feedback ?? '',
 					[requiredValidation, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
