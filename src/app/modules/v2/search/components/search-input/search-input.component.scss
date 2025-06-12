@@ -1,7 +1,17 @@
 @import 'variables.scss';
-
+.info-icon {
+	top: 50%;
+	transform: translateY(-50%);
+	inset-inline-end: 12px;
+}
 @media (min-width: $lg) {
 	.search-input {
 		max-width: 400px;
+	}
+}
+
+:host ::ng-deep .search-input.has-icon {
+	.form-control {
+		padding-inline-end: 45px;
 	}
 }
