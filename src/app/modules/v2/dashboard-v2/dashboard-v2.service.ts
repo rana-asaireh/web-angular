@@ -47,14 +47,22 @@ export class DashboardV2Service {
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {
-		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
+		this.loadWebsiteSettings();
 	}
+
+	loadWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showApplicationsByHiringManager = websiteSettings?.show_applications_by_hiring_manager;
+		this.numberOfDecimalDigits = websiteSettings?.number_of_decimals_digits_for_benefits || 0;
+	}
+
 	allData?: any;
 	allDataObservable$ = new Subject();
 	showApplicationsByHiringManager = false;
 	isDestroyed = new Subject();
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+	numberOfDecimalDigits = 0;
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -104,6 +112,14 @@ export class DashboardV2Service {
 				key: 'highest_education',
 			},
 			{
+				header: 'dashboard.job_creation_date',
+				key: 'creation_date',
+			},
+			{
+				header: 'dashboard.job_expiration_date',
+				key: 'expiration_date',
+			},
+			{
 				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
@@ -147,6 +163,9 @@ export class DashboardV2Service {
 				age: jobseeker?.date_of_birth ? this.agePipe.transform(jobseeker?.date_of_birth + '') : '',
 				mobile_number: jobseeker?.mobile_number,
 				highest_education: jobseeker?.highest_education?.translations?.[this.currentLang]?.job_post,
+				creation_date: this.localizedDatePipe.transform(applicantData?.created_at, DEFAULT_DATE_FORMAT) ?? '',
+				expiration_date:
+					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
@@ -227,6 +246,10 @@ export class DashboardV2Service {
 						  ' - ' +
 						  data._source.extra_details?.expected_monthly_salary_to
 						: '',
+				creation_date: this.localizedDatePipe.transform(data._source.created_at, DEFAULT_DATE_FORMAT) ?? '',
+				expiration_date:
+					this.localizedDatePipe.transform(data._source.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ??
+					'',
 				job_details: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -282,6 +305,14 @@ export class DashboardV2Service {
 			{
 				header: 'dashboard.salary_range',
 				key: 'salary_range',
+			},
+			{
+				header: 'dashboard.job_creation_date',
+				key: 'creation_date',
+			},
+			{
+				header: 'dashboard.job_expiration_date',
+				key: 'expiration_date',
 			},
 			{
 				header: 'dashboard.job_details',
@@ -680,7 +711,9 @@ export class DashboardV2Service {
 							);
 						},
 					},
-					total_salary: salary_to_be_offered,
+					total_salary: !isNaN(salary_to_be_offered)
+						? parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits)
+						: '',
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};

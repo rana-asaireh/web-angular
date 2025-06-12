@@ -10,7 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JOB_SEEKER_ACTIONS_KEYS, USER_TYPES } from '@shared/constants/users';
 
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { RESCHEDULE_INTERVIEW_STATUS, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
 import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
@@ -60,6 +60,8 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	rejectingInterview = false;
 	canCandidateSuggestInterviewDateOnReject = false;
 	jobPostTitle = '';
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	hasChecklistItems = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -302,5 +304,9 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				},
 			},
 		];
+	}
+
+	onChecklistLoaded({ hasItems }: { hasItems: boolean }): void {
+		this.hasChecklistItems = hasItems;
 	}
 }

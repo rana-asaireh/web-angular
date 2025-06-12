@@ -64,7 +64,7 @@
 			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
 			{{ selectedSlot }}
 		</div>
-		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-16">
+		<div *ngIf="interview.type === interviewTimeType.CALENDER && !interview.details.response" class="fs-16">
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
@@ -90,7 +90,10 @@
 			{{ 'job_seeker.rejection_reason' | translate }} : {{ interview?.reschedule_suggestions?.reason }}
 		</div>
 	</div>
-	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
+	<div
+		*ngIf="interview.details.response"
+		[class]="'w-100 border-top ' + (canShowRescheduleButton ? 'mt-4 pt-4' : 'mt-2 pt-2')"
+	>
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
 	</div>
 </div>

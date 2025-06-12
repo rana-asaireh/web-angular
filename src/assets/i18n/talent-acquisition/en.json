@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "approver":"Approver {{index}}",
         "education_information" : "Education Information",
         "schedule_interview" : "Schedule Interview",
         "pending_interview_scheduling" : "Pending Interview Scheduling",
@@ -99,6 +100,8 @@
         "accept_reject_the_interview_on_behalf_of_the_candidate": "Accept/Reject the interview on behalf of the candidate",
         "view_candidate_details": "View Candidate details",
         "offer_approval": "Offer Approval",
+        "cancel_interview": "Cancel Interview",
+        "cancel_interview_msg": "Are you sure you want to cancel this interview?",
         "offer_approval_stage": "{{stageName}} Approval",
         "profile_approval": "Profile Approval",
         "candidate_information": "Candidate Information",
@@ -637,6 +640,7 @@
         "invite_to_assessment": "Invite To Assessment",
         "re_invite_to_assessment": "Re-Invite to Assessment",
         "invitation_to_assessment_sent": "Invitation to assessment sent",
+        "interview_cancelled_successfully": "interview canceled successfully",
         "you_must_select_a_future_date_and_time": "You must select a future date and time",
         "assessments": {
             "time": "Time (Min)",
@@ -856,6 +860,11 @@
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
         "reference_check": "Reference Check",
-        "print_interview": "Print interview"
+        "print_interview": "Print interview",
+        "requester_name": "Requester Name",
+        "requester_email": "Requester Email",
+        "request_date": "Request Date",
+        "this_admin_access_request_was_accepted_by": "This Admin Access Request was accepted by {{by}}",
+        "this_admin_access_request_was_rejected_by": "This Admin Access Request was rejected by {{by}}"
     }
 }

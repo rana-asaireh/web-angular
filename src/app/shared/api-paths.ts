@@ -77,6 +77,11 @@ export const apiPaths = {
 			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
 			loginCheck: environment.apiPath + '/users/login-check',
 		},
+		adminAccessRequests: {
+			updateStatus: `${environment.apiPath}/admin-access-requests/{id}/status`,
+			list: `${environment.apiPath}/admin-access-requests`,
+			getById: `${environment.apiPath}/admin-access-requests/{id}`,
+		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
 			getAll: `${environment.apiPath}/sla-reminders`,
@@ -461,6 +466,7 @@ export const apiPaths = {
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			salaryScaleUnitsByLevel: `${environment.apiPath}/salary-scale-levels/{id}/units`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
+			calculateSalaryPosition: `${environment.apiPath}/salary-ranges/calculate-salary-position/{id}`,
 			updateSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
 			getSalaryRange: `${environment.apiPath}/salary-ranges/`,
 			deleteSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
@@ -519,6 +525,7 @@ export const apiPaths = {
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
+			cancelInterview: `${environment.apiPath}/interviews/{id}/cancel`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,

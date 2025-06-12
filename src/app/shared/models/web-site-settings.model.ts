@@ -180,10 +180,13 @@ export interface WebsiteSettings {
 	weighted_form_enabled: boolean;
 	enable_candidate_suggested_interview_dates: boolean;
 	enable_multi_period_joining_date_calendar: boolean;
+	enable_salary_position: boolean;
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
+	enable_testing_mode: boolean;
+	sso_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

@@ -220,7 +220,7 @@ export class DownloadProfileService {
 			?.map((fieldKey: any) => {
 				let customFieldValue = '';
 				if (jobSeeker?.custom_fields[fieldKey]?._id) {
-					customFieldValue = jobSeeker?.custom_fields[fieldKey]?.translations[currentLang]?.job_seeker;
+					customFieldValue = jobSeeker?.custom_fields?.[fieldKey]?.translations?.[currentLang]?.job_seeker;
 				} else if (Array.isArray(jobSeeker?.custom_fields[fieldKey])) {
 					jobSeeker?.custom_fields[fieldKey].forEach((field: any) => {
 						for (const [key, value] of Object.entries(field)) {

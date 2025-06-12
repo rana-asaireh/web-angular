@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "approver": "الموافق {{index}}",
         "education_information" : "معلومات التعليم",
         "schedule_interview" : "جدولة مقابلة",
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
@@ -351,6 +352,9 @@
         "interview_date_and_time": "تاريخ ووقت المقابلة",
         "date_and_time": "التاريخ والوقت",
         "invite_candidate": "دعوة المرشح",
+        "cancel_interview": "إلغاء المقابلة",
+        "cancel_interview_msg": "أنت متأكد أنك تريد إلغاء هذه المقابلة؟",
+        "interview_cancelled_successfully": "تم إلغاء المقابلة بنجاح",
         "profile_shared_with_hiring_managers": "مشاركة الملف الشخصي للمرشح مع مدراء التوظيف",
         "on": "على",
         "allow_move_to_previous_stage": "السماح بالانتقال إلى المرحلة السابقة",
@@ -852,6 +856,11 @@
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
         "reference_check": "التحقق من المرجع",
-        "print_interview": "طباعة المقابلة"
+        "print_interview": "طباعة المقابلة",
+        "requester_name": "اسم صاحب الطلب",
+        "requester_email": "البريد الالكتروني",
+        "request_date": "تاريخ الطلب",
+        "this_admin_access_request_was_accepted_by": "تم قبول طلب الوصول الإداري هذا من قبل {{by}}",
+        "this_admin_access_request_was_rejected_by": "تم رفض طلب الوصول الإداري هذا من قبل {{by}}"
     }
 }
