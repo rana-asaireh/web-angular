@@ -862,6 +862,10 @@
         "requester_email": "البريد الالكتروني",
         "request_date": "تاريخ الطلب",
         "this_admin_access_request_was_accepted_by": "تم قبول طلب الوصول الإداري هذا من قبل {{by}}",
-        "this_admin_access_request_was_rejected_by": "تم رفض طلب الوصول الإداري هذا من قبل {{by}}"
+        "this_admin_access_request_was_rejected_by": "تم رفض طلب الوصول الإداري هذا من قبل {{by}}",
+        "interview_index":"المقابلة #{{interviewIndex}}",
+        "interviewer":"المحاور",
+        "recommendation":"التوصية",
+        "general_comments":"تعليقات عامة"
     }
 }
