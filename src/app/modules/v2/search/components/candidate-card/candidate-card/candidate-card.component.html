@@ -161,7 +161,7 @@
 										*ngIf="profile?.expected_monthly_salary"
 										class="font-weight-bold text-heading text-right"
 									>
-										{{ profile?.expected_monthly_salary }} {{ currency }}
+										{{ currency }} {{ profile?.expected_monthly_salary }}
 									</span>
 									<span *ngIf="!profile?.expected_monthly_salary">-</span>
 								</div>

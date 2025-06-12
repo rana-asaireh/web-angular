@@ -18,6 +18,7 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 import { ChecklistActionService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -98,8 +99,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
 		}
-		this.defaultCurrency =
+		const currencyAbbreviation =
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
+		this.defaultCurrency = decodeHtmlEntities({ str: currencyAbbreviation });
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {

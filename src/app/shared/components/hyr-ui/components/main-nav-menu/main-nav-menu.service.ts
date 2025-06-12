@@ -9,6 +9,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,7 +21,7 @@ export class MainNavMenuService {
 	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
 
 	dictionaryCategories: string[] = [];
 
@@ -242,6 +243,11 @@ export class MainNavMenuService {
 						hasPermission: !websiteSettings?.hide_my_jobs_from_candidate_side,
 					},
 					{
+						title: 'job_seeker.referred_candidates',
+						link: '/job-seeker/jobs/referred-candidates',
+						hasPermission: this.jobSeekerJobsService.shouldDisplayReferredCandidates(),
+					},
+					{
 						title: 'job_seeker.suggested_jobs',
 						link: '/job-seeker/jobs/suggested-jobs',
 						hasPermission: websiteSettings?.show_job_suggestions,
@@ -374,6 +380,13 @@ export class MainNavMenuService {
 								},
 							],
 						}),
+					},
+					{
+						title: 'settings.admin.access_requests.access_requests',
+						link: '/admin/access-requests',
+						hasPermission:
+							websiteSettings.sso_enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST),
 					},
 					{
 						title: 'settings.hiring_program.hiring_programs',
@@ -996,6 +1009,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'currency-rates',
+				title: 'technical_settings.currency_exchange.title',
+				id: '22',
+				icon: 'ri-exchange-line',
+				children: [],
+				link: '/system-admin/currency-rates',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',
@@ -1059,7 +1082,7 @@ export class MainNavMenuService {
 				id: '16',
 				icon: 'ri-user-fill',
 				children: [],
-				link: `agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
+				link: `/agency/agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
 				userType: USER_TYPES.AGENCY,
 				hasPermission: true,
 			},

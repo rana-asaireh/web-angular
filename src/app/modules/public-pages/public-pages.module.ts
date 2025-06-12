@@ -23,6 +23,7 @@ import { SharedApproveOnsiteInvitationOfferComponent } from './quick-shared-appr
 import { SwitchToDelegatedUserRolesComponent } from '@v2/delegation/components/switch-to-delegated-user-roles/switch-to-delegated-user-roles.component';
 import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-form/reference-check-feedback-form.component';
 import { EducationInformationEasyApprovalSchemaComponent } from './quick-shared-approve/components/easy-approval-education-information/education-information-easy-approval-schema.component';
+import { AdminAccessRequestInfoComponent } from '../v2/admin-access-requests/components/admin-access-request-info/admin-access-request-info.component';
 
 @NgModule({
 	declarations: [
@@ -40,6 +41,7 @@ import { EducationInformationEasyApprovalSchemaComponent } from './quick-shared-
 		SwitchToDelegatedUserRolesComponent,
 		ReferenceCheckFeedbackFormComponent,
 		EducationInformationEasyApprovalSchemaComponent,
+		AdminAccessRequestInfoComponent,
 	],
 	imports: [
 		CommonModule,

@@ -1,0 +1,12 @@
+<div class="d-flex flex-column gap-2" *ngIf="approver">
+	<hyr-dynamic-input-painter
+		[inputData]="approverInput"
+		(dropDownChanged)="onApproverChanged({ value: $event.event.id })"
+		[formGroup]="formGroup"
+	></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		*ngIf="isOfficerInputExists"
+		[inputData]="officerApproverInput"
+		[formGroup]="formGroup"
+	></hyr-dynamic-input-painter>
+</div>
