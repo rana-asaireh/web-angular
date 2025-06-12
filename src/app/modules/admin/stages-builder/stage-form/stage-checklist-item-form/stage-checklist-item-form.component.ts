@@ -558,13 +558,22 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 	) {}
-
+	disableAdditionalInputOptionsInEditMode(): void {
+		const inputDefinitionType = this.itemObject?.input_definition?.type;
+		const typesToDisable = [REFERENCE_CHECK];
+		if (this.editMode && inputDefinitionType && typesToDisable.includes(inputDefinitionType)) {
+			this.additionalInputOptions = this.additionalInputOptions.map(option =>
+				option.key === inputDefinitionType ? { ...option, disabled: true } : option,
+			);
+		}
+	}
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_check_list_item_v1'
 			: 'settings.stages_builder.add_new_check_list_item_v1';
 		this.modalSchema.submitLabel = this.modalSchema.title;
+		this.disableAdditionalInputOptionsInEditMode();
 		this.showCanApprove =
 			!!this?.itemObject?.document || this?.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT;
 		// here we need to load countries for all dropdowns: nationality and project location and countryOfResidence and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them

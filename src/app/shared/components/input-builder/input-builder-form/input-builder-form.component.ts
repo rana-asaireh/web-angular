@@ -54,7 +54,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
-	@Input() additionalInputOptions: { key: string; value: string }[] = [];
+	@Input() additionalInputOptions: { key: string; value: string; disabled?: boolean }[] = [];
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -509,6 +509,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				value: additionalOption.value,
 			});
 		});
+		this.disableInputTypeBasedOnConfig();
+	}
+	disableInputTypeBasedOnConfig(): void {
+		const shouldDisableConfig = this.additionalInputOptions.some(
+			option => option.key === this.inputData?.type && option.disabled,
+		);
+		if (this.inputTypes?.config && shouldDisableConfig) {
+			this.inputTypes.config = {
+				...this.inputTypes.config,
+				isDisabled: true,
+			};
+		}
 	}
 
 	getAvailableInputTypesAsOptions(): Option[] {
