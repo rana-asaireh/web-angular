@@ -681,6 +681,7 @@
         "internal": "Internal",
         "external": "External",
         "referred_by": "Referred by {{name}}",
+        "candidate_referred_by": "Referred by - {{name}}",
         "registration_form": "Registration Form",
         "date_from": "Date From",
         "date_to": "Date to",

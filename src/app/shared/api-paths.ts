@@ -547,6 +547,8 @@ export const apiPaths = {
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
+			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
+			referredCandidates: `${environment.apiPath}/job-seeker/referred-candidates`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
 			bulkFeedBack: environment.apiPath + '/job-applications/bulk-feedback',
 			bulkFeedBackDownloadTemplate: `${environment.apiPath}/job-applications/bulk-feedback-template-download`,
@@ -951,6 +953,8 @@ export const apiPaths = {
 		getJobsSources: `${environment.apiPath}/dashboard/jobs-sources`,
 		getApplicationCount: `${environment.apiPath}/job-applications/applications-status`,
 		getJobStatusCount: `${environment.apiPath}/job-post/job-status`,
+		getReferredCandidates: `${environment.apiPath}/dashboard/referred-candidates`,
+		exportReferredCandidatesToExcel: `${environment.apiPath}/dashboard/export-referred-candidates`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

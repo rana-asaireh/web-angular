@@ -1425,6 +1425,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	hideReferredCandidates: DynamicInput = {
+		key: 'show_referred_candidates_from_candidate_side',
+		label: 'technical_settings.show_referred_candidates_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1834,6 +1845,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
+				show_referred_candidates_from_candidate_side,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2104,6 +2116,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_print_interview_details = enable_print_interview_details;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
 			formValue.enable_testing_mode = enable_testing_mode;
+			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2451,6 +2464,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
+				show_referred_candidates_from_candidate_side,
 			} = this.formGroup.value;
 
 			const {
@@ -2704,6 +2718,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
+				show_referred_candidates_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

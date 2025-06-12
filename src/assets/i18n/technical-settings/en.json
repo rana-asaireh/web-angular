@@ -331,6 +331,7 @@
             "deleted_successfully" : "Currency exchange deleted successfully",
             "restored_successfully" : "Currency exchange restored successfully",
             "created_successfully" : "Currency exchange created successfully"
-        }
+        },
+        "show_referred_candidates_from_candidate_side": "Show Referred Candidates from Candidate Side"
     }
 }

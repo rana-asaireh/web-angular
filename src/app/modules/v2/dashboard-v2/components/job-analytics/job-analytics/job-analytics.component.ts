@@ -425,6 +425,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						icon: 'ri-briefcase-fill',
 						status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
 					},
+					...(this.websiteSettings?.show_referred_candidates_from_candidate_side
+						? [
+								{
+									description: 'dashboard.total_no_of_referred_candidates',
+									total: this.allData?.total_number_of_referred_candidates,
+									icon: 'ri-list-check-3',
+									status: DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES,
+								},
+						  ]
+						: []),
 				];
 
 				this.applicationsStats = [
@@ -590,6 +600,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	openDashboardModal(status: string): void {
+		if (status === DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES) {
+			this.openReferredCandidatesModal();
+			return;
+		}
+
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
 			this.modal = this.dashboardV2Service.openJobApplicationsModal('dashboard.' + status + '_applications');
 			this.initApplications();
@@ -1109,6 +1124,59 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.socialMediaSettings,
 		);
 		this.hasJobSourcingData = !this.jobSourcingDetails.length;
+	}
+
+	openReferredCandidatesModal(): void {
+		this.modal = this.dashboardV2Service.openReferredCandidatesModal();
+		this.modal.componentInstance.loading = true;
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportReferredCandidatesToExcel;
+		this.modal.componentInstance.toastMessage = 'dashboard.export_referred_candidates_to_excel';
+		this.modal.componentInstance.paramInput = { searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
+		this.modal.componentInstance.pagination = this.pagination;
+
+		this.loadReferredCandidates({ page: 1 });
+
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadReferredCandidates({ page, term });
+		});
+
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadReferredCandidates({ page: 1, term });
+		});
+	}
+
+	loadReferredCandidates({
+		page = 1,
+		term = '',
+	}: {
+		page?: number;
+		term?: string;
+	} = {}): void {
+		if (!this.modal) {
+			return;
+		}
+
+		this.modal.componentInstance.loading = true;
+
+		this.dashboardV2Service
+			.getReferredCandidates({
+				params: {
+					...objectWithoutNullableDataV2({ page, term }),
+					...this.route.snapshot.queryParams,
+				},
+			})
+			.subscribe((data: ElasticResponse) => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
+					this.pagination.page = page;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
+					this.modal.componentInstance.pagination = this.pagination;
+					this.modal.componentInstance.loading = false;
+				}
+			});
 	}
 
 	ngOnDestroy() {
