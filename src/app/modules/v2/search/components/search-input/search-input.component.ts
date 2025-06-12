@@ -40,7 +40,7 @@ export class SearchInputComponent implements OnInit, OnChanges {
 		},
 	};
 	searchInputValue = '';
-	tooltipPlacement = 'bottom-left';
+	tooltipPlacement = 'bottom-right';
 
 	constructor(
 		private filtersV2Service: FiltersV2Service,
@@ -60,7 +60,7 @@ export class SearchInputComponent implements OnInit, OnChanges {
 
 	getTooltipPlacement(): void {
 		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
-			this.tooltipPlacement = 'bottom-right';
+			this.tooltipPlacement = 'bottom-left';
 		}
 	}
 
