@@ -9,10 +9,15 @@ import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
 export class OfferDetailsFormService {
 	constructor(private translateService: TranslateService, private websiteSettingsService: WebsiteSettingsService) {}
 
-	generateRoleDescription({ roleDescription }: { roleDescription: string }) {
+	generateRoleDescription({ roleDescription }: { roleDescription: string }): string {
 		const domParser = new DOMParser();
 		const roleDocument = domParser.parseFromString(roleDescription, 'text/html');
-		return roleDocument.body.innerHTML;
+
+		const wrapperDiv = document.createElement('div');
+		wrapperDiv.innerHTML = roleDocument.body.innerHTML;
+		wrapperDiv.setAttribute('dir', document.dir);
+
+		return wrapperDiv.outerHTML;
 	}
 
 	generateInterviewResultTable({ interviewDetails }: { interviewDetails?: InterviewGETModel[] }): string {
@@ -48,7 +53,7 @@ export class OfferDetailsFormService {
 			.join('');
 
 		return `
-      <div style="margin-bottom: 24px;">
+      <div dir="${document.dir}" style="margin-bottom: 24px;">
         <h4>${interviewIndexLabel}</h4>
         <table border="1" cellspacing="0" cellpadding="5" style="border-collapse: collapse; width: 100%; margin-top: 8px;">
           ${tableHeaders}
@@ -94,7 +99,7 @@ export class OfferDetailsFormService {
 		const comment = evaluationData?.evaluation_form?.comment || '';
 
 		return `
-      <tr>
+      <tr  style="text-align: center; vertical-align: middle;">
         <td>${fullName}</td>
         <td>${score}</td>
         <td>${recommendation}</td>
