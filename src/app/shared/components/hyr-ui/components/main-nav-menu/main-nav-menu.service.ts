@@ -382,6 +382,13 @@ export class MainNavMenuService {
 						}),
 					},
 					{
+						title: 'settings.admin.access_requests.access_requests',
+						link: '/admin/access-requests',
+						hasPermission:
+							websiteSettings.sso_enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST),
+					},
+					{
 						title: 'settings.hiring_program.hiring_programs',
 						link: '/admin/hiring-program',
 						hasPermission:
@@ -1065,7 +1072,7 @@ export class MainNavMenuService {
 				id: '16',
 				icon: 'ri-user-fill',
 				children: [],
-				link: `agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
+				link: `/agency/agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
 				userType: USER_TYPES.AGENCY,
 				hasPermission: true,
 			},

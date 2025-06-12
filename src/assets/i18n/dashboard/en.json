@@ -289,6 +289,8 @@
     "total_salary": "Total Salary",
     "joining_date":"Joining Date",
     "job_post_units": "Job Post Units",
+    "job_creation_date": "Job Creation Date",
+    "job_expiration_date": "Job Expiration Date",
     "referred_by": "Referred By",
     "current_status": "Current Status",
     "search_by_candidate_name": "Search by Candidate Name"

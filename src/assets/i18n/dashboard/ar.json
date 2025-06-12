@@ -291,6 +291,8 @@
         "joining_date": "تاريخ الانضمام",
         "job_post_units": "وحدات الوظيفة",
         "referred_by": "موصى به من قبل",
-        "current_status": "الحالة الحالية"
+        "current_status": "الحالة الحالية",
+        "job_creation_date": "تاريخ إنشاء الوظيفة",
+        "job_expiration_date": "تاريخ انتهاء صلاحية الوظيفة"
         }
 }

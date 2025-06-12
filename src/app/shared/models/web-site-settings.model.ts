@@ -186,6 +186,7 @@ export interface WebsiteSettings {
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
 	enable_testing_mode: boolean;
+	sso_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

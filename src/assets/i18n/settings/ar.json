@@ -192,6 +192,7 @@
             "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.delete_text_confirm": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
+            "roles.created_success_message":"تم إنشاء الدور بنجاح",
             "roles.edited_success_message":"تم تعديل الدور بنجاح",
             "roles.role_name": "اسم الدور",
             "status_key": "الحالة",
@@ -220,7 +221,24 @@
             "delegate_period": "فترة التفويض",
             "delegate": "تفويض",
             "not_specified": "غير محدد المدة",
-            "edit_user_delegation": "تعديل تفويض المستخدم"
+            "edit_user_delegation": "تعديل تفويض المستخدم",
+            "access_requests": {
+                "access_requests": "طلبات الوصول",
+                "accept": "قبول",
+                "reject": "رفض",
+                "reason": "السبب",
+                "roles": "الأدوار",
+                "update_success": "تم تحديث طلب الوصول بنجاح",
+                "pending": "قيد الانتظار",
+                "rejected": "مرفوض",
+                "accepted": "مقبول",
+                "accept_admin_access_request": "قبول طلب الوصول الإداري",
+                "reject_admin_access_request": "رفض طلب الوصول الإداري",
+                "admin_access_request_accepted_confirm_msg": "هل أنت متأكد أنك تريد قبول هذا الطلب الإداري؟",
+                "admin_access_request_rejected_confirm_msg": "هل أنت متأكد أنك تريد رفض هذا الطلب الإداري؟",
+                "admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
+                "admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
+            }
         },
         "dropdown_values": {
             "coordinator_name" :"اسم المُنسّق",
@@ -681,6 +699,7 @@
             "jobPost_approve": "الموافقة على إعلان وظيفة",
             "jobPost_re-open": "إعادة فتح إعلان الوظيفة",
             "jobPost_copy": "نسخ إعلان الوظيفة",
+            "jobPost_update_checklist_approvers":"تحديث المُعتمدين في مرحلة التهيئة",
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
             "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",
@@ -977,8 +996,10 @@
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
             "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
-            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح"
-
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح",
+            "adminAccessRequest": "طلب الوصول الإداري",
+            "adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
+            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري"
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1429,7 +1450,17 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
-            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل"
+            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
+            "email_timing": "توقيت البريد الإلكتروني",
+            "date_time": "التاريخ والوقت",
+            "before": "قبل",
+            "after": "بعد",
+            "joining_date_time": "تاريخ و وقت الانضمام",
+             "email_trigger_based_on": "اختيار النقطة المرجعية",
+             "num_of_days": "عدد الأيام",
+             "num_of_hours": "عدد الساعات",
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

@@ -10,6 +10,7 @@ import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { EmailTemplatePreviewComponent } from './email-template-preview/email-template-preview.component';
 import { SmsEditorFormComponent } from './templates-container/sms-editor-form/sms-editor-form.component';
+import { DateTimeCounterModalComponent } from './templates-container/date-time-counter-modal/date-time-counter-modal.component';
 
 @NgModule({
 	declarations: [
@@ -18,6 +19,7 @@ import { SmsEditorFormComponent } from './templates-container/sms-editor-form/sm
 		EditorFormComponent,
 		EmailTemplatePreviewComponent,
 		SmsEditorFormComponent,
+		DateTimeCounterModalComponent,
 	],
 	imports: [
 		CommonModule,
