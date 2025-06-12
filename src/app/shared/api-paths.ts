@@ -984,6 +984,13 @@ export const apiPaths = {
 	currency: {
 		getAll: `${environment.apiPath}/currency`,
 	},
+	currencyExchange: {
+		getAll: `${environment.apiPath}/currency-exchange`,
+		create: `${environment.apiPath}/currency-exchange`,
+		update: `${environment.apiPath}/currency-exchange/{id}`,
+		getOne: `${environment.apiPath}/currency-exchange/{id}`,
+		delete: `${environment.apiPath}/currency-exchange/{id}`,
+	},
 	lookups: {
 		getByName: `${environment.apiPath}/lookups`,
 	},

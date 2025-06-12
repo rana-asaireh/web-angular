@@ -1009,6 +1009,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'currency-rates',
+				title: 'technical_settings.currency_exchange.title',
+				id: '22',
+				icon: 'ri-exchange-line',
+				children: [],
+				link: '/system-admin/currency-rates',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',
