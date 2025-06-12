@@ -138,13 +138,13 @@
 							[inputData]="uploadFromRecruiter"
 							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="![REFERENCE_CHECK].includes(selectedInputType)"
+							*ngIf="selectedInputType !== REFERENCE_CHECK"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							[inputData]="uploadFromHiringManager"
 							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="![REFERENCE_CHECK].includes(selectedInputType)"
+							*ngIf="selectedInputType !== REFERENCE_CHECK"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							[inputData]="uploadFromAgency"
