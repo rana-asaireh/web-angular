@@ -4,7 +4,7 @@
         "weight": "Weight (%) ",
         "inviews_type" : "Select Target Profile Type",
         "inactive_error" : "Inviews Account is Deactivated",
-        "your_account_is" : "Inviews Account is ",
+        "your_account_is" : "The subscription of the Inviews account is ",
         "and" : " and ",
         "expired" : "Expired",
         "re_invite_header" :"Re-invite Confirmation",
