@@ -19,7 +19,7 @@ export class SearchInputComponent implements OnInit, OnChanges {
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
 	@Input() value = '';
-	@Input() searchInputTooltip = '';
+	@Input() showSearchHint = false;
 	@Input() searchInputFormGroup = new FormGroup({ term: new FormControl('') });
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();

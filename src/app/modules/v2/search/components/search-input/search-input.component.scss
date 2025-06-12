@@ -10,7 +10,6 @@
 	}
 }
 
-// Add right padding to prevent text from overlapping the icon
 :host ::ng-deep .search-input.has-icon {
 	.form-control {
 		padding-inline-end: 45px;
