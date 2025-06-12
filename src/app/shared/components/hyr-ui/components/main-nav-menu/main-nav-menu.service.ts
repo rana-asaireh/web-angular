@@ -376,6 +376,13 @@ export class MainNavMenuService {
 						}),
 					},
 					{
+						title: 'settings.admin.access_requests.access_requests',
+						link: '/admin/access-requests',
+						hasPermission:
+							websiteSettings.sso_enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST),
+					},
+					{
 						title: 'settings.hiring_program.hiring_programs',
 						link: '/admin/hiring-program',
 						hasPermission:

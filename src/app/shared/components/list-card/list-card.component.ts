@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ContentChild, TemplateRef } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 @Component({
 	selector: 'hyr-list-card',
@@ -6,6 +6,7 @@ import { apiPaths } from '@shared/api-paths';
 	styleUrls: ['./list-card.component.scss'],
 })
 export class ListCardComponent implements OnInit {
+	@ContentChild('actionsTemplate') actionsTemplateRef!: TemplateRef<any>;
 	@Input() id?: any = null;
 	@Input() label: any = null;
 	@Input() canDelete = true;
