@@ -668,6 +668,7 @@
         "jobPost_approve": "Job Post - Approve",
         "jobPost_re-open":"Job Post - Re-Open",
         "jobPost_copy":"Job Post - Copy",
+        "jobPost_update_checklist_approvers":"Job Post - Update Approvers on Onboarding Stage",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
