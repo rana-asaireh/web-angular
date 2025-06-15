@@ -2,6 +2,7 @@
     "talent_acquisition": {
         "approver":"Approver {{index}}",
         "education_information" : "Education Information",
+        "submission_date" : "Submission Date",
         "schedule_interview" : "Schedule Interview",
         "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
@@ -856,7 +857,7 @@
         "share_item_with_in_charge": "Share item with in charge users",
         "select_in_charge_users": "Select in charge users",
         "reference_check_candidate_name_at_job_title": "Reference check {{candidateName}} at {{jobTitle}}",
-        "please_provide_your_feedback_below": "Please provide your feedback below",
+        "please_fill_out_the_following_form": "Please fill out the following form",
         "reference_feedback": "Reference Feedback",
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
