@@ -7,6 +7,7 @@ import { Evaluation } from './evaluation.model';
 import { buttonType } from './button.model';
 import { ExtraFieldValue } from './extra-field.model';
 import { JobPostGETModel } from './job-post.model';
+import { Pagination } from './pagination.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -72,8 +73,15 @@ export interface By {
 export interface Interviewer {
 	evaluation_form?: EvaluationFormGetModel;
 	interviewer: Admin;
+	interviewer_group: InterviewerGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
+}
+
+export interface InterviewerGroup {
+	admins: Admin[];
+	name: string;
+	_id: string;
 }
 
 export interface InterviewApprover {
@@ -156,11 +164,17 @@ export interface InterviewerPayload {
 	interviewer_group?: {
 		name: string;
 		admins: string[];
+		_id?: string;
 	};
 }
 export type InterviewerSuggestedDate = { date: Date; timezone: string };
 type interviewerSuggestedDatesItem = {
 	interviewer: Admin;
+	interviewer_group?: {
+		name: string;
+		admins: Admin[];
+		_id: string;
+	};
 	status: number;
 	suggested_dates: InterviewerSuggestedDate[];
 	listener: boolean;
@@ -175,4 +189,12 @@ export interface interviewTimeSlot {
 	time: string;
 	jobseeker?: string;
 	application?: string;
+}
+
+export interface InterviewersList extends Pagination {
+	docs: Interviewers[];
+}
+
+export interface Interviewers extends Admin {
+	admins?: Admin[];
 }

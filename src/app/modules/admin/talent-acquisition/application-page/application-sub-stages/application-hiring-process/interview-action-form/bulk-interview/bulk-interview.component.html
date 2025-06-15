@@ -248,6 +248,12 @@
 							<div class="d-flex flex-column bg-gray-600 p-2 rounded-lg">
 								<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
 								<hyr-dynamic-input-painter
+									class="mb-2"
+									[inputData]="interviewerGroupFormInputs[i]"
+									[formGroup]="evaluationFromGroup"
+									[disabled]="!editableMode"
+								></hyr-dynamic-input-painter>
+								<hyr-dynamic-input-painter
 									[inputData]="interviewListenersFormInputs[i]"
 									[formGroup]="evaluationFromGroup"
 									(checkboxUpdated)="interviewListenerChanged($event, i)"

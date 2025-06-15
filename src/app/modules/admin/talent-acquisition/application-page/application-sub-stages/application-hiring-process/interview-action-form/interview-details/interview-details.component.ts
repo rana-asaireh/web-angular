@@ -82,7 +82,7 @@ export class InterviewDetailsComponent implements OnChanges, OnInit {
 			}
 			this.interviewers = this.interview.interviewers
 				.map(interview => {
-					return this.fullNamePipe.transform(interview.interviewer);
+					return interview?.interviewer_group?.name || this.fullNamePipe.transform(interview.interviewer);
 				})
 				.filter(name => name.trim() !== '');
 			this.loadAdditionalInfo();

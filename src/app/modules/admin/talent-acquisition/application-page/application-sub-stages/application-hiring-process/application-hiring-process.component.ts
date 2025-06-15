@@ -84,6 +84,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
+	selectedInterviewersObject: any[] = [];
 	nextStage: Stage | null = null;
 	previousStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
@@ -875,6 +876,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				interviewAdditionalInputs: this.interviewAdditionalInputs,
 				selectedDates: this.selectedDates,
 				formValue,
+				selectedInterviewersObject: this.selectedInterviewersObject,
 			})
 			.subscribe(
 				() => {

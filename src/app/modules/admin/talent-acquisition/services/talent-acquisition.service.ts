@@ -35,6 +35,7 @@ import { Comment } from '@shared/models/team-feeds.model';
 import {
 	InterviewGETModel,
 	InterviewGETModelPaginated,
+	Interviewer,
 	InterviewerPayload,
 	InterviewerSuggestedDate,
 	interviewerSuggestedDatesList,
@@ -544,16 +545,18 @@ export class TalentAcquisitionService {
 		interviewAdditionalInputs,
 		selectedDates,
 		formValue,
+		selectedInterviewersObject,
 	}: {
 		job_application: string;
 		interviewAdditionalInputs: DynamicInput[];
 		selectedDates: SelectedDates;
 		formValue: any;
+		selectedInterviewersObject?: any[];
 	}): Observable<Applicants> {
 		const payload = {
 			job_application,
 			type: formValue.interviewTimeType,
-			interviewers: this.getInterviewersPayload(formValue),
+			interviewers: this.getInterviewersPayload({ ...formValue, selectedInterviewersObject }),
 			approvers: formValue.approvers,
 			slots: getInterviewPayloadSlots(formValue, selectedDates),
 			additional_information: this.extraFieldsService.formatPayloadToApi(
@@ -571,8 +574,21 @@ export class TalentAcquisitionService {
 	getInterviewersPayload(formValue: any): { evaluation_form: string; interviewer: string; listener: boolean }[] {
 		return (
 			formValue?.interviewers?.map((interviewer: string) => {
+				const interviewerGroupValue = formValue?.evaluationForms?.[`group${interviewer}`];
+				const interviewerObject = interviewerGroupValue
+					? {
+							interviewer_group: {
+								admins: interviewerGroupValue,
+								_id: interviewer,
+								name: formValue?.selectedInterviewersObject?.find(
+									(selectedInterviewerObject: Interviewer) =>
+										selectedInterviewerObject?.interviewer_group?._id === interviewer,
+								)?.interviewer_group?.name,
+							},
+					  }
+					: { interviewer };
 				return {
-					interviewer,
+					...interviewerObject,
 					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
 					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				};

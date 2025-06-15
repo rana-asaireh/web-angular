@@ -185,9 +185,9 @@ export class InterviewItemComponent implements OnInit {
 	}
 	formatInterviewerStr(): void {
 		const interviewrs: string[] = [];
-		this.interview.interviewers.forEach(({ interviewer, refill_reasons_history }) => {
+		this.interview.interviewers.forEach(({ interviewer, refill_reasons_history, interviewer_group }) => {
 			if (interviewer) {
-				interviewrs.push(this.fullNamePipe.transform(interviewer));
+				interviewrs.push(interviewer_group?.name || this.fullNamePipe.transform(interviewer));
 				if (interviewer._id === this.currentUserService.getUserData().user._id) {
 					this.refillReason = refill_reasons_history?.[0]?.reason || '';
 				}
@@ -326,8 +326,10 @@ export class InterviewItemComponent implements OnInit {
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.interview.interviewers.some(interviewer => {
+				const currentUserId = this.currentUserService.getUserData().user._id;
 				return (
-					interviewer.interviewer?._id === this.currentUserService.getUserData().user._id &&
+					(interviewer.interviewer?._id === currentUserId ||
+						interviewer?.interviewer_group?.admins?.some(user => user._id === currentUserId)) &&
 					!interviewer?.listener
 				);
 			});
@@ -374,60 +376,53 @@ export class InterviewItemComponent implements OnInit {
 			if (this.currentEvaluation && !this.currentEvaluation.submitted) {
 				this.viewEvaluationForm(this.evaluationForm);
 			} else {
-				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
-					// If not super admin find the corresponded form
-					const interviewer = this.interview.interviewers.find(
-						interviewerObject =>
-							interviewerObject.interviewer._id === this.currentUserService.getUserData().user._id,
-					);
-					if (interviewer?.evaluation_form) {
-						this.loadEvaluationFormDetails(interviewer.evaluation_form._id);
+				console.log('here');
+				const availableEvaluationForms: { [key: string]: Option } = {};
+				const currentUserId = this.currentUserService.getUserData().user._id;
+				this.interview.interviewers.forEach((interviewer: Interviewer) => {
+					// In case if the interviewer is listener
+					if (
+						interviewer.evaluation_form &&
+						(this.isSiteEmployer ||
+							this.isSuperAdmin ||
+							interviewer?.interviewer?._id === currentUserId ||
+							interviewer?.interviewer_group?.admins?.some(user => user._id === currentUserId))
+					) {
+						availableEvaluationForms[interviewer.evaluation_form._id] = {
+							_id: interviewer.evaluation_form._id,
+							option: interviewer.evaluation_form.name,
+						};
 					}
+				});
+				// If super admin show list of available forms. Note : the First evaluation form is for non listener interviewer
+				const firstEvaluationForm = this.interview.interviewers?.find(interviewer => !interviewer?.listener);
+				if (Object.keys(availableEvaluationForms).length === 1 && firstEvaluationForm?.evaluation_form) {
+					this.loadEvaluationFormDetails(firstEvaluationForm.evaluation_form._id);
 				} else {
-					const availableEvaluationForms: { [key: string]: Option } = {};
-					this.interview.interviewers.forEach((interviewer: Interviewer) => {
-						// In case if the interviewer is listener
-						if (interviewer.evaluation_form) {
-							availableEvaluationForms[interviewer.evaluation_form._id] = {
-								_id: interviewer.evaluation_form._id,
-								option: interviewer.evaluation_form.name,
-							};
-						}
-					});
-					// If super admin show list of available forms. Note : the First evaluation form is for non listener interviewer
-					const firstEvaluationForm = this.interview.interviewers?.find(
-						interviewer => !interviewer?.listener,
-					);
-					if (Object.keys(availableEvaluationForms).length === 1 && firstEvaluationForm?.evaluation_form) {
-						this.loadEvaluationFormDetails(firstEvaluationForm.evaluation_form._id);
-					} else {
-						const modal = this.modalService.open(ModalComponent, { centered: true });
-						modal.componentInstance.header = this.translateService.instant(
-							'interview.select_evaluation_form',
-						);
-						modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
-							'interview.multipe_forms_found_please_select',
-						)}</h5>`;
-						modal.componentInstance.type = MODAL_TYPES.FORM;
-						modal.componentInstance.confirmationType = 'submit';
+					const modal = this.modalService.open(ModalComponent, { centered: true });
+					modal.componentInstance.header = this.translateService.instant('interview.select_evaluation_form');
+					modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
+						'interview.multipe_forms_found_please_select',
+					)}</h5>`;
+					modal.componentInstance.type = MODAL_TYPES.FORM;
+					modal.componentInstance.confirmationType = 'submit';
 
-						modal.componentInstance.inputs = [
-							{
-								key: 'evaluationFormId',
-								label: 'talent_acquisition.evaluation_form',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								options: Object.values(availableEvaluationForms),
-								validations: {
-									exists: true,
-								},
+					modal.componentInstance.inputs = [
+						{
+							key: 'evaluationFormId',
+							label: 'talent_acquisition.evaluation_form',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							options: Object.values(availableEvaluationForms),
+							validations: {
+								exists: true,
 							},
-						];
-						modal.result
-							.then((result: { evaluationFormId: string }) => {
-								this.loadEvaluationFormDetails(result.evaluationFormId);
-							})
-							.catch(() => {});
-					}
+						},
+					];
+					modal.result
+						.then((result: { evaluationFormId: string }) => {
+							this.loadEvaluationFormDetails(result.evaluationFormId);
+						})
+						.catch(() => {});
 				}
 			}
 		} else {
@@ -524,11 +519,14 @@ export class InterviewItemComponent implements OnInit {
 	checkPermissions(): void {
 		this.hasPermission =
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
-				!!this.interview.interviewers.find(
-					interviewer =>
-						interviewer?.interviewer?._id === this.currentUserService.getUserData().user?._id &&
-						!interviewer.listener,
-				)) ||
+				!!this.interview.interviewers.find(interviewer => {
+					const currentUserId = this.currentUserService.getUserData().user?._id;
+					return (
+						(interviewer?.interviewer?._id === currentUserId ||
+							interviewer?.interviewer_group?.admins?.find(user => user._id === currentUserId)) &&
+						!interviewer.listener
+					);
+				})) ||
 			this.isSuperAdmin ||
 			this.isSiteEmployer;
 		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);

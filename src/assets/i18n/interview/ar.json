@@ -1,5 +1,6 @@
 {
     "interview": {
+        "group" : "مجموعة",
         "select_evaluation_form": "اختر اختبار التقييم",
         "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",
         "no_interviewers_selected": "لا يوجد مقابلين مختارين",
