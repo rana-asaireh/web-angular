@@ -401,7 +401,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.timezones = timezones;
 			this.interviewersSuggestedDatesList = interviewersSuggestedDatesList;
 			this.assignSelectedInterviewersObject({ data: interviewersSuggestedDatesList });
-			this.selectedInterviewersObject = interviewersSuggestedDatesList;
 			this.prepareInterViewForm();
 			if (this.websiteSettings.enable_interviewer_suggested_dates) {
 				this.prepareInterviewers();
@@ -467,7 +466,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				canClearAll: false,
 				currentOption: (this.interviewersSuggestedDatesList as ExtendedInterviewerSuggestedDatesItem[]).map(
 					item => {
-						return this.formatInterviewerOption({ interviewer: item });
+						return this.talentAcquisitionService.formatInterviewerOption({ interviewer: item });
 					},
 				),
 			},
@@ -476,7 +475,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			},
 			options:
 				this.adminsList?.docs?.map(admin => {
-					return this.formatInterviewerOption({ interviewer: admin });
+					return this.talentAcquisitionService.formatInterviewerOption({ interviewer: admin });
 				}) || [],
 		});
 		this.interviewChannel = new Radio({
@@ -708,7 +707,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				'';
 			const labelName =
 				interviewerSuggestedDatesItem?.interviewer?.full_name ||
-				this.getInterviewerLabel({ interviewer: interviewerSuggestedDatesItem }) ||
+				this.talentAcquisitionService.getInterviewerLabel({ interviewer: interviewerSuggestedDatesItem }) ||
 				'';
 			selectedInterviewersIds.push(interviewerId);
 			interviewersLabels.push(labelName);
@@ -726,7 +725,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				}),
 			);
 			interviewerGroupFormInputs.push(
-				this.generateInterviewersGroupinput({
+				this.talentAcquisitionService.generateInterviewersGroupinput({
 					interviewerObject: interviewerSuggestedDatesItem,
 				}),
 			);
@@ -976,7 +975,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.adminsList = data;
 			this.interviewersDropdown.options = data.docs.map((interviewer: Admin) =>
-				this.formatInterviewerOption({ interviewer }),
+				this.talentAcquisitionService.formatInterviewerOption({ interviewer }),
 			);
 		});
 	}
@@ -1038,32 +1037,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			value,
 		};
 	}
-	generateInterviewersGroupinput({ interviewerObject }: { interviewerObject: any }): DynamicInput | undefined {
-		if (!interviewerObject?.interviewer_group && !interviewerObject?.admins) {
-			return undefined;
-		}
-
-		const interviewerId = interviewerObject?.interviewer_group?._id || interviewerObject?._id;
-		return {
-			key: `group${interviewerId}`,
-			label: '',
-			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-			config: {
-				hideTopLabel: true,
-				classes: 'w-100',
-				removeControllerOnDestroy: true,
-			},
-			options: (interviewerObject?.interviewer_group?.admins || interviewerObject.admins).map(
-				(interviewer: Admin) => {
-					return {
-						_id: interviewer._id,
-						option: interviewer._id,
-						label: interviewer.full_name,
-					};
-				},
-			),
-		};
-	}
 
 	interviewersDropdownChanged(): void {
 		const oldSelectedInterviewers = this.evaluationFormInputs.map(input => input.key.replace('evaluationForm', ''));
@@ -1075,7 +1048,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.evaluationFormInputs.push(this.generateEvaluationFormInput({ interviewerId }));
 			this.interviewListenersFormInputs.push(this.generateInterviewListenerinput({ interviewerId }));
 			this.selectedInterviewersObject.push(interviewerObject);
-			this.interviewerGroupFormInputs.push(this.generateInterviewersGroupinput({ interviewerObject }));
+			this.interviewerGroupFormInputs.push(
+				this.talentAcquisitionService.generateInterviewersGroupinput({ interviewerObject }),
+			);
 		});
 
 		removedInterviewers.forEach(interviewerId => {
@@ -1136,24 +1111,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				interviewer => interviewer.interviewer_group?._id === interviewerId,
 			)?.interviewer_group || this.adminsList.docs?.find(interviewer => interviewer._id === interviewerId)
 		);
-	}
-
-	formatInterviewerOption({ interviewer }: { interviewer: any }): any {
-		return {
-			id: 0,
-			key: interviewer?.interviewer_group?._id || interviewer?.interviewer?._id || interviewer?._id,
-			value: this.getInterviewerLabel({ interviewer }),
-			details: interviewer,
-		};
-	}
-
-	getInterviewerLabel({ interviewer }: { interviewer: any }): string {
-		if (interviewer?.interviewer_group || interviewer?.type === 'admin_group') {
-			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
-			return `${groupName} (${this.translateService.instant('interview.group')})`;
-		}
-
-		return interviewer?.name || interviewer.interviewer?.full_name;
 	}
 
 	saveSelectedInterviewersDataOnCahnge(): void {

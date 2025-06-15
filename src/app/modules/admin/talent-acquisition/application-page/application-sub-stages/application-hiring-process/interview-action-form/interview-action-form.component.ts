@@ -18,6 +18,8 @@ import { Timezone } from '@shared/models/timezones.model';
 import {
 	InterviewActionFormDetails,
 	Interviewer,
+	InterviewersList,
+	Interviewers,
 	InterviewGETModel,
 	SuggestedDate,
 } from '@shared/models/interview.model';
@@ -54,6 +56,7 @@ import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewService } from '../../../../services/interview.service';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-interview-action-form',
@@ -84,7 +87,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
-	adminsList!: AdminsList;
+	adminsList!: InterviewersList;
 	evaluationFormsList!: EvaluationForms;
 	interviewersDropdown!: Dropdown;
 	interviewChannel!: InputBase<string | boolean>;
@@ -160,6 +163,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewListenersFormInputs: DynamicInput[] = [];
+	interviewerGroupFormInputs: (DynamicInput | undefined)[] = [];
+	selectedInterviewersObject: any[] = [];
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
@@ -197,6 +202,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private interviewService: InterviewService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -441,11 +447,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 			},
-			options: (this.approvers.options ?? []).map((opt, idx) => ({
-				id: idx,
-				key: opt._id,
-				value: opt.option,
-			})),
+			options: this.adminsList.docs.map(data =>
+				this.talentAcquisitionService.formatInterviewerOption({ interviewer: data }),
+			),
 		});
 		this.interviewChannel = new Radio({
 			key: 'interviewChannel',
@@ -871,7 +875,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	interviewersDropdownSearched(event: any): void {
 		this.loadInterviewers(event.data.term).subscribe(data => {
-			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+			this.adminsList = data;
+			this.interviewersDropdown.options = data.docs.map((adminList: Interviewers) =>
+				this.talentAcquisitionService.formatInterviewerOption({ interviewer: adminList }),
+			);
 		});
 	}
 
@@ -910,8 +917,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
 		const addedInterviewers = currentInterviewers.filter(id => !oldSelectedInterviewers.includes(id));
 		const removedInterviewers = oldSelectedInterviewers.filter(id => !currentInterviewers.includes(id));
-
 		addedInterviewers.forEach(interviewerId => {
+			const interviewerObject = this.adminsList.docs?.find(interviewer => interviewer._id === interviewerId);
 			this.evaluationFormInputs.push({
 				...evaluationFormInput,
 				key: `evaluationForm${interviewerId}`,
@@ -922,18 +929,28 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				key: `listener${interviewerId}`,
 				label: 'talent_acquisition.is_listener',
 			});
+			this.interviewerGroupFormInputs.push(
+				this.talentAcquisitionService.generateInterviewersGroupinput({
+					interviewerObject,
+				}),
+			);
+			this.selectedInterviewersObject.push(interviewerObject);
 		});
 
 		removedInterviewers.forEach(interviewerId => {
 			const inputKey = `evaluationForm${interviewerId}`;
 			const listenerInputKey = `listener${interviewerId}`;
+			const interviewersGroupKey = `group${interviewerId}`;
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
+				this.selectedInterviewersObject.splice(evaluationFormInputIndex, 1);
+				this.interviewerGroupFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewListenersFormInputs.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
 				this.evaluationFormsFormGroup.removeControl(listenerInputKey);
+				this.evaluationFormsFormGroup.removeControl(interviewersGroupKey);
 			}
 		});
 		addedInterviewers.forEach(interviewerId => {
@@ -1012,10 +1029,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			return;
 		}
 		const formValue = objectDeepCopy(this.interviewForm.value);
-		const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
+		const interviewers: { interviewer?: string; evaluation_form: string; listener: boolean }[] = [];
 		formValue.interviewers.forEach((interviewer: string) => {
+			const interviewerGroupValue = formValue?.evaluationForms?.[`group${interviewer}`];
+			console.log(this.selectedInterviewersObject);
+			const interviewerObject = interviewerGroupValue
+				? {
+						interviewer_group: {
+							admins: interviewerGroupValue,
+							_id: interviewer,
+							name: this.talentAcquisitionService.getInterviewGroupName({
+								interviewerId: interviewer,
+								selectedInterviewersObject: this.selectedInterviewersObject,
+							}),
+						},
+				  }
+				: { interviewer };
 			interviewers.push({
-				interviewer,
+				...interviewerObject,
 				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
 				listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 			});

@@ -35,7 +35,6 @@ import { Comment } from '@shared/models/team-feeds.model';
 import {
 	InterviewGETModel,
 	InterviewGETModelPaginated,
-	Interviewer,
 	InterviewerPayload,
 	InterviewerSuggestedDate,
 	interviewerSuggestedDatesList,
@@ -51,7 +50,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
-import { ExportableFieldsType } from '@shared/models/job-post.model';
+import { Admin, ExportableFieldsType } from '@shared/models/job-post.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
@@ -580,10 +579,10 @@ export class TalentAcquisitionService {
 							interviewer_group: {
 								admins: interviewerGroupValue,
 								_id: interviewer,
-								name: formValue?.selectedInterviewersObject?.find(
-									(selectedInterviewerObject: Interviewer) =>
-										selectedInterviewerObject?.interviewer_group?._id === interviewer,
-								)?.interviewer_group?.name,
+								name: this.getInterviewGroupName({
+									interviewerId: interviewer,
+									selectedInterviewersObject: formValue?.selectedInterviewersObject,
+								}),
 							},
 					  }
 					: { interviewer };
@@ -594,6 +593,20 @@ export class TalentAcquisitionService {
 				};
 			}) || []
 		);
+	}
+
+	getInterviewGroupName({
+		interviewerId,
+		selectedInterviewersObject,
+	}: {
+		interviewerId: string;
+		selectedInterviewersObject: any[];
+	}): string {
+		const interview = selectedInterviewersObject?.find(
+			(selectedInterviewerObject: any) =>
+				(selectedInterviewerObject?.interviewer_group?._id || selectedInterviewerObject?._id) === interviewerId,
+		);
+		return interview?.interviewer_group?.name || interview?.name;
 	}
 
 	getApplicantProfile(id: string): Observable<Profile> {
@@ -1220,5 +1233,50 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
 			{ reference_email, reference_feedback, checklist_id },
 		);
+	}
+
+	formatInterviewerOption({ interviewer }: { interviewer: any }): any {
+		return {
+			id: 0,
+			key: interviewer?.interviewer_group?._id || interviewer?.interviewer?._id || interviewer?._id,
+			value: this.getInterviewerLabel({ interviewer }),
+			details: interviewer,
+		};
+	}
+
+	getInterviewerLabel({ interviewer }: { interviewer: any }): string {
+		if (interviewer?.interviewer_group || interviewer?.type === 'admin_group') {
+			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
+			return `${groupName} (${this.translateService.instant('interview.group')})`;
+		}
+
+		return interviewer?.name || interviewer.interviewer?.full_name;
+	}
+
+	generateInterviewersGroupinput({ interviewerObject }: { interviewerObject: any }): DynamicInput | undefined {
+		if (!interviewerObject?.interviewer_group && !interviewerObject?.admins) {
+			return undefined;
+		}
+
+		const interviewerId = interviewerObject?.interviewer_group?._id || interviewerObject?._id;
+		return {
+			key: `group${interviewerId}`,
+			label: '',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				classes: 'w-100',
+				removeControllerOnDestroy: true,
+			},
+			options: (interviewerObject?.interviewer_group?.admins || interviewerObject.admins).map(
+				(interviewer: Admin) => {
+					return {
+						_id: interviewer._id,
+						option: interviewer._id,
+						label: interviewer.full_name,
+					};
+				},
+			),
+		};
 	}
 }
