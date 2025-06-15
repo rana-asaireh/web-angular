@@ -39,6 +39,7 @@
 			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
 			[isWithCancelSelectedItemConfirmation]="input?.config?.isWithCancelSelectedItemConfirmation"
 			[cancelConfirmationMessage]="input?.config?.cancelConfirmationMessage"
+			[appendTo]="input?.config?.appendToCustomParent ? 'relativeDropDown' : ''"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">

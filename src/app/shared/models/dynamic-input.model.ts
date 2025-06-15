@@ -93,6 +93,7 @@ export interface DynamicInputConfigs {
 	accept?: string;
 	showPreviewContainer?: boolean;
 	currentOption?: {};
+	appendToCustomParent?: boolean; // this for dropdowns..
 	show_filter_as?: string;
 	min?: number;
 	max?: number;
