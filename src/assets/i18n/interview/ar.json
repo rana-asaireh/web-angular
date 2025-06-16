@@ -1,5 +1,6 @@
 {
     "interview": {
+        "are_you_sure_you_want_to_remove":"هل أنت متأكد أنك تريد إزالة هذا المقابل من قائمتك؟",
         "group" : "مجموعة",
         "select_evaluation_form": "اختر اختبار التقييم",
         "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",

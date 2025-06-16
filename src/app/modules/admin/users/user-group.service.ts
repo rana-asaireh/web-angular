@@ -1,5 +1,12 @@
 import { Injectable } from '@angular/core';
-import { UserGroupItem, UserGroup, UserGroupRole, CreateUserGroupPayload, User } from '@shared/models/user.model';
+import {
+	UserGroupItem,
+	UserGroup,
+	UserGroupRole,
+	CreateUserGroupPayload,
+	User,
+	UserGroupList,
+} from '@shared/models/user.model';
 import { Observable, map } from 'rxjs';
 import { RolesService } from '../roles/services/roles.service';
 import { Role } from '@shared/models/user.model';
@@ -7,7 +14,7 @@ import { UsersService } from './services/users.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { PaginatedUserGroups } from '@shared/models/user.model';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,26 +31,12 @@ export class UserGroupService {
 		return this.http.post<UserGroup>(apiPaths.admin.adminGroups.create, payload);
 	}
 
-	getUserGroups({
-		name,
-		page,
-		pageSize,
-	}: { name?: string; page?: number; pageSize?: number } = {}): Observable<PaginatedUserGroups> {
-		const params: { [param: string]: string | string[] } = {};
-		if (name) {
-			params.term = name;
-		}
-		if (page) {
-			params.page = page.toString();
-		}
-		if (pageSize) {
-			params.limit = pageSize.toString();
-		}
-		return this.http.get<PaginatedUserGroups>(apiPaths.admin.adminGroups.getAll, { params });
+	getUserGroups(params: Params = {}): Observable<UserGroupList> {
+		return this.http.get<UserGroupList>(apiPaths.admin.adminGroups.getAll, { params });
 	}
 
 	getRoles(): Observable<UserGroupRole[]> {
-		return this.rolesService.get({}).pipe(
+		return this.rolesService.get({ fixed: true }).pipe(
 			map(response =>
 				response.docs.map(
 					(role: Role): UserGroupRole => ({

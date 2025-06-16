@@ -4,6 +4,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { GrantedAdminsListGuard } from './guards/granted-admins-.guard';
 import { UsersGroupListComponent } from './users-group-list/users-group-list.component';
+import { UserGroupsListGuard } from './guards/user-groups.guard';
 const routes: Routes = [
 	{
 		path: '',
@@ -24,6 +25,7 @@ const routes: Routes = [
 	{
 		path: 'group-users',
 		component: UsersGroupListComponent,
+		canActivate: [UserGroupsListGuard],
 	},
 ];
 @NgModule({

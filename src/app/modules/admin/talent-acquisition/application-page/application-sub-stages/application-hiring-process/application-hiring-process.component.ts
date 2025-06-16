@@ -1219,8 +1219,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.activeInterview?.evaluation.filter(
 					(evaluation: Evaluation) =>
 						evaluation.submitted &&
-						this.activeInterview?.interviewers.some(
-							interviewer => interviewer.interviewer._id === evaluation.by?._id,
+						this.activeInterview?.interviewers.some(interviewer =>
+							this.talentAcquisitionService.isEvaluationFormFilled({
+								evaluatedBy: evaluation.by?._id,
+								interviewer,
+							}),
 						),
 				).length >= this.activeInterview?.interviewers?.filter(interviewer => !interviewer.listener)?.length
 			);

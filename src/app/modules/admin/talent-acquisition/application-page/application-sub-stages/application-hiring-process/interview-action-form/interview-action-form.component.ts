@@ -1032,7 +1032,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		const interviewers: { interviewer?: string; evaluation_form: string; listener: boolean }[] = [];
 		formValue.interviewers.forEach((interviewer: string) => {
 			const interviewerGroupValue = formValue?.evaluationForms?.[`group${interviewer}`];
-			console.log(this.selectedInterviewersObject);
 			const interviewerObject = interviewerGroupValue
 				? {
 						interviewer_group: {

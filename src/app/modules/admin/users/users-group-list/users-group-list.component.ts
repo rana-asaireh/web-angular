@@ -5,16 +5,16 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { UserGroup } from '@shared/models/user.model';
+import { FilterStatusOptions, UserGroup, UserGroupList } from '@shared/models/user.model';
 import { UserGroupService } from '../user-group.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Params } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { usersGroupSchema } from '@modules/v2/search/schemas/user-group-schema';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-users-group-list',
@@ -23,15 +23,18 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 })
 export class UsersGroupListComponent implements OnInit {
 	searchInputValue = '';
-	groupsSchema: FiltersSchema[] = [];
+
+	usersGroupSchema = usersGroupSchema;
 	websiteSettings!: WebsiteSettings;
 	canCreate = true;
 	canEdit = true;
 	canDelete = true;
 	noResultsFound = false;
 	isLoading = false;
-	groupsList: UserGroup[] = [];
+	groupsList!: UserGroupList;
 	totalGroups = 0;
+	selectedFilter = FilterStatusOptions.ACTIVE;
+	queryParams: Params = {};
 
 	constructor(
 		private modalService: NgbModal,
@@ -46,9 +49,10 @@ export class UsersGroupListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.getGroupsSchema();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.queryParams = this.route.snapshot.queryParams;
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+			this.selectedFilter = (params?.get('filter') as FilterStatusOptions) || FilterStatusOptions.ACTIVE;
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadGroups();
 		});
@@ -59,14 +63,13 @@ export class UsersGroupListComponent implements OnInit {
 		const params = {
 			name: this.searchInputValue || '',
 			page: this.paginationService.pagination.page,
-			pageSize: this.paginationService.pagination.pageSize,
+			status: this.selectedFilter,
+			...this.queryParams,
 		};
 		this.usersGroupService.getUserGroups(params).subscribe({
-			next: ({ docs, totalDocs, page, limit }) => {
-				this.groupsList = docs;
-				this.totalGroups = totalDocs;
-				this.noResultsFound = !docs.length;
-				this.paginationService.setPagination(page, totalDocs, limit);
+			next: data => {
+				this.groupsList = data;
+
 				this.isLoading = false;
 			},
 			error: () => {
@@ -75,14 +78,14 @@ export class UsersGroupListComponent implements OnInit {
 		});
 	}
 
-	changePage(page: number): void {
+	changePage({ page }: { page: number }): void {
 		this.paginationService.changePage(page);
 	}
 
-	openUserGroupModal({ group }: { group?: UserGroup } = {}): void {
+	openUserGroupModal({ userGroup }: { userGroup?: UserGroup } = {}): void {
 		const modalRef = this.modalService.open(UserGroupCreateModalComponent);
-		if (group) {
-			modalRef.componentInstance.group = group;
+		if (userGroup) {
+			modalRef.componentInstance.group = userGroup;
 		}
 		modalRef.result.then(
 			result => {
@@ -94,27 +97,29 @@ export class UsersGroupListComponent implements OnInit {
 		);
 	}
 
-	deleteModal({ group }: { group: UserGroup }): void {
+	onDeleteUserGroup({ userGroup }: { userGroup: UserGroup }): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.admin.users_group.delete_group_text_confirm',
-			{ group: group.name },
+			{ group: userGroup.name },
 		);
 		modal.componentInstance.header = 'settings.dropdown_values.delete';
 		modal.result
 			.then(result => {
 				if (result) {
-					this.usersGroupService.deleteUserGroup({ groupId: group._id }).subscribe({
+					this.usersGroupService.deleteUserGroup({ groupId: userGroup._id }).subscribe({
 						next: () => {
 							this.toastService.show(
-								this.translateService.instant('settings.delete_value_success', { value: group.name }),
+								this.translateService.instant('settings.delete_value_success', {
+									value: userGroup.name,
+								}),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 							this.loadGroups();
 						},
 						error: () => {
 							this.toastService.show(
-								this.translateService.instant('settings.delete_value_error', { value: group.name }),
+								this.translateService.instant('settings.delete_value_error', { value: userGroup.name }),
 								{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
@@ -127,37 +132,8 @@ export class UsersGroupListComponent implements OnInit {
 			});
 	}
 
-	getGroupsSchema(): void {
-		this.groupsSchema = [
-			{
-				key: 'groups',
-				label: 'groups',
-				filter_inputs: [
-					{
-						config: {
-							checkboxListClasses: 'flex-column filter-style-wrapper',
-							cachedOptions: [],
-							hideTopLabel: true,
-							multiple: true,
-						},
-						schemaConfig: {
-							scrollToEndEnabled: true,
-						},
-						key: 'roles',
-						label: 'role',
-						dataSource: 'userRole',
-						options: [],
-						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-						answer: [],
-					},
-				],
-			},
-		];
-	}
-
-	reset(): void {
-		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
-			this.loadGroups();
-		}
+	reset({ formGroup }: { formGroup: FormGroup }): void {
+		formGroup.reset();
+		this.filtersV2Service.resetFilters(formGroup);
 	}
 }

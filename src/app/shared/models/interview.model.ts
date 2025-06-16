@@ -76,6 +76,7 @@ export interface Interviewer {
 	interviewer_group: InterviewerGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
+	_id: string;
 }
 
 export interface InterviewerGroup {
@@ -168,7 +169,7 @@ export interface InterviewerPayload {
 	};
 }
 export type InterviewerSuggestedDate = { date: Date; timezone: string };
-type interviewerSuggestedDatesItem = {
+export type InterviewerSuggestedDatesItem = {
 	interviewer: Admin;
 	interviewer_group?: {
 		name: string;
@@ -183,7 +184,7 @@ type interviewerSuggestedDatesItem = {
 		name: string;
 	};
 };
-export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];
+export type interviewerSuggestedDatesList = InterviewerSuggestedDatesItem[];
 
 export interface interviewTimeSlot {
 	time: string;

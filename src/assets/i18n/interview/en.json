@@ -1,5 +1,6 @@
 {
     "interview": {
+        "are_you_sure_you_want_to_remove":"Are you sure you want to remove this interviewer from your selection?",
         "group" : "Group",
         "select_evaluation_form": "Select Evaluation Form",
         "multipe_forms_found_please_select": "Please select evaluation form to fill",

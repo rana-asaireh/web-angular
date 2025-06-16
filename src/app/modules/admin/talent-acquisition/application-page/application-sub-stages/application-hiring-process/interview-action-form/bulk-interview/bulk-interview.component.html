@@ -252,6 +252,12 @@
 									[inputData]="interviewerGroupFormInputs[i]"
 									[formGroup]="evaluationFromGroup"
 									[disabled]="!editableMode"
+									(checkboxUpdated)="
+										removeInterviewerFromInterviewerGroup({
+											value: $event?.event?.control?.value,
+											index: i
+										})
+									"
 								></hyr-dynamic-input-painter>
 								<hyr-dynamic-input-painter
 									[inputData]="interviewListenersFormInputs[i]"

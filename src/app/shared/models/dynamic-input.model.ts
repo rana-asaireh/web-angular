@@ -9,6 +9,7 @@ import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
+import { Params } from '@angular/router';
 
 export interface DynamicInput {
 	_id?: string;
@@ -246,6 +247,7 @@ export interface SchemaConfig {
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 	isWithTextTruncate?: boolean;
 	action?: string;
+	params?: Params;
 }
 
 export interface DateObjectFormat {

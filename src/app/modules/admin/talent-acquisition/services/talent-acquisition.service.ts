@@ -35,8 +35,10 @@ import { Comment } from '@shared/models/team-feeds.model';
 import {
 	InterviewGETModel,
 	InterviewGETModelPaginated,
+	Interviewer,
 	InterviewerPayload,
 	InterviewerSuggestedDate,
+	InterviewerSuggestedDatesItem,
 	interviewerSuggestedDatesList,
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -998,17 +1000,20 @@ export class TalentAcquisitionService {
 
 	requestSuggestedDate({
 		applicationId,
-		interviewer,
+		suggestedDatesItem,
 	}: {
 		applicationId: string;
-		interviewer: string;
+		suggestedDatesItem: InterviewerSuggestedDatesItem;
 	}): Observable<ApiResponse> {
+		const interviewers = suggestedDatesItem.interviewer_group
+			? suggestedDatesItem.interviewer_group.admins.map(({ _id }) => _id)
+			: [suggestedDatesItem.interviewer._id];
 		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
 			),
-			{ interviewer },
+			{ interviewers },
 		);
 	}
 
@@ -1249,8 +1254,8 @@ export class TalentAcquisitionService {
 			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
 			return `${groupName} (${this.translateService.instant('interview.group')})`;
 		}
-
-		return interviewer?.name || interviewer.interviewer?.full_name;
+		const { first_name, last_name, full_name } = interviewer?.interviewer || {};
+		return interviewer?.name || full_name || `${first_name} ${last_name}`;
 	}
 
 	generateInterviewersGroupinput({ interviewerObject }: { interviewerObject: any }): DynamicInput | undefined {
@@ -1262,6 +1267,9 @@ export class TalentAcquisitionService {
 		return {
 			key: `group${interviewerId}`,
 			label: '',
+			answer: (interviewerObject?.interviewer_group?.admins || interviewerObject.admins).map(
+				(interviewer: Admin) => interviewer._id,
+			),
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
 				hideTopLabel: true,
@@ -1278,5 +1286,12 @@ export class TalentAcquisitionService {
 				},
 			),
 		};
+	}
+
+	isEvaluationFormFilled({ evaluatedBy, interviewer }: { evaluatedBy: string; interviewer: Interviewer }) {
+		return (
+			interviewer?.interviewer?._id === evaluatedBy ||
+			interviewer?.interviewer_group?.admins?.some(admin => admin._id === evaluatedBy)
+		);
 	}
 }

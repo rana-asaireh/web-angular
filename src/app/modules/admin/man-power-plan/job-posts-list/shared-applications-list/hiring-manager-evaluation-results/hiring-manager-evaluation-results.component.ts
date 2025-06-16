@@ -7,6 +7,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-hiring-manager-evaluation-results',
@@ -32,6 +33,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 		public modal: NgbActiveModal,
 		public evaluationResultsService: EvaluationResultsService,
 		public translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -46,8 +48,11 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 		}
 		this.activeInterview.interviewers.forEach(interviewer => {
 			if (
-				!this.evaluationResults.find(
-					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
+				!this.evaluationResults.find(evaluationResult =>
+					this.talentAcquisitionService.isEvaluationFormFilled({
+						evaluatedBy: evaluationResult.by._id,
+						interviewer,
+					}),
 				)
 			) {
 				// add the interviewers that didn't submit any evaluation yet

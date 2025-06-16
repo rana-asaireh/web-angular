@@ -1038,6 +1038,42 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		};
 	}
 
+	removeInterviewerFromInterviewerGroup({ value, index }: { value: string[]; index: number }): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'interview.are_you_sure_you_want_to_remove',
+		);
+		const checkboxInput = this.interviewerGroupFormInputs[index] as DynamicInput;
+		modalReference.result
+			.then(() => {
+				this.interviewerGroupFormInputs[index] = {
+					...checkboxInput,
+					answer: value,
+					options: checkboxInput?.options?.filter(option => value.includes(option._id)),
+				};
+				if (!this.interviewerGroupFormInputs[index]?.options?.length) {
+					const interviewerId = checkboxInput.key.replace('group', '');
+					this.interviewForm.patchValue({
+						interviewers: this.interviewForm?.value?.interviewers?.filter(
+							(interviewer: string) => interviewer !== interviewerId,
+						),
+					});
+					this.interviewersDropdownChanged();
+					this.interviewersDropdown.options = this.interviewersDropdown.options?.filter(
+						option => option.key !== interviewerId,
+					);
+				} else {
+					this.saveSelectedInterviewersDataOnCahnge();
+				}
+			})
+			.catch(() => {
+				this.interviewerGroupFormInputs[index] = {
+					...checkboxInput,
+					answer: checkboxInput.options?.map(({ _id }) => _id),
+				};
+			});
+	}
+
 	interviewersDropdownChanged(): void {
 		const oldSelectedInterviewers = this.evaluationFormInputs.map(input => input.key.replace('evaluationForm', ''));
 		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
@@ -1085,19 +1121,22 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	generateInterviewers(): InterviewerPayload[] {
 		const interviewers: InterviewerPayload[] = [];
 		const formValue = this.interviewForm.value;
+
 		this.selectedInterviewersObject.forEach(selectedInterviewer => {
+			const interviewObject = selectedInterviewer?.interviewer_group || selectedInterviewer;
 			interviewers.push({
 				...(selectedInterviewer?.admins || selectedInterviewer?.interviewer_group
 					? {
 							interviewer_group: {
-								name: selectedInterviewer.name || '',
-								admins: (
-									selectedInterviewer.admins || selectedInterviewer?.interviewer_group?.admins
-								)?.map((admin: any) => admin._id),
+								name: interviewObject?.name || '',
+								admins:
+									formValue?.evaluationForms?.[`group${interviewObject._id}`] ||
+									selectedInterviewer.admins ||
+									selectedInterviewer?.interviewer_group?.admins,
 								_id: selectedInterviewer._id,
 							},
 					  }
-					: { interviewer: selectedInterviewer._id }),
+					: { interviewer: selectedInterviewer?.interviewer?._id || selectedInterviewer?._id }),
 				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${selectedInterviewer._id}`],
 				listener: !!formValue?.evaluationForms?.[`listener${selectedInterviewer._id}`],
 			});
@@ -1230,7 +1269,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			if (data) {
 				this.talentAcquisitionService
 					.requestSuggestedDate({
-						interviewer: this.interviewersSuggestedDatesList?.[index]?.interviewer._id,
+						suggestedDatesItem: this.interviewersSuggestedDatesList?.[index],
 						applicationId: this.applicationId,
 					})
 					.subscribe(() => {

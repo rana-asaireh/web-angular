@@ -353,6 +353,11 @@ export const ADMIN_ROLES = {
 	COMPANY_CLASSIFICATION_CREATE: 'companyClassification_create',
 	COMPANY_CLASSIFICATION_UPDATE: 'companyClassification_update',
 	COMPANY_CLASSIFICATION_DELETE: 'companyClassification_delete',
+	USER_GROUP_CREATE: 'adminGroups_create',
+	USER_GROUP_UPDATE: 'adminGroups_update',
+	USER_GROUP_DELETE: 'adminGroups_delete',
+	USER_GROUP_LIST: 'adminGroups_list',
+
 	EMPLOYERS_LIST: 'employers_list',
 	EMPLOYERS_JOBS_LIST: 'employers_jobs_list',
 	ABILITY_TO_SEARCH_JOB_SEEKERS: 'ability_to_search_job_seekers',
