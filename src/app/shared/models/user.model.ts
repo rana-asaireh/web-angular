@@ -6,6 +6,7 @@ import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
 import { Certificate } from './certificate.model';
 import { DropdownListItem } from './dropdown-list-item.model';
+import { Options } from 'intl-tel-input';
 export interface User {
 	roles: Role[];
 	driving_license: string;
@@ -87,6 +88,10 @@ interface GrantedRoles {
 	delegation_from: string;
 	delegation_to: string;
 	not_specified: boolean;
+}
+
+export interface intlTelInputOptions extends Options {
+	countryCode?: string[];
 }
 
 export interface UsersList extends PaginatedResponse {
