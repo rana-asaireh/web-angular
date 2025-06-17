@@ -24,7 +24,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
-	@Input() isSaving? = false;
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'reference_name',

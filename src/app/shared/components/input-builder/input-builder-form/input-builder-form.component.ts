@@ -55,7 +55,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
-	@Input() additionalInputOptions: { key: string; value: string; disabled?: boolean }[] = [];
+	@Input() additionalInputOptions: { key: string; value: string }[] = [];
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -933,20 +933,17 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
 		}
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
 		if ($event.id === REFERENCE_CHECK) {
 			this.maximumNumberOfReferences.value = 1;
 			this.minimumNumberOfReferences.value = 1;
-			this.formGroup.addControl(
-				this.maximumNumberOfReferences.key,
-				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
-			);
-			this.formGroup.addControl(
-				this.minimumNumberOfReferences.key,
-				this.inputsGenerator.generateFormControl(this.minimumNumberOfReferences),
-			);
+			referenceLimits.forEach(reference => {
+				this.formGroup.addControl(reference.key, this.inputsGenerator.generateFormControl(reference));
+			});
 		} else {
-			this.formGroup.removeControl(this.maximumNumberOfReferences.key);
-			this.formGroup.removeControl(this.minimumNumberOfReferences.key);
+			referenceLimits.forEach(reference => {
+				this.formGroup.removeControl(reference.key);
+			});
 		}
 
 		this.initShowFilterAsInput();
