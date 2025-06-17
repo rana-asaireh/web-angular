@@ -38,8 +38,13 @@ jobs:
         uses: google-github-actions/setup-gcloud@v1
         with:
           version: 'latest'
-
-      # Configure kubectl for GKE cluster (REPLACE WITH YOUR ACTUAL VALUES)
+          
+      # Install GKE gcloud auth plugin
+      - name: Install GKE auth plugin
+        run: |
+          gcloud components install gke-gcloud-auth-plugin
+        
+      # Configure kubectl for GKE cluster 
       - name: Configure kubectl for GKE
         run: |
           gcloud container clusters get-credentials gke-staging \
@@ -53,45 +58,11 @@ jobs:
           kubectl get nodes
           kubectl get namespaces
 
-      # Create namespace if it doesn't exist
-      - name: Ensure hyrdd namespace exists
-        run: |
-          kubectl create namespace hyrdd --dry-run=client -o yaml | kubectl apply -f -
-
-      # Restart deployment to force new image pull
-      - name: Restart web deployment
-        run: |
-          kubectl rollout restart deployment/web -n hyrdd
-          kubectl rollout status deployment/web -n hyrdd --timeout=300s
-
-      # Verify deployment
-      - name: Verify deployment
-        run: |
-          kubectl get pods -n hyrdd -l app=web
-          kubectl describe deployment web -n hyrdd
-
       # Disconnect VPN (cleanup)
       - name: Disconnect VPN
         if: always()
         run: |
           sudo pkill -f pritunl-client || true
-
-      - name: Notify slack success
-        if: success()
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: voxmedia/github-action-slack-notify-build@v1
-        with:
-          channel: eventafier
-          status: SUCCESS
-          color: good
-
-      - name: Notify slack fail
-        if: failure()
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: voxmedia/github-action-slack-notify-build@v1
-        with:
           channel: eventafier
           status: FAILED
           color: danger
