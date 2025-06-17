@@ -379,7 +379,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 		value: 1,
 	});
-
 	joningDateCheckBox?: DynamicInput;
 	joningDateTimeCheckBox?: DynamicInput;
 	addSignature?: DynamicInput;
@@ -640,7 +639,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
 			this.maximumNumberOfReferences.value = this.inputData.maximum_number_of_references;
-
 			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
 			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
 		} else {
@@ -922,7 +920,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 		if ($event.id === REFERENCE_CHECK) {
 			this.maximumNumberOfReferences.value = 1;
-
 			this.formGroup.addControl(
 				this.maximumNumberOfReferences.key,
 				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
