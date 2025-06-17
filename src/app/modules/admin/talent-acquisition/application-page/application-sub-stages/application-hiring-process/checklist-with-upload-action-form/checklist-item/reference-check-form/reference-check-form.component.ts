@@ -24,6 +24,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
+	@Input() isSaving? = false;
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'reference_name',
@@ -90,6 +91,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	};
 
 	maximumNumberOfReferences = 1;
+	minimumNumberOfReferences = 1;
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
@@ -107,7 +109,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.completedForms = [];
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
-		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
+		this.setReferenceLimits();
 	}
 	ngOnChanges(changes: SimpleChanges) {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
@@ -119,6 +121,12 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 				this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 			}
 		}
+	}
+
+	setReferenceLimits(): void {
+		const inputDefinition = this.item?.input_definition;
+		this.maximumNumberOfReferences = inputDefinition?.maximum_number_of_references ?? 1;
+		this.minimumNumberOfReferences = inputDefinition?.minimum_number_of_references ?? 1;
 	}
 
 	addReferrers({ referenceCheck }: { referenceCheck?: ReferenceCheckEasyApprovalDetails[] }): void {
@@ -177,6 +185,14 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
 		return (
 			!this.enabledChecklistItem || this.isFirstLevelInCharge || !this.lastAction || this.completedForms[index]
+		);
+	}
+	canShowDeleteIcon(): boolean {
+		return !!(
+			this.editableMode &&
+			this.enabledChecklistItem &&
+			!this.lastAction?.reference_check?.[0]?.reference_name?.length &&
+			this.referrerFormArray.value.length > this.minimumNumberOfReferences
 		);
 	}
 }

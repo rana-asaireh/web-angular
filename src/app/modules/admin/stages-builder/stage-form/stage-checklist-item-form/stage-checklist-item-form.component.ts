@@ -479,6 +479,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 
 	inChargeRequiredError = false;
+	canShowReferenceMessageLimets = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
@@ -1464,9 +1465,19 @@ export class StageChecklistItemFormComponent implements OnInit {
 		return inputsLabelWithoutDuplication.size === this.inputLevels.controls.length;
 	}
 
+	isMinGreaterThanMax(): boolean {
+		if (!this.form) {
+			return false;
+		}
+		const minimumReference = this.form.get('minimum_number_of_references')?.value;
+		const maximumReference = this.form.get('maximum_number_of_references')?.value;
+		return minimumReference > maximumReference;
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
+		this.canShowReferenceMessageLimets = this.isMinGreaterThanMax();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
 		if (
@@ -1489,7 +1500,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 		) {
 			this.form?.removeControl(this.level1Incharge.key);
 		}
-		if (this.form?.valid && !this.inChargeRequiredError && !this.canApproveError) {
+		if (
+			this.form?.valid &&
+			!this.inChargeRequiredError &&
+			!this.canApproveError &&
+			!this.canShowReferenceMessageLimets
+		) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();

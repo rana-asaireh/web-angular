@@ -60,6 +60,7 @@ export interface DynamicInput {
 	maximum_number_of_references?: number;
 	is_joining_date_time?: boolean;
 	add_signature?: boolean;
+	minimum_number_of_references?: number;
 }
 
 export interface DynamicInputConfigs {
