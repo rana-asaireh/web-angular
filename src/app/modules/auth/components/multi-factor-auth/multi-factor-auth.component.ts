@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -7,12 +7,16 @@ import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { RecaptchaService } from '../../recaptcha.service';
+import { isValidNumber, ONE_NUM_REGEX } from '@shared/constants/regex';
+import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
 	styleUrls: ['./multi-factor-auth.component.scss'],
 })
 export class MultiFactorAuthComponent implements OnInit, OnDestroy {
+	@ViewChildren('mfaInputs', { read: ElementRef }) mfaInputs!: QueryList<ElementRef>;
+	@ViewChildren('mfaConfirmInputs', { read: ElementRef }) mfaConfirmInputs!: QueryList<ElementRef>;
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
 	isMfaUpdated = false;
@@ -24,7 +28,7 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		placeholder: ' ',
 		validations: {
-			pattern: /^[0-9]{1}$/,
+			pattern: ONE_NUM_REGEX,
 			exists: true,
 			maxNumberLength: 1,
 		},
@@ -41,6 +45,11 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		private toastService: ToastService,
 		private recaptchaService: RecaptchaService,
 	) {}
+	@HostListener('document:keydown.backspace')
+	handleBackspaceKey(): void {
+		handleBackspaceFocusNavigation(this.mfaInputs.toArray());
+		handleBackspaceFocusNavigation(this.mfaConfirmInputs.toArray());
+	}
 
 	ngOnInit(): void {
 		this.recaptchaService.loadScript();
@@ -118,7 +127,7 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 
 	mfaInputUpdated($event: { event: any; input: DynamicInput }): void {
 		const key: number = $event?.event?.keyCode || $event?.event?.which;
-		if (!this.isValidNumber(String.fromCharCode(key))) {
+		if (!isValidNumber({ value: String.fromCharCode(key) })) {
 			$event.event.preventDefault();
 		}
 	}
@@ -126,13 +135,9 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 	focusNext($event: any, index: number): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
 		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
-		if (this.isValidNumber($event?.event?.control?.value) && nextInputToFocusOn) {
+		if (isValidNumber({ value: $event?.event?.control?.value }) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
-	}
-	isValidNumber(value: string): boolean {
-		const regex = new RegExp('^[0-9]{1}$');
-		return regex.test(value);
 	}
 
 	ngOnDestroy(): void {

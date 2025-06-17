@@ -7,6 +7,13 @@ import { FormGroup } from '@angular/forms';
 export class DynamicInputPainterService {
 	trimValue({ form, inputKey }: { form: FormGroup; inputKey: string }): void {
 		const formControl = form.controls?.[inputKey];
-		formControl?.setValue(formControl?.value?.trim());
+		const value = formControl?.value;
+
+		if (typeof value === 'string') {
+			const trimmed = value.trim();
+			if (trimmed !== value) {
+				formControl.setValue(trimmed);
+			}
+		}
 	}
 }

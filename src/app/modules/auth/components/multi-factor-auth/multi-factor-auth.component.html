@@ -34,6 +34,7 @@
 						[formGroup]="$any(mfaInput)"
 						(textBoxInputChanged)="focusNext($event, i)"
 						(textBoxInputKeypress)="mfaInputUpdated($event)"
+						#mfaInputs
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
@@ -49,6 +50,7 @@
 						[formGroup]="$any(mfaInput)"
 						(textBoxInputChanged)="focusNext($event, i + MFA_NUMBER_OF_INPUTS)"
 						(textBoxInputKeypress)="mfaInputUpdated($event)"
+						#mfaConfirmInputs
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
