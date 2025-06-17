@@ -114,6 +114,7 @@ export const DASHBOARD_JOB_STATUS = {
 	SOURCING: 'sourcing',
 	BALANCE: 'balance',
 	PUBLISHED_ACTIVE: 'published-active',
+	REFERRED_CANDIDATES: 'referred-candidates',
 };
 
 export const SHARED_OFFERS_ACTIONS = {
@@ -148,3 +149,5 @@ export const JOB_VISABILITY = {
 };
 
 export const JOB_POST_CONTRACT_TYPE = 'Contract';
+
+export const EMPLOYEE_REFERRAL = 'Employee Referral';

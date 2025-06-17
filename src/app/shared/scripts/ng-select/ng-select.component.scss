@@ -236,6 +236,12 @@
 		}
 	}
 
+	.ng-select-top.ng-dropdown-panel {
+		display: flex;
+		flex-direction: column-reverse;
+		margin-bottom: 0.25rem !important;
+	}
+
 	.ng-arrow-wrapper {
 		cursor: pointer;
 		position: relative;

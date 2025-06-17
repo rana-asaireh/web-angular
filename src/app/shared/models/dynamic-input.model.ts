@@ -60,6 +60,7 @@ export interface DynamicInput {
 	visible_to_internal_data_hub_view?: boolean;
 	maximum_number_of_references?: number;
 	is_joining_date_time?: boolean;
+	add_signature?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -84,6 +85,7 @@ export interface DynamicInputConfigs {
 	orderMaxLimit?: number;
 	radioListClasses?: string;
 	translationsPrefix?: string;
+	labelTranslationVariables?: { [key: string]: string | number };
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
 	with_bar?: boolean;

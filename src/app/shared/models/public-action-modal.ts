@@ -1,3 +1,4 @@
+import { AdminAccessRequestItem } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { Applicant, ApplicantDocument } from './applicant';
 import { HireOfferModel } from './hiring-offer.model';
 import { InterviewGETModel } from './interview.model';
@@ -15,6 +16,7 @@ export interface PublicAction {
 	interview_slot?: InterviewGETModel;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	admin_access_request?: AdminAccessRequestItem;
 }
 export interface Approvers {
 	apprverName: string;
