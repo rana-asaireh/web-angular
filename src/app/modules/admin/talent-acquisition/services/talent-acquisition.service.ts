@@ -1013,8 +1013,8 @@ export class TalentAcquisitionService {
 		applicationId: string;
 		suggestedDatesItem: InterviewerSuggestedDatesItem;
 	}): Observable<ApiResponse> {
-		const interviewers = suggestedDatesItem.interviewer_group
-			? suggestedDatesItem.interviewer_group.admins.map(({ _id }) => _id)
+		const interviewers = suggestedDatesItem?.interviewer_group
+			? suggestedDatesItem?.interviewer_group.admins?.map(({ _id }) => _id)
 			: [suggestedDatesItem.interviewer._id];
 		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
@@ -1303,6 +1303,7 @@ export class TalentAcquisitionService {
 				hideTopLabel: true,
 				classes: 'w-100',
 				removeControllerOnDestroy: true,
+				withSameSize: true,
 			},
 			options: (interviewerObject?.interviewer_group?.admins || interviewerObject.admins).map(
 				(interviewer: Admin) => {
@@ -1333,12 +1334,16 @@ export class TalentAcquisitionService {
 	getInterviewersNames({ interviewers }: { interviewers: Interviewer[] }): string[] {
 		const interviewersNames: string[] = [];
 		interviewers?.forEach(interviewer => {
-			if (interviewer?.interviewer_group?.admins) {
+			if (interviewer?.interviewer_group?.admins?.length) {
 				interviewersNames.push(
 					...this.getInterviewersGroupNames({ interviewerGroup: interviewer.interviewer_group }),
 				);
 			} else if (interviewer.interviewer) {
-				interviewersNames.push(this.fullNamePipe.transform(interviewer.interviewer));
+				console.log(interviewer.interviewer);
+				interviewersNames.push(
+					this.fullNamePipe.transform(interviewer.interviewer) +
+						(interviewer?.interviewer_group ? ` (${interviewer?.interviewer_group?.name})` : ''),
+				);
 			}
 		});
 		return interviewersNames;

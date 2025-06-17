@@ -7,14 +7,14 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FilterStatusOptions, UserGroup, UserGroupList } from '@shared/models/user.model';
 import { UserGroupService } from '../user-group.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, ParamMap, Params } from '@angular/router';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { usersGroupSchema } from '@modules/v2/search/schemas/user-group-schema';
 import { FormGroup } from '@angular/forms';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-users-group-list',
@@ -25,7 +25,6 @@ export class UsersGroupListComponent implements OnInit {
 	searchInputValue = '';
 
 	usersGroupSchema = usersGroupSchema;
-	websiteSettings!: WebsiteSettings;
 	canCreate = true;
 	canEdit = true;
 	canDelete = true;
@@ -41,14 +40,14 @@ export class UsersGroupListComponent implements OnInit {
 		private usersGroupService: UserGroupService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.getPermissions();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.route.snapshot.queryParams;
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
@@ -56,6 +55,12 @@ export class UsersGroupListComponent implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadGroups();
 		});
+	}
+
+	getPermissions(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_CREATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_DELETE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_UPDATE);
 	}
 
 	loadGroups(): void {

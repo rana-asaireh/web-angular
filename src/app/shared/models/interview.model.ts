@@ -168,7 +168,7 @@ export interface InterviewerPayload {
 		_id?: string;
 	};
 }
-export type InterviewerSuggestedDate = { date: Date; timezone: string };
+export type InterviewerSuggestedDate = { date: Date; timezone: string; interviewer: Interviewer };
 export type InterviewerSuggestedDatesItem = {
 	interviewer: Admin;
 	interviewer_group?: {

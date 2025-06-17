@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { InterviewerSuggestedDate } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -7,10 +7,33 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './interviewer-suggested-dates-modal.component.html',
 	styleUrls: ['./interviewer-suggested-dates-modal.component.scss'],
 })
-export class InterviewerSuggestedDatesModalComponent {
+export class InterviewerSuggestedDatesModalComponent implements OnInit {
 	@Input() suggestedDates!: InterviewerSuggestedDate[];
+	interviewersSuggestedDateMap = new Map<string, InterviewerSuggestedDate[]>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.suggested_dates',
 		isSubmitButtonShown: false,
 	};
+
+	ngOnInit(): void {
+		this.prepareInterviewersSuggestedDate();
+	}
+
+	prepareInterviewersSuggestedDate(): void {
+		this.suggestedDates.forEach(suggestedDate => {
+			const interiewerId = suggestedDate.interviewer.interviewer._id;
+			const currentMapItemValue = this.interviewersSuggestedDateMap.get(
+				suggestedDate?.interviewer?.interviewer?._id,
+			);
+			if (currentMapItemValue) {
+				currentMapItemValue.push(suggestedDate);
+			} else {
+				this.interviewersSuggestedDateMap.set(interiewerId, [suggestedDate]);
+			}
+		});
+	}
+
+	get interviewersSuggestedDateEntries() {
+		return Array.from(this.interviewersSuggestedDateMap.entries());
+	}
 }
