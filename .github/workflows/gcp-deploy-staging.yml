@@ -1,4 +1,4 @@
-name: hyrdd-gcp-staging-cd
+name: hyrdd-gcp-staging-ci-cd
 # Run this workflow every time a new PR to repository
 on:
   push:
@@ -6,8 +6,8 @@ on:
       - staging
 
 jobs:
-  hyrdd-gcp-staging-cd:
-    name: hyrdd gcp staging cd
+  hyrdd-gcp-staging-ci-cd:
+    name: hyrdd gcp staging ci/cd
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -23,6 +23,36 @@ jobs:
           token_format: 'access_token'
           workload_identity_provider: 'projects/656633335415/locations/global/workloadIdentityPools/github/providers/github'
           service_account: 'github-actions@kabi-operations.iam.gserviceaccount.com'
+
+      - name: Docker Auth
+        id: docker-auth
+        uses: 'docker/login-action@v1'
+        with:
+          username: 'oauth2accesstoken'
+          password: '${{ steps.auth.outputs.access_token }}'
+          registry: 'me-central2-docker.pkg.dev'
+          
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+        with:
+          driver-opts: |
+            image=moby/buildkit:v0.10.6
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        env:
+          GCP_REGISTRY: me-central2-docker.pkg.dev
+          GCP_REPOSITORY: kabi-staging/hyrdd/web
+          IMAGE_TAG: ${{github.sha}}
+        with:
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{env.GCP_REGISTRY}}/${{env.GCP_REPOSITORY}}:${{env.IMAGE_TAG}}
+            ${{env.GCP_REGISTRY}}/${{env.GCP_REPOSITORY}}:latest
 
       # VPN Connection Step
       - name: Connect to Pritunl VPN
@@ -51,18 +81,18 @@ jobs:
             --region=me-central2 \
             --project=kabi-staging
 
-      # Verify cluster connectivity
-      - name: Verify cluster connectivity
+      # Restart deployment to ensure new image is pulled
+      - name: Restart web deployment
         run: |
-          kubectl cluster-info
-          kubectl get nodes
-          kubectl get namespaces
+          kubectl rollout restart deployment/web -n hyrdd
+          kubectl rollout status deployment/web -n hyrdd --timeout=300s
 
-      # Disconnect VPN (cleanup)
-      - name: Disconnect VPN
-        if: always()
+      # Verify deployment
+      - name: Verify deployment
         run: |
-          sudo pkill -f pritunl-client || true
-          channel: eventafier
-          status: FAILED
-          color: danger
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n hyrdd -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n hyrdd -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n hyrdd --sort-by='.lastTimestamp' | tail -10
