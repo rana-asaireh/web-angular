@@ -888,7 +888,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="hiringStatusEmployer"
 					[formGroup]="formGroup"
-					(dropDownSearch)="getHiringStatusEmployers($event)"
+					(dropDownSearch)="fetchStatusEmployers($event, hiringStatusEmployer)"
 					(dropDownChanged)="
 						sectionsFilterApiTemplate({
 							sectionKey: 'hiringStatusEmployerParams',
@@ -967,7 +967,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="lastStageStatusEmployer"
 					[formGroup]="formGroup"
-					(dropDownSearch)="getLastStageStatusEmployers($event)"
+					(dropDownSearch)="fetchStatusEmployers($event, lastStageStatusEmployer)"
 					(dropDownChanged)="
 						sectionsFilterApiTemplate({
 							sectionKey: 'lastStageStatusEmployerParams',
