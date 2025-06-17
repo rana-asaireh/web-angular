@@ -112,23 +112,27 @@ export class UsersGroupListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.usersGroupService.deleteUserGroup({ groupId: userGroup._id }).subscribe({
-						next: () => {
-							this.toastService.show(
-								this.translateService.instant('settings.delete_value_success', {
-									value: userGroup.name,
-								}),
-								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-							);
-							this.loadGroups();
-						},
-						error: () => {
-							this.toastService.show(
-								this.translateService.instant('settings.delete_value_error', { value: userGroup.name }),
-								{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
-							);
-						},
-					});
+					this.usersGroupService
+						.deleteUserGroup({ groupId: userGroup._id, deleted: userGroup.deleted })
+						.subscribe({
+							next: () => {
+								this.toastService.show(
+									this.translateService.instant('settings.delete_value_success', {
+										value: userGroup.name,
+									}),
+									{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+								);
+								this.loadGroups();
+							},
+							error: () => {
+								this.toastService.show(
+									this.translateService.instant('settings.delete_value_error', {
+										value: userGroup.name,
+									}),
+									{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+								);
+							},
+						});
 				}
 			})
 			.catch(() => {})

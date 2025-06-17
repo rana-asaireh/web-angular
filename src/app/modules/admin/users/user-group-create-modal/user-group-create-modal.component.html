@@ -6,13 +6,18 @@
 				</hyr-dynamic-input-painter>
 			</div>
 			<div class="mb-3">
-				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="roleInput"> </hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="roleInput"
+					(dropDownChanged)="onRoleDropdownChange({ value: $event?.event?.id })"
+				>
+				</hyr-dynamic-input-painter>
 			</div>
 			<div class="mb-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="usersInput"
-					(dropDownSearch)="onUserSearch($event.term)"
+					(dropDownSearch)="onUserSearch({ term: $event?.data?.term })"
 				>
 				</hyr-dynamic-input-painter>
 			</div>

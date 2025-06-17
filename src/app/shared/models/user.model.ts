@@ -249,7 +249,7 @@ export interface UserGroup {
 	email: string;
 	phone_number: string;
 	profile_picture?: string;
-	role?: string;
+	role?: Role;
 	users?: UserGroupItem[];
 	admins?: GroupUser[];
 	created_at?: Date;
@@ -260,9 +260,9 @@ export interface UserGroupList extends Pagination {
 }
 
 export interface CreateUserGroupPayload {
-	groupName: string;
-	role: string | UserGroupRole;
-	users: UserGroupItem[];
+	name: string;
+	role: string;
+	admins: string[];
 }
 export interface GroupUser {
 	_id: string;

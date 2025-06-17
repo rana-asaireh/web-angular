@@ -23,12 +23,7 @@ export class UserGroupService {
 	constructor(private rolesService: RolesService, private usersService: UsersService, private http: HttpClient) {}
 
 	createUserGroup({ groupData }: { groupData: CreateUserGroupPayload }): Observable<UserGroup> {
-		const payload = {
-			name: groupData.groupName,
-			role: typeof groupData.role === 'string' ? groupData.role : groupData.role._id,
-			admins: (groupData.users || []).map(user => user._id),
-		};
-		return this.http.post<UserGroup>(apiPaths.admin.adminGroups.create, payload);
+		return this.http.post<UserGroup>(apiPaths.admin.adminGroups.create, groupData);
 	}
 
 	getUserGroups(params: Params = {}): Observable<UserGroupList> {
@@ -70,16 +65,13 @@ export class UserGroupService {
 			);
 	}
 
-	deleteUserGroup({ groupId }: { groupId: string }): Observable<void> {
-		return this.http.delete<void>(apiPaths.admin.adminGroups.delete.replace('{id}', groupId));
+	deleteUserGroup({ groupId, deleted }: { groupId: string; deleted: boolean }): Observable<void> {
+		return this.http.delete<void>(apiPaths.admin.adminGroups.delete.replace('{id}', groupId), {
+			params: { _restore: deleted },
+		});
 	}
 
 	updateUserGroup(groupId: string, groupData: CreateUserGroupPayload): Observable<UserGroup> {
-		const payload = {
-			name: groupData.groupName,
-			role: typeof groupData.role === 'string' ? groupData.role : groupData.role._id,
-			admins: (groupData.users || []).map(user => user._id),
-		};
-		return this.http.put<UserGroup>(apiPaths.admin.adminGroups.update.replace('{id}', groupId), payload);
+		return this.http.put<UserGroup>(apiPaths.admin.adminGroups.update.replace('{id}', groupId), groupData);
 	}
 }
