@@ -5,10 +5,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
-import { decodeHtmlEntities } from '@shared/utilities/string';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ReferCandidateModalComponent } from './refer-candidate-modal.component';
 
+import { decodeHtmlEntities } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -28,8 +28,8 @@ export class JobListItemComponent implements OnInit {
 	convertedMonthlySalaryRange = '';
 	orgStructureUnitsName = '';
 	canDisplayMonthlySalaryRange = false;
-	decodedCurrencyAbbreviation = '';
 	shouldShowReferCandidateButton = false;
+	decodedCurrencyAbbreviation = '';
 
 	constructor(
 		public translateService: TranslateService,

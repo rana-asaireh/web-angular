@@ -19,8 +19,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Router } from '@angular/router';
-import { decodeHtmlEntities } from '@shared/utilities/string';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
