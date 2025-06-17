@@ -228,6 +228,17 @@
         "end_date":"تاريخ النهاية",
         "view_attachment": "عرض المرفق",
         "enabled": "فعّال",
-        "disabled": "غير فعّال"
+        "disabled": "غير فعّال",
+        "banned_candidates":"المرشحون المحظورون",
+        "candidate_id": "معرف المرشح",
+        "ban_reason": "سبب الحظر",
+        "ban_end_date": "تاريخ انتهاء الحظر",
+        "add_banned_candidate": "إضافة مرشح محظور",
+        "edit_banned_candidate": "تعديل بيانات المرشح المحظور",
+        "delete_banned_candidate_modal_title": "حذف سجل الحظر",
+        "delete_banned_candidate_modal_body": "هل أنت متأكد من حذف هذا الحظر؟",
+        "candidate_banned_successfully": "تم حظر المرشح بنجاح",
+        "banned_candidate_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
+        "candidate_unbanned_successfully": "تم رفع الحظر عن المرشح بنجاح"
     }
 }

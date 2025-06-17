@@ -799,6 +799,12 @@ export const apiPaths = {
 			get: `${environment.apiPath}/requisitions/{type}`,
 			update: `${environment.apiPath}/requisitions/{type}`,
 		},
+		bannedCandidates: {
+			list: `${environment.apiPath}/banned-candidates`,
+			create: `${environment.apiPath}/banned-candidates`,
+			update: `${environment.apiPath}/banned-candidates/{id}`,
+			delete: `${environment.apiPath}/banned-candidates/{id}`,
+		},
 	},
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
