@@ -512,13 +512,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.disableInputTypeBasedOnConfig();
 	}
 	disableInputTypeBasedOnConfig(): void {
-		const shouldDisableConfig = this.additionalInputOptions.some(
-			option => option.key === this.inputData?.type && option.disabled,
-		);
-		if (this.inputTypes?.config && shouldDisableConfig) {
+		if (this.inputTypes?.config) {
+			const shouldDisableConfig = this.additionalInputOptions.some(
+				option => option.key === this.inputData?.type && option.disabled,
+			);
 			this.inputTypes.config = {
 				...this.inputTypes.config,
-				isDisabled: true,
+				isDisabled: shouldDisableConfig,
 			};
 		}
 	}
