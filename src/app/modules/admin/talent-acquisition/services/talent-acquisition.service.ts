@@ -36,6 +36,7 @@ import {
 	InterviewGETModel,
 	InterviewGETModelPaginated,
 	Interviewer,
+	InterviewerGroup,
 	InterviewerPayload,
 	InterviewerSuggestedDate,
 	InterviewerSuggestedDatesItem,
@@ -71,6 +72,7 @@ import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-f
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -94,6 +96,7 @@ export class TalentAcquisitionService {
 		private translateService: TranslateService,
 		private extraFieldsService: ExtraFieldsService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private fullNamePipe: FullNamePipe,
 	) {}
 
 	/**
@@ -1293,5 +1296,30 @@ export class TalentAcquisitionService {
 			interviewer?.interviewer?._id === evaluatedBy ||
 			interviewer?.interviewer_group?.admins?.some(admin => admin._id === evaluatedBy)
 		);
+	}
+
+	isUserCurrentInterviewer({ userId, interviewer }: { userId: string; interviewer: Interviewer }): boolean {
+		return (
+			interviewer?.interviewer?._id === userId ||
+			interviewer?.interviewer_group?.admins?.some(admin => admin._id === userId)
+		);
+	}
+
+	getInterviewersNames({ interviewers }: { interviewers: Interviewer[] }): string[] {
+		const interviewersNames: string[] = [];
+		interviewers?.forEach(interviewer => {
+			if (interviewer?.interviewer_group?.admins) {
+				interviewersNames.push(
+					...this.getInterviewersGroupNames({ interviewerGroup: interviewer.interviewer_group }),
+				);
+			} else if (interviewer.interviewer) {
+				interviewersNames.push(this.fullNamePipe.transform(interviewer.interviewer));
+			}
+		});
+		return interviewersNames;
+	}
+
+	getInterviewersGroupNames({ interviewerGroup }: { interviewerGroup: InterviewerGroup }): string[] {
+		return interviewerGroup.admins.map(admin => `${this.fullNamePipe.transform(admin)} (${interviewerGroup.name})`);
 	}
 }

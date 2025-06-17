@@ -15,6 +15,7 @@ import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { InterviewService } from '@modules/admin/talent-acquisition/services/interview.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-interview-details',
 	templateUrl: './interview-details.component.html',
@@ -50,6 +51,7 @@ export class InterviewDetailsComponent implements OnChanges, OnInit {
 		private extraFieldsService: ExtraFieldsService,
 		public interviewService: InterviewService,
 		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -80,11 +82,10 @@ export class InterviewDetailsComponent implements OnChanges, OnInit {
 				const { basic_details, translations } = this.interview?.job_application?.job_post || {};
 				this.jobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
 			}
-			this.interviewers = this.interview.interviewers
-				.map(interview => {
-					return interview?.interviewer_group?.name || this.fullNamePipe.transform(interview.interviewer);
-				})
-				.filter(name => name.trim() !== '');
+			this.interviewers = this.talentAcquisitionService.getInterviewersNames({
+				interviewers: this.interview.interviewers,
+			});
+
 			this.loadAdditionalInfo();
 		}
 	}

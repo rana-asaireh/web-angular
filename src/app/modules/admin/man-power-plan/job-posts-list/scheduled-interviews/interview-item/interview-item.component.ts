@@ -184,20 +184,15 @@ export class InterviewItemComponent implements OnInit {
 		}
 	}
 	formatInterviewerStr(): void {
-		const interviewrs: string[] = [];
-		this.interview.interviewers.forEach(({ interviewer, refill_reasons_history, interviewer_group }) => {
-			if (interviewer || interviewer_group) {
-				interviewrs.push(
-					this.talentAcquisitionService.getInterviewerLabel({
-						interviewer: { interviewer, interviewer_group },
-					}),
-				);
-				if (interviewer?._id === this.currentUserService.getUserData().user._id) {
-					this.refillReason = refill_reasons_history?.[0]?.reason || '';
-				}
+		const currentUserId = this.currentUserService.getUserData().user._id;
+		this.interviewers = this.talentAcquisitionService.getInterviewersNames({
+			interviewers: this.interview.interviewers,
+		});
+		this.interview.interviewers.forEach(interviewer => {
+			if (this.talentAcquisitionService.isUserCurrentInterviewer({ userId: currentUserId, interviewer })) {
+				this.refillReason = interviewer.refill_reasons_history?.[0]?.reason || '';
 			}
 		});
-		this.interviewers = interviewrs;
 	}
 	loadInterviewActions(): void {
 		this.interviewActions = [
