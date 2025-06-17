@@ -14,7 +14,7 @@ import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
 import { PhoneInputService } from './phone-input.service';
 import { Subscription } from 'rxjs';
-import { intlTelInputOptions } from '@shared/models/user.model';
+import { IntlTelInputOptions } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -24,7 +24,7 @@ import { intlTelInputOptions } from '@shared/models/user.model';
 export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() public options: intlTelInputOptions = {
+	@Input() public options: IntlTelInputOptions = {
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
 		autoPlaceholder: 'aggressive',
@@ -106,7 +106,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			const value = localStorage.getItem('countryCode');
-			if (value && !this.options.countryCode?.includes(value)) {
+			if (value && !this.options?.countryCode?.includes(value)) {
 				this.intlTelInput.setCountry(value);
 				this.syncValueWithNationalNumberValue();
 			}

@@ -90,7 +90,7 @@ interface GrantedRoles {
 	not_specified: boolean;
 }
 
-export interface intlTelInputOptions extends Options {
+export interface IntlTelInputOptions extends Options {
 	countryCode?: string[];
 }
 
