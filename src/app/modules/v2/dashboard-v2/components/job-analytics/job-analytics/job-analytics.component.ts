@@ -953,7 +953,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 	}
 
-	fetchStatusEmployers(event?: { data: { term: string } }, statusEmployerInput: DynamicInput): void {
+	fetchStatusEmployers(event: { data: { term: string } }, statusEmployerInput: DynamicInput): void {
 		const searchTerm = event?.data?.term || '';
 		this.multiEmployerService.getEmployersList({ term: searchTerm }).subscribe(data => {
 			statusEmployerInput = {
