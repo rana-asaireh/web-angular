@@ -1882,6 +1882,7 @@
             "reference_check": "التحقق من المرجع",
             "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
+            "minimum_number_of_references": "الحد الأدنى لعدد المراجع",
              "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام",
             "joining_date_time": "تاريخ و وقت الانضمام"

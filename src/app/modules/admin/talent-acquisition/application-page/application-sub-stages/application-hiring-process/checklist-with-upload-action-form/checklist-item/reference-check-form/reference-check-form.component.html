@@ -4,7 +4,7 @@
 		<hyr-button
 			type="btn-outline-danger"
 			icon="ri-delete-bin-fill"
-			*ngIf="editableMode && enabledChecklistItem && referrerFormArray.controls.length > 1"
+			*ngIf="editableMode && enabledChecklistItem && referrerFormArray.value.length > minimumNumberOfReferences"
 			(clicked)="removeReferrer({index})"
 			class="d-flex justify-content-end col-12"
 		></hyr-button>
