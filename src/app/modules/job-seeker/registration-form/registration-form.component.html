@@ -54,6 +54,15 @@
 					<div class="move-btn mr-2">
 						<hyr-button
 							size="btn-lg"
+							(clicked)="submit({ isDraft: true })"
+							label="job_seeker.save_as_draft"
+							[disabled]="isSubmitDisabled"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div class="move-btn mr-2">
+						<hyr-button
+							size="btn-lg"
 							type="btn-outline-primary"
 							(clicked)="back()"
 							label="others.back"
@@ -68,7 +77,7 @@
 					<div class="move-btn">
 						<hyr-button
 							size="btn-lg"
-							(clicked)="submit()"
+							(clicked)="submit({})"
 							[disabled]="isSubmitDisabled"
 							[label]="stepsCount === activeStepNumber + 1 ? 'others.finish' : 'others.next'"
 							[block]="true"

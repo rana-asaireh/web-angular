@@ -5,7 +5,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Profile } from '@shared/models/profile.model';
+import { IRegistrationDraft, Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -116,9 +116,24 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
 					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
-					this.activeStepNumber =
-						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
-					this.getRegistrationFormStep(this.activeStepNumber, data);
+					const hasDraft = data?.registration_draft && data?.registration_draft?.length > 0;
+					this.activeStepNumber = hasDraft
+						? data.registration_draft[0].step_index - 1
+						: actionType === this.formActionTypes.back
+						? --this.activeStepNumber
+						: data.complete_step;
+					const registrationDraft = hasDraft
+						? data?.registration_draft?.find(
+								(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
+						  )
+						: null;
+					const registrationData = {
+						...data,
+						...(registrationDraft && {
+							...(registrationDraft?.draft as Profile),
+						}),
+					};
+					this.getRegistrationFormStep(this.activeStepNumber, registrationData);
 					// delay enable submit buttons until stabilize reg form data
 					setTimeout(() => {
 						this.isSubmitDisabled = false;
@@ -165,13 +180,15 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		return this.registrationStepFormGroup.controls.sections as FormArray;
 	}
 
-	submit(): void {
-		this.sectionsFormArray.markAllAsTouched();
+	submit({ isDraft = false }: { isDraft?: boolean }): void {
 		this.isSubmitDisabled = true;
 		const formValues = this.registrationFormService.formatRegistraionFormData(
 			this.registrationStepFormGroup.getRawValue(),
 		);
-		this.registrationFormService.submitRegistrationFormStep(formValues).subscribe(
+		if (isDraft) {
+			this.registrationStepFormGroup.markAsUntouched();
+		}
+		this.registrationFormService.submitRegistrationFormStep({ ...formValues, is_draft: isDraft }).subscribe(
 			(data: Profile) => {
 				if (!data.completed) {
 					this.activeStepNumber = data.complete_step;
