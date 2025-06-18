@@ -88,6 +88,7 @@ interface GrantedRoles {
 	delegation_to: string;
 	not_specified: boolean;
 }
+
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];
 }
