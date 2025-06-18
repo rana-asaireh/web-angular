@@ -67,7 +67,13 @@ export class UserGroupCreateModalComponent implements OnInit {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: [],
 			placeholder: 'others.select',
-			config: { multiple: true, isSearchable: true },
+			config: {
+				multiple: true,
+				isSearchable: true,
+				currentOption: this.group?.admins?.map(({ _id, full_name }) => {
+					return { key: _id, value: full_name };
+				}),
+			},
 			validations: { exists: true },
 		};
 	}

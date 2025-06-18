@@ -42,7 +42,9 @@ export class UserGroupService {
 	}
 
 	getUserGroupById({ groupId }: { groupId: string }): Observable<UserGroup> {
-		return this.http.get<UserGroup>(apiPaths.admin.adminGroups.getById.replace(`{id}`, groupId));
+		return this.http.get<UserGroup>(apiPaths.admin.adminGroups.getById.replace(`{id}`, groupId), {
+			params: { with_deleted: true },
+		});
 	}
 
 	getRoles(): Observable<UserGroupRole[]> {
