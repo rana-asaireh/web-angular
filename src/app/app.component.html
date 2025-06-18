@@ -1,8 +1,7 @@
-<div id="relativeDropDown" class="select-input position-relative">
-	<ng-container *ngIf="websiteSettings">
-		<router-outlet> </router-outlet>
-	</ng-container>
+<div id="relativeDropDown" class="select-input position-relative"></div>
+<ng-container *ngIf="websiteSettings">
+	<router-outlet> </router-outlet>
+</ng-container>
 
-	<hyr-toasts-container> </hyr-toasts-container>
-	<ngx-loading-bar [includeSpinner]="false"></ngx-loading-bar>
-</div>
+<hyr-toasts-container> </hyr-toasts-container>
+<ngx-loading-bar [includeSpinner]="false"></ngx-loading-bar>
