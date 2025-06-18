@@ -116,12 +116,13 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
 					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
-					const hasDraft = data?.registration_draft && data?.registration_draft?.length > 0;
-					this.activeStepNumber = hasDraft
-						? data.registration_draft[0].step_index - 1
-						: actionType === this.formActionTypes.back
-						? --this.activeStepNumber
-						: data.complete_step;
+					const step =
+						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
+					const hasDraft =
+						data?.registration_draft &&
+						data?.registration_draft?.length > 0 &&
+						data.registration_draft[0].step_index - 1 === step;
+					this.activeStepNumber = hasDraft ? data.registration_draft[0].step_index - 1 : step;
 					const registrationDraft = hasDraft
 						? data?.registration_draft?.find(
 								(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
