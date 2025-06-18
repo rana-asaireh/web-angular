@@ -60,17 +60,19 @@
 							[block]="true"
 						></hyr-button>
 					</div>
-					<div class="move-btn mr-2">
+					<div
+						class="move-btn mr-2"
+						*ngIf="
+							activeStepNumber ||
+							(isAutomaticParsingCvEnabled && completeStep === 0 && !isProfileAiParsed)
+						"
+					>
 						<hyr-button
 							size="btn-lg"
 							type="btn-outline-primary"
 							(clicked)="back()"
 							label="others.back"
 							[disabled]="isSubmitDisabled"
-							*ngIf="
-								activeStepNumber ||
-								(isAutomaticParsingCvEnabled && completeStep === 0 && !isProfileAiParsed)
-							"
 							[block]="true"
 						></hyr-button>
 					</div>

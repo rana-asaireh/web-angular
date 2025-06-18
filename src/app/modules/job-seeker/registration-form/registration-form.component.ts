@@ -16,6 +16,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
 import { BrowsingService } from '@shared/services/browsing.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -37,6 +38,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	formActionTypes = {
 		next: 'next',
 		back: 'back',
+		draft: 'draft',
 	};
 	websiteSettings: any;
 	isAutomaticParsingCvEnabled = false;
@@ -55,6 +57,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		private currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private toastService: ToastService,
 		public browsingService: BrowsingService,
 	) {}
 
@@ -110,30 +113,56 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
-	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
+	private calculateActiveStepNumber({
+		currentStep,
+		completeStep,
+		actionType,
+		firstDraft,
+	}: {
+		currentStep: number;
+		completeStep: number;
+		firstDraft?: number;
+		actionType?: string;
+	}): number {
+		switch (actionType) {
+			case this.formActionTypes.back:
+				return currentStep - 1;
+			case this.formActionTypes.next:
+				return completeStep;
+			case this.formActionTypes.draft:
+				return currentStep;
+			default:
+				return firstDraft && firstDraft >= 0 ? firstDraft - 1 : currentStep;
+		}
+	}
+
+	getRegistrationFormData(actionType?: string): any {
 		this.registrationFormService.getRegistrationFormData().subscribe(
 			(data: Profile) => {
 				if (!data.completed) {
 					this.completeStep = data.complete_step;
 					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
-					const step =
-						actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
-					const hasDraft =
-						data?.registration_draft &&
-						data?.registration_draft?.length > 0 &&
-						data.registration_draft[0].step_index - 1 === step;
-					this.activeStepNumber = hasDraft ? data.registration_draft[0].step_index - 1 : step;
+					const hasDraft = data?.registration_draft && data?.registration_draft?.length > 0;
+					const firstDraft = hasDraft ? data?.registration_draft?.[0].step_index : undefined;
+					this.activeStepNumber = this.calculateActiveStepNumber({
+						actionType,
+						firstDraft,
+						currentStep: this.activeStepNumber,
+						completeStep: data.complete_step,
+					});
 					const registrationDraft = hasDraft
 						? data?.registration_draft?.find(
 								(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
 						  )
 						: null;
-					const registrationData = {
-						...data,
-						...(registrationDraft && {
-							...(registrationDraft?.draft as Profile),
-						}),
-					};
+
+					const registrationData = Object.assign(
+						{},
+						data,
+						registrationDraft?.draft,
+						registrationDraft?.draft?.custom_fields,
+					) as Profile;
+
 					this.getRegistrationFormStep(this.activeStepNumber, registrationData);
 					// delay enable submit buttons until stabilize reg form data
 					setTimeout(() => {
@@ -187,14 +216,29 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			this.registrationStepFormGroup.getRawValue(),
 		);
 		if (isDraft) {
-			this.registrationStepFormGroup.markAsUntouched();
+			this.sectionsFormArray.markAsPristine();
+			this.sectionsFormArray.markAsUntouched();
+		} else {
+			this.sectionsFormArray.markAllAsTouched();
 		}
 		this.registrationFormService.submitRegistrationFormStep({ ...formValues, is_draft: isDraft }).subscribe(
 			(data: Profile) => {
 				if (!data.completed) {
-					this.activeStepNumber = data.complete_step;
+					if (isDraft) {
+						this.toastService.show(
+							this.translateService.instant(
+								'job_seeker.progress_saved_return_anytime_complete_registration',
+							),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+					} else {
+						this.activeStepNumber = data.complete_step;
+					}
 					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-					this.getRegistrationFormData();
+					const actionType = isDraft ? this.formActionTypes.draft : this.formActionTypes.next;
+					this.getRegistrationFormData(actionType);
 				} else {
 					const userData = this.currentUserService.getUserData();
 					userData.user.completed = data.completed;
