@@ -14,7 +14,7 @@ import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
 import { PhoneInputService } from './phone-input.service';
 import { Subscription } from 'rxjs';
-import { IntlTelInputOptions } from '@shared/models/user.model';
+import { RESTRICTED_COUNTRIES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -24,12 +24,11 @@ import { IntlTelInputOptions } from '@shared/models/user.model';
 export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() public options: IntlTelInputOptions = {
+	@Input() public options: intlTelInput.Options = {
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
 		autoPlaceholder: 'aggressive',
-		excludeCountries: ['il'],
-		countryCode: ['IL'],
+		excludeCountries: RESTRICTED_COUNTRIES,
 	};
 	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -40,7 +39,6 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	MAX_FIELD_LENGTH = 16;
 	validNumber = true;
 	valueChangeSubscription: Subscription | undefined;
-
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
 			value: '',
@@ -106,7 +104,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			const value = localStorage.getItem('countryCode');
-			if (value && !this.options?.countryCode?.includes(value)) {
+			if (value && !RESTRICTED_COUNTRIES.some(countryCode => countryCode === value)) {
 				this.intlTelInput.setCountry(value);
 				this.syncValueWithNationalNumberValue();
 			}
