@@ -177,7 +177,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewListenersFormInputs: DynamicInput[] = [];
-	interviewerGroupFormInputs: (DynamicInput | undefined)[] = [];
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
@@ -696,7 +695,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	prepareInterviewers(): void {
 		const evaluationFormInputs: DynamicInput[] = [];
 		const interviewListenersFormInputs: DynamicInput[] = [];
-		const interviewerGroupFormInputs: (DynamicInput | undefined)[] = [];
 		const selectedInterviewersIds: string[] = [];
 		const interviewersLabels: string[] = [];
 
@@ -724,15 +722,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					value: interviewerSuggestedDatesItem.listener,
 				}),
 			);
-			interviewerGroupFormInputs.push(
-				this.talentAcquisitionService.generateInterviewersGroupinput({
-					interviewerObject: interviewerSuggestedDatesItem,
-				}),
-			);
 		});
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
-		this.interviewerGroupFormInputs = [...interviewerGroupFormInputs];
 		this.interviewersLabels = [...interviewersLabels];
 		this.selectedInterviewersIds = [...selectedInterviewersIds];
 		this.patchInterviewersValues();
@@ -1038,40 +1030,15 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		};
 	}
 
-	removeInterviewerFromInterviewerGroup({ value, index }: { value: string[]; index: number }): void {
-		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.body = this.translateService.instant(
-			'interview.are_you_sure_you_want_to_remove',
-		);
-		const checkboxInput = this.interviewerGroupFormInputs[index] as DynamicInput;
-		modalReference.result
-			.then(() => {
-				this.interviewerGroupFormInputs[index] = {
-					...checkboxInput,
-					answer: value,
-					options: checkboxInput?.options?.filter(option => value.includes(option._id)),
-				};
-				if (!this.interviewerGroupFormInputs[index]?.options?.length) {
-					const interviewerId = checkboxInput.key.replace('group', '');
-					this.interviewForm.patchValue({
-						interviewers: this.interviewForm?.value?.interviewers?.filter(
-							(interviewer: string) => interviewer !== interviewerId,
-						),
-					});
-					this.interviewersDropdownChanged();
-					this.interviewersDropdown.options = this.interviewersDropdown.options?.filter(
-						option => option.key !== interviewerId,
-					);
-				} else {
+	openInterviewersGroupModal({ index }: { index: number }): void {
+		this.interviewService.oprenInterviewersGroupsModal({
+			interviewersGroup: this.selectedInterviewersObject[index],
+			isSubmitted: () => {
+				if (this.websiteSettings.enable_interviewer_suggested_dates) {
 					this.saveSelectedInterviewersDataOnCahnge();
 				}
-			})
-			.catch(() => {
-				this.interviewerGroupFormInputs[index] = {
-					...checkboxInput,
-					answer: checkboxInput.options?.map(({ _id }) => _id),
-				};
-			});
+			},
+		});
 	}
 
 	interviewersDropdownChanged(): void {
@@ -1084,28 +1051,21 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.evaluationFormInputs.push(this.generateEvaluationFormInput({ interviewerId }));
 			this.interviewListenersFormInputs.push(this.generateInterviewListenerinput({ interviewerId }));
 			this.selectedInterviewersObject.push(interviewerObject);
-			this.interviewerGroupFormInputs.push(
-				this.talentAcquisitionService.generateInterviewersGroupinput({ interviewerObject }),
-			);
 		});
 
 		removedInterviewers.forEach(interviewerId => {
 			const inputKey = `evaluationForm${interviewerId}`;
 			const listenerInputKey = `listener${interviewerId}`;
-			const groupInputKey = `group${interviewerId}`;
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
-				this.interviewerGroupFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewListenersFormInputs.splice(evaluationFormInputIndex, 1);
 				this.selectedInterviewersObject.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
 				this.evaluationFormsFormGroup.removeControl(listenerInputKey);
-				this.evaluationFormsFormGroup.removeControl(groupInputKey);
 			}
-			this.assignSelectedInterviewersObject({ data: this.selectedInterviewersObject });
 		});
 		addedInterviewers.forEach(interviewerId => {
 			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
@@ -1129,11 +1089,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					? {
 							interviewer_group: {
 								name: interviewObject?.name || '',
-								admins:
-									formValue?.evaluationForms?.[`group${interviewObject._id}`] ||
-									selectedInterviewer.admins ||
-									selectedInterviewer?.interviewer_group?.admins,
-								_id: selectedInterviewer._id,
+								admins: interviewObject.admins.map(({ _id }: Admin) => _id),
+								_id: interviewObject._id,
 							},
 					  }
 					: { interviewer: selectedInterviewer?.interviewer?._id || selectedInterviewer?._id }),

@@ -39,7 +39,6 @@ export class UserGroupCreateModalComponent implements OnInit {
 		if (this.group?.role) {
 			this.loadUsers({ roleId: this.group.role?._id });
 		}
-		// this.loadRolesAndMaybePatch();
 	}
 
 	initInputs(): void {
@@ -97,7 +96,6 @@ export class UserGroupCreateModalComponent implements OnInit {
 		this.usersInput = {
 			...this.usersInput,
 			options: this.filteredUsers,
-			key: 'users',
 		};
 	}
 
@@ -106,12 +104,12 @@ export class UserGroupCreateModalComponent implements OnInit {
 			this.userGroupService.getUsers({ roles: value }).subscribe(users => {
 				this.filteredUsers = users;
 				this.updateUsersInput();
-				this.formGroup.get('users')?.setValue([]);
+				this.formGroup.get('admins')?.setValue([]);
 			});
 		} else {
 			this.filteredUsers = [];
 			this.updateUsersInput();
-			this.formGroup.get('users')?.patchValue(undefined);
+			this.formGroup.get('admins')?.patchValue(undefined);
 		}
 	}
 

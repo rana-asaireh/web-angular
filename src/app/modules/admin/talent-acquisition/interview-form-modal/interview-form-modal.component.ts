@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewService } from '../services/interview.service';
 import { FormGroup } from '@angular/forms';
@@ -10,6 +10,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
+import { UserGroup } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-interview-form-modal',
@@ -27,6 +28,7 @@ export class InterviewFormModalComponent implements OnInit {
 	interviewFormSubmitted = false;
 	isSubmitButtonEnabled = true;
 	selectedDates: SelectedDates = {};
+	selectedInterviewersObject: (UserGroup | Interviewer)[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -102,6 +104,7 @@ export class InterviewFormModalComponent implements OnInit {
 				interviewAdditionalInputs: this.interviewAdditionalInputs,
 				selectedDates: this.selectedDates,
 				formValue,
+				selectedInterviewersObject: this.selectedInterviewersObject,
 			})
 			.subscribe({
 				next: () => {

@@ -251,7 +251,7 @@ export interface UserGroup {
 	profile_picture?: string;
 	role?: Role;
 	users?: UserGroupItem[];
-	admins?: GroupUser[];
+	admins?: Admin[];
 	created_at?: Date;
 	deleted: boolean;
 }

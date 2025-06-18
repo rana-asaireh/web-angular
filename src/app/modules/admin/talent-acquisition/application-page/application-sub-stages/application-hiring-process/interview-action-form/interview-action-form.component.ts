@@ -163,7 +163,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewListenersFormInputs: DynamicInput[] = [];
-	interviewerGroupFormInputs: (DynamicInput | undefined)[] = [];
 	selectedInterviewersObject: any[] = [];
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
@@ -890,6 +889,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
+	openInterviewersGroupModal({ index }: { index: number }): void {
+		this.interviewService.oprenInterviewersGroupsModal({
+			interviewersGroup: this.selectedInterviewersObject[index],
+			isSubmitted: () => {},
+		});
+	}
+
 	interviewersDropdownChanged(): void {
 		const evaluationFormInput: DynamicInput = {
 			key: '',
@@ -929,28 +935,21 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				key: `listener${interviewerId}`,
 				label: 'talent_acquisition.is_listener',
 			});
-			this.interviewerGroupFormInputs.push(
-				this.talentAcquisitionService.generateInterviewersGroupinput({
-					interviewerObject,
-				}),
-			);
+
 			this.selectedInterviewersObject.push(interviewerObject);
 		});
 
 		removedInterviewers.forEach(interviewerId => {
 			const inputKey = `evaluationForm${interviewerId}`;
 			const listenerInputKey = `listener${interviewerId}`;
-			const interviewersGroupKey = `group${interviewerId}`;
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
 				this.selectedInterviewersObject.splice(evaluationFormInputIndex, 1);
-				this.interviewerGroupFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewListenersFormInputs.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
 				this.evaluationFormsFormGroup.removeControl(listenerInputKey);
-				this.evaluationFormsFormGroup.removeControl(interviewersGroupKey);
 			}
 		});
 		addedInterviewers.forEach(interviewerId => {
@@ -1029,28 +1028,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			return;
 		}
 		const formValue = objectDeepCopy(this.interviewForm.value);
-		const interviewers: { interviewer?: string; evaluation_form: string; listener: boolean }[] = [];
-		formValue.interviewers.forEach((interviewer: string) => {
-			const interviewerGroupValue = formValue?.evaluationForms?.[`group${interviewer}`];
-			const interviewerObject = interviewerGroupValue
-				? {
-						interviewer_group: {
-							admins: interviewerGroupValue,
-							_id: interviewer,
-							name: this.talentAcquisitionService.getInterviewGroupName({
-								interviewerId: interviewer,
-								selectedInterviewersObject: this.selectedInterviewersObject,
-							}),
-						},
-				  }
-				: { interviewer };
-			interviewers.push({
-				...interviewerObject,
-				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
-				listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
-			});
+		formValue.interviewers = this.talentAcquisitionService.getInterviewersPayload({
+			formValue,
+			selectedInterviewersObject: this.selectedInterviewersObject,
 		});
-		formValue.interviewers = interviewers;
 		this.submitInterviewSlots({ interviewData: formValue });
 	}
 

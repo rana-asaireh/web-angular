@@ -1,11 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div *ngFor="let entry of interviewersSuggestedDateEntries">
-			<!-- entry[0] is interviewerId -->
-			<!-- entry[1] is InterviewerSuggestedDate[] -->
-
 			<h6 class="my-2">{{ entry[1]?.[0]?.interviewer?.interviewer?.full_name }}:</h6>
-			<!-- You can replace this with full name or other info if needed -->
 
 			<div class="d-flex flex-wrap mx-n1 row-gap-1">
 				<div *ngFor="let suggestedDateItem of entry[1]" class="px-1">

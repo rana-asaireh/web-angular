@@ -8,6 +8,7 @@ import { buttonType } from './button.model';
 import { ExtraFieldValue } from './extra-field.model';
 import { JobPostGETModel } from './job-post.model';
 import { Pagination } from './pagination.model';
+import { UserGroup } from './user.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -73,7 +74,7 @@ export interface By {
 export interface Interviewer {
 	evaluation_form?: EvaluationFormGetModel;
 	interviewer: Admin;
-	interviewer_group: InterviewerGroup;
+	interviewer_group: UserGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
 	_id: string;

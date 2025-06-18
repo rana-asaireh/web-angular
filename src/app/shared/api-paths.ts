@@ -80,6 +80,7 @@ export const apiPaths = {
 		},
 		adminGroups: {
 			create: `${environment.apiPath}/admin-groups`,
+			getById: `${environment.apiPath}/admin-groups/{id}`,
 			getAll: `${environment.apiPath}/admin-groups`,
 			update: `${environment.apiPath}/admin-groups/{id}`,
 			delete: `${environment.apiPath}/admin-groups/{id}`,

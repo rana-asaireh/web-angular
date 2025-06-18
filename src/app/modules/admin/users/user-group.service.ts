@@ -15,6 +15,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { Params } from '@angular/router';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,16 +31,22 @@ export class UserGroupService {
 		return this.http.get<UserGroupList>(apiPaths.admin.adminGroups.getAll, { params });
 	}
 
+	getUserGroupById({ groupId }: { groupId: string }): Observable<UserGroup> {
+		return this.http.get<UserGroup>(apiPaths.admin.adminGroups.getById.replace(`{id}`, groupId));
+	}
+
 	getRoles(): Observable<UserGroupRole[]> {
 		return this.rolesService.get({ fixed: true }).pipe(
 			map(response =>
-				response.docs.map(
-					(role: Role): UserGroupRole => ({
-						_id: role._id,
-						label: role.name,
-						option: role.name,
-					}),
-				),
+				response.docs
+					.filter(({ name, fixed }: Role) => FIXED_ROLES.interviewer.name === name && fixed)
+					.map(
+						(role: Role): UserGroupRole => ({
+							_id: role._id,
+							label: role.name,
+							option: role.name,
+						}),
+					),
 			),
 		);
 	}

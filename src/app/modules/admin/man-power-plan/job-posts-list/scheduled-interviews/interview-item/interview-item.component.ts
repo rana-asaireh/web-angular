@@ -530,9 +530,10 @@ export class InterviewItemComponent implements OnInit {
 				!!this.interview.interviewers.find(interviewer => {
 					const currentUserId = this.currentUserService.getUserData().user?._id;
 					return (
-						(interviewer?.interviewer?._id === currentUserId ||
-							interviewer?.interviewer_group?.admins?.find(user => user._id === currentUserId)) &&
-						!interviewer.listener
+						this.talentAcquisitionService.isUserCurrentInterviewer({
+							userId: currentUserId,
+							interviewer,
+						}) && !interviewer.listener
 					);
 				})) ||
 			this.isSuperAdmin ||
@@ -560,11 +561,9 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
-		const evaluerId = evaluation.by?._id;
-		return !!interviewers?.filter(
-			interviewer =>
-				interviewer?.interviewer?._id === evaluerId ||
-				interviewer?.interviewer_group?.admins?.some(({ _id }) => _id === evaluerId),
+		const evaluatedBy = evaluation.by?._id;
+		return !!interviewers?.filter(interviewer =>
+			this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
 		).length;
 	}
 
