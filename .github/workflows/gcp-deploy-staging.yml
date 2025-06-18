@@ -84,47 +84,47 @@ jobs:
       # hyrdd-staging
       - name: Restart hyrdd-staging web deployment
         run: |
-          kubectl rollout restart deployment/web -n hyrdd --timeout=500s
-          kubectl rollout status deployment/web -n hyrdd --timeout=300s
+          kubectl rollout restart deployment/web -n hyrdd
+          kubectl rollout status deployment/web -n hyrdd --timeout=500s
 
       # Verify deployment
       - name: Verify deployment
         run: |
           echo "=== Deployment Status ==="
-          kubectl get deployment web -n hyrdd -o wide --timeout=300s
+          kubectl get deployment web -n hyrdd -o wide
           echo "=== Pods Status ==="
-          kubectl get pods -n hyrdd -l app=web --timeout=300s
+          kubectl get pods -n hyrdd -l app=web
           echo "=== Recent Events ==="
-          kubectl get events -n hyrdd --sort-by='.lastTimestamp' --timeout=300s | tail -10
+          kubectl get events -n hyrdd --sort-by='.lastTimestamp' | tail -10
           
       # staging-stc
       - name: Restart staging-stc web deployment
         run: |
-          kubectl rollout restart deployment/web -n staging-stc --timeout=500s
-          kubectl rollout status deployment/web -n staging-stc --timeout=300s
+          kubectl rollout restart deployment/web -n staging-stc
+          kubectl rollout status deployment/web -n staging-stc --timeout=500s
 
       # Verify deployment
       - name: Verify deployment
         run: |
           echo "=== Deployment Status ==="
-          kubectl get deployment web -n staging-stc -o wide --timeout=300s
+          kubectl get deployment web -n staging-stc -o wide
           echo "=== Pods Status ==="
-          kubectl get pods -n staging-stc -l app=web --timeout=300s
+          kubectl get pods -n staging-stc -l app=web
           echo "=== Recent Events ==="
-          kubectl get events -n staging-stc --sort-by='.lastTimestamp' --timeout=300s | tail -10
+          kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
           
       # multiemployer-staging
       - name: Restart multiemployer-staging web deployment
         run: |
-          kubectl rollout restart deployment/web -n multiemployer-staging --timeout=500s
-          kubectl rollout status deployment/web -n multiemployer-staging --timeout=300s
+          kubectl rollout restart deployment/web -n multiemployer-staging
+          kubectl rollout status deployment/web -n multiemployer-staging --timeout=500s
 
       # Verify deployment
       - name: Verify deployment
         run: |
           echo "=== Deployment Status ==="
-          kubectl get deployment web -n multiemployer-staging -o wide --timeout=300s
+          kubectl get deployment web -n multiemployer-staging -o wide
           echo "=== Pods Status ==="
-          kubectl get pods -n multiemployer-staging -l app=web --timeout=300s
+          kubectl get pods -n multiemployer-staging -l app=web
           echo "=== Recent Events ==="
-          kubectl get events -n multiemployer-staging --sort-by='.lastTimestamp'  --timeout=300s | tail -10
+          kubectl get events -n multiemployer-staging --sort-by='.lastTimestamp' | tail -10
