@@ -14,7 +14,7 @@ import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
 import { PhoneInputService } from './phone-input.service';
 import { Subscription } from 'rxjs';
-import { RESTRICTED_COUNTRIES } from '@shared/constants/general';
+import { EXCLUDED_COUNTRIES_CODES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -28,7 +28,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
 		autoPlaceholder: 'aggressive',
-		excludeCountries: RESTRICTED_COUNTRIES,
+		excludeCountries: EXCLUDED_COUNTRIES_CODES,
 	};
 	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -104,7 +104,8 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			const value = localStorage.getItem('countryCode');
-			if (value && !RESTRICTED_COUNTRIES.some(countryCode => countryCode === value)) {
+			const isAllowedCountry = value && !EXCLUDED_COUNTRIES_CODES.includes(value);
+			if (isAllowedCountry) {
 				this.intlTelInput.setCountry(value);
 				this.syncValueWithNationalNumberValue();
 			}

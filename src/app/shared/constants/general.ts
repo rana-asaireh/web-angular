@@ -368,4 +368,4 @@ export enum QUEUE_JOB_ACTION_TYPE {
 }
 export const DOCUMENT_FILE_TYPES = ['application/x-cfb', 'doc', 'docx'];
 export const FILE_TYPES = ['video', 'pdf', ...DOCUMENT_FILE_TYPES];
-export const RESTRICTED_COUNTRIES = ['IL'];
+export const EXCLUDED_COUNTRIES_CODES = ['IL'];
