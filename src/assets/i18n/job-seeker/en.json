@@ -358,6 +358,8 @@
         "years_of_experience_hint": "Calculated automatically based on your work experience",
         "complete_profile":"Complete Profile",
         "complete_profile_message":"Create your Profile by Uploading your CV or Creating it Manually",
+        "save_as_draft": "Save as Draft",
+        "progress_saved_return_anytime_complete_registration": "Your progress has been saved. You can return anytime  to complete your registration",
         "fill_manually":"Fill Manually",
         "upload_cv_and_Fill":"Upload CV & Fill",
         "upload_your_cv_message":"The system will automatically parse the document to extract relevant information.",
