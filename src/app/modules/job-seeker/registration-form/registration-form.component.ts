@@ -48,6 +48,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	isProfileAiParsed = false;
 	jobseekerId = '';
 	isPopulatingCv = false;
+	isRegistrationDraft = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -155,6 +156,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 								(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
 						  )
 						: null;
+					this.isRegistrationDraft = !!registrationDraft;
 
 					const registrationData = Object.assign(
 						{},
@@ -215,10 +217,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		const formValues = this.registrationFormService.formatRegistraionFormData(
 			this.registrationStepFormGroup.getRawValue(),
 		);
-		if (isDraft) {
-			this.sectionsFormArray.markAsPristine();
-			this.sectionsFormArray.markAsUntouched();
-		} else {
+		if (!isDraft) {
 			this.sectionsFormArray.markAllAsTouched();
 		}
 		this.registrationFormService.submitRegistrationFormStep({ ...formValues, is_draft: isDraft }).subscribe(
