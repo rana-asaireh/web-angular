@@ -73,6 +73,7 @@ import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { print } from '@shared/utilities/print';
 import { ExtendedInterviewerSuggestedDatesItem } from '@shared/models/user-group.model';
+import { UserGroup } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -96,7 +97,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
 	@Input() isLoading = false;
 	@Input() interviewAdditionalInputs: DynamicInput[] = [];
-	@Input() selectedInterviewersObject: any[] = [];
+	@Input() selectedInterviewersObject: (UserGroup | Interviewer)[] = [];
 	@Output() selectedInterviewersObjectChange = new EventEmitter();
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
@@ -1083,9 +1084,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const formValue = this.interviewForm.value;
 
 		this.selectedInterviewersObject.forEach(selectedInterviewer => {
-			const interviewObject = selectedInterviewer?.interviewer_group || selectedInterviewer;
+			const interviewObject =
+				'interviewer_group' in selectedInterviewer
+					? selectedInterviewer.interviewer_group
+					: selectedInterviewer;
 			interviewers.push({
-				...(selectedInterviewer?.admins || selectedInterviewer?.interviewer_group
+				...(interviewObject?.admins
 					? {
 							interviewer_group: {
 								name: interviewObject?.name || '',
@@ -1093,7 +1097,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 								_id: interviewObject._id,
 							},
 					  }
-					: { interviewer: selectedInterviewer?.interviewer?._id || selectedInterviewer?._id }),
+					: {
+							interviewer:
+								(selectedInterviewer as Interviewer)?.interviewer?._id || selectedInterviewer?._id,
+					  }),
 				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${selectedInterviewer._id}`],
 				listener: !!formValue?.evaluationForms?.[`listener${selectedInterviewer._id}`],
 			});
@@ -1247,5 +1254,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.extraFieldValues,
 			`settings.extra_fields.interview_details`,
 		);
+	}
+
+	isInterviewerGroup({ selectedInterviewerObject }: { selectedInterviewerObject: UserGroup | Interviewer }) {
+		return 'interviewer_group' in selectedInterviewerObject || 'admins' in selectedInterviewerObject;
 	}
 }

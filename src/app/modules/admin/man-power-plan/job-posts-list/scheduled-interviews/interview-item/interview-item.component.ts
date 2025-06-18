@@ -327,8 +327,7 @@ export class InterviewItemComponent implements OnInit {
 			this.interview.interviewers.some(interviewer => {
 				const currentUserId = this.currentUserService.getUserData().user._id;
 				return (
-					(interviewer.interviewer?._id === currentUserId ||
-						interviewer?.interviewer_group?.admins?.some(user => user._id === currentUserId)) &&
+					this.talentAcquisitionService.isUserCurrentInterviewer({ userId: currentUserId, interviewer }) &&
 					!interviewer?.listener
 				);
 			});
@@ -378,13 +377,11 @@ export class InterviewItemComponent implements OnInit {
 				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
 					const currentUserId = this.currentUserService.getUserData().user._id;
 					// If not super admin find the corresponded form
-					const interviewer = this.interview.interviewers.find(
-						interviewerObject =>
-							interviewerObject?.interviewer?._id === currentUserId ||
-							interviewerObject?.interviewer_group?.admins?.some(({ _id }) => _id === currentUserId),
+					const interviewerObject = this.interview.interviewers.find(interviewer =>
+						this.talentAcquisitionService.isUserCurrentInterviewer({ userId: currentUserId, interviewer }),
 					);
-					if (interviewer?.evaluation_form) {
-						this.loadEvaluationFormDetails(interviewer.evaluation_form._id);
+					if (interviewerObject?.evaluation_form) {
+						this.loadEvaluationFormDetails(interviewerObject.evaluation_form._id);
 					}
 				} else {
 					const availableEvaluationForms: { [key: string]: Option } = {};

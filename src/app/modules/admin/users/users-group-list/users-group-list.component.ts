@@ -23,15 +23,12 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 })
 export class UsersGroupListComponent implements OnInit {
 	searchInputValue = '';
-
 	usersGroupSchema = usersGroupSchema;
 	canCreate = true;
 	canEdit = true;
 	canDelete = true;
-	noResultsFound = false;
 	isLoading = false;
 	groupsList!: UserGroupList;
-	totalGroups = 0;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 	queryParams: Params = {};
 
@@ -74,7 +71,7 @@ export class UsersGroupListComponent implements OnInit {
 		this.usersGroupService.getUserGroups(params).subscribe({
 			next: data => {
 				this.groupsList = data;
-
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 				this.isLoading = false;
 			},
 			error: () => {

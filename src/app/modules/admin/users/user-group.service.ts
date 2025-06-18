@@ -16,12 +16,22 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { Params } from '@angular/router';
 import { FIXED_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UserGroupService {
-	constructor(private rolesService: RolesService, private usersService: UsersService, private http: HttpClient) {}
+	currentUserLanguage = '';
+
+	constructor(
+		private rolesService: RolesService,
+		private usersService: UsersService,
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+	) {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	createUserGroup({ groupData }: { groupData: CreateUserGroupPayload }): Observable<UserGroup> {
 		return this.http.post<UserGroup>(apiPaths.admin.adminGroups.create, groupData);
@@ -43,8 +53,7 @@ export class UserGroupService {
 					.map(
 						(role: Role): UserGroupRole => ({
 							_id: role._id,
-							label: role.name,
-							option: role.name,
+							option: role.translations?.[this.currentUserLanguage]?.name,
 						}),
 					),
 			),

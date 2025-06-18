@@ -358,7 +358,6 @@ export const ADMIN_ROLES = {
 	USER_GROUP_UPDATE: 'adminGroups_update',
 	USER_GROUP_DELETE: 'adminGroups_delete',
 	USER_GROUP_LIST: 'adminGroups_list',
-
 	EMPLOYERS_LIST: 'employers_list',
 	EMPLOYERS_JOBS_LIST: 'employers_jobs_list',
 	ABILITY_TO_SEARCH_JOB_SEEKERS: 'ability_to_search_job_seekers',

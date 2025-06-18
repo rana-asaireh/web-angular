@@ -249,7 +249,11 @@
 								<div class="d-flex justify-content-between flex-wrap">
 									<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
 									<hyr-button
-										*ngIf="selectedInterviewersObject?.[i]?.interviewer_group || selectedInterviewersObject?.[i]?.admins "
+										*ngIf="
+											isInterviewerGroup({
+												selectedInterviewerObject: selectedInterviewersObject[i]
+											})
+										"
 										label="talent_acquisition.interviewers"
 										class="mb-2"
 										(clicked)="openInterviewersGroupModal({ index: i })"

@@ -6,7 +6,6 @@ import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
 import { Certificate } from './certificate.model';
 import { DropdownListItem } from './dropdown-list-item.model';
-import { Pagination } from './pagination.model';
 export interface User {
 	roles: Role[];
 	driving_license: string;
@@ -239,7 +238,6 @@ export interface UserGroupItem {
 
 export interface UserGroupRole {
 	_id: string;
-	label: string;
 	option: string;
 }
 
@@ -255,7 +253,7 @@ export interface UserGroup {
 	created_at?: Date;
 	deleted: boolean;
 }
-export interface UserGroupList extends Pagination {
+export interface UserGroupList extends PaginatedResponse {
 	docs: UserGroup[];
 }
 
@@ -263,22 +261,4 @@ export interface CreateUserGroupPayload {
 	name: string;
 	role: string;
 	admins: string[];
-}
-export interface GroupUser {
-	_id: string;
-	label?: string;
-	full_name?: string;
-}
-
-export interface PaginatedUserGroups {
-	docs: UserGroup[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage: number | null;
-	nextPage: number | null;
 }

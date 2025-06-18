@@ -65,7 +65,7 @@ export class UserGroupCreateModalComponent implements OnInit {
 			answer: this.group?.admins ? this.group?.admins?.map(({ _id }) => _id) : [],
 			label: 'settings.admin.users_group.users_in_group',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: this.allUsers,
+			options: [],
 			placeholder: 'others.select',
 			config: { multiple: true, isSearchable: true },
 			validations: { exists: true },
