@@ -104,8 +104,8 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			const value = localStorage.getItem('countryCode');
-			const isAllowedCountry = value && !EXCLUDED_COUNTRIES_CODES.includes(value);
-			if (isAllowedCountry) {
+			const isAllowedCountries = value && !EXCLUDED_COUNTRIES_CODES.includes(value);
+			if (isAllowedCountries) {
 				this.intlTelInput.setCountry(value);
 				this.syncValueWithNationalNumberValue();
 			}
