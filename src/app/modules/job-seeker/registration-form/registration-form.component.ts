@@ -33,7 +33,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	});
 	formSections!: RegistrationFormSection[];
 	stepsCount = 0;
-	activeStepNumber = 1;
+	activeStepNumber = 0;
 	isSubmitDisabled = false;
 	formActionTypes = {
 		next: 'next',
@@ -114,7 +114,31 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
-	private calculateActiveStepNumber({
+
+	getRegistrationFormData(actionType?: string): any {
+		this.registrationFormService.getRegistrationFormData().subscribe(
+			(data: Profile) => {
+				if (!data.completed) {
+					this.completeStep = data.complete_step;
+					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
+					const registrationData = this.processRegistrationData({ data, actionType });
+
+					this.getRegistrationFormStep(this.activeStepNumber, registrationData);
+					// delay enable submit buttons until stabilize reg form data
+					setTimeout(() => {
+						this.isSubmitDisabled = false;
+					}, 2000);
+				} else {
+					this.onCompleteRegistration();
+				}
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+	calculateActiveStepNumber({
 		currentStep,
 		completeStep,
 		actionType,
@@ -137,50 +161,24 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		}
 	}
 
-	getRegistrationFormData(actionType?: string): any {
-		this.registrationFormService.getRegistrationFormData().subscribe(
-			(data: Profile) => {
-				if (!data.completed) {
-					this.completeStep = data.complete_step;
-					this.isProfileAiParsed = !!data?.is_profile_ai_parsed;
-					const hasDraft = data?.registration_draft && data?.registration_draft?.length > 0;
-					const firstDraft = hasDraft ? data?.registration_draft?.[0].step_index : undefined;
-					this.activeStepNumber = this.calculateActiveStepNumber({
-						actionType,
-						firstDraft,
-						currentStep: this.activeStepNumber,
-						completeStep: data.complete_step,
-					});
-					const registrationDraft = hasDraft
-						? data?.registration_draft?.find(
-								(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
-						  )
-						: null;
-					this.isRegistrationDraft = !!registrationDraft;
+	processRegistrationData({ data, actionType }: { data: Profile; actionType?: string }): Profile {
+		const hasDraft = data?.registration_draft && data?.registration_draft?.length > 0;
+		const firstDraft = hasDraft ? data?.registration_draft?.[0].step_index : undefined;
+		this.activeStepNumber = this.calculateActiveStepNumber({
+			actionType,
+			firstDraft,
+			currentStep: this.activeStepNumber,
+			completeStep: data.complete_step,
+		});
+		const registrationDraft = hasDraft
+			? data?.registration_draft?.find(
+					(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
+			  )
+			: null;
+		this.isRegistrationDraft = !!registrationDraft;
 
-					const registrationData = Object.assign(
-						{},
-						data,
-						registrationDraft?.draft,
-						registrationDraft?.draft?.custom_fields,
-					) as Profile;
-
-					this.getRegistrationFormStep(this.activeStepNumber, registrationData);
-					// delay enable submit buttons until stabilize reg form data
-					setTimeout(() => {
-						this.isSubmitDisabled = false;
-					}, 2000);
-				} else {
-					this.onCompleteRegistration();
-				}
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		return Object.assign({}, data, registrationDraft?.draft, registrationDraft?.draft?.custom_fields) as Profile;
 	}
-
 	getRegistrationFormSteps(): void {
 		this.registrationFormService.getRegistrationFormSteps().subscribe((steps: RegistrationFormStep[]) => {
 			this.steps = steps;
@@ -217,7 +215,10 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		const formValues = this.registrationFormService.formatRegistraionFormData(
 			this.registrationStepFormGroup.getRawValue(),
 		);
-		if (!isDraft) {
+		if (isDraft) {
+			this.registrationStepFormGroup.markAsPristine();
+			this.registrationStepFormGroup.markAsUntouched();
+		} else {
 			this.sectionsFormArray.markAllAsTouched();
 		}
 		this.registrationFormService.submitRegistrationFormStep({ ...formValues, is_draft: isDraft }).subscribe(
