@@ -5,7 +5,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { IRegistrationDraft, Profile } from '@shared/models/profile.model';
+import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -48,7 +48,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	isProfileAiParsed = false;
 	jobseekerId = '';
 	isPopulatingCv = false;
-	isRegistrationDraft = false;
+	isDraftRegistration = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -65,7 +65,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isAutomaticParsingCvEnabled = this.websiteSettings.automatic_parsing_cv_enabled;
-		this.getRegistrationFormData();
+		this.getRegistrationFormData({});
 		this.getRegistrationFormSteps();
 		this.getCurrentUserData();
 	}
@@ -115,7 +115,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		this.router.navigate(['/job-seeker/profile']);
 	}
 
-	getRegistrationFormData(actionType?: string): any {
+	getRegistrationFormData({ actionType }: { actionType?: string }): void {
 		this.registrationFormService.getRegistrationFormData().subscribe(
 			(data: Profile) => {
 				if (!data.completed) {
@@ -149,12 +149,13 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		firstDraft?: number;
 		actionType?: string;
 	}): number {
+		const { back, draft, next } = this.formActionTypes;
 		switch (actionType) {
-			case this.formActionTypes.back:
+			case back:
 				return currentStep - 1;
-			case this.formActionTypes.next:
+			case next:
 				return completeStep;
-			case this.formActionTypes.draft:
+			case draft:
 				return currentStep;
 			default:
 				return firstDraft && firstDraft >= 0 ? firstDraft - 1 : currentStep;
@@ -162,8 +163,8 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	}
 
 	processRegistrationData({ data, actionType }: { data: Profile; actionType?: string }): Profile {
-		const hasDraft = data?.registration_draft && data?.registration_draft?.length > 0;
-		const firstDraft = hasDraft ? data?.registration_draft?.[0].step_index : undefined;
+		const hasDraft = data?.draft_registration && data?.draft_registration?.length > 0;
+		const firstDraft = hasDraft ? data?.draft_registration?.[0].step_index : undefined;
 		this.activeStepNumber = this.calculateActiveStepNumber({
 			actionType,
 			firstDraft,
@@ -171,11 +172,9 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			completeStep: data.complete_step,
 		});
 		const registrationDraft = hasDraft
-			? data?.registration_draft?.find(
-					(draft: IRegistrationDraft) => draft.step_index - 1 === this.activeStepNumber,
-			  )
+			? data?.draft_registration?.find(({ step_index }) => step_index - 1 === this.activeStepNumber)
 			: null;
-		this.isRegistrationDraft = !!registrationDraft;
+		this.isDraftRegistration = !!registrationDraft;
 
 		return Object.assign({}, data, registrationDraft?.draft, registrationDraft?.draft?.custom_fields) as Profile;
 	}
@@ -238,7 +237,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					}
 					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 					const actionType = isDraft ? this.formActionTypes.draft : this.formActionTypes.next;
-					this.getRegistrationFormData(actionType);
+					this.getRegistrationFormData({ actionType });
 				} else {
 					const userData = this.currentUserService.getUserData();
 					userData.user.completed = data.completed;
@@ -290,7 +289,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		}
 		this.isSubmitDisabled = true;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-		this.getRegistrationFormData(this.formActionTypes.back);
+		this.getRegistrationFormData({ actionType: this.formActionTypes.back });
 	}
 
 	async canDeactivate(): Promise<boolean> {

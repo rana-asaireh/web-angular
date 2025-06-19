@@ -39,7 +39,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() showMainTitles = true;
 	@Input() showSectionsTitle = true;
 	@Input() showCompositeWrapper = true;
-	@Input() isRegistrationDraft = true;
+	@Input() isDraftRegistration = false;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
@@ -104,7 +104,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 				!this.profileData[field.key] &&
-				!this.isRegistrationDraft &&
+				!this.isDraftRegistration &&
 				jobseeker_sector
 			) {
 				const jobSeekerSectorId = jobseeker_sector?._id;
@@ -115,7 +115,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
 				!this.profileData[field.key] &&
-				!this.isRegistrationDraft &&
+				!this.isDraftRegistration &&
 				jobseeker_nationality
 			) {
 				const jobSeekerNationalityId = jobseeker_nationality?._id;
@@ -126,7 +126,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
 				!this.profileData[field.key] &&
-				!this.isRegistrationDraft &&
+				!this.isDraftRegistration &&
 				jobseeker_country_of_residence
 			) {
 				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
