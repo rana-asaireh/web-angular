@@ -357,7 +357,16 @@ export class InterviewItemComponent implements OnInit {
 	checkIfCurrentUserFilledEvaluation(): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id;
 		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: Evaluation) => {
-			return evaluation?.by?._id === currentUserId;
+			return (
+				evaluation?.by?._id === currentUserId ||
+				(evaluation?.submitted &&
+					this.interview.interviewers.find(({ interviewer_group = {} }) => {
+						return (
+							interviewer_group?.admins?.some(({ _id }) => _id === evaluation?.by?._id) &&
+							interviewer_group?.admins?.some(({ _id }) => _id === currentUserId)
+						);
+					}))
+			);
 		});
 		if (this.currentEvaluation) {
 			this.evaluator = this.fullNamePipe.transform(
@@ -366,6 +375,7 @@ export class InterviewItemComponent implements OnInit {
 			this.evaluationForm = this.currentEvaluation.evaluation_form;
 			return this.currentEvaluation.submitted;
 		}
+
 		return false;
 	}
 
@@ -541,7 +551,7 @@ export class InterviewItemComponent implements OnInit {
 
 	checkApproval(): void {
 		this.currentApprover = this.interview.approvers?.find(approver =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver.approver._id }),
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver?.approver?._id }),
 		);
 		const approvers = this.interview.approvers;
 		this.canApprove =
