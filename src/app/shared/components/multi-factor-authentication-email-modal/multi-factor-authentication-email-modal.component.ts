@@ -15,8 +15,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
-import { isValidNumber, ONE_NUM_REGEX } from '@shared/constants/regex';
+import { ONE_NUM_REGEX } from '@shared/constants/regex';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
+import { isValidNumber } from '../input-builder/dynamic-input-painter/dynamic-input-painter.service';
 
 @Component({
 	selector: 'hyr-multi-factor-authentication-email-modal',
@@ -58,10 +59,6 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit, Aft
 	@HostListener('document:keydown.enter')
 	enterIsPressed(): void {
 		this.submit();
-	}
-	@HostListener('document:keydown.backspace')
-	handleBackspaceKey(): void {
-		handleBackspaceFocusNavigation(this.mfaInputs.toArray());
 	}
 
 	ngOnInit(): void {
@@ -133,9 +130,7 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit, Aft
 		}
 	}
 
-	handleInputFocus(event: any, index: number): void {
-		const value = event?.event?.control?.value;
-
+	handleInputFocus({ value, index }: { value: string; index: number }): void {
 		if (value?.length === 1 && index < this.mfaInputsFormArray.length - 1) {
 			const nextInput = this.mfaInputs.get(index + 1);
 			nextInput?.nativeElement?.querySelector('input')?.focus();
@@ -147,5 +142,9 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit, Aft
 		if (!isValidNumber({ value: String.fromCharCode(key) })) {
 			$event.event.preventDefault();
 		}
+	}
+
+	handleBackspaceKey({ index }: { index: number }): void {
+		handleBackspaceFocusNavigation({ elements: this.mfaInputs.toArray(), index });
 	}
 }

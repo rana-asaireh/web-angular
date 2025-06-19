@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { ONE_NUM_REGEX } from '@shared/constants/regex';
 
 @Injectable({
 	providedIn: 'root',
@@ -7,13 +8,11 @@ import { FormGroup } from '@angular/forms';
 export class DynamicInputPainterService {
 	trimValue({ form, inputKey }: { form: FormGroup; inputKey: string }): void {
 		const formControl = form.controls?.[inputKey];
-		const value = formControl?.value;
-
-		if (typeof value === 'string') {
-			const trimmed = value.trim();
-			if (trimmed !== value) {
-				formControl.setValue(trimmed);
-			}
-		}
+		formControl?.setValue(formControl?.value?.trim());
 	}
 }
+
+// Validates that the input contains exactly one numeric digit (0–9).
+export const isValidNumber = ({ value }: { value: string }): boolean => {
+	return ONE_NUM_REGEX.test(value);
+};

@@ -21,8 +21,9 @@
 					[formGroup]="$any(input)"
 					formArrayName="mfaInputs"
 					(paste)="pasteCodeIntoFields($event)"
-					(textBoxInputChanged)="handleInputFocus($event, i)"
+					(textBoxInputChanged)="handleInputFocus({ value: $event?.event?.control?.value, index: i })"
 					(textBoxInputKeypress)="onInputKeyPress($event)"
+					(keydown.backspace)="handleBackspaceKey({ index: i })"
 					#mfaInputs
 				></hyr-dynamic-input-painter>
 			</div>

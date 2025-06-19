@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -7,8 +7,9 @@ import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { RecaptchaService } from '../../recaptcha.service';
-import { isValidNumber, ONE_NUM_REGEX } from '@shared/constants/regex';
+import { ONE_NUM_REGEX } from '@shared/constants/regex';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
+import { isValidNumber } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
@@ -45,11 +46,6 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		private toastService: ToastService,
 		private recaptchaService: RecaptchaService,
 	) {}
-	@HostListener('document:keydown.backspace')
-	handleBackspaceKey(): void {
-		handleBackspaceFocusNavigation(this.mfaInputs.toArray());
-		handleBackspaceFocusNavigation(this.mfaConfirmInputs.toArray());
-	}
 
 	ngOnInit(): void {
 		this.recaptchaService.loadScript();
@@ -138,6 +134,14 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		if (isValidNumber({ value: $event?.event?.control?.value }) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
+	}
+
+	handleBackspaceKeyMfaInputs({ index }: { index: number }): void {
+		handleBackspaceFocusNavigation({ elements: this.mfaInputs.toArray(), index });
+	}
+
+	handleBackspaceKeyMfaConfirmInputs({ index }: { index: number }): void {
+		handleBackspaceFocusNavigation({ elements: this.mfaConfirmInputs.toArray(), index });
 	}
 
 	ngOnDestroy(): void {

@@ -45,7 +45,3 @@ export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({
 		numberOfAllowedDecimal && numberOfAllowedDecimal > 0 ? `^\\d*\\.?\\d{0,${numberOfAllowedDecimal}}$` : `^\\d*$`,
 	);
 };
-// Validates that the input contains exactly one numeric digit (0–9).
-export const isValidNumber = ({ value }: { value: string }): boolean => {
-	return ONE_NUM_REGEX.test(value);
-};

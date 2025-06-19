@@ -22,12 +22,11 @@ export const cloneTemplateDataObject = <T>(templateData: T): T => {
  *
  * @param elements - QueryList of input container elements (e.g., ViewChildren)
  */
-export function handleBackspaceFocusNavigation(elements: ElementRef[]): void {
-	const activeIndex = elements.findIndex(el => el.nativeElement.contains(document.activeElement));
-	const currentInput = elements[activeIndex]?.nativeElement.querySelector('input');
+export function handleBackspaceFocusNavigation({ elements, index }: { elements: ElementRef[]; index: number }): void {
+	const currentInput = elements[index]?.nativeElement.querySelector('input');
 
-	if (currentInput && currentInput.value === '' && activeIndex > 0) {
-		const prevInput = elements[activeIndex - 1];
+	if (currentInput?.value === '' && index > 0) {
+		const prevInput = elements[index - 1];
 		prevInput?.nativeElement?.querySelector('input')?.focus();
 	}
 }
