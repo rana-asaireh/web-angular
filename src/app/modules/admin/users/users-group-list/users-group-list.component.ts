@@ -121,14 +121,6 @@ export class UsersGroupListComponent implements OnInit {
 								);
 								this.loadGroups();
 							},
-							error: () => {
-								this.toastService.show(
-									this.translateService.instant('settings.delete_value_error', {
-										value: userGroup.name,
-									}),
-									{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
-								);
-							},
 						});
 				}
 			})
