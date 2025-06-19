@@ -479,7 +479,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 
 	inChargeRequiredError = false;
-	showReferenceMessageLimits = false;
+	showReferenceErrorMessageLimits = false;
 	canApproveError = false;
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
@@ -1496,7 +1496,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.valid &&
 			!this.inChargeRequiredError &&
 			!this.canApproveError &&
-			!this.showReferenceMessageLimits
+			!this.showReferenceErrorMessageLimits
 		) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
@@ -1573,9 +1573,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 				minimum_number_of_references: minimumReference,
 				maximum_number_of_references: maximumReference,
 			} = this.form.getRawValue();
-			this.showReferenceMessageLimits = minimumReference > maximumReference;
+			this.showReferenceErrorMessageLimits = minimumReference > maximumReference;
 		} else {
-			this.showReferenceMessageLimits = false;
+			this.showReferenceErrorMessageLimits = false;
 		}
 	}
 

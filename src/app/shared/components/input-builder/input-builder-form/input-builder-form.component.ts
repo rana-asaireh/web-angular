@@ -68,7 +68,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
 	@Input() resetOnChangeInputType = true;
-	@Input() showReferenceMessageLimits = false;
+	@Input() showReferenceErrorMessageLimits = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	@Output() joiningDatesChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
