@@ -90,6 +90,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	};
 
 	maximumNumberOfReferences = 1;
+	minimumNumberOfReferences = 1;
 	isFirstLevelInCharge = false;
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
@@ -107,7 +108,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.completedForms = [];
 		this.formGroup.addControl('referrersFormArray', this.fb.array([]));
 		this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
-		this.maximumNumberOfReferences = this.item?.input_definition?.maximum_number_of_references || 1;
+		this.setReferenceLimits();
 	}
 	ngOnChanges(changes: SimpleChanges) {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
@@ -119,6 +120,12 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 				this.addReferrers({ referenceCheck: this.lastAction?.reference_check });
 			}
 		}
+	}
+
+	setReferenceLimits(): void {
+		const inputDefinition = this.item?.input_definition;
+		this.maximumNumberOfReferences = inputDefinition?.maximum_number_of_references ?? 1;
+		this.minimumNumberOfReferences = inputDefinition?.minimum_number_of_references ?? 1;
 	}
 
 	addReferrers({ referenceCheck }: { referenceCheck?: ReferenceCheckEasyApprovalDetails[] }): void {

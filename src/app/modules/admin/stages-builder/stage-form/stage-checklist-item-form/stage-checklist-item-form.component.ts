@@ -486,6 +486,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 
 	inChargeRequiredError = false;
+	showReferenceErrorMessageLimits = false;
 	canApproveError = false;
 	inChargeUploadError = false;
 	inChargeLevelsError = false;
@@ -1357,6 +1358,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		});
 	}
+
 	enableDisableOfficerApproversDropdown(): void {
 		(this.form?.controls?.levels as FormArray).controls.forEach(formGroup => {
 			const officerCanConfirmValue = formGroup.value.officerCanConfirm;
@@ -1523,6 +1525,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	submitStageChecklistItemPopup(): void {
 		this.form?.markAllAsTouched();
+		this.checkReferenceLimits();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		if (
 			this.selectedInputType === COMPOSITE &&
@@ -1545,7 +1548,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.removeControl(this.level1Incharge.key);
 		}
 		const validateFormErrors = this.validateFormErrors();
-		if (this.form?.valid && validateFormErrors) {
+		if (this.form?.valid && validateFormErrors && !this.showReferenceErrorMessageLimits) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();
@@ -1611,6 +1614,21 @@ export class StageChecklistItemFormComponent implements OnInit {
 						: [],
 			};
 			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
+		}
+	}
+
+	checkReferenceLimits(): void {
+		if (!this.form) {
+			return;
+		}
+		if (this.selectedInputType === REFERENCE_CHECK) {
+			const {
+				minimum_number_of_references: minimumReference,
+				maximum_number_of_references: maximumReference,
+			} = this.form.getRawValue();
+			this.showReferenceErrorMessageLimits = minimumReference > maximumReference;
+		} else {
+			this.showReferenceErrorMessageLimits = false;
 		}
 	}
 
