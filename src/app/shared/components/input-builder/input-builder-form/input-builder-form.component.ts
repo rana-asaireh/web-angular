@@ -68,7 +68,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
 	@Input() resetOnChangeInputType = true;
-	@Input() canShowReferenceMessageLimets = false;
+	@Input() showReferenceMessageLimits = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	@Output() joiningDatesChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
@@ -666,10 +666,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		}
 		if (this.inputData?.type === REFERENCE_CHECK) {
-			const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
-			referenceLimits.forEach(reference => {
-				this.formGroup.addControl(reference.key, this.inputsGenerator.generateFormControl(reference));
-			});
+			this.addReferenceLimitsControlsToFormGroup();
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
@@ -728,6 +725,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowJoiningDateTimeCheckbox();
 		this.checkIfCanSecondaryEmailCheckbox();
 		this.checkIfCanShowAddSignatureCheckbox();
+	}
+
+	addReferenceLimitsControlsToFormGroup(): void {
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
+		referenceLimits.forEach(reference => {
+			this.formGroup.addControl(reference.key, this.inputsGenerator.generateFormControl(reference));
+		});
+	}
+
+	removeReferenceLimitsControlsFromFormGroup(): void {
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
+		referenceLimits.forEach(reference => {
+			this.formGroup.removeControl(reference.key);
+		});
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -933,17 +944,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
 		}
-		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
 		if ($event.id === REFERENCE_CHECK) {
 			this.maximumNumberOfReferences.value = 1;
 			this.minimumNumberOfReferences.value = 1;
-			referenceLimits.forEach(reference => {
-				this.formGroup.addControl(reference.key, this.inputsGenerator.generateFormControl(reference));
-			});
+			this.addReferenceLimitsControlsToFormGroup();
 		} else {
-			referenceLimits.forEach(reference => {
-				this.formGroup.removeControl(reference.key);
-			});
+			this.removeReferenceLimitsControlsFromFormGroup();
 		}
 
 		this.initShowFilterAsInput();

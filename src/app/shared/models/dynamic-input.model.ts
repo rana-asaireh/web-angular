@@ -58,9 +58,9 @@ export interface DynamicInput {
 	is_sensitive_data?: boolean;
 	visible_to_internal_data_hub_view?: boolean;
 	maximum_number_of_references?: number;
+	minimum_number_of_references?: number;
 	is_joining_date_time?: boolean;
 	add_signature?: boolean;
-	minimum_number_of_references?: number;
 }
 
 export interface DynamicInputConfigs {

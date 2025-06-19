@@ -191,7 +191,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			this.editableMode &&
 			this.enabledChecklistItem &&
 			!this.lastAction?.reference_check?.[0]?.reference_name?.length &&
-			this.referrerFormArray.value.length > this.minimumNumberOfReferences
+			this.referrerFormArray?.value?.length > this.minimumNumberOfReferences
 		);
 	}
 }
