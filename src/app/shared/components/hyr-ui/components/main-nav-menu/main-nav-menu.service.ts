@@ -41,6 +41,13 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+
+		const jobSeekerJobsDefaultLink = websiteSettings?.hide_jobs_from_candidate_side
+			? !websiteSettings?.hide_my_jobs_from_candidate_side
+				? '/job-seeker/jobs/my-jobs'
+				: '/job-seeker/jobs/suggested-jobs'
+			: '/job-seeker/jobs/all-jobs';
+
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -253,7 +260,7 @@ export class MainNavMenuService {
 						hasPermission: websiteSettings?.show_job_suggestions,
 					},
 				],
-				link: '/job-seeker/jobs/all-jobs',
+				link: jobSeekerJobsDefaultLink,
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
