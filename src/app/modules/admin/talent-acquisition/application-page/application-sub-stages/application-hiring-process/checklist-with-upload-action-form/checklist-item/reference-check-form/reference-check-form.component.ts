@@ -186,12 +186,4 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			!this.enabledChecklistItem || this.isFirstLevelInCharge || !this.lastAction || this.completedForms[index]
 		);
 	}
-	canShowDeleteIcon(): boolean {
-		return !!(
-			this.editableMode &&
-			this.enabledChecklistItem &&
-			!this.lastAction?.reference_check?.[0]?.reference_name?.length &&
-			this.referrerFormArray?.value?.length > this.minimumNumberOfReferences
-		);
-	}
 }
