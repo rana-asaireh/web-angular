@@ -23,7 +23,6 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
-
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -31,6 +30,8 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
+import { AbstractControl } from '@angular/forms';
+import { oneNumberCheck } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -924,5 +925,32 @@ export class AuthService {
 			code: googleMeetAuthCode,
 			redirect_uri: GOOGLE_MEET_REDIRECTION_URL,
 		});
+	}
+}
+
+/**
+ * Replaces the content of an MFA input field with a new character
+ * if it's a valid one-digit number, and syncs it with its form control.
+ *
+ * @param event - The keyboard event from input
+ * @param index - The index of the input in the FormArray
+ * @param control - The specific form control to update (i.e., mfaFormArray.at(index).get('mfaNum'))
+ */
+export function handleMfaInputOverwrite({ event, control }: { event: any; control: AbstractControl | null }): void {
+	const key: number = event?.keyCode || event?.which;
+	const inputChar = String.fromCharCode(key);
+	const inputElement = event.target as HTMLInputElement;
+
+	// Validate input
+	if (!oneNumberCheck({ value: inputChar })) {
+		event.preventDefault();
+		return;
+	}
+
+	// Replace value if already filled
+	if (inputElement.value.length === 1) {
+		event.preventDefault();
+		inputElement.value = inputChar;
+		control?.setValue(inputChar);
 	}
 }

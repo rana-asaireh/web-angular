@@ -33,7 +33,7 @@
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
 						(textBoxInputChanged)="focusNext($event, i)"
-						(textBoxInputKeypress)="mfaInputUpdated($event)"
+						(textBoxInputKeypress)="mfaInputUpdated({ event: $event?.event, index: i })"
 						(keydown.backspace)="handleBackspaceKeyMfaInputs({ index: i })"
 						#mfaInputs
 					></hyr-dynamic-input-painter>
@@ -50,7 +50,7 @@
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
 						(textBoxInputChanged)="focusNext($event, i + MFA_NUMBER_OF_INPUTS)"
-						(textBoxInputKeypress)="mfaInputUpdated($event)"
+						(textBoxInputKeypress)="mfaConfirmInputUpdated({ event: $event?.event, index: i })"
 						(keydown.backspace)="handleBackspaceKeyMfaConfirmInputs({ index: i })"
 						#mfaConfirmInputs
 					></hyr-dynamic-input-painter>

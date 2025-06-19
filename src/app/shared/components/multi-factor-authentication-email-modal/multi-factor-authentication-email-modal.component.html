@@ -22,7 +22,7 @@
 					formArrayName="mfaInputs"
 					(paste)="pasteCodeIntoFields($event)"
 					(textBoxInputChanged)="handleInputFocus({ value: $event?.event?.control?.value, index: i })"
-					(textBoxInputKeypress)="onInputKeyPress($event)"
+					(textBoxInputKeypress)="onInputKeyPress({ event: $event?.event, index: i })"
 					(keydown.backspace)="handleBackspaceKey({ index: i })"
 					#mfaInputs
 				></hyr-dynamic-input-painter>

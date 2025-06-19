@@ -112,7 +112,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	}
 
 	onChange(): void {
-		this.isValidNumber();
+		this.oneNumberCheck();
 		this.inputChange.emit({
 			input: this.input,
 			control: this.form.controls[this.input.key],
@@ -149,7 +149,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 		this.valueChangeSubscription?.unsubscribe();
 	}
 
-	isValidNumber() {
+	oneNumberCheck() {
 		this.validNumber = true;
 		if (this.form.controls[this.input.key].value && !this.privateIntlTelInput.isValidNumber()) {
 			this.validNumber = false;

@@ -13,6 +13,6 @@ export class DynamicInputPainterService {
 }
 
 // Validates that the input contains exactly one numeric digit (0–9).
-export const isValidNumber = ({ value }: { value: string }): boolean => {
+export const oneNumberCheck = ({ value }: { value: string }): boolean => {
 	return ONE_NUM_REGEX.test(value);
 };

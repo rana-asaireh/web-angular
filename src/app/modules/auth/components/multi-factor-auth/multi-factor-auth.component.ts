@@ -5,11 +5,11 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { AuthService } from '../../auth.service';
+import { AuthService, handleMfaInputOverwrite } from '../../auth.service';
 import { RecaptchaService } from '../../recaptcha.service';
 import { ONE_NUM_REGEX } from '@shared/constants/regex';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
-import { isValidNumber } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
+import { oneNumberCheck } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
@@ -121,17 +121,20 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	mfaInputUpdated($event: { event: any; input: DynamicInput }): void {
-		const key: number = $event?.event?.keyCode || $event?.event?.which;
-		if (!isValidNumber({ value: String.fromCharCode(key) })) {
-			$event.event.preventDefault();
-		}
+	mfaInputUpdated({ event, index }: { event: KeyboardEvent; index: number }): void {
+		const control = this.mfaNums.at(index).get('mfaNum');
+		handleMfaInputOverwrite({ event, control });
+	}
+
+	mfaConfirmInputUpdated({ event, index }: { event: KeyboardEvent; index: number }): void {
+		const control = this.confirmMfaInputs.at(index).get('mfaNum');
+		handleMfaInputOverwrite({ event, control });
 	}
 
 	focusNext($event: any, index: number): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
 		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
-		if (isValidNumber({ value: $event?.event?.control?.value }) && nextInputToFocusOn) {
+		if (oneNumberCheck({ value: $event?.event?.control?.value }) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
 	}
