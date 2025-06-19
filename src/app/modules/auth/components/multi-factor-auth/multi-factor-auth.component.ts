@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -7,12 +7,20 @@ import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { RecaptchaService } from '../../recaptcha.service';
+import { ONE_NUM_REGEX } from '@shared/constants/regex';
+import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
+import {
+	handleMfaInputOverwrite,
+	numericRegexCheck,
+} from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
 	styleUrls: ['./multi-factor-auth.component.scss'],
 })
 export class MultiFactorAuthComponent implements OnInit, OnDestroy {
+	@ViewChildren('mfaInputs', { read: ElementRef }) mfaInputs!: QueryList<ElementRef>;
+	@ViewChildren('mfaConfirmInputs', { read: ElementRef }) mfaConfirmInputs!: QueryList<ElementRef>;
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
 	isMfaUpdated = false;
@@ -24,7 +32,7 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		placeholder: ' ',
 		validations: {
-			pattern: /^[0-9]{1}$/,
+			pattern: ONE_NUM_REGEX,
 			exists: true,
 			maxNumberLength: 1,
 		},
@@ -116,23 +124,30 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	mfaInputUpdated($event: { event: any; input: DynamicInput }): void {
-		const key: number = $event?.event?.keyCode || $event?.event?.which;
-		if (!this.isValidNumber(String.fromCharCode(key))) {
-			$event.event.preventDefault();
-		}
+	mfaInputUpdated({ event, index }: { event: KeyboardEvent; index: number }): void {
+		const control = this.mfaNums.at(index).get('mfaNum');
+		handleMfaInputOverwrite({ event, control });
+	}
+
+	mfaConfirmInputUpdated({ event, index }: { event: KeyboardEvent; index: number }): void {
+		const control = this.confirmMfaInputs.at(index).get('mfaNum');
+		handleMfaInputOverwrite({ event, control });
 	}
 
 	focusNext($event: any, index: number): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
 		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
-		if (this.isValidNumber($event?.event?.control?.value) && nextInputToFocusOn) {
+		if (numericRegexCheck({ value: $event?.event?.control?.value }) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
 	}
-	isValidNumber(value: string): boolean {
-		const regex = new RegExp('^[0-9]{1}$');
-		return regex.test(value);
+
+	handleBackspaceKeyMfaInputs({ index }: { index: number }): void {
+		handleBackspaceFocusNavigation({ elements: this.mfaInputs.toArray(), index });
+	}
+
+	handleBackspaceKeyMfaConfirmInputs({ index }: { index: number }): void {
+		handleBackspaceFocusNavigation({ elements: this.mfaConfirmInputs.toArray(), index });
 	}
 
 	ngOnDestroy(): void {

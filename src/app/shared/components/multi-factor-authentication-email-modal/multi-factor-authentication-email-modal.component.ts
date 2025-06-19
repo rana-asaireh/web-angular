@@ -1,4 +1,13 @@
-import { Component, HostListener, Input, OnInit } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	ElementRef,
+	HostListener,
+	Input,
+	OnInit,
+	QueryList,
+	ViewChildren,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -6,15 +15,19 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
+import { ONE_NUM_REGEX } from '@shared/constants/regex';
+import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
+import { handleMfaInputOverwrite } from '../input-builder/dynamic-input-painter/dynamic-input-painter.service';
 
 @Component({
 	selector: 'hyr-multi-factor-authentication-email-modal',
 	templateUrl: './multi-factor-authentication-email-modal.component.html',
 	styleUrls: ['./multi-factor-authentication-email-modal.component.scss'],
 })
-export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
+export class MultiFactorAuthenticationEmailModalComponent implements OnInit, AfterViewInit {
 	@Input() userId = '';
 	@Input() email = '';
+	@ViewChildren('mfaInputs', { read: ElementRef }) mfaInputs!: QueryList<ElementRef>;
 	formGroup = new FormGroup({});
 	mfa_input: DynamicInput = {
 		key: 'mfa_input',
@@ -22,7 +35,9 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 		placeholder: ' ',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
+			pattern: ONE_NUM_REGEX,
 			exists: true,
+			maxNumberLength: 1,
 		},
 	};
 	isCodeValid = true;
@@ -45,9 +60,14 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 	enterIsPressed(): void {
 		this.submit();
 	}
+
 	ngOnInit(): void {
 		this.setupMFAFormArray();
 		this.formatEmail();
+	}
+
+	ngAfterViewInit(): void {
+		this.mfaInputs.get(0)?.nativeElement.querySelector('input')?.focus();
 	}
 
 	formatEmail(): void {
@@ -108,5 +128,21 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 			const fieldFormGroup = this.mfaInputsFormArray.controls[i] as FormGroup;
 			fieldFormGroup.controls.mfa_input.patchValue(splittedContent?.[i]);
 		}
+	}
+
+	handleInputFocus({ value, index }: { value: string; index: number }): void {
+		if (value?.length === 1 && index < this.mfaInputsFormArray.length - 1) {
+			const nextInput = this.mfaInputs.get(index + 1);
+			nextInput?.nativeElement?.querySelector('input')?.focus();
+		}
+	}
+
+	onInputKeyPress({ event, index }: { event: KeyboardEvent; index: number }): void {
+		const control = this.mfaInputsFormArray.at(index).get('mfa_input');
+		handleMfaInputOverwrite({ event, control });
+	}
+
+	handleBackspaceKey({ index }: { index: number }): void {
+		handleBackspaceFocusNavigation({ elements: this.mfaInputs.toArray(), index });
 	}
 }
