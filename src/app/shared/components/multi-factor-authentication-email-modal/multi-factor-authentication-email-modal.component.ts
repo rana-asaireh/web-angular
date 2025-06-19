@@ -12,11 +12,12 @@ import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { AuthService, handleMfaInputOverwrite } from 'src/app/modules/auth/auth.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 import { ONE_NUM_REGEX } from '@shared/constants/regex';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
+import { handleMfaInputOverwrite } from '../input-builder/dynamic-input-painter/dynamic-input-painter.service';
 
 @Component({
 	selector: 'hyr-multi-factor-authentication-email-modal',
