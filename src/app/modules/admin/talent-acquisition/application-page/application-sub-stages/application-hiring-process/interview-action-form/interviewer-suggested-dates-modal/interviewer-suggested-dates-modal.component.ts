@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { InterviewerSuggestedDate } from '@shared/models/interview.model';
+import { InterviewerSuggestedDate, InterviewerSuggestedDatesItem } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -8,7 +8,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./interviewer-suggested-dates-modal.component.scss'],
 })
 export class InterviewerSuggestedDatesModalComponent implements OnInit {
-	@Input() suggestedDates!: InterviewerSuggestedDate[];
+	@Input() interviewerSuggestedDatesItem!: InterviewerSuggestedDatesItem;
 	interviewersSuggestedDateMap = new Map<string, InterviewerSuggestedDate[]>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.suggested_dates',
@@ -16,11 +16,13 @@ export class InterviewerSuggestedDatesModalComponent implements OnInit {
 	};
 
 	ngOnInit(): void {
-		this.prepareInterviewersSuggestedDate();
+		if (this.interviewerSuggestedDatesItem?.interviewer_group) {
+			this.prepareInterviewersSuggestedDate();
+		}
 	}
 
 	prepareInterviewersSuggestedDate(): void {
-		this.suggestedDates.forEach(suggestedDate => {
+		this.interviewerSuggestedDatesItem?.suggested_dates.forEach(suggestedDate => {
 			const interiewerId = suggestedDate.interviewer.interviewer._id;
 			const currentMapItemValue = this.interviewersSuggestedDateMap.get(
 				suggestedDate?.interviewer?.interviewer?._id,
