@@ -11,6 +11,7 @@
     "acceptance_date":"Acceptance Date",
     "accepted_offers":"Accepted Offers",
     "export_dashboard_to_excel": "Generating dashboard report, it will be sent to your email.",
+    "export_referred_candidates_to_excel": "Generating referred candidates report, it will be sent to your email.",
     "data_loading_failed_pls_try_again":"Data loading failed, please try again",
     "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
     "total_count": "Total Count",
@@ -105,6 +106,7 @@
     "total_number_of_sourcing": "Total No. of Sourcing",
     "total_number_of_published": "Total No. of Published",
     "total_number_of_open_vacancies": "Total No. of Open Vacancies",
+    "total_no_of_referred_candidates": "Total No. of Referred Candidates",
     "job_number": "Job Number",
     "job_title": "Job Title",
     "number_of_vacancies": "No. of Vacancies",
@@ -119,6 +121,7 @@
     "transfer_jobs": "Transfer Jobs",
     "sourcing_jobs": "Sourcing Jobs",
     "balance_jobs": "Balance Jobs",
+    "referred_candidates": "Referred Candidates",
     "ref_number": "Reference Number",
     "candidate_name_v2": "Candidate Name",
     "candidate_email": "Candidate Email",
@@ -287,6 +290,9 @@
     "joining_date":"Joining Date",
     "job_post_units": "Job Post Units",
     "job_creation_date": "Job Creation Date",
-    "job_expiration_date": "Job Expiration Date"
+    "job_expiration_date": "Job Expiration Date",
+    "referred_by": "Referred By",
+    "current_status": "Current Status",
+    "search_by_candidate_name": "Search by Candidate Name"
 }
 }

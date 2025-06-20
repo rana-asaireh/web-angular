@@ -1,5 +1,5 @@
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
@@ -531,6 +531,23 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'latest_evaluation_rating',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'referred_by',
+				label: 'referred_by',
+				options: [],
+				dropdown_values_key: DROPDOWN_VALUES.REFERRED_BY,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
