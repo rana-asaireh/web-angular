@@ -2,6 +2,7 @@ import { User } from '@shared/models/user.model';
 import { ActionCategory, CheckListItem } from '@shared/models/stages.model';
 import { DynamicInput } from './dynamic-input.model';
 import { Admin } from './admin.model';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 export interface ChecklistAction {
 	checked?: boolean;
 	file?: string;
@@ -15,8 +16,8 @@ export interface ChecklistAction {
 	response?: StatusResponse;
 	input_definition: DynamicInput;
 	additional_data: any[];
+	reference_check?: ReferenceCheckEasyApprovalDetails[];
 }
-
 export interface StatusResponse {
 	status: number;
 	at: Date;

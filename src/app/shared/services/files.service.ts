@@ -24,15 +24,12 @@ export class FilesService {
 	) {}
 
 	getFile(fileKey: string): Observable<any> {
+		const url = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		return this.http
-			.get(`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))}`, {
+			.get(url, {
 				responseType: 'blob',
 			})
-			.pipe(
-				map((result: any) => {
-					return result;
-				}),
-			);
+			.pipe(map((result: any) => result));
 	}
 
 	uploadFile(file: File, persist: boolean = false): Observable<{ file_key: string }> {

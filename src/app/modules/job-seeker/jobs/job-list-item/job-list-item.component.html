@@ -90,6 +90,15 @@
 				[routerLink]="'/jobs/details/' + jobPost._id"
 			>
 			</hyr-button>
+
+			<hyr-button
+				*ngIf="shouldShowReferCandidateButton"
+				label="job_seeker.refer_candidate"
+				type="btn-outline-secondary"
+				icon="ri-user-add-line"
+				(clicked)="openReferCandidateModal({ event: $event })"
+			></hyr-button>
+
 			<div class="d-none d-md-flex ml-auto">
 				<ng-container [ngTemplateOutlet]="salary"> </ng-container>
 			</div>

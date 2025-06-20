@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy, OnInit } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
@@ -11,7 +11,7 @@ import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnDestroy {
+export class FormInputComponent implements OnDestroy, OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -53,6 +53,7 @@ export class FormInputComponent implements OnDestroy {
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	document = document;
 	MAX_INPUT_CHARACTERS_LIMIT = MAX_INPUT_CHARACTERS_LIMIT;
+	labelTranslationVariables: { [key: string]: string | number } = {};
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
 	validator: any;
@@ -70,6 +71,9 @@ export class FormInputComponent implements OnDestroy {
 		};
 	}
 
+	ngOnInit(): void {
+		this.initializeLabelTranslationVariables();
+	}
 	// to get input label specially radio input
 	getInputLabel(): string {
 		return this.input.controlType === CONTROLLER_TYPES.RADIO
@@ -77,6 +81,10 @@ export class FormInputComponent implements OnDestroy {
 				? this.input?.label
 				: this.input?.config?.mainRadioLabel
 			: this.input?.label;
+	}
+
+	initializeLabelTranslationVariables() {
+		this.labelTranslationVariables = this.input?.config?.labelTranslationVariables || {};
 	}
 
 	isFormValid(): boolean {
