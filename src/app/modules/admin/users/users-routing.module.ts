@@ -3,6 +3,7 @@ import { AdminsListGuard } from './guards/admins-list.guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { GrantedAdminsListGuard } from './guards/granted-admins-.guard';
+
 const routes: Routes = [
 	{
 		path: '',

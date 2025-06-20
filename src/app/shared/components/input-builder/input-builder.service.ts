@@ -126,6 +126,7 @@ export class InputBuilderService {
 				allowed_joining_days: formValues.allowed_joining_days,
 				selected_joining_dates: selectedJoiningDate,
 			}),
+			add_signature: !!formValues.add_signature,
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
 			maximum_number_of_references: formValues.maximum_number_of_references,
 		};

@@ -1,6 +1,8 @@
 {
     "talent_acquisition": {
+        "approver": "الموافق {{index}}",
         "education_information" : "معلومات التعليم",
+        "submission_date" : "تاريخ الإرسال",
         "schedule_interview" : "جدولة مقابلة",
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
         "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
@@ -667,6 +669,7 @@
         "internal": "داخلي",
         "external": "خارجي",
         "referred_by": " رشح من قبل {{name}}",
+        "candidate_referred_by": "رشح من قبل - {{name}}",
         "registration_form": "نموذج التسجيل",
         "date_from": "التاريخ من",
         "date_to": "التاريح الى",
@@ -850,11 +853,20 @@
         "share_item_with_in_charge": "مشاركة العنصر مع المستخدمين المسؤولين",
         "select_in_charge_users": "حدد المسؤولين المستخدمين",
         "reference_check_candidate_name_at_job_title": "التحقق من مرجع {{candidateName}} لوظيفة {{jobTitle}} ",
-        "please_provide_your_feedback_below": "يرجى تقديم ملاحظاتك أدناه",
+        "please_fill_out_the_following_form": "يرجى تعبئة النموذج التالي",
         "reference_feedback": "ملاحظات المرجع",
         "referrer_name": "اسم المرجع",
         "referrer_email": "البريد الالكتروني للمرجع",
         "reference_check": "التحقق من المرجع",
-        "print_interview": "طباعة المقابلة"
+        "print_interview": "طباعة المقابلة",
+        "requester_name": "اسم صاحب الطلب",
+        "requester_email": "البريد الالكتروني",
+        "request_date": "تاريخ الطلب",
+        "this_admin_access_request_was_accepted_by": "تم قبول طلب الوصول الإداري هذا من قبل {{by}}",
+        "this_admin_access_request_was_rejected_by": "تم رفض طلب الوصول الإداري هذا من قبل {{by}}",
+        "interview_index":"المقابلة #{{interviewIndex}}",
+        "interviewer":"المحاور",
+        "recommendation":"التوصية",
+        "general_comments":"تعليقات عامة"
     }
 }

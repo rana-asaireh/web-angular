@@ -90,6 +90,14 @@ const routes: Routes = [
 				path: 'users',
 				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
 			},
+
+			{
+				path: 'access-requests',
+				loadChildren: () =>
+					import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
+						m => m.AdminAccessRequestsModule,
+					),
+			},
 			{
 				path: 'hiring-program',
 				canActivate: [HiringProgramGuard],
