@@ -431,8 +431,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	prepareInterViewForm(): void {
 		this.interviewTabInitialized = true;
-		// const fullNamePipe = new FullNamePipe();
-
 		this.loadApproversWithGroups();
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',

@@ -104,14 +104,13 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 				!this.isEvaluationFormHistory
 			) {
 				// add the interviewers that didn't submit any evaluation yet
+				const { first_name, middle_name, last_name } = interviewer.interviewer || {};
 				this.allEvaluationResults.push({
 					by: {
 						_id: interviewer?.interviewer?._id || interviewer?.interviewer_group?.admins?.[0]?._id,
-						first_name:
-							interviewer?.interviewer?.first_name ||
-							this.talentAcquisitionService.getInterviewerLabel({ interviewer }),
-						middle_name: interviewer?.interviewer?.middle_name,
-						last_name: interviewer?.interviewer?.last_name,
+						first_name: first_name || this.talentAcquisitionService.getInterviewerLabel({ interviewer }),
+						middle_name,
+						last_name,
 					},
 					version: this.interview?.evaluation_version?.find(evaluation =>
 						this.talentAcquisitionService.isEvaluationFormFilled({
