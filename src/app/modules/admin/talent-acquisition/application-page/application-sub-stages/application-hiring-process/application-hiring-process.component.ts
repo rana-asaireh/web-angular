@@ -68,6 +68,7 @@ import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model'
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -668,31 +669,39 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
-		modalReference.result.then(
+		modalReference.componentInstance.formSubmitted.subscribe(
 			(result: {
 				applicantDataId: string;
 				nextStageId: string;
 				notifyCandidate: boolean;
 				htmlProfile: string;
+				check_list_items_approvers: EditApprovalsModalResultData;
+				setModalLoadingFalse?: () => void;
 			}) => {
 				this.isLoading = true;
-				this.talentAcquisitionService.moveToStage(result).subscribe(
-					() => {
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-							{
-								classname: 'bg-success text-light',
-							},
-						);
-						this.checkIfStageHasAnyDocuments();
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
-			},
-			() => {
-				this.isLoading = false;
+				const { setModalLoadingFalse } = result;
+				this.talentAcquisitionService
+					.moveToStage(result)
+					.subscribe(
+						() => {
+							this.toastService.show(
+								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+								{
+									classname: 'bg-success text-light',
+								},
+							);
+							this.checkIfStageHasAnyDocuments();
+							this.modalService.dismissAll();
+						},
+						() => {
+							this.isLoading = false;
+						},
+					)
+					.add(() => {
+						if (setModalLoadingFalse) {
+							setModalLoadingFalse();
+						}
+					});
 			},
 		);
 	}

@@ -365,6 +365,13 @@
         "parsing_process_message_v1":"We are processing your data, this might take a few moments.",
         "upload_cv_for_parsing":"Upload CV for Parsing",
         "cancel_cv_parsing":"Cancel CV Parsing",
-        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?"
+        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?",
+        "refer_candidate": "Refer Candidate",
+        "phone": "Phone",
+        "upload_now": "Upload Now",
+        "candidate_referred_successfully": "Candidate referred successfully",
+        "error_referring_candidate": "Error referring candidate",
+        "referred_candidates": "Referred Candidates",
+        "last_update": "Last Update"
     }
 }

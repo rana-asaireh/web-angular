@@ -80,6 +80,7 @@ import { SelectionBarComponent } from './components/selection-bar/selection-bar.
 import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
+import { SignatureModalComponent } from './components/signature-modal/signature-modal.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 import { JoinArrayPipe } from './pipes/join-array.pipe';
 import { MarkingCriteriaFormComponent } from '@shared/components/survey-components/marking-criteria-form/marking-criteria-form.component';
@@ -345,6 +346,7 @@ const components = [
 	ScoreComponent,
 	PhoneNumberComponent,
 	TextComponent,
+	SignatureModalComponent,
 ];
 
 @NgModule({
@@ -376,6 +378,7 @@ const components = [
 		ConvertScorePipe,
 		getFieldTranslationPipe,
 		DecimalPipe,
+		LocalizedDatePipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

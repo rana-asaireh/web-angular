@@ -4,8 +4,16 @@
 	class="d-flex align-items-end no-gutters flex-grow-1"
 >
 	<ng-container *ngIf="canShowSearch">
-		<div class="flex-grow-1 search-input">
+		<div class="flex-grow-1 search-input position-relative" [ngClass]="{ 'has-icon': showSearchHint }">
 			<hyr-form-input [input]="inputSchema" [form]="searchInputFormGroup" size="lg"></hyr-form-input>
+			<i
+				*ngIf="showSearchHint"
+				class="ri-information-line info-icon fs-27 position-absolute cursor-pointer text-secondary"
+				[ngbPopover]="'others.search_bar_hint' | translate"
+				[placement]="tooltipPlacement"
+				triggers="mouseenter:mouseleave"
+				popoverClass="popover-sm"
+			></i>
 		</div>
 
 		<hyr-button

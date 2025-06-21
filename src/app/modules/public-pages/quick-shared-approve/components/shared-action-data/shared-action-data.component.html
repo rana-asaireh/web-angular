@@ -79,3 +79,6 @@
 		(updateEducationInformationSubmitted)="updateEducationInformationClicked($event)"
 	></hyr-education-information-easy-approval-schema>
 </div>
+<div *ngIf="actionType === pageActions.ADMIN_ACCESS_REQUEST && adminAccessRequest">
+	<hyr-admin-access-request-info [adminAccessRequest]="adminAccessRequest"></hyr-admin-access-request-info>
+</div>

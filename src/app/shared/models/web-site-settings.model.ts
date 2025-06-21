@@ -136,6 +136,7 @@ export interface WebsiteSettings {
 	hide_jobs_from_candidate_side: boolean;
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
+	show_referred_candidates_from_candidate_side: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
@@ -184,7 +185,9 @@ export interface WebsiteSettings {
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
+	sso_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
