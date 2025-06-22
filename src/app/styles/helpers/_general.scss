@@ -46,8 +46,8 @@
 
 	.print-only {
 		display: block !important;
-		-webkit-print-color-adjust: exact;
-		color-adjust: exact;
+		-webkit-print-color-adjust: exact !important;
+		color-adjust: exact !important;
 	}
 }
 
