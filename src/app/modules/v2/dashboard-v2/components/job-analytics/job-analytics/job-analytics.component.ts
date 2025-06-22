@@ -1056,12 +1056,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			currentHiringStatusParams: {
 				...(hiring_status_stage_template && { hiring_status_stage_template }),
 			},
-			hiringStatusEmployerParams: {
-				...(hiring_status_employer && { hiring_status_employer }),
-			},
-			lastStageStatusEmployerParams: {
-				...(last_stage_status_employer && { last_stage_status_employer }),
-			},
+			...(this.isEmployerSystem && {
+				hiringStatusEmployerParams: {
+					...(hiring_status_employer && { hiring_status_employer }),
+				},
+				lastStageStatusEmployerParams: {
+					...(last_stage_status_employer && { last_stage_status_employer }),
+				},
+			}),
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
 			},
