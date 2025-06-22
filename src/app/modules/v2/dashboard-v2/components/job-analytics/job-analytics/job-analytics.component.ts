@@ -35,7 +35,8 @@ import { takeUntil } from 'rxjs/operators';
 import { FilterPayload, LastStageJobsResponse, JobSourcingItem } from '@shared/models/dashboard-data.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { MultiEmployerService } from 'src/app/modules/v2/multi-Employer/service/multi-employer.service'; // Import MultiEmployerService
+import { MultiEmployerService } from 'src/app/modules/v2/multi-Employer/service/multi-employer.service';
+import { SectionsParamsJobAnalytics } from '@shared/models/job-analytics-models'; // Import MultiEmployerService
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -290,7 +291,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	OrgStructuresList: OrgStructure[] = [];
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	lastActivitiesPage = 1;
-	sectionsParams = {
+	sectionsParams: SectionsParamsJobAnalytics = {
 		jobsVsApplicationsParams: {},
 		jobsByCountriesAndCities: {},
 		vacancyAnalysisParams: {},
