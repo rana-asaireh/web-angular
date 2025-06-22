@@ -236,8 +236,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					} else {
 						this.activeStepNumber = data.complete_step;
 						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-						const actionType = isDraft ? this.formActionTypes.draft : this.formActionTypes.next;
-						this.getRegistrationFormData({ actionType });
+						this.getRegistrationFormData({ actionType: this.formActionTypes.next });
 					}
 				} else {
 					const userData = this.currentUserService.getUserData();
