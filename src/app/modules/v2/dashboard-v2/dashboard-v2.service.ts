@@ -366,7 +366,7 @@ export class DashboardV2Service {
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS];
 
-			const isSiteManager = this.currentUserService.isSiteManager();
+			const isEmployerSystem = this.currentUserService.isEmployerSystem();
 			if (canShowJobPostData) {
 				this.templateApi(apiPaths.dashboard.getJobPostData, {
 					...filterParams,
@@ -398,7 +398,7 @@ export class DashboardV2Service {
 					{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
 					'current_hiring_status',
 				);
-				if (isSiteManager) {
+				if (isEmployerSystem) {
 					this.fetchMultiEmployerCompany({ filterParams, wantedKey: 'hiring_status_employer' });
 				}
 			}
@@ -433,7 +433,7 @@ export class DashboardV2Service {
 					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
 					'last_stage_status',
 				);
-				if (isSiteManager) {
+				if (isEmployerSystem) {
 					this.fetchMultiEmployerCompany({ filterParams, wantedKey: 'last_stage_status_employer' });
 				}
 			}
