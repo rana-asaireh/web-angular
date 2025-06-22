@@ -568,13 +568,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 	) {}
-
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_check_list_item_v1'
 			: 'settings.stages_builder.add_new_check_list_item_v1';
 		this.modalSchema.submitLabel = this.modalSchema.title;
+
 		this.showCanApprove =
 			!!this?.itemObject?.document || this?.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT;
 		// here we need to load countries for all dropdowns: nationality and project location and countryOfResidence and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
@@ -659,6 +659,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
 		this.inChargeCheckBoxUpdated();
+		if (this.shouldDisableTypesInputOptions()) {
+			this.disableAdditionalInputOptionsInEditMode();
+		}
+	}
+
+	disableAdditionalInputOptionsInEditMode(): void {
+		this.form?.get('inputTypes')?.disable();
+	}
+	shouldDisableTypesInputOptions(): boolean {
+		const inputDefinitionType = this.itemObject?.input_definition?.type;
+		const typesToDisable = [REFERENCE_CHECK];
+		return !!(this.editMode && inputDefinitionType && typesToDisable.includes(inputDefinitionType));
 	}
 
 	initializeCompositeInputFields(): DynamicInput[] {
