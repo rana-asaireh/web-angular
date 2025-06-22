@@ -8,7 +8,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { RecaptchaService } from '../../recaptcha.service';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
-import { handleMfaInputOverwrite } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
+import {
+	charRegexCheck,
+	handleMfaInputOverwrite,
+	numericRegexCheck,
+} from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
@@ -129,10 +133,10 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		handleMfaInputOverwrite({ event, control });
 	}
 
-	focusNext(_: any, index: number): void {
+	focusNext({ value, index }: { value: string; index: number }): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
 		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
-		if (nextInputToFocusOn) {
+		if ((numericRegexCheck({ value }) || charRegexCheck({ value })) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
 	}

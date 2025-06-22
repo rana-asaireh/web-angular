@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ONE_NUM_REGEX } from '@shared/constants/regex';
+import { ONE_CHAR_REGEX, ONE_NUM_REGEX } from '@shared/constants/regex';
 import { AbstractControl } from '@angular/forms';
 @Injectable({
 	providedIn: 'root',
@@ -15,6 +15,11 @@ export class DynamicInputPainterService {
 // Validates that the input contains exactly one numeric digit (0–9).
 export const numericRegexCheck = ({ value }: { value: string }): boolean => {
 	return ONE_NUM_REGEX.test(value);
+};
+
+// Validates that the input contains exactly one character (a–z, A–Z).
+export const charRegexCheck = ({ value }: { value: string }): boolean => {
+	return ONE_CHAR_REGEX.test(value);
 };
 
 /**
