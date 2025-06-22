@@ -834,13 +834,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.interviewForm.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		const formValue = this.interviewForm.value;
-		const processedTimesResult = this.interviewService.prepareFilteredInterviewTimes({
+		const { someOriginalTimesInvalid } = this.interviewService.prepareFilteredInterviewTimes({
 			formValue,
 			selectedDates: this.selectedDates,
 		});
 		if (
 			this.interviewForm.valid &&
-			!processedTimesResult.someOriginalTimesInvalid &&
+			!someOriginalTimesInvalid &&
 			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
 		) {
 			this.inviteBtnDisabled = true;

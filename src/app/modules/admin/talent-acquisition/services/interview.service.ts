@@ -512,6 +512,25 @@ export class InterviewService {
 		});
 		modal.componentInstance.interviewers = interviewers;
 	}
+	getFilteredTimesFromSelectedDates(
+		selectedDates: SelectedDates,
+	): { filteredTimes: string[]; someOriginalTimesInvalid: boolean } {
+		const filteredTimes: string[] = [];
+		let isInvalidTime = false;
+
+		Object.keys(selectedDates).forEach(date => {
+			if (!selectedDates[date]?.slots?.value) {
+				return;
+			}
+			selectedDates[date].slots.value.forEach((slotTime: { time: IFullNgbTimeStruct }) => {
+				isInvalidTime = isInvalidTime || slotTime?.time?.hourIn12Format === '00';
+				filteredTimes.push(yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time));
+			});
+		});
+
+		return { filteredTimes, someOriginalTimesInvalid: isInvalidTime };
+	}
+
 	prepareFilteredInterviewTimes({
 		formValue,
 		selectedDates,
@@ -522,29 +541,17 @@ export class InterviewService {
 		filteredTimes: string[];
 		someOriginalTimesInvalid: boolean;
 	} {
-		let filteredTimes: string[] = [];
-		let invalidTime = false;
-
 		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
 			const { time, date } = formValue;
-			invalidTime = time?.hourIn12Format === '00';
-			filteredTimes = [yearMonthDay(date) + 'T' + hoursMinutesSeconds(time)];
+			const isInvalidTime = time?.hourIn12Format === '00';
+			const filteredTimes = [yearMonthDay(date) + 'T' + hoursMinutesSeconds(time)];
+			return {
+				filteredTimes,
+				someOriginalTimesInvalid: isInvalidTime,
+			};
 		} else {
-			Object.keys(selectedDates).forEach(date => {
-				if (!selectedDates[date]?.slots?.value) {
-					return;
-				}
-				selectedDates[date].slots.value.forEach((slotTime: { time: IFullNgbTimeStruct }) => {
-					invalidTime = invalidTime || slotTime?.time?.hourIn12Format === '00';
-					filteredTimes.push(yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time));
-				});
-			});
+			return this.getFilteredTimesFromSelectedDates(selectedDates);
 		}
-
-		return {
-			filteredTimes,
-			someOriginalTimesInvalid: invalidTime,
-		};
 	}
 
 	checkInterviewersAvailability({
@@ -558,13 +565,13 @@ export class InterviewService {
 			if (!this.websiteSettings.microsoft_settings?.enabled) {
 				return subscriber.next();
 			}
-			const processedTimesResult = this.prepareFilteredInterviewTimes({ formValue, selectedDates });
+			const { filteredTimes } = this.prepareFilteredInterviewTimes({ formValue, selectedDates });
 			const body: UserSchedule = {
 				duration:
 					formValue.interviewDuration === 'custom' ? formValue.customDuration : formValue.interviewDuration,
 				interviewers: formValue.interviewers,
 				timezone: formValue.timeZone,
-				interview_times: processedTimesResult.filteredTimes,
+				interview_times: filteredTimes,
 			};
 			this.usersService.getSchedule(body).subscribe(
 				(data: UserScheduleStatus[]) => {
