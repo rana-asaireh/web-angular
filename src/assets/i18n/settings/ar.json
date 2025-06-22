@@ -1400,7 +1400,10 @@
             "min_salary":"الحد الأدنى للراتب",
             "max_salary":"الحد الأقصى للراتب",
             "average_salary":"متوسط الراتب",
-            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح",
+            "enable_auto_approval":"تفعيل الموافقة التلقائية",
+            "auto_approval_trigger_after_days":"تنفيذ الموافقة التلقائية بعد (عدد أيام)",
+            "auto_approval_trigger_success": "تم تحديث تفعيل الموافقة التلقائية بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
