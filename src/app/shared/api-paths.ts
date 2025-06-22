@@ -76,6 +76,7 @@ export const apiPaths = {
 			getCalendarView: `${environment.apiPath}/users/calendar`,
 			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
 			loginCheck: environment.apiPath + '/users/login-check',
+			downloadUsersTemplate: environment.apiPath + '/admins/bulk-users-template',
 		},
 		adminAccessRequests: {
 			updateStatus: `${environment.apiPath}/admin-access-requests/{id}/status`,

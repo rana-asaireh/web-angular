@@ -871,6 +871,8 @@
         "interview_index":"Interview #{{interviewIndex}}",
         "interviewer":"Interviewer",
         "recommendation":"Recommendation",
-        "general_comments":"General Comments"
+        "general_comments":"General Comments",
+        "import_users":"Import Users",
+        "download_user_template": "Download Template"
     }
 }
