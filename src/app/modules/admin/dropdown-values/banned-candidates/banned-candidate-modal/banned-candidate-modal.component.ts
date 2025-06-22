@@ -3,7 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { BannedCandidate } from '../banned-candidate.model';
 
@@ -21,19 +20,10 @@ export class BannedCandidateModalComponent implements OnInit {
 	banEndDateInput!: DynamicInput;
 	banReasonInput!: DynamicInput;
 	modalSchema!: ModalWrapper;
-	nationalIdLength!: number;
-
-	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
-		this.initializeNationalIdLength();
 		this.initializeModalSchema();
 		this.initializeInputs();
-	}
-
-	private initializeNationalIdLength(): void {
-		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.nationalIdLength = websiteSettings?.national_id_length ?? 6;
 	}
 
 	initializeModalSchema() {
@@ -52,7 +42,7 @@ export class BannedCandidateModalComponent implements OnInit {
 			label: 'others.candidate_id',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			answer: [candidate_id],
-			validations: { exists: true, number_of_characters: this.nationalIdLength },
+			validations: { exists: true },
 		};
 		this.banEndDateInput = {
 			key: 'end_date',
@@ -71,7 +61,7 @@ export class BannedCandidateModalComponent implements OnInit {
 			label: 'others.ban_reason',
 			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			answer: [reason],
-			validations: { exists: true },
+			validations: { exists: true, min: 10 },
 		};
 	}
 

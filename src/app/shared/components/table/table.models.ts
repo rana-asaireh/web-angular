@@ -12,4 +12,5 @@ export interface TableColumnDefinition {
 	header: string;
 	key: string;
 	dateFormat?: string;
+	placeholder?: string;
 }

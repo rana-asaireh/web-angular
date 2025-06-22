@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class BannedCandidatesComponent implements OnInit {
 	columnDefinitions: TableColumnDefinition[] = [
 		{ header: 'others.candidate_id', key: 'candidate_id' },
-		{ header: 'others.ban_end_date', key: 'end_date', dateFormat: DEFAULT_DATE_FORMAT },
+		{ header: 'others.ban_end_date', key: 'end_date', dateFormat: DEFAULT_DATE_FORMAT, placeholder: '---' },
 		{ header: 'others.ban_reason', key: 'reason' },
 	];
 	tableRows: BannedCandidate[] = [];
@@ -30,7 +30,6 @@ export class BannedCandidatesComponent implements OnInit {
 	];
 	searchQuery = { term: '' };
 	searchInputValue = '';
-	paramPage = 1;
 
 	constructor(
 		private bannedCanddiateService: BannedCandidateService,
@@ -64,7 +63,7 @@ export class BannedCandidatesComponent implements OnInit {
 
 	openCreateBannedCandidateModal(): void {
 		const modal = this.bannedCanddiateService.openBannedCandidateModal();
-		modal.componentInstance.formSubmitted.subscribe((data: any) => {
+		modal.componentInstance.formSubmitted.subscribe((data: BannedCandidate) => {
 			modal.componentInstance.loading = true;
 			this.bannedCanddiateService
 				.createBannedCandidate(data)
@@ -79,7 +78,7 @@ export class BannedCandidatesComponent implements OnInit {
 		});
 	}
 
-	handleAction({ actionId, row }: { actionId: string; row: any }): void {
+	handleAction({ actionId, row }: { actionId: string; row: BannedCandidate }): void {
 		switch (actionId) {
 			case 'edit':
 				this.handleEditAction({ row });
@@ -107,7 +106,7 @@ export class BannedCandidatesComponent implements OnInit {
 		});
 	}
 
-	handleDeleteAction({ row }: { row: any }): void {
+	handleDeleteAction({ row }: { row: BannedCandidate }): void {
 		const modal = this.bannedCanddiateService.openDeleteConfirmationModal();
 		modal.componentInstance.formSubmitted.subscribe(() => {
 			this.bannedCanddiateService.deleteBannedCandidate({ id: row._id }).subscribe(() => {

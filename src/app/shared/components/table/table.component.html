@@ -20,10 +20,10 @@
 						[title]="getColumnToolTip({col,row})"
 					>
 						<span *ngIf="!col?.dateFormat">
-							{{ row[col.key] }}
+							{{ row[col.key] || col.placeholder }}
 						</span>
 						<span *ngIf="col?.dateFormat">
-							{{ row[col.key] | localizedDate: col?.dateFormat }}
+							{{ (row[col.key] | localizedDate: col?.dateFormat) || col.placeholder }}
 						</span>
 					</td>
 					<td *ngIf="actions.length > 0" class="d-flex gap-1 justify-content-end">

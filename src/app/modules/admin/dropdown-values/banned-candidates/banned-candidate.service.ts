@@ -36,15 +36,7 @@ export class BannedCandidateService {
 		});
 	}
 
-	createBannedCandidate({
-		candidate_id,
-		reason,
-		end_date,
-	}: {
-		candidate_id: string;
-		reason: string;
-		end_date: string;
-	}): Observable<BannedCandidate> {
+	createBannedCandidate({ candidate_id, reason, end_date }: BannedCandidate): Observable<BannedCandidate> {
 		return this.http.post<BannedCandidate>(apiPaths.admin.bannedCandidates.create, {
 			candidate_id,
 			reason,
