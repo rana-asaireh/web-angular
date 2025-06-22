@@ -20,7 +20,10 @@
 						(dropDownSearch)="jobTitleList($event)"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngFor="let input of inputsFilterSchema" class="col-md-4 col-lg-2 mb-2 px-2 px-lg-1">
+				<div
+					*ngFor="let input of inputsFilterSchema"
+					class="rectangle-offer-date col-md-4 col-lg-2 mb-2 px-2 px-lg-1"
+				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
 				</div>
 				<div class="d-flex px-md-2">
