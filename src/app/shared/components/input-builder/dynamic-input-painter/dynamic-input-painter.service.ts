@@ -30,12 +30,6 @@ export function handleMfaInputOverwrite({ event, control }: { event: any; contro
 	const inputChar = String.fromCharCode(key);
 	const inputElement = event.target as HTMLInputElement;
 
-	// Validate input
-	if (!numericRegexCheck({ value: inputChar })) {
-		event.preventDefault();
-		return;
-	}
-
 	// Replace value if already filled
 	if (inputElement.value.length === 1) {
 		event.preventDefault();

@@ -15,7 +15,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
-import { ONE_NUM_REGEX } from '@shared/constants/regex';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
 import { handleMfaInputOverwrite } from '../input-builder/dynamic-input-painter/dynamic-input-painter.service';
 
@@ -35,7 +34,6 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit, Aft
 		placeholder: ' ',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
-			pattern: ONE_NUM_REGEX,
 			exists: true,
 			maxNumberLength: 1,
 		},
