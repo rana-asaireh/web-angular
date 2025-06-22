@@ -12,6 +12,25 @@
 		<ng-template #item>
 			<ng-container *ngIf="!isGrantedUsersListType">
 				<hyr-button
+					label="talent_acquisition.import_users"
+					icon="ri-import-line"
+					size="btn-lg"
+					(clicked)="openImportUsersModal()"
+					[block]="true"
+					class="w-lg-100"
+					type="btn-outline-primary"
+					iconPosition="right"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.download_user_template"
+					icon="ri-download-line"
+					size="btn-lg"
+					(clicked)="downloadUsersTemplate()"
+					[block]="true"
+					class="w-lg-100"
+					iconPosition="right"
+				></hyr-button>
+				<hyr-button
 					label="talent_acquisition.export_to_excel"
 					icon="ri-file-excel-2-fill"
 					size="btn-lg"

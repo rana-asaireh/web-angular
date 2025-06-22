@@ -182,4 +182,9 @@ export class UsersService {
 
 		return Promise.reject();
 	}
+
+	getUsersTemplate(): Observable<any> {
+		const url = `${apiPaths.admin.users.downloadUsersTemplate}`;
+		return this.http.get(url);
+	}
 }

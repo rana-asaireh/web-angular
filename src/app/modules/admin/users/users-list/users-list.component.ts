@@ -18,6 +18,9 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { getUsersSchema } from '@v2/search/schemas/users-schema';
 import { DelegateUserRoleFormModalComponent } from '@v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
+import { ImportUsersModalComponent } from '../import-users-modal/import-users-modal.component';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -193,5 +196,24 @@ export class UsersListComponent implements OnInit {
 
 	getUsersSchema(): void {
 		this.usersSchema = getUsersSchema({ isGrantedUsersListType: this.isGrantedUsersListType });
+	}
+
+	openImportUsersModal(): void {
+		const modalReference = this.modalService.open(ImportUsersModalComponent);
+		modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
+		modalReference.result.then(
+			isOnSubmitSuccess => {
+				if (isOnSubmitSuccess) {
+					this.loadUsers();
+				}
+			},
+			() => {},
+		);
+	}
+
+	downloadUsersTemplate(): void {
+		this.usersService.getUsersTemplate().subscribe((fileData: { file_key: string }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+		});
 	}
 }

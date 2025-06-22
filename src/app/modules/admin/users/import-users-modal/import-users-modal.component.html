@@ -1,0 +1,11 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="pb-3">
+			<form class="text-capitalize text-headings px-4" [formGroup]="form">
+				<div class="d-flex my-3">
+					<hyr-form-input class="w-100 pr-2" [input]="users" [form]="form"></hyr-form-input>
+				</div>
+			</form>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>
