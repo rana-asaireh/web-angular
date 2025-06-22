@@ -2,6 +2,6 @@ import { MissingTranslationHandler, MissingTranslationHandlerParams } from '@ngx
 
 export class CustomMissingTranslationHandler implements MissingTranslationHandler {
 	handle({ key }: MissingTranslationHandlerParams): string {
-		return key.split('.').pop() || key;
+		return key?.split('.')?.pop() || key;
 	}
 }
