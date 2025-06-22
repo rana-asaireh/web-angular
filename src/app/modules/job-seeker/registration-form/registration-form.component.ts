@@ -33,7 +33,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	});
 	formSections!: RegistrationFormSection[];
 	stepsCount = 0;
-	activeStepNumber = 0;
+	activeStepNumber = 1;
 	isSubmitDisabled = false;
 	formActionTypes = {
 		next: 'next',
@@ -158,7 +158,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			case draft:
 				return currentStep;
 			default:
-				return firstDraft && firstDraft >= 0 ? firstDraft - 1 : currentStep;
+				return firstDraft && firstDraft >= 0 ? firstDraft - 1 : completeStep;
 		}
 	}
 
@@ -232,12 +232,13 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 								classname: 'bg-success text-light',
 							},
 						);
+						this.isSubmitDisabled = false;
 					} else {
 						this.activeStepNumber = data.complete_step;
+						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+						const actionType = isDraft ? this.formActionTypes.draft : this.formActionTypes.next;
+						this.getRegistrationFormData({ actionType });
 					}
-					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-					const actionType = isDraft ? this.formActionTypes.draft : this.formActionTypes.next;
-					this.getRegistrationFormData({ actionType });
 				} else {
 					const userData = this.currentUserService.getUserData();
 					userData.user.completed = data.completed;
