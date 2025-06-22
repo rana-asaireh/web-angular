@@ -1,7 +1,7 @@
 {
     "job_seeker": {
         "is_this_your_most_updated_cv" : "هل هذه أحدث نسخة من سيرتك الذاتية؟",
-        "update_cv": "السيرة الذاتية المحدثة",
+        "update_cv": "السيرة الذاتية",
         "cv_updated_successfully": "تم تحديث السيرة الذاتية بنجاح",
         "confirm_your_cv" : "تأكيد سيرتك الذاتية",
         "enter_your_password_to_confirm":"أدخل كلمة المرور لتأكيد هذا الإجراء",
