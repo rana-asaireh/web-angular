@@ -349,8 +349,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 	initData(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.showEmployerDropdown =
-			this.websiteSettings?.multi_employer_enabled && this.currentUserService.isSiteManager();
+		this.showEmployerDropdown = this.currentUserService.isSiteManager();
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
@@ -400,8 +399,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this[stageTemplateInput] = { ...this[stageTemplateInput] };
 				});
 
-				this.assignDropdownOptions('lastStageStatusEmployer', 'last_stage_status_employer');
-				this.assignDropdownOptions('hiringStatusEmployer', 'hiring_status_employer');
+				this.assignDropdownOptions({
+					inputKey: 'lastStageStatusEmployer',
+					dataKey: 'last_stage_status_employer',
+				});
+				this.assignDropdownOptions({ inputKey: 'hiringStatusEmployer', dataKey: 'hiring_status_employer' });
 
 				this.jobDetails = [
 					{
@@ -485,14 +487,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 		this.socialMediaSettings = this.websiteSettings?.social_media;
 	}
-	assignDropdownOptions(inputKey: string, dataKey: string): void {
-		const options = this.mapEmployerOptions(this.allData?.[dataKey]);
+	assignDropdownOptions({ inputKey, dataKey }: { inputKey: string; dataKey: string }): void {
+		const options = this.mapEmployerOptions({ data: this.allData?.[dataKey] });
 		this[inputKey] = {
 			...this[inputKey],
 			options,
 		};
 	}
-	mapEmployerOptions(data: ElasticResponse): Option[] {
+	mapEmployerOptions({ data }: { data: ElasticResponse }): Option[] {
 		const formattedData = this.filtersV2Service.formatElasticHits(data?.hits);
 		return (
 			formattedData?.docs?.map(({ _id, employer_info }: User) => {
@@ -958,7 +960,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.multiEmployerService.getEmployersList({ term: searchTerm }).subscribe(data => {
 			statusEmployerInput = {
 				...statusEmployerInput,
-				options: this.mapEmployerOptions(data),
+				options: this.mapEmployerOptions({ data }),
 			};
 		});
 	}
