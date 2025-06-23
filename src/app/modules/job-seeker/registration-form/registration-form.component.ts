@@ -294,4 +294,32 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	async canDeactivate(): Promise<boolean> {
 		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
 	}
+	get shouldShowFillTypeSelection(): boolean {
+		return (
+			this.isAutomaticParsingCvEnabled &&
+			!this.isFillManuallyTypeSelected &&
+			!this.completeStep &&
+			!this.isDraftRegistration &&
+			!this.isProfileAiParsed
+		);
+	}
+
+	get shouldShowRegistrationFormContent(): boolean {
+		return this.isAutomaticParsingCvEnabled
+			? this.isFillManuallyTypeSelected ||
+					this.completeStep > 0 ||
+					this.isProfileAiParsed ||
+					this.isDraftRegistration
+			: !!this.stepsCount;
+	}
+
+	get shouldShowBackButton(): boolean {
+		return (
+			!!this.activeStepNumber ||
+			(this.isAutomaticParsingCvEnabled &&
+				!this.completeStep &&
+				!this.isDraftRegistration &&
+				!this.isProfileAiParsed)
+		);
+	}
 }
