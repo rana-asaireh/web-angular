@@ -33,8 +33,6 @@ export function print(params: { areaIdName: string }): void {
 			// Create print div and append form
 			const div = document.createElement('div');
 			div.className = 'print-only';
-			div.style['-webkit-print-color-adjust'] = 'exact';
-			div.style['color-adjust'] = 'exact';
 			document.body.appendChild(div);
 			div.appendChild(form);
 
