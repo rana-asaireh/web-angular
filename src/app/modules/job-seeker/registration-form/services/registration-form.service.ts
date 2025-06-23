@@ -94,7 +94,10 @@ export class RegistrationFormService {
 						field[field.key].forEach((subField: any) => {
 							if (subField) {
 								Object.keys(subField).forEach((subFieldKey: string) => {
-									if (!subField[subFieldKey][subFieldKey]) {
+									if (
+										subField[subFieldKey][subFieldKey] === null ||
+										subField[subFieldKey][subFieldKey] === undefined
+									) {
 										delete subField[subFieldKey][subFieldKey];
 									} else if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
 										subField[subFieldKey][subFieldKey] = yearMonthDay(
