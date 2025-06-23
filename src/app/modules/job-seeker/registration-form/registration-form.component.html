@@ -1,6 +1,11 @@
 <ng-container *ngIf="!isLoading">
 	<div
-		*ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0 && !isProfileAiParsed"
+		*ngIf="
+			isAutomaticParsingCvEnabled &&
+			!isFillManuallyTypeSelected &&
+			completeStep === 0 && !isDraftRegistration &&
+			!isProfileAiParsed
+		"
 		class="d-flex justify-content-center align-items-center flex-wrap h-100 row-gap-3 no-gutters"
 		[ngClass]="{ 'justify-content-xl-between': !isPopulatingCv }"
 	>
@@ -20,7 +25,7 @@
 		class="d-flex flex-column w-100 pb-3"
 		*ngIf="
 			isAutomaticParsingCvEnabled
-				? isFillManuallyTypeSelected || completeStep > 0 || isProfileAiParsed
+				? isFillManuallyTypeSelected || completeStep > 0 || isProfileAiParsed || isDraftRegistration
 				: stepsCount
 		"
 	>
@@ -65,7 +70,10 @@
 						class="move-btn mr-2"
 						*ngIf="
 							activeStepNumber ||
-							(isAutomaticParsingCvEnabled && completeStep === 0 && !isProfileAiParsed)
+							(isAutomaticParsingCvEnabled &&
+								completeStep === 0 &&
+								!isDraftRegistration &&
+								!isProfileAiParsed)
 						"
 					>
 						<hyr-button
