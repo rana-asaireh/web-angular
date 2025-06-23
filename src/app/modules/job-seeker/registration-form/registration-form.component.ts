@@ -165,9 +165,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	processRegistrationData({ data, actionType }: { data: Profile; actionType?: string }): Profile {
 		const hasDraft = data?.draft_registration && data?.draft_registration?.length > 0;
 		const firstDraft = hasDraft ? data?.draft_registration?.[0].step_index : undefined;
-
-		console.log(data, this.activeStepNumber, actionType, firstDraft, hasDraft, data?.draft_registration);
-
 		this.activeStepNumber = this.calculateActiveStepNumber({
 			actionType,
 			firstDraft,
@@ -178,8 +175,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			? data?.draft_registration?.find(({ step_index }) => step_index - 1 === this.activeStepNumber)
 			: null;
 		this.isDraftRegistration = !!registrationDraft;
-		console.log(registrationDraft, this.activeStepNumber);
-
 		return Object.assign({}, data, registrationDraft?.draft, registrationDraft?.draft?.custom_fields) as Profile;
 	}
 	getRegistrationFormSteps(): void {
