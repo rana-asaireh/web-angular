@@ -373,16 +373,14 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	openApplyingJobsProcessModal(): void {
-		if (this.generalProvisionContent) {
-			this.dynamicPageService.openGeneralProvisionModal({
-				Html: this.generalProvisionContent,
-				submit: () => {
-					this.openCvUpdateModal();
-				},
-			});
-		} else {
+		if (!this.generalProvisionContent) {
 			this.openCvUpdateModal();
+			return;
 		}
+		this.dynamicPageService.openGeneralProvisionModal({
+			Html: this.generalProvisionContent,
+			submit: () => this.openCvUpdateModal(),
+		});
 	}
 
 	openCvUpdateModal(): void {
