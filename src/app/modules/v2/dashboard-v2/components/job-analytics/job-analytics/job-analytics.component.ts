@@ -321,7 +321,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		show_gulf_icon: false,
 	};
 	hasJobSourcingData = false;
-	isEmployerSystem = false;
+	isSiteMangerSystem = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -350,7 +350,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 	initData(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.isEmployerSystem = this.currentUserService.isEmployerSystem();
+		this.isSiteMangerSystem = this.currentUserService.isSiteMangerSystem();
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
@@ -1057,7 +1057,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			currentHiringStatusParams: {
 				...(hiring_status_stage_template && { hiring_status_stage_template }),
 			},
-			...(this.isEmployerSystem && {
+			...(this.isSiteMangerSystem && {
 				hiringStatusEmployerParams: {
 					...(hiring_status_employer && { hiring_status_employer }),
 				},
