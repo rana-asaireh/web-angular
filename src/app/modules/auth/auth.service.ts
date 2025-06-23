@@ -29,7 +29,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
-import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import {
+	REGISTRARTION_REDIRECT_ROUTE,
+	SUPPRESS_ERRORS_FLAG,
+	SWITCH_TO_DELEGATED_USER_DELAY,
+} from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 
 @Injectable({
@@ -81,7 +85,10 @@ export class AuthService {
 					token: loginData.token,
 					uae_pass_token: loginData.uae_pass_token,
 				},
-				this.httpOptions,
+				{
+					params: { [SUPPRESS_ERRORS_FLAG]: true },
+					...this.httpOptions,
+				},
 			)
 			.pipe(
 				map((userData: any) => {

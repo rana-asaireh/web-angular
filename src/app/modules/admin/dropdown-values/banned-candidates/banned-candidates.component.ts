@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class BannedCandidatesComponent implements OnInit {
 	columnDefinitions: TableColumnDefinition[] = [
 		{ header: 'others.candidate_id', key: 'candidate_id' },
-		{ header: 'others.ban_end_date', key: 'end_date', dateFormat: DEFAULT_DATE_FORMAT, placeholder: '---' },
+		{ header: 'others.ban_end_date', key: 'end_date', dateFormat: DEFAULT_DATE_FORMAT, placeholder: '-' },
 		{ header: 'others.ban_reason', key: 'reason' },
 	];
 	tableRows: BannedCandidate[] = [];

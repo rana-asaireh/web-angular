@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { getTomorrowDate, yearMonthDay } from '@shared/utilities/dates';
 import { BannedCandidate } from '../banned-candidate.model';
 
 @Component({
@@ -53,7 +53,7 @@ export class BannedCandidateModalComponent implements OnInit {
 				clearable: true,
 			},
 			validations: {
-				min_date: 'now',
+				min: getTomorrowDate(),
 			},
 		};
 		this.banReasonInput = {

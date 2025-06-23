@@ -74,6 +74,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					'expired_system',
 					'session_interrupted',
 					'user_not_found',
+					'account_banned',
 				].includes(error?.error?.message);
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
@@ -90,6 +91,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						'expired_system',
 						'login.needed',
 						'user_not_found',
+						'account_banned',
 					].includes(error?.error?.message)
 				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
@@ -99,6 +101,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							relativeTo: this.activatedRoute,
 							...(['session_interrupted'].includes(error?.error?.message) && {
 								queryParams: { ['isSessionInterrupted']: true },
+							}),
+							...(['account_banned'].includes(error?.error?.message) && {
+								queryParams: { ['isAccountBanned']: true },
 							}),
 						})
 						.then(() => {
