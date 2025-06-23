@@ -18,6 +18,7 @@ export class CvConfirmationModalComponent implements OnInit {
 	@Input() profile!: Profile;
 	modalSchema: ModalWrapper = {};
 	formGroup = new FormGroup({});
+	isUploading = false;
 	cvUploadInput: DynamicInput = {
 		key: 'cv',
 		label: 'job_seeker.update_cv',
@@ -56,6 +57,9 @@ export class CvConfirmationModalComponent implements OnInit {
 				this.toastService.showToastMessage({
 					message: this.translateService.instant('job_seeker.cv_updated_successfully'),
 				});
+			},
+			complete: () => {
+				this.isUploading = false;
 			},
 		});
 	}
