@@ -118,6 +118,7 @@ export interface FilterOptions {
 	id?: string;
 	status?: FilterStatusOptions;
 	sort?: string;
+	fixed?: boolean;
 }
 
 export interface UserFilterOptions extends FilterOptions {
@@ -256,4 +257,38 @@ export interface CategorySectionsFormGroup {
 export interface PermissionFormGroup {
 	permission: string;
 	checked: boolean;
+}
+
+export interface UserGroupItem {
+	_id: string;
+	label: string;
+	option: string;
+	role: string;
+}
+
+export interface UserGroupRole {
+	_id: string;
+	option: string;
+}
+
+export interface UserGroup {
+	_id: string;
+	name: string;
+	email: string;
+	phone_number: string;
+	profile_picture?: string;
+	role?: Role;
+	users?: UserGroupItem[];
+	admins?: Admin[];
+	created_at?: Date;
+	deleted: boolean;
+}
+export interface UserGroupList extends PaginatedResponse {
+	docs: UserGroup[];
+}
+
+export interface CreateUserGroupPayload {
+	name: string;
+	role: string;
+	admins: string[];
 }

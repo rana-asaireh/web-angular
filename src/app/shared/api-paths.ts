@@ -70,6 +70,7 @@ export const apiPaths = {
 			update: environment.apiPath + '/admins',
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
+			findWithGroups: environment.apiPath + '/admins/with-groups',
 			isInternalCandidate: environment.apiPath + '/admins/{email}/is-internal-candidate',
 			exportAdmins: `${environment.apiPath}/admins/export`,
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
@@ -79,6 +80,13 @@ export const apiPaths = {
 			getCalendarView: `${environment.apiPath}/users/calendar`,
 			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
 			loginCheck: environment.apiPath + '/users/login-check',
+		},
+		adminGroups: {
+			create: `${environment.apiPath}/admin-groups`,
+			getById: `${environment.apiPath}/admin-groups/{id}`,
+			getAll: `${environment.apiPath}/admin-groups`,
+			update: `${environment.apiPath}/admin-groups/{id}`,
+			delete: `${environment.apiPath}/admin-groups/{id}`,
 		},
 		adminAccessRequests: {
 			updateStatus: `${environment.apiPath}/admin-access-requests/{id}/status`,
