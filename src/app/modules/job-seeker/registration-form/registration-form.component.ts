@@ -33,7 +33,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	});
 	formSections!: RegistrationFormSection[];
 	stepsCount = 0;
-	activeStepNumber = 0;
+	activeStepNumber = 1;
 	isSubmitDisabled = false;
 	formActionTypes = {
 		next: 'next',
@@ -158,7 +158,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			case draft:
 				return currentStep;
 			default:
-				return firstDraft && firstDraft >= 0 ? firstDraft - 1 : currentStep;
+				return firstDraft && firstDraft >= 0 ? firstDraft - 1 : completeStep;
 		}
 	}
 
@@ -175,7 +175,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			? data?.draft_registration?.find(({ step_index }) => step_index - 1 === this.activeStepNumber)
 			: null;
 		this.isDraftRegistration = !!registrationDraft;
-
 		return Object.assign({}, data, registrationDraft?.draft, registrationDraft?.draft?.custom_fields) as Profile;
 	}
 	getRegistrationFormSteps(): void {
@@ -232,12 +231,13 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 								classname: 'bg-success text-light',
 							},
 						);
+						this.isDraftRegistration = true;
+						this.isSubmitDisabled = false;
 					} else {
 						this.activeStepNumber = data.complete_step;
+						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+						this.getRegistrationFormData({ actionType: this.formActionTypes.next });
 					}
-					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-					const actionType = isDraft ? this.formActionTypes.draft : this.formActionTypes.next;
-					this.getRegistrationFormData({ actionType });
 				} else {
 					const userData = this.currentUserService.getUserData();
 					userData.user.completed = data.completed;
@@ -294,5 +294,33 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 
 	async canDeactivate(): Promise<boolean> {
 		return this.browsingService.checkCanDeactivate({ isCanDeactivate: !this.isPopulatingCv });
+	}
+	get shouldShowFillTypeSelection(): boolean {
+		return (
+			this.isAutomaticParsingCvEnabled &&
+			!this.isFillManuallyTypeSelected &&
+			this.completeStep === 0 &&
+			!this.isDraftRegistration &&
+			!this.isProfileAiParsed
+		);
+	}
+
+	get shouldShowRegistrationFormContent(): boolean {
+		return this.isAutomaticParsingCvEnabled
+			? this.isFillManuallyTypeSelected ||
+					this.completeStep > 0 ||
+					this.isProfileAiParsed ||
+					this.isDraftRegistration
+			: !!this.stepsCount;
+	}
+
+	get shouldShowBackButton(): boolean {
+		return (
+			!!this.activeStepNumber ||
+			(this.isAutomaticParsingCvEnabled &&
+				this.completeStep === 0 &&
+				!this.isDraftRegistration &&
+				!this.isProfileAiParsed)
+		);
 	}
 }
