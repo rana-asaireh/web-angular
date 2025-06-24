@@ -393,7 +393,7 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 			return;
 		}
 
-		this._parent = document.querySelector(this.appendTo);
+		this._parent = document.getElementById(this.appendTo);
 		if (!this._parent) {
 			throw new Error(`appendTo selector ${this.appendTo} did not found any parent element`);
 		}
@@ -411,20 +411,29 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 		this._dropdown.style.minWidth = select.width + 'px';
 	}
 
-	private _updateYPosition() {
+	private _updateYPosition(): void {
 		const select = this._select.getBoundingClientRect();
 		const parent = this._parent.getBoundingClientRect();
-		const delta = select.height;
+		const scrollTop = this._parent.scrollTop;
+		const scrollLeft = this._parent.scrollLeft;
+
+		const offsetTop = select.top - parent.top + scrollTop;
+		const offsetLeft = select.left - parent.left + scrollLeft;
+		const toggleHeight = this._select.offsetHeight;
+		const dropdownHeight = this._dropdown.offsetHeight;
+
+		let newTop: number;
 
 		if (this._currentPosition === 'top') {
-			const offsetBottom = parent.bottom - select.bottom;
-			this._dropdown.style.bottom = offsetBottom + delta + 'px';
-			this._dropdown.style.top = 'auto';
-		} else if (this._currentPosition === 'bottom') {
-			const offsetTop = select.top - parent.top;
-			this._dropdown.style.top = offsetTop + delta + 'px';
-			this._dropdown.style.bottom = 'auto';
+			newTop = offsetTop - dropdownHeight;
+		} else {
+			newTop = offsetTop + toggleHeight;
 		}
+
+		this._dropdown.style.position = 'absolute';
+		this._dropdown.style.top = `${newTop}px`;
+		this._dropdown.style.left = `${offsetLeft}px`;
+		this._dropdown.style.bottom = 'auto';
 	}
 
 	private _setupMousedownListener(): void {
