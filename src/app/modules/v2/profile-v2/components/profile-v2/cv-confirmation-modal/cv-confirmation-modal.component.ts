@@ -28,7 +28,7 @@ export class CvConfirmationModalComponent implements OnInit {
 			fileUploadType: 'as-button',
 			fileUploadBtnSize: 'btn-lg',
 			block: true,
-			accept: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS].join(','),
+			accept: '.pdf,.doc,.docx',
 			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 		},
 
