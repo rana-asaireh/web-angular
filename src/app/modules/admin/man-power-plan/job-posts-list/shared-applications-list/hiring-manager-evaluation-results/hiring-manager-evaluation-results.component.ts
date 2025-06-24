@@ -3,7 +3,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -47,14 +47,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / 20.0;
 		}
 		this.activeInterview.interviewers.forEach(interviewer => {
-			if (
-				!this.evaluationResults.find(evaluationResult =>
-					this.talentAcquisitionService.isEvaluationFormFilled({
-						evaluatedBy: evaluationResult.by._id,
-						interviewer,
-					}),
-				)
-			) {
+			if (!this.isEvaluationFilledByCurrentInterviewer({ interviewer })) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
 					by: {
@@ -65,5 +58,14 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 				} as any);
 			}
 		});
+	}
+
+	isEvaluationFilledByCurrentInterviewer({ interviewer }: { interviewer: Interviewer }): boolean {
+		return this.evaluationResults.some(evaluationResult =>
+			this.talentAcquisitionService.isEvaluationFormFilled({
+				evaluatedBy: evaluationResult.by._id,
+				interviewer,
+			}),
+		);
 	}
 }

@@ -11,6 +11,7 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import {
 	Interviewer,
+	InterviewerSuggestedDatesItem,
 	InterviewGETModel,
 	RescheduleInterviewBody,
 	Slot,
@@ -728,17 +729,15 @@ export class InterviewService {
 		});
 	}
 
-	oprenInterviewersGroupsModal({
+	openInterviewersGroupsModal({
 		interviewersGroup,
 		isSubmitted,
 	}: {
-		interviewersGroup: Interviewer | UserGroup;
+		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem;
 		isSubmitted: () => void;
 	}): void {
-		const groupId =
-			'interviewer_group' in interviewersGroup ? interviewersGroup.interviewer_group._id : interviewersGroup._id;
-		const interviewersObject =
-			'interviewer_group' in interviewersGroup ? interviewersGroup.interviewer_group : interviewersGroup;
+		const groupId = interviewersGroup?.interviewer_group?._id || interviewersGroup?._id;
+		const interviewersObject = interviewersGroup?.interviewer_group || interviewersGroup;
 
 		this.userGroupService.getUserGroupById({ groupId }).subscribe({
 			next: userGroup => {
@@ -748,9 +747,7 @@ export class InterviewService {
 					}) || [];
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.type = MODAL_TYPES.FORM;
-				modalReference.componentInstance.header = this.translateService.instant(
-					'talent_acquisition.interviewers',
-				);
+				modalReference.componentInstance.header = 'talent_acquisition.interviewers';
 				modalReference.componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
 				modalReference.componentInstance.inputs = this.getInterviewersGroupInputs({
 					interviewersGroup: interviewersObject,
@@ -779,9 +776,13 @@ export class InterviewService {
 		interviewersGroup,
 		options = [],
 	}: {
-		interviewersGroup: UserGroup;
+		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem | UserGroup;
 		options?: Option[];
 	}): DynamicInput[] {
+		const currentOption = interviewersGroup?.admins?.map(({ _id, full_name }) => {
+			return { key: _id, value: full_name || '' };
+		});
+
 		return [
 			{
 				key: 'admins',
@@ -790,9 +791,7 @@ export class InterviewService {
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				config: {
 					multiple: true,
-					currentOption: interviewersGroup?.admins?.map(({ _id, full_name }) => {
-						return { key: _id, value: full_name || '' };
-					}),
+					currentOption,
 				},
 				options,
 				validations: { exists: true },

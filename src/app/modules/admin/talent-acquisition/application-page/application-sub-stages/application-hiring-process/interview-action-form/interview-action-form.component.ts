@@ -18,10 +18,10 @@ import { Timezone } from '@shared/models/timezones.model';
 import {
 	InterviewActionFormDetails,
 	Interviewer,
-	InterviewersList,
-	Interviewers,
+	InterviewersListApiResponse,
 	InterviewGETModel,
 	SuggestedDate,
+	InterviewerSuggestedDatesItem,
 } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { dateToTimeZoneUTC, fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
@@ -57,6 +57,7 @@ import { RescheduleInterviewRequestModalComponent } from './reschedule-interview
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewService } from '../../../../services/interview.service';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { UserGroup } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-interview-action-form',
@@ -87,7 +88,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
-	adminsList!: InterviewersList;
+	adminsList!: InterviewersListApiResponse;
 	evaluationFormsList!: EvaluationForms;
 	interviewersDropdown!: Dropdown;
 	interviewChannel!: InputBase<string | boolean>;
@@ -163,7 +164,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewListenersFormInputs: DynamicInput[] = [];
-	selectedInterviewersObject: any[] = [];
+	selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[] = [];
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
@@ -295,10 +296,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadApproversWithGroups(): void {
 		this.usersService
 			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, { status: 'active' })
-			.subscribe((adminsList: { docs: Admin[] }) => {
+			.subscribe((adminsList: { docs: UserGroup[] }) => {
 				this.approvers = {
 					...this.approvers,
-					options: adminsList.docs.map((admin: Admin) => {
+					options: adminsList.docs.map(admin => {
 						return {
 							_id: admin._id,
 							option: admin.name ?? '',
@@ -444,7 +445,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 			},
-			options: this.adminsList.docs.map(data =>
+			options: this.adminsList?.docs?.map(data =>
 				this.talentAcquisitionService.formatInterviewerOption({ interviewer: data }),
 			),
 		});
@@ -873,7 +874,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersDropdownSearched(event: any): void {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.adminsList = data;
-			this.interviewersDropdown.options = data.docs.map((adminList: Interviewers) =>
+			this.interviewersDropdown.options = data?.docs?.map((adminList: Interviewer) =>
 				this.talentAcquisitionService.formatInterviewerOption({ interviewer: adminList }),
 			);
 		});
@@ -888,7 +889,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	openInterviewersGroupModal({ index }: { index: number }): void {
-		this.interviewService.oprenInterviewersGroupsModal({
+		this.interviewService.openInterviewersGroupsModal({
 			interviewersGroup: this.selectedInterviewersObject[index],
 			isSubmitted: () => {},
 		});
@@ -922,7 +923,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		const addedInterviewers = currentInterviewers.filter(id => !oldSelectedInterviewers.includes(id));
 		const removedInterviewers = oldSelectedInterviewers.filter(id => !currentInterviewers.includes(id));
 		addedInterviewers.forEach(interviewerId => {
-			const interviewerObject = this.adminsList.docs?.find(interviewer => interviewer._id === interviewerId);
+			const interviewerObject = this.adminsList.docs?.find(
+				interviewer => interviewer._id === interviewerId,
+			) as Interviewer;
 			this.evaluationFormInputs.push({
 				...evaluationFormInput,
 				key: `evaluationForm${interviewerId}`,

@@ -7,13 +7,14 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { UserGroupRole, UserGroupItem, UserGroup } from '@shared/models/user.model';
 import { UserGroupService } from '../user-group.service';
+import { Observable } from 'rxjs';
 
 @Component({
-	selector: 'hyr-user-group-create-modal',
-	templateUrl: './user-group-create-modal.component.html',
-	styleUrls: ['./user-group-create-modal.component.scss'],
+	selector: 'hyr-user-group-modal',
+	templateUrl: './user-group-modal.component.html',
+	styleUrls: ['./user-group-modal.component.scss'],
 })
-export class UserGroupCreateModalComponent implements OnInit {
+export class UserGroupModalComponent implements OnInit {
 	@Input() group?: UserGroup;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {};
@@ -136,29 +137,26 @@ export class UserGroupCreateModalComponent implements OnInit {
 		}
 		this.loading = true;
 		const groupData = this.formGroup.value;
+		let subscription: Observable<UserGroup>;
+		let message: string;
 		if (this.group) {
 			// Update
-			this.userGroupService.updateUserGroup(this.group._id, groupData).subscribe({
-				next: result => {
-					this.toastService.showToastMessage({ message: 'settings.admin.users_group.update_success' });
-					this.modal.close(result);
-				},
-				error: () => {
-					this.loading = false;
-				},
-			});
+			message = 'settings.admin.users_group.update_success';
+			subscription = this.userGroupService.updateUserGroup({ groupId: this.group._id, groupData });
 		} else {
 			// Create
-			this.userGroupService.createUserGroup({ groupData }).subscribe({
-				next: result => {
-					this.toastService.showToastMessage({ message: 'settings.admin.users_group.create_success' });
-					this.modal.close(result);
-				},
-				error: () => {
-					this.loading = false;
-				},
-			});
+			message = 'settings.admin.users_group.create_success';
+			subscription = this.userGroupService.createUserGroup({ groupData });
 		}
+		subscription.subscribe({
+			next: result => {
+				this.toastService.showToastMessage({ message });
+				this.modal.close(result);
+			},
+			error: () => {
+				this.loading = false;
+			},
+		});
 	}
 
 	onClose(): void {

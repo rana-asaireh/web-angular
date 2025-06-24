@@ -166,8 +166,8 @@
 					*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 				>
 					<div class="d-flex flex-column w-50 bg-gray-600 p-2 rounded-lg col-12 col-lg-6 px-0">
-						<div class="d-flex justify-content-between flex-wrap">
-							<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
+						<div class="d-flex justify-content-between flex-wrap gap-2">
+							<label class="text-black font-weight-bold">{{ interviewersLabels[i] }}</label>
 							<hyr-button
 								*ngIf="selectedInterviewersObject?.[i]?.interviewer_group || selectedInterviewersObject?.[i]?.admins "
 								label="talent_acquisition.interviewers"

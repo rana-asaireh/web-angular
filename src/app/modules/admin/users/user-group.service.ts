@@ -89,7 +89,13 @@ export class UserGroupService {
 		});
 	}
 
-	updateUserGroup(groupId: string, groupData: CreateUserGroupPayload): Observable<UserGroup> {
+	updateUserGroup({
+		groupId,
+		groupData,
+	}: {
+		groupId: string;
+		groupData: CreateUserGroupPayload;
+	}): Observable<UserGroup> {
 		return this.http.put<UserGroup>(apiPaths.admin.adminGroups.update.replace('{id}', groupId), groupData);
 	}
 }

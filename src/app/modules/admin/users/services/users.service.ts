@@ -10,6 +10,7 @@ import {
 	UserEventCalendar,
 	UserSchedule,
 	UserScheduleStatus,
+	UserGroupList,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -83,9 +84,9 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
 
-	getAdminWithRoleWithGroups(role: string, params?: { term?: string; status?: string }): Observable<any> {
+	getAdminWithRoleWithGroups(role: string, params?: { term?: string; status?: string }): Observable<UserGroupList> {
 		const queryParams = params ? { params } : {};
-		return this.http.get(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams);
+		return this.http.get<UserGroupList>(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams);
 	}
 
 	updateProfilePicture(profilePicture: string): Observable<any> {

@@ -1555,7 +1555,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value:
 					this.talentAcquisitionService
 						.getInterviewersNames({ interviewers: this.application.interview?.interviewers || [] })
-						.join(' , ') || '',
+						.join(this.translateService.instant('others.comma_v4')) || '',
 			},
 			{
 				name: '${First_Name_Ar}',

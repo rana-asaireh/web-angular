@@ -73,10 +73,13 @@ export interface By {
 
 export interface Interviewer {
 	evaluation_form?: EvaluationFormGetModel;
+	admins?: Admin[];
 	interviewer: Admin;
+	type?: string;
 	interviewer_group: UserGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
+	name?: string;
 	_id: string;
 }
 
@@ -172,11 +175,8 @@ export interface InterviewerPayload {
 export type InterviewerSuggestedDate = { date: Date; timezone: string; interviewer: Interviewer };
 export type InterviewerSuggestedDatesItem = {
 	interviewer: Admin;
-	interviewer_group?: {
-		name: string;
-		admins: Admin[];
-		_id: string;
-	};
+	interviewer_group?: UserGroup;
+	admins?: Admin[];
 	status: number;
 	suggested_dates: InterviewerSuggestedDate[];
 	listener: boolean;
@@ -184,6 +184,8 @@ export type InterviewerSuggestedDatesItem = {
 		_id: string;
 		name: string;
 	};
+	_id: string;
+	name: string;
 };
 export type interviewerSuggestedDatesList = InterviewerSuggestedDatesItem[];
 
@@ -193,8 +195,8 @@ export interface interviewTimeSlot {
 	application?: string;
 }
 
-export interface InterviewersList extends Pagination {
-	docs: Interviewers[];
+export interface InterviewersListApiResponse extends Pagination {
+	docs: Interviewer[];
 }
 
 export interface Interviewers extends Admin {

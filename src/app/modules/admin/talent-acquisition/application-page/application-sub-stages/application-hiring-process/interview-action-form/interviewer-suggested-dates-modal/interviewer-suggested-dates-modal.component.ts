@@ -23,10 +23,8 @@ export class InterviewerSuggestedDatesModalComponent implements OnInit {
 
 	prepareInterviewersSuggestedDate(): void {
 		this.interviewerSuggestedDatesItem?.suggested_dates.forEach(suggestedDate => {
-			const interiewerId = suggestedDate.interviewer.interviewer._id;
-			const currentMapItemValue = this.interviewersSuggestedDateMap.get(
-				suggestedDate?.interviewer?.interviewer?._id,
-			);
+			const interiewerId = suggestedDate?.interviewer?.interviewer?._id;
+			const currentMapItemValue = this.interviewersSuggestedDateMap.get(interiewerId);
 			if (currentMapItemValue) {
 				currentMapItemValue.push(suggestedDate);
 			} else {

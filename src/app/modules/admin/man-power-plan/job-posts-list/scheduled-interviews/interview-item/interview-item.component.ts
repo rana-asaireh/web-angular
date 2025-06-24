@@ -130,6 +130,7 @@ export class InterviewItemComponent implements OnInit {
 		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
 		[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
 	};
+	currentUserId = '';
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -152,6 +153,7 @@ export class InterviewItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+		this.currentUserId = this.currentUserService.getUserData().user._id;
 		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
@@ -184,12 +186,11 @@ export class InterviewItemComponent implements OnInit {
 		}
 	}
 	formatInterviewerStr(): void {
-		const currentUserId = this.currentUserService.getUserData().user._id;
 		this.interviewers = this.talentAcquisitionService.getInterviewersNames({
 			interviewers: this.interview.interviewers,
 		});
 		this.interview.interviewers.forEach(interviewer => {
-			if (this.talentAcquisitionService.isUserCurrentInterviewer({ userId: currentUserId, interviewer })) {
+			if (this.talentAcquisitionService.isUserCurrentInterviewer({ userId: this.currentUserId, interviewer })) {
 				this.refillReason = interviewer.refill_reasons_history?.[0]?.reason || '';
 			}
 		});
@@ -325,10 +326,11 @@ export class InterviewItemComponent implements OnInit {
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.interview.interviewers.some(interviewer => {
-				const currentUserId = this.currentUserService.getUserData().user._id;
 				return (
-					this.talentAcquisitionService.isUserCurrentInterviewer({ userId: currentUserId, interviewer }) &&
-					!interviewer?.listener
+					this.talentAcquisitionService.isUserCurrentInterviewer({
+						userId: this.currentUserId,
+						interviewer,
+					}) && !interviewer?.listener
 				);
 			});
 		if (
@@ -355,22 +357,16 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	checkIfCurrentUserFilledEvaluation(): boolean {
-		const currentUserId = this.currentUserService.getUserData().user._id;
 		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: Evaluation) => {
-			return (
-				evaluation?.by?._id === currentUserId ||
-				(evaluation?.submitted &&
-					this.interview.interviewers.find(({ interviewer_group = {} }) => {
-						return (
-							interviewer_group?.admins?.some(({ _id }) => _id === evaluation?.by?._id) &&
-							interviewer_group?.admins?.some(({ _id }) => _id === currentUserId)
-						);
-					}))
-			);
+			return this.talentAcquisitionService.checkIfEvaluationSubmitted({
+				evaluationForm: evaluation,
+				userId: this.currentUserId,
+				interview: this.interview,
+			});
 		});
 		if (this.currentEvaluation) {
 			this.evaluator = this.fullNamePipe.transform(
-				this.interview.evaluation.find(evaluator => evaluator.by?._id === currentUserId)?.by as any,
+				this.interview.evaluation.find(evaluator => evaluator.by?._id === this.currentUserId)?.by as any,
 			);
 			this.evaluationForm = this.currentEvaluation.evaluation_form;
 			return this.currentEvaluation.submitted;
@@ -385,13 +381,17 @@ export class InterviewItemComponent implements OnInit {
 				this.viewEvaluationForm(this.evaluationForm);
 			} else {
 				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
-					const currentUserId = this.currentUserService.getUserData().user._id;
 					// If not super admin find the corresponded form
-					const interviewerObject = this.interview.interviewers.find(interviewer =>
-						this.talentAcquisitionService.isUserCurrentInterviewer({ userId: currentUserId, interviewer }),
-					);
-					if (interviewerObject?.evaluation_form) {
-						this.loadEvaluationFormDetails(interviewerObject.evaluation_form._id);
+					const { evaluation_form } =
+						this.interview.interviewers.find(interviewer =>
+							this.talentAcquisitionService.isUserCurrentInterviewer({
+								userId: this.currentUserId,
+								interviewer,
+							}),
+						) ?? {};
+					const evaluationFormId = evaluation_form?._id;
+					if (evaluationFormId) {
+						this.loadEvaluationFormDetails(evaluationFormId);
 					}
 				} else {
 					const availableEvaluationForms: { [key: string]: Option } = {};
@@ -535,10 +535,9 @@ export class InterviewItemComponent implements OnInit {
 		this.hasPermission =
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
 				!!this.interview.interviewers.find(interviewer => {
-					const currentUserId = this.currentUserService.getUserData().user?._id;
 					return (
 						this.talentAcquisitionService.isUserCurrentInterviewer({
-							userId: currentUserId,
+							userId: this.currentUserId,
 							interviewer,
 						}) && !interviewer.listener
 					);

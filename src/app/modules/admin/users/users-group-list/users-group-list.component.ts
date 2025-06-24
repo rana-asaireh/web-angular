@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { UserGroupCreateModalComponent } from '../user-group-create-modal/user-group-create-modal.component';
+import { UserGroupModalComponent } from '../user-group-modal/user-group-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FilterStatusOptions, UserGroup, UserGroupList } from '@shared/models/user.model';
 import { UserGroupService } from '../user-group.service';
 import { ActivatedRoute, ParamMap, Params } from '@angular/router';
@@ -68,16 +67,17 @@ export class UsersGroupListComponent implements OnInit {
 			status: this.selectedFilter,
 			...this.queryParams,
 		};
-		this.usersGroupService.getUserGroups(params).subscribe({
-			next: data => {
-				this.groupsList = data;
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+		this.usersGroupService
+			.getUserGroups(params)
+			.subscribe({
+				next: data => {
+					this.groupsList = data;
+					this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				},
+			})
+			?.add(() => {
 				this.isLoading = false;
-			},
-			error: () => {
-				this.isLoading = false;
-			},
-		});
+			});
 	}
 
 	changePage({ page }: { page: number }): void {
@@ -85,7 +85,7 @@ export class UsersGroupListComponent implements OnInit {
 	}
 
 	openUserGroupModal({ userGroup }: { userGroup?: UserGroup } = {}): void {
-		const modalRef = this.modalService.open(UserGroupCreateModalComponent);
+		const modalRef = this.modalService.open(UserGroupModalComponent);
 		if (userGroup) {
 			modalRef.componentInstance.group = userGroup;
 		}
@@ -100,7 +100,7 @@ export class UsersGroupListComponent implements OnInit {
 	}
 
 	onDeleteUserGroup({ userGroup }: { userGroup: UserGroup }): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
+		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.admin.users_group.delete_group_text_confirm',
 			{ group: userGroup.name },
@@ -113,12 +113,11 @@ export class UsersGroupListComponent implements OnInit {
 						.deleteUserGroup({ groupId: userGroup._id, deleted: userGroup.deleted })
 						.subscribe({
 							next: () => {
-								this.toastService.show(
-									this.translateService.instant('settings.delete_value_success', {
+								this.toastService.showToastMessage({
+									message: this.translateService.instant('settings.delete_value_success', {
 										value: userGroup.name,
 									}),
-									{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-								);
+								});
 								this.loadGroups();
 							},
 						});

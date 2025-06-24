@@ -95,12 +95,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 		this.interviewers?.forEach(interviewer => {
 			if (
 				!interviewer.listener &&
-				!this.evaluationResults.find(evaluationResult =>
-					this.talentAcquisitionService.isEvaluationFormFilled({
-						evaluatedBy: evaluationResult.by._id,
-						interviewer,
-					}),
-				) &&
+				!this.isEvaluationFormFilled({ interviewer }) &&
 				!this.isEvaluationFormHistory
 			) {
 				// add the interviewers that didn't submit any evaluation yet
@@ -123,6 +118,15 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 				} as Evaluation);
 			}
 		});
+	}
+
+	isEvaluationFormFilled({ interviewer }: { interviewer: Interviewer }): boolean {
+		return this.evaluationResults.some(evaluationResult =>
+			this.talentAcquisitionService.isEvaluationFormFilled({
+				evaluatedBy: evaluationResult.by._id,
+				interviewer,
+			}),
+		);
 	}
 
 	getActiveLayout(): void {
