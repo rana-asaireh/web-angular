@@ -121,7 +121,7 @@ export class ProfileService {
 					}
 					return '-';
 				},
-				booleanType: (data: boolean | undefined) => {
+				booleanType: (data: boolean | string | undefined) => {
 					if (data === undefined) {
 						return '-';
 					}
