@@ -490,10 +490,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 			},
-			options:
-				this.adminsList?.docs?.map(admin => {
-					return this.talentAcquisitionService.formatInterviewerOption({ interviewer: admin });
-				}) || [],
+			options: this.fillInterviewersOptions({ interviewers: this.adminsList?.docs }),
 		});
 		this.interviewChannel = new Radio({
 			key: 'interviewChannel',

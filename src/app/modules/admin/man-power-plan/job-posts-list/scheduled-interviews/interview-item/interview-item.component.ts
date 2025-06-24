@@ -190,7 +190,7 @@ export class InterviewItemComponent implements OnInit {
 			interviewers: this.interview.interviewers,
 		});
 		this.interview.interviewers.forEach(interviewer => {
-			if (this.talentAcquisitionService.isUserCurrentInterviewer({ userId: this.currentUserId, interviewer })) {
+			if (this.talentAcquisitionService.isUserCurrentInterviewer({ interviewer })) {
 				this.refillReason = interviewer.refill_reasons_history?.[0]?.reason || '';
 			}
 		});
@@ -328,7 +328,6 @@ export class InterviewItemComponent implements OnInit {
 			this.interview.interviewers.some(interviewer => {
 				return (
 					this.talentAcquisitionService.isUserCurrentInterviewer({
-						userId: this.currentUserId,
 						interviewer,
 					}) && !interviewer?.listener
 				);
@@ -385,7 +384,6 @@ export class InterviewItemComponent implements OnInit {
 					const { evaluation_form } =
 						this.interview.interviewers.find(interviewer =>
 							this.talentAcquisitionService.isUserCurrentInterviewer({
-								userId: this.currentUserId,
 								interviewer,
 							}),
 						) ?? {};
@@ -537,7 +535,6 @@ export class InterviewItemComponent implements OnInit {
 				!!this.interview.interviewers.find(interviewer => {
 					return (
 						this.talentAcquisitionService.isUserCurrentInterviewer({
-							userId: this.currentUserId,
 							interviewer,
 						}) && !interviewer.listener
 					);

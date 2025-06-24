@@ -84,6 +84,7 @@ export class TalentAcquisitionService {
 	stageToViewObservable$ = this.stageToViewObservable.asObservable();
 	allFiltersAggregations: Filters | null = null;
 	optionsList: any[] = [];
+	currentUserId = '';
 
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
@@ -99,7 +100,9 @@ export class TalentAcquisitionService {
 		private extraFieldsService: ExtraFieldsService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private fullNamePipe: FullNamePipe,
-	) {}
+	) {
+		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+	}
 
 	/**
 	 * get applicants list
@@ -1304,10 +1307,10 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	isUserCurrentInterviewer({ userId, interviewer }: { userId: string; interviewer: Interviewer }): boolean {
+	isUserCurrentInterviewer({ interviewer }: { interviewer: Interviewer }): boolean {
 		return !!(
-			interviewer?.interviewer?._id === userId ||
-			interviewer?.interviewer_group?.admins?.some(admin => admin._id === userId)
+			interviewer?.interviewer?._id === this.currentUserId ||
+			interviewer?.interviewer_group?.admins?.some(admin => admin._id === this.currentUserId)
 		);
 	}
 
