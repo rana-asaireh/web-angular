@@ -215,8 +215,7 @@ export class ProfileV2Component implements OnInit {
 											} else if (
 												this.profile &&
 												((!profileValue && typeof profileValue !== 'boolean') ||
-													(Array.isArray(this.profile?.[compositeField.key]) &&
-														!profileValue?.length))
+													(Array.isArray(profileValue) && !profileValue?.length))
 											) {
 												this.profile[compositeField.key] = this.profile[field.key][0][
 													compositeField.key
