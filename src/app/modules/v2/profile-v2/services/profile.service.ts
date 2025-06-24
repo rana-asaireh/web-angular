@@ -231,7 +231,7 @@ export class ProfileService {
 		return this.http.put(apiPaths.jobSeeker.generalInformation, data);
 	}
 
-	updateCv({ fileKey }: { fileKey: string }): Observable<any> {
+	updateCv({ fileKey }: { fileKey: string }): Observable<{}> {
 		return this.http.put(apiPaths.jobSeeker.updateCv, { cv: { file: fileKey, default: true } });
 	}
 
@@ -359,18 +359,15 @@ export class ProfileService {
 	}
 
 	downloadJobSeekerCV({ cvs }: { cvs: ({ file: string; default: boolean } | string)[] }): void {
-		const foundCv = cvs?.find(cv => typeof cv === 'object' && cv.default);
-		let fileKey: string | undefined;
-		if (foundCv && typeof foundCv === 'object') {
-			fileKey = foundCv.file;
-		} else if (cvs[0]) {
-			fileKey = typeof cvs[0] === 'object' ? cvs[0].file : cvs[0];
-		}
+		const found = cvs.find(cv => typeof cv === 'object' && cv.default) as { file: string } | undefined;
+		const fileKey = found?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
+
 		if (fileKey) {
 			viewFile(fileKey, this.route, this.router);
 		} else {
-			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
-				classname: 'bg-danger text-light',
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
+				isWarning: true,
 			});
 		}
 	}

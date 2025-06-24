@@ -28,7 +28,7 @@ export class CvConfirmationModalComponent implements OnInit {
 			fileUploadType: 'as-button',
 			fileUploadBtnSize: 'btn-lg',
 			block: true,
-			accept: '.pdf,.doc,.docx',
+			accept: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS].join(','),
 			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 		},
 
@@ -43,6 +43,10 @@ export class CvConfirmationModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeModalSchema();
+	}
+
+	initializeModalSchema(): void {
 		this.modalSchema = {
 			title: 'job_seeker.confirm_your_cv',
 			submitLabel: 'talent_acquisition.confirm',
@@ -51,16 +55,18 @@ export class CvConfirmationModalComponent implements OnInit {
 	}
 
 	updateCv({ fileKey }: { fileKey: string }): void {
-		this.profileService.updateCv({ fileKey }).subscribe({
-			next: () => {
-				this.profile.cvs = [fileKey];
-				this.toastService.showToastMessage({
-					message: this.translateService.instant('job_seeker.cv_updated_successfully'),
-				});
-			},
-			complete: () => {
+		this.profileService
+			.updateCv({ fileKey })
+			.subscribe({
+				next: () => {
+					this.profile.cvs = [fileKey];
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('job_seeker.cv_updated_successfully'),
+					});
+				},
+			})
+			.add(() => {
 				this.isUploading = false;
-			},
-		});
+			});
 	}
 }
