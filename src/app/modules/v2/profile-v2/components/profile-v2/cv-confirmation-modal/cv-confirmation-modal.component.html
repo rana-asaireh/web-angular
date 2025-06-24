@@ -5,24 +5,26 @@
 >
 	<ng-template #itemTemplate>
 		<div>{{ 'job_seeker.is_this_your_most_updated_cv' | translate }}</div>
-		<div class="d-flex justify-content-between flex-wrap mt-4">
-			<hyr-button
-				class="col-sm-6 pl-0"
-				label="man_power_plan.view_cv"
-				size="btn-lg"
-				[block]="true"
-				[disabled]="isUploading"
-				[loading]="isUploading"
-				(clicked)="profileService.downloadJobSeekerCV({ cvs: profile.cvs })"
-			></hyr-button>
-			<hyr-dynamic-input-painter
-				class="col-sm-6 mt-4 mt-sm-0"
-				[inputData]="cvUploadInput"
-				[formGroup]="formGroup"
-				(uploadStarted)="isUploading = true"
-				(uploadFailed)="isUploading = false"
-				(fileUpdated)="updateCv({ fileKey: $event?.uploadResponse?.file_key })"
-			></hyr-dynamic-input-painter>
+		<div class="d-flex justify-content-between flex-wrap row-gap-2 no-gutters mx-n1 mt-4">
+			<div class="col-sm-6 px-1">
+				<hyr-button
+					label="man_power_plan.view_cv"
+					size="btn-lg"
+					[block]="true"
+					[disabled]="isUploading"
+					[loading]="isUploading"
+					(clicked)="profileService.downloadJobSeekerCV({ cvs: profile.cvs })"
+				></hyr-button>
+			</div>
+			<div class="col-sm-6 px-1">
+				<hyr-dynamic-input-painter
+					[inputData]="cvUploadInput"
+					[formGroup]="formGroup"
+					(uploadStarted)="isUploading = true"
+					(uploadFailed)="isUploading = false"
+					(fileUpdated)="updateCv({ fileKey: $event?.uploadResponse?.file_key })"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

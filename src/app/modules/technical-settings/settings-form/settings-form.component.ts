@@ -403,7 +403,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	disableAutomaticCurrencyExchange: DynamicInput = {
 		key: 'switch_exchange_currency_to_automatic_mode',
-		label: 'technical_settings.switch_exchange_currency_to_automatic_mode',
+		label: 'technical_settings.disable_automatic_currency_exchange',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			isSwitch: true,
