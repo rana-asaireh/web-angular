@@ -2,11 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { TableColumnDefinition, TableAction } from '@shared/components/table/table.models';
 import { BannedCandidate, BannedCandidatesApiResponse } from './banned-candidate.model';
 import { BannedCandidateService } from './banned-candidate.service';
-import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, TABLE_ACTIONS } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ActivatedRoute } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-banned-candidates',
@@ -21,9 +23,9 @@ export class BannedCandidatesComponent implements OnInit {
 	];
 	tableRows: BannedCandidate[] = [];
 	tableActions: TableAction[] = [
-		{ actionId: 'edit', icon: 'ri-pencil-fill', buttonType: 'btn-outline-dark' },
+		{ actionId: TABLE_ACTIONS.EDIT, icon: 'ri-pencil-fill', buttonType: 'btn-outline-dark' },
 		{
-			actionId: 'delete',
+			actionId: TABLE_ACTIONS.DELETE,
 			icon: 'ri-delete-bin-fill',
 			buttonType: 'btn-outline-danger',
 		},
@@ -61,62 +63,79 @@ export class BannedCandidatesComponent implements OnInit {
 			});
 	}
 
-	openCreateBannedCandidateModal(): void {
-		const modal = this.bannedCanddiateService.openBannedCandidateModal();
-		modal.componentInstance.formSubmitted.subscribe((data: BannedCandidate) => {
-			modal.componentInstance.loading = true;
-			this.bannedCanddiateService
-				.createBannedCandidate(data)
-				.subscribe(() => {
-					this.getBannedCandidates();
-					this.toastService.showToastMessage({
-						message: this.translateService.instant('others.candidate_banned_successfully'),
-					});
-					modal.close();
-				})
-				.add(() => (modal.componentInstance.loading = false));
-		});
-	}
-
 	handleAction({ actionId, row }: { actionId: string; row: BannedCandidate }): void {
 		switch (actionId) {
-			case 'edit':
+			case TABLE_ACTIONS.EDIT:
 				this.handleEditAction({ row });
 				break;
-			case 'delete':
+			case TABLE_ACTIONS.DELETE:
 				this.handleDeleteAction({ row });
 				break;
 		}
 	}
 
+	handleCreateAction(): void {
+		this.openBannedCandidateModalHandler({
+			modalType: 'bannedCandidateModal',
+			serviceCall: (data: BannedCandidate) => this.bannedCanddiateService.createBannedCandidate(data),
+			toastMessage: 'others.candidate_banned_successfully',
+			modalInput: undefined,
+		});
+	}
+
 	handleEditAction({ row }: { row: BannedCandidate }): void {
-		const modal = this.bannedCanddiateService.openBannedCandidateModal({ candidate: row });
-		modal.componentInstance.formSubmitted.subscribe((data: BannedCandidate) => {
-			modal.componentInstance.loading = true;
-			this.bannedCanddiateService
-				.updateBannedCandidate({ ...data, _id: row._id })
-				.subscribe(() => {
-					modal.close();
-					this.getBannedCandidates();
-					this.toastService.showToastMessage({
-						message: this.translateService.instant('others.banned_candidate_updated_successfully'),
-					});
-				})
-				.add(() => (modal.componentInstance.loading = false));
+		this.openBannedCandidateModalHandler({
+			modalType: 'bannedCandidateModal',
+			serviceCall: (data: BannedCandidate) =>
+				this.bannedCanddiateService.updateBannedCandidate({ ...data, _id: row._id }),
+			toastMessage: 'others.banned_candidate_updated_successfully',
+			modalInput: { candidate: row },
 		});
 	}
 
 	handleDeleteAction({ row }: { row: BannedCandidate }): void {
-		const modal = this.bannedCanddiateService.openDeleteConfirmationModal();
-		modal.componentInstance.formSubmitted.subscribe(() => {
-			this.bannedCanddiateService.deleteBannedCandidate({ id: row._id }).subscribe(() => {
-				this.getBannedCandidates();
-				this.toastService.showToastMessage({
-					message: this.translateService.instant('others.candidate_unbanned_successfully'),
-				});
-				modal.close();
-			});
+		this.openBannedCandidateModalHandler({
+			modalType: 'deleteModal',
+			serviceCall: () => this.bannedCanddiateService.deleteBannedCandidate({ id: row._id }),
+			toastMessage: 'others.candidate_unbanned_successfully',
+			modalInput: undefined,
 		});
+	}
+
+	private openBannedCandidateModalHandler({
+		modalType,
+		serviceCall,
+		toastMessage,
+		modalInput,
+	}: {
+		modalType: 'bannedCandidateModal' | 'deleteModal';
+		serviceCall: (data: BannedCandidate) => Observable<BannedCandidate>;
+		toastMessage: string;
+		modalInput?: { candidate?: BannedCandidate };
+	}): void {
+		let modal: NgbModalRef;
+		if (modalType === 'bannedCandidateModal') {
+			modal = this.bannedCanddiateService.openBannedCandidateModal(modalInput);
+			modal.componentInstance.formSubmitted.subscribe((data: BannedCandidate) => {
+				modal.componentInstance.loading = true;
+				serviceCall(data)
+					.subscribe(() => {
+						this.getBannedCandidates();
+						this.toastService.showToastMessage({ message: this.translateService.instant(toastMessage) });
+						modal.close();
+					})
+					.add(() => (modal.componentInstance.loading = false));
+			});
+		} else if (modalType === 'deleteModal') {
+			modal = this.bannedCanddiateService.openDeleteConfirmationModal();
+			modal.componentInstance.formSubmitted.subscribe(() => {
+				serviceCall({} as BannedCandidate).subscribe(() => {
+					this.getBannedCandidates();
+					this.toastService.showToastMessage({ message: this.translateService.instant(toastMessage) });
+					modal.close();
+				});
+			});
+		}
 	}
 
 	changePage(page: number): void {
