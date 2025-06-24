@@ -359,8 +359,8 @@ export class ProfileService {
 	}
 
 	downloadJobSeekerCV({ cvs }: { cvs: ({ file: string; default: boolean } | string)[] }): void {
-		const found = cvs.find(cv => typeof cv === 'object' && cv.default) as { file: string } | undefined;
-		const fileKey = found?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
+		const defaultCv = cvs.find(cv => typeof cv === 'object' && cv.default) as { file: string } | undefined;
+		const fileKey = defaultCv?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
 
 		if (fileKey) {
 			viewFile(fileKey, this.route, this.router);
