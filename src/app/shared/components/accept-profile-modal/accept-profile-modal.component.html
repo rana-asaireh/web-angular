@@ -43,7 +43,9 @@
 				</div>
 				<div class="d-flex mt-2">
 					<hyr-button
-						*ngIf="websiteSettings?.enable_candidate_suggested_interview_dates"
+						*ngIf="
+							shouldSuggestInterviewDate || websiteSettings?.enable_candidate_suggested_interview_dates
+						"
 						type="btn-secondary"
 						icon="ri-add-fill"
 						label="talent_acquisition.suggest_interview_date"

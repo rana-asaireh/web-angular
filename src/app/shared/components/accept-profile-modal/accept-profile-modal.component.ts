@@ -26,6 +26,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	@Input() shouldAddDefaultDate = true;
 	@Input() title?: string;
 	@Input() submitLabel?: string;
+	@Input() shouldSuggestInterviewDate = false;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
