@@ -32,7 +32,7 @@ import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { isNotNullable } from '@shared/utilities/object';
+
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -214,10 +214,10 @@ export class ProfileV2Component implements OnInit {
 												customCompositeFields.push(compositeField);
 											} else if (
 												this.profile &&
-												(!this.profile[compositeField.key] ||
+												((!this.profile[compositeField.key] &&
+													typeof this.profile[compositeField.key] !== 'boolean') ||
 													(Array.isArray(this.profile?.[compositeField.key]) &&
-														!this.profile?.[compositeField.key]?.length)) &&
-												!isNotNullable(this.profile[compositeField.key])
+														!this.profile?.[compositeField.key]?.length))
 											) {
 												this.profile[compositeField.key] = this.profile[field.key][0][
 													compositeField.key
