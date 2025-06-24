@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -11,18 +11,16 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { pairwise, startWith, takeUntil } from 'rxjs/operators';
+import { BaseSubscriptionComponent } from '@shared/components/base-subscription/base-subscription.component';
 
 @Component({
 	selector: 'hyr-offer-requisition',
 	templateUrl: './offer-requisition.component.html',
 	styleUrls: ['./offer-requisition.component.scss'],
 })
-export class OfferRequisitionComponent implements OnInit, OnDestroy {
-	private readonly unsubscribe$ = new Subject<void>();
+export class OfferRequisitionComponent extends BaseSubscriptionComponent implements OnInit {
 	formGroup = new FormGroup({});
-	autoApprovalFormGroup = new FormGroup({});
 	currentRequisition: OfferRequisition | undefined;
 	inRangeFixedCheckBox = new Checkbox({
 		key: 'in_range_fixed_check',
@@ -80,7 +78,9 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		private inputsService: InputsGeneratorService,
 		private offerService: OfferRequisitionService,
 		private router: Router,
-	) {}
+	) {
+		super();
+	}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsService.generateFormGroup([
@@ -91,15 +91,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			this.isApproverFirst,
 		]);
 		this.loadData();
-		this.autoApprovalFormGroup.valueChanges.pipe(takeUntil(this.unsubscribe$)).subscribe(values => {
-			this.enableDisableAutoApprovalAfterDaysInput({ isEnabled: values.enable_auto_approval });
-			this.submitForm();
-		});
-	}
-
-	ngOnDestroy(): void {
-		this.unsubscribe$.next();
-		this.unsubscribe$.complete();
+		this.watchAutoApprovalChanges();
 	}
 
 	initializeAutoApprovalInputs({
@@ -145,8 +137,6 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 				above_range_fixed_check: !this.currentRequisition?.above_range_org_structure,
 				above_range_org_check: this.currentRequisition?.above_range_org_structure,
 				approvers_first: this.currentRequisition?.approvers_first,
-				enable_auto_approval: this.currentRequisition?.enable_auto_approval,
-				auto_approval_after_days: this.currentRequisition?.auto_approval_after_days,
 			});
 			this.initializeAutoApprovalInputs({
 				enableAutoApproval: this.currentRequisition?.enable_auto_approval,
@@ -155,12 +145,8 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	submitForm(): void {
-		// send api request
-	}
-
 	enableDisableAutoApprovalAfterDaysInput({ isEnabled }: { isEnabled: boolean }): void {
-		const config = this.autoApprovalAfterDaysInput.config || {};
+		const config = this.autoApprovalAfterDaysInput?.config || {};
 
 		this.autoApprovalAfterDaysInput = {
 			...this.autoApprovalAfterDaysInput,
@@ -171,29 +157,30 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		};
 	}
 
-	orgStructureModal(inRange: boolean): void {
+	orgStructureModal({ inRange }: { inRange: boolean }): void {
 		if (!this.modalService.hasOpenModals()) {
 			const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
 			modal.result.then(
 				(result: any) => {
 					if (!result) {
-						const request: OfferRequisition = {
-							in_range_org_structure:
-								inRange ||
-								(this.currentRequisition ? this.currentRequisition?.in_range_org_structure : true),
-							in_range_final_approvers: inRange
-								? []
-								: this.currentRequisition?.in_range_final_approvers || [],
-							above_range_org_structure:
-								!inRange ||
-								(this.currentRequisition ? this.currentRequisition.above_range_org_structure : true),
-							above_range_final_approvers: !inRange
-								? []
-								: this.currentRequisition?.above_range_final_approvers || [],
-							approvers_first: this.formGroup.controls.approvers_first.value,
-						};
-						this.offerService.update(request).subscribe(() => {
-							this.loadData();
+						this.updateRequisition({
+							updatedValues: {
+								in_range_org_structure:
+									inRange ||
+									(this.currentRequisition ? this.currentRequisition?.in_range_org_structure : true),
+								in_range_final_approvers: inRange
+									? []
+									: this.currentRequisition?.in_range_final_approvers || [],
+								above_range_org_structure:
+									!inRange ||
+									(this.currentRequisition
+										? this.currentRequisition.above_range_org_structure
+										: true),
+								above_range_final_approvers: !inRange
+									? []
+									: this.currentRequisition?.above_range_final_approvers || [],
+								approvers_first: this.formGroup.controls.approvers_first.value,
+							},
 						});
 					} else {
 						this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
@@ -209,19 +196,65 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	setApproversFirst(value = true): void {
+	setApproversFirst({ value = true }: { value?: boolean }): void {
 		this.formGroup.patchValue({ approvers_first: value });
-		if (this.currentRequisition) {
-			this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
-		}
-		this.offerService.update(this.currentRequisition).subscribe(() => {
-			this.loadData();
-		});
+		this.updateRequisition({ updatedValues: { approvers_first: value } });
 	}
 
 	viewFixed({ inRange }: { inRange: boolean }): void {
 		this.router.navigate([`/admin/offer-settings/offer-requisition/fixed`], {
 			queryParams: { approvers_first: this.formGroup.controls.approvers_first.value, in_range: inRange },
 		});
+	}
+
+	updateAutoApprovalSettings({
+		enable_auto_approval,
+		auto_approval_after_days,
+	}: {
+		enable_auto_approval: boolean;
+		auto_approval_after_days: number;
+	}): void {
+		this.updateRequisition({ updatedValues: { enable_auto_approval, auto_approval_after_days } });
+	}
+
+	private updateRequisition({ updatedValues }: { updatedValues: Partial<OfferRequisition> }): void {
+		const {
+			in_range_org_structure = false,
+			in_range_final_approvers = [],
+			above_range_org_structure = false,
+			above_range_final_approvers = [],
+			approvers_first = true,
+		} = this.currentRequisition || {};
+
+		const request: OfferRequisition = {
+			in_range_org_structure,
+			in_range_final_approvers,
+			above_range_org_structure,
+			above_range_final_approvers,
+			approvers_first,
+			...updatedValues,
+		};
+		this.offerService.update(request).subscribe(() => {
+			this.loadData();
+		});
+	}
+
+	private watchAutoApprovalChanges(): void {
+		this.formGroup.valueChanges
+			.pipe(takeUntil(this.ngUnsubscribe), startWith(this.formGroup.value), pairwise())
+			.subscribe(
+				([
+					{ enable_auto_approval: oldEnableAutoApproval, auto_approval_after_days: oldAutoApprovalAfterDays },
+					{ enable_auto_approval, auto_approval_after_days },
+				]) => {
+					if (
+						oldEnableAutoApproval !== enable_auto_approval ||
+						oldAutoApprovalAfterDays !== auto_approval_after_days
+					) {
+						this.updateAutoApprovalSettings({ enable_auto_approval, auto_approval_after_days });
+					}
+					this.enableDisableAutoApprovalAfterDaysInput({ isEnabled: enable_auto_approval });
+				},
+			);
 	}
 }
