@@ -125,7 +125,6 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		if (accept) {
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
 			componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-			componentInstance.shouldSuggestInterviewDate = true;
 			componentInstance.onAcceptReject = (result: AcceptProfileModalPayload) => {
 				this.modalConfirmed(result);
 			};
