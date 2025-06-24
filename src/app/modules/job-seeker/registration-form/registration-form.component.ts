@@ -231,6 +231,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 								classname: 'bg-success text-light',
 							},
 						);
+						this.isDraftRegistration = true;
 						this.isSubmitDisabled = false;
 					} else {
 						this.activeStepNumber = data.complete_step;
@@ -298,7 +299,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		return (
 			this.isAutomaticParsingCvEnabled &&
 			!this.isFillManuallyTypeSelected &&
-			!this.completeStep &&
+			this.completeStep === 0 &&
 			!this.isDraftRegistration &&
 			!this.isProfileAiParsed
 		);
@@ -317,7 +318,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		return (
 			!!this.activeStepNumber ||
 			(this.isAutomaticParsingCvEnabled &&
-				!this.completeStep &&
+				this.completeStep === 0 &&
 				!this.isDraftRegistration &&
 				!this.isProfileAiParsed)
 		);
