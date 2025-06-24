@@ -32,7 +32,6 @@ import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
