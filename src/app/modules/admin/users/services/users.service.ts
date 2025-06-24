@@ -183,8 +183,13 @@ export class UsersService {
 		return Promise.reject();
 	}
 
-	getUsersTemplate(): Observable<any> {
+	getUsersTemplate(): Observable<{ file_key: string }> {
 		const url = `${apiPaths.admin.users.downloadUsersTemplate}`;
-		return this.http.get(url);
+		return this.http.get<{ file_key: string }>(url);
+	}
+
+	importUsers(payload: any[]): Observable<any> {
+		const url = `${apiPaths.admin.users.importUsers}`;
+		return this.http.post(url, payload); // ✅ sends as raw array [...]
 	}
 }
