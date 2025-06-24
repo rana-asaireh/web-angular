@@ -85,4 +85,12 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	decodeHtmlEntities(str: string): string {
 		return decodeHtmlEntities({ str });
 	}
+
+	hasTranslationsObject(): boolean {
+		const fieldValue = this.fieldValue;
+		if (Array.isArray(fieldValue)) {
+			return fieldValue.some(item => typeof item === 'object' && item !== null && 'translations' in item);
+		}
+		return typeof fieldValue === 'object' && fieldValue !== null && 'translations' in fieldValue;
+	}
 }
