@@ -7,9 +7,9 @@ import { User } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { RecaptchaService } from '../../recaptcha.service';
-import { ONE_NUM_REGEX } from '@shared/constants/regex';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
 import {
+	charRegexCheck,
 	handleMfaInputOverwrite,
 	numericRegexCheck,
 } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
@@ -32,7 +32,6 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		placeholder: ' ',
 		validations: {
-			pattern: ONE_NUM_REGEX,
 			exists: true,
 			maxNumberLength: 1,
 		},
@@ -134,10 +133,10 @@ export class MultiFactorAuthComponent implements OnInit, OnDestroy {
 		handleMfaInputOverwrite({ event, control });
 	}
 
-	focusNext($event: any, index: number): void {
+	focusNext({ value, index }: { value: string; index: number }): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
 		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
-		if (numericRegexCheck({ value: $event?.event?.control?.value }) && nextInputToFocusOn) {
+		if ((numericRegexCheck({ value }) || charRegexCheck({ value })) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
 	}

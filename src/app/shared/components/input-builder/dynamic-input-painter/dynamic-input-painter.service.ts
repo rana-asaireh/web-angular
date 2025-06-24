@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ONE_NUM_REGEX } from '@shared/constants/regex';
+import { ONE_CHAR_REGEX, ONE_NUM_REGEX } from '@shared/constants/regex';
 import { AbstractControl } from '@angular/forms';
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +17,11 @@ export const numericRegexCheck = ({ value }: { value: string }): boolean => {
 	return ONE_NUM_REGEX.test(value);
 };
 
+// Validates that the input contains exactly one character (a–z, A–Z).
+export const charRegexCheck = ({ value }: { value: string }): boolean => {
+	return ONE_CHAR_REGEX.test(value);
+};
+
 /**
  * Replaces the content of an MFA input field with a new character
  * if it's a valid one-digit number, and syncs it with its form control.
@@ -29,12 +34,6 @@ export function handleMfaInputOverwrite({ event, control }: { event: any; contro
 	const key: number = event?.keyCode || event?.which;
 	const inputChar = String.fromCharCode(key);
 	const inputElement = event.target as HTMLInputElement;
-
-	// Validate input
-	if (!numericRegexCheck({ value: inputChar })) {
-		event.preventDefault();
-		return;
-	}
 
 	// Replace value if already filled
 	if (inputElement.value.length === 1) {
