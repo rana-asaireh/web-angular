@@ -21,6 +21,7 @@ export class ImportUsersModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	usersInput!: FileUpload;
 	usersList: any[] = [];
+	errorsList: any[] = [];
 	loading = false;
 
 	constructor(
@@ -39,7 +40,7 @@ export class ImportUsersModalComponent implements OnInit {
 			config: {
 				fileUploadType: 'drag',
 				accept: '.xlsx,.xls',
-				customValidator: (file: File): Observable<boolean> => this.validateUsersExcel(file),
+				customValidator: (file: File): Observable<boolean> => this.parseExcelFile(file),
 				disabled: false,
 			},
 			validation: { required: true },
@@ -60,7 +61,7 @@ export class ImportUsersModalComponent implements OnInit {
 		this.usersService.importUsers(this.usersList).subscribe({
 			next: response => {
 				if (response.errors?.length) {
-					// handle errors if needed
+					this.errorsList = response.errors;
 				} else {
 					this.toastService.show(this.translateService.instant('man_power_plan.bulk_import_success'), {
 						classname: 'bg-success text-light',
@@ -68,18 +69,23 @@ export class ImportUsersModalComponent implements OnInit {
 					this.modalService.close();
 				}
 			},
-			error: (_: HttpErrorResponse) => {
-				// handle error
+			error: (err: HttpErrorResponse) => {
+				this.errorsList = err?.error?.errors || [];
+				this.toastService.show(this.translateService.instant('shared.something_went_wrong'), {
+					classname: 'bg-danger text-light',
+				});
 			},
 		});
 	}
 
-	validateUsersExcel(file: File): Observable<boolean> {
+	getValue = (cell: any) => (typeof cell === 'object' && cell?.text ? cell.text : cell);
+
+	parseExcelFile(file: File): Observable<boolean> {
 		const subject = new Subject<boolean>();
 		this.loading = true;
-
 		const reader = new FileReader();
 		reader.readAsArrayBuffer(file);
+
 		reader.onload = async () => {
 			try {
 				const workbook = new Excel.Workbook();
@@ -91,74 +97,31 @@ export class ImportUsersModalComponent implements OnInit {
 					if (index === 1) {
 						return;
 					} // Skip header
+
 					const values = row.values as any[];
 					const user = {
-						first_name: values[1],
-						last_name: values[2],
-						email: values[3],
-						mobile_number: values[4],
-						job_title: values[5],
-						roles: values[6]
+						first_name: this.getValue(values[1]),
+						last_name: this.getValue(values[2]),
+						email: this.getValue(values[3]),
+						mobile_number: this.getValue(values[4]),
+						job_title: this.getValue(values[5]),
+						roles: this.getValue(values[6])
 							?.toString()
 							.split(',')
 							.map((x: string) => x.trim()),
-						admin_org_structures: values[7]
+						admin_org_structures: this.getValue(values[7])
 							?.toString()
 							.split(',')
 							.map((x: string) => x.trim()),
-						delegate: values[8],
-						delegate_roles: values[9]
+						delegate_to: this.getValue(values[8]),
+						delegate_roles: this.getValue(values[9])
 							?.toString()
 							.split(',')
 							.map((x: string) => x.trim()),
-						not_specified: values[10] === 'TRUE' || values[10] === true,
-						delegate_period_from: this.formatDate(values[11]),
-						delegate_period_to: this.formatDate(values[12]),
+						not_specified: this.getValue(values[10]) === 'TRUE' || this.getValue(values[10]) === true,
+						delegate_period_from: this.formatDate(this.getValue(values[11])),
+						delegate_period_to: this.formatDate(this.getValue(values[12])),
 					};
-
-					// 🔴 Validation
-					const requiredErrors: string[] = [];
-					if (!user.first_name) {
-						requiredErrors.push('first_name');
-					}
-					if (!user.last_name) {
-						requiredErrors.push('last_name');
-					}
-					if (!user.email) {
-						requiredErrors.push('email');
-					}
-					if (!user.roles?.length) {
-						requiredErrors.push('roles');
-					}
-					if (!user.admin_org_structures?.length) {
-						requiredErrors.push('admin_org_structures');
-					}
-
-					const hasDelegate = !!user.delegate;
-					if (hasDelegate) {
-						if (!user.delegate_roles?.length) {
-							requiredErrors.push('delegate_roles');
-						}
-						if (user.not_specified !== true && user.not_specified !== false) {
-							requiredErrors.push('not_specified');
-						}
-						if (!user.delegate_period_from) {
-							requiredErrors.push('delegate_period_from');
-						}
-						if (user.not_specified === false && !user.delegate_period_to) {
-							requiredErrors.push('delegate_period_to');
-						}
-					}
-
-					if (requiredErrors.length) {
-						this.toastService.show(
-							this.translateService.instant(
-								`Missing required fields: ${requiredErrors.join(', ')} in row ${index}`,
-							),
-							{ classname: 'bg-danger text-light' },
-						);
-						return;
-					}
 
 					users.push(user);
 				});
@@ -185,7 +148,7 @@ export class ImportUsersModalComponent implements OnInit {
 		if (value instanceof Date) {
 			return value.toISOString().split('T')[0];
 		}
-		if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+		if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
 			return value;
 		}
 		try {

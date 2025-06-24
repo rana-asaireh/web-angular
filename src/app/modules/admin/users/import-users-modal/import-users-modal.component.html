@@ -7,5 +7,10 @@
 				</div>
 			</form>
 		</div>
+		<div class="bg-danger rounded text-white p-2 overflow-auto error-log" *ngIf="errorsList?.length">
+			<div *ngFor="let error of errorsList">
+				{{ error.line ? '#' + (error.line + 1) + ':' : '' }} {{ error.message || error.msg }}
+			</div>
+		</div>
 	</ng-template>
 </hyr-modal-wrapper>
