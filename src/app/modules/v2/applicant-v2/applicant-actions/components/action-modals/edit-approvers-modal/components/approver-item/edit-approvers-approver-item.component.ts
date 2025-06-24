@@ -99,7 +99,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 				labelTranslationVariables: {
 					index: this.approverIndex + 1,
 				},
-				appendToCustomParent: true,
+				appendToRelativeWrapper: true,
 			},
 			options: this.approversList,
 		};
@@ -117,7 +117,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 			config: {
 				multiple: true,
 				removeControllerOnDestroy: true,
-				appendToCustomParent: true,
+				appendToRelativeWrapper: true,
 			},
 			options: this.officerOptions,
 		};

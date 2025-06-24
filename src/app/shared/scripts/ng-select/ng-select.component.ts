@@ -118,7 +118,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() isWithClearAfterSelect = false;
 	@Input() isWithCancelSelectedItemConfirmation = false;
 	@Input() cancelConfirmationMessage = '';
-	@Input() appendToCustomParent = false;
+	@Input() appendToRelativeWrapper = false;
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;
