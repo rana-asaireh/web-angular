@@ -447,7 +447,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		// if is new then no value
 		if (subFieldControlValue.isNew) {
 			subfield.answer =
-				subfield?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+				subfield?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES && subFieldKey
 					? subFieldControlValue?.[subFieldKey]
 					: undefined;
 			return subfield;
