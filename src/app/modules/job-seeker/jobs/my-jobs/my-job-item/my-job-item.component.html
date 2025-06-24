@@ -89,11 +89,7 @@
 				</hyr-job-interview-stage>
 				<div
 					class="d-flex flex-wrap gap-1 ml-sm-auto"
-					*ngIf="
-						interviewStage?.interview?.details &&
-						!interviewStage?.interview?.details?.response &&
-						interviewStage?.interview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
-					"
+					*ngIf="shouldShowInterviewSection({ interview: interviewStage.interview })"
 				>
 					<hyr-button
 						type="btn-secondary"

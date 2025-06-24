@@ -178,3 +178,5 @@ export interface InterviewMeetingDetails {
 	meetingLinkType: string;
 	meetingLinkSource: string;
 }
+
+export type SuggestedDateWithExtraField = SuggestedDate & { extra_fields?: { [key: string]: string | number } };
