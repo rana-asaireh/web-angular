@@ -34,12 +34,12 @@
 			class="m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="
 				input.config?.showPreviewContainer &&
-				!['drag', 'with-button'].includes(input.config?.fileUploadType) &&
+				!['drag', 'with-button', 'as-button'].includes(input.config?.fileUploadType) &&
 				(input.config?.fileUploadType !== undefined ? true : false)
 			"
 			[ngClass]="[
 				input.config?.fileUploadType ? input.config?.fileUploadType : 'drag',
-				uploader.files.length ? 'd-none' : 'd-flex',
+				uploader.files.length && input.config?.fileUploadType !== 'as-button' ? 'd-none' : 'd-flex',
 				!input?.config?.asButton ? 'uploader-wrapper' : '',
 				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
 				input.config?.fileUploadType === 'with-button' ? 'with-button' : '',
@@ -139,6 +139,8 @@
 						[hideLabelOn]="input.config?.hideLabelOn || ''"
 						[blockOn]="input.config?.blockOn || 'none'"
 						[block]="input.config?.block"
+						[disabled]="isUploading"
+						[loading]="isUploading"
 					></hyr-button>
 				</div>
 			</div>

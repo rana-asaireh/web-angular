@@ -54,7 +54,7 @@
 			icon="ri-eye-line"
 			[block]="true"
 			size="btn-xl"
-			(clicked)="getCv()"
+			(clicked)="profileService.downloadJobSeekerCV({ cvs: profile?.cvs || [] })"
 		></hyr-button>
 		<hyr-button
 			label="job_seeker.profile_video_new"

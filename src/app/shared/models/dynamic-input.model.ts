@@ -9,6 +9,7 @@ import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
+import { Observable } from 'rxjs';
 
 export interface DynamicInput {
 	_id?: string;
@@ -70,6 +71,7 @@ export interface DynamicInputConfigs {
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
+	fileUploadBtnIcon?: string;
 	labelTemplate?: TemplateRef<any>;
 	is_secondary_email?: boolean;
 	classes?: string;
@@ -124,6 +126,8 @@ export interface DynamicInputConfigs {
 	isFlat?: boolean;
 	relatedRangeFilterKey?: string;
 	fileUploadType?: fileUpload;
+	fileUploadBtnSize?: string;
+	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
 	isSearchable?: boolean;
@@ -163,6 +167,7 @@ export interface DynamicInputConfigs {
 	uploadFailed?: () => void;
 	isUploadedFilePublic?: boolean;
 	with_order?: boolean;
+	customValidator?: (file: File) => Observable<boolean>;
 }
 
 export interface Validations {
