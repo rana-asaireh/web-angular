@@ -107,9 +107,8 @@
 					<hyr-button
 						*ngIf="
 							!input.config?.multiple &&
-							(input.config?.fileUploadType === 'with-button' ||
-								input.config?.fileUploadType === 'as-button') &&
-							!uploader!.files.length
+							((input.config?.fileUploadType === 'with-button' && !uploader!.files.length) ||
+								input.config?.fileUploadType === 'as-button')
 						"
 						[type]="input?.config?.fileUploadBtnType ??'btn-secondary'"
 						[icon]="input?.config?.fileUploadBtnIcon"
