@@ -257,7 +257,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	}
 
 	clear(): void {
-		this.form.controls[this.input.key].setValue(undefined);
+		this.form.controls[this.input.key].reset();
 		this.input.value = undefined;
 		this.dateModel = null;
 	}

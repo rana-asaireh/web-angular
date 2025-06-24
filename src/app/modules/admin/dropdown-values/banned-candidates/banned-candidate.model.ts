@@ -1,7 +1,7 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { User } from '@shared/models/user.model';
 
-export interface BannedCandidate {
+export interface BannedCandidateItem {
 	_id: string;
 	candidate_id: string;
 	end_date: string | null;
@@ -14,6 +14,12 @@ export interface BannedCandidate {
 	};
 }
 
-export interface BannedCandidatesApiResponse extends PaginatedResponse {
-	docs: BannedCandidate[];
+export interface BannedCandidatePayload {
+	candidate_id: string;
+	end_date?: string;
+	reason: string;
+}
+
+export interface BannedCandidatesResponse extends PaginatedResponse {
+	docs: BannedCandidateItem[];
 }

@@ -4,7 +4,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getTomorrowDate, yearMonthDay } from '@shared/utilities/dates';
-import { BannedCandidate } from '../banned-candidate.model';
+import { BannedCandidatePayload } from '../banned-candidate.model';
 
 @Component({
 	selector: 'hyr-banned-candidate-modal',
@@ -13,8 +13,8 @@ import { BannedCandidate } from '../banned-candidate.model';
 })
 export class BannedCandidateModalComponent implements OnInit {
 	@Input() loading = false;
-	@Input() candidate: BannedCandidate | undefined;
-	@Output() formSubmitted = new EventEmitter<Partial<BannedCandidate>>();
+	@Input() candidate: BannedCandidatePayload | undefined;
+	@Output() formSubmitted = new EventEmitter<BannedCandidatePayload>();
 	form: FormGroup = new FormGroup({});
 	candidateIdInput!: DynamicInput;
 	banEndDateInput!: DynamicInput;

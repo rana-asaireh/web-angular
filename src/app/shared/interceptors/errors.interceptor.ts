@@ -11,6 +11,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -37,6 +38,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return translation !== key && translation !== '';
 	}
 
+	isBannedCandidateLoginError({ errorMessage, requestUrl }: { errorMessage: string; requestUrl: string }): boolean {
+		return (
+			this.translateService?.instant('validation.account_banned') === errorMessage &&
+			requestUrl === apiPaths.auth.login
+		);
+	}
 	sendToastMessage({
 		errorMessage,
 		isHandleShowingMultipleErrorMessages,
@@ -115,6 +122,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							}
 						});
 					this.modalService.dismissAll();
+				}
+				if (
+					this.isBannedCandidateLoginError({ errorMessage: error?.error?.message, requestUrl: request.url })
+				) {
+					suppressErrors = true;
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {

@@ -1,7 +1,7 @@
 <div class="mt-3">
 	<hyr-spinner *ngIf="!rows"></hyr-spinner>
 	<ng-container *ngIf="rows?.length; else noResults">
-		<table class="table text-left">
+		<table class="table-container w-100 text-left">
 			<thead>
 				<tr>
 					<th scope="col" *ngFor="let col of columnDefinitions" class="text-headings table-header-item w-25">
@@ -17,14 +17,12 @@
 					<td
 						*ngFor="let col of columnDefinitions"
 						class="text-body break-word-all fs-16 table-truncate-cell"
-						[title]="getColumnToolTip({col,row})"
 					>
-						<span *ngIf="!col?.dateFormat">
-							{{ row[col.key] || col.placeholder }}
-						</span>
-						<span *ngIf="col?.dateFormat">
-							{{ (row[col.key] | localizedDate: col?.dateFormat) || col.placeholder }}
-						</span>
+						<ng-container *ngIf="getColumnValue({ col, row }) as cellValue">
+							<span [title]="cellValue">
+								{{ cellValue }}
+							</span>
+						</ng-container>
 					</td>
 					<td *ngIf="actions.length > 0" class="d-flex gap-1 justify-content-end">
 						<ng-container *ngFor="let action of actions">

@@ -11,8 +11,6 @@ export class SocketEventsService {
 		data: any;
 	}>();
 
-	constructor() {}
-
 	emit(channel: string, data: any) {
 		this.eventSubject.next({ channel, data });
 	}

@@ -7,24 +7,24 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 	templateUrl: './table.component.html',
 	styleUrls: ['./table.component.scss'],
 })
-export class TableComponent {
+export class TableComponent<T> {
 	@Input() columnDefinitions: TableColumnDefinition[] = [];
-	@Input() rows: any[] = [];
+	@Input() rows: T[] = [];
 	@Input() actions: TableAction[] = [];
 	@Input() actionsHeaderLabel = 'settings.dictionary.actions_new';
-	@Output() actionClicked = new EventEmitter<{ actionId: string; row: any }>();
+	@Output() actionClicked = new EventEmitter<{ actionId: string; row: T }>();
 
 	constructor(private localizedDatePipe: LocalizedDatePipe) {}
 
-	onActionClick({ actionId, row }: { actionId: string; row: any }): void {
+	onActionClick({ actionId, row }: { actionId: string; row: T }): void {
 		this.actionClicked.emit({ actionId, row });
 	}
 
-	getColumnToolTip({ col, row }: { col: TableColumnDefinition; row: any }): string {
-		const value = row[col.key];
+	getColumnValue({ col, row }: { col: TableColumnDefinition; row: T }): string {
+		const value = (row[col.key as keyof T] as unknown) as string;
 		if (!value) {
-			return '';
+			return col?.placeholder || '-';
 		}
-		return col.dateFormat ? this.localizedDatePipe.transform(value, col.dateFormat) || '' : value;
+		return col?.dateFormat ? this.localizedDatePipe.transform(value, col.dateFormat) || '' : value;
 	}
 }

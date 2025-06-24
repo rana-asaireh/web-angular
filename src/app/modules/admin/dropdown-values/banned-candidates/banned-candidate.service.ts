@@ -4,7 +4,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { BannedCandidateModalComponent } from './banned-candidate-modal/banned-candidate-modal.component';
-import { BannedCandidate, BannedCandidatesApiResponse } from './banned-candidate.model';
+import { BannedCandidateItem, BannedCandidatePayload, BannedCandidatesResponse } from './banned-candidate.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -14,7 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class BannedCandidateService {
 	constructor(private modalService: NgbModal, private http: HttpClient, private translate: TranslateService) {}
 
-	openBannedCandidateModal({ candidate }: { candidate?: BannedCandidate } = {}): NgbModalRef {
+	openBannedCandidateModal({ candidate }: { candidate?: BannedCandidateItem } = {}): NgbModalRef {
 		const modalRef = this.modalService.open(BannedCandidateModalComponent);
 		modalRef.componentInstance.candidate = candidate;
 		return modalRef;
@@ -27,8 +27,8 @@ export class BannedCandidateService {
 		return modalRef;
 	}
 
-	getBannedCandidates({ page, term }: { page?: number; term?: string }): Observable<BannedCandidatesApiResponse> {
-		return this.http.get<BannedCandidatesApiResponse>(apiPaths.admin.bannedCandidates.list, {
+	getBannedCandidates({ page, term }: { page?: number; term?: string }): Observable<BannedCandidatesResponse> {
+		return this.http.get<BannedCandidatesResponse>(apiPaths.admin.bannedCandidates.list, {
 			params: {
 				page: page || 1,
 				...(term ? { term } : {}),
@@ -36,28 +36,18 @@ export class BannedCandidateService {
 		});
 	}
 
-	createBannedCandidate({ candidate_id, reason, end_date }: BannedCandidate): Observable<BannedCandidate> {
-		return this.http.post<BannedCandidate>(apiPaths.admin.bannedCandidates.create, {
-			candidate_id,
-			reason,
-			end_date,
-		});
+	createBannedCandidate(payload: BannedCandidatePayload): Observable<BannedCandidateItem> {
+		return this.http.post<BannedCandidateItem>(apiPaths.admin.bannedCandidates.create, payload);
 	}
 
-	updateBannedCandidate({
-		_id,
-		candidate_id,
-		reason,
-		end_date,
-	}: Partial<BannedCandidate>): Observable<BannedCandidate> {
-		return this.http.patch<BannedCandidate>(apiPaths.admin.bannedCandidates.update.replace('{id}', _id || ''), {
-			candidate_id,
-			reason,
-			end_date,
-		});
+	updateBannedCandidate(payload: Partial<BannedCandidateItem>): Observable<BannedCandidateItem> {
+		return this.http.patch<BannedCandidateItem>(
+			apiPaths.admin.bannedCandidates.update.replace('{id}', payload._id || ''),
+			payload,
+		);
 	}
 
-	deleteBannedCandidate({ id }: { id: string }): Observable<BannedCandidate> {
-		return this.http.delete<BannedCandidate>(apiPaths.admin.bannedCandidates.delete.replace('{id}', id));
+	deleteBannedCandidate({ id }: { id: string }): Observable<BannedCandidateItem> {
+		return this.http.delete<BannedCandidateItem>(apiPaths.admin.bannedCandidates.delete.replace('{id}', id));
 	}
 }
