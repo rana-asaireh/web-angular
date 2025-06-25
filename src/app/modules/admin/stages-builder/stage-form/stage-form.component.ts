@@ -770,7 +770,7 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	openAddNewCheckListItem(category: any): void {
+	openAddNewCheckListItem({ category }: { category: ActionCategory }): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
 			centered: true,

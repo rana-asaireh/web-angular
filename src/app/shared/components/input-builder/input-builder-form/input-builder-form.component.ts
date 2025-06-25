@@ -935,12 +935,19 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.min.validation = { max: this.max.value };
 	}
 
-	inputTypesChanged($event: any): void {
+	inputTypesChanged($event: { id: string }): void {
+		const {
+			DROPDOWN_LIST,
+			DROPDOWN_VALUES: DROPDOWN_VALUES_KEY,
+			DATE,
+			MULTIPLE_CHOICES,
+			SINGLE_CHOICES,
+		} = INPUT_BUILDER_TYPES;
 		this.selectedInputTypeValue = $event.id;
 		if (this.resetOnChangeInputType) {
 			this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
 		}
-		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && this.dropdownValues) {
+		if ($event.id === DROPDOWN_VALUES_KEY && this.dropdownValues) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
@@ -954,12 +961,12 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 
 		this.initShowFilterAsInput();
-		if ($event.id !== INPUT_BUILDER_TYPES.SINGLE_CHOICES && $event.id !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+		if (![SINGLE_CHOICES, MULTIPLE_CHOICES, DROPDOWN_LIST].includes($event.id)) {
 			this.inputValues.clear();
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
-		if ($event.id !== INPUT_BUILDER_TYPES.DATE) {
+		if ($event.id !== DATE) {
 			if (this.joningDateCheckBox) {
 				this.joningDateCheckBox.value = false;
 			}
