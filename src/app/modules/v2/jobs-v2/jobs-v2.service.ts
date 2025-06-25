@@ -146,6 +146,7 @@ export class JobsV2Service {
 		isCandidateOfferStatusExpired: boolean;
 		isCandidateStatusesNotFound: boolean;
 		isCanAcceptRejectOffer: boolean;
+		isAcceptedByApprovers: boolean;
 	} {
 		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
@@ -206,6 +207,7 @@ export class JobsV2Service {
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
+			isAcceptedByApprovers,
 		};
 	}
 
