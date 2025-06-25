@@ -11,8 +11,6 @@ import { DropdownListGuard } from './dropdown-list.guard';
 import { DropdownValuesListGuard } from './dropdown-values-list.guard';
 import { MultiEmployerComponent } from './multi-employer/multi-employer.component';
 import { IsSiteManagerGuard } from 'src/app/app-guards/is-site-manager-guard/is-site-manager-guard.guard';
-import { BannedCandidatesComponent } from './banned-candidates/banned-candidates.component';
-import { BannedCandidatesGuard } from './banned-candidates/banned-candidates.guard';
 
 const routes: Routes = [
 	{
@@ -34,7 +32,6 @@ const routes: Routes = [
 		children: MultiEmployerRoutes,
 		canActivate: [IsSiteManagerGuard],
 	},
-	{ path: 'banned-candidates', component: BannedCandidatesComponent, canActivate: [BannedCandidatesGuard] },
 ];
 
 @NgModule({

@@ -710,12 +710,12 @@ export class MainNavMenuService {
 									},
 								],
 							},
-							{
-								title: 'others.banned_candidates',
-								link: '/admin/dropdown-values/banned-candidates',
-								hasPermission: this.currentUserService.isSuperAdmin(),
-							},
 						],
+					},
+					{
+						title: 'others.banned_candidates',
+						link: '/admin/banned-candidates',
+						hasPermission: this.currentUserService.isSuperAdmin(),
 					},
 					{
 						title: 'settings.offer_settings.offer_settings',
