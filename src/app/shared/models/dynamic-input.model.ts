@@ -170,6 +170,7 @@ export interface DynamicInputConfigs {
 	isUploadedFilePublic?: boolean;
 	with_order?: boolean;
 	customValidator?: (file: File) => Observable<boolean>;
+	clearable?: boolean;
 }
 
 export interface Validations {

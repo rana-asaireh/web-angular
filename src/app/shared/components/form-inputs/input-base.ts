@@ -42,6 +42,7 @@ export interface FormInputConfig<T> {
 	dropdownTextTurncate?: boolean;
 	horizontalOn?: breakPoints;
 	isWithTextTruncate?: boolean;
+	clearable?: boolean;
 }
 
 export class InputBase<T = {}> {
