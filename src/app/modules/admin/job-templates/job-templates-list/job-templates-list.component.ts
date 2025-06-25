@@ -60,8 +60,8 @@ export class JobTemplatesListComponent implements OnInit {
 				name: queryParams?.term || '',
 			};
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getJobTemplates(this.paginationService.pagination.page);
+			const page = +(params.get('page') || '1');
+			this.getJobTemplates(page);
 		});
 		this.initRoles();
 		this.initForm();
@@ -86,7 +86,7 @@ export class JobTemplatesListComponent implements OnInit {
 				customValidator: (file: File): Observable<boolean> => {
 					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
 					validateJobTemplateFileObservable.subscribe(() => {
-						this.getJobTemplates();
+						this.getJobTemplates(this.paginationService.pagination.page);
 					});
 					return validateJobTemplateFileObservable;
 				},
@@ -129,7 +129,7 @@ export class JobTemplatesListComponent implements OnInit {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPLOAD) || isSuperAdmin || isSiteEmployer;
 	}
 
-	getJobTemplates(page = 1, params = {}): void {
+	getJobTemplates(page: number, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
 			templates => {
 				this.paginationService.setPagination(page, templates.totalDocs, templates.limit);
@@ -181,7 +181,7 @@ export class JobTemplatesListComponent implements OnInit {
 
 	validateJobTemplateFile($event: any): void {
 		this.jobTemplateService.validateJobTemplateFile($event).subscribe(() => {
-			this.getJobTemplates();
+			this.getJobTemplates(this.paginationService.pagination.page);
 		});
 	}
 
