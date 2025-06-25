@@ -558,7 +558,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
-		if (this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) {
+		if (
+			(this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) ||
+			(this.item.assign_incharge_during_hiring_process && !this.itemValue?.checklist?.defined_incharge?.defined)
+		) {
 			return false;
 		}
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
@@ -1411,5 +1414,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				second: 0,
 			},
 		];
+	}
+
+	editInchargeUsers(): void {
+		this.checklistItemService.openEditInchargeModal({
+			checklistItem: this.item,
+			category_id: this.currentCategory._id,
+			jobApplicationId: this.application._id,
+			stage_id: this.currentStage._id,
+		});
 	}
 }

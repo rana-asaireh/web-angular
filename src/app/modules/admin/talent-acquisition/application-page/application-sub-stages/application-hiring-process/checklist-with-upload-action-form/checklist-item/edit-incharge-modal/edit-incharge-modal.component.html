@@ -1,0 +1,27 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+	<ng-template #itemTemplate>
+		<hyr-form-input
+			*ngIf="checklistItem?.is_multi_levels_incharge"
+			[input]="counterInput"
+			(decrement)="removeLastLevel()"
+			(increment)="addLevel()"
+			[form]="formGroup"
+			class="mb-2"
+		></hyr-form-input>
+
+		<div *ngFor="let inchargeLevel of inchargesListFormArray.controls; let index = index; trackBy: trackByIndex">
+			<div class="d-flex flex-column gap-2 mt-3 mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="inchargeDropdownInputs[index]"
+					[formGroup]="$any(inchargeLevel)"
+					(dropDownChanged)="filterOutInchargeOptions()"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="inchargeOfficerInputs[index]"
+					[formGroup]="$any(inchargeLevel)"
+					(dropDownChanged)="filterOutInchargeOptions()"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

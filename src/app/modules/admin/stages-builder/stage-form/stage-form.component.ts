@@ -485,6 +485,7 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
 								request_on_demand,
+								assign_incharge_during_hiring_process,
 								additional_inputs,
 							}) => {
 								return {
@@ -541,6 +542,7 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
 									request_on_demand,
+									assign_incharge_during_hiring_process,
 								};
 							},
 						)

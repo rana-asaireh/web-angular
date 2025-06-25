@@ -224,7 +224,10 @@
 				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
 				<span
 					class="fs-12 font-italic text-color text-break"
-					*ngIf="!item.request_on_demand || itemValue?.checklist?.on_demand?.shared"
+					*ngIf="
+						(!item.request_on_demand || itemValue?.checklist?.on_demand?.shared) &&
+						(!item.assign_incharge_during_hiring_process || itemValue?.checklist?.defined_incharge?.defined)
+					"
 				>
 					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
 					<span
@@ -243,6 +246,16 @@
 					label="talent_acquisition.share_with_in_charge"
 					type="btn-secondary"
 					(clicked)="openShareChecklistItemModal()"
+				></hyr-button>
+				<hyr-button
+					*ngIf="
+						item.assign_incharge_during_hiring_process &&
+						!itemValue?.checklist?.defined_incharge?.defined &&
+						canShareChecklistWithIncharge
+					"
+					label="talent_acquisition.define_incharges"
+					type="btn-secondary"
+					(clicked)="editInchargeUsers()"
 				></hyr-button>
 			</label>
 			<label

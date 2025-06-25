@@ -457,6 +457,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 	inchargeLevelsCounter = new Counter({
@@ -472,6 +473,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	requestOnDemandInput: DynamicInput = {
 		key: 'request_on_demand',
 		label: 'settings.stages_builder.request_on_demand',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	assignInchargeDuringHiringProcess: DynamicInput = {
+		key: 'assign_incharge_during_hiring_process',
+		label: 'settings.stages_builder.assign_incharge_during_hiring_process',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -711,6 +720,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		is_sensitive_data,
 		is_multi_levels_incharge,
 		request_on_demand,
+		assign_incharge_during_hiring_process,
 		additional_inputs,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
@@ -839,6 +849,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_exportable,
 			is_sensitive_data,
 			request_on_demand,
+			assign_incharge_during_hiring_process,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -870,6 +881,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			? this.multiInchargeAvailableInputs
 			: this.additionalInputOptions;
 		this.isFieldShown = !checked;
+	}
+
+	assignInchargeCheckboxUpdated({ checked }: { checked: boolean }): void {
+		console.log(checked);
+	}
+	requestOnDemandUpdated({ checked }: { checked: boolean }): void {
+		console.log(checked);
 	}
 
 	updateMultiInchargeVisibility(): void {
@@ -1547,6 +1565,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
 				request_on_demand: !!formValue.request_on_demand,
+				assign_incharge_during_hiring_process: !!formValue.assign_incharge_during_hiring_process,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				additional_inputs:
 					!formValue?.document && this.selectedInputType === COMPOSITE

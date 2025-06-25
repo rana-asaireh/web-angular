@@ -1,5 +1,5 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { ActionCategory, Approver, CheckListItem } from '@shared/models/stages.model';
+import { ActionCategory, Approver, CheckListItem, InchargeLevels } from '@shared/models/stages.model';
 import { Injectable } from '@angular/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -15,6 +15,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,6 +29,8 @@ export class ChecklistItemService {
 		private usersService: UsersService,
 		private translateService: TranslateService,
 		private http: HttpClient,
+		private modalService: NgbModal,
+		private toastService: ToastService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
 	}
@@ -63,7 +68,10 @@ export class ChecklistItemService {
 		);
 		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
-		if (item.request_on_demand && !item.on_demand?.shared) {
+		if (
+			(item.request_on_demand && !item.on_demand?.shared) ||
+			(item.assign_incharge_during_hiring_process && !item.defined_incharge?.defined)
+		) {
 			return hasHiringProcessPermission || isRecruiter;
 		}
 
@@ -180,6 +188,7 @@ export class ChecklistItemService {
 				actions,
 				cc_stakeholders_roles = [],
 				on_demand,
+				defined_incharge,
 			} =
 				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
 					?.checklist || {};
@@ -190,10 +199,11 @@ export class ChecklistItemService {
 				incharge_officers: incharge_officers || checkListItem?.incharge_officers,
 				incharge_levels: incharge_levels || checkListItem?.incharge_levels,
 				current_approver: current_approver as Approver,
-				can_confirm: can_confirm as Approver[],
+				can_confirm: can_confirm || checkListItem?.can_confirm,
 				cc_stakeholders_roles,
 				actions: actions || [],
 				on_demand,
+				defined_incharge,
 			};
 		});
 		category = {
@@ -305,6 +315,76 @@ export class ChecklistItemService {
 			stage_id,
 			category_id,
 			checklist_id,
+		});
+	}
+	defineInchargeUsers({
+		jobApplicationId,
+		incharge_levels,
+		stage_id,
+		category_id,
+		checklist_id,
+		incharge,
+		incharge_officers,
+	}: {
+		jobApplicationId: string;
+		incharge_levels: InchargeLevels[];
+		incharge: string[];
+		incharge_officers?: string[];
+		stage_id: string;
+		category_id: string;
+		checklist_id: string;
+	}): Observable<CheckListItem> {
+		return this.http.put<CheckListItem>(
+			apiPaths.admin.talentAcquisition.defineIncharge.replace('{id}', jobApplicationId),
+			{
+				incharge_levels,
+				stage_id,
+				category_id,
+				checklist_id,
+				incharge,
+				incharge_officers,
+			},
+		);
+	}
+
+	openEditInchargeModal({
+		checklistItem,
+		stage_id,
+		category_id,
+		jobApplicationId,
+	}: {
+		checklistItem: CheckListItem;
+		stage_id: string;
+		category_id: string;
+		jobApplicationId: string;
+	}): void {
+		const modalReference = this.modalService.open(EditInchargeModalComponent);
+		modalReference.componentInstance.checklistItem = checklistItem;
+		modalReference.componentInstance.formSubmitted.subscribe((incharge_levels: InchargeLevels[]) => {
+			modalReference.componentInstance.isLoading = true;
+			const incharge = incharge_levels?.[0]?.incharge || [];
+			const inchargeOfficers = incharge_levels?.[0]?.incharge_officers || [];
+			console.log(incharge, inchargeOfficers);
+			this.defineInchargeUsers({
+				incharge_levels,
+				stage_id,
+				category_id,
+				jobApplicationId,
+				checklist_id: checklistItem._id,
+				incharge,
+				incharge_officers: inchargeOfficers,
+			})
+				.subscribe(() => {
+					{
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.incharge_defined_successfully'),
+						});
+						this.modalService.dismissAll();
+					}
+				})
+				.add(() => {
+					modalReference.componentInstance.isLoading = false;
+				});
 		});
 	}
 }

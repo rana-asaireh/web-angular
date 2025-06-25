@@ -128,6 +128,13 @@
 							*ngIf="!index"
 							[inputData]="requestOnDemandInput"
 							[formGroup]="form"
+							(checkboxUpdated)="requestOnDemandUpdated({ checked: $event })"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							*ngIf="!index"
+							[inputData]="assignInchargeDuringHiringProcess"
+							[formGroup]="form"
+							(checkboxUpdated)="assignInchargeCheckboxUpdated({ checked: $event })"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
