@@ -106,10 +106,12 @@ export class BannedCandidatesComponent implements OnInit {
 		modalInput?: { candidate?: BannedCandidateItem };
 		serviceCall: (data: BannedCandidatePayload) => Observable<BannedCandidateItem>;
 	}): void {
-		const modalRef =
-			modalType === 'bannedCandidateModal'
-				? this.bannedCanddiateService.openBannedCandidateModal(modalInput)
-				: this.bannedCanddiateService.openDeleteConfirmationModal();
+		const modal = {
+			bannedCandidateModal: () => this.bannedCanddiateService.openBannedCandidateModal(modalInput),
+			deleteModal: () => this.bannedCanddiateService.openDeleteConfirmationModal(),
+		};
+
+		const modalRef = modal[modalType]();
 
 		modalRef.componentInstance.formSubmitted.subscribe((data: BannedCandidatePayload) => {
 			serviceCall(data).subscribe(() => {
