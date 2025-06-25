@@ -54,7 +54,6 @@ export class AgencyEmployeesComponent implements OnInit {
 		this.searchQuery.page = page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
-			console.log('data', data);
 			this.paginationService.setPagination(page, data.totalDocs, data.limit);
 		});
 	}
