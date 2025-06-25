@@ -223,6 +223,7 @@
         "delegate":"Delegate",
         "not_specified":"Not Specified",
         "edit_user_delegation":"Edit User Delegation",
+        "users.users_import_success": "Users has been imported successfully",
         "access_requests": {
             "access_requests": "Access Requests",
             "accept": "Accept",

@@ -222,6 +222,7 @@
             "delegate": "تفويض",
             "not_specified": "غير محدد المدة",
             "edit_user_delegation": "تعديل تفويض المستخدم",
+            "users.users_import_success": "تم رفع الملف بنجاح",
             "access_requests": {
                 "access_requests": "طلبات الوصول",
                 "accept": "قبول",

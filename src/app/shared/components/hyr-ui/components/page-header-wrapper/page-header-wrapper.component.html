@@ -12,7 +12,7 @@
 			[searchInputFormGroup]="searchInputAndSchemaBuilderFormGroup"
 		></hyr-search-input>
 	</div>
-	<div *ngIf="itemTemplateRef" class="d-flex col-lg-auto w-lg-100 gap-1 flex-column flex-sm-row">
+	<div *ngIf="itemTemplateRef" class="d-flex flex-wrap col-lg-auto w-lg-100 gap-1 flex-column flex-sm-row">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 	<hyr-offcanvas-wrapper

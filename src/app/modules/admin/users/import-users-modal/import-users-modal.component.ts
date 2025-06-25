@@ -10,6 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import * as Excel from 'exceljs';
 import { Subject, Observable } from 'rxjs';
+import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-import-users-modal',
@@ -30,6 +32,7 @@ export class ImportUsersModalComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbActiveModal,
 		private translateService: TranslateService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -39,9 +42,10 @@ export class ImportUsersModalComponent implements OnInit {
 			label: '',
 			config: {
 				fileUploadType: 'drag',
-				accept: '.xlsx,.xls',
+				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
+				icon: 'ri-file-excel-2-line',
 				customValidator: (file: File): Observable<boolean> => this.parseExcelFile(file),
-				disabled: false,
 			},
 			validation: { required: true },
 		});
@@ -63,22 +67,35 @@ export class ImportUsersModalComponent implements OnInit {
 				if (response.errors?.length) {
 					this.errorsList = response.errors;
 				} else {
-					this.toastService.show(this.translateService.instant('man_power_plan.bulk_import_success'), {
+					this.toastService.show(this.translateService.instant('settings.admin.users.users_import_success'), {
 						classname: 'bg-success text-light',
 					});
+					const queryParams = this.route.snapshot.queryParams;
+					this.usersService.getUsersList({ ...queryParams }).subscribe();
 					this.modalService.close();
 				}
 			},
 			error: (err: HttpErrorResponse) => {
 				this.errorsList = err?.error?.errors || [];
-				this.toastService.show(this.translateService.instant('shared.something_went_wrong'), {
-					classname: 'bg-danger text-light',
-				});
 			},
 		});
 	}
 
 	getValue = (cell: any) => (typeof cell === 'object' && cell?.text ? cell.text : cell);
+
+	splitAndDeduplicateInput(input: any): string[] {
+		const raw = typeof input === 'object' && input?.text ? input.text : input;
+		if (!raw) {
+			return [];
+		}
+
+		const items: string[] = raw
+			.toString()
+			.split(',')
+			.map((x: string) => x.trim())
+			.filter(Boolean);
+		return items;
+	}
 
 	parseExcelFile(file: File): Observable<boolean> {
 		const subject = new Subject<boolean>();
@@ -105,22 +122,13 @@ export class ImportUsersModalComponent implements OnInit {
 						email: this.getValue(values[3]),
 						mobile_number: this.getValue(values[4]),
 						job_title: this.getValue(values[5]),
-						roles: this.getValue(values[6])
-							?.toString()
-							.split(',')
-							.map((x: string) => x.trim()),
-						admin_org_structures: this.getValue(values[7])
-							?.toString()
-							.split(',')
-							.map((x: string) => x.trim()),
+						roles: this.splitAndDeduplicateInput(values[6]),
+						admin_org_structures: this.splitAndDeduplicateInput(values[7]),
 						delegate_to: this.getValue(values[8]),
-						delegate_roles: this.getValue(values[9])
-							?.toString()
-							.split(',')
-							.map((x: string) => x.trim()),
+						delegate_roles: this.splitAndDeduplicateInput(values[9]),
 						not_specified: this.getValue(values[10]) === 'TRUE' || this.getValue(values[10]) === true,
-						delegate_period_from: this.formatDate(this.getValue(values[11])),
-						delegate_period_to: this.formatDate(this.getValue(values[12])),
+						delegate_period_from: this.getValue(values[11]),
+						delegate_period_to: this.getValue(values[12]),
 					};
 
 					users.push(user);
@@ -139,22 +147,5 @@ export class ImportUsersModalComponent implements OnInit {
 		};
 
 		return subject.asObservable();
-	}
-
-	private formatDate(value: any): string | null {
-		if (!value) {
-			return null;
-		}
-		if (value instanceof Date) {
-			return value.toISOString().split('T')[0];
-		}
-		if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
-			return value;
-		}
-		try {
-			return new Date(value).toISOString().split('T')[0];
-		} catch {
-			return null;
-		}
 	}
 }
