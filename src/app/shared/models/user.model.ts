@@ -227,3 +227,24 @@ export interface UserDelegationPayload {
 	delegation_to?: string;
 	not_specified: boolean;
 }
+
+export interface ImportedUser {
+	first_name: string;
+	last_name: string;
+	email: string;
+	mobile_number: string;
+	job_title: string;
+	roles: string[];
+	admin_org_structures: string[];
+	delegate_to: string;
+	delegate_roles: string[];
+	not_specified: boolean;
+	delegate_period_from: string;
+	delegate_period_to: string;
+}
+
+export interface ImportUserError {
+	line?: number;
+	message?: string;
+	msg?: string;
+}

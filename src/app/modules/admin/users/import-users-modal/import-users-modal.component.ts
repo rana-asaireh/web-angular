@@ -10,9 +10,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import * as Excel from 'exceljs';
 import { Subject, Observable } from 'rxjs';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { ActivatedRoute } from '@angular/router';
-
+import { ImportedUser, ImportUserError } from '@shared/models/user.model';
 @Component({
 	selector: 'hyr-import-users-modal',
 	templateUrl: './import-users-modal.component.html',
@@ -22,8 +22,8 @@ export class ImportUsersModalComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 	usersInput!: FileUpload;
-	usersList: any[] = [];
-	errorsList: any[] = [];
+	usersList: ImportedUser[] = [];
+	errorsList: ImportUserError[] = [];
 	loading = false;
 
 	constructor(
@@ -36,20 +36,28 @@ export class ImportUsersModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeUsersInput();
+		this.initializeModalSchemaAndForm();
+		this.form = this.inputsGenerator.generateFormGroup([this.usersInput]);
+	}
+
+	initializeUsersInput(): void {
 		this.usersInput = new FileUpload({
 			key: 'users',
 			type: 'file',
 			label: '',
 			config: {
 				fileUploadType: 'drag',
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				icon: 'ri-file-excel-2-line',
 				customValidator: (file: File): Observable<boolean> => this.parseExcelFile(file),
 			},
 			validation: { required: true },
 		});
+	}
 
+	initializeModalSchemaAndForm(): void {
 		this.modalSchema = {
 			title: 'talent_acquisition.import_users',
 			submitLabel: 'others.done',
@@ -57,18 +65,16 @@ export class ImportUsersModalComponent implements OnInit {
 			isHeaderWithBorder: true,
 			withPadding: false,
 		};
-
-		this.form = this.inputsGenerator.generateFormGroup([this.usersInput]);
 	}
 
-	uploadUsers(): void {
+	importUsers(): void {
 		this.usersService.importUsers(this.usersList).subscribe({
-			next: response => {
+			next: (response: { errors?: ImportUserError[] }) => {
 				if (response.errors?.length) {
 					this.errorsList = response.errors;
 				} else {
-					this.toastService.show(this.translateService.instant('settings.admin.users.users_import_success'), {
-						classname: 'bg-success text-light',
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('settings.admin.users.users_import_success'),
 					});
 					const queryParams = this.route.snapshot.queryParams;
 					this.usersService.getUsersList({ ...queryParams }).subscribe();
@@ -81,20 +87,53 @@ export class ImportUsersModalComponent implements OnInit {
 		});
 	}
 
-	getValue = (cell: any) => (typeof cell === 'object' && cell?.text ? cell.text : cell);
+	getValue = (cell: unknown): string => {
+		return typeof cell === 'object' && cell && 'text' in cell ? (cell as any).text : (cell as string);
+	};
 
-	splitAndDeduplicateInput(input: any): string[] {
-		const raw = typeof input === 'object' && input?.text ? input.text : input;
+	splitAndDeduplicateInput({ input }: { input: unknown }): string[] {
+		const raw = typeof input === 'object' && input && 'text' in input ? (input as any).text : input;
 		if (!raw) {
 			return [];
 		}
 
-		const items: string[] = raw
+		return raw
 			.toString()
 			.split(',')
 			.map((x: string) => x.trim())
 			.filter(Boolean);
-		return items;
+	}
+
+	async readAndFillUsersFromSheet({ buffer }: { buffer: ArrayBuffer }): Promise<ImportedUser[]> {
+		const workbook = new Excel.Workbook();
+		await workbook.xlsx.load(buffer);
+		const sheet = workbook.worksheets[0];
+		const users: ImportedUser[] = [];
+
+		sheet.eachRow((row: Excel.Row, index: number) => {
+			if (index === 1) {
+				return;
+			} // skip header
+			const values = row.values as unknown[];
+			const user: ImportedUser = {
+				first_name: this.getValue(values[1]),
+				last_name: this.getValue(values[2]),
+				email: this.getValue(values[3]),
+				mobile_number: this.getValue(values[4]),
+				job_title: this.getValue(values[5]),
+				roles: this.splitAndDeduplicateInput({ input: values[6] }),
+				admin_org_structures: this.splitAndDeduplicateInput({ input: values[7] }),
+				delegate_to: this.getValue(values[8]),
+				delegate_roles: this.splitAndDeduplicateInput({ input: values[9] }),
+				not_specified: this.getValue(values[10]) === 'TRUE',
+				delegate_period_from: this.getValue(values[11]),
+				delegate_period_to: this.getValue(values[12]),
+			};
+
+			users.push(user);
+		});
+
+		return users;
 	}
 
 	parseExcelFile(file: File): Observable<boolean> {
@@ -105,41 +144,11 @@ export class ImportUsersModalComponent implements OnInit {
 
 		reader.onload = async () => {
 			try {
-				const workbook = new Excel.Workbook();
-				await workbook.xlsx.load(reader.result as ArrayBuffer);
-				const sheet = workbook.worksheets[0];
-				const users: any[] = [];
-
-				sheet.eachRow((row, index) => {
-					if (index === 1) {
-						return;
-					} // Skip header
-
-					const values = row.values as any[];
-					const user = {
-						first_name: this.getValue(values[1]),
-						last_name: this.getValue(values[2]),
-						email: this.getValue(values[3]),
-						mobile_number: this.getValue(values[4]),
-						job_title: this.getValue(values[5]),
-						roles: this.splitAndDeduplicateInput(values[6]),
-						admin_org_structures: this.splitAndDeduplicateInput(values[7]),
-						delegate_to: this.getValue(values[8]),
-						delegate_roles: this.splitAndDeduplicateInput(values[9]),
-						not_specified: this.getValue(values[10]) === 'TRUE' || this.getValue(values[10]) === true,
-						delegate_period_from: this.getValue(values[11]),
-						delegate_period_to: this.getValue(values[12]),
-					};
-
-					users.push(user);
-				});
-
+				const buffer = reader.result as ArrayBuffer;
+				const users = await this.readAndFillUsersFromSheet({ buffer });
 				this.usersList = users;
 				subject.next(true);
 			} catch (e) {
-				this.toastService.show(this.translateService.instant('shared.something_went_wrong'), {
-					classname: 'bg-danger text-light',
-				});
 				subject.next(false);
 			} finally {
 				this.loading = false;
@@ -147,5 +156,10 @@ export class ImportUsersModalComponent implements OnInit {
 		};
 
 		return subject.asObservable();
+	}
+
+	getFormattedErrorMessage({ error }: { error: ImportUserError }): string {
+		const linePrefix = error.line !== undefined ? `#${error.line + 1}: ` : '';
+		return `${linePrefix}${error.message || error.msg || ''}`;
 	}
 }

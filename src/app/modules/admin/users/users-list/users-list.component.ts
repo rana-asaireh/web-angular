@@ -212,8 +212,8 @@ export class UsersListComponent implements OnInit {
 	}
 
 	downloadUsersTemplate(): void {
-		this.usersService.getUsersTemplate().subscribe((fileData: { file_key: string }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+		this.usersService.getUsersTemplate().subscribe(({ file_key }: { file_key: string }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', file_key), file_key);
 		});
 	}
 }

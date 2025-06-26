@@ -10,6 +10,8 @@ import {
 	UserEventCalendar,
 	UserSchedule,
 	UserScheduleStatus,
+	ImportedUser,
+	ImportUserError,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -184,12 +186,15 @@ export class UsersService {
 	}
 
 	getUsersTemplate(): Observable<{ file_key: string }> {
-		const url = `${apiPaths.admin.users.downloadUsersTemplate}`;
-		return this.http.get<{ file_key: string }>(url);
+		return this.http.get<{ file_key: string }>(apiPaths.admin.users.downloadUsersTemplate);
 	}
 
-	importUsers(payload: any[]): Observable<any> {
-		const url = `${apiPaths.admin.users.importUsers}`;
-		return this.http.post(url, payload); // ✅ sends as raw array [...]
+	importUsers(
+		payload: ImportedUser[],
+	): Observable<{
+		message?: 'file imported Successfully';
+		errors?: ImportUserError[];
+	}> {
+		return this.http.post(apiPaths.admin.users.importUsers, payload);
 	}
 }
