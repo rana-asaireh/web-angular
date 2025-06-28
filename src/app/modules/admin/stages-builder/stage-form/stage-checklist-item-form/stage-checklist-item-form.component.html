@@ -126,13 +126,13 @@
 						</label>
 						<div class="d-flex gap-2 flex-wrap align-items-center">
 							<hyr-dynamic-input-painter
-								*ngIf="!index"
+								*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
 								[inputData]="requestOnDemandInput"
 								[formGroup]="form"
 								(checkboxUpdated)="requestOnDemandUpdated({ checked: $event.event.control.value })"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
-								*ngIf="!index"
+								*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
 								[inputData]="assignInchargeDuringHiringProcess"
 								[formGroup]="form"
 								(checkboxUpdated)="
