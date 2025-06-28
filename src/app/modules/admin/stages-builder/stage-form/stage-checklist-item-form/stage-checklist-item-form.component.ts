@@ -1561,6 +1561,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						: undefined,
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
+				incharge_officers: !!formValue.two_way_upload ? formValue.incharge_officers || [] : [],
 				custom_emails: this.prepareCustomEmails(),
 				allowed_first_level_approvers: this.getAllowedApproverRolesInFirstLevel(),
 				is_exportable: !!formValue.is_exportable,

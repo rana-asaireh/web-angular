@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
 		<hyr-form-input
 			*ngIf="checklistItem?.is_multi_levels_incharge"
