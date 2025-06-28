@@ -10,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { decodeHtmlEntities } from '@shared/utilities/string';
 import { CUSTOM_FIELDS } from '@shared/constants/profile';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -34,7 +35,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	currentLanguage = this.currentUserService.getCurrentLanguage();
 	LANGUAGE = LANGUAGE;
 
-	constructor(public currentUserService: CurrentUserService) {}
+	constructor(public currentUserService: CurrentUserService, private translate: TranslateService) {}
 
 	ngOnInit(): void {
 		if (this.field.seconderyInputs) {
@@ -86,11 +87,32 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 		return decodeHtmlEntities({ str });
 	}
 
-	hasTranslationsObject(): boolean {
-		const fieldValue = this.fieldValue;
-		if (Array.isArray(fieldValue)) {
-			return fieldValue.some(item => typeof item === 'object' && item !== null && 'translations' in item);
+	getDropdownValue(): string {
+		if (this.field.multiple) {
+			return (
+				this.fieldValue
+					?.map(({ job_seeker }: { job_seeker: string }) =>
+						this.getTranslatedDropDownValue({ value: job_seeker }),
+					)
+					.join(this.translate.instant('others.comma_v4')) || '-'
+			);
 		}
-		return typeof fieldValue === 'object' && fieldValue !== null && 'translations' in fieldValue;
+		return this.getTranslatedDropDownValue({ value: this.fieldValue?.job_seeker });
 	}
+
+	// Return the translated value if it exists.
+	// If no translation is found (i.e., translationKey === translatedValue),
+	// fall back to the original value without the prefix.
+	private getTranslatedDropDownValue = ({ value }: { value: string }): string => {
+		if (!value) {
+			return '-';
+		}
+		const translationKey = `${this.field?.config?.translationsPrefix}.${value}`;
+		const translatedValue = this.translate.instant(translationKey);
+
+		if (translatedValue && translatedValue !== translationKey) {
+			return translatedValue;
+		}
+		return value;
+	};
 }
