@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
-import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -10,6 +10,7 @@ import { IN_CHARGE } from '@shared/constants/users';
 import { TranslateService } from '@ngx-translate/core';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
+import { ChecklistItemService } from '../checklist-item.service';
 
 @Component({
 	selector: 'hyr-edit-incharge-modal',
@@ -19,6 +20,7 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 export class EditInchargeModalComponent implements OnInit {
 	@Input() checklistItem!: CheckListItem;
 	@Input() isLoading = false;
+	@Input() isTwoWayUpload = false;
 	@Output() formSubmitted = new EventEmitter<InchargeLevels[]>();
 	formGroup: FormGroup = new FormGroup({});
 	officerOptions: Option[] = [];
@@ -36,6 +38,7 @@ export class EditInchargeModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private translateService: TranslateService,
 		private usersService: UsersService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -99,7 +102,7 @@ export class EditInchargeModalComponent implements OnInit {
 		this.usersService.getUsersList({ role_key: FIXED_ROLES.officer.key, limit: 1000 }).subscribe(res => {
 			this.officersOptions = this.usersService.mapUsersToOptions(res?.docs || []);
 			this.initializeInchargeOfficersDropdown();
-			this.patchValues();
+			this.filterOutInchargeOptions();
 		});
 	}
 
@@ -119,63 +122,18 @@ export class EditInchargeModalComponent implements OnInit {
 		this.formGroup.addControl('inchargeCounter', this.inputsGenerator.generateFormControl(this.counterInput));
 	}
 
-	patchValues(): void {
-		if (this.checklistItem.two_way_upload) {
-		} else {
-			this.inchargesListFormArray.patchValue(this.checklistItem.incharge_levels);
-		}
-		this.filterOutInchargeOptions();
-	}
-
 	filterOutInchargeOptions(): void {
-		// eslint-disable-next-line @typescript-eslint/prefer-for-of
-		for (let i = 0; i < this.inchargesListFormArray.length; i++) {
-			const formArray = this.inchargesListFormArray?.controls;
-			const currentInchargeValues: string[] = formArray?.[i]?.get('incharge')?.value || [];
-			const currentInchargeOfficersValues: string[] = formArray?.[i]?.get('incharge_officers')?.value || [];
-
-			//For filtering Incharge Dropdown
-			const previousIncharge: string[] = formArray?.[i - 1]?.get('incharge')?.value || [];
-			const nextIncharge: string[] = formArray?.[i + 1]?.get('incharge')?.value || [];
-			let valuesToFilterWithoutOfficer = previousIncharge
-				.concat(nextIncharge)
-				.filter(value => value !== IN_CHARGE.OFFICER);
-			if (i === this.inchargesListFormArray.length - 1) {
-				valuesToFilterWithoutOfficer = valuesToFilterWithoutOfficer.concat(
-					this.checklistItem.can_confirm?.[0].approvers,
-				);
-			}
-			//fill out incharge Options with values
-			this.inchargeDropdownInputs[i] = {
-				...this.inchargeDropdown,
-				config: { ...this.inchargeDropdown.config, labelTranslationVariables: { index: i + 1 } },
-				answer: currentInchargeValues,
-				options: this.inChargesOptions.filter(option => !valuesToFilterWithoutOfficer.includes(option._id)),
-			};
-
-			//For filtering Incharge Officers Dropdown
-			const hasOfficer = currentInchargeValues.includes(IN_CHARGE.OFFICER);
-			if (!hasOfficer) {
-				this.inchargeOfficerInputs[i] = undefined;
-				continue;
-			}
-			const previousInchargeOfficers: string[] = formArray?.[i - 1]?.get('incharge_officers')?.value || [];
-			const nextInchargeOfficers: string[] = formArray?.[i + 1]?.get('incharge_officers')?.value || [];
-			let officervaluesToFilter = previousInchargeOfficers.concat(nextInchargeOfficers);
-			if (i === this.inchargesListFormArray.length - 1) {
-				officervaluesToFilter = officervaluesToFilter.concat(
-					this.checklistItem.can_confirm?.[0]?.officer_approvers as any,
-				);
-			}
-
-			//fill out incharge officers Options with values
-			this.inchargeOfficerInputs[i] = {
-				...this.inchargeOfficersDropdown,
-				answer: currentInchargeOfficersValues,
-				config: { ...this.inchargeOfficersDropdown.config, labelTranslationVariables: { index: i + 1 } },
-				options: this.officersOptions.filter(option => !officervaluesToFilter.includes(option._id)),
-			};
-		}
+		const { inchargeDropdownInputs, inchargeOfficerInputs } = this.checklistItemService.filterOutInchargeOptions({
+			formArray: this.inchargesListFormArray,
+			isTwoWayUpload: this.isTwoWayUpload,
+			canConfirm: this.checklistItem.can_confirm,
+			inChargesOptions: this.inChargesOptions,
+			officersOptions: this.officersOptions,
+			inchargeDropdown: this.inchargeDropdown,
+			inchargeOfficersDropdown: this.inchargeOfficersDropdown,
+		});
+		this.inchargeDropdownInputs = inchargeDropdownInputs;
+		this.inchargeOfficerInputs = inchargeOfficerInputs;
 	}
 
 	addLevel(): void {
@@ -198,18 +156,10 @@ export class EditInchargeModalComponent implements OnInit {
 	createInchargesListFormArray() {
 		this.formGroup.addControl(
 			'inchargesList',
-			new FormArray(
-				(this.checklistItem.incharge_levels || []).map(
-					({ incharge_officers }) =>
-						new FormGroup({
-							incharge: new FormControl('', Validators.required),
-							incharge_officers: new FormControl(
-								'',
-								incharge_officers.length ? Validators.required : undefined,
-							),
-						}),
-				),
-			),
+			this.checklistItemService.createInchargesListFormArray({
+				checklistItem: this.checklistItem,
+				twoWayUpload: this.checklistItem.two_way_upload,
+			}),
 		);
 	}
 

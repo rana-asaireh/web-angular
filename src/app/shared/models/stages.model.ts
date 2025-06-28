@@ -162,7 +162,7 @@ export interface CheckListItem {
 }
 
 export interface InchargeLevels {
-	order: number;
+	order?: number;
 	incharge: string[];
 	incharge_officers: string[];
 	status?: string;

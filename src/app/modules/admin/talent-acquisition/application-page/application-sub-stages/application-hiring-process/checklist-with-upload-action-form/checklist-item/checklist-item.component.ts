@@ -1422,6 +1422,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			category_id: this.currentCategory._id,
 			jobApplicationId: this.application._id,
 			stage_id: this.currentStage._id,
+			onSubmit: () => {
+				this.checklistItemUpdated.emit();
+			},
 		});
 	}
 }

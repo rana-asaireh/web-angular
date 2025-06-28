@@ -124,18 +124,22 @@
 							{{ 'settings.stages_builder.in_charge' | translate }}
 							<hyr-required-field-indicator></hyr-required-field-indicator>
 						</label>
-						<hyr-dynamic-input-painter
-							*ngIf="!index"
-							[inputData]="requestOnDemandInput"
-							[formGroup]="form"
-							(checkboxUpdated)="requestOnDemandUpdated({ checked: $event })"
-						></hyr-dynamic-input-painter>
-						<hyr-dynamic-input-painter
-							*ngIf="!index"
-							[inputData]="assignInchargeDuringHiringProcess"
-							[formGroup]="form"
-							(checkboxUpdated)="assignInchargeCheckboxUpdated({ checked: $event })"
-						></hyr-dynamic-input-painter>
+						<div class="d-flex gap-2 flex-wrap align-items-center">
+							<hyr-dynamic-input-painter
+								*ngIf="!index"
+								[inputData]="requestOnDemandInput"
+								[formGroup]="form"
+								(checkboxUpdated)="requestOnDemandUpdated({ checked: $event.event.control.value })"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								*ngIf="!index"
+								[inputData]="assignInchargeDuringHiringProcess"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									assignInchargeCheckboxUpdated({ checked: $event.event.control.value })
+								"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
 					<div
 						class="d-flex flex-column gap-2 text-capitalize"

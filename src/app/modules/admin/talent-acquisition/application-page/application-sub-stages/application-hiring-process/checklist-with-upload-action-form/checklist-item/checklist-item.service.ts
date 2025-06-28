@@ -9,7 +9,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -18,6 +18,7 @@ import { apiPaths } from '@shared/api-paths';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -317,33 +318,20 @@ export class ChecklistItemService {
 			checklist_id,
 		});
 	}
-	defineInchargeUsers({
-		jobApplicationId,
-		incharge_levels,
-		stage_id,
-		category_id,
-		checklist_id,
-		incharge,
-		incharge_officers,
-	}: {
+	defineInchargeUsers(payload: {
 		jobApplicationId: string;
 		incharge_levels: InchargeLevels[];
-		incharge: string[];
+		incharge?: string[];
 		incharge_officers?: string[];
 		stage_id: string;
 		category_id: string;
 		checklist_id: string;
+		level1_incharge?: string[];
+		level2_incharge?: string[];
 	}): Observable<CheckListItem> {
 		return this.http.put<CheckListItem>(
-			apiPaths.admin.talentAcquisition.defineIncharge.replace('{id}', jobApplicationId),
-			{
-				incharge_levels,
-				stage_id,
-				category_id,
-				checklist_id,
-				incharge,
-				incharge_officers,
-			},
+			apiPaths.admin.talentAcquisition.defineIncharge.replace('{id}', payload.jobApplicationId),
+			payload,
 		);
 	}
 
@@ -352,39 +340,169 @@ export class ChecklistItemService {
 		stage_id,
 		category_id,
 		jobApplicationId,
+		onSubmit,
 	}: {
 		checklistItem: CheckListItem;
 		stage_id: string;
 		category_id: string;
 		jobApplicationId: string;
+		onSubmit: () => void;
 	}): void {
-		const modalReference = this.modalService.open(EditInchargeModalComponent);
-		modalReference.componentInstance.checklistItem = checklistItem;
-		modalReference.componentInstance.formSubmitted.subscribe((incharge_levels: InchargeLevels[]) => {
-			modalReference.componentInstance.isLoading = true;
-			const incharge = incharge_levels?.[0]?.incharge || [];
-			const inchargeOfficers = incharge_levels?.[0]?.incharge_officers || [];
-			console.log(incharge, inchargeOfficers);
+		const modalRef = this.modalService.open(EditInchargeModalComponent);
+		const component = modalRef.componentInstance;
+
+		component.checklistItem = checklistItem;
+		component.isTwoWayUpload = checklistItem.two_way_upload;
+
+		component.formSubmitted.subscribe((inchargeLevels: InchargeLevels[]) => {
+			component.isLoading = true;
+
+			const formattedData = this.getFormattedInchargeData({
+				isTwoWay: checklistItem.two_way_upload,
+				levels: inchargeLevels,
+			});
+
+			const { _id: checklist_id } = checklistItem;
+
 			this.defineInchargeUsers({
-				incharge_levels,
+				incharge_levels: inchargeLevels,
 				stage_id,
 				category_id,
 				jobApplicationId,
-				checklist_id: checklistItem._id,
-				incharge,
-				incharge_officers: inchargeOfficers,
+				checklist_id,
+				...formattedData,
 			})
 				.subscribe(() => {
-					{
-						this.toastService.showToastMessage({
-							message: this.translateService.instant('talent_acquisition.incharge_defined_successfully'),
-						});
-						this.modalService.dismissAll();
-					}
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.incharge_defined_successfully'),
+					});
+					this.modalService.dismissAll();
+					onSubmit();
 				})
 				.add(() => {
-					modalReference.componentInstance.isLoading = false;
+					component.isLoading = false;
 				});
 		});
+	}
+
+	private getFormattedInchargeData({ isTwoWay, levels }: { isTwoWay: boolean; levels: InchargeLevels[] }) {
+		const [level1, level2] = levels;
+		const { incharge: level1Incharge = [], incharge_officers: level1Officers = [] } = level1 || {};
+		const { incharge: level2Incharge = [], incharge_officers: level2Officers = [] } = level2 || {};
+
+		if (!isTwoWay) {
+			return {
+				incharge: level1Incharge,
+				incharge_officers: level1Officers,
+			};
+		}
+
+		return {
+			incharge_officers: level1Officers.length ? level1Officers : level2Officers,
+			level1_incharge: level1Incharge,
+			level2_incharge: level2Incharge,
+		};
+	}
+
+	createInchargesListFormArray({
+		checklistItem,
+		twoWayUpload,
+	}: {
+		checklistItem: CheckListItem;
+		twoWayUpload: boolean;
+	}): FormArray {
+		const levels: InchargeLevels[] = twoWayUpload
+			? [
+					{
+						incharge: checklistItem.level1_incharge || [],
+						incharge_officers: checklistItem.level1_incharge?.includes(IN_CHARGE.OFFICER)
+							? checklistItem.incharge_officers?.map(({ _id }) => _id) || []
+							: [],
+					},
+					{
+						incharge: checklistItem.level2_incharge || [],
+						incharge_officers: checklistItem.level2_incharge?.includes(IN_CHARGE.OFFICER)
+							? checklistItem.incharge_officers?.map(({ _id }) => _id) || []
+							: [],
+					},
+			  ]
+			: checklistItem.incharge_levels || [];
+
+		return new FormArray(
+			levels.map(
+				({ incharge, incharge_officers }) =>
+					new FormGroup({
+						incharge: new FormControl(incharge || [], Validators.required),
+						incharge_officers: new FormControl(
+							incharge_officers || [],
+							incharge_officers && incharge_officers.length ? Validators.required : undefined,
+						),
+					}),
+			),
+		);
+	}
+
+	filterOutInchargeOptions({
+		formArray,
+		isTwoWayUpload,
+		canConfirm,
+		inChargesOptions,
+		officersOptions,
+		inchargeDropdown,
+		inchargeOfficersDropdown,
+	}: {
+		formArray: FormArray;
+		isTwoWayUpload: boolean;
+		canConfirm: any;
+		inChargesOptions: Option[];
+		officersOptions: Option[];
+		inchargeDropdown: DynamicInput;
+		inchargeOfficersDropdown: DynamicInput;
+	}): { inchargeDropdownInputs: DynamicInput[]; inchargeOfficerInputs: (DynamicInput | undefined)[] } {
+		const inchargeDropdownInputs: DynamicInput[] = [];
+		const inchargeOfficerInputs: (DynamicInput | undefined)[] = [];
+
+		for (let i = 0; i < formArray.length; i++) {
+			const controls = formArray.controls;
+			const currentInchargeValues: string[] = controls?.[i]?.get('incharge')?.value || [];
+			const currentInchargeOfficersValues: string[] = controls?.[i]?.get('incharge_officers')?.value || [];
+
+			// For filtering Incharge Dropdown
+			const previousIncharge: string[] = controls?.[i - 1]?.get('incharge')?.value || [];
+			const nextIncharge: string[] = controls?.[i + 1]?.get('incharge')?.value || [];
+			let valuesToFilter = previousIncharge
+				.concat(nextIncharge)
+				.filter(value => value !== IN_CHARGE.OFFICER || isTwoWayUpload);
+			if (i === formArray.length - 1) {
+				valuesToFilter = valuesToFilter.concat(canConfirm?.[0]?.approvers || []);
+			}
+			inchargeDropdownInputs[i] = {
+				...inchargeDropdown,
+				config: { ...inchargeDropdown.config, labelTranslationVariables: { index: i + 1 } },
+				answer: currentInchargeValues,
+				options: inChargesOptions.filter(option => !valuesToFilter.includes(option._id)),
+			};
+
+			// For filtering Incharge Officers Dropdown
+			const hasOfficer = currentInchargeValues.includes(IN_CHARGE.OFFICER);
+			if (!hasOfficer) {
+				inchargeOfficerInputs[i] = undefined;
+				continue;
+			}
+			const previousInchargeOfficers: string[] = controls?.[i - 1]?.get('incharge_officers')?.value || [];
+			const nextInchargeOfficers: string[] = controls?.[i + 1]?.get('incharge_officers')?.value || [];
+			let officervaluesToFilter = previousInchargeOfficers.concat(nextInchargeOfficers);
+			if (i === formArray.length - 1) {
+				officervaluesToFilter = officervaluesToFilter.concat((canConfirm?.[0]?.officer_approvers as any) || []);
+			}
+			inchargeOfficerInputs[i] = {
+				...inchargeOfficersDropdown,
+				answer: currentInchargeOfficersValues,
+				config: { ...inchargeOfficersDropdown.config, labelTranslationVariables: { index: i + 1 } },
+				options: officersOptions.filter(option => !officervaluesToFilter.includes(option._id)),
+			};
+		}
+
+		return { inchargeDropdownInputs, inchargeOfficerInputs };
 	}
 }

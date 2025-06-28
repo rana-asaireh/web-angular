@@ -884,10 +884,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	assignInchargeCheckboxUpdated({ checked }: { checked: boolean }): void {
-		console.log(checked);
+		if (checked) {
+			this.form?.patchValue({ request_on_demand: false });
+		}
 	}
 	requestOnDemandUpdated({ checked }: { checked: boolean }): void {
-		console.log(checked);
+		if (checked) {
+			this.form?.patchValue({ assign_incharge_during_hiring_process: false });
+		}
 	}
 
 	updateMultiInchargeVisibility(): void {
