@@ -122,7 +122,9 @@
 						<label class="mt-2 font-weight-bolder text-capitalize"
 							><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
 							{{ 'settings.stages_builder.in_charge' | translate }}
-							<hyr-required-field-indicator></hyr-required-field-indicator>
+							<hyr-required-field-indicator
+								*ngIf="!this.form?.value?.assign_incharge_during_hiring_process"
+							></hyr-required-field-indicator>
 						</label>
 						<div class="d-flex gap-2 flex-wrap align-items-center">
 							<hyr-dynamic-input-painter

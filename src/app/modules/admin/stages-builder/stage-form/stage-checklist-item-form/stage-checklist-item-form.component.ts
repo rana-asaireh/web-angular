@@ -393,9 +393,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			multiple: true,
 		},
-		validations: {
-			exists: true,
-		},
+
 		options: this.inchargeOptions,
 	};
 	level2Incharge: DynamicInput = {
@@ -405,9 +403,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			multiple: true,
 		},
-		validations: {
-			exists: true,
-		},
+
 		options: this.inchargeOptions,
 	};
 	approversCustomEmailCheckbox: DynamicInput = {
@@ -1488,7 +1484,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	closePopup(): void {
 		this.form?.markAllAsTouched();
-		this.inChargeRequiredError = !this.isInChargeValid();
+		this.inChargeRequiredError =
+			!this.form?.value?.assign_incharge_during_hiring_process && !this.isInChargeValid();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
 		if (
@@ -1544,7 +1541,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				required_field: !!formValue.required_field,
 				incharge:
 					(formValue.document && formValue.two_way_upload) || this.selectedInputType === REFERENCE_CHECK
-						? [...formValue.level1_incharge, ...formValue.level2_incharge]
+						? [...(formValue.level1_incharge || []), ...(formValue.level2_incharge || [])]
 						: undefined,
 				can_confirm: isApprover,
 				incharge_levels: incharge,
@@ -1788,9 +1785,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.selectedInputType === REFERENCE_CHECK
 		) {
 			return (
-				this.form?.getRawValue()[this.level1Incharge.key]?.length +
-					this.form?.getRawValue()[this.level2Incharge.key]?.length >=
-				2
+				this.form?.getRawValue()[this.level1Incharge.key]?.length &&
+				this.form?.getRawValue()[this.level2Incharge.key]?.length
 			);
 		}
 		// else one incharge at least required

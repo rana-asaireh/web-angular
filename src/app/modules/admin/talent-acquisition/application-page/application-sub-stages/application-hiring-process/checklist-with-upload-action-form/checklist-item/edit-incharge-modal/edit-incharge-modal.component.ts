@@ -5,7 +5,13 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, InchargeLevels } from '@shared/models/stages.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	BAYANATI_GRADE,
+	COMPOSITE,
+	INPUT_BUILDER_TYPES,
+	REFERENCE_CHECK,
+	VISA_MANAGEMENT,
+} from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
 import { TranslateService } from '@ngx-translate/core';
 import { UsersService } from '@modules/admin/users/services/users.service';
@@ -171,5 +177,16 @@ export class EditInchargeModalComponent implements OnInit {
 		}
 
 		this.formSubmitted.emit(this.inchargesListFormArray.value);
+	}
+
+	get canEditInchargeLevels(): boolean {
+		const checklistItem = this.checklistItem;
+		return (
+			!checklistItem.two_way_upload &&
+			!checklistItem.document &&
+			![REFERENCE_CHECK, BAYANATI_GRADE, VISA_MANAGEMENT, COMPOSITE].includes(
+				checklistItem.input_definition?.type || '',
+			)
+		);
 	}
 }
