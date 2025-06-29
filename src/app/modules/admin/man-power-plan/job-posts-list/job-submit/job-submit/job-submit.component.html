@@ -48,7 +48,7 @@
 	(nominatedCandidateUpdated)="loadData()"
 	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
 	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
-	(registrationFormValueExists)="onRegistrationFormValueExists($event)"
+	(registrationFormIncludesMissingValues)="onRegistrationFormValueExists({ value: $event })"
 	[selectedInviewsData]="selectedInviewsData"
 	[isLoading]="isLoading"
 	[visibilityFormStatus]="visibilityFormStatus"
