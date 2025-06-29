@@ -214,7 +214,7 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 		auto_approve: boolean;
 		number_of_days: number;
 	}): void {
-		this.updateRequisition({ updatedValues: { auto_approve, number_of_days } });
+		this.updateRequisition({ updatedValues: { auto_approve, number_of_days: number_of_days || 0 } });
 	}
 
 	private updateRequisition({ updatedValues }: { updatedValues: Partial<OfferRequisition> }): void {
