@@ -171,7 +171,6 @@ export class EditInchargeModalComponent implements OnInit {
 
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
-		console.log(this.formGroup);
 		if (!this.formGroup.valid) {
 			return;
 		}

@@ -401,6 +401,7 @@ export class ChecklistItemService {
 			incharge_officers: level1Officers.length ? level1Officers : level2Officers,
 			level1_incharge: level1Incharge,
 			level2_incharge: level2Incharge,
+			incharge: level1Incharge,
 		};
 	}
 
