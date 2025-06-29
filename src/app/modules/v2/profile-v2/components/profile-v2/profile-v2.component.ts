@@ -212,13 +212,13 @@ export class ProfileV2Component implements OnInit {
 									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
 									if (!field.pre_defined) {
 										field.children?.forEach((compositeField: DynamicInput) => {
+											const profileValue = this.profile[compositeField.key];
 											if (!compositeField.pre_defined) {
 												customCompositeFields.push(compositeField);
 											} else if (
 												this.profile &&
-												(!this.profile[compositeField.key] ||
-													(Array.isArray(this.profile?.[compositeField.key]) &&
-														!this.profile?.[compositeField.key]?.length))
+												((!profileValue && typeof profileValue !== 'boolean') ||
+													(Array.isArray(profileValue) && !profileValue?.length))
 											) {
 												this.profile[compositeField.key] = this.profile[field.key][0][
 													compositeField.key
