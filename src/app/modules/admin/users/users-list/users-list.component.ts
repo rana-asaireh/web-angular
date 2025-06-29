@@ -200,14 +200,11 @@ export class UsersListComponent implements OnInit {
 
 	openImportUsersModal(): void {
 		const modalReference = this.modalService.open(ImportUsersModalComponent);
-		modalReference.result.then(
-			isOnSubmitSuccess => {
-				if (isOnSubmitSuccess) {
-					this.loadUsers();
-				}
-			},
-			() => {},
-		);
+		modalReference.result.then(isOnSubmitSuccess => {
+			if (isOnSubmitSuccess) {
+				this.loadUsers();
+			}
+		});
 	}
 
 	downloadUsersTemplate(): void {
