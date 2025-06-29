@@ -51,7 +51,7 @@ export class ImportUsersModalComponent implements OnInit {
 				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				icon: 'ri-file-excel-2-line',
-				customValidator: (file: File): Observable<boolean> => this.parseExcelFile(file),
+				customValidator: (file: File): Observable<boolean> => this.parseExcelFile({ file }),
 			},
 			validation: { required: true },
 		});
@@ -136,7 +136,7 @@ export class ImportUsersModalComponent implements OnInit {
 		return users;
 	}
 
-	parseExcelFile(file: File): Observable<boolean> {
+	parseExcelFile({ file }: { file: File }): Observable<boolean> {
 		const subject = new Subject<boolean>();
 		this.loading = true;
 		const reader = new FileReader();
