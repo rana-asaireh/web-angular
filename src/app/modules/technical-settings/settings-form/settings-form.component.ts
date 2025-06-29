@@ -2105,6 +2105,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.numberOfPasswords = password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [number_of_decimals_digits_for_benefits?.toString()];
+			this.logoRedirectUrl.answer = [logo_redirect_url?.toString()];
 			this.numberOfPasswords.answer = [password_history?.toString() || 0 + ''];
 			this.evaluationFormRefillEnabled.value = evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = enable_line_score_evaluation_form;

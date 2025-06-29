@@ -6,6 +6,7 @@ export interface Theme extends ThemeColors {
 	secondary_color: string;
 	heading_color: string;
 	text_color: string;
+	logo_redirect_url: string;
 }
 
 export interface ThemeColors {

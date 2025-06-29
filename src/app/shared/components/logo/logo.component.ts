@@ -30,8 +30,8 @@ export class LogoComponent implements OnInit {
 	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
 			this.themeService.themeObservable$.subscribe(url => {
-				const redirectUrl = url?.logoRedirectUrl;
-				if (redirectUrl && this.isValidUrl(redirectUrl)) {
+				const redirectUrl = url?.logo_redirect_url;
+				if (redirectUrl) {
 					window.open(redirectUrl, '_blank');
 				} else {
 					this.router.navigate(['/']);
@@ -39,15 +39,6 @@ export class LogoComponent implements OnInit {
 			});
 		} else {
 			event.preventDefault();
-		}
-	}
-
-	isValidUrl(url: string): boolean {
-		try {
-			new URL(url);
-			return true;
-		} catch (_) {
-			return false;
 		}
 	}
 

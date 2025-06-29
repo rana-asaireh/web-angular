@@ -63,6 +63,7 @@ export class WebsiteSettingsService {
 					secondary_color: data.secondary_color,
 					heading_color: data.heading_color,
 					text_color: data.text_color,
+					logo_redirect_url: data.logo_redirect_url,
 				});
 				this.setTitleAndIcon(data);
 				this.updateMetaTags(data);
