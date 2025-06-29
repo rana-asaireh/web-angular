@@ -540,6 +540,28 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableLogoRedirect: DynamicInput = {
+		key: 'enable_logo_redirect',
+		label: 'technical_settings.enable_logo_redirect',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	logoRedirectUrl: DynamicInput = {
+		key: 'logo_redirect_url',
+		label: 'technical_settings.redirect_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			pattern: URL_REGEX,
+		},
+		config: {
+			classes: 'mb-2',
+		},
+	};
 	passwordLifeTime: DynamicInput = {
 		key: 'password_life_time',
 		label: 'technical_settings.password_life_time',
@@ -1755,6 +1777,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
@@ -2002,6 +2026,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
 			formValue.password_life_time_enabled = password_life_time_enabled;
+			formValue.logo_redirect_url = logo_redirect_url;
+			formValue.enable_logo_redirect = !!enable_logo_redirect;
 			this.isPasswordLifeTimeEnabled = password_life_time_enabled;
 			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = show_candidate_document;
@@ -2359,6 +2385,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
@@ -2600,6 +2628,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
 				show_candidate_document,

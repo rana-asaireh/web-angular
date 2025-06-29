@@ -108,6 +108,8 @@ export interface WebsiteSettings {
 	apply_new_agency_work_flow: boolean;
 	phone_default_country: DropdownListItem;
 	password_life_time_enabled: boolean;
+	logo_redirect_url: boolean;
+	enable_logo_redirect: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;

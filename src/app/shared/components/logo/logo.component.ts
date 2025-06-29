@@ -27,11 +27,27 @@ export class LogoComponent implements OnInit {
 		this.loadImage();
 	}
 
-	navigate(event: any, isClickable: boolean | string): void {
+	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
-			this.router.navigate([`/`]);
+			this.themeService.themeObservable$.subscribe(url => {
+				const redirectUrl = url?.logoRedirectUrl;
+				if (redirectUrl && this.isValidUrl(redirectUrl)) {
+					window.open(redirectUrl, '_blank');
+				} else {
+					this.router.navigate(['/']);
+				}
+			});
 		} else {
 			event.preventDefault();
+		}
+	}
+
+	isValidUrl(url: string): boolean {
+		try {
+			new URL(url);
+			return true;
+		} catch (_) {
+			return false;
 		}
 	}
 
