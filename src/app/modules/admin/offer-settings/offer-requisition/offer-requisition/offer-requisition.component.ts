@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -11,15 +11,16 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { Subject } from 'rxjs';
 import { pairwise, startWith, takeUntil } from 'rxjs/operators';
-import { BaseSubscriptionComponent } from '@shared/components/base-subscription/base-subscription.component';
 
 @Component({
 	selector: 'hyr-offer-requisition',
 	templateUrl: './offer-requisition.component.html',
 	styleUrls: ['./offer-requisition.component.scss'],
 })
-export class OfferRequisitionComponent extends BaseSubscriptionComponent implements OnInit {
+export class OfferRequisitionComponent implements OnInit, OnDestroy {
+	private readonly destroy$ = new Subject<void>();
 	formGroup = new FormGroup({});
 	currentRequisition: OfferRequisition | undefined;
 	inRangeFixedCheckBox = new Checkbox({
@@ -78,9 +79,7 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 		private inputsService: InputsGeneratorService,
 		private offerService: OfferRequisitionService,
 		private router: Router,
-	) {
-		super();
-	}
+	) {}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsService.generateFormGroup([
@@ -94,6 +93,11 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 		this.watchAutoApprovalChanges();
 	}
 
+	ngOnDestroy(): void {
+		this.destroy$.next();
+		this.destroy$.complete();
+	}
+
 	initializeAutoApprovalInputs({
 		enableAutoApproval,
 		autoApprovalAfterDays,
@@ -103,7 +107,7 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 	}): void {
 		this.autoApprovalInput = {
 			key: 'auto_approve',
-			label: 'settings.offer_settings.auto_approve',
+			label: 'settings.offer_settings.enable_auto_approval',
 			value: enableAutoApproval,
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
@@ -119,7 +123,6 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			placeholder: 'Enter',
 			validations: {
-				exists: true,
 				isFloat: true,
 			},
 			config: {
@@ -139,7 +142,7 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 				approvers_first: this.currentRequisition?.approvers_first,
 			});
 			this.initializeAutoApprovalInputs({
-				enableAutoApproval: this.currentRequisition?.auto_approve,
+				enableAutoApproval: !!this.currentRequisition?.auto_approve,
 				autoApprovalAfterDays: this.currentRequisition?.number_of_days,
 			});
 		});
@@ -214,7 +217,9 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 		auto_approve: boolean;
 		number_of_days: number;
 	}): void {
-		this.updateRequisition({ updatedValues: { auto_approve, number_of_days: number_of_days || 0 } });
+		this.updateRequisition({
+			updatedValues: { auto_approve: !!auto_approve, number_of_days: number_of_days || 0 },
+		});
 	}
 
 	private updateRequisition({ updatedValues }: { updatedValues: Partial<OfferRequisition> }): void {
@@ -241,7 +246,7 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 
 	private watchAutoApprovalChanges(): void {
 		this.formGroup.valueChanges
-			.pipe(takeUntil(this.ngUnsubscribe), startWith(this.formGroup.value), pairwise())
+			.pipe(startWith(this.formGroup.value), pairwise(), takeUntil(this.destroy$))
 			.subscribe(
 				([
 					{ auto_approve: oldAutoApproval, number_of_days: oldNumberOfDays },
@@ -249,8 +254,8 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 				]) => {
 					if (oldAutoApproval !== auto_approve || oldNumberOfDays !== number_of_days) {
 						this.updateAutoApprovalSettings({ auto_approve, number_of_days });
+						this.enableDisableNumberOfDaysInput({ isEnabled: auto_approve });
 					}
-					this.enableDisableNumberOfDaysInput({ isEnabled: auto_approve });
 				},
 			);
 	}

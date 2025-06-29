@@ -235,6 +235,7 @@
         "start_date":"Start Date",
         "view_attachment": "View Attachment",
         "enabled": "Enabled",
-        "disabled": "Disabled"
+        "disabled": "Disabled",
+        "auto_approved":"Auto Approved"
     }
 }

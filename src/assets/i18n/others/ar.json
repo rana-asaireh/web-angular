@@ -228,6 +228,7 @@
         "end_date":"تاريخ النهاية",
         "view_attachment": "عرض المرفق",
         "enabled": "فعّال",
-        "disabled": "غير فعّال"
+        "disabled": "غير فعّال",
+        "auto_approved":"تمت الموافقة تلقائيًا"
     }
 }

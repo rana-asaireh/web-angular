@@ -16,6 +16,7 @@ export class ApprovalStatusComponent implements OnInit {
 	@Input() status: APPROVAL_STATUS = APPROVAL_STATUS.PENDING;
 	@Input() isShowLast = false;
 	@Input() approverNameKey = 'full_name';
+	@Input() autoApprove = false;
 	approverName? = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
@@ -33,5 +34,15 @@ export class ApprovalStatusComponent implements OnInit {
 			this.approverNameKey,
 			this.translateService.instant('others.comma_v4'),
 		);
+	}
+
+	getApprovalStatusKey(): string {
+		if (this.autoApprove) {
+			return 'others.auto_approved';
+		}
+		if (this.status === APPROVAL_STATUS.APPROVED) {
+			return this.isShowLast ? 'others.last_approved' : 'others.approved';
+		}
+		return 'others.rejected';
 	}
 }
