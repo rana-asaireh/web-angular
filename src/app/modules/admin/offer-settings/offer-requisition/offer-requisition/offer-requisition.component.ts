@@ -151,9 +151,9 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 	enableDisableNumberOfDaysInput({ autoApprove }: { autoApprove: boolean }): void {
 		const control = this.formGroup.get('number_of_days');
 		if (autoApprove) {
-			control?.enable({ emitEvent: false });
+			control?.enable();
 		} else {
-			control?.disable({ emitEvent: false });
+			control?.disable();
 		}
 	}
 
