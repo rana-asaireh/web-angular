@@ -846,10 +846,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (!this.editableMode) {
 			return false;
 		}
-		if (!this.item.can_confirm?.length) {
+		if (
+			!this.item.can_confirm?.length ||
+			(this.item.assign_incharge_during_hiring_process && !this.item.defined_incharge?.defined)
+		) {
 			// If no approvers are stored dont show button
 			return false;
 		}
+
 		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(({ _id }) =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
