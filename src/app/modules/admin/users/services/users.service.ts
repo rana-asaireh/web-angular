@@ -10,7 +10,7 @@ import {
 	UserEventCalendar,
 	UserSchedule,
 	UserScheduleStatus,
-	ImportedUser,
+	BulkUserPayload,
 	ImportUserError,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
@@ -190,7 +190,7 @@ export class UsersService {
 	}
 
 	importUsers(
-		payload: ImportedUser[],
+		payload: BulkUserPayload[],
 	): Observable<{
 		message?: 'file imported Successfully';
 		errors?: ImportUserError[];

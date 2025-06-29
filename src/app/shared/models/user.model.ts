@@ -228,7 +228,7 @@ export interface UserDelegationPayload {
 	not_specified: boolean;
 }
 
-export interface ImportedUser {
+export interface BulkUserPayload {
 	first_name: string;
 	last_name: string;
 	email: string;

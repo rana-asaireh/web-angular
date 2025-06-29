@@ -200,7 +200,6 @@ export class UsersListComponent implements OnInit {
 
 	openImportUsersModal(): void {
 		const modalReference = this.modalService.open(ImportUsersModalComponent);
-		modalReference.componentInstance.isGrantedUsersListType = this.isGrantedUsersListType;
 		modalReference.result.then(
 			isOnSubmitSuccess => {
 				if (isOnSubmitSuccess) {
