@@ -70,8 +70,8 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 		},
 	});
 
-	enableAutoApprovalInput!: DynamicInput;
-	autoApprovalAfterDaysInput!: DynamicInput;
+	autoApprovalInput!: DynamicInput;
+	numberOfDaysInput!: DynamicInput;
 
 	constructor(
 		public modalService: NgbModal,
@@ -101,9 +101,9 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 		enableAutoApproval?: boolean;
 		autoApprovalAfterDays?: number;
 	}): void {
-		this.enableAutoApprovalInput = {
-			key: 'enable_auto_approval',
-			label: 'settings.offer_settings.enable_auto_approval',
+		this.autoApprovalInput = {
+			key: 'auto_approve',
+			label: 'settings.offer_settings.auto_approve',
 			value: enableAutoApproval,
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
@@ -112,8 +112,8 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 			},
 		};
 
-		this.autoApprovalAfterDaysInput = {
-			key: 'auto_approval_after_days',
+		this.numberOfDaysInput = {
+			key: 'number_of_days',
 			label: 'settings.offer_settings.auto_approval_trigger_after_days',
 			answer: [autoApprovalAfterDays?.toString() || ''],
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -139,17 +139,17 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 				approvers_first: this.currentRequisition?.approvers_first,
 			});
 			this.initializeAutoApprovalInputs({
-				enableAutoApproval: this.currentRequisition?.enable_auto_approval,
-				autoApprovalAfterDays: this.currentRequisition?.auto_approval_after_days,
+				enableAutoApproval: this.currentRequisition?.auto_approve,
+				autoApprovalAfterDays: this.currentRequisition?.number_of_days,
 			});
 		});
 	}
 
-	enableDisableAutoApprovalAfterDaysInput({ isEnabled }: { isEnabled: boolean }): void {
-		const config = this.autoApprovalAfterDaysInput?.config || {};
+	enableDisableNumberOfDaysInput({ isEnabled }: { isEnabled: boolean }): void {
+		const config = this.numberOfDaysInput?.config || {};
 
-		this.autoApprovalAfterDaysInput = {
-			...this.autoApprovalAfterDaysInput,
+		this.numberOfDaysInput = {
+			...this.numberOfDaysInput,
 			config: {
 				...config,
 				isDisabled: !isEnabled,
@@ -208,13 +208,13 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 	}
 
 	updateAutoApprovalSettings({
-		enable_auto_approval,
-		auto_approval_after_days,
+		auto_approve,
+		number_of_days,
 	}: {
-		enable_auto_approval: boolean;
-		auto_approval_after_days: number;
+		auto_approve: boolean;
+		number_of_days: number;
 	}): void {
-		this.updateRequisition({ updatedValues: { enable_auto_approval, auto_approval_after_days } });
+		this.updateRequisition({ updatedValues: { auto_approve, number_of_days } });
 	}
 
 	private updateRequisition({ updatedValues }: { updatedValues: Partial<OfferRequisition> }): void {
@@ -244,16 +244,13 @@ export class OfferRequisitionComponent extends BaseSubscriptionComponent impleme
 			.pipe(takeUntil(this.ngUnsubscribe), startWith(this.formGroup.value), pairwise())
 			.subscribe(
 				([
-					{ enable_auto_approval: oldEnableAutoApproval, auto_approval_after_days: oldAutoApprovalAfterDays },
-					{ enable_auto_approval, auto_approval_after_days },
+					{ auto_approve: oldAutoApproval, number_of_days: oldNumberOfDays },
+					{ auto_approve, number_of_days },
 				]) => {
-					if (
-						oldEnableAutoApproval !== enable_auto_approval ||
-						oldAutoApprovalAfterDays !== auto_approval_after_days
-					) {
-						this.updateAutoApprovalSettings({ enable_auto_approval, auto_approval_after_days });
+					if (oldAutoApproval !== auto_approve || oldNumberOfDays !== number_of_days) {
+						this.updateAutoApprovalSettings({ auto_approve, number_of_days });
 					}
-					this.enableDisableAutoApprovalAfterDaysInput({ isEnabled: enable_auto_approval });
+					this.enableDisableNumberOfDaysInput({ isEnabled: auto_approve });
 				},
 			);
 	}
