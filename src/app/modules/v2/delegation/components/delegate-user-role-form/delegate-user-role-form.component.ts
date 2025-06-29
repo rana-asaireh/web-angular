@@ -69,6 +69,7 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		this.generateDelegateRoleOptions();
 		if (!this.isGrantedUsersListType) {
 			this.handleDelegateRoleWhenUserRoleChangeSubscription();
+			this.initializeDelegateRoles({ userRolesValue: this.initialUserRolesValue });
 		}
 	}
 
@@ -151,6 +152,10 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		this.generateDelegationPeriodDates({});
 	}
 
+	get initialUserRolesValue() {
+		return this.userFormGroup.get('roles')?.value;
+	}
+
 	generateDelegateRoleOptions(): void {
 		this.delegateRole.options =
 			this.userData?.roles?.map(({ _id, translations, name }) => ({
@@ -159,12 +164,16 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 			})) || [];
 	}
 
+	initializeDelegateRoles({ userRolesValue }: { userRolesValue: string[] }): void {
+		this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue });
+		this.checkDelegateRoleValueWhenUserRoleChanged({ userRolesValue });
+	}
+
 	handleDelegateRoleWhenUserRoleChangeSubscription(): void {
 		this.rolesValueChangesSubscription = this.userFormGroup
 			.get('roles')
 			?.valueChanges?.subscribe((userRolesValue: string[]) => {
-				this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue });
-				this.checkDelegateRoleValueWhenUserRoleChanged({ userRolesValue });
+				this.initializeDelegateRoles({ userRolesValue });
 			});
 	}
 
