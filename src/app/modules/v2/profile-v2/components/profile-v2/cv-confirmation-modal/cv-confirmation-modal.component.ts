@@ -69,4 +69,15 @@ export class CvConfirmationModalComponent implements OnInit {
 				this.isUploading = false;
 			});
 	}
+
+	onSubmit(): void {
+		if (this.profile.cvs?.length) {
+			this.activeModal.close();
+		} else {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('job_seeker.cv_required'),
+				isWarning: true,
+			});
+		}
+	}
 }

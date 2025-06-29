@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "cv_required" : "No CV found. Please upload your CV to continue",
         "is_this_your_most_updated_cv" : "Is this your most updated CV?",
         "update_cv": "Updated CV",
         "cv_updated_successfully": "CV updated successfully",
