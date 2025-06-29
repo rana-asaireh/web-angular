@@ -137,7 +137,16 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		});
 	}
 
+	private filterDeletedStagesFromStageClone(): void {
+		const stageIds = new Set(this.stageList.map(({ _id }: Stage) => _id));
+		this.stageClone = this.stageClone.filter(({ _id }: Stage) => stageIds.has(_id));
+	}
+
 	initializeStageListAndStagesDropdown(isCopy: boolean): void {
+		// `this.isCopy` may differ from the `isCopy` parameter.
+		if (this.isCopy || !this.numberOfApplications) {
+			this.filterDeletedStagesFromStageClone();
+		}
 		if (!isCopy) {
 			this.stageList = this.getStagesListSorted({ stageList: this.stageList });
 		}
@@ -173,7 +182,7 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 			this.changeInviewsStages(orderedSelected);
 		}
 
-		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelected.map(stage => stage._id));
+		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelected.map(({ _id }) => _id));
 	}
 
 	stageTemplateCleared(event: { event: SearchEvent }): void {
