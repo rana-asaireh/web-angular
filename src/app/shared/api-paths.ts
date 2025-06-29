@@ -80,6 +80,8 @@ export const apiPaths = {
 			getCalendarView: `${environment.apiPath}/users/calendar`,
 			updateDelegation: environment.apiPath + '/admins/{id}/delegation',
 			loginCheck: environment.apiPath + '/users/login-check',
+			downloadUsersTemplate: environment.apiPath + '/admins/bulk-users-template',
+			importUsers: environment.apiPath + '/admins/bulk-users-update',
 		},
 		adminGroups: {
 			create: `${environment.apiPath}/admin-groups`,

@@ -230,6 +230,7 @@
         "view_attachment": "عرض المرفق",
         "enabled": "فعّال",
         "disabled": "غير فعّال",
+        "done": "تم",
         "banned_candidates":"المرشحون المحظورون",
         "candidate_id": "معرف المرشح",
         "ban_reason": "سبب الحظر",

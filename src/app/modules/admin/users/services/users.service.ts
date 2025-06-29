@@ -11,6 +11,8 @@ import {
 	UserSchedule,
 	UserScheduleStatus,
 	UserGroupList,
+	BulkUserPayload,
+	ImportUserError,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -187,5 +189,18 @@ export class UsersService {
 		}
 
 		return Promise.reject();
+	}
+
+	getUsersTemplate(): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.users.downloadUsersTemplate);
+	}
+
+	importUsers(
+		payload: BulkUserPayload[],
+	): Observable<{
+		message?: 'file imported Successfully';
+		errors?: ImportUserError[];
+	}> {
+		return this.http.post(apiPaths.admin.users.importUsers, payload);
 	}
 }

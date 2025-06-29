@@ -874,6 +874,8 @@
         "requester_email": "Requester Email",
         "request_date": "Request Date",
         "this_admin_access_request_was_accepted_by": "This Admin Access Request was accepted by {{by}}",
-        "this_admin_access_request_was_rejected_by": "This Admin Access Request was rejected by {{by}}"
+        "this_admin_access_request_was_rejected_by": "This Admin Access Request was rejected by {{by}}",
+        "import_users":"Import Users",
+        "download_user_template": "Download Template"
     }
 }

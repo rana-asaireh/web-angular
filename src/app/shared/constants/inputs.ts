@@ -304,3 +304,6 @@ export enum TEXT_BOX_INPUT_TYPE {
 export const NUMBER_OF_CANDIDATES_FILTER = [10, 25, 50];
 
 export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), BAYANATI_GRADE, VISA_MANAGEMENT];
+
+export const FILE_UPLOAD_EXCEL_ACCEPT_VALUES =
+	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel';
