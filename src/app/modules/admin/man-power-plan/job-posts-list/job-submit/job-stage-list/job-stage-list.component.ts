@@ -168,9 +168,8 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	private filterDeletedStagesFromStageClone(): void {
-		this.stageClone = this.stageClone.filter(({ _id: stageCloneId }: Stage) =>
-			this.stageList.some(({ _id: stageListId }: Stage) => stageListId === stageCloneId),
-		);
+		const stageIds = new Set(this.stageList.map(({ _id }: Stage) => _id));
+		this.stageClone = this.stageClone.filter(({ _id }: Stage) => stageIds.has(_id));
 	}
 
 	initializeStageListAndStagesDropdown(isCopy: boolean): void {
