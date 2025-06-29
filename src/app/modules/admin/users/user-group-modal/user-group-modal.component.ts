@@ -102,6 +102,7 @@ export class UserGroupModalComponent implements OnInit {
 	updateUsersInput(): void {
 		this.usersInput = {
 			...this.usersInput,
+			answer: undefined,
 			options: this.filteredUsers,
 		};
 	}
