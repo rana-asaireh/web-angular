@@ -148,16 +148,13 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	enableDisableNumberOfDaysInput({ isEnabled }: { isEnabled: boolean }): void {
-		const config = this.numberOfDaysInput?.config || {};
-
-		this.numberOfDaysInput = {
-			...this.numberOfDaysInput,
-			config: {
-				...config,
-				isDisabled: !isEnabled,
-			},
-		};
+	enableDisableNumberOfDaysInput({ autoApprove }: { autoApprove: boolean }): void {
+		const control = this.formGroup.get('number_of_days');
+		if (autoApprove) {
+			control?.enable({ emitEvent: false });
+		} else {
+			control?.disable({ emitEvent: false });
+		}
 	}
 
 	orgStructureModal({ inRange }: { inRange: boolean }): void {
@@ -254,7 +251,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 				]) => {
 					if (oldAutoApproval !== auto_approve || oldNumberOfDays !== number_of_days) {
 						this.updateAutoApprovalSettings({ auto_approve, number_of_days });
-						this.enableDisableNumberOfDaysInput({ isEnabled: auto_approve });
+						this.enableDisableNumberOfDaysInput({ autoApprove: auto_approve });
 					}
 				},
 			);
