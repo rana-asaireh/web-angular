@@ -106,6 +106,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
 	redirectRequestPagePath = 'budget-vacancies';
+	registrationFormValueExists = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -288,6 +289,13 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	submitJobForm(extraData?: { comment: string }): void {
+		if (this.registrationFormValueExists && this.isCopy) {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('man_power_plan.registration_form_value_not_exists'),
+				isWarning: true,
+			});
+			return;
+		}
 		if (this.inProgressFileUploads) {
 			this.toastService.show(this.translateService.instant('man_power_plan.you_have_file_upload_in_progress'), {
 				classname: 'bg-danger text-light',
@@ -1001,6 +1009,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			(this.id && (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB || this.isCopy)) ||
 			(!this.id && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION)
 		);
+	}
+
+	onRegistrationFormValueExists(value: boolean): void {
+		console.log('VALIUE', value);
+		this.registrationFormValueExists = value;
 	}
 
 	ngOnDestroy(): void {
