@@ -130,31 +130,36 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			},
 		};
 	}
-
 	loadData(): void {
 		this.offerService.get().subscribe((result: OfferRequisition) => {
 			this.currentRequisition = result;
+
+			const {
+				in_range_org_structure,
+				above_range_org_structure,
+				approvers_first,
+				auto_approve,
+				number_of_days,
+			} = result;
+
 			this.formGroup.patchValue({
-				in_range_fixed_check: !this.currentRequisition?.in_range_org_structure,
-				in_range_org_check: this.currentRequisition?.in_range_org_structure,
-				above_range_fixed_check: !this.currentRequisition?.above_range_org_structure,
-				above_range_org_check: this.currentRequisition?.above_range_org_structure,
-				approvers_first: this.currentRequisition?.approvers_first,
+				in_range_fixed_check: !in_range_org_structure,
+				in_range_org_check: in_range_org_structure,
+				above_range_fixed_check: !above_range_org_structure,
+				above_range_org_check: above_range_org_structure,
+				approvers_first,
 			});
+
 			this.initializeAutoApprovalInputs({
-				enableAutoApproval: !!this.currentRequisition?.auto_approve,
-				autoApprovalAfterDays: this.currentRequisition?.number_of_days,
+				enableAutoApproval: !!auto_approve,
+				autoApprovalAfterDays: number_of_days,
 			});
 		});
 	}
 
 	enableDisableNumberOfDaysInput({ autoApprove }: { autoApprove: boolean }): void {
 		const control = this.formGroup.get('number_of_days');
-		if (autoApprove) {
-			control?.enable();
-		} else {
-			control?.disable();
-		}
+		autoApprove ? control?.enable() : control?.disable();
 	}
 
 	orgStructureModal({ inRange }: { inRange: boolean }): void {
@@ -162,30 +167,28 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
 			modal.result.then(
 				(result: any) => {
+					const approversFirst = this.formGroup.controls.approvers_first.value;
 					if (!result) {
-						this.updateRequisition({
-							updatedValues: {
-								in_range_org_structure:
-									inRange ||
-									(this.currentRequisition ? this.currentRequisition?.in_range_org_structure : true),
-								in_range_final_approvers: inRange
-									? []
-									: this.currentRequisition?.in_range_final_approvers || [],
-								above_range_org_structure:
-									!inRange ||
-									(this.currentRequisition
-										? this.currentRequisition.above_range_org_structure
-										: true),
-								above_range_final_approvers: !inRange
-									? []
-									: this.currentRequisition?.above_range_final_approvers || [],
-								approvers_first: this.formGroup.controls.approvers_first.value,
-							},
-						});
+						const {
+							in_range_org_structure,
+							in_range_final_approvers,
+							above_range_org_structure,
+							above_range_final_approvers,
+						} = this.currentRequisition || {};
+
+						const updatedValues = {
+							in_range_org_structure: (inRange || in_range_org_structure) ?? true,
+							in_range_final_approvers: inRange ? [] : in_range_final_approvers ?? [],
+							above_range_org_structure: (!inRange || above_range_org_structure) ?? true,
+							above_range_final_approvers: !inRange ? [] : above_range_final_approvers ?? [],
+							approvers_first: approversFirst,
+						};
+
+						this.updateRequisition({ updatedValues });
 					} else {
 						this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
 							queryParams: {
-								approvers_first: this.formGroup.controls.approvers_first.value,
+								approvers_first: approversFirst,
 								in_range: inRange,
 							},
 						});

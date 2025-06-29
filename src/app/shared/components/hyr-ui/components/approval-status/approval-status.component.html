@@ -1,7 +1,7 @@
 <span class="d-flex">
 	<ng-container *ngIf="status === APPROVAL_STATUS.APPROVED || status === APPROVAL_STATUS.REJECTED">
 		<span class="d-contents" [ngClass]="[status === APPROVAL_STATUS.APPROVED ? 'text-success' : 'text-danger']">
-			{{ getApprovalStatusKey() | translate }}
+			{{ getApprovalStatusKey | translate }}
 		</span>
 		<span class="ml-1 d-contents" *ngIf="approverName">{{ 'others.by' | translate }}</span>
 		<span class="ml-1 d-contents" *ngIf="approverName">

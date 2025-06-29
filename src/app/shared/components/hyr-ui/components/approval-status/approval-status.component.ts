@@ -36,13 +36,16 @@ export class ApprovalStatusComponent implements OnInit {
 		);
 	}
 
-	getApprovalStatusKey(): string {
+	get getApprovalStatusKey(): string {
 		if (this.autoApprove) {
 			return 'others.auto_approved';
 		}
-		if (this.status === APPROVAL_STATUS.APPROVED) {
-			return this.isShowLast ? 'others.last_approved' : 'others.approved';
+
+		switch (this.status) {
+			case APPROVAL_STATUS.APPROVED:
+				return this.isShowLast ? 'others.last_approved' : 'others.approved';
+			default:
+				return 'others.rejected';
 		}
-		return 'others.rejected';
 	}
 }
