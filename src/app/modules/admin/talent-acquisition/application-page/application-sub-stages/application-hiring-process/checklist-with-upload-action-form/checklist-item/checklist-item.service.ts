@@ -207,8 +207,8 @@ export class ChecklistItemService {
 				actions: actions || [],
 				on_demand,
 				defined_incharge,
-				level1_incharge,
-				level2_incharge,
+				level1_incharge: level1_incharge || checkListItem?.level1_incharge,
+				level2_incharge: level2_incharge || checkListItem?.level2_incharge,
 			};
 		});
 		category = {
