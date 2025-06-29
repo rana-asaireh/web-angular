@@ -357,6 +357,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
+			if (!this.item.input_definition?.type) {
+				if (this.enabledChecklistItem) {
+					this.formGroup?.get(this.inputField.key)?.enable();
+				} else {
+					this.formGroup?.get(this.inputField.key)?.disable();
+				}
+			}
+			console.log('here ,', this.item.name, 'the value is ', this.enabledChecklistItem);
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
@@ -582,6 +590,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 
 			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
+				console.log(this.item.name, 'heres');
 				return true;
 			}
 
@@ -608,7 +617,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// make sure that current user is the same user that can do upload
 				return !!this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id);
 			}
-
+			console.log('here');
 			return false;
 		}
 		if (

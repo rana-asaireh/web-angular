@@ -190,6 +190,8 @@ export class ChecklistItemService {
 				cc_stakeholders_roles = [],
 				on_demand,
 				defined_incharge,
+				level1_incharge,
+				level2_incharge,
 			} =
 				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
 					?.checklist || {};
@@ -205,6 +207,8 @@ export class ChecklistItemService {
 				actions: actions || [],
 				on_demand,
 				defined_incharge,
+				level1_incharge,
+				level2_incharge,
 			};
 		});
 		category = {
