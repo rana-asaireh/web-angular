@@ -1,6 +1,6 @@
 {
     "job_seeker": {
-        "cv_required" : "No CV found. Please upload your CV to continue",
+        "cv_required" : "لا توجد سيرة ذاتية مرفوعة. يرجى تحميل سيرتك الذاتية للمتابعة",
         "is_this_your_most_updated_cv" : "هل هذه أحدث نسخة من سيرتك الذاتية؟",
         "update_cv": "السيرة الذاتية المحدثة",
         "cv_updated_successfully": "تم تحديث السيرة الذاتية بنجاح",
