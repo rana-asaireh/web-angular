@@ -1012,7 +1012,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	onRegistrationFormValueExists(value: boolean): void {
-		console.log('VALIUE', value);
 		this.registrationFormValueExists = value;
 	}
 
