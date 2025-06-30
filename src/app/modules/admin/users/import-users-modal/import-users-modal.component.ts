@@ -111,6 +111,8 @@ export class ImportUsersModalComponent implements OnInit {
 				return;
 			} // skip header
 			const values = row.values as unknown[];
+			console.log('getValue called with cell:', values);
+
 			// Destructure row values, skipping the first element (ExcelJS rows are 1-indexed, so values[0] is undefined)
 			const [
 				,
@@ -138,7 +140,10 @@ export class ImportUsersModalComponent implements OnInit {
 				admin_org_structures: this.splitAndDeduplicateInput({ input: admin_org_structures }),
 				delegate_to: this.getValue({ cell: delegate_to }),
 				delegate_roles: this.splitAndDeduplicateInput({ input: delegate_roles }),
-				not_specified: this.getValue({ cell: not_specified }) === 'TRUE',
+				not_specified:
+					typeof not_specified === 'boolean'
+						? not_specified
+						: this.getValue({ cell: not_specified }).toUpperCase() === 'TRUE',
 				delegate_period_from: this.getValue({ cell: delegate_period_from }),
 				delegate_period_to: this.getValue({ cell: delegate_period_to }),
 			};
@@ -174,5 +179,9 @@ export class ImportUsersModalComponent implements OnInit {
 	getFormattedErrorMessage({ error }: { error: ImportUserError }): string {
 		const linePrefix = error.line !== undefined ? `#${error.line + 1}: ` : '';
 		return `${linePrefix}${error.message || error.msg || ''}`;
+	}
+
+	clearErrors(): void {
+		this.errorsList = [];
 	}
 }
