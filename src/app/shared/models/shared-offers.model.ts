@@ -26,6 +26,7 @@ export interface Approver extends ApprovedByJobseeker {
 	approver: WithFullName[];
 	order: number;
 	action_by: Admin;
+	auto_approve: boolean;
 	on_behalf: Admin;
 }
 

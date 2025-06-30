@@ -237,6 +237,7 @@
         "view_attachment": "View Attachment",
         "enabled": "Enabled",
         "disabled": "Disabled",
+        "auto_approved":"Auto Approved",
         "done": "Done",
         "banned_candidates":"Banned Candidates",
         "candidate_id": "Candidate ID",
