@@ -18,7 +18,7 @@ import { apiPaths } from '@shared/api-paths';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -472,39 +472,47 @@ export class ChecklistItemService {
 			const inchargeValues: string[] = controls[i]?.get('incharge')?.value || [];
 			const officerValues: string[] = controls[i]?.get('incharge_officers')?.value || [];
 
-			inchargeDropdownInputs[i] = this.getFilteredInchargeDropdownInput(
-				i,
+			inchargeDropdownInputs[i] = this.getFilteredInchargeDropdownInput({
+				index: i,
 				controls,
-				inchargeValues,
+				currentInchargeValues: inchargeValues,
 				inChargesOptions,
 				isTwoWayUpload,
 				canConfirm,
 				inchargeDropdown,
-			);
+			});
 
-			inchargeOfficerInputs[i] = this.getFilteredOfficerDropdownInput(
-				i,
+			inchargeOfficerInputs[i] = this.getFilteredOfficerDropdownInput({
+				index: i,
 				controls,
-				officerValues,
+				currentInchargeOfficersValues: officerValues,
 				officersOptions,
 				canConfirm,
 				inchargeOfficersDropdown,
-				inchargeValues,
-			);
+				currentInchargeValues: inchargeValues,
+			});
 		}
 
 		return { inchargeDropdownInputs, inchargeOfficerInputs };
 	}
 
-	private getFilteredInchargeDropdownInput(
-		index: number,
-		controls: any[],
-		currentInchargeValues: string[],
-		inChargesOptions: Option[],
-		isTwoWayUpload: boolean,
-		canConfirm: any,
-		inchargeDropdown: DynamicInput,
-	): DynamicInput {
+	private getFilteredInchargeDropdownInput({
+		index,
+		controls,
+		currentInchargeValues,
+		inChargesOptions,
+		isTwoWayUpload,
+		canConfirm,
+		inchargeDropdown,
+	}: {
+		index: number;
+		controls: AbstractControl[];
+		currentInchargeValues: string[];
+		inChargesOptions: Option[];
+		isTwoWayUpload: boolean;
+		canConfirm: { approvers: string[]; officer_approvers: string[] }[];
+		inchargeDropdown: DynamicInput;
+	}): DynamicInput {
 		const previousIncharge: string[] = controls?.[index - 1]?.get('incharge')?.value || [];
 		const nextIncharge: string[] = controls?.[index + 1]?.get('incharge')?.value || [];
 		let valuesToFilter = previousIncharge
@@ -523,15 +531,23 @@ export class ChecklistItemService {
 		};
 	}
 
-	private getFilteredOfficerDropdownInput(
-		index: number,
-		controls: any[],
-		currentInchargeOfficersValues: string[],
-		officersOptions: Option[],
-		canConfirm: any,
-		inchargeOfficersDropdown: DynamicInput,
-		currentInchargeValues: string[],
-	): DynamicInput | undefined {
+	private getFilteredOfficerDropdownInput({
+		index,
+		controls,
+		currentInchargeOfficersValues,
+		officersOptions,
+		canConfirm,
+		inchargeOfficersDropdown,
+		currentInchargeValues,
+	}: {
+		index: number;
+		controls: AbstractControl[];
+		currentInchargeOfficersValues: string[];
+		officersOptions: Option[];
+		canConfirm: { approvers: string[]; officer_approvers: string[] }[];
+		inchargeOfficersDropdown: DynamicInput;
+		currentInchargeValues: string[];
+	}): DynamicInput | undefined {
 		const hasOfficer = currentInchargeValues.includes(IN_CHARGE.OFFICER);
 		if (!hasOfficer) {
 			return undefined;
