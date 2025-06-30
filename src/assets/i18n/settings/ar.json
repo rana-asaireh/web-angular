@@ -224,7 +224,7 @@
             "edit_user_delegation": "تعديل تفويض المستخدم",
             "users_group": {
                 "title": "مجموعة المستخدمين",
-	            "users_in_group": "المستخدمون في المجموعة",
+	            "users_in_group": "أعضاء المجموعة",
 	            "group_name": "اسم المجموعة",
 	            "role": "الدور",
 	            "create_new": "إضافة مجموعة مستخدمين",
