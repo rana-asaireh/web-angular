@@ -557,6 +557,7 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			pattern: URL_REGEX,
+			exists: true,
 		},
 		config: {
 			classes: 'mb-2',
