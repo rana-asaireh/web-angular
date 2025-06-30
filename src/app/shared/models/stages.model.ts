@@ -144,7 +144,7 @@ export interface CheckListItem {
 	cc_stakeholders_emails: string[];
 	request_on_demand?: boolean;
 	on_demand?: {
-		shared?: Boolean;
+		shared?: boolean;
 		shared_at?: Date;
 		shared_by?: string;
 		original_incharge?: string[];
@@ -152,7 +152,7 @@ export interface CheckListItem {
 	};
 	assign_incharge_during_hiring_process?: boolean;
 	defined_incharge?: {
-		defined?: Boolean;
+		defined?: boolean;
 		defined_at?: Date;
 		defined_by?: string;
 		original_incharge_levels?: { original_incharge?: string[]; original_incharge_officers?: string[] }[];

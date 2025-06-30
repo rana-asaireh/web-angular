@@ -879,14 +879,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.isFieldShown = !checked;
 	}
 
-	assignInchargeCheckboxUpdated({ checked }: { checked: boolean }): void {
+	checkboxUpdated({ checked, field }: { checked: boolean; field: string }): void {
 		if (checked) {
-			this.form?.patchValue({ request_on_demand: false });
-		}
-	}
-	requestOnDemandUpdated({ checked }: { checked: boolean }): void {
-		if (checked) {
-			this.form?.patchValue({ assign_incharge_during_hiring_process: false });
+			this.form?.patchValue({ [field]: false });
 		}
 	}
 
@@ -1776,18 +1771,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	isInChargeValid(): boolean {
+		const value = this.form?.getRawValue?.() ?? {};
 		const incharge = this.getInCharge(this.form?.getRawValue());
 		// if we have two way upload checked, then we need it to be exactly two incharge
 		if (
-			(incharge &&
-				this.form?.getRawValue()[this.documentUpload.key] &&
-				this.form?.getRawValue()[this.twoWayUpload.key]) ||
+			(incharge && value?.[this.documentUpload.key] && value?.[this.twoWayUpload.key]) ||
 			this.selectedInputType === REFERENCE_CHECK
 		) {
-			return (
-				this.form?.getRawValue()[this.level1Incharge.key]?.length &&
-				this.form?.getRawValue()[this.level2Incharge.key]?.length
-			);
+			return !!value[this.level1Incharge.key]?.length && !!value[this.level2Incharge.key]?.length;
 		}
 		// else one incharge at least required
 		return !!incharge.length;

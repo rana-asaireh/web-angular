@@ -126,19 +126,28 @@
 								*ngIf="!this.form?.value?.assign_incharge_during_hiring_process"
 							></hyr-required-field-indicator>
 						</label>
-						<div class="d-flex gap-2 flex-wrap align-items-center">
+						<div
+							class="d-flex gap-2 flex-wrap align-items-center"
+							*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
+						>
 							<hyr-dynamic-input-painter
-								*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
 								[inputData]="requestOnDemandInput"
 								[formGroup]="form"
-								(checkboxUpdated)="requestOnDemandUpdated({ checked: $event.event.control.value })"
+								(checkboxUpdated)="
+									checkboxUpdated({
+										checked: $event.event.control.value,
+										field: assignInchargeDuringHiringProcess.key
+									})
+								"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
-								*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
 								[inputData]="assignInchargeDuringHiringProcess"
 								[formGroup]="form"
 								(checkboxUpdated)="
-									assignInchargeCheckboxUpdated({ checked: $event.event.control.value })
+									checkboxUpdated({
+										checked: $event.event.control.value,
+										field: requestOnDemandInput.key
+									})
 								"
 							></hyr-dynamic-input-painter>
 						</div>

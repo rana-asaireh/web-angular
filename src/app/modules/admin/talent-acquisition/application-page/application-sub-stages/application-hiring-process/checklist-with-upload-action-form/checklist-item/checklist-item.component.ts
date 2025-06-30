@@ -357,14 +357,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
-			if (!this.item.input_definition?.type) {
-				if (this.enabledChecklistItem) {
-					this.formGroup?.get(this.inputField.key)?.enable();
-				} else {
-					this.formGroup?.get(this.inputField.key)?.disable();
-				}
+			if (!this.item?.input_definition?.type) {
+				const control = this.formGroup?.get(this.inputField.key);
+				this.enabledChecklistItem ? control?.enable() : control?.disable();
 			}
-			console.log('here ,', this.item.name, 'the value is ', this.enabledChecklistItem);
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
@@ -566,9 +562,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
+		const checklist = this.itemValue?.checklist;
+		const { request_on_demand, assign_incharge_during_hiring_process } = this.item;
 		if (
-			(this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) ||
-			(this.item.assign_incharge_during_hiring_process && !this.itemValue?.checklist?.defined_incharge?.defined)
+			(request_on_demand && !checklist?.on_demand?.shared) ||
+			(assign_incharge_during_hiring_process && !checklist?.defined_incharge?.defined)
 		) {
 			return false;
 		}
@@ -590,7 +588,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 
 			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
-				console.log(this.item.name, 'heres');
 				return true;
 			}
 
@@ -617,7 +614,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// make sure that current user is the same user that can do upload
 				return !!this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id);
 			}
-			console.log('here');
 			return false;
 		}
 		if (
@@ -1430,14 +1426,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	editInchargeUsers(): void {
-		this.checklistItemService.openEditInchargeModal({
+		const modalConfig = {
 			checklistItem: this.item,
 			category_id: this.currentCategory._id,
 			jobApplicationId: this.application._id,
 			stage_id: this.currentStage._id,
-			onSubmit: () => {
-				this.checklistItemUpdated.emit();
-			},
-		});
+			onSubmit: () => this.checklistItemUpdated.emit(),
+		};
+		this.checklistItemService.openEditInchargeModal(modalConfig);
 	}
 }

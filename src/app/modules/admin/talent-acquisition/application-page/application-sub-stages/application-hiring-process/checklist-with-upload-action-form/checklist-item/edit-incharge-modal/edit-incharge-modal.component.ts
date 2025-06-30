@@ -12,8 +12,6 @@ import {
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
-import { IN_CHARGE } from '@shared/constants/users';
-import { TranslateService } from '@ngx-translate/core';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { ChecklistItemService } from '../checklist-item.service';
@@ -42,7 +40,6 @@ export class EditInchargeModalComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		private translateService: TranslateService,
 		private usersService: UsersService,
 		private checklistItemService: ChecklistItemService,
 	) {}
@@ -72,15 +69,11 @@ export class EditInchargeModalComponent implements OnInit {
 	}
 
 	initializeInchargeOfficersDropdown(): void {
-		this.inChargesOptions = Object.values(IN_CHARGE).map(inCharge => {
-			return { _id: inCharge, option: this.translateService.instant(`settings.roles.${inCharge}`) };
-		});
-
 		this.inchargeOfficersDropdown = {
 			key: 'incharge_officers',
 			label: 'talent_acquisition.incharge_officers',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: this.inChargesOptions,
+			options: this.officersOptions,
 			validations: { exists: true },
 			config: {
 				multiple: true,
@@ -90,15 +83,12 @@ export class EditInchargeModalComponent implements OnInit {
 	}
 
 	initializeInchargeDropdown(): void {
-		const options = Object.values(IN_CHARGE).map(inCharge => {
-			return { _id: inCharge, option: this.translateService.instant(`settings.roles.${inCharge}`) };
-		});
-
+		this.inChargesOptions = this.checklistItemService.getRolesOptions();
 		this.inchargeDropdown = {
 			key: 'incharge',
 			label: 'talent_acquisition.incharge',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options,
+			options: this.inChargesOptions,
 			validations: { exists: true },
 			config: { multiple: true, removeControllerOnDestroy: true },
 		};

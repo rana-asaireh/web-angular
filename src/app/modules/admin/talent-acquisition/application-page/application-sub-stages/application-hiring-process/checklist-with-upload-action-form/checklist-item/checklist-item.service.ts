@@ -466,48 +466,93 @@ export class ChecklistItemService {
 	}): { inchargeDropdownInputs: DynamicInput[]; inchargeOfficerInputs: (DynamicInput | undefined)[] } {
 		const inchargeDropdownInputs: DynamicInput[] = [];
 		const inchargeOfficerInputs: (DynamicInput | undefined)[] = [];
+		const controls = formArray.controls;
 
-		for (let i = 0; i < formArray.length; i++) {
-			const controls = formArray.controls;
-			const currentInchargeValues: string[] = controls?.[i]?.get('incharge')?.value || [];
-			const currentInchargeOfficersValues: string[] = controls?.[i]?.get('incharge_officers')?.value || [];
+		for (let i = 0; i < controls.length; i++) {
+			const inchargeValues: string[] = controls[i]?.get('incharge')?.value || [];
+			const officerValues: string[] = controls[i]?.get('incharge_officers')?.value || [];
 
-			// For filtering Incharge Dropdown
-			const previousIncharge: string[] = controls?.[i - 1]?.get('incharge')?.value || [];
-			const nextIncharge: string[] = controls?.[i + 1]?.get('incharge')?.value || [];
-			let valuesToFilter = previousIncharge
-				.concat(nextIncharge)
-				.filter(value => value !== IN_CHARGE.OFFICER || isTwoWayUpload);
-			if (i === formArray.length - 1) {
-				valuesToFilter = valuesToFilter.concat(canConfirm?.[0]?.approvers || []);
-			}
-			inchargeDropdownInputs[i] = {
-				...inchargeDropdown,
-				config: { ...inchargeDropdown.config, labelTranslationVariables: { index: i + 1 } },
-				answer: currentInchargeValues,
-				options: inChargesOptions.filter(option => !valuesToFilter.includes(option._id)),
-			};
+			inchargeDropdownInputs[i] = this.getFilteredInchargeDropdownInput(
+				i,
+				controls,
+				inchargeValues,
+				inChargesOptions,
+				isTwoWayUpload,
+				canConfirm,
+				inchargeDropdown,
+			);
 
-			// For filtering Incharge Officers Dropdown
-			const hasOfficer = currentInchargeValues.includes(IN_CHARGE.OFFICER);
-			if (!hasOfficer) {
-				inchargeOfficerInputs[i] = undefined;
-				continue;
-			}
-			const previousInchargeOfficers: string[] = controls?.[i - 1]?.get('incharge_officers')?.value || [];
-			const nextInchargeOfficers: string[] = controls?.[i + 1]?.get('incharge_officers')?.value || [];
-			let officervaluesToFilter = previousInchargeOfficers.concat(nextInchargeOfficers);
-			if (i === formArray.length - 1) {
-				officervaluesToFilter = officervaluesToFilter.concat((canConfirm?.[0]?.officer_approvers as any) || []);
-			}
-			inchargeOfficerInputs[i] = {
-				...inchargeOfficersDropdown,
-				answer: currentInchargeOfficersValues,
-				config: { ...inchargeOfficersDropdown.config, labelTranslationVariables: { index: i + 1 } },
-				options: officersOptions.filter(option => !officervaluesToFilter.includes(option._id)),
-			};
+			inchargeOfficerInputs[i] = this.getFilteredOfficerDropdownInput(
+				i,
+				controls,
+				officerValues,
+				officersOptions,
+				canConfirm,
+				inchargeOfficersDropdown,
+				inchargeValues,
+			);
 		}
 
 		return { inchargeDropdownInputs, inchargeOfficerInputs };
+	}
+
+	private getFilteredInchargeDropdownInput(
+		index: number,
+		controls: any[],
+		currentInchargeValues: string[],
+		inChargesOptions: Option[],
+		isTwoWayUpload: boolean,
+		canConfirm: any,
+		inchargeDropdown: DynamicInput,
+	): DynamicInput {
+		const previousIncharge: string[] = controls?.[index - 1]?.get('incharge')?.value || [];
+		const nextIncharge: string[] = controls?.[index + 1]?.get('incharge')?.value || [];
+		let valuesToFilter = previousIncharge
+			.concat(nextIncharge)
+			.filter(value => value !== IN_CHARGE.OFFICER || isTwoWayUpload);
+		if (index === controls.length - 1) {
+			valuesToFilter = valuesToFilter.concat(
+				canConfirm?.[0]?.approvers?.filter((value: string) => value !== IN_CHARGE.OFFICER) || [],
+			);
+		}
+		return {
+			...inchargeDropdown,
+			config: { ...inchargeDropdown.config, labelTranslationVariables: { index: index + 1 } },
+			answer: currentInchargeValues,
+			options: inChargesOptions.filter(option => !valuesToFilter.includes(option._id)),
+		};
+	}
+
+	private getFilteredOfficerDropdownInput(
+		index: number,
+		controls: any[],
+		currentInchargeOfficersValues: string[],
+		officersOptions: Option[],
+		canConfirm: any,
+		inchargeOfficersDropdown: DynamicInput,
+		currentInchargeValues: string[],
+	): DynamicInput | undefined {
+		const hasOfficer = currentInchargeValues.includes(IN_CHARGE.OFFICER);
+		if (!hasOfficer) {
+			return undefined;
+		}
+		const previousInchargeOfficers: string[] = controls?.[index - 1]?.get('incharge_officers')?.value || [];
+		const nextInchargeOfficers: string[] = controls?.[index + 1]?.get('incharge_officers')?.value || [];
+		let officervaluesToFilter = previousInchargeOfficers.concat(nextInchargeOfficers);
+		if (index === controls.length - 1) {
+			officervaluesToFilter = officervaluesToFilter.concat((canConfirm?.[0]?.officer_approvers as any) || []);
+		}
+		return {
+			...inchargeOfficersDropdown,
+			answer: currentInchargeOfficersValues,
+			config: { ...inchargeOfficersDropdown.config, labelTranslationVariables: { index: index + 1 } },
+			options: officersOptions.filter(option => !officervaluesToFilter.includes(option._id)),
+		};
+	}
+
+	getRolesOptions(): Option[] {
+		return Object.values(IN_CHARGE).map(inCharge => {
+			return { _id: inCharge, option: this.translateService.instant(`settings.roles.${inCharge}`) };
+		});
 	}
 }
