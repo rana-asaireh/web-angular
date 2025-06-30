@@ -357,15 +357,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
-			if (!this.item?.input_definition?.type) {
-				const control = this.formGroup?.get(this.inputField.key);
-				this.enabledChecklistItem ? control?.enable() : control?.disable();
-			}
+			this.enableDisableUploadFormControl();
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});
+		}
+	}
+
+	enableDisableUploadFormControl(): void {
+		if (!this.item?.input_definition?.type) {
+			const control = this.formGroup?.get(this.inputField.key);
+			this.enabledChecklistItem ? control?.enable() : control?.disable();
 		}
 	}
 
@@ -456,13 +460,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.formGroup = this.inputsGeneratorService.generateFormGroup(inputsArray);
 			}
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
-			if (!this.item.input_definition?.type) {
-				if (this.enabledChecklistItem) {
-					this.formGroup.get(this.inputField.key)?.enable();
-				} else {
-					this.formGroup.get(this.inputField.key)?.disable();
-				}
-			} else {
+			this.enableDisableUploadFormControl();
+			if (this.item.input_definition?.type) {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			}
@@ -562,11 +561,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
-		const checklist = this.itemValue?.checklist;
+		const { on_demand, defined_incharge } = this.itemValue?.checklist || {};
 		const { request_on_demand, assign_incharge_during_hiring_process } = this.item;
 		if (
-			(request_on_demand && !checklist?.on_demand?.shared) ||
-			(assign_incharge_during_hiring_process && !checklist?.defined_incharge?.defined)
+			(request_on_demand && !on_demand?.shared) ||
+			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
 		) {
 			return false;
 		}
@@ -851,10 +850,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (!this.editableMode) {
 			return false;
 		}
-		if (
-			!this.item.can_confirm?.length ||
-			(this.item.assign_incharge_during_hiring_process && !this.item.defined_incharge?.defined)
-		) {
+		const { can_confirm, assign_incharge_during_hiring_process, defined_incharge } = this.item || {};
+		const isChecklistDefined = !assign_incharge_during_hiring_process || defined_incharge?.defined;
+		const hasApprovers = can_confirm?.length;
+
+		if (!hasApprovers || !isChecklistDefined) {
 			// If no approvers are stored dont show button
 			return false;
 		}

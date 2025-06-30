@@ -480,6 +480,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 
@@ -879,7 +880,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.isFieldShown = !checked;
 	}
 
-	checkboxUpdated({ checked, field }: { checked: boolean; field: string }): void {
+	uncheckOtherFieldIfChecked({ checked, field }: { checked: boolean; field: string }): void {
 		if (checked) {
 			this.form?.patchValue({ [field]: false });
 		}
@@ -1479,8 +1480,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	closePopup(): void {
 		this.form?.markAllAsTouched();
-		this.inChargeRequiredError =
-			!this.form?.value?.assign_incharge_during_hiring_process && !this.isInChargeValid();
+		const shouldCheckInchargeValidity = !this.form?.value?.assign_incharge_during_hiring_process;
+		this.inChargeRequiredError = shouldCheckInchargeValidity && !this.isInChargeValid();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
 		if (
@@ -1771,14 +1772,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	isInChargeValid(): boolean {
-		const value = this.form?.getRawValue?.() ?? {};
+		const { document, two_way_upload, level1_incharge, level2_incharge } = this.form?.getRawValue?.() ?? {};
+
 		const incharge = this.getInCharge(this.form?.getRawValue());
 		// if we have two way upload checked, then we need it to be exactly two incharge
-		if (
-			(incharge && value?.[this.documentUpload.key] && value?.[this.twoWayUpload.key]) ||
-			this.selectedInputType === REFERENCE_CHECK
-		) {
-			return !!value[this.level1Incharge.key]?.length && !!value[this.level2Incharge.key]?.length;
+		if ((incharge && document && two_way_upload) || this.selectedInputType === REFERENCE_CHECK) {
+			return !!level1_incharge?.length && !!level2_incharge?.length;
 		}
 		// else one incharge at least required
 		return !!incharge.length;

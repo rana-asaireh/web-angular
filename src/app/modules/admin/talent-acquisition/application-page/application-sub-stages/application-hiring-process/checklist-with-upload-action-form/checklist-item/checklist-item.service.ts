@@ -68,10 +68,10 @@ export class ChecklistItemService {
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
 		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
-
+		const { request_on_demand, on_demand, assign_incharge_during_hiring_process, defined_incharge } = item || {};
 		if (
-			(item.request_on_demand && !item.on_demand?.shared) ||
-			(item.assign_incharge_during_hiring_process && !item.defined_incharge?.defined)
+			(request_on_demand && !on_demand?.shared) ||
+			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
 		) {
 			return hasHiringProcessPermission || isRecruiter;
 		}
@@ -353,16 +353,16 @@ export class ChecklistItemService {
 		onSubmit: () => void;
 	}): void {
 		const modalRef = this.modalService.open(EditInchargeModalComponent);
-		const component = modalRef.componentInstance;
+		const componentInstance = modalRef.componentInstance;
 
-		component.checklistItem = checklistItem;
-		component.isTwoWayUpload = checklistItem.two_way_upload;
+		componentInstance.checklistItem = checklistItem;
+		componentInstance.isTwoWayUpload = checklistItem.two_way_upload;
 
-		component.formSubmitted.subscribe((inchargeLevels: InchargeLevels[]) => {
-			component.isLoading = true;
+		componentInstance.formSubmitted.subscribe((inchargeLevels: InchargeLevels[]) => {
+			componentInstance.isLoading = true;
 
 			const formattedData = this.getFormattedInchargeData({
-				isTwoWay: checklistItem.two_way_upload,
+				isTwoWayUpload: checklistItem.two_way_upload,
 				levels: inchargeLevels,
 			});
 
@@ -384,17 +384,23 @@ export class ChecklistItemService {
 					onSubmit();
 				})
 				.add(() => {
-					component.isLoading = false;
+					componentInstance.isLoading = false;
 				});
 		});
 	}
 
-	private getFormattedInchargeData({ isTwoWay, levels }: { isTwoWay: boolean; levels: InchargeLevels[] }) {
+	private getFormattedInchargeData({
+		isTwoWayUpload,
+		levels,
+	}: {
+		isTwoWayUpload: boolean;
+		levels: InchargeLevels[];
+	}) {
 		const [level1, level2] = levels;
 		const { incharge: level1Incharge = [], incharge_officers: level1Officers = [] } = level1 || {};
 		const { incharge: level2Incharge = [], incharge_officers: level2Officers = [] } = level2 || {};
 
-		if (!isTwoWay) {
+		if (!isTwoWayUpload) {
 			return {
 				incharge: level1Incharge,
 				incharge_officers: level1Officers,
@@ -458,7 +464,7 @@ export class ChecklistItemService {
 	}: {
 		formArray: FormArray;
 		isTwoWayUpload: boolean;
-		canConfirm: any;
+		canConfirm: any[];
 		inChargesOptions: Option[];
 		officersOptions: Option[];
 		inchargeDropdown: DynamicInput;
@@ -468,9 +474,9 @@ export class ChecklistItemService {
 		const inchargeOfficerInputs: (DynamicInput | undefined)[] = [];
 		const controls = formArray.controls;
 
-		for (let i = 0; i < controls.length; i++) {
-			const inchargeValues: string[] = controls[i]?.get('incharge')?.value || [];
-			const officerValues: string[] = controls[i]?.get('incharge_officers')?.value || [];
+		controls.forEach((control, i) => {
+			const inchargeValues: string[] = control?.get('incharge')?.value || [];
+			const officerValues: string[] = control?.get('incharge_officers')?.value || [];
 
 			inchargeDropdownInputs[i] = this.getFilteredInchargeDropdownInput({
 				index: i,
@@ -491,12 +497,12 @@ export class ChecklistItemService {
 				inchargeOfficersDropdown,
 				currentInchargeValues: inchargeValues,
 			});
-		}
+		});
 
 		return { inchargeDropdownInputs, inchargeOfficerInputs };
 	}
 
-	private getFilteredInchargeDropdownInput({
+	getFilteredInchargeDropdownInput({
 		index,
 		controls,
 		currentInchargeValues,
@@ -518,20 +524,23 @@ export class ChecklistItemService {
 		let valuesToFilter = previousIncharge
 			.concat(nextIncharge)
 			.filter(value => value !== IN_CHARGE.OFFICER || isTwoWayUpload);
-		if (index === controls.length - 1) {
+		const isLastLevel = index === controls.length - 1;
+		if (isLastLevel) {
 			valuesToFilter = valuesToFilter.concat(
 				canConfirm?.[0]?.approvers?.filter((value: string) => value !== IN_CHARGE.OFFICER) || [],
 			);
 		}
+
+		const filteredInchargeOptions = inChargesOptions.filter(option => !valuesToFilter.includes(option._id));
 		return {
 			...inchargeDropdown,
 			config: { ...inchargeDropdown.config, labelTranslationVariables: { index: index + 1 } },
 			answer: currentInchargeValues,
-			options: inChargesOptions.filter(option => !valuesToFilter.includes(option._id)),
+			options: filteredInchargeOptions,
 		};
 	}
 
-	private getFilteredOfficerDropdownInput({
+	getFilteredOfficerDropdownInput({
 		index,
 		controls,
 		currentInchargeOfficersValues,
@@ -555,14 +564,18 @@ export class ChecklistItemService {
 		const previousInchargeOfficers: string[] = controls?.[index - 1]?.get('incharge_officers')?.value || [];
 		const nextInchargeOfficers: string[] = controls?.[index + 1]?.get('incharge_officers')?.value || [];
 		let officervaluesToFilter = previousInchargeOfficers.concat(nextInchargeOfficers);
-		if (index === controls.length - 1) {
+
+		const islastLevel = index === controls.length - 1;
+		if (islastLevel) {
 			officervaluesToFilter = officervaluesToFilter.concat((canConfirm?.[0]?.officer_approvers as any) || []);
 		}
+
+		const filteredOfficersOptions = officersOptions.filter(option => !officervaluesToFilter.includes(option._id));
 		return {
 			...inchargeOfficersDropdown,
 			answer: currentInchargeOfficersValues,
 			config: { ...inchargeOfficersDropdown.config, labelTranslationVariables: { index: index + 1 } },
-			options: officersOptions.filter(option => !officervaluesToFilter.includes(option._id)),
+			options: filteredOfficersOptions,
 		};
 	}
 

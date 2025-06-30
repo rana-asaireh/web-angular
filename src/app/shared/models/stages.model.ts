@@ -151,16 +151,17 @@ export interface CheckListItem {
 		original_incharge_officers?: string[];
 	};
 	assign_incharge_during_hiring_process?: boolean;
-	defined_incharge?: {
-		defined?: boolean;
-		defined_at?: Date;
-		defined_by?: string;
-		original_incharge_levels?: { original_incharge?: string[]; original_incharge_officers?: string[] }[];
-	};
+	defined_incharge?: DefinedIncharges;
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
 }
 
+export interface DefinedIncharges {
+	defined?: boolean;
+	defined_at?: Date;
+	defined_by?: string;
+	original_incharge_levels?: { original_incharge?: string[]; original_incharge_officers?: string[] }[];
+}
 export interface InchargeLevels {
 	order?: number;
 	incharge: string[];

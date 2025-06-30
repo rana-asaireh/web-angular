@@ -111,7 +111,7 @@ export class EditInchargeModalComponent implements OnInit {
 				required: true,
 			},
 			config: {
-				isDisabled: false,
+				isDisabled: true,
 			},
 		});
 
@@ -141,10 +141,6 @@ export class EditInchargeModalComponent implements OnInit {
 		this.inchargesListFormArray.removeAt(this.inchargesListFormArray.length - 1);
 	}
 
-	geApproversListFormGroup({ approverIndex }: { approverIndex: number }): FormGroup {
-		return this.inchargesListFormArray.at(approverIndex) as FormGroup;
-	}
-
 	trackByIndex(index: number, _control: AbstractControl): number {
 		return index;
 	}
@@ -169,13 +165,11 @@ export class EditInchargeModalComponent implements OnInit {
 	}
 
 	get canEditInchargeLevels(): boolean {
-		const checklistItem = this.checklistItem;
+		const { two_way_upload, document, input_definition } = this.checklistItem || {};
 		return (
-			!checklistItem.two_way_upload &&
-			!checklistItem.document &&
-			![REFERENCE_CHECK, BAYANATI_GRADE, VISA_MANAGEMENT, COMPOSITE].includes(
-				checklistItem.input_definition?.type || '',
-			)
+			!two_way_upload &&
+			!document &&
+			![REFERENCE_CHECK, BAYANATI_GRADE, VISA_MANAGEMENT, COMPOSITE].includes(input_definition?.type || '')
 		);
 	}
 }

@@ -134,7 +134,7 @@
 								[inputData]="requestOnDemandInput"
 								[formGroup]="form"
 								(checkboxUpdated)="
-									checkboxUpdated({
+									uncheckOtherFieldIfChecked({
 										checked: $event.event.control.value,
 										field: assignInchargeDuringHiringProcess.key
 									})
@@ -144,7 +144,7 @@
 								[inputData]="assignInchargeDuringHiringProcess"
 								[formGroup]="form"
 								(checkboxUpdated)="
-									checkboxUpdated({
+									uncheckOtherFieldIfChecked({
 										checked: $event.event.control.value,
 										field: requestOnDemandInput.key
 									})
