@@ -44,7 +44,7 @@ import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
@@ -69,6 +69,8 @@ import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-f
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -143,6 +145,20 @@ export class TalentAcquisitionService {
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
 			.pipe(
 				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * cancel interview
+	 * @return Observable
+	 */
+	cancelInterview({ applicationId }: { applicationId: string }): Observable<InterviewGETModel> {
+		return this.http
+			.put<InterviewGETModel>(apiPaths.admin.talentAcquisition.cancelInterview.replace('{id}', applicationId), {})
+			.pipe(
+				map(data => {
 					return data;
 				}),
 			);
@@ -589,9 +605,11 @@ export class TalentAcquisitionService {
 		nextStageId,
 		notifyCandidate,
 		htmlProfile = '',
+		check_list_items_approvers,
 		cc_stakeholders = false,
 		cc_stakeholders_emails,
 		cc_stakeholders_roles,
+		move_shared_applicant,
 	}: {
 		applicantDataId: string;
 		nextStageId: string;
@@ -600,13 +618,17 @@ export class TalentAcquisitionService {
 		cc_stakeholders?: boolean;
 		cc_stakeholders_emails?: string[];
 		cc_stakeholders_roles?: string[];
+		move_shared_applicant?: boolean;
+		check_list_items_approvers?: EditApprovalsModalResultData;
 	}): Observable<{}> {
 		const data = {
 			stage: nextStageId,
 			notifyCandidate,
 			cc_stakeholders,
+			check_list_items_approvers,
 			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
 			...(htmlProfile && { html_profile: htmlProfile }),
+			move_shared_applicant,
 		};
 		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicantDataId)}`, data);
 	}
@@ -1177,15 +1199,35 @@ export class TalentAcquisitionService {
 		reference_email,
 		reference_feedback,
 		checklist_id,
+		reference_company_name,
+		reference_job_title,
+		reference_phone_number,
 	}: {
 		applicationId: string;
 		reference_email: string;
 		reference_feedback: string;
 		checklist_id: string;
+		reference_company_name?: string;
+		reference_job_title?: string;
+		reference_phone_number?: string;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
-			{ reference_email, reference_feedback, checklist_id },
+			{
+				reference_email,
+				checklist_id,
+				reference_company_name,
+				reference_job_title,
+				reference_phone_number,
+				reference_feedback,
+			},
 		);
+	}
+
+	openEditApproversModal({ stage, applicantIds }: { stage: Stage; applicantIds: string[] }): NgbModalRef {
+		const modalRef = this.modalService.open(EditApproversModalComponent);
+		modalRef.componentInstance.stage = stage;
+		modalRef.componentInstance.applicantIds = applicantIds;
+		return modalRef;
 	}
 }

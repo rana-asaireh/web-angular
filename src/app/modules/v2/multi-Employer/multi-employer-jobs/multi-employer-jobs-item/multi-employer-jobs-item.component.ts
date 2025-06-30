@@ -6,6 +6,9 @@ import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+
 @Component({
 	selector: 'hyr-multi-employer-jobs-item',
 	templateUrl: './multi-employer-jobs-item.component.html',
@@ -25,6 +28,7 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 		private modalService: NgbModal,
 		private router: Router,
 		private multiEmployerService: MultiEmployerService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -67,11 +71,24 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 		this.router.navigateByUrl(`/admin/multi-employer/jobs/details/${this.jobPostItem?._id}`);
 	}
 
-	approveJob(): void {
-		this.takeAction.emit({
-			jobId: this.jobPostItem?._id,
-			action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB,
-		});
+	openApproveModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.approve');
+		modalReference.componentInstance.body = this.translateService.instant(
+			'man_power_plan.approve_job_post_confirmation',
+		);
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.submitLabel = 'talent_acquisition.approve';
+		modalReference.result
+			.then(() => {
+				if (modalReference) {
+					this.takeAction.emit({
+						jobId: this.jobPostItem?._id,
+						action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB,
+					});
+				}
+			})
+			.catch(() => {});
 	}
 
 	openRejectModal(): void {

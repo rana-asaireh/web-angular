@@ -24,6 +24,9 @@ export class AcceptProfileModalComponent implements OnInit {
 	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
 	@Input() shouldAddDefaultDate = true;
+	@Input() title?: string;
+	@Input() submitLabel?: string;
+	@Input() enableCandidateSuggestedInterviewDates = false;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -35,6 +38,9 @@ export class AcceptProfileModalComponent implements OnInit {
 		validations: {
 			exists: true,
 			min: generateDateObject(new Date()),
+		},
+		config: {
+			removeControllerOnDestroy: true,
 		},
 	};
 	modalSchema: ModalWrapper = {
@@ -53,12 +59,14 @@ export class AcceptProfileModalComponent implements OnInit {
 		config: {
 			meridian: true,
 			spinners: false,
+			removeControllerOnDestroy: true,
 		},
 		validations: {
 			exists: true,
 		},
 	};
 	language = '';
+	@Input() shouldShowDeleteForSuggestedDate = false;
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -71,13 +79,8 @@ export class AcceptProfileModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initialComment();
-		this.modalSchema = {
-			submitLabel: !this.fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request',
-			title: !this.fromCandidateSite
-				? 'talent_acquisition.accept_profile'
-				: 'talent_acquisition.reschedule_interview',
-		};
-		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.initializeModalSchema();
+		this.initializeUserInfo();
 	}
 
 	getWebsiteSettings(): void {
@@ -109,6 +112,9 @@ export class AcceptProfileModalComponent implements OnInit {
 			validations: {
 				exists: true,
 			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
 		};
 		if (this.shouldAddDefaultDate) {
 			this.addNewDate();
@@ -136,7 +142,8 @@ export class AcceptProfileModalComponent implements OnInit {
 			if (this.suggestedDates?.controls?.length) {
 				this.onAcceptReject(this.formatResponse());
 			} else {
-				this.onAcceptReject({ comment: this.formGroup.value.comment });
+				const { comment, reason } = this.formGroup.value;
+				this.onAcceptReject({ comment, reason });
 			}
 		}
 	}
@@ -183,5 +190,28 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	removeFormGroup(index: number): void {
 		this.suggestedDates.removeAt(index);
+	}
+
+	initializeUserInfo(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	initializeModalSchema(): void {
+		const isFromCandidateSite = this.fromCandidateSite;
+
+		this.modalSchema = {
+			submitLabel: isFromCandidateSite ? 'talent_acquisition.request' : 'talent_acquisition.save',
+			title: isFromCandidateSite
+				? 'talent_acquisition.reschedule_interview'
+				: 'talent_acquisition.accept_profile',
+		};
+
+		if (this.title) {
+			this.modalSchema.title = this.title;
+		}
+
+		if (this.submitLabel) {
+			this.modalSchema.submitLabel = this.submitLabel;
+		}
 	}
 }

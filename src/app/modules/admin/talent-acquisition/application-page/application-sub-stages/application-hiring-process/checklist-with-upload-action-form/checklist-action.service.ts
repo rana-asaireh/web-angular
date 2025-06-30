@@ -141,17 +141,24 @@ export class ChecklistActionService {
 	openChecklistActionModal({
 		currentStage,
 		applicantData,
+		onActionPerformed,
 	}: {
 		currentStage?: Stage;
 		applicantData: Applicant;
+		onActionPerformed?: () => void;
 	}): void {
 		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
 			centered: true,
-			size: 'lg',
+			size: 'xl',
 		});
 		modal.componentInstance.currentStage = currentStage;
 		modal.componentInstance.application = applicantData;
 		modal.componentInstance.jobPost = applicantData.job_post;
+		modal.componentInstance.actionPerformed.subscribe(() => {
+			if (onActionPerformed) {
+				onActionPerformed();
+			}
+		});
 		modal.result.then(
 			_ => {},
 			() => {},

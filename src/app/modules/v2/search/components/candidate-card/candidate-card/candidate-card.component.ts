@@ -20,6 +20,7 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -116,8 +117,13 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
 		if (this.websiteSettings && this.profile) {
-			this.currency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
-			this.defaultCurrency = this.websiteSettings?.default_currency_obj.abbreviation;
+			this.currency = decodeHtmlEntities({
+				str: this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency,
+			});
+
+			this.defaultCurrency = decodeHtmlEntities({
+				str: this.websiteSettings?.default_currency_obj.abbreviation,
+			});
 		}
 	}
 

@@ -16,9 +16,11 @@
 					<ng-template #elseBlock>{{ 'others.not_found' | translate }}</ng-template>
 				</div>
 				<div *ngIf="type === 'currency'" class="d-flex text-color">
-					<span *ngIf="value"> {{ valueSecondaryLabel }}</span>
-					<span class="ml-1">{{ value ? value : ('others.not_found' | translate) }}</span>
+					<span *ngIf="value; else notFound" dir="ltr"> {{ valueSecondaryLabel }} {{ value }} </span>
 				</div>
+				<ng-template #notFound>
+					{{ 'others.not_found' | translate }}
+				</ng-template>
 			</div>
 		</div>
 	</ng-template>

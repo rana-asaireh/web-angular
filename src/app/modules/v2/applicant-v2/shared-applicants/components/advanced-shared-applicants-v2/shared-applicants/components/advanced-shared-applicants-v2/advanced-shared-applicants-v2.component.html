@@ -6,6 +6,7 @@
 		[withDynamicFilter]="withDynamicFilter"
 		[searchSchema]="sharedApplicantsSchema"
 		[websiteSettings]="websiteSettings"
+		[showSearchHint]="true"
 	>
 	</hyr-page-header-wrapper>
 
@@ -22,7 +23,11 @@
 		</hyr-dynamic-input-painter>
 	</div>
 	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
-		<hyr-application-card [applicantData]="applicantData" [numberOfSkillsToShow]="5"></hyr-application-card>
+		<hyr-application-card
+			[applicantData]="applicantData"
+			[numberOfSkillsToShow]="5"
+			(actionPerformed)="getApplicantsList()"
+		></hyr-application-card>
 	</div>
 
 	<hyr-no-results-found

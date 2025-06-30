@@ -508,6 +508,11 @@
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						class="d-flex w-100"
+						[inputData]="hideReferredCandidates"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
 						[inputData]="aiPoweredCvDownload"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -606,6 +611,13 @@
 					<h6>
 						{{ 'technical_settings.currency_exchange_settings' | translate }}
 					</h6>
+
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="disableAutomaticCurrencyExchange"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="row">
 						<div class="col-md-4">
 							<hyr-dynamic-input-painter
@@ -968,6 +980,10 @@
 							*ngIf="websiteSettings.enable_expired_system"
 						></hyr-button>
 					</div>
+					<hyr-dynamic-input-painter
+						[inputData]="enabletestingMode"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-button
 					label="others.submit"

@@ -26,6 +26,7 @@ import {
 	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
+	EMPLOYEE_EMAIL,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	PDF_EXTENSIONS,
@@ -99,6 +100,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	isSensitiveDataCheckbox: DynamicInput = {
 		key: 'is_sensitive_data',
 		label: 'settings.form_builder.is_sensitive_data',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	isSecondaryEmailCheckbox: DynamicInput = {
+		key: 'is_secondary_email',
+		label: 'settings.form_builder.is_secondary_email',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -491,8 +500,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 			key: COMPOSITE,
 			value: COMPOSITE,
 		},
+		{
+			key: EMPLOYEE_EMAIL,
+			value: EMPLOYEE_EMAIL,
+		},
 	];
-	multiInchargeAvailableInputs = [{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT }];
+	multiInchargeAvailableInputs = [
+		{ key: DYNAMIC_DOCUMENT, value: DYNAMIC_DOCUMENT },
+		{
+			key: EMPLOYEE_EMAIL,
+			value: EMPLOYEE_EMAIL,
+		},
+	];
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	selectedUsers: string[] = [];
 	officers: Option[] = [];
@@ -513,6 +532,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	currentLanguage = '';
 	REFERENCE_CHECK = REFERENCE_CHECK;
+	EMPLOYEE_EMAIL = EMPLOYEE_EMAIL;
 	compositeInputFields: DynamicInput[] = [];
 	approversList = [
 		'recruiterCanConfirm',
@@ -662,7 +682,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			.subscribe((res: UsersList) => {
 				this.officers = this.usersService.mapUsersToOptions(res?.docs || []);
 				this.inchargeOfficers.options = this.officers;
-				this.multiOfficerApprovers.options = this.officers;
+				this.multiOfficerApprovers = { ...this.multiOfficerApprovers, options: this.officers };
 				this.fillOfficersDropDownOptions().then(() => {
 					this.ref.detectChanges();
 					this.officersListUpdated();
@@ -1046,6 +1066,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.uploadFromHiringManager.key,
 		];
 		this.inchargeLevels.controls.forEach(formGroup => {
+			formGroup?.get(this.inchargeOfficers.key)?.clearValidators();
 			checkboxesKeys.forEach(key => {
 				formGroup?.get(key)?.setValue(false);
 			});
@@ -1243,6 +1264,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 
 		this.enableDisableOfficersDropdown();
+		this.enableDisableOfficerApproversDropdown();
 		this.enableDisableUploadFromOfficer({
 			formControl: this.form?.controls?.incharge_officers,
 			enabled:
@@ -1275,6 +1297,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableUploadFromOfficer({
 				formControl: inchargeOfficersControl,
 				enabled: uploadFromOfficerValue,
+			});
+		});
+	}
+	enableDisableOfficerApproversDropdown(): void {
+		(this.form?.controls?.levels as FormArray).controls.forEach(formGroup => {
+			const officerCanConfirmValue = formGroup.value.officerCanConfirm;
+			const inchargeOfficersControl = (formGroup as FormGroup).controls.officer_approvers;
+			this.enableDisableUploadFromOfficer({
+				formControl: inchargeOfficersControl,
+				enabled: officerCanConfirmValue,
 			});
 		});
 	}
@@ -1508,6 +1540,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
+				allowed_first_level_approvers: this.getAllowedApproverRolesInFirstLevel(),
 				is_exportable: !!formValue.is_exportable,
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
@@ -1528,7 +1561,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (
 			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
 				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
-			(this.form?.value?.document && this.form?.value?.two_way_upload)
+			(this.form?.value?.document && this.form?.value?.two_way_upload) ||
+			this.selectedInputType === REFERENCE_CHECK
 		) {
 			const emails = [];
 			if (
@@ -1571,7 +1605,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(this.form?.value?.document &&
 					this.form?.value?.two_way_upload &&
 					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
-					this.form.value?.move_next_stage_candidate_custom_email))
+					this.form.value?.move_next_stage_candidate_custom_email) ||
+				this.selectedInputType === REFERENCE_CHECK)
 		) {
 			customEmail.push({
 				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
@@ -1893,8 +1928,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const inchargeOfficers = inchargeLevels?.[incharageLevelsLastIndex]?.incharge_officers || [];
 		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
 		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
-		const availableOptions: Option[] = this.filterAvailableOfficersOptions();
-		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = availableOptions;
+		const availableOptions: Option[] = this.filterAvailableOfficersOptions({ officers: this.selectedUsers });
+		//Filter last incharge officer level from first approver officer level
+		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = this.inchargeOfficersInputs[
+			incharageLevelsLastIndex
+		].options?.filter(({ _id }) => !officerApprovers?.includes(_id));
 		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableOptions };
 		this.officerApprovers = {
 			...this.officerApprovers,
@@ -1903,8 +1941,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.getCanConfirm(this.form?.getRawValue());
 	}
 
-	filterAvailableOfficersOptions(): Option[] {
-		return this.dropDownOptions.filter((option: Option) => !this.selectedUsers.includes(option._id));
+	filterAvailableOfficersOptions({ officers }: { officers: string[] }): Option[] {
+		return this.dropDownOptions.filter((option: Option) => !officers.includes(option._id));
 	}
 
 	fillOfficersDropDownOptions(): Promise<void> {
@@ -2112,5 +2150,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	get hasInchargeOfficer(): boolean {
 		return this.form?.value.inchargeLevels?.some((incharge: InchargeFormModel) => incharge?.uploadFromOfficer);
+	}
+
+	getAllowedApproverRolesInFirstLevel(): string[] {
+		const firstLevel = this.levels.at(0) as FormGroup;
+		return Object.entries(this.approversInputMap)
+			.filter(([_role, inputDef]) => {
+				const formControl = firstLevel.get(inputDef.key);
+				return !!(formControl && !formControl.disabled);
+			})
+			.map(([role]) => role);
 	}
 }

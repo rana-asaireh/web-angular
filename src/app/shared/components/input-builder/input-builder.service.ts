@@ -102,6 +102,7 @@ export class InputBuilderService {
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
+				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -117,11 +118,15 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
-			...(formValues.is_joining_date && {
-				is_joining_date: formValues.is_joining_date,
+			...(isNotNullable(formValues.is_joining_date) && {
+				is_joining_date: !!formValues.is_joining_date,
+			}),
+			...(isNotNullable(formValues.is_joining_date_time) && {
+				is_joining_date_time: !!formValues.is_joining_date_time,
 				allowed_joining_days: formValues.allowed_joining_days,
 				selected_joining_dates: selectedJoiningDate,
 			}),
+			add_signature: !!formValues.add_signature,
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
 			maximum_number_of_references: formValues.maximum_number_of_references,
 		};
