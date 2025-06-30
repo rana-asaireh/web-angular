@@ -111,7 +111,6 @@ export class ImportUsersModalComponent implements OnInit {
 				return;
 			} // skip header
 			const values = row.values as unknown[];
-			console.log('getValue called with cell:', values);
 
 			// Destructure row values, skipping the first element (ExcelJS rows are 1-indexed, so values[0] is undefined)
 			const [
