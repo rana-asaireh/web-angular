@@ -20,7 +20,7 @@ import { pairwise, startWith, takeUntil } from 'rxjs/operators';
 	styleUrls: ['./offer-requisition.component.scss'],
 })
 export class OfferRequisitionComponent implements OnInit, OnDestroy {
-	private readonly destroy$ = new Subject<void>();
+	private readonly offerRequisitionSubscription$ = new Subject<void>();
 	formGroup = new FormGroup({});
 	currentRequisition: OfferRequisition | undefined;
 	inRangeFixedCheckBox = new Checkbox({
@@ -72,7 +72,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 	});
 
 	autoApprovalInput!: DynamicInput;
-	numberOfDaysInput!: DynamicInput;
+	autoApprovalAfterDaysInput!: DynamicInput;
 
 	constructor(
 		public modalService: NgbModal,
@@ -93,11 +93,6 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		this.watchAutoApprovalChanges();
 	}
 
-	ngOnDestroy(): void {
-		this.destroy$.next();
-		this.destroy$.complete();
-	}
-
 	initializeAutoApprovalInputs({
 		enableAutoApproval,
 		autoApprovalAfterDays,
@@ -116,7 +111,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			},
 		};
 
-		this.numberOfDaysInput = {
+		this.autoApprovalAfterDaysInput = {
 			key: 'number_of_days',
 			label: 'settings.offer_settings.auto_approval_trigger_after_days',
 			answer: [autoApprovalAfterDays?.toString() || ''],
@@ -157,7 +152,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	enableDisableNumberOfDaysInput({ autoApprove }: { autoApprove: boolean }): void {
+	enableDisableAutoApprovalAfterDaysInput({ autoApprove }: { autoApprove: boolean }): void {
 		const control = this.formGroup.get('number_of_days');
 		autoApprove ? control?.enable() : control?.disable();
 	}
@@ -222,7 +217,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private updateRequisition({ updatedValues }: { updatedValues: Partial<OfferRequisition> }): void {
+	updateRequisition({ updatedValues }: { updatedValues: Partial<OfferRequisition> }): void {
 		const {
 			in_range_org_structure = false,
 			in_range_final_approvers = [],
@@ -244,19 +239,27 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private watchAutoApprovalChanges(): void {
+	watchAutoApprovalChanges(): void {
 		this.formGroup.valueChanges
-			.pipe(startWith(this.formGroup.value), pairwise(), takeUntil(this.destroy$))
+			.pipe(startWith(this.formGroup.value), pairwise(), takeUntil(this.offerRequisitionSubscription$))
 			.subscribe(
 				([
-					{ auto_approve: oldAutoApproval, number_of_days: oldNumberOfDays },
-					{ auto_approve, number_of_days },
+					{ auto_approve: oldAutoApprove, number_of_days: oldNumberOfDays },
+					{ auto_approve: currentAutoApprove, number_of_days: currentNumberOfDays },
 				]) => {
-					if (oldAutoApproval !== auto_approve || oldNumberOfDays !== number_of_days) {
-						this.updateAutoApprovalSettings({ auto_approve, number_of_days });
-						this.enableDisableNumberOfDaysInput({ autoApprove: auto_approve });
+					if (oldAutoApprove !== currentAutoApprove || oldNumberOfDays !== currentNumberOfDays) {
+						this.updateAutoApprovalSettings({
+							auto_approve: currentAutoApprove,
+							number_of_days: currentNumberOfDays,
+						});
+						this.enableDisableAutoApprovalAfterDaysInput({ autoApprove: currentAutoApprove });
 					}
 				},
 			);
+	}
+
+	ngOnDestroy(): void {
+		this.offerRequisitionSubscription$.next();
+		this.offerRequisitionSubscription$.complete();
 	}
 }
