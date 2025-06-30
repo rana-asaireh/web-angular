@@ -472,7 +472,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			days,
 			hours,
 		};
-		this.templateData.schedule_email_enabled = !!this.formGroup.get('enable_send_email')?.value;
 	}
 
 	onDateTimeClicked(): void {
