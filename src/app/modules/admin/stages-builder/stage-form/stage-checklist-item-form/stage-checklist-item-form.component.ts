@@ -400,9 +400,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			multiple: true,
 		},
-		validations: {
-			exists: true,
-		},
+
 		options: this.inchargeOptions,
 	};
 	level2Incharge: DynamicInput = {
@@ -412,9 +410,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			multiple: true,
 		},
-		validations: {
-			exists: true,
-		},
+
 		options: this.inchargeOptions,
 	};
 	approversCustomEmailCheckbox: DynamicInput = {
@@ -464,6 +460,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 	inchargeLevelsCounter = new Counter({
@@ -482,6 +479,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+		},
+	};
+	assignInchargeDuringHiringProcess: DynamicInput = {
+		key: 'assign_incharge_during_hiring_process',
+		label: 'settings.stages_builder.assign_incharge_during_hiring_process',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 
@@ -733,6 +739,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		is_sensitive_data,
 		is_multi_levels_incharge,
 		request_on_demand,
+		assign_incharge_during_hiring_process,
 		additional_inputs,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
@@ -861,6 +868,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_exportable,
 			is_sensitive_data,
 			request_on_demand,
+			assign_incharge_during_hiring_process,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -892,6 +900,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 			? this.multiInchargeAvailableInputs
 			: this.additionalInputOptions;
 		this.isFieldShown = !checked;
+	}
+
+	uncheckOtherFieldIfChecked({ checked, field }: { checked: boolean; field: string }): void {
+		if (checked) {
+			this.form?.patchValue({ [field]: false });
+		}
 	}
 
 	updateMultiInchargeVisibility(): void {
@@ -1117,11 +1131,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 		);
 	}
 	validateFormErrors(): boolean {
+		const isAssignInchargeEnabled = this.form?.value?.assign_incharge_during_hiring_process;
 		const hasUploadFile =
 			this.form?.getRawValue()[this.documentUpload.key] && this.form?.getRawValue()[this.twoWayUpload.key];
 		this.inChargeLevelsError =
-			this.selectedInputType !== REFERENCE_CHECK && !hasUploadFile && !this.isInchargeLevelsSelected();
-		this.inChargeUploadError = !this.isInChargeValid();
+			!isAssignInchargeEnabled &&
+			this.selectedInputType !== REFERENCE_CHECK &&
+			!hasUploadFile &&
+			!this.isInchargeLevelsSelected();
+		this.inChargeUploadError = !isAssignInchargeEnabled && !this.isInChargeValid();
 		const hasInChargeError = this.inChargeUploadError || this.inChargeLevelsError;
 		this.canApproveError = this.isCanApproveRequired();
 		return !hasInChargeError && !this.canApproveError;
@@ -1593,7 +1611,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				required_field: !!formValue.required_field,
 				incharge:
 					formValue.document && formValue.two_way_upload
-						? [...formValue.level1_incharge, ...formValue.level2_incharge]
+						? [...(formValue.level1_incharge || []), ...(formValue.level2_incharge || [])]
 						: undefined,
 				can_confirm: isApprover,
 				incharge_levels: incharge,
@@ -1610,6 +1628,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						: undefined,
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
+				incharge_officers: !!formValue.two_way_upload ? formValue.incharge_officers || [] : [],
 				custom_emails: this.prepareCustomEmails(),
 				allowed_first_level_approvers: this.getAllowedApproverRolesInFirstLevel(),
 				is_exportable: !!formValue.is_exportable,
@@ -1619,6 +1638,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				order: this.itemObject?.order,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				request_on_demand: !!formValue.request_on_demand,
+				assign_incharge_during_hiring_process: !!formValue.assign_incharge_during_hiring_process,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				additional_inputs:
 					!formValue?.document && this.selectedInputType === COMPOSITE
@@ -1842,15 +1862,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	isInChargeValid(): boolean {
-		if (
-			(this.form?.getRawValue()[this.documentUpload.key] && this.form?.getRawValue()[this.twoWayUpload.key]) ||
-			this.selectedInputType === REFERENCE_CHECK
-		) {
-			return (
-				this.form?.getRawValue()[this.level1Incharge.key]?.length +
-					this.form?.getRawValue()[this.level2Incharge.key]?.length >=
-				2
-			);
+		const { document, two_way_upload, level1_incharge, level2_incharge } = this.form?.getRawValue?.() ?? {};
+
+		// if we have two way upload checked, then we need it to be exactly two incharge
+		if ((document && two_way_upload) || this.selectedInputType === REFERENCE_CHECK) {
+			return !!level1_incharge?.length && !!level2_incharge?.length;
 		}
 		return true;
 	}

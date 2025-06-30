@@ -126,13 +126,35 @@
 						<label class="mt-2 font-weight-bolder text-capitalize"
 							><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
 							{{ 'settings.stages_builder.in_charge' | translate }}
-							<hyr-required-field-indicator></hyr-required-field-indicator>
+							<hyr-required-field-indicator
+								*ngIf="!this.form?.value?.assign_incharge_during_hiring_process"
+							></hyr-required-field-indicator>
 						</label>
-						<hyr-dynamic-input-painter
-							*ngIf="!index"
-							[inputData]="requestOnDemandInput"
-							[formGroup]="form"
-						></hyr-dynamic-input-painter>
+						<div
+							class="d-flex gap-2 flex-wrap align-items-center"
+							*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
+						>
+							<hyr-dynamic-input-painter
+								[inputData]="requestOnDemandInput"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									uncheckOtherFieldIfChecked({
+										checked: $event.event.control.value,
+										field: assignInchargeDuringHiringProcess.key
+									})
+								"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="assignInchargeDuringHiringProcess"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									uncheckOtherFieldIfChecked({
+										checked: $event.event.control.value,
+										field: requestOnDemandInput.key
+									})
+								"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
 					<div
 						class="d-flex flex-column gap-2 text-capitalize"
