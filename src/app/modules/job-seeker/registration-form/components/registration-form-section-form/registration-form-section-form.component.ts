@@ -455,15 +455,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		}
 
 		if (subfield.type !== INPUT_BUILDER_TYPES.DATE && this.profileData[fieldKey]?.[compositeIndex]) {
-			subfield.answer =
-				[INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(subfield.type) &&
-				subfield.multiple
-					? this.profileData[fieldKey][compositeIndex][subFieldKey].map((item: Item) => {
-							return item?._id || item;
-					  })
-					: this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
-					? this.profileData[fieldKey][compositeIndex][subFieldKey]._id
-					: this.profileData[fieldKey][compositeIndex][subFieldKey];
+			const subfieldValue = this.profileData[fieldKey][compositeIndex][subFieldKey];
+			const isDropdownType = [INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(
+				subfield.type,
+			);
+			if (isDropdownType && subfield.multiple && subfieldValue) {
+				subfield.answer = subfieldValue.map((item: Item) => {
+					return item?._id || item;
+				});
+			} else if (subfieldValue?._id) {
+				subfield.answer = subfieldValue._id;
+			} else {
+				subfield.answer = subfieldValue;
+			}
 		} else if (
 			subfield.type === INPUT_BUILDER_TYPES.DATE &&
 			!Number.isNaN(subFieldControlValue?.[subFieldKey]?.year)
