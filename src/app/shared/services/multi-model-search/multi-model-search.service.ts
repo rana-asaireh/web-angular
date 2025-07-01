@@ -26,17 +26,9 @@ export class MultiModelSearchService {
 		filterInput: DynamicInput;
 		filterName: string;
 	}): Observable<Option[]> {
-		if (!filterInput.answer?.length) {
-			return of([]);
-		}
-
 		const model = SEARCH_MODEL_MAPPING[filterName];
-		if (!model) {
-			return of([]);
-		}
-
 		const missingIds = this.findMissingIds({ filterInput });
-		if (!missingIds.length) {
+		if (!filterInput.answer?.length || !model || !missingIds.length) {
 			return of([]);
 		}
 
@@ -57,23 +49,25 @@ export class MultiModelSearchService {
 	}
 
 	private getOption({ item, model }: { item: any; model: string }): Option {
+		const itemLabel = this.getItemLabel({ item, model });
 		return {
 			_id: item._id,
-			label: this.getItemLabel({ item, model }),
-			option: this.getItemLabel({ item, model }),
+			label: itemLabel,
+			option: itemLabel,
 		};
 	}
 
 	private getItemLabel({ item, model }: { item: any; model: string }): string {
 		const { byUser, roles } = SEARCH_MODEL_MAPPING;
+		const { full_name = '', translations, name = '' } = item || {};
 		const userLanguage = this.currentUser.getCurrentLanguage().toUpperCase();
 		switch (model) {
 			case byUser:
-				return item.full_name;
+				return full_name;
 			case roles:
-				return item?.translations ? item.translations?.[userLanguage]?.name || item?.name : item?.name;
+				return translations ? translations[userLanguage]?.name || name : name;
 			default:
-				return item?.name;
+				return name;
 		}
 	}
 
