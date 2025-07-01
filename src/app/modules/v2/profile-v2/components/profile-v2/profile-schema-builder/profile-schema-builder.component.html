@@ -63,9 +63,9 @@
 											>
 												<div
 													[ngClass]="{
-														'text-wrap mb-2': shouldShowCustomFiledSection({
-															field: compositeFieldChild
-														})
+														'text-wrap mb-2':
+															schema.section !== CUSTOM_FIELDS ||
+															shouldShowCustomFiledSection({ field: compositeFieldChild })
 													}"
 													*ngFor="
 														let compositeFieldChild of field?.children;
