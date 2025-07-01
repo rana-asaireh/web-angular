@@ -91,11 +91,13 @@ export class MicrosoftSettingsComponent implements OnChanges {
 			this.formGroup.controls[this.microsoftScope.key].enable();
 			this.formGroup.controls[this.microsoftClientId.key].enable();
 			this.formGroup.controls[this.microsoftClientSecret.key].enable();
+			this.formGroup.controls[this.microsoftSendInterviewTime.key].enable();
 		} else {
 			this.formGroup.controls[this.microsoftApiLink.key]?.disable();
 			this.formGroup.controls[this.microsoftScope.key]?.disable();
 			this.formGroup.controls[this.microsoftClientId.key]?.disable();
 			this.formGroup.controls[this.microsoftClientSecret.key]?.disable();
+			this.formGroup.controls[this.microsoftSendInterviewTime.key]?.disable();
 		}
 	}
 }
