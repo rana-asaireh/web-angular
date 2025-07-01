@@ -559,6 +559,9 @@ export class SettingsFormComponent implements OnInit {
 			pattern: URL_REGEX,
 			exists: true,
 		},
+		config: {
+			removeControllerOnDestroy: true,
+		},
 	};
 	passwordLifeTime: DynamicInput = {
 		key: 'password_life_time',
