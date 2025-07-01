@@ -140,7 +140,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	}
 
 	shouldShowCustomFiledSection({ field }: { field: DynamicInput }): boolean {
-		if (field.children?.length) {
+		if (field?.children?.length) {
 			return field.children.some((child: DynamicInput) => !child?.isHiddenByCompoField);
 		} else {
 			return !field?.isHiddenByCompoField;
