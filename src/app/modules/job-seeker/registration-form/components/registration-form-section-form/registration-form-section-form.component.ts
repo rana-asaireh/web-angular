@@ -375,7 +375,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		return this.registrationFormStep?.sections
 			.map((section: RegistrationFormSection, sectionIndex: number) => {
 				fieldIndex = section.fields.findIndex((field: DynamicInput) => {
-					if (field.children?.length) {
+					if (field?.children?.length) {
 						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
 							//HYR-9931 added key because id could be changed from backend  , this one is applied STC Client.
 							return (subField._id || subField?.key) === targetInputId;
