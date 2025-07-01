@@ -12,7 +12,15 @@
 		<div class="mb-4 text-left">
 			<div class="d-flex flex-wrap row-gap-2 mx-n2 flex-grow-all-children">
 				<ng-container *ngFor="let field of schema?.fields">
-					<div class="col-12 col-lg-6 col-xl-4 px-2" *ngIf="!checkIfHiddenField(field.key)">
+					<div
+						class="col-12 col-lg-6 col-xl-4 px-2"
+						*ngIf="
+							schema.section === CUSTOM_FIELDS
+								? shouldShowCustomFiledSection({ field }) &&
+								  !checkIfHiddenField(field.key)
+								: !checkIfHiddenField(field.key)
+						"
+					>
 						<hyr-primary-card-wrapper
 							[showHeader]="schema.section === CUSTOM_FIELDS && !!field.children?.length"
 							[withPadding]="false"
@@ -54,13 +62,21 @@
 												*ngFor="let childFieldValue of fieldValue; let childIndex = index"
 											>
 												<div
-													class="text-wrap mb-2"
+													[ngClass]="{
+														'text-wrap mb-2': shouldShowCustomFiledSection({
+															field: compositeFieldChild
+														})
+													}"
 													*ngFor="
 														let compositeFieldChild of field?.children;
 														let index = index
 													"
 												>
 													<hyr-profile-schema-builder-singular
+														*ngIf="
+															schema.section !== CUSTOM_FIELDS ||
+															shouldShowCustomFiledSection({ field: compositeFieldChild })
+														"
 														[schema]="schema"
 														[schemaUtils]="schemaUtils"
 														[isComposite]="true"

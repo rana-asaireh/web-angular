@@ -262,23 +262,14 @@ export class ProfileV2Component implements OnInit {
 											},
 										);
 									}
-									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
-									let haveDependenciesChanges = false;
+
 									if (field?.children) {
 										field.children?.forEach(childField => {
-											if (childField.dependency) {
-												this.customFieldDependency({
-													childField,
-													registrationFormStep: step,
-												});
-												haveDependenciesChanges = true;
-											}
+											this.customFieldDependency({
+												childField,
+												registrationFormStep: step,
+											});
 										});
-										if (haveDependenciesChanges) {
-											field.children = field?.children?.filter(
-												({ isHiddenByCompoField }) => !isHiddenByCompoField,
-											);
-										}
 									}
 									if (!field.pre_defined) {
 										field.children?.forEach((compositeField: DynamicInput) => {
