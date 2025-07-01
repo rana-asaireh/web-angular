@@ -12,6 +12,7 @@ import * as Excel from 'exceljs';
 import { Subject, Observable } from 'rxjs';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { BulkUserPayload, ImportUserError } from '@shared/models/user.model';
+import { objectWithoutNullableData } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-import-users-modal',
 	templateUrl: './import-users-modal.component.html',
@@ -83,14 +84,17 @@ export class ImportUsersModalComponent implements OnInit {
 		});
 	}
 
-	getValue = ({ cell }: { cell: unknown }): string => {
-		return typeof cell === 'object' && cell && 'text' in cell ? (cell as any).text : (cell as string);
+	getValue = ({ cell }: { cell: unknown }): string | undefined => {
+		if (!cell) {
+			return;
+		}
+		return typeof cell === 'object' && cell && 'text' in cell ? (cell as any)?.text : (cell as string);
 	};
 
-	splitAndDeduplicateInput({ input }: { input: unknown }): string[] {
-		const raw = typeof input === 'object' && input && 'text' in input ? (input as any).text : input;
+	splitAndDeduplicateInput({ input }: { input: unknown }): string[] | undefined {
+		const raw = typeof input === 'object' && input && 'text' in input ? (input as any)?.text : input;
 		if (!raw) {
-			return [];
+			return;
 		}
 
 		return raw
@@ -142,12 +146,12 @@ export class ImportUsersModalComponent implements OnInit {
 				not_specified:
 					typeof not_specified === 'boolean'
 						? not_specified
-						: this.getValue({ cell: not_specified }).toUpperCase() === 'TRUE',
+						: this.getValue({ cell: not_specified })?.toUpperCase() === 'TRUE',
 				delegate_period_from: this.getValue({ cell: delegate_period_from }),
 				delegate_period_to: this.getValue({ cell: delegate_period_to }),
 			};
 
-			users.push(user);
+			users.push(objectWithoutNullableData(user));
 		});
 
 		return users;
