@@ -205,8 +205,13 @@ export class ProfileV2Component implements OnInit {
 			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
 				targetFieldIndex[0].field?.key
 			]?.[0]?.[childField.key]?.toString();
+
 			let affectingFieldTargetValue = '';
+
 			if (childField.pre_defined) {
+				// Handle pre-defined fields with two possible sources of value:
+				// 1. Use the value from this.profile if available (submitted in the model).
+				// 2. Otherwise, use the value from the registration form (affectingFieldTargetValueFromCustomField).
 				affectingFieldTargetValue =
 					this.profile?.[childField.key]?.toString() || affectingFieldTargetValueFromCustomField;
 			} else {
