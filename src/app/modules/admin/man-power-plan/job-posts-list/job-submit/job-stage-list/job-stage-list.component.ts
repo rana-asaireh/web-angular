@@ -97,6 +97,9 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 					};
 				}),
 			};
+			if (this.stageTemplate) {
+				this.handleStageTemplateChange();
+			}
 			if (!this.stageClone?.length) {
 				this.ref.detectChanges();
 				if (templates.docs?.length === 1) {
@@ -137,20 +140,24 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		});
 	}
 
+	filterDeletedStagesFromStageClone(): void {
+		const stageIds = new Set(this.stageList.map(({ _id }: Stage) => _id));
+		this.stageClone = this.stageClone.filter(({ _id }: Stage) => stageIds.has(_id));
+	}
+
 	initializeStageListAndStagesDropdown(isCopy: boolean): void {
+		// `this.isCopy` may differ from the `isCopy` parameter.
+		if (this.isCopy || !this.numberOfApplications) {
+			this.filterDeletedStagesFromStageClone();
+		}
 		if (!isCopy) {
-			this.stageList = this.getStagesListSorted({ stageList: this.stageList });
+			this.stageList = this.updateStageList();
 		}
 		this.stagesDropdown = {
 			...this.stagesDropdown,
 			options: this.getStagesDropdownOptions({ stageList: this.stageList }),
 		};
-		const validStageIds = new Set(this.stageList.map(stage => stage._id));
-		const selectedStages: Stage[] =
-			isCopy && this.stageClone.length
-				? this.stageClone.filter(stage => validStageIds.has(stage._id))
-				: [...this.stageList];
-
+		const selectedStages = !isCopy && !!this.stageClone.length ? this.stageClone : this.stageList;
 		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
 		}
@@ -218,7 +225,10 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	handleStageTemplateChange(): void {
-		const currentStageTemplate = this.stagesTemplate?.options?.find(({ _id }) => _id === this.stageTemplate);
+		if (!this.stagesTemplate) {
+			return;
+		}
+		const currentStageTemplate = this.stagesTemplate.options?.find(({ _id }) => _id === this.stageTemplate);
 		if (!currentStageTemplate) {
 			this.fetchStageTemplateById();
 		}
@@ -251,8 +261,14 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		}
 	}
 
-	getStagesListSorted({ stageList }: { stageList: Stage[] }): Stage[] {
-		return [...stageList].sort((stage1, stage2) => stage1.order - stage2.order);
+	updateStageList(): Stage[] {
+		const cloneIds = new Set<string>(this.stageClone.map(stage => stage._id));
+		const mergedStages = [...this.stageClone];
+
+		mergedStages.push(...this.stageList.filter(stage => !cloneIds.has(stage._id)));
+
+		mergedStages.sort((a, b) => a.order - b.order);
+		return mergedStages;
 	}
 
 	updateStageTemplate({ stageTemplateDoc }: { stageTemplateDoc: StageTemplate }): void {
@@ -274,6 +290,10 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 				disabled: fixed,
 			};
 		});
+	}
+
+	get isEditDisabled(): boolean {
+		return (!!this.numberOfApplications && !this.isCopy) || !this.canEditOnPublish;
 	}
 
 	ngOnDestroy() {
