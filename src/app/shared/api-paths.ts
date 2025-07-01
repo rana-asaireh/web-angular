@@ -799,6 +799,7 @@ export const apiPaths = {
 			get: `${environment.apiPath}/requisitions/{type}`,
 			update: `${environment.apiPath}/requisitions/{type}`,
 		},
+		multiModelSearch: `${environment.apiPath}/multi-model-search/{model}`,
 	},
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,

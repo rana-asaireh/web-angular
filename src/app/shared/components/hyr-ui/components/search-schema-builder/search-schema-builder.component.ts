@@ -19,11 +19,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { INTERVIEW_TYPES } from '@shared/constants/general';
+import { INTERVIEW_TYPES, SEARCH_MODEL_MAPPING } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
+import { MultiModelSearchService } from '@shared/services/multi-model-search/multi-model-search.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -80,6 +81,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private jobPostListService: JobPostListService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private auditLogService: AuditLogService,
+		private multiModelSearchService: MultiModelSearchService,
 	) {}
 
 	ngOnChanges(): void {
@@ -125,7 +127,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 					return;
 				} else if (filterInput.dataSource) {
-					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
+					this.loadingUnElasticData('', filterInput, filterInput?.dataSource, false, true);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
@@ -291,7 +293,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
 	}
 
-	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
+	loadingUnElasticData(
+		name = '',
+		filterInput: DynamicInput,
+		filterName: string = '',
+		loadMoreContent = false,
+		isInitialLoad = false,
+	): any {
 		const loadData = {
 			orgStructure: () => {
 				const param = { search: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
@@ -418,18 +426,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
-			// userOrganizationStructure: () => {
-			// 	return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
-			// 		(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
-			// 			return {
-			// 				_id: orgStructure._id,
-			// 				option: orgStructure.name,
-			// 				label: orgStructure.name,
-			// 			};
-			// 		})),
-			// 			(filterInput.keyReference = Math.random());
-			// 	});
-			// },
 			dictionaryCategory: () => {
 				return this.dictionaryService.getCategories().subscribe((data: DictionaryCategory[]) => {
 					filterInput.options = data.map(category => {
@@ -531,7 +527,25 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			},
 		};
 
-		return loadData[filterName]();
+		const subscription = loadData[filterName]();
+
+		if (isInitialLoad && Object.keys(SEARCH_MODEL_MAPPING).includes(filterName)) {
+			subscription?.add(() => {
+				this.handleMissingOptions({ filterInput, filterName });
+			});
+		}
+		return subscription;
+	}
+
+	private handleMissingOptions({ filterInput, filterName }: { filterInput: DynamicInput; filterName: string }): void {
+		this.multiModelSearchService
+			.fetchAndFormatOptions({ filterInput, filterName })
+			.subscribe((newOptions: Option[]) => {
+				if (newOptions.length > 0) {
+					filterInput.options = [...(filterInput.options || []), ...newOptions];
+					filterInput.keyReference = Math.random();
+				}
+			});
 	}
 
 	getPageForScroll(filterInput: DynamicInput, loadMoreContent = false): number {

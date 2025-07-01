@@ -368,3 +368,10 @@ export enum QUEUE_JOB_ACTION_TYPE {
 }
 export const DOCUMENT_FILE_TYPES = ['application/x-cfb', 'doc', 'docx'];
 export const FILE_TYPES = ['video', 'pdf', ...DOCUMENT_FILE_TYPES];
+
+export const SEARCH_MODEL_MAPPING: { [key: string]: string } = {
+	orgStructure: 'org-structures',
+	userRole: 'roles',
+	recruiterName: 'admins',
+	byUser: 'admins',
+};
