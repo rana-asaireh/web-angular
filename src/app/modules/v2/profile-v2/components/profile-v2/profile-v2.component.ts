@@ -185,11 +185,9 @@ export class ProfileV2Component implements OnInit {
 	customFieldDependency({
 		compositeField,
 		registrationFormStep,
-		customFields,
 	}: {
 		compositeField: DynamicInput;
 		registrationFormStep: RegistrationFormStep;
-		customFields: any;
 	}): void {
 		compositeField?.dependency?.forEach((dependency: Dependency) => {
 			const targetFieldIndex = this.profileService.getAffectField(
@@ -207,9 +205,9 @@ export class ProfileV2Component implements OnInit {
 				return;
 			}
 
-			const affectingFieldTargetValueFromCustomField = customFields?.[targetFieldIndex[0].field?.key]?.[0]?.[
-				compositeField.key
-			]?.toString();
+			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
+				targetFieldIndex[0].field?.key
+			]?.[0]?.[compositeField.key]?.toString();
 			let affectingFieldTargetValue = '';
 			if (compositeField.pre_defined) {
 				affectingFieldTargetValue =
@@ -270,7 +268,6 @@ export class ProfileV2Component implements OnInit {
 												this.customFieldDependency({
 													compositeField,
 													registrationFormStep: step,
-													customFields: this.profile?.custom_fields,
 												});
 												hasDependency = true;
 											}
