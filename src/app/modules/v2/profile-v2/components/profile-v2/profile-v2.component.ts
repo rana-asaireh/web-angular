@@ -185,9 +185,11 @@ export class ProfileV2Component implements OnInit {
 	customFieldDependency({
 		compositeField,
 		registrationFormStep,
+		customFields,
 	}: {
 		compositeField: DynamicInput;
-		registrationFormStep: any;
+		registrationFormStep: RegistrationFormStep;
+		customFields: any;
 	}): void {
 		compositeField?.dependency?.forEach((dependency: Dependency) => {
 			const targetFieldIndex = this.profileService.getAffectField(
@@ -205,22 +207,20 @@ export class ProfileV2Component implements OnInit {
 				return;
 			}
 
-			let value = '';
+			const affectingFieldTargetValueFromCustomField = customFields?.[targetFieldIndex[0].field?.key]?.[0]?.[
+				compositeField.key
+			]?.toString();
+			let affectingFieldTargetValue = '';
 			if (compositeField.pre_defined) {
-				value =
-					this.profile?.[compositeField.key]?.toString() ||
-					this.profile?.custom_fields?.[targetFieldIndex[0].field?.key]?.[0]?.[
-						compositeField.key
-					]?.toString();
+				affectingFieldTargetValue =
+					this.profile?.[compositeField.key]?.toString() || affectingFieldTargetValueFromCustomField;
 			} else {
-				value = this.profile?.custom_fields?.[targetFieldIndex[0].field?.key]?.[0]?.[
-					compositeField.key
-				]?.toString();
+				affectingFieldTargetValue = affectingFieldTargetValueFromCustomField;
 			}
 			if (registrationFormField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
 				let isHiddenByCompoField = false;
 				if (dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
-					const isValueIncluded = dependency.affecting_field_value.includes(value);
+					const isValueIncluded = dependency.affecting_field_value.includes(affectingFieldTargetValue);
 					if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
 						isHiddenByCompoField = !isValueIncluded;
 					} else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
@@ -270,6 +270,7 @@ export class ProfileV2Component implements OnInit {
 												this.customFieldDependency({
 													compositeField,
 													registrationFormStep: step,
+													customFields: this.profile?.custom_fields,
 												});
 												hasDependency = true;
 											}
