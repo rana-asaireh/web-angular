@@ -7,7 +7,7 @@ import { COMPOSITE } from '@shared/constants/general';
 import { Admin } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { PublicAction } from '@shared/models/public-action-modal';
 import {
@@ -183,50 +183,47 @@ export class ProfileV2Component implements OnInit {
 		});
 	}
 	customFieldDependency({
-		compositeField,
+		childField,
 		registrationFormStep,
 	}: {
-		compositeField: DynamicInput;
+		childField: DynamicInput;
 		registrationFormStep: RegistrationFormStep;
 	}): void {
-		compositeField?.dependency?.forEach((dependency: Dependency) => {
-			const targetFieldIndex = this.profileService.getAffectField(
-				dependency.affected_field,
-				registrationFormStep,
-			);
+		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
+			const targetFieldIndex = this.profileService.getAffectField(affected_field, registrationFormStep);
 			if (!targetFieldIndex) {
 				return;
 			}
-			const registrationFormField =
+			const affectedTargetField =
 				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
 					targetFieldIndex[0].fieldIndex
 				];
-			if (!registrationFormField) {
+			if (!affectedTargetField) {
 				return;
 			}
 
 			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
 				targetFieldIndex[0].field?.key
-			]?.[0]?.[compositeField.key]?.toString();
+			]?.[0]?.[childField.key]?.toString();
 			let affectingFieldTargetValue = '';
-			if (compositeField.pre_defined) {
+			if (childField.pre_defined) {
 				affectingFieldTargetValue =
-					this.profile?.[compositeField.key]?.toString() || affectingFieldTargetValueFromCustomField;
+					this.profile?.[childField.key]?.toString() || affectingFieldTargetValueFromCustomField;
 			} else {
 				affectingFieldTargetValue = affectingFieldTargetValueFromCustomField;
 			}
-			if (registrationFormField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
+			if (affectedTargetField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
 				let isHiddenByCompoField = false;
-				if (dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
-					const isValueIncluded = dependency.affecting_field_value.includes(affectingFieldTargetValue);
-					if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+				if (condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
+					const isValueIncluded = affecting_field_value.includes(affectingFieldTargetValue);
+					if (action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
 						isHiddenByCompoField = !isValueIncluded;
-					} else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
+					} else if (action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
 						isHiddenByCompoField = isValueIncluded;
 					}
 				}
-				registrationFormField.children[targetFieldIndex[0].subFieldIndex] = {
-					...registrationFormField.children[targetFieldIndex[0].subFieldIndex],
+				affectedTargetField.children[targetFieldIndex[0].subFieldIndex] = {
+					...affectedTargetField.children[targetFieldIndex[0].subFieldIndex],
 					isHiddenByCompoField,
 				};
 			}
@@ -261,20 +258,20 @@ export class ProfileV2Component implements OnInit {
 										);
 									}
 									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
-									let hasDependency = false;
+									let haveDependenciesChanges = false;
 									if (field?.children) {
-										field.children?.forEach((compositeField: DynamicInput) => {
-											if (compositeField.dependency) {
+										field.children?.forEach(childField => {
+											if (childField.dependency) {
 												this.customFieldDependency({
-													compositeField,
+													childField,
 													registrationFormStep: step,
 												});
-												hasDependency = true;
+												haveDependenciesChanges = true;
 											}
 										});
-										if (hasDependency) {
+										if (haveDependenciesChanges) {
 											field.children = field?.children?.filter(
-												(compositeField: DynamicInput) => !compositeField.isHiddenByCompoField,
+												({ isHiddenByCompoField }) => !isHiddenByCompoField,
 											);
 										}
 									}
