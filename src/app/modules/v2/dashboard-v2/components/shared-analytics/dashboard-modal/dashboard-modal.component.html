@@ -2,10 +2,10 @@
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap justify-content-between">
 			<div
-				class="d-flex flex-wrap px-0 align-items-center"
+				class="d-flex flex-wrap px-0 align-items-center flex-grow-1 mx-n1"
 				[ngClass]="inputsFilterSchema.length ? 'col-lg-10' : 'col-lg-7'"
 			>
-				<div *ngIf="isShowSearchInput" class="col-lg-6 px-0 my-2">
+				<div *ngIf="isShowSearchInput" class="col-auto flex-grow-1 px-1">
 					<hyr-dynamic-input-painter
 						*ngIf="searchInput"
 						[formGroup]="formGroup"
@@ -13,15 +13,19 @@
 						(keydown.enter)="searchClicked()"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-md-6 col-lg-3 mb-2 px-2 px-lg-1">
+				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-auto flex-grow-1 px-1">
 					<hyr-dynamic-input-painter
 						[inputData]="jobTitle"
 						[formGroup]="formGroup"
 						(dropDownSearch)="jobTitleList($event)"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngFor="let input of inputsFilterSchema" class="col-md-4 col-lg-2 mb-2 px-2 px-lg-1">
-					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
+				<div
+					*ngFor="let input of inputsFilterSchema; let last = last"
+					class="col-auto px-1"
+					[ngClass]="{ 'flex-grow-1': !last }"
+				>
+					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
 				</div>
 				<div class="d-flex px-md-2">
 					<hyr-button
