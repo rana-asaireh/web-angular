@@ -224,6 +224,8 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			above_range_org_structure = false,
 			above_range_final_approvers = [],
 			approvers_first = true,
+			auto_approve,
+			number_of_days,
 		} = this.currentRequisition || {};
 
 		const request: OfferRequisition = {
@@ -232,6 +234,8 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			above_range_org_structure,
 			above_range_final_approvers,
 			approvers_first,
+			auto_approve,
+			number_of_days,
 			...updatedValues,
 		};
 		this.offerService.update(request).subscribe(() => {
