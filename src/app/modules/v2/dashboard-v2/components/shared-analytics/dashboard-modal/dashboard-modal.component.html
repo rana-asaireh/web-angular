@@ -2,7 +2,7 @@
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap justify-content-between">
 			<div
-				class="d-flex flex-wrap px-0 align-items-center"
+				class="d-flex flex-wrap px-0 gap-1 align-items-center"
 				[ngClass]="inputsFilterSchema.length ? 'col-lg-10' : 'col-lg-7'"
 			>
 				<div *ngIf="isShowSearchInput" class="col-lg-6 px-0 my-2">
@@ -21,8 +21,11 @@
 					></hyr-dynamic-input-painter>
 				</div>
 				<div
-					*ngFor="let input of inputsFilterSchema"
-					class="rectangle-offer-date col-md-4 col-lg-2 mb-2 px-2 px-lg-1"
+					*ngFor="let input of inputsFilterSchema; let last = last"
+					class="mb-2 px-2 px-lg-0"
+					[ngClass]="{
+						'col-lg-3 col-md-4': !last
+					}"
 				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
 				</div>
