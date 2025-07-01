@@ -71,6 +71,7 @@ export class DashboardModalComponent implements OnInit {
 			title: this.title,
 			isCloseButtonShown: false,
 			isSubmitButtonShown: false,
+			scrollable: false,
 		};
 		this.searchInput = {
 			key: this.searchKey,
