@@ -116,18 +116,18 @@ export class ImportUsersModalComponent implements OnInit {
 			// Destructure row values, skipping the first element (ExcelJS rows are 1-indexed, so values[0] is undefined)
 			const [
 				,
-				first_name,
-				last_name,
-				email,
-				mobile_number,
-				job_title,
-				roles,
-				admin_org_structures,
-				delegate_to,
-				delegate_roles,
-				not_specified,
-				delegate_period_from,
-				delegate_period_to,
+				first_name = '',
+				last_name = '',
+				email = '',
+				mobile_number = '',
+				job_title = '',
+				roles = '',
+				admin_org_structures = '',
+				delegate_to = '',
+				delegate_roles = '',
+				not_specified = '',
+				delegate_period_from = '',
+				delegate_period_to = '',
 			] = values;
 
 			const user: BulkUserPayload = {
