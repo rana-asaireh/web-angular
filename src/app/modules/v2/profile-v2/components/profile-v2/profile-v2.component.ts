@@ -7,7 +7,7 @@ import { COMPOSITE } from '@shared/constants/general';
 import { Admin } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { PublicAction } from '@shared/models/public-action-modal';
 import {
@@ -34,6 +34,7 @@ import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.serv
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
+import { INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -181,6 +182,58 @@ export class ProfileV2Component implements OnInit {
 				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
 		});
 	}
+	customFieldDependency({
+		compositeField,
+		registrationFormStep,
+	}: {
+		compositeField: DynamicInput;
+		registrationFormStep: any;
+	}): void {
+		compositeField?.dependency?.forEach((dependency: Dependency) => {
+			const targetFieldIndex = this.profileService.getAffectField(
+				dependency.affected_field,
+				registrationFormStep,
+			);
+			if (!targetFieldIndex) {
+				return;
+			}
+			const registrationFormField =
+				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
+					targetFieldIndex[0].fieldIndex
+				];
+			if (!registrationFormField) {
+				return;
+			}
+
+			let value = '';
+			if (compositeField.pre_defined) {
+				value =
+					this.profile?.[compositeField.key]?.toString() ||
+					this.profile?.custom_fields?.[targetFieldIndex[0].field?.key]?.[0]?.[
+						compositeField.key
+					]?.toString();
+			} else {
+				value = this.profile?.custom_fields?.[targetFieldIndex[0].field?.key]?.[0]?.[
+					compositeField.key
+				]?.toString();
+			}
+			if (registrationFormField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
+				let isHiddenByCompoField = false;
+				if (dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
+					const isValueIncluded = dependency.affecting_field_value.includes(value);
+					if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+						isHiddenByCompoField = !isValueIncluded;
+					} else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
+						isHiddenByCompoField = isValueIncluded;
+					}
+				}
+				registrationFormField.children[targetFieldIndex[0].subFieldIndex] = {
+					...registrationFormField.children[targetFieldIndex[0].subFieldIndex],
+					isHiddenByCompoField,
+				};
+			}
+		});
+	}
 
 	getRegistrationFormDetails(id: string): void {
 		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
@@ -210,6 +263,23 @@ export class ProfileV2Component implements OnInit {
 										);
 									}
 									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
+									let hasDependency = false;
+									if (field?.children) {
+										field.children?.forEach((compositeField: DynamicInput) => {
+											if (compositeField.dependency) {
+												this.customFieldDependency({
+													compositeField,
+													registrationFormStep: step,
+												});
+												hasDependency = true;
+											}
+										});
+										if (hasDependency) {
+											field.children = field?.children?.filter(
+												(compositeField: DynamicInput) => !compositeField.isHiddenByCompoField,
+											);
+										}
+									}
 									if (!field.pre_defined) {
 										field.children?.forEach((compositeField: DynamicInput) => {
 											const profileValue = this.profile[compositeField.key];
