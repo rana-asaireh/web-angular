@@ -8,11 +8,9 @@
 		></hyr-profile-image>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize text-left pt-2 pt-sm-0">
-		<span class="fs-13 text-capitalize mb-1" *ngIf="applicant.job_seeker_sequential_id || applicant?.sequential_id">
+		<span class="fs-13 text-capitalize mb-1" *ngIf="applicant.jssi || applicant?.sequential_id">
 			{{ 'talent_acquisition.ref_id' | translate }}:
-			<span class="text-primary" *ngIf="applicant.job_seeker_sequential_id">{{
-				applicant.job_seeker_sequential_id
-			}}</span>
+			<span class="text-primary" *ngIf="applicant.jssi">{{ applicant.jssi }}</span>
 			<span *ngIf="applicant?.sequential_id" class="text-primary">{{ applicant?.sequential_id }}</span>
 		</span>
 		<span *ngIf="applicant?.application_reference_id" class="fs-13 text-capitalize mb-1">

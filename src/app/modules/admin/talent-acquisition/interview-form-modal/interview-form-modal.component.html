@@ -18,6 +18,7 @@
 				[jobPost]="application.job_post"
 				[fullWidth]="true"
 				[interviewAdditionalInputs]="interviewAdditionalInputs"
+				[(selectedInterviewersObject)]="selectedInterviewersObject"
 				(viewInterviewersCalendarClicked)="interviewService.openCalenderModal({ interviewers: $event })"
 				(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 			>

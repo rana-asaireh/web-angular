@@ -15,7 +15,7 @@ import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { apiPaths } from '@shared/api-paths';
 
@@ -72,7 +72,7 @@ export class JobTemplatesListComponent implements OnInit {
 			key: 'bulCvs',
 			label: 'settings.job_templates.import_job_templates',
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				tooltip: 'man_power_plan.import_jobs_template',
 				hideTopLabel: true,

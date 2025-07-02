@@ -6,7 +6,7 @@ import * as ace from 'ace-builds';
 import { Ace } from 'ace-builds';
 import Editor = Ace.Editor;
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment.prod';
 import { DynamicPage } from '@shared/models/landing-page.model';
@@ -58,7 +58,7 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 			key: 'bulkTranslations',
 			label: 'technical_settings.import_translation_file',
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				asButton: true,

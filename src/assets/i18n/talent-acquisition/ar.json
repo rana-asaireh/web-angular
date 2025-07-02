@@ -867,6 +867,8 @@
         "interview_index":"المقابلة #{{interviewIndex}}",
         "interviewer":"المحاور",
         "recommendation":"التوصية",
-        "general_comments":"تعليقات عامة"
+        "general_comments":"تعليقات عامة",
+        "import_users":"استيراد المستخدمين",
+        "download_user_template": "تحميل نموذج المستخدمين"
     }
 }
