@@ -222,7 +222,24 @@
         "delegate_period":"Delegate Period",
         "delegate":"Delegate",
         "not_specified":"Not Specified",
-        "edit_user_delegation":"Edit User Delegation"
+        "edit_user_delegation":"Edit User Delegation",
+        "access_requests": {
+            "access_requests": "Access Requests",
+            "accept": "Accept",
+            "reject": "Reject",
+            "reason": "Reason",
+            "roles": "Roles",
+            "update_success": "Request status has been updated successfully!",
+            "pending": "Pending",
+            "rejected": "Rejected",
+            "accepted": "Accepted",
+            "accept_admin_access_request": "Accept Admin Access Request",
+            "reject_admin_access_request": "Reject Admin Access Request",
+            "admin_access_request_accepted_confirm_msg": "Are you sure you want to accept this admin request?",
+            "admin_access_request_rejected_confirm_msg": "Are you sure you want to reject this admin request?",
+            "admin_access_request_accepted": "Admin access request accepted successfully!",
+            "admin_access_request_rejected": "Admin access request rejected successfully!"
+        }
     },
     "dropdown_values": {
         "coordinator_name" :"Coordinator’s Name",
@@ -651,6 +668,7 @@
         "jobPost_approve": "Job Post - Approve",
         "jobPost_re-open":"Job Post - Re-Open",
         "jobPost_copy":"Job Post - Copy",
+        "jobPost_update_checklist_approvers":"Job Post - Update Approvers on Onboarding Stage",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
@@ -970,7 +988,10 @@
         "company_delete": "Company - Delete",
         "jobVacancyRequisitions": "Job Vacancy Requisition",
         "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update",
-        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate"
+        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate",
+        "adminAccessRequest": "Admin Access Request",
+        "adminAccessRequest_update_status": "Admin Access Request - Update Status",
+        "adminAccessRequest_list": "Admin Access Request - List"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1474,9 +1495,10 @@
         "submit": "Submit"
     },
     "stages_builder": {
-            "multi_levels_incharge" :"Multi Levels In Charge",
-            "static_incharge" :"Static In Charge",
-            "number_of_incharge" :"Number of In charge",
+        "add_e_signature": "Add E-Signature",
+        "multi_levels_incharge" :"Multi Levels In Charge",
+        "static_incharge" :"Static In Charge",
+        "number_of_incharge" :"Number of In charge",
         "labels_must_be_unique" : "Labels must be unique",
         "weighted_form_warning_message" : "The highest weight inside the configuration exceeds the weight limit.",
         "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
@@ -1583,6 +1605,8 @@
         "category_deleted_successfully": "Category deleted successfully",
         "category_item_deleted_successfully": "Category item deleted successfully",
         "in_charge_required": "In charge required",
+        "all_approvers_must_be_selected": "All approvers must be selected",
+        "all_in_charges_must_be_selected": "All in-charges must be selected",
         "can_confirmed_required_v1": "Can approve required",
         "update": "Update",
         "is_two_way_upload": "Is two way upload",
@@ -1649,9 +1673,9 @@
          "field": "Field",
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully",
-         "request_on_demand": "Request on Demand",
-         "auto_calculated": "Auto Calculated",
-         "configuration": "Configuration",
+        "request_on_demand": "Request on Demand",
+        "auto_calculated": "Auto Calculated",
+        "configuration": "Configuration",
          "editable": "Editable",
          "references_will_be_included_automatically": "References will be included automatically",
          "selecting_joining_date":"Selecting A Joining Date",

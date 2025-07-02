@@ -25,6 +25,28 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
+		key: 'referred_candidates',
+		label: 'Referred Candidates',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'referred_by',
+				label: 'referred_by',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['show_referred_candidates_from_candidate_side'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+		] as DynamicInput[],
+	},
+	{
 		key: 'location',
 		label: 'Location',
 		filter_inputs: [

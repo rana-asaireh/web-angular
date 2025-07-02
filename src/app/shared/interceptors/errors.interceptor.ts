@@ -70,6 +70,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				if (!navigator.onLine) {
+					const offlineMessage = this.translateService?.instant('others.offline_error');
+					this.toastService.showToastMessage({ message: offlineMessage, isWarning: true });
+					throw new Error(error.message);
+				}
 				const isHandleShowingMultipleErrorMessages = [
 					'expired_system',
 					'session_interrupted',

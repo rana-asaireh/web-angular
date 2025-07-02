@@ -102,6 +102,7 @@
         "go_to_homepage": "Go To Homepage",
         "no_results": "No Results",
         "api_error": "API error occurred",
+        "offline_error": "You're offline. Please check your internet connection.",
         "profile": "Profile",
         "sign_out": "Sign Out",
         "settings": "Settings",

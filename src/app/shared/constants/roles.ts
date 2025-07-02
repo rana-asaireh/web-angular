@@ -148,6 +148,7 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
 	JOB_POST_TAB_VIEW: 'jobPost_tab_view',
 	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE: 'jobPost_update_checklist_approvers',
 	JOB_POST_DETAILS: 'jobPost_details',
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
@@ -373,6 +374,8 @@ export const ADMIN_ROLES = {
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
+	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 };
 
 export const FIXED_ROLES = {

@@ -44,17 +44,17 @@ export class AgencyEmployeesComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				query: queryParams?.term || '',
 			};
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadEmployees();
+			const page = +(params.get('page') || '1');
+			this.loadEmployees(page);
 		});
 	}
 
-	loadEmployees(): void {
+	loadEmployees(page: number): void {
 		this.searchQuery.parent = this.agencyId;
-		this.searchQuery.page = this.paginationService.pagination.page;
+		this.searchQuery.page = page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
-			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -72,7 +72,7 @@ export class AgencyEmployeesComponent implements OnInit {
 		ref.result
 			.then((result: boolean) => {
 				if (result) {
-					this.loadEmployees();
+					this.loadEmployees(this.paginationService.pagination.page);
 				}
 			})
 			.catch(() => {});
@@ -103,7 +103,7 @@ export class AgencyEmployeesComponent implements OnInit {
 								classname: 'bg-success text-light',
 							},
 						);
-						this.loadEmployees();
+						this.loadEmployees(this.paginationService.pagination.page);
 					});
 				}
 			})

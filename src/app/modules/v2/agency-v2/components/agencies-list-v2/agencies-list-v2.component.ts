@@ -57,9 +57,9 @@ export class AgenciesListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedFilter = params.get('filter') || FilterStatusOptions.ACTIVE;
-			this.paginationService.pagination.page = +(params.get('page') || '1');
+			const page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
-			this.getAgenciesList();
+			this.getAgenciesList(page);
 		});
 		this.initRoles();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -78,7 +78,7 @@ export class AgenciesListV2Component implements OnInit {
 		}
 	}
 
-	getAgenciesList(page: number = 1, filters: any = ''): void {
+	getAgenciesList(page: number, filters: any = ''): void {
 		this.agencyService
 			.searchAgencies({
 				page,
@@ -93,7 +93,7 @@ export class AgenciesListV2Component implements OnInit {
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.searchLoading = false;
 				this.paginationService.setPagination(
-					this.paginationService.pagination?.page,
+					page,
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
@@ -112,7 +112,7 @@ export class AgenciesListV2Component implements OnInit {
 		this.addAgencyModalReference.result.then(
 			() => {
 				// reload agencies after create/update
-				this.getAgenciesList();
+				this.getAgenciesList(this.paginationService.pagination.page);
 			},
 			() => {},
 		);
@@ -144,7 +144,7 @@ export class AgenciesListV2Component implements OnInit {
 								classname: 'bg-success text-light',
 							},
 						);
-						this.getAgenciesList();
+						this.getAgenciesList(this.paginationService.pagination.page);
 					});
 				}
 			})

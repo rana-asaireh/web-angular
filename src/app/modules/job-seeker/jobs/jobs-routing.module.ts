@@ -6,6 +6,8 @@ import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.componen
 import { IsSuggestionJobEnabledGuard } from '../guards/is-suggestion-job-enabled.guard';
 import { MyJobsGuard } from '../guards/my-jobs.guard';
 import { IsProfileCompletedGuard } from '../guards/is-profile-completed.guard';
+import { ReferredCandidatesComponent } from './referred-candidates/referred-candidates.component';
+import { ReferredCandidatesGuard } from '../guards/referred-candidates.guard';
 import { CandidateJobsAccessGuard } from '@modules/job-seeker/guards/is-jobs-from-candidate-enabled.guard';
 
 const routes: Routes = [
@@ -19,6 +21,11 @@ const routes: Routes = [
 		path: 'suggested-jobs',
 		component: SuggestedJobsComponent,
 		canActivate: [IsProfileCompletedGuard, IsSuggestionJobEnabledGuard],
+	},
+	{
+		path: 'referred-candidates',
+		component: ReferredCandidatesComponent,
+		canActivate: [IsProfileCompletedGuard, ReferredCandidatesGuard],
 	},
 ];
 

@@ -770,15 +770,15 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	openAddNewCheckListItem(category: any): void {
+	openAddNewCheckListItem({ category }: { category: ActionCategory }): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
 			centered: true,
 		});
 		modalReference.componentInstance.category = category;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
-		modalReference.result.then(
-			checkListItem => {
+		modalReference.componentInstance.formSubmitted.subscribe(
+			({ checkListItem }: { checkListItem: CheckListItem }) => {
 				checkListItem.order = category.check_list?.length || 0;
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
@@ -795,12 +795,14 @@ export class StageFormComponent implements OnInit {
 									classname: 'bg-success text-light',
 								},
 							);
+							this.modalService.dismissAll();
 						});
 				} else {
 					checkListItem._id = Date.now().toString(36);
 					category.check_list
 						? category.check_list.push(checkListItem)
 						: (category.check_list = [checkListItem]);
+					this.modalService.dismissAll();
 				}
 			},
 			() => {},
@@ -831,15 +833,15 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.itemObject = objectDeepCopy(checkListToEdit);
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
-		modalReference.result.then(
-			item => {
+		modalReference.componentInstance.formSubmitted.subscribe(
+			({ checkListItem }: { checkListItem: CheckListItem }) => {
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.updateStageCategoryItem(
 							this.stageDetails._id,
 							category._id,
-							item._id,
-							this.getCheckListItemPayload(item),
+							checkListItem._id,
+							this.getCheckListItemPayload(checkListItem),
 						)
 						.subscribe(() => {
 							this.loadCategories();
@@ -849,9 +851,11 @@ export class StageFormComponent implements OnInit {
 									classname: 'bg-success text-light',
 								},
 							);
+							this.modalService.dismissAll();
 						});
 				} else {
-					category.check_list?.splice(index, 1, item);
+					category.check_list?.splice(index, 1, checkListItem);
+					this.modalService.dismissAll();
 				}
 			},
 			() => {},
