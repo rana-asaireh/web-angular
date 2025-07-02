@@ -31,7 +31,6 @@ export class LogoComponent implements OnInit {
 
 	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
-			event.preventDefault();
 			const { logo_redirect_url } = this.websiteSettingService.getWebsiteSettings();
 			if (logo_redirect_url) {
 				let logoRedirectiUrl = logo_redirect_url;
