@@ -157,6 +157,13 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		autoApprove ? control?.enable() : control?.disable();
 	}
 
+	get autoApprovalData(): { auto_approve: boolean; number_of_days: number } {
+		const { auto_approve, number_of_days } = this.formGroup.getRawValue();
+		return {
+			auto_approve: !!auto_approve,
+			number_of_days: number_of_days || 0,
+		};
+	}
 	orgStructureModal({ inRange }: { inRange: boolean }): void {
 		if (!this.modalService.hasOpenModals()) {
 			const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
@@ -185,6 +192,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 							queryParams: {
 								approvers_first: approversFirst,
 								in_range: inRange,
+								...this.autoApprovalData,
 							},
 						});
 					}
@@ -201,7 +209,11 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 
 	viewFixed({ inRange }: { inRange: boolean }): void {
 		this.router.navigate([`/admin/offer-settings/offer-requisition/fixed`], {
-			queryParams: { approvers_first: this.formGroup.controls.approvers_first.value, in_range: inRange },
+			queryParams: {
+				approvers_first: this.formGroup.controls.approvers_first.value,
+				in_range: inRange,
+				...this.autoApprovalData,
+			},
 		});
 	}
 
