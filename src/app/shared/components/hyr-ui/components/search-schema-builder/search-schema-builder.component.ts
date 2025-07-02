@@ -391,7 +391,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			userRole: () => {
-				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const param = {
+					...filterInput.schemaConfig?.params,
+					name,
+					page: this.getPageForScroll(filterInput, loadMoreContent),
+				};
 
 				return this.rolesService.get(param).subscribe(data => {
 					const filterOptions = filterInput.options;

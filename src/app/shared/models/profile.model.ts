@@ -149,7 +149,7 @@ export interface Profile {
 	highest_education: HighestEducation;
 	profile_picture: string;
 	profile_video: string;
-	job_seeker_sequential_id: number;
+	jssi: number;
 	summary: string;
 	ratings: Rating[];
 	total_rating?: number;
