@@ -221,9 +221,7 @@
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>
-				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING" class="text-warning font-weight-bold">{{
-					'talent_acquisition.pending' | translate
-				}}</span>
+				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
 				<span
 					class="fs-12 font-italic text-color text-break"
 					*ngIf="!item.request_on_demand || itemValue?.checklist?.on_demand?.shared"
