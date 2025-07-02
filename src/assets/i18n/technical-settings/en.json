@@ -67,6 +67,8 @@
         "show_nomination": "Show the nominee section in job post",
         "show_full_job_details": "Hiring manager - show full Job Details View",
         "password_life_time": "Password Life Time",
+        "enable_logo_redirect": "Logo Redirect URL",
+        "redirect_url": "Redirect Url",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions": "Limited Sessions",
         "session_excepted_users": "Session excepted users",
