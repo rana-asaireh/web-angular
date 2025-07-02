@@ -456,16 +456,14 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	saveAutomatedEmailValues(): void {
-		const when = this.formGroup.get('emailTiming')?.value || '';
-		const reference_point = this.formGroup.get('referencePoint')?.value || '';
 		const scheduleLabel = this.emailScheduleLabel || '';
 		const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
 		const days = Number(daysRaw);
 		const hours = Number(hoursRaw);
 
 		this.templateData.schedule_email_config = {
-			when,
-			reference_point,
+			when: this.formGroup.get('emailTiming')?.value || '',
+			reference_point: this.formGroup.get('referencePoint')?.value || '',
 			days,
 			hours,
 		};

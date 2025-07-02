@@ -252,6 +252,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				...(inputDefinition?.config || {}),
 				hideTopLabel: false,
 				markForCheck: true,
+				enum: true,
 			},
 			validations: {
 				...inputDefinition?.validations,
@@ -1141,11 +1142,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			reference_check: referrersFormArray || [],
 		};
 		// multiple or single choice and comment exists send comment
-		if (
-			updateChecklistItemPayload.input_definition &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
-		) {
+		const typeInputDefinition = this.item.input_definition?.type || '';
+		const allowTypesToAddComment = [
+			INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+			INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		].includes(typeInputDefinition);
+		if (updateChecklistItemPayload.input_definition && allowTypesToAddComment) {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
