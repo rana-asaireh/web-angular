@@ -460,7 +460,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				subfield.type,
 			);
 			if (isDropdownType && subfield.multiple && subfieldValue) {
-				subfield.answer = subfieldValue.map((item: Item) => {
+				subfield.answer = subfieldValue?.map((item: Item) => {
 					return item?._id || item;
 				});
 			} else if (subfieldValue?._id) {

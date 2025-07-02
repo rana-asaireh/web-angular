@@ -35,6 +35,7 @@ import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 import { INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
+import { objectDeepCopy } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -250,6 +251,12 @@ export class ProfileV2Component implements OnInit {
 									this.allFieldsArray.push(field);
 								} else {
 									field.children.forEach(childField => {
+										if (field?.type === COMPOSITE && childField?.pre_defined) {
+											childField = {
+												...childField,
+												[childField.key]: this.profile[childField.key],
+											};
+										}
 										this.allFieldsArray.push({ ...childField, sectionKey: field.key });
 									});
 								}
@@ -420,6 +427,7 @@ export class ProfileV2Component implements OnInit {
 		};
 		this.editModal.componentInstance.websiteSettings = this.websiteSettings;
 		this.editModal.componentInstance.schemaUtils = this.schemaUtils.apiCalls;
+		this.editModal.componentInstance.allFieldsInCustomSection = objectDeepCopy(this.allFieldsArray);
 		this.editModal.componentInstance.isLoading = this.isLoading;
 		this.editModal.componentInstance.submitButtonClicked.subscribe(
 			(result: {
