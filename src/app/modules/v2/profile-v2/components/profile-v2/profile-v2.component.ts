@@ -326,7 +326,6 @@ export class ProfileV2Component implements OnInit {
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
 			});
-			console.log('Profile schema', this.schema);
 		});
 	}
 
