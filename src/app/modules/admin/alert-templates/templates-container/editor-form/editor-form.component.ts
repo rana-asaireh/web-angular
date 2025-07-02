@@ -264,7 +264,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			delay_enabled_toggle: delayEnabledToggleControl,
 			enable_send_email: enableSendEmailControl,
 			emailTiming: emailTimingControl,
-
 			dateTime,
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
@@ -425,6 +424,12 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 	cloneTemplateData(): void {
 		this.templateDataClone = cloneTemplateDataObject(this.templateData);
+	}
+	changeEmailTiming(): void {
+		this.templateData.schedule_email_config = {
+			...this.templateData.schedule_email_config,
+			when: this.formGroup.get(this.emailTiming.key)?.value || '',
+		};
 	}
 
 	saveFormDataToTemplateData(): void {
