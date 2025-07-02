@@ -17,7 +17,6 @@ export class LogoComponent implements OnInit {
 	@Input() offline = false;
 	failedToLoadImage = false;
 	logoFullPath: any = undefined;
-	language = '';
 
 	constructor(
 		private themeService: ThemeService,
@@ -33,8 +32,8 @@ export class LogoComponent implements OnInit {
 	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
 			const { logo_redirect_url } = this.websiteSettingService.getWebsiteSettings();
-			this.language = this.currentUserService.getCurrentLanguage();
-			const logoRedirectUrl = logo_redirect_url?.replace('${Language}', this.language);
+			const language = this.currentUserService.getCurrentLanguage();
+			const logoRedirectUrl = logo_redirect_url?.replace('${Language}', language);
 			logo_redirect_url ? window.open(logoRedirectUrl, '_blank') : this.router.navigate(['/']);
 		} else {
 			event.preventDefault();
