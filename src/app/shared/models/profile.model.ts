@@ -103,6 +103,11 @@ export interface ProfileCertificate {
 	institute_name: string;
 	certificate: string;
 }
+type DraftRegistrationProfile = Omit<Profile, 'draft_registration'>;
+export interface DraftRegistrationStep {
+	step_index: number;
+	draft: DraftRegistrationProfile;
+}
 
 export interface Profile {
 	sequential_id: number;
@@ -111,6 +116,7 @@ export interface Profile {
 	deleted: boolean;
 	type: string;
 	_id: string;
+	draft_registration: DraftRegistrationStep[];
 	first_name: string;
 	last_name: string;
 	full_name: string;
