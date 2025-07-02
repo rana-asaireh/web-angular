@@ -230,6 +230,7 @@ export class GeneralInfoModalComponent implements OnInit {
 						'user',
 						JSON.stringify({
 							token: userData.token,
+							refresh_token: userData.refresh_token,
 							user: {
 								...userData.user,
 								full_name: updatedData.full_name,
