@@ -333,7 +333,9 @@ export class DashboardV2Service {
 	exportToExcel(data: { path: string; params: { [key: string]: string | number } }): Observable<any> {
 		return this.http.get<any>(`${data.path}`, { params: data.params });
 	}
-
+	fetchMultiEmployerCompany({ filterParams, wantedKey }: { filterParams: any; wantedKey: string }) {
+		this.templateApi(apiPaths.multiEmployer.company.getAll, filterParams, wantedKey);
+	}
 	prepareApi = {
 		call: ({
 			filterParams,
@@ -370,6 +372,7 @@ export class DashboardV2Service {
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS] ||
 				userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LAST_STAGE_STATUS];
 
+			const isSiteMangerSystem = this.currentUserService.isSiteMangerSystem();
 			if (canShowJobPostData) {
 				this.templateApi(apiPaths.dashboard.getJobPostData, {
 					...filterParams,
@@ -401,6 +404,9 @@ export class DashboardV2Service {
 					{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
 					'current_hiring_status',
 				);
+				if (isSiteMangerSystem) {
+					this.fetchMultiEmployerCompany({ filterParams, wantedKey: 'hiring_status_employer' });
+				}
 			}
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL]) {
@@ -433,6 +439,9 @@ export class DashboardV2Service {
 					{ ...filterParams, ...sectionsParams.lastStageStatusParams },
 					'last_stage_status',
 				);
+				if (isSiteMangerSystem) {
+					this.fetchMultiEmployerCompany({ filterParams, wantedKey: 'last_stage_status_employer' });
+				}
 			}
 
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
