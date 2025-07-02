@@ -8,7 +8,8 @@
 	>
 		<span class="d-flex w-100 text-center text-color fs-20">
 			{{
-				(referenceCheckEasyApprovalDetails?.status === REFERENCE_CHECK_STATUS.ACTIVE
+				(referenceCheckEasyApprovalDetails?.status === REFERENCE_CHECK_STATUS.ACTIVE &&
+				referenceCheckEasyApprovalDetails?.reference_feedback
 					? 'talent_acquisition.your_feedback_already_submitted'
 					: 'talent_acquisition.you_cant_submit_feedback_now'
 				) | translate
@@ -28,8 +29,13 @@
 			(clicked)="navigateToLandingPage()"
 		></hyr-button>
 	</div>
-	<ng-container *ngIf="referenceCheckEasyApprovalDetails?.status === REFERENCE_CHECK_STATUS.ACTIVE">
-		<hyr-primary-card-wrapper [showHeader]="false" *ngIf="!referenceCheckEasyApprovalDetails?.reference_feedback">
+	<ng-container
+		*ngIf="
+			referenceCheckEasyApprovalDetails?.status === REFERENCE_CHECK_STATUS.ACTIVE &&
+			!referenceCheckEasyApprovalDetails?.reference_feedback
+		"
+	>
+		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
 				<h6 class="font-weight-bold mb-3">
 					{{
@@ -42,15 +48,35 @@
 					}}
 				</h6>
 				<p class="fs-14 text-color">
-					{{ 'talent_acquisition.please_provide_your_feedback_below' | translate }}
+					{{ 'talent_acquisition.please_fill_out_the_following_form' | translate }}
 				</p>
+				<div class="row pb-3">
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[inputData]="companyName"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[inputData]="jobTitle"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[inputData]="mobileNumber"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
 				<hyr-dynamic-input-painter
 					[inputData]="referrerFeedback"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</ng-template>
 		</hyr-primary-card-wrapper>
-		<div class="d-flex justify-content-end mt-4" *ngIf="!referenceCheckEasyApprovalDetails?.reference_feedback">
+		<div class="d-flex justify-content-end mt-4">
 			<hyr-button
 				label="others.submit"
 				size="btn-lg"

@@ -667,6 +667,7 @@ export class InterviewService {
 		const modalReference = this.modalService.open(AcceptProfileModalComponent);
 		const componentInstance = modalReference.componentInstance;
 		componentInstance.fromCandidateSite = true;
+		componentInstance.enableCandidateSuggestedInterviewDates = this.websiteSettings?.enable_candidate_suggested_interview_dates;
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.shouldAddDefaultDate = false;
 		componentInstance.shouldShowDeleteForSuggestedDate = true;

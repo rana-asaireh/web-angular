@@ -61,6 +61,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	canCandidateSuggestInterviewDateOnReject = false;
 	jobPostTitle = '';
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	hasChecklistItems = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -303,5 +304,9 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				},
 			},
 		];
+	}
+
+	onChecklistLoaded({ hasItems }: { hasItems: boolean }): void {
+		this.hasChecklistItems = hasItems;
 	}
 }

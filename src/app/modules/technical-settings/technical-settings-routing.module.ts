@@ -11,12 +11,14 @@ import { FilterCustomizationWrapperComponent } from './filter-customization/filt
 import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
 import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 import { TechnicalSupportSettingsComponent } from './technical-support-settings/technical-support-settings.component';
+import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
 	{ path: 'landing', component: DynamicPagesSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
 	{ path: 'technical-support', component: TechnicalSupportSettingsComponent },
+	{ path: 'currency-rates', component: CurrencyExchangeRateComponent },
 	{ path: 'login-providers', component: LoginProvidersComponent },
 	{
 		path: 'form-builder',

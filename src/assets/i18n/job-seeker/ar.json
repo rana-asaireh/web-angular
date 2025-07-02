@@ -278,12 +278,14 @@
         "shared_at": "تمت المشاركة",
         "no_shared_offers": "لم يتم مشاركةأي عروض عمل معك حتى الآن",
         "no_shared_offers_new": "لم يتم مشاركة أي عروض عمل معك حتى الآن",
+        "no_shared_items": "لم يتم مشاركة أي عناصر معك بعد",
         "history": "تاريخ",
         "you_have_no_scheduled_interviews_yet": "ليس لديك مقابلات مجدولة حتى الآن",
         "skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
         "empty_section": "غير متاح",
         "job": "الوظيفة",
         "suggested_jobs": "الوظائف المقترحة",
+        "referred_candidates": "المرشحين الموصى بهم",
         "job_title": "المسمى الوظيفي",
         "driving_license.false": "لا",
         "driving_license.true": "نعم",
@@ -367,6 +369,12 @@
         "parsing_process_message_v1":"نحن نقوم بمعالجة بياناتك، قد يستغرق ذلك بضع لحظات.",
         "upload_cv_for_parsing":"تحميل السيرة الذاتية للتحليل",
         "cancel_cv_parsing":"إلغاء تحليل السيرة الذاتية",
-        "cancel_cv_parsing_message":"هل أنت متأكد من أنك تريد إلغاء عملية تحليل السيرة الذاتية؟"
+        "cancel_cv_parsing_message":"هل أنت متأكد من أنك تريد إلغاء عملية تحليل السيرة الذاتية؟",
+        "refer_candidate": "التوصية بمرشح",
+        "phone": "رقم الهاتف",
+        "upload_now": "تحميل الآن",
+        "candidate_referred_successfully": "تم توصية المرشح بنجاح",
+        "error_referring_candidate": "خطأ في توصية المرشح",
+        "last_update": "آخر تحديث"
     }
 }

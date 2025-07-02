@@ -1066,6 +1066,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.uploadFromHiringManager.key,
 		];
 		this.inchargeLevels.controls.forEach(formGroup => {
+			formGroup?.get(this.inchargeOfficers.key)?.clearValidators();
 			checkboxesKeys.forEach(key => {
 				formGroup?.get(key)?.setValue(false);
 			});
@@ -1539,6 +1540,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
+				allowed_first_level_approvers: this.getAllowedApproverRolesInFirstLevel(),
 				is_exportable: !!formValue.is_exportable,
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
@@ -1559,7 +1561,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (
 			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
 				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
-			(this.form?.value?.document && this.form?.value?.two_way_upload)
+			(this.form?.value?.document && this.form?.value?.two_way_upload) ||
+			this.selectedInputType === REFERENCE_CHECK
 		) {
 			const emails = [];
 			if (
@@ -1602,7 +1605,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(this.form?.value?.document &&
 					this.form?.value?.two_way_upload &&
 					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
-					this.form.value?.move_next_stage_candidate_custom_email))
+					this.form.value?.move_next_stage_candidate_custom_email) ||
+				this.selectedInputType === REFERENCE_CHECK)
 		) {
 			customEmail.push({
 				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
@@ -2146,5 +2150,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	get hasInchargeOfficer(): boolean {
 		return this.form?.value.inchargeLevels?.some((incharge: InchargeFormModel) => incharge?.uploadFromOfficer);
+	}
+
+	getAllowedApproverRolesInFirstLevel(): string[] {
+		const firstLevel = this.levels.at(0) as FormGroup;
+		return Object.entries(this.approversInputMap)
+			.filter(([_role, inputDef]) => {
+				const formControl = firstLevel.get(inputDef.key);
+				return !!(formControl && !formControl.disabled);
+			})
+			.map(([role]) => role);
 	}
 }

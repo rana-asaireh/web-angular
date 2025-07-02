@@ -452,10 +452,11 @@ export class AuthService {
 			)
 			.pipe(
 				map((prepareUserData: UserData) => {
-					prepareUserData = this.prepareUserData(prepareUserData);
-					this.currentUser.setUserData(prepareUserData, true);
-					this.currentUser.pushLoginEventToDataLayer();
-
+					if (prepareUserData?.token) {
+						prepareUserData = this.prepareUserData(prepareUserData);
+						this.currentUser.setUserData(prepareUserData, true);
+						this.currentUser.pushLoginEventToDataLayer();
+					}
 					return prepareUserData;
 				}),
 			);

@@ -5,6 +5,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReferCandidateModalComponent } from './refer-candidate-modal.component';
+
 import { decodeHtmlEntities } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-job-list-item',
@@ -25,6 +28,7 @@ export class JobListItemComponent implements OnInit {
 	convertedMonthlySalaryRange = '';
 	orgStructureUnitsName = '';
 	canDisplayMonthlySalaryRange = false;
+	shouldShowReferCandidateButton = false;
 	decodedCurrencyAbbreviation = '';
 
 	constructor(
@@ -32,6 +36,7 @@ export class JobListItemComponent implements OnInit {
 		public websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		public jobSeekerJobsService: JobSeekerJobsService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -45,6 +50,7 @@ export class JobListItemComponent implements OnInit {
 			!this.websiteSettingsService.isHiddenField('monthly_salary_range') &&
 			(this.monthlySalaryRange || this.convertedMonthlySalaryRange)
 		);
+		this.shouldShowReferCandidateButton = this.jobSeekerJobsService.shouldDisplayReferredCandidates();
 		if (this.isOrgStructureUnitsVisible) {
 			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
 		}
@@ -82,5 +88,12 @@ export class JobListItemComponent implements OnInit {
 
 	checkStartDateBiggerThanTodayDate(): boolean {
 		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
+	}
+
+	openReferCandidateModal({ event }: { event: MouseEvent }): void {
+		event.stopPropagation();
+		const modalRef = this.modalService.open(ReferCandidateModalComponent, { size: 'xl' });
+		modalRef.componentInstance.jobPostId = this.jobPost._id;
+		modalRef.componentInstance.websiteSettings = this.websiteSettings;
 	}
 }

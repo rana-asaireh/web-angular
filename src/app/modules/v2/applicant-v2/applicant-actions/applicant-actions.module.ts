@@ -24,6 +24,10 @@ import { ApplicationDocumentsModalComponent } from 'src/app/modules/admin/talent
 import { ApplicationDocumentsListComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
 import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
 import { SalaryScaleModule } from '@v2/salary-scale/salary-scale.module';
+import { EditApproversModalComponent } from './components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
+import { EditApproversCategoryComponent } from './components/action-modals/edit-approvers-modal/components/category-approvers/edit-approvers-category.component';
+import { EditApproversCheckItemComponent } from './components/action-modals/edit-approvers-modal/components/check-list-item-approvers/edit-approvers-checkitem.component';
+import { EditApproversApproverItemComponent } from './components/action-modals/edit-approvers-modal/components/approver-item/edit-approvers-approver-item.component';
 
 const declarations = [
 	ApplicantActionsListComponent,
@@ -43,6 +47,10 @@ const declarations = [
 	ConfirmRankModalComponent,
 	ApplicationDocumentsModalComponent,
 	ApplicationDocumentsListComponent,
+	EditApproversModalComponent,
+	EditApproversCategoryComponent,
+	EditApproversCheckItemComponent,
+	EditApproversApproverItemComponent,
 ];
 
 @NgModule({
