@@ -1899,9 +1899,11 @@
         "reference_check": "Reference Check",
         "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
+        "min_less_than_max_error": "Minimum number of references must be less than the maximum.",
          "view_calender":"View Calendar",
          "joining_date":"Joining Date",
-         "joining_date_time":"Joining Date Time"
+         "joining_date_time":"Joining Date Time",
+        "minimum_number_of_references": "Minimum Number Of References"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
