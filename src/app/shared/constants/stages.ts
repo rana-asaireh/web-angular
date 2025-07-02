@@ -189,6 +189,7 @@ export const RESCHEDULE_INTERVIEW_ACTIONS = {
 
 export const RESCHEDULE_INTERVIEW_STATUS = {
 	PENDING: 2,
+	CANCELLED: 7,
 	ACCEPT: 1,
 	REJECT: 0,
 };
@@ -215,3 +216,9 @@ export const SUBMISSION_STATUS = {
 
 export const CC_STAKEHOLDERS_DROPDOWN_KEY = 'cc_stakeholders_dropdown';
 export const CC_STAKEHOLDERS_KEY = 'cc_stakeholders';
+
+export const CHECKLIST_INCHARGE_STATUS = {
+	WAITING: 'WAITING', // Not his role yet
+	PENDING: 'PENDING', // is the current role
+	COMPLETED: 'COMPLETED', // Has filled his role
+};

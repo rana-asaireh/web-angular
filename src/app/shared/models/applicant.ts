@@ -234,7 +234,7 @@ export interface Applicant {
 	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
-	interview?: { _id: string; interviewers: InterviewerInfo[] };
+	interview?: { _id: string; interviewers: Interviewer[] };
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
@@ -341,6 +341,7 @@ export interface InterviewSlotGET {
 	timezone: string;
 	created_by: string;
 	evaluation_form: string;
+	status?: number;
 }
 export interface ApplicantDocument {
 	name: string;

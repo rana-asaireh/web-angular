@@ -40,6 +40,7 @@ import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
 import { InterviewActionFormDetails } from '@shared/models/interview.model';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -503,6 +504,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		notify_candidate?: boolean;
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
+		check_list_items_approvers?: EditApprovalsModalResultData;
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -540,6 +542,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
+			check_list_items_approvers: $event?.check_list_items_approvers,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {

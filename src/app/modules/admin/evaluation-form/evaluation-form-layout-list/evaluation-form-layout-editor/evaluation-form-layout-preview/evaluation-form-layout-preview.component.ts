@@ -27,6 +27,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -80,6 +81,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		private toastService: ToastService,
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -138,6 +140,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	genarateContent({ company_name }: { company_name: string }) {
 		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
+		const { job_post } = this.interview || {};
+		const { basic_details, extra_details } = job_post || {};
 		this.content = `
 		<div class="p-4">
 			 ${this.content
@@ -149,15 +153,43 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
 					.replace(
 						/\$\{interviewers\}/g,
-						`<div>${this.interviewers
-							?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-							?.join(this.translateService.instant('others.comma_v4'))}</div>`,
+						`<div>${this.talentAcquisitionService
+							.getInterviewersNames({ interviewers: this.interviewers })
+							.join(this.translateService.instant('others.comma_v4'))}</div>`,
 					)
 					.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 					.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
 					.replace(/\$\{position_id\}/g, `<div >${this.position_id}</div>`)
 					.replace(/\$\{position_title\}/g, `<div >${this.position_title}</div>`)
 					.replace(/\$\{level\}/g, `<div >${this.level}</div>`)
+					.replace(
+						/\$\{Job_Title\}/g,
+						`<div >${this.getFieldTranslation.transform(job_post, 'title') || basic_details?.title}</div>`,
+					)
+					// this variable is for getting last selected organization unit
+					.replace(
+						/\$\{Department\}/g,
+						`<div >${this.getFieldTranslation.transform(
+							basic_details?.org_structure_units?.slice(-1)?.[0],
+							'name',
+						)}</div>`,
+					)
+					.replace(
+						/\$\{Sector\}/g,
+						`<div >${this.getFieldTranslation.transform(extra_details?.sector, 'job_post')}</div>`,
+					)
+					.replace(
+						/\$\{Candidate_Application_Id\}/g,
+						`<div >${this.interview?.job_application?.application_reference_id || ''}</div>`,
+					)
+					// This variable is for getting last selected salary scale unit
+					.replace(
+						/\$\{Job_Grade\}/g,
+						`<div >${this.getFieldTranslation.transform(
+							extra_details?.salary_scale_units?.slice(-1)?.[0],
+							'name',
+						)}</div>`,
+					)
 					.replace(
 						/\$\{Saudi_ID\}/g,
 						this.jobseeker?.custom_fields?._saudi_id_text_input_float ||

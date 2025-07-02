@@ -10,6 +10,7 @@ export interface Admin {
 	middle_name: string;
 	last_name: string;
 	full_name: string;
+	name?: string;
 	email: string;
 	created_at: Date;
 	updated_at?: Date;
@@ -30,6 +31,8 @@ export interface Admin {
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
 	employer_info?: Employer;
+	multi_factor_authentication_enabled?: boolean;
+	admins?: { _id: string; full_name: string }[];
 }
 
 export interface AdminsList {

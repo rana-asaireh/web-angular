@@ -165,10 +165,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 			});
 		} else {
-			if (!aggregation.buckets && aggregation.value instanceof Object) {
-				aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
-					filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
-				});
+			if (!aggregation.buckets && (aggregation.value || aggregation?.filter_out) instanceof Object) {
+				(aggregation?.filter_out?.value || aggregation?.value)?.buckets?.forEach(
+					(bucket: AggregationBucket) => {
+						filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
+					},
+				);
 			} else if (
 				aggregation.value &&
 				(filterInput.type === this.INPUTS_TYPES.DATE ||
@@ -317,7 +319,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			interviewJobTitle: () => {
 				return this.jobListService
 					.getInterviewJobTitles({
-						term: '',
+						job_title: name,
 						approved: true,
 						active_interview: 'active',
 						...this.route?.snapshot?.queryParams,
@@ -389,7 +391,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			userRole: () => {
-				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const param = {
+					...filterInput.schemaConfig?.params,
+					name,
+					page: this.getPageForScroll(filterInput, loadMoreContent),
+				};
 
 				return this.rolesService.get(param).subscribe(data => {
 					const filterOptions = filterInput.options;

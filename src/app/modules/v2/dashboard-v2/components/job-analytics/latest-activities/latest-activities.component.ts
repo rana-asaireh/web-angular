@@ -1,7 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { LatestActivitiesItem } from '@shared/models/dashboard-data.model';
-import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { TranslateService } from '@ngx-translate/core';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-latest-activities',
@@ -15,7 +16,7 @@ export class LatestActivitiesComponent implements OnInit {
 	fullNameCandidate = '';
 	titleJobPost = '';
 
-	constructor(private applicationDetailService: ApplicationDetailService, private fullNamePipe: FullNamePipe) {}
+	constructor(private fullNamePipe: FullNamePipe, private translationService: TranslateService) {}
 	ngOnInit(): void {
 		this.fullNameCandidate = this.fullNamePipe.transform(this.item?.job_application?.jobseeker);
 		this.titleJobPost =
@@ -23,10 +24,24 @@ export class LatestActivitiesComponent implements OnInit {
 			this.item?.job_application?.job_post?.basic_details?.title;
 	}
 
-	getCurrentStageName(item: LatestActivitiesItem): string {
-		return this.applicationDetailService.getCurrentStageName(
-			this.item?.job_application.job_post.stages_clone,
-			item.stage._id,
+	getCurrentStageName(): string {
+		const stage = this.item.stage;
+		return stage?.translations?.[this.currentLang]?.name || stage?.name;
+	}
+
+	getStageByName({ stageName }: { stageName: string }): Stage | undefined {
+		return this.item?.job_application.job_post.stages_clone?.find(({ name }) => name === stageName);
+	}
+
+	getTranslatedComment({ comment }: { comment: string }): string {
+		const stage = this.getStageByName({ stageName: comment });
+		return (
+			stage?.translations?.[this.currentLang].name ||
+			this.translationService.instant(comment, {
+				stageName: this.getCurrentStageName(),
+				job_title: this.titleJobPost,
+				candidate_name: this.fullNameCandidate,
+			})
 		);
 	}
 }

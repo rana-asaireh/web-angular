@@ -1,5 +1,12 @@
 <hyr-signup-type
+	*ngIf="!showSuccessMessage"
 	header="login.sso_signup_type_msg"
 	[types]="userTypes"
 	(signupTypeClicked)="signupTypeClicked($event)"
 ></hyr-signup-type>
+
+<hyr-reset-success
+	*ngIf="showSuccessMessage"
+	[isEmailSent]="false"
+	successMsg="login.sso_request_sent"
+></hyr-reset-success>

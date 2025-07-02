@@ -1,5 +1,6 @@
 {    "settings": {
     "help": "Help",
+    "header_banner_message" : "This is a KABi test environment site and is a pilot site that does not represent the entity",
     "hiring_program": {
         "candidate_matching_formula" : "Candidate Matching Formula",
         "sub_field":"Matching Sub Field",
@@ -33,6 +34,8 @@
         "comparison_order": "Allowed Grade Difference"
         },
     "sorting_criteria": {
+        "skills": "Skills",
+        "sector": "Sector",
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",
         "similar_majors": "Similar Major",
@@ -219,7 +222,36 @@
         "delegate_period":"Delegate Period",
         "delegate":"Delegate",
         "not_specified":"Not Specified",
-        "edit_user_delegation":"Edit User Delegation"
+        "edit_user_delegation":"Edit User Delegation",
+        "users_group": {
+            "title":"Users Group",
+	        "users_in_group": "Users in Group",
+	        "group_name": "Group Name",
+	        "role": "Role",
+	        "create_new": "Create New User Group",
+	        "update_group": "Update User Group",
+	        "delete_group_text_confirm": "Are you sure you want to delete {{group}} ?",
+	        "create_success": "User group created successfully",
+	        "update_success": "User group updated successfully",
+	        "create_error": "Error creating user group"
+	    },
+        "access_requests": {
+            "access_requests": "Access Requests",
+            "accept": "Accept",
+            "reject": "Reject",
+            "reason": "Reason",
+            "roles": "Roles",
+            "update_success": "Request status has been updated successfully!",
+            "pending": "Pending",
+            "rejected": "Rejected",
+            "accepted": "Accepted",
+            "accept_admin_access_request": "Accept Admin Access Request",
+            "reject_admin_access_request": "Reject Admin Access Request",
+            "admin_access_request_accepted_confirm_msg": "Are you sure you want to accept this admin request?",
+            "admin_access_request_rejected_confirm_msg": "Are you sure you want to reject this admin request?",
+            "admin_access_request_accepted": "Admin access request accepted successfully!",
+            "admin_access_request_rejected": "Admin access request rejected successfully!"
+        }
     },
     "dropdown_values": {
         "coordinator_name" :"Coordinator’s Name",
@@ -494,6 +526,11 @@
         "admins_create": "Admins - Create",
         "admins_update": "Admins - Update",
         "admins_delete": "Admins - Delete",
+        "adminGroups": "User Group",
+        "adminGroups_create": "User Group - Create",
+        "adminGroups_delete": "User Group - Delete",
+        "adminGroups_list": "User Group - List",
+        "adminGroups_update": "User Group - Update",
         "orgStructures_list": "Organization Structures - List",
         "orgStructures_get": "Organization Structures - Get",
         "orgStructures_create": "Organization Structures - Create",
@@ -648,6 +685,7 @@
         "jobPost_approve": "Job Post - Approve",
         "jobPost_re-open":"Job Post - Re-Open",
         "jobPost_copy":"Job Post - Copy",
+        "jobPost_update_checklist_approvers":"Job Post - Update Approvers on Onboarding Stage",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
@@ -657,6 +695,7 @@
         "jobApplication_skip_bulk_feedback_stage": "Job Applications - Skip Bulk Feedback Stage",
         "jobApplication_view_documents": "Job Applications - View Documents",
         "jobApplication_move_candidate_to_next_stage": "Job Applications - Move Candidate to Next Stage",
+        "jobApplication_move_shared_applicant_to_next_stage": "Shared Applicants - Move Candidate to Next Stage",
         "jobOffer_update": "Job Offer - Update",
         "jobOffer_list": "Job Offer - List",
         "jobOffer_history": "Job Offer - History",
@@ -883,6 +922,7 @@
         "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
         "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents",
         "auditLog_list": "Audit Log - List",
+        "auditLog_security_list": "Audit Log - Security List",
         "auditLog": "Audit Log",
         "careerFairEvent": "Career Fair Events",
         "careerFairEvent_list": "Career Fair Events - List",
@@ -965,7 +1005,10 @@
         "company_delete": "Company - Delete",
         "jobVacancyRequisitions": "Job Vacancy Requisition",
         "jobVacancyRequisitions_update": "Job Vacancy Requisition - Update",
-        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate"
+        "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate",
+        "adminAccessRequest": "Admin Access Request",
+        "adminAccessRequest_update_status": "Admin Access Request - Update Status",
+        "adminAccessRequest_list": "Admin Access Request - List"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1355,15 +1398,22 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "generate_in_job_currency":"Generate in job currency",
-
-         "number_of_levels":"Number of Levels",
-         "add_units":"Add Units",
-         "list_of_levels":"List Of Levels",
-         "name_units":"{{index}} Units",
-         "approvers_list":"Approvers List",
-         "add_variable":"Add {{variable}} ",
-         "approvers": "Approvers",
-          "approval_flow":"Approval Flow"
+        "number_of_levels":"Number of Levels",
+        "add_units":"Add Units",
+        "list_of_levels":"List Of Levels",
+        "name_units":"{{index}} Units",
+        "approvers_list":"Approvers List",
+        "add_variable":"Add {{variable}} ",
+        "approvers": "Approvers",
+        "approval_flow":"Approval Flow",
+        "salary_position":"Salary Position",
+        "add_salary_position":"Add Salary Position",
+        "edit_salary_position":"Edit Salary Position",
+        "position_name":"Position Name",
+        "min_salary":"Min Salary",
+        "max_salary":"Max Salary",
+        "average_salary":"Average Salary",
+        "salary_position_updated_successfully": "Salary position updated successfully"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"
@@ -1414,7 +1464,17 @@
         "sla_reminders": "Sla reminders",
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails"
+        "multi_employers_emails":"Multi Employers Emails",
+        "enable_automated_email": "Enable Automated Email",
+        "email_timing": "Email Timing",
+        "date_time": "Date Time",
+        "before": "Before",
+        "after": "After",
+        "joining_date_time": "Joining Date Time",
+        "email_trigger_based_on": "Email Trigger Based On",
+        "num_of_days": "Number of Days",
+        "num_of_hours": "Number of Hours",
+        "configure_timing_for_email": "Configure Timing for Email"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1452,9 +1512,10 @@
         "submit": "Submit"
     },
     "stages_builder": {
-            "multi_levels_incharge" :"Multi Levels In Charge",
-            "static_incharge" :"Static In Charge",
-            "number_of_incharge" :"Number of In charge",
+        "add_e_signature": "Add E-Signature",
+        "multi_levels_incharge" :"Multi Levels In Charge",
+        "static_incharge" :"Static In Charge",
+        "number_of_incharge" :"Number of In charge",
         "labels_must_be_unique" : "Labels must be unique",
         "weighted_form_warning_message" : "The highest weight inside the configuration exceeds the weight limit.",
         "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
@@ -1627,8 +1688,9 @@
          "field": "Field",
          "criteria_name": "Criteria Name",
          "weighted_form_submitted_successfully": "Weighted form submitted successfully",
-         "auto_calculated": "Auto Calculated",
-         "configuration": "Configuration",
+        "request_on_demand": "Request on Demand",
+        "auto_calculated": "Auto Calculated",
+        "configuration": "Configuration",
          "editable": "Editable",
          "references_will_be_included_automatically": "References will be included automatically",
          "selecting_joining_date":"Selecting A Joining Date",
@@ -1665,6 +1727,7 @@
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
         "is_sensitive_data": "Sensitive Data",
+        "is_secondary_email": "Use as Secondary Email",
         "career_fair":"Career Fair",
         "today":"Today",
         "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
@@ -1834,9 +1897,11 @@
             "restore_form_modal_text": "Are you sure you want to restore {{category}}?"
         },
         "reference_check": "Reference Check",
+        "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
          "view_calender":"View Calendar",
-         "joining_date":"Joining Date"
+         "joining_date":"Joining Date",
+         "joining_date_time":"Joining Date Time"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
@@ -2040,7 +2105,8 @@
         "dynamic_document_delete_confirmation": "Are you sure you want to delete this Dynamic document?",
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
-        "dynamic_document": "Dynamic Document"
+        "dynamic_document": "Dynamic Document",
+        "click_to_upload": "Click here to upload"
     },
     "requisitions": {
         "job_vacancy": "Job Vacancy Requisition",

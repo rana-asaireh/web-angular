@@ -118,11 +118,18 @@
 					class="pt-4"
 					[ngClass]="{ 'pb-4': last, 'px-2': this.selectedInputType !== REFERENCE_CHECK }"
 				>
-					<label class="mt-2 font-weight-bolder text-capitalize"
-						><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
-						{{ 'settings.stages_builder.in_charge' | translate }}
-						<hyr-required-field-indicator></hyr-required-field-indicator>
-					</label>
+					<div class="d-flex justify-content-between">
+						<label class="mt-2 font-weight-bolder text-capitalize"
+							><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
+							{{ 'settings.stages_builder.in_charge' | translate }}
+							<hyr-required-field-indicator></hyr-required-field-indicator>
+						</label>
+						<hyr-dynamic-input-painter
+							*ngIf="!index"
+							[inputData]="requestOnDemandInput"
+							[formGroup]="form"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div
 						class="d-flex flex-column gap-2 text-capitalize"
 						*ngIf="!form.value.two_way_upload || !form.value.document"
@@ -309,7 +316,8 @@
 					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
 					(form.value.document &&
 						form.value.two_way_upload &&
-						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)))
+						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)) ||
+					this.selectedInputType === REFERENCE_CHECK)
 			"
 			class="border-bottom p-4"
 			[ngClass]="{ 'border-top': this.selectedInputType === REFERENCE_CHECK }"
@@ -338,6 +346,8 @@
 				[resetOnChangeInputType]="false"
 				[showIsSensitiveDataCheckbox]="true"
 				[showIsJoiningDateCheckBox]="true"
+				[showIsJoiningDateTimeCheckBox]="true"
+				[showAddSignature]="true"
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
@@ -359,12 +369,17 @@
 						</label>
 						<hyr-input-builder-form
 							[formGroup]="$any(inputLevel)"
+							[showDependency]="isCompositeFieldLogicEnabled"
+							[formFields]="compositeInputFields"
 							[inputData]="itemObject?.additional_inputs?.[index]"
 							[availableInputTypes]="availableInputTypes"
 							[resetOnChangeInputType]="false"
 							[showIsSensitiveDataCheckbox]="false"
 							[showConfirmationMessageForSensitiveDataCheckbox]="false"
 							[fullWidth]="true"
+							[showValidations]="isCompositeFieldLogicEnabled"
+							[showNumberOfCharacters]="isCompositeFieldLogicEnabled"
+							[showWithComment]="false"
 						></hyr-input-builder-form>
 					</div>
 				</div>
@@ -479,7 +494,7 @@
 								(checkboxUpdated)="canConfirmCheckboxUpdated(index)"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
-								[inputData]="officerApprovers"
+								[inputData]="index ? multiOfficerApprovers : officerApprovers"
 								[formGroup]="levelGroup(index)"
 								(dropDownChanged)="officersListUpdated()"
 								[disabled]="!form.value?.levels?.[index]?.officerCanConfirm"

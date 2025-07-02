@@ -16,6 +16,7 @@ export class PageHeaderWrapperComponent implements OnChanges {
 	@Input() functionProvided = false;
 	@Input() searchInputValue = '';
 	@Input() title = '';
+	@Input() showSearchHint = false;
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
 	@Input() withDynamicFilter = false;

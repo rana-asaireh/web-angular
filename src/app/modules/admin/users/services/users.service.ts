@@ -10,6 +10,7 @@ import {
 	UserEventCalendar,
 	UserSchedule,
 	UserScheduleStatus,
+	UserGroupList,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -83,6 +84,11 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
 
+	getAdminWithRoleWithGroups(role: string, params?: { term?: string; status?: string }): Observable<UserGroupList> {
+		const queryParams = params ? { params } : {};
+		return this.http.get<UserGroupList>(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams);
+	}
+
 	updateProfilePicture(profilePicture: string): Observable<any> {
 		return this.http.put(apiPaths.admin.users.updateProfilePicture, { profile_picture: profilePicture });
 	}
@@ -111,18 +117,16 @@ export class UsersService {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.exportAdmins, { params });
 	}
 
-	getCurrentJobTitleFromWorkExperience(workExperiences: WorkExperience[]): string {
+	getLatestWorkExperience(workExperiences: WorkExperience[]): WorkExperience {
 		const sortedWorkExperiences = workExperiences.sort((itemA: any, itemB: any) => {
 			const firstItem: any = new Date(itemA.start_date);
 			const secondItem: any = new Date(itemB.start_date);
 			return secondItem - firstItem;
 		});
 		return (
-			(
-				sortedWorkExperiences?.find((item: any) => item.default) ||
-				sortedWorkExperiences?.find((item: any) => item.currently_working) ||
-				sortedWorkExperiences?.[0]
-			)?.job || ''
+			sortedWorkExperiences?.find((item: any) => item.default) ||
+			sortedWorkExperiences?.find((item: any) => item.currently_working) ||
+			sortedWorkExperiences?.[0]
 		);
 	}
 

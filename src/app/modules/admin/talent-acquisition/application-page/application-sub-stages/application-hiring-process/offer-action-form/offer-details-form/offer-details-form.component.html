@@ -147,7 +147,7 @@
 							*ngIf="
 								application.jobseeker?.preferred_currency?.abbreviation &&
 								application.jobseeker?.preferred_currency?.abbreviation !==
-									websiteSettings.default_currency
+									websiteSettings.default_currency_obj?.abbreviation
 							"
 							class="mt-3"
 						>
@@ -161,7 +161,7 @@
 							*ngIf="
 								application.job_post?.extra_details?.salary_currency?.abbreviation &&
 								application.job_post?.extra_details?.salary_currency?.abbreviation !==
-									websiteSettings.default_currency
+									websiteSettings.default_currency_obj?.abbreviation
 							"
 							class="mt-2"
 						>

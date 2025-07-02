@@ -22,6 +22,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() searchPlaceholder = '';
 	@Input() searchKey = 'search';
 	@Input() path!: string;
+	@Input() toastMessage = 'dashboard.export_dashboard_to_excel';
 	@Input() dashboardFilterQueryString: { [key: string]: string | number } = {};
 	@Input() paramInput!: any;
 	@Input() columns: DashboardTableColumn[] = [];
@@ -95,11 +96,12 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		this.pageChanged.emit({
+		const updatedParams = {
+			...this.params,
 			page: $event,
-			...objectWithoutNullableDataV2(this.formGroup.value),
 			isRejectedOfferType: this.isRejectedOfferType,
-		});
+		};
+		this.pageChanged.emit(updatedParams);
 	}
 
 	generateParams(searchParams: any, isReset = false): void {

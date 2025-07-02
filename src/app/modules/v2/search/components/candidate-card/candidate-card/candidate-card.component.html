@@ -124,12 +124,12 @@
 							<div class="d-flex justify-content-between p-3 w-100">
 								<span class="text-color">{{ 'talent_acquisition.highest_education' | translate }}</span>
 								<span
-									*ngIf="profile?.expected_monthly_salary"
+									*ngIf="profile?.highest_education"
 									class="font-weight-bold text-heading text-right"
 								>
 									{{ profile?.highest_education?.translations?.[currentLang]?.job_seeker || profile.highest_education?.job_seeker}}
 								</span>
-								<span *ngIf="!profile?.expected_monthly_salary">-</span>
+								<span *ngIf="!profile?.highest_education">-</span>
 							</div>
 						</ng-template>
 					</hyr-fade-card-wrapper>
@@ -161,7 +161,7 @@
 										*ngIf="profile?.expected_monthly_salary"
 										class="font-weight-bold text-heading text-right"
 									>
-										{{ profile?.expected_monthly_salary }} {{ currency }}
+										{{ currency }} {{ profile?.expected_monthly_salary }}
 									</span>
 									<span *ngIf="!profile?.expected_monthly_salary">-</span>
 								</div>

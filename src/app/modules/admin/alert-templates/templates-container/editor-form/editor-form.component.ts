@@ -12,7 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ALERT_TYPE, DELAY_OPTIONS } from '@shared/constants/alert';
+import { ALERT_TYPE, DELAY_OPTIONS, EMAIL_TIMING_OPTIONS, REFERENCE_POINT_OPTIONS } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -22,6 +22,8 @@ import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 import { Subscription } from 'rxjs';
+import { EditorConfig } from '@shared/models/editor.model';
+import { DateTimeCounterModalComponent } from '../date-time-counter-modal/date-time-counter-modal.component';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -31,6 +33,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
+	@Input() isCustomTemplates = false;
 	@Input() templateData: AlertTemplate = {
 		_id: '',
 		content: '',
@@ -89,9 +92,51 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			hideTopLabel: true,
 		},
 	};
+	automatedEmailToggle: DynamicInput = {
+		key: 'enable_send_email',
+		label: 'settings.email_templates.enable_automated_email',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			removeControllerOnDestroy: true,
+		},
+	};
+
+	emailTiming: DynamicInput = {
+		key: 'emailTiming',
+		label: 'settings.email_templates.email_timing',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: EMAIL_TIMING_OPTIONS,
+		config: {
+			hideTopLabel: false,
+			removeControllerOnDestroy: true,
+		},
+		validations: { exists: true },
+	};
+
+	referencePoint: DynamicInput = {
+		key: 'referencePoint',
+		label: 'settings.email_templates.email_trigger_based_on',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: REFERENCE_POINT_OPTIONS,
+		config: {
+			hideTopLabel: false,
+			removeControllerOnDestroy: true,
+		},
+		validations: { exists: true },
+	};
+
+	emailScheduleLabel = '';
+	isSendEmailEnabled?: boolean;
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
+	editorConfig: EditorConfig = {
+		shouldConvertUrl: true,
+		excludedPlugins: ['fullpage'],
+		removeScriptHost: false,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -104,9 +149,10 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.initRoles();
 		this.getThemesSetting();
 		this.initForm();
+		this.initRoles();
+		this.isSendEmailEnabled = this.templateData?.schedule_email_enabled ?? false;
 		if (this.templateData) {
 			this.fillFormData();
 		}
@@ -205,6 +251,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			is_delay,
 			is_delay_hidden,
 			delay,
+			schedule_email_enabled,
+			schedule_email_config,
 		} = this.templateData || {};
 		const {
 			subject,
@@ -214,6 +262,8 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_title: notificationTitleControl,
 			notification_enabled: notificationEnabledControl,
 			delay_enabled_toggle: delayEnabledToggleControl,
+			enable_send_email: enableSendEmailControl,
+			dateTime,
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
 
@@ -246,10 +296,23 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.isDelayShown = is_delay && !is_delay_hidden;
 		delayEnabledToggleControl?.patchValue(!!delay);
 		this.delayEnabledToggle.value = !!delay;
+		this.automatedEmailToggle.value = !!schedule_email_enabled;
+		enableSendEmailControl?.patchValue(!!schedule_email_enabled);
 		this.delay.answer = !!delay ? [`${delay}`] : [];
 		if (this.formGroup.controls.delay) {
 			this.formGroup.controls.delay.patchValue(delay);
 		}
+		this.isSendEmailEnabled = !!schedule_email_enabled;
+
+		const { when = '', reference_point = '', days = 0, hours = 0 } = schedule_email_config ?? {};
+		this.emailTiming.answer = [when];
+		this.referencePoint.answer = [reference_point];
+		let dateTimeValue = `${days}d, ${hours}hr`;
+		this.emailScheduleLabel = dateTimeValue;
+		if (!this.templateData._id) {
+			dateTimeValue = '';
+		}
+		dateTime?.patchValue(dateTimeValue);
 	}
 
 	preview(): void {
@@ -313,6 +376,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		const updateData = {
 			...this.templateData,
 		};
+		this.initializeScheduleEmailConfig({ updateData });
 		if (this.alertType === ALERT_TYPE.NOTIFICATION) {
 			updateData.notification_enabled = this.formGroup.controls.notification_enabled?.value;
 			updateData.notification_title = this.formGroup.controls.notification_title?.value;
@@ -343,6 +407,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			? this.templateData.delay
 			: (this.delayEnabledToggle.value && this.formGroup.controls.delay?.value) || null;
 
+		updateData.schedule_email_enabled = !!this.formGroup.controls?.enable_send_email?.value;
 		this.formSubmitted.emit(updateData);
 	}
 
@@ -350,34 +415,100 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.delayEnabledToggle.value = !this.delayEnabledToggle.value;
 	}
 
+	onSendEmailCheckboxChange(): void {
+		this.isSendEmailEnabled = !!this.formGroup.get('enable_send_email')?.value;
+		this.templateData.schedule_email_enabled = this.isSendEmailEnabled;
+	}
+
 	cloneTemplateData(): void {
 		this.templateDataClone = cloneTemplateDataObject(this.templateData);
 	}
 
 	saveFormDataToTemplateData(): void {
-		if (this.formGroup && this.templateData && this.selectedLanguage) {
-			if (!this.templateData.translations) {
-				this.templateData.translations = {};
-			}
+		if (!this.formGroup || !this.templateData || !this.selectedLanguage) {
+			return;
+		}
+		const { EMAIL, NOTIFICATION } = ALERT_TYPE;
+		const { translations, notification_translations } = this.templateData;
 
-			if (this.alertType === ALERT_TYPE.EMAIL) {
-				this.templateData.translations[this.selectedLanguage] = {
-					...this.templateData.translations[this.selectedLanguage],
+		if (this.alertType === EMAIL) {
+			this.templateData.translations = {
+				...translations,
+				[this.selectedLanguage]: {
+					...translations?.[this.selectedLanguage],
 					subject: this.subjectValue,
 					content: this.editorContent,
-				};
-			} else if (this.alertType === ALERT_TYPE.NOTIFICATION) {
-				if (!this.templateData.notification_translations) {
-					this.templateData.notification_translations = {};
-				}
-
-				this.templateData.notification_translations[this.selectedLanguage] = {
-					...this.templateData.notification_translations[this.selectedLanguage],
+				},
+			};
+			if (this.formGroup.get('enable_send_email')?.value) {
+				this.saveAutomatedEmailValues();
+			}
+		} else if (this.alertType === NOTIFICATION) {
+			this.templateData.notification_translations = {
+				...notification_translations,
+				[this.selectedLanguage]: {
+					...notification_translations?.[this.selectedLanguage],
 					notification_title: this.subjectValue,
 					notification_content: this.editorContent,
-				};
-			}
+				},
+			};
 		}
+	}
+
+	saveAutomatedEmailValues(): void {
+		const when = this.formGroup.get('emailTiming')?.value || '';
+		const reference_point = this.formGroup.get('referencePoint')?.value || '';
+		const scheduleLabel = this.emailScheduleLabel || '';
+		const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
+		const days = Number(daysRaw);
+		const hours = Number(hoursRaw);
+
+		this.templateData.schedule_email_config = {
+			when,
+			reference_point,
+			days,
+			hours,
+		};
+	}
+
+	onDateTimeClicked(): void {
+		const numbers = (this.emailScheduleLabel || '').match(/\d+/g) || [];
+		const days = Number(numbers[0] || 0);
+		const hours = Number(numbers[1] || 0);
+		const modalRef = this.modalService.open(DateTimeCounterModalComponent, { centered: true });
+		modalRef.componentInstance.initialDays = days;
+		modalRef.componentInstance.initialHours = hours;
+
+		modalRef.result
+			.then(({ days: modalDays, hours: modalHours }) => {
+				this.emailScheduleLabel = `${modalDays}d, ${modalHours}hr`;
+			})
+			.catch(() => {});
+	}
+
+	initializeScheduleEmailConfig({ updateData }: { updateData: AlertTemplate }): void {
+		const formValues = this.formGroup.getRawValue();
+		const isSendEmailEnabled = !!formValues.enable_send_email;
+
+		if (isSendEmailEnabled) {
+			const [daysRaw = '0', hoursRaw = '0'] = (this.emailScheduleLabel || '').match(/\d+/g) || [];
+
+			updateData.schedule_email_enabled = true;
+			updateData.schedule_email_config = {
+				days: Number(daysRaw),
+				hours: Number(hoursRaw),
+				when: formValues.emailTiming,
+				reference_point: formValues.referencePoint,
+			};
+		} else {
+			updateData.schedule_email_enabled = false;
+			updateData.schedule_email_config = undefined;
+		}
+
+		Object.assign(this.templateData, {
+			subject: this.subjectValue,
+			content: this.editorContent,
+		});
 	}
 
 	ngOnDestroy(): void {

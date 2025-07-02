@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "approver":"Approver {{index}}",
+        "education_information" : "Education Information",
+        "submission_date" : "Submission Date",
         "schedule_interview" : "Schedule Interview",
         "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
@@ -98,6 +101,8 @@
         "accept_reject_the_interview_on_behalf_of_the_candidate": "Accept/Reject the interview on behalf of the candidate",
         "view_candidate_details": "View Candidate details",
         "offer_approval": "Offer Approval",
+        "cancel_interview": "Cancel Interview",
+        "cancel_interview_msg": "Are you sure you want to cancel this interview?",
         "offer_approval_stage": "{{stageName}} Approval",
         "profile_approval": "Profile Approval",
         "candidate_information": "Candidate Information",
@@ -636,6 +641,7 @@
         "invite_to_assessment": "Invite To Assessment",
         "re_invite_to_assessment": "Re-Invite to Assessment",
         "invitation_to_assessment_sent": "Invitation to assessment sent",
+        "interview_cancelled_successfully": "interview canceled successfully",
         "you_must_select_a_future_date_and_time": "You must select a future date and time",
         "assessments": {
             "time": "Time (Min)",
@@ -676,6 +682,7 @@
         "internal": "Internal",
         "external": "External",
         "referred_by": "Referred by {{name}}",
+        "candidate_referred_by": "Referred by - {{name}}",
         "registration_form": "Registration Form",
         "date_from": "Date From",
         "date_to": "Date to",
@@ -845,11 +852,25 @@
         "refill_reason":"Refill Reason",
         "additional_information": "Additional Information",
         "offer_expiration_date": "Offer Expiration Date",
+        "checklist_item_shared_successfully": "Checklist item shared successfully!",
+        "share_with_in_charge": "Share with In charge",
+        "share_item_with_in_charge": "Share item with in charge users",
+        "select_in_charge_users": "Select in charge users",
         "reference_check_candidate_name_at_job_title": "Reference check {{candidateName}} at {{jobTitle}}",
-        "please_provide_your_feedback_below": "Please provide your feedback below",
+        "please_fill_out_the_following_form": "Please fill out the following form",
         "reference_feedback": "Reference Feedback",
         "referrer_name": "Reference Check Name",
         "referrer_email": "Reference Check Email",
-        "reference_check": "Reference Check"
+        "reference_check": "Reference Check",
+        "print_interview": "Print interview",
+        "requester_name": "Requester Name",
+        "requester_email": "Requester Email",
+        "request_date": "Request Date",
+        "this_admin_access_request_was_accepted_by": "This Admin Access Request was accepted by {{by}}",
+        "this_admin_access_request_was_rejected_by": "This Admin Access Request was rejected by {{by}}",
+        "interview_index":"Interview #{{interviewIndex}}",
+        "interviewer":"Interviewer",
+        "recommendation":"Recommendation",
+        "general_comments":"General Comments"
     }
 }

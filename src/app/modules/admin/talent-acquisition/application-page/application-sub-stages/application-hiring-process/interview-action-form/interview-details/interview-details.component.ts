@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
@@ -13,12 +13,15 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { InterviewService } from '@modules/admin/talent-acquisition/services/interview.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-interview-details',
 	templateUrl: './interview-details.component.html',
 	styleUrls: ['./interview-details.component.scss'],
 })
-export class InterviewDetailsComponent implements OnChanges {
+export class InterviewDetailsComponent implements OnChanges, OnInit {
 	@Input() stage?: string;
 	@Input() interview!: InterviewGETModel;
 	@Input() isjobSeekerView = false;
@@ -37,6 +40,9 @@ export class InterviewDetailsComponent implements OnChanges {
 	canViewTimeDetailsInterview = false;
 	gmtWithTimezone = '';
 	passCode = '';
+	jobTitle = '';
+	currentUserLanguage = '';
+	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 
 	constructor(
 		public modalService: NgbModal,
@@ -44,9 +50,14 @@ export class InterviewDetailsComponent implements OnChanges {
 		public translateService: TranslateService,
 		private extraFieldsService: ExtraFieldsService,
 		public interviewService: InterviewService,
+		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
+	}
+	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -67,11 +78,14 @@ export class InterviewDetailsComponent implements OnChanges {
 			if (this.interview.details.online_meetings?.length) {
 				this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 			}
-			this.interviewers = this.interview.interviewers
-				.map(interview => {
-					return this.fullNamePipe.transform(interview.interviewer);
-				})
-				.filter(name => name.trim() !== '');
+			if (this.interview?.job_application?.job_post) {
+				const { basic_details, translations } = this.interview?.job_application?.job_post || {};
+				this.jobTitle = translations?.[this.currentUserLanguage]?.title || basic_details?.title;
+			}
+			this.interviewers = this.talentAcquisitionService.getInterviewersNames({
+				interviewers: this.interview.interviewers,
+			});
+
 			this.loadAdditionalInfo();
 		}
 	}

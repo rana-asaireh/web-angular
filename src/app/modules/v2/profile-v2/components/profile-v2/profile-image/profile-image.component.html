@@ -1,16 +1,16 @@
 <div
-	class="mr-2 mb-1 mb-md-0 applicant-profile-container d-flex justify-content-center align-items-center rounded"
+	class="mr-2 mb-1 mb-md-0 applicant-profile-container d-flex justify-content-center align-items-center rounded-lg"
 	[ngStyle]="{ width: width + 'px', height: height + 'px' }"
 >
 	<img
 		*ngIf="profileLink && profileImage && !profileImageError"
 		[src]="profileImage"
 		(error)="profileImageError = true"
-		class="w-100 h-100"
+		class="w-100 h-100 rounded-lg"
 		alt="applicant-photo"
 	/>
 	<div
-		class="d-flex align-items-center justify-content-center w-100 h-100 bg-primary-100"
+		class="d-flex align-items-center justify-content-center w-100 h-100 bg-primary-100 rounded-lg"
 		*ngIf="!profileLink || !profileImage || profileImageError"
 	>
 		<i

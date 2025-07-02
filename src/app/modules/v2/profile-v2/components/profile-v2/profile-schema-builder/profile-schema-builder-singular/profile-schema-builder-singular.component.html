@@ -14,11 +14,7 @@
 				}}
 			</h5>
 			<hyr-button
-				*ngIf="
-					canEdit &&
-					((schema.editModalButtonType === 'perCard' && !isComposite) ||
-						(isComposite && compositeIndex === 0))
-				"
+				*ngIf="canEdit && schema.editModalButtonType === 'perCard' && !isComposite"
 				class="mb-2"
 				icon="ri-pencil-fill"
 				type="btn-outline-dark"
@@ -99,16 +95,19 @@
 	<span *ngIf="fieldValue === '-' && schema.fullWidth && checkIfVideo(fieldValue)"></span>
 
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
-		{{
-			((schema?.section === 'custom_fields' &&
-				field?.config?.translationsPrefix &&
-				field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST) ||
-			((field.type === INPUT_BUILDER_TYPES?.MULTIPLE_CHOICES ||
-				field.type === INPUT_BUILDER_TYPES?.SINGLE_CHOICES) &&
-				field?.config?.translationsPrefix)
-				? field?.config?.translationsPrefix + '.'
-				: '') + fieldValue | translate
-		}}
+		<span
+			[innerHTML]="
+				((schema?.section === CUSTOM_FIELDS &&
+					field?.config?.translationsPrefix &&
+					field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST) ||
+				((field.type === INPUT_BUILDER_TYPES?.MULTIPLE_CHOICES ||
+					field.type === INPUT_BUILDER_TYPES?.SINGLE_CHOICES) &&
+					field?.config?.translationsPrefix)
+					? field?.config?.translationsPrefix + '.'
+					: '') + (field?.config?.isConvertedCurrency ? decodeHtmlEntities('' + fieldValue) : '' + fieldValue)
+					| translate
+			"
+		></span>
 	</span>
 	<video controls class="w-100 h-100" *ngIf="checkIfVideo(fieldValue)" [src]="getProfileVideo(fieldValue)"></video>
 	<hyr-no-data-available

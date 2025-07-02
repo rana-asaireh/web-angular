@@ -21,3 +21,8 @@ export interface DynamicDocumentVariable {
 	name: string;
 	description: string;
 }
+
+export interface SignatureData {
+	pad_signature: string;
+	signature_image: string;
+}

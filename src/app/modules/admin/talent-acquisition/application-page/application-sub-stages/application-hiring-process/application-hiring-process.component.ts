@@ -14,7 +14,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Interviewer, InterviewerSuggestedDatesItem, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -31,7 +31,6 @@ import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/d
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ActionCategory } from '@shared/models/stages.model';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
@@ -41,10 +40,11 @@ import { convertTo12HFormat, dateToTimeZoneUTC, generateDateObject } from '@shar
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT } from '@shared/constants/general';
-import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
+	RESCHEDULE_INTERVIEW_STATUS,
 	STAGE_ACTIONS,
 	STAGE_ORDER,
 	SUBMISSION_STATUS,
@@ -67,6 +67,9 @@ import { Router } from '@angular/router';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -82,6 +85,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
+	selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[] = [];
 	nextStage: Stage | null = null;
 	previousStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
@@ -130,7 +134,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	hasActiveAssessment = false;
 	assessmentForm: FormGroup = new FormGroup({});
 	activeAssessment?: AssessmentSubmission;
-	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
 	cuurentLanguage = '';
 	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
@@ -138,11 +141,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
-	isInviewsInActive = true;
 	canDoActionOnJobApplication = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	isRefillEvaluationsEnabled = false;
 	isLoadingActiveInterview = false;
 	isCanShowAddSurveysButton = false;
 	interviewAdditionalInputs: DynamicInput[] = [];
@@ -150,6 +151,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	weightedActionFormData: WeightedFormField[] = [];
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -390,50 +392,70 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
 		this.isLoadingActiveInterview = true;
+		this.activeInterview = undefined;
+		this.evaluationResults = [];
+		this.interviewsHistory = [];
+
 		this.talentAcquisitionService
 			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
 			.subscribe(
-				activeInterview => {
+				activeInterviewResponse => {
 					const interviewsHistory = this.processFilterService.parseResponse({
-						data: activeInterview,
+						data: activeInterviewResponse,
 						page: 1,
 					}).responseData?.docs;
+
 					if (interviewsHistory.length) {
 						this.interviewsHistory = interviewsHistory;
 						if (interviewsHistory?.[0]?.active) {
 							this.activeInterview = interviewsHistory[0];
 							this.canShareWithApprovers = this.validateCanShareWithApprovers();
-							if (
-								!this.websiteSettings.interview_evaluation_approval_enabled ||
-								!this.activeInterview?.approvers?.length
-							) {
-								this.canShareInterview = false;
-							} else {
-								this.canShareInterview = this.isAllEvaluationsFilled();
-							}
-							this.talentAcquisitionService
-								.getEvaluationResults(interviewsHistory[0]._id)
-								.subscribe(data => {
-									this.evaluationResults = data;
-								});
+							this.canShareInterview = this.checkCanShareInterview();
+
+							this.talentAcquisitionService.getEvaluationResults(interviewsHistory[0]._id).subscribe(
+								evalResultsData => {
+									this.evaluationResults = evalResultsData;
+									this.interviewActionFromEditMode = !this.activeInterview;
+									this.isLoadingActiveInterview = false;
+								},
+								() => {
+									this.evaluationResults = [];
+									this.interviewActionFromEditMode = !this.activeInterview;
+									this.isLoadingActiveInterview = false;
+								},
+							);
 						} else {
 							this.activeInterview = undefined;
 							this.evaluationResults = [];
+							this.interviewActionFromEditMode =
+								!interviewsHistory?.length || !interviewsHistory?.[0]?.active;
+							this.isLoadingActiveInterview = false;
 						}
 					} else {
 						this.interviewsHistory = [];
 						this.activeInterview = undefined;
 						this.evaluationResults = [];
+						this.interviewActionFromEditMode =
+							!interviewsHistory?.length || !interviewsHistory?.[0]?.active;
+						this.isLoadingActiveInterview = false;
 					}
-					this.interviewActionFromEditMode = !interviewsHistory?.length || !interviewsHistory?.[0]?.active;
-					this.isLoadingActiveInterview = false;
 				},
 				() => {
+					this.interviewsHistory = [];
+					this.activeInterview = undefined;
+					this.evaluationResults = [];
+					this.interviewActionFromEditMode = true;
 					this.isLoadingActiveInterview = false;
 				},
 			);
 	}
-
+	checkCanShareInterview(): boolean {
+		if (!this.websiteSettings.interview_evaluation_approval_enabled || !this.activeInterview?.approvers?.length) {
+			return false;
+		} else {
+			return this.isAllEvaluationsFilled();
+		}
+	}
 	loadInterviewExtraFields(): void {
 		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
 			this.interviewAdditionalInputs = extraFields;
@@ -648,31 +670,39 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
-		modalReference.result.then(
+		modalReference.componentInstance.formSubmitted.subscribe(
 			(result: {
 				applicantDataId: string;
 				nextStageId: string;
 				notifyCandidate: boolean;
 				htmlProfile: string;
+				check_list_items_approvers: EditApprovalsModalResultData;
+				setModalLoadingFalse?: () => void;
 			}) => {
 				this.isLoading = true;
-				this.talentAcquisitionService.moveToStage(result).subscribe(
-					() => {
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-							{
-								classname: 'bg-success text-light',
-							},
-						);
-						this.checkIfStageHasAnyDocuments();
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
-			},
-			() => {
-				this.isLoading = false;
+				const { setModalLoadingFalse } = result;
+				this.talentAcquisitionService
+					.moveToStage(result)
+					.subscribe(
+						() => {
+							this.toastService.show(
+								this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+								{
+									classname: 'bg-success text-light',
+								},
+							);
+							this.checkIfStageHasAnyDocuments();
+							this.modalService.dismissAll();
+						},
+						() => {
+							this.isLoading = false;
+						},
+					)
+					.add(() => {
+						if (setModalLoadingFalse) {
+							setModalLoadingFalse();
+						}
+					});
 			},
 		);
 	}
@@ -875,6 +905,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				interviewAdditionalInputs: this.interviewAdditionalInputs,
 				selectedDates: this.selectedDates,
 				formValue,
+				selectedInterviewersObject: this.selectedInterviewersObject,
 			})
 			.subscribe(
 				() => {
@@ -908,31 +939,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 						recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 					)))
 		);
-	}
-
-	getCheckListItems(): number {
-		let checkListItemsLength = 0;
-		let visaNeeded = true;
-		if (this.currentStage?.categories) {
-			this.currentStage.categories.forEach((category: ActionCategory) => {
-				if (category?.check_list) {
-					checkListItemsLength += category.check_list.length;
-					const visaItemIndex = category.check_list.findIndex(
-						item => item.input_definition?.type === VISA_MANAGEMENT,
-					);
-					if (visaItemIndex !== -1) {
-						visaNeeded = this.checklistActionService.isVisaNeeded(
-							this.application,
-							category.check_list[visaItemIndex],
-						);
-					}
-				}
-			});
-		}
-		if (!visaNeeded) {
-			checkListItemsLength--;
-		}
-		return checkListItemsLength;
 	}
 
 	checklistItemUpdated(): void {
@@ -1037,6 +1043,40 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			applicationData: this.application,
 			jobDetails: this.jobPost,
 		});
+	}
+
+	openCancelInterviewModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.showCancelButton = true;
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.cancel_interview_msg',
+		);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.cancel');
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.result.then(
+			() => {
+				if (this.activeInterview?._id) {
+					this.isLoading = true;
+					this.talentAcquisitionService
+						.cancelInterview({ applicationId: this.activeInterview?._id })
+						.subscribe({
+							next: updatedInterview => {
+								this.activeInterview = updatedInterview;
+								this.toastService.showToastMessage({
+									message: this.translateService.instant(
+										'talent_acquisition.interview_cancelled_successfully',
+									),
+								});
+							},
+							complete: () => {
+								this.isLoading = false;
+							},
+						});
+				}
+			},
+
+			() => {},
+		);
 	}
 
 	openMoveToUnsuccessfulModal(): void {
@@ -1208,8 +1248,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.activeInterview?.evaluation.filter(
 					(evaluation: Evaluation) =>
 						evaluation.submitted &&
-						this.activeInterview?.interviewers.some(
-							interviewer => interviewer.interviewer._id === evaluation.by?._id,
+						this.activeInterview?.interviewers.some(interviewer =>
+							this.talentAcquisitionService.isEvaluationFormFilled({
+								evaluatedBy: evaluation.by?._id,
+								interviewer,
+							}),
 						),
 				).length >= this.activeInterview?.interviewers?.filter(interviewer => !interviewer.listener)?.length
 			);

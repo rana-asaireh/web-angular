@@ -452,10 +452,11 @@ export class AuthService {
 			)
 			.pipe(
 				map((prepareUserData: UserData) => {
-					prepareUserData = this.prepareUserData(prepareUserData);
-					this.currentUser.setUserData(prepareUserData, true);
-					this.currentUser.pushLoginEventToDataLayer();
-
+					if (prepareUserData?.token) {
+						prepareUserData = this.prepareUserData(prepareUserData);
+						this.currentUser.setUserData(prepareUserData, true);
+						this.currentUser.pushLoginEventToDataLayer();
+					}
 					return prepareUserData;
 				}),
 			);
@@ -484,7 +485,7 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					+`/auth/${
+					`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
 				clientId: ssoProvider.required_fields.client_id,

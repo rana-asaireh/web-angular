@@ -105,6 +105,7 @@ export interface CheckListItem {
 	name: string;
 	actions: ChecklistAction[];
 	incharge_levels: InchargeLevels[];
+	allowed_first_level_approvers: string[];
 	project_locations: DropdownListItem[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
@@ -141,6 +142,14 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	request_on_demand?: boolean;
+	on_demand?: {
+		shared?: Boolean;
+		shared_at?: Date;
+		shared_by?: string;
+		original_incharge?: string[];
+		original_incharge_officers?: string[];
+	};
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
 }

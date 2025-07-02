@@ -14,12 +14,12 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { User } from '@shared/models/user.model';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
@@ -42,19 +42,27 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
+	EMPLOYEE_EMAIL,
 	INPUT_BUILDER_TYPES,
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
-import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/constants/stages';
+import {
+	CHECKLIST_INCHARGE_STATUS,
+	CHECKLIST_STATUS,
+	CHECKLIST_STATUS_CODE,
+	STAGE_ACTIONS,
+} from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
-import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
+import { generateDateObject } from '@shared/utilities/dates';
+import { SignatureData } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -107,12 +115,25 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			withDeleted: true,
 		},
 	};
+	time: DynamicInput = {
+		key: 'time',
+		label: 'talent_acquisition.time',
+		type: INPUT_BUILDER_TYPES.TIME_PICKER,
+		config: {
+			meridian: true,
+			spinners: false,
+		},
+		validations: {
+			exists: true,
+		},
+	};
 	isLoading = false;
 	haveApprovers = false;
 	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
 
@@ -130,6 +151,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private integrationsService: IntegrationsService,
 		private applicationDetailService: ApplicationDetailService,
 		private joiningDateInputService: JoiningDateFieldService,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {
@@ -140,6 +162,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
+		this.initPermissions();
+	}
+
+	initPermissions(): void {
+		this.canShareChecklistWithIncharge =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	initializeUserData(): void {
@@ -155,8 +184,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	processInputDefinition(): void {
 		const { type } = this.item.input_definition || {};
-		this.isReferenceCheckType = this.item.input_definition?.type === REFERENCE_CHECK;
-		this.isCompositeType = this.item.input_definition?.type === COMPOSITE;
 		switch (type) {
 			case VISA_MANAGEMENT:
 				this.isVisaDropdown = true;
@@ -172,14 +199,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			case COMPOSITE:
 				this.isCompositeType = true;
 				break;
+			case EMPLOYEE_EMAIL:
+				this.handleEmploymentEmailInput();
+				break;
 			default:
 				this.handleStandardInputDefinition();
 		}
 	}
 
-	handleStandardInputDefinition(): void {
+	handleEmploymentEmailInput(): void {
 		const inputDefinition = this.item.input_definition;
 		if (inputDefinition?.type === INPUT_BUILDER_TYPES.DATE && inputDefinition?.is_joining_date) {
+			this.handleJoiningDate();
+		} else {
+			this.setupChecklistItemInputDefinition();
+		}
+		this.checkIfChecklistRequired();
+	}
+	handleStandardInputDefinition(): void {
+		const inputDefinition = this.item.input_definition;
+		const { type, is_joining_date, is_joining_date_time } = inputDefinition || {};
+		if (type === INPUT_BUILDER_TYPES.DATE && (is_joining_date || is_joining_date_time)) {
 			this.handleJoiningDate();
 		} else {
 			this.setupChecklistItemInputDefinition();
@@ -198,8 +238,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	setupChecklistItemInputDefinition(): void {
 		const inputDefinition = this.item.input_definition;
+		const isEmploymentEmail = inputDefinition?.type === EMPLOYEE_EMAIL;
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
+			type: isEmploymentEmail ? INPUT_BUILDER_TYPES.TEXT_INPUT : inputDefinition?.type,
 			dropdown_values_type:
 				inputDefinition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
 					? DROPDOWN_VALUES_SECTION_TYPES.JOB_POST
@@ -211,6 +253,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				hideTopLabel: false,
 				markForCheck: true,
 			},
+			validations: {
+				...inputDefinition?.validations,
+				isEmail: isEmploymentEmail || !!inputDefinition?.validations?.isEmail,
+			},
 		};
 	}
 
@@ -218,10 +264,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.getApplicationOffersHistory(this.application?._id, lastOfferStageId, false, false, 'created_at:desc')
 			.subscribe((offersList: JobOffer[]) => {
-				if (offersList.length) {
-					this.initializeDateInput({ selectedDate: offersList[0].approved_by_jobseeker.joining_date });
-					this.ref.markForCheck();
-				}
+				this.initializeDateInput({ selectedDate: offersList?.[0]?.approved_by_jobseeker?.joining_date });
+				this.ref.markForCheck();
 			});
 	}
 
@@ -245,9 +289,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
+			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
 			config: {
 				...inputDefinition?.config,
-				...(inputDefinition?.is_joining_date && {
+				...((inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) && {
 					markDisabled: (date: NgbDate): boolean => {
 						return this.joiningDateInputService.checkDisabledDates({
 							dateValue: date,
@@ -388,6 +433,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				};
 			}
 
+			if (
+				this.item.input_definition?.type !== DYNAMIC_DOCUMENT &&
+				this.item.input_definition?.is_joining_date_time
+			) {
+				this.time = { ...this.time, answer: this.item?.input_definition?.answer };
+			}
+
 			if (this.item.document && this.item.input_definition) {
 				// this is necessary because old document items were stored with input_definition
 				this.item.input_definition = undefined;
@@ -482,6 +534,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(isNotNullable(result) && result),
 		};
 
+		const { input_definition } = this.item || {};
+		const { is_joining_date, is_joining_date_time } = input_definition || {};
+
 		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant(
@@ -492,7 +547,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
-			if (this.item?.input_definition?.is_joining_date) {
+			if (is_joining_date || is_joining_date_time) {
 				this.initializeDateInput();
 			}
 		});
@@ -503,6 +558,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
+		if (this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) {
+			return false;
+		}
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
 		if (this.item.two_way_upload) {
 			if (this.lastAction) {
@@ -625,10 +683,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
 					);
 				const isCurrentUserDidTheLastAction =
-					this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-					(isDynamicDocument ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
-							!!this.lastAction?.file));
+					(this.lastAction.created_by._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
+					isDynamicDocument ||
+					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && !!this.lastAction?.file);
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||
@@ -665,26 +722,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isCurrentUserCanConfirm(): boolean {
-		let canConfirm = false;
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
-			canConfirm = true;
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE);
-		}
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
-			canConfirm = this.isOfficerAndCanApprove;
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER);
-		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) && !canConfirm) {
-			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
-		}
-		return canConfirm;
+		const userType = this.currentUserService.getUserType();
+
+		const approvers = this.item?.current_approver?.approvers;
+		const { CANDIDATE, AGENCY, RECRUITER } = IN_CHARGE;
+		const { officer, recruiter, hiring_manager } = FIXED_ROLES;
+
+		return (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			(userType === USER_TYPES.JOB_SEEKER && approvers?.includes(CANDIDATE)) ||
+			(userType === USER_TYPES.AGENCY && approvers?.includes(AGENCY)) ||
+			(this.currentUserService.hasFixedRole(officer.key) && this.isOfficerAndCanApprove) ||
+			(this.currentUserService.hasFixedRole(recruiter.key) && approvers?.includes(RECRUITER)) ||
+			(this.currentUserService.hasFixedRole(hiring_manager.key) && this.isHiringManagerTurn())
+		);
 	}
 
 	canViewDynamicDocument(): boolean {
@@ -776,6 +827,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	isHiringManagerTurn(): boolean {
+		const currentUser = this.currentUserService.getUserData()?.user;
+		return (
+			this.currentUserService.isHiringManager() &&
+			this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER) &&
+			currentUser &&
+			!!this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+				admins.some(({ _id }) => _id === currentUser._id),
+			)
+		);
+	}
+
 	canApproveReject(): boolean {
 		if (!this.editableMode) {
 			return false;
@@ -788,9 +851,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 
-		const hiringManagerTurns =
-			this.currentUserService.isHiringManager() &&
-			this.item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
+		const hiringManagerTurns = this.isHiringManagerTurn();
 
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 		if (this?.currentUserObject?.type === USER_TYPES.AGENCY) {
@@ -1005,13 +1066,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		const { label, type } = this.item.input_definition || {};
+
 		if (
 			!this.item.required_field &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+			(type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				type === INPUT_BUILDER_TYPES.FREE_TEXT ||
+				type === INPUT_BUILDER_TYPES.DATE)
 		) {
-			const label = this.item.input_definition.label;
-			if (label && this.formGroup?.value[`${label}`] === '') {
+			if (label && !this.formGroup?.value[`${label}`]) {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
 				});
@@ -1020,17 +1083,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[label || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
 						application_id: this.application._id,
 						fahr_grade_id:
 							this.jobTemplateGrads
-								?.find(
-									option =>
-										option._id === this.formGroup?.value[this.item.input_definition?.label || ''],
-								)
+								?.find(({ _id }) => _id === this.formGroup?.value[label || ''])
 								?.fahr_grade_id.toString() || '',
 					})
 					.subscribe(() => {
@@ -1042,8 +1102,29 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	saveItem(extraPayload: any = {}): void {
+	prepareAdditionalData(): any[] {
+		const formattedResponse: any[] = [];
+		(this.formGroup?.get('additional_data') as FormArray)
+			?.getRawValue()?.[0]
+			.fields.forEach((field: { [key in string]: any }) => {
+				this.profileSchemaService.formatFieldResponse({ formattedResponse, field });
+			});
+		return formattedResponse;
+	}
+
+	saveItem(
+		extraPayload: any = {},
+		signatureDetails?: SignatureData,
+		dynamicModal?: NgbModalRef,
+		signatureModal?: NgbModalRef,
+	): void {
+		const answer = this.getInputDefinitionAnswers();
+		if (signatureDetails) {
+			answer[0] = { ...answer[0], ...signatureDetails };
+		}
+		const { hospital, referrersFormArray } = this.formGroup?.getRawValue() || {};
 		this.isLoading = true;
+		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
@@ -1053,12 +1134,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(this.item.input_definition && {
 				input_definition: {
 					...this.item.input_definition,
-					answer: this.getInputDefinitionAnswers(),
+					answer,
 				},
 			}),
 			...extraPayload,
-			hospital: this.formGroup?.value.hospital,
-			additional_data: this.formGroup?.value?.additional_data || [],
+			hospital,
+			additional_data: additionalData || [],
+			reference_check: referrersFormArray || [],
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -1077,9 +1159,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;
 				const inputDefinition = this.item.input_definition;
-				if (inputDefinition?.is_joining_date) {
+				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
 				}
+				dynamicModal?.close();
+				signatureModal?.close();
 			},
 			() => {
 				this.isLoading = false;
@@ -1108,9 +1192,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					(formValues[this.item.input_definition.label] || ''),
 			];
 		}
-		if (this.isReferenceCheckType) {
-			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
+
+		if (this.item.input_definition?.is_joining_date_time) {
+			const { label } = this.item.input_definition;
+			return this.generateJoiningDateTimePayload({ formValue: this.formGroup?.value, label }) ?? [];
 		}
+
 		return [formValues[this.item.input_definition?.label || '']];
 	}
 
@@ -1134,33 +1221,52 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
+	private isSignatureRequiredForUser(): boolean {
+		if (!this.item.input_definition?.add_signature) {
+			return false;
+		}
+		const { incharge_levels: inchargeLevels = [] } = this.item || {};
+		const lastIncharge = inchargeLevels?.[inchargeLevels?.length - 1];
+		const lastStatus = lastIncharge?.status;
+		const roles = this.mapUserTypeToIncharge();
+		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
+
+		const isUserInCharge = lastIncharge?.incharge?.some(i => roles.some(r => r.toLowerCase() === i.toLowerCase()));
+
+		return (
+			!!lastIncharge &&
+			(isUserInCharge || this.isSuperAdmin) &&
+			// If there's only one incharge level, the backend doesn't return a status for it
+			// So we treat it as eligible without checking status
+			(inchargeLevels?.length === 1 || [PENDING, COMPLETED].includes(lastStatus || ''))
+		);
+	}
+
 	openDynamicDocumentModal(): void {
-		const modal = this.modalService.open(DynamicDocumentModalComponent, {
-			size: 'xl',
-			centered: true,
-		});
+		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
-		modal.result
-			.then(
-				(result: { answer: any; document_content?: string }) => {
-					if (this.item.input_definition) {
-						this.item.input_definition.answer = result.answer;
-						this.saveItem({
-							document_content: result.document_content,
-						});
-						// check if submit pdf is clicked
-						if (result.document_content) {
-							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-						}
+		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
+		modal.componentInstance.formSubmitted.subscribe({
+			next: (result: {
+				answer: any;
+				document_content?: string;
+				signatureData?: SignatureData;
+				signatureModal?: NgbModalRef;
+			}) => {
+				if (this.item.input_definition) {
+					const { answer, document_content, signatureData } = result;
+					this.item.input_definition.answer = answer;
+					this.saveItem({ document_content }, signatureData, modal, result.signatureModal);
+					if (document_content) {
+						this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 					}
-				},
-				() => {},
-			)
-			.catch(() => {});
+				}
+			},
+		});
 	}
 
 	loadBayanatiGradOptions(): void {
@@ -1219,5 +1325,91 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.getReason();
+	}
+
+	openShareChecklistItemModal(): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		modalRef.componentInstance.header = 'talent_acquisition.share_item_with_in_charge';
+		modalRef.componentInstance.type = MODAL_TYPES.FORM;
+		modalRef.componentInstance.submitLabel = 'talent_acquisition.share';
+		modalRef.componentInstance.confirmationType = 'submit';
+		modalRef.componentInstance.inputs = [
+			{
+				key: 'incharge',
+				label: 'talent_acquisition.select_in_charge_users',
+				options: this.checklistItemService.getShareInchargeOptions({ checklistItem: this.item }),
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					multiple: true,
+				},
+				validations: {
+					exists: true,
+				},
+			},
+		] as DynamicInput[];
+		modalRef.result
+			.then(({ incharge }: { incharge: string[] }) => {
+				this.checklistItemService
+					.shareChecklistItem({
+						id: this.application._id,
+						incharge,
+						stage_id: this.currentStage._id,
+						category_id: this.currentCategory._id,
+						checklist_id: this.item._id,
+					})
+					.subscribe(() => {
+						this.checklistItemUpdated.emit();
+						this.toastService.showToastMessage({
+							message: this.translateService.instant(
+								'talent_acquisition.checklist_item_shared_successfully',
+							),
+						});
+					});
+			})
+			.catch(() => {});
+	}
+
+	generateJoiningDateTimePayload({
+		formValue,
+		label,
+	}: {
+		formValue: {
+			year?: number;
+			month?: number;
+			day?: number;
+			hour?: string;
+			minute?: string;
+			time?: { hour?: string; minute?: string };
+		};
+		label: string;
+	}): {
+		year: number;
+		month: number;
+		day: number;
+		hour: number;
+		minute: number;
+		second: number;
+	}[] {
+		const date = formValue[label as keyof typeof formValue];
+		const time = formValue.time;
+
+		const { year, month, day } = (date as { year?: number; month?: number; day?: number }) || {};
+		const { hour: hourStr, minute: minuteStr } = time || {};
+
+		const hour = Number(hourStr);
+		const minute = Number(minuteStr);
+
+		return [
+			{
+				year: year ?? 0,
+				month: month ?? 0,
+				day: day ?? 0,
+				hour,
+				minute,
+				// 'second: 0' is to ensure consistency with the time model used in the TimePickerComponent
+				// Setting 'second' to 0 avoids undefined behavior and ensures valid payload structure on submission.
+				second: 0,
+			},
+		];
 	}
 }

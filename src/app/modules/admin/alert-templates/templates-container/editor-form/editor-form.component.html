@@ -31,6 +31,38 @@
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
+			<div class="d-flex flex-column align-items-start py-4 px-3 gap-1" *ngIf="isCustomTemplates">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="automatedEmailToggle"
+					(change)="onSendEmailCheckboxChange()"
+				></hyr-dynamic-input-painter>
+				<div class="row w-100 py-2" *ngIf="isSendEmailEnabled">
+					<hyr-dynamic-input-painter
+						[inputData]="emailTiming"
+						[formGroup]="formGroup"
+						class="col-12 col-md-6 col-lg-4"
+					></hyr-dynamic-input-painter>
+
+					<hyr-dynamic-input-painter
+						[inputData]="referencePoint"
+						[formGroup]="formGroup"
+						class="col-12 col-md-6 col-lg-4"
+					></hyr-dynamic-input-painter>
+
+					<div class="col-12 col-md-6 col-lg-4">
+						<label class="form-label">{{
+							'settings.email_templates.configure_timing_for_email' | translate
+						}}</label>
+						<span
+							class="form-control cursor-pointer bg-white border rounded px-3 py-2"
+							(click)="onDateTimeClicked()"
+						>
+							{{ emailScheduleLabel || ('others.select' | translate) }}
+						</span>
+					</div>
+				</div>
+			</div>
 		</div>
 		<div class="p-3 mb-3 document-variables-container">
 			<p class="text-heading fs-14">
@@ -49,6 +81,7 @@
 				></hyr-copy>
 			</div>
 		</div>
+
 		<div class="bg-white py-4 px-3">
 			<div>
 				<div class="d-flex justify-content-center">
@@ -58,7 +91,11 @@
 					<div class="mb-4">
 						<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
 					</div>
-					<hyr-editor [editorData]="editorContent" (changed)="editorContentChanged($event)"></hyr-editor>
+					<hyr-editor
+						[editorData]="editorContent"
+						(changed)="editorContentChanged($event)"
+						[customConfigurations]="editorConfig"
+					></hyr-editor>
 				</div>
 			</div>
 		</div>
