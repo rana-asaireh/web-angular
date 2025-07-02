@@ -410,6 +410,15 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	enableCvConfirmationOnApply: DynamicInput = {
+		key: 'enable_cv_confirmation_on_apply',
+		label: 'technical_settings.enable_cv_confirmation_on_apply',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	currencyExchangeServiceUrl: DynamicInput = {
 		key: 'currency_exchange_url',
 		label: 'technical_settings.currency_exchange_url',
@@ -1844,6 +1853,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
+				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 			} = websiteSettings;
@@ -2115,6 +2125,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.enable_print_interview_details = enable_print_interview_details;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
+			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			this.ref.detectChanges();
@@ -2463,6 +2474,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
+				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 			} = this.formGroup.value;
@@ -2718,6 +2730,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
+				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(

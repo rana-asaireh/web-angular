@@ -68,6 +68,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
 	@Input() resetOnChangeInputType = true;
+	@Input() showReferenceErrorMessageLimits = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	@Output() joiningDatesChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
@@ -379,6 +380,19 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 		value: 1,
 	});
+
+	minimumNumberOfReferences: InputBase<number> = new InputBase({
+		label: '',
+		key: 'minimum_number_of_references',
+		validation: {
+			required: true,
+		},
+		config: {
+			min: 1,
+		},
+		value: 1,
+	});
+
 	joningDateCheckBox?: DynamicInput;
 	joningDateTimeCheckBox?: DynamicInput;
 	addSignature?: DynamicInput;
@@ -639,6 +653,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
 			this.maximumNumberOfReferences.value = this.inputData.maximum_number_of_references;
+			this.minimumNumberOfReferences.value = this.inputData.minimum_number_of_references;
 			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
 			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
 		} else {
@@ -651,10 +666,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		}
 		if (this.inputData?.type === REFERENCE_CHECK) {
-			this.formGroup.addControl(
-				this.maximumNumberOfReferences.key,
-				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
-			);
+			this.addReferenceLimitsControlsToFormGroup();
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
@@ -713,6 +725,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowJoiningDateTimeCheckbox();
 		this.checkIfCanSecondaryEmailCheckbox();
 		this.checkIfCanShowAddSignatureCheckbox();
+	}
+
+	addReferenceLimitsControlsToFormGroup(): void {
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
+		referenceLimits.forEach(reference => {
+			this.formGroup.addControl(reference.key, this.inputsGenerator.generateFormControl(reference));
+		});
+	}
+
+	removeReferenceLimitsControlsFromFormGroup(): void {
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
+		referenceLimits.forEach(reference => {
+			this.formGroup.removeControl(reference.key);
+		});
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -920,12 +946,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 		if ($event.id === REFERENCE_CHECK) {
 			this.maximumNumberOfReferences.value = 1;
-			this.formGroup.addControl(
-				this.maximumNumberOfReferences.key,
-				this.inputsGenerator.generateFormControl(this.maximumNumberOfReferences),
-			);
-		} else if (this.formGroup.contains(this.maximumNumberOfReferences.key)) {
-			this.formGroup.removeControl(this.maximumNumberOfReferences.key);
+			this.minimumNumberOfReferences.value = 1;
+			this.addReferenceLimitsControlsToFormGroup();
+		} else {
+			this.removeReferenceLimitsControlsFromFormGroup();
 		}
 
 		this.initShowFilterAsInput();
@@ -949,23 +973,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanSecondaryEmailCheckbox();
 		this.checkIfCanShowAddSignatureCheckbox();
 		this.inputTypeChanged.emit($event);
-	}
-
-	resetInputFilterInput(): void {
-		// hide filter for textarea and upload inputs
-		if (
-			this.inputData?.config &&
-			(this.selectedInputTypeValue === INPUT_BUILDER_TYPES.UPLOAD ||
-				this.selectedInputTypeValue === INPUT_BUILDER_TYPES.FREE_TEXT)
-		) {
-			this.inputData.searchable = false;
-			this.formGroup.patchValue({ searchable: false });
-			this.formGroup.patchValue({ show_filter_as: null });
-		}
-
-		if (this.formGroup.value.searchable) {
-			this.formGroup.patchValue({ show_filter_as: this.selectedInputTypeValue });
-		}
 	}
 
 	dropDownValueChanged($event: any): void {

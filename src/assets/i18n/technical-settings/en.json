@@ -1,6 +1,7 @@
 {
     "technical_settings": {
         "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
+        "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
         "enable_internal_data_hub" :"Enable Internal Data Hub",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "hiring_program_enabled":"Enable Hiring Programs",

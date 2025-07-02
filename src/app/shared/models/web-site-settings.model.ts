@@ -188,6 +188,7 @@ export interface WebsiteSettings {
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
+	enable_cv_confirmation_on_apply: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
