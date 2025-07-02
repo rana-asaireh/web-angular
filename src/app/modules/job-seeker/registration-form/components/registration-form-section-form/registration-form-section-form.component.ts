@@ -454,7 +454,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			subfield.answer =
 				[INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(subfield.type) &&
 				subfield.multiple
-					? this.profileData[fieldKey][compositeIndex][subFieldKey].map((item: Item) => {
+					? this.profileData[fieldKey][compositeIndex][subFieldKey]?.map((item: Item) => {
 							return item?._id || item;
 					  })
 					: this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
