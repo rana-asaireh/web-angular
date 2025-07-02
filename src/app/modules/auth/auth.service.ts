@@ -23,7 +23,6 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
-
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';

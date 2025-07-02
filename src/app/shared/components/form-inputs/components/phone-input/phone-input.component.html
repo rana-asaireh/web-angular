@@ -13,7 +13,7 @@
 		(keydown.enter)="onChange()"
 		(keypress)="numberInputValidator($event)"
 		[attr.disabled]="input?.config?.isDisabled ? input?.config?.isDisabled : null"
-		(blur)="isValidNumber()"
+		(blur)="numericRegexCheck()"
 	/>
 </div>
 <label *ngIf="!validNumber" class="text-danger fs-11 my-1">{{ 'validation.invalid_number' | translate }}</label>
