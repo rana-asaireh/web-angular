@@ -33,7 +33,7 @@ import {
 	URL_REGEX,
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
-	HTTP_URL_REGEX,
+	HTTPS_URL_REGEX,
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -557,7 +557,7 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.redirect_url',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
-			pattern: HTTP_URL_REGEX,
+			pattern: HTTPS_URL_REGEX,
 			exists: true,
 		},
 		config: {
