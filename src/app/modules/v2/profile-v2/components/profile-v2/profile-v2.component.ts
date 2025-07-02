@@ -326,6 +326,7 @@ export class ProfileV2Component implements OnInit {
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
 			});
+			console.log('Profile schema', this.schema);
 		});
 	}
 
@@ -426,7 +427,7 @@ export class ProfileV2Component implements OnInit {
 		};
 		this.editModal.componentInstance.websiteSettings = this.websiteSettings;
 		this.editModal.componentInstance.schemaUtils = this.schemaUtils.apiCalls;
-		this.editModal.componentInstance.allFieldsArray = this.allFieldsArray;
+		this.editModal.componentInstance.allFieldsInCustomSection = this.allFieldsArray;
 		this.editModal.componentInstance.isLoading = this.isLoading;
 		this.editModal.componentInstance.submitButtonClicked.subscribe(
 			(result: {

@@ -16,7 +16,7 @@ import { isNotNullable } from '@shared/utilities/object';
 export class ProfileSubmitModalComponent implements OnInit {
 	@Input() schema!: Schema;
 	@Input() fields!: Omit<Profile, 'tags'> & { tags: string[] };
-	@Input() allFieldsArray?: DynamicInput[] = [];
+	@Input() allFieldsInCustomSection?: (DynamicInput & { sectionKey?: string })[] = [];
 	@Output() submitButtonClicked = new EventEmitter();
 	modalSchema!: ModalWrapper;
 	isLoading = false;
@@ -42,17 +42,14 @@ export class ProfileSubmitModalComponent implements OnInit {
 			scrollable: !['tags', 'customSection']?.includes(this.schema?.apiCallKey),
 		};
 	}
-	mergePreDefinedCompositeFields(
-		field: { [key: string]: any },
-		allFieldsArray?: (DynamicInput & { sectionKey?: string })[],
-	): void {
-		if (field.type !== 'composite' || !allFieldsArray?.length) {
+	mergePreDefinedCompositeFields(field: { [key: string]: any }): void {
+		if (field.type !== 'composite' || !this.allFieldsInCustomSection?.length) {
 			return;
 		}
 
 		const customFieldsPreDefined: Record<string, DynamicInput> = {};
 
-		allFieldsArray.forEach(allField => {
+		this.allFieldsInCustomSection.forEach(allField => {
 			if (allField.sectionKey === field.key && allField.pre_defined) {
 				customFieldsPreDefined[allField.key] = allField;
 			}
@@ -73,7 +70,7 @@ export class ProfileSubmitModalComponent implements OnInit {
 		this.sectionFormArray.markAllAsTouched();
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: { [key in string]: any }) => {
 			if (this.schema.apiCallKey === 'customSection') {
-				this.mergePreDefinedCompositeFields(field, this.allFieldsArray);
+				this.mergePreDefinedCompositeFields(field);
 				formattedResponse = { ...field };
 				// this an example of data we are handling
 				// {
