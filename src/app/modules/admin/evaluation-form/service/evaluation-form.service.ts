@@ -8,12 +8,18 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class EvaluationFormService {
-	constructor(private http: HttpClient, private ngbModal: NgbModal, private translateService: TranslateService) {}
+	constructor(
+		private http: HttpClient,
+		private ngbModal: NgbModal,
+		private translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	// get all list
 	getAll(filter: {}): Observable<any> {
@@ -99,10 +105,8 @@ export class EvaluationFormService {
 					.filter(interviewer => !interviewer?.listener)
 					.map(interviewer => {
 						return {
-							_id: interviewer.interviewer._id,
-							option:
-								interviewer?.interviewer?.full_name ||
-								`${interviewer.interviewer.first_name} ${interviewer.interviewer.last_name}`,
+							_id: interviewer?._id,
+							option: this.talentAcquisitionService.getInterviewerLabel({ interviewer }),
 						};
 					}),
 				validations: { exists: true },

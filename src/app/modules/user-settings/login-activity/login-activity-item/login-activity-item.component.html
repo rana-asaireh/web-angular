@@ -1,0 +1,29 @@
+<div
+	class="d-flex justify-content-between align-items-center py-3"
+	[ngClass]="{ 'border-1 border-bottom': showBorder }"
+>
+	<div>
+		<p
+			class="m-0 font-weight-bold mb-1"
+			[ngClass]="{
+				'text-success': isActiveSession,
+				'text-danger': !isActiveSession
+			}"
+		>
+			{{ (isCurrentSession ? 'user_settings.current_session' : 'user_settings.' + session?.status) | translate }}
+		</p>
+		<p class="font-weight-bold m-0 mb-1">{{ session?.country | getFieldTranslation }}</p>
+		<p class="m-0 mb-1">{{ session?.ip }}</p>
+		<hyr-date [date]="session?.created_at" formatType="dateAndTime"></hyr-date>
+	</div>
+
+	<hyr-button
+		*ngIf="isActiveSession && !isCurrentSession"
+		[block]="true"
+		size="btn-lg"
+		(click)="logoutSession()"
+		label="user_settings.logout"
+		type="btn-outline-primary"
+	>
+	</hyr-button>
+</div>
