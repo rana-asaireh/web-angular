@@ -66,9 +66,12 @@ export class SocketService {
 					this.takeActionsDependingOnQueueActionType[message_title]?.({ message_content });
 				},
 			);
-			this.socket.on(SOCKET_CHANNELS.BANNED_CANDIDATE, (data: { application_ids?: string[] }) => {
-				this.socketEventsService.emit(SOCKET_CHANNELS.BANNED_CANDIDATE, data);
-			});
+			this.socket.on(
+				SOCKET_CHANNELS.BANNED_CANDIDATE,
+				(data: { application_ids?: string[]; jobpost_ids?: string[] }) => {
+					this.socketEventsService.emit(SOCKET_CHANNELS.BANNED_CANDIDATE, data);
+				},
+			);
 		}
 	}
 
