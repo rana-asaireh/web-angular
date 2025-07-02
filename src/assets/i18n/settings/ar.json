@@ -234,6 +234,7 @@
 	            "update_success": "تم تحديث مجموعة المستخدمين بنجاح",
 	            "create_error": "حدث خطأ أثناء إنشاء مجموعة المستخدمين"
 	        },
+            "users.users_import_success": "تم استيراد بيانات المستخدمين بنجاح",
             "access_requests": {
                 "access_requests": "طلبات الوصول",
                 "accept": "قبول",

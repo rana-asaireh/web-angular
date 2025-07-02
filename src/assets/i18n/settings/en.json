@@ -235,6 +235,7 @@
 	        "update_success": "User group updated successfully",
 	        "create_error": "Error creating user group"
 	    },
+        "users.users_import_success": "Users have been imported successfully",
         "access_requests": {
             "access_requests": "Access Requests",
             "accept": "Accept",
