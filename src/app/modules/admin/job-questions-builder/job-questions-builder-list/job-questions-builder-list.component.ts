@@ -52,8 +52,8 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 				status: this.selectedFilter,
 			};
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getJobQuestionGroupsList(this.paginationService.pagination.page);
+			const page = +(params.get('page') || '1');
+			this.getJobQuestionGroupsList(page);
 		});
 	}
 
@@ -63,7 +63,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
 	}
 
-	getJobQuestionGroupsList(page: number = 1): void {
+	getJobQuestionGroupsList(page: number): void {
 		this.isLoading = true;
 		this.jobQuestionsService.getAll(page, this.searchQuery).subscribe(
 			(data: JobQuestions) => {

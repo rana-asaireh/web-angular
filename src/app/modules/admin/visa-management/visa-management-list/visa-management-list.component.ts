@@ -40,8 +40,8 @@ export class VisaManagementListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = queryParams?.term || '';
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getAllVisas(this.paginationService.pagination.page);
+			const page = +(params.get('page') || '1');
+			this.getAllVisas(page);
 		});
 	}
 
@@ -51,17 +51,13 @@ export class VisaManagementListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.VISA_MANAGEMENT_DELETE);
 	}
 
-	getAllVisas(page = 1): void {
+	getAllVisas(page: number): void {
 		this.visaManagementService
 			.getAllVisas({ page, visa_number: this.searchQuery, status: this.searchFilter })
 			.subscribe(
 				response => {
 					this.visaList = response;
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page,
-						response.totalDocs,
-						response.limit,
-					);
+					this.paginationService.setPagination(page, response.totalDocs, response.limit);
 					this.isLoading = false;
 				},
 				() => {
