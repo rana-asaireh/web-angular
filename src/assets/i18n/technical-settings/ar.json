@@ -1,6 +1,7 @@
 {
     "technical_settings": {
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
+        "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
         "both_posting_page": "الأحكام العامة (داخلي وخارجي)",
         "external_posting_page": "الأحكام العامة (خارجي)",
         "internal_posting_page": "الأحكام العامة (داخلي)",
