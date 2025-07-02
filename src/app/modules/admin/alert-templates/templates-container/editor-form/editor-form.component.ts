@@ -422,14 +422,14 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		this.templateData.schedule_email_enabled = this.isSendEmailEnabled;
 	}
 
+	cloneTemplateData(): void {
+		this.templateDataClone = cloneTemplateDataObject(this.templateData);
+	}
 	changeEmailTiming(): void {
 		this.templateData.schedule_email_config = {
 			...this.templateData.schedule_email_config,
 			when: this.formGroup.get(this.emailTiming.key)?.value || '',
 		};
-	}
-	cloneTemplateData(): void {
-		this.templateDataClone = cloneTemplateDataObject(this.templateData);
 	}
 
 	saveFormDataToTemplateData(): void {
