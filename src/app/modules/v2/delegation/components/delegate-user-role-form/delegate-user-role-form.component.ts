@@ -69,6 +69,7 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		this.generateDelegateRoleOptions();
 		if (!this.isGrantedUsersListType) {
 			this.handleDelegateRoleWhenUserRoleChangeSubscription();
+			this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue: this.initialUserRolesValue });
 		}
 	}
 
@@ -149,6 +150,10 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		}
 
 		this.generateDelegationPeriodDates({});
+	}
+
+	get initialUserRolesValue() {
+		return this.userFormGroup.get('roles')?.value;
 	}
 
 	generateDelegateRoleOptions(): void {
