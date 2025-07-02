@@ -651,21 +651,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return false;
 				}
 			}
-			if (this.isCompositeType) {
-				return !this.lastAction;
-			}
 			return true;
 		}
+
+		if (this.isCompositeType) {
+			return !this.lastAction || this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED;
+		}
+
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
-
-			if (this.isCompositeType) {
-				return !this.lastAction;
-			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
