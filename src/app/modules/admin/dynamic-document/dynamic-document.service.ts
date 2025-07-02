@@ -592,6 +592,10 @@ export class DynamicDocumentService {
 		if (answer?.length) {
 			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
 			const form = doc.querySelector('form');
+			//remove all checked boxes , then add the answers again
+			form?.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+				checkbox.removeAttribute('checked');
+			});
 			if (form) {
 				Object.keys(answer[0]).forEach(key => {
 					const input = form[key];
