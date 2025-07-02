@@ -31,9 +31,14 @@ export class LogoComponent implements OnInit {
 
 	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
+			event.preventDefault();
 			const { logo_redirect_url } = this.websiteSettingService.getWebsiteSettings();
 			if (logo_redirect_url) {
-				window.open(logo_redirect_url, '_blank');
+				let logoRedirectiUrl = logo_redirect_url;
+				if (!logoRedirectiUrl.startsWith('http://') && !logoRedirectiUrl.startsWith('https://')) {
+					logoRedirectiUrl = `https://${logoRedirectiUrl}`;
+				}
+				window.open(logoRedirectiUrl, '_blank');
 			} else {
 				this.router.navigate(['/']);
 			}
