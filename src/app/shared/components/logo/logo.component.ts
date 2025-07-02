@@ -32,16 +32,13 @@ export class LogoComponent implements OnInit {
 	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
 			const { logo_redirect_url } = this.websiteSettingService.getWebsiteSettings();
-			if (logo_redirect_url) {
-				window.open(logo_redirect_url, '_blank');
-			} else {
-				this.router.navigate(['/']);
-			}
+			const language = this.currentUserService.getCurrentLanguage();
+			const logoRedirectUrl = logo_redirect_url?.replace('${Language}', language);
+			logo_redirect_url ? window.open(logoRedirectUrl, '_blank') : this.router.navigate(['/']);
 		} else {
 			event.preventDefault();
 		}
 	}
-
 	loadImage() {
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.logoUrl?.length) {
