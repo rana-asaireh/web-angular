@@ -1,4 +1,8 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closePopup()" [isLoading]="isUploading">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitStageChecklistItemPopup()"
+	[isLoading]="isUploading"
+>
 	<ng-template #itemTemplate>
 		<div class="px-3 mt-3" *ngIf="form">
 			<div class="col-12 col-lg-6 mb-3 px-2">
@@ -225,10 +229,15 @@
 							*ngIf="form.value.level2_incharge?.includes(IN_CHARGE.OFFICER)"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="text-danger fs-11">
-						<div *ngIf="inChargeRequiredError" class="my-1">
+					<div class="text-danger fs-11 col-12 px-0">
+						<div *ngIf="inChargeUploadError" class="my-1">
 							{{ 'settings.stages_builder.in_charge_required' | translate }}
 						</div>
+					</div>
+				</div>
+				<div class="text-danger fs-11">
+					<div *ngIf="inChargeLevelsError" class="my-1">
+						{{ 'settings.stages_builder.all_in_charges_must_be_selected' | translate }}
 					</div>
 				</div>
 			</div>
@@ -505,7 +514,7 @@
 			</div>
 			<div class="error-messages text-danger fs-11">
 				<div *ngIf="canApproveError" class="my-1">
-					{{ 'settings.stages_builder.can_confirmed_required_v1' | translate }}
+					{{ 'settings.stages_builder.all_approvers_must_be_selected' | translate }}
 				</div>
 			</div>
 		</div>
