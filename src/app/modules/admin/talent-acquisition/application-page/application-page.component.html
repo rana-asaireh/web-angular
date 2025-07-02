@@ -87,7 +87,7 @@
 							<span class="mb-1 text-color">
 								{{ 'talent_acquisition.ref_id' | translate }}:
 								<span class="text-primary">
-									{{ application?.jobseeker?.job_seeker_sequential_id }}
+									{{ application?.jobseeker?.jssi }}
 								</span>
 							</span>
 
@@ -111,6 +111,7 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
 
 
 

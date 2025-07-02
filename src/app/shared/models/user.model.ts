@@ -39,7 +39,7 @@ export interface User {
 	admin_org_structures?: OrgStructure[];
 	profile_picture?: string;
 	name?: string;
-	job_seeker_sequential_id?: string;
+	jssi?: string;
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
 	multi_factor_authentication_enabled: boolean;

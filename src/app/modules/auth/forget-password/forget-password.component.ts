@@ -15,7 +15,6 @@ import { RecaptchaService } from '../recaptcha.service';
 export class ForgetPasswordComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	formSubmittedSuccessfully = false;
-	errorMsg = '';
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -66,15 +65,13 @@ export class ForgetPasswordComponent implements OnInit, OnDestroy {
 	submitForgetPassword = ({ email, token, emailType }: { email: string; token: string; emailType: string }) => {
 		this.isLoading = true;
 		this.formSubmittedSuccessfully = false;
-		this.errorMsg = '';
 		this.authService.forgetPassword({ email, token, emailType }).subscribe(
 			() => {
 				this.isLoading = false;
 				this.formSubmittedSuccessfully = true;
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
 			},
 		);
 	};

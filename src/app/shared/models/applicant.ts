@@ -90,7 +90,7 @@ export interface JobSeeker {
 	completed_at: Date;
 	reset_password_sent_at: Date;
 	reset_password_token: string;
-	job_seeker_sequential_id: number;
+	jssi: number;
 	ratings: Rating[];
 	folder?: string;
 	score?: number;
