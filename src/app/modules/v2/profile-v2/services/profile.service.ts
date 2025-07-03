@@ -2,6 +2,7 @@ import {
 	RegistrationFormExtendedFields,
 	RegistrationForm,
 	RegistrationFormStep,
+	RegistrationFormSection,
 } from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
@@ -370,5 +371,50 @@ export class ProfileService {
 				isWarning: true,
 			});
 		}
+	}
+
+	// TODO: getAffectField its use also in hyr-registration-form-section-form We will remove it in hyr-registration-form-section-form
+	getAffectField(targetInputId: string, registrationFormStep: any): any {
+		let fieldIndex = -1;
+		let subFieldIndex = -1;
+		return registrationFormStep?.sections
+			.map((section: RegistrationFormSection, sectionIndex: number) => {
+				fieldIndex = section.fields.findIndex((field: DynamicInput) => {
+					if (field?.children?.length) {
+						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
+							//HYR-9931 added key because id could be changed from backend  , this one is applied STC Client.
+							return (subField._id || subField?.key) === targetInputId;
+						});
+					}
+					//HYR-9931 added .key because the id could be changed from backend , this one is applied to STC Client. to add dependency for composites in onboarding stage
+					return (field._id || field?.key) === targetInputId || subFieldIndex > -1;
+				});
+				return {
+					fieldIndex,
+					subFieldIndex,
+					subField: section.fields[fieldIndex]?.children?.[subFieldIndex],
+					field: section.fields[fieldIndex],
+					sectionIndex,
+				};
+			})
+			.filter(
+				(targetFields: {
+					sectionIndex: number;
+					fieldIndex: number;
+					subFieldIndex: number;
+					field: DynamicInput;
+				}) => {
+					if (targetFields.subFieldIndex) {
+						return (
+							targetFields.sectionIndex !== -1 &&
+							targetFields.fieldIndex !== -1 &&
+							targetFields.subFieldIndex &&
+							targetFields.field
+						);
+					} else {
+						return targetFields.sectionIndex !== -1 && targetFields.fieldIndex !== -1 && targetFields.field;
+					}
+				},
+			);
 	}
 }
