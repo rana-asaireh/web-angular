@@ -22,12 +22,12 @@
 				</div>
 				<div
 					*ngFor="let input of inputsFilterSchema; let last = last"
-					class="col-xl-auto col-sm-12 col-md-4 px-1"
+					class="col-xl-auto col-sm-12 col-md-4 px-1 py-1"
 					[ngClass]="{ 'flex-grow-1': !last }"
 				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
 				</div>
-				<div class="d-flex px-md-2">
+				<div class="d-flex px-md-2 py-1">
 					<hyr-button
 						type="btn-primary"
 						size="btn-lg"
