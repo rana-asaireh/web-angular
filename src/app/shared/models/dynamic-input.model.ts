@@ -9,8 +9,8 @@ import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
-import { Observable } from 'rxjs';
 import { Params } from '@angular/router';
+import { Observable } from 'rxjs';
 
 export interface DynamicInput {
 	_id?: string;

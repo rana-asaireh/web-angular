@@ -1142,7 +1142,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.inChargeUploadError = !isAssignInchargeEnabled && !this.isInChargeValid();
 		const hasInChargeError = this.inChargeUploadError || this.inChargeLevelsError;
 		this.canApproveError = this.isCanApproveRequired();
-		return !hasInChargeError && !this.canApproveError;
+		return !hasInChargeError && !this.canApproveError && !this.showReferenceErrorMessageLimits;
 	}
 
 	resetInchargeLevels(): void {
@@ -1578,7 +1578,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.removeControl(this.level1Incharge.key);
 		}
 		const validateFormErrors = this.validateFormErrors();
-		if (this.form?.valid && validateFormErrors && !this.showReferenceErrorMessageLimits) {
+		if (this.form?.valid && validateFormErrors) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
 			const incharge = this.getInchargeLevels();

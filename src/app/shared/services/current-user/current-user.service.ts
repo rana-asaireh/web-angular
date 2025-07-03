@@ -20,8 +20,8 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
-import { ApiResponse } from '@shared/models/api-response';
 import { removeCookie, setCookieValue } from '@shared/utilities/cookies';
+import { ApiResponse } from '@shared/models/api-response';
 
 declare global {
 	interface Window {
