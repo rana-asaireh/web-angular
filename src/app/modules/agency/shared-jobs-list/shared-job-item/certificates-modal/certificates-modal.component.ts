@@ -56,7 +56,7 @@ export class CertificatesModalComponent implements OnInit {
 			const formattedResponse = {};
 			Object.keys(this.formGroup.value).forEach((key: string) => {
 				const value = this.formGroup.value?.[key];
-				if (value && value.year && value.month && value.day) {
+				if (value?.year && value?.month && value?.day) {
 					return (formattedResponse[key] = yearMonthDay(value));
 				}
 				return (formattedResponse[key] = value);
