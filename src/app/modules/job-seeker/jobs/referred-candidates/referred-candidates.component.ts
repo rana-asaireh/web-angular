@@ -107,11 +107,11 @@ export class ReferredCandidatesComponent implements OnInit {
 				const formattedHits = this.filtersV2Service.formatElasticHits(data.hits);
 				this.referredCandidates = formattedHits.docs.map((doc: ReferredCandidateSource) => {
 					const { jobseeker, job_post, current_stage, uploaded_by } = doc;
-					const { job_seeker_sequential_id, profile_picture } = jobseeker || {};
+					const { jssi, profile_picture } = jobseeker || {};
 					const { translations, basic_details } = job_post || {};
 					const { stage } = current_stage || {};
 					return {
-						ref_number: job_seeker_sequential_id ?? '',
+						ref_number: jssi ?? '',
 						candidate_name: new FullNamePipe().transform(jobseeker || null) ?? '',
 						profile_picture: profile_picture ?? '',
 						job_title: translations?.[this.currentUserLanguage]?.title ?? basic_details?.title ?? '',

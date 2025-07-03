@@ -378,6 +378,11 @@ export class MainNavMenuService {
 									link: '/admin/users/granted-users',
 									hasPermission: true,
 								},
+								{
+									title: 'settings.admin.users_group.title',
+									link: '/admin/users/group-users',
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST),
+								},
 							],
 						}),
 					},

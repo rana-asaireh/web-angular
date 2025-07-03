@@ -14,6 +14,7 @@ import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
 import { PhoneInputService } from './phone-input.service';
 import { Subscription } from 'rxjs';
+import { EXCLUDED_COUNTRIES_CODES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -27,7 +28,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
 		autoPlaceholder: 'aggressive',
-		excludeCountries: ['il'],
+		excludeCountries: EXCLUDED_COUNTRIES_CODES,
 	};
 	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -38,7 +39,6 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	MAX_FIELD_LENGTH = 16;
 	validNumber = true;
 	valueChangeSubscription: Subscription | undefined;
-
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
 			value: '',
@@ -104,7 +104,8 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			const value = localStorage.getItem('countryCode');
-			if (value) {
+			const isAllowedCountries = value && !EXCLUDED_COUNTRIES_CODES.includes(value);
+			if (isAllowedCountries) {
 				this.intlTelInput.setCountry(value);
 				this.syncValueWithNationalNumberValue();
 			}
@@ -112,7 +113,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 	}
 
 	onChange(): void {
-		this.isValidNumber();
+		this.numericRegexCheck();
 		this.inputChange.emit({
 			input: this.input,
 			control: this.form.controls[this.input.key],
@@ -149,7 +150,7 @@ export class PhoneInputComponent implements AfterViewInit, OnChanges, OnDestroy 
 		this.valueChangeSubscription?.unsubscribe();
 	}
 
-	isValidNumber() {
+	numericRegexCheck() {
 		this.validNumber = true;
 		if (this.form.controls[this.input.key].value && !this.privateIntlTelInput.isValidNumber()) {
 			this.validNumber = false;

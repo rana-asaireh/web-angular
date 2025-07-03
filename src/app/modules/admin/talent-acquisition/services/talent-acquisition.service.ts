@@ -35,8 +35,10 @@ import { Comment } from '@shared/models/team-feeds.model';
 import {
 	InterviewGETModel,
 	InterviewGETModelPaginated,
+	Interviewer,
 	InterviewerPayload,
 	InterviewerSuggestedDate,
+	InterviewerSuggestedDatesItem,
 	interviewerSuggestedDatesList,
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -69,8 +71,10 @@ import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-f
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { UserGroup } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -80,6 +84,7 @@ export class TalentAcquisitionService {
 	stageToViewObservable$ = this.stageToViewObservable.asObservable();
 	allFiltersAggregations: Filters | null = null;
 	optionsList: any[] = [];
+	currentUserId = '';
 
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
@@ -94,7 +99,10 @@ export class TalentAcquisitionService {
 		private translateService: TranslateService,
 		private extraFieldsService: ExtraFieldsService,
 		private getFieldTranslation: getFieldTranslationPipe,
-	) {}
+		private fullNamePipe: FullNamePipe,
+	) {
+		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+	}
 
 	/**
 	 * get applicants list
@@ -546,16 +554,18 @@ export class TalentAcquisitionService {
 		interviewAdditionalInputs,
 		selectedDates,
 		formValue,
+		selectedInterviewersObject,
 	}: {
 		job_application: string;
 		interviewAdditionalInputs: DynamicInput[];
 		selectedDates: SelectedDates;
 		formValue: any;
+		selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[];
 	}): Observable<Applicants> {
 		const payload = {
 			job_application,
 			type: formValue.interviewTimeType,
-			interviewers: this.getInterviewersPayload(formValue),
+			interviewers: this.getInterviewersPayload({ formValue, selectedInterviewersObject }),
 			approvers: formValue.approvers,
 			slots: getInterviewPayloadSlots(formValue, selectedDates),
 			additional_information: this.extraFieldsService.formatPayloadToApi(
@@ -570,11 +580,40 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getInterviewersPayload(formValue: any): { evaluation_form: string; interviewer: string; listener: boolean }[] {
+	getInterviewersPayload({
+		formValue,
+		selectedInterviewersObject,
+	}: {
+		formValue: {
+			interviewers: string[];
+			evaluationForms: { [key: string]: string };
+			listener?: boolean;
+		};
+		selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[];
+	}) {
 		return (
-			formValue?.interviewers?.map((interviewer: string) => {
+			formValue?.interviewers?.map((interviewer: string, index: number) => {
+				const selectedInterviewerObject = selectedInterviewersObject?.[index];
+				const hasInterviewerGroup = 'interviewer_group' in selectedInterviewerObject;
+				const hasAdmins = 'admins' in selectedInterviewerObject;
+
+				const interviewerGroupValue = hasInterviewerGroup
+					? selectedInterviewerObject.interviewer_group
+					: hasAdmins
+					? selectedInterviewerObject
+					: undefined;
+
+				const interviewerObject = interviewerGroupValue
+					? {
+							interviewer_group: {
+								admins: interviewerGroupValue.admins?.map(({ _id }) => _id),
+								_id: interviewerGroupValue._id,
+								name: (interviewerGroupValue as UserGroup).name,
+							},
+					  }
+					: { interviewer };
 				return {
-					interviewer,
+					...interviewerObject,
 					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
 					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				};
@@ -974,17 +1013,20 @@ export class TalentAcquisitionService {
 
 	requestSuggestedDate({
 		applicationId,
-		interviewer,
+		suggestedDatesItem,
 	}: {
 		applicationId: string;
-		interviewer: string;
+		suggestedDatesItem: InterviewerSuggestedDatesItem;
 	}): Observable<ApiResponse> {
+		const interviewers = suggestedDatesItem?.interviewer_group
+			? suggestedDatesItem?.interviewer_group.admins?.map(({ _id }) => _id)
+			: [suggestedDatesItem.interviewer._id];
 		return this.http.post<ApiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
 			),
-			{ interviewer },
+			{ interviewers },
 		);
 	}
 
@@ -1199,15 +1241,28 @@ export class TalentAcquisitionService {
 		reference_email,
 		reference_feedback,
 		checklist_id,
+		reference_company_name,
+		reference_job_title,
+		reference_phone_number,
 	}: {
 		applicationId: string;
 		reference_email: string;
 		reference_feedback: string;
 		checklist_id: string;
+		reference_company_name?: string;
+		reference_job_title?: string;
+		reference_phone_number?: string;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
-			{ reference_email, reference_feedback, checklist_id },
+			{
+				reference_email,
+				checklist_id,
+				reference_company_name,
+				reference_job_title,
+				reference_phone_number,
+				reference_feedback,
+			},
 		);
 	}
 
@@ -1216,5 +1271,97 @@ export class TalentAcquisitionService {
 		modalRef.componentInstance.stage = stage;
 		modalRef.componentInstance.applicantIds = applicantIds;
 		return modalRef;
+	}
+
+	formatInterviewerOption({
+		interviewer,
+	}: {
+		interviewer: Interviewer | InterviewerSuggestedDatesItem;
+	}): {
+		id: number;
+		key: string;
+		value: string;
+		details: Interviewer | InterviewerSuggestedDatesItem;
+	} {
+		return {
+			id: 0,
+			key: interviewer?.interviewer_group?._id || interviewer?.interviewer?._id || interviewer?._id,
+			value: this.getInterviewerLabel({ interviewer }),
+			details: interviewer,
+		};
+	}
+
+	getInterviewerLabel({ interviewer }: { interviewer: Interviewer | InterviewerSuggestedDatesItem }): string {
+		if (interviewer?.interviewer_group || ('type' in interviewer && interviewer?.type === 'admin_group')) {
+			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
+			return `${groupName} (${this.translateService.instant('interview.group')})`;
+		}
+		const { first_name, last_name, full_name } = interviewer?.interviewer || {};
+		return interviewer?.name || full_name || `${first_name} ${last_name}`;
+	}
+
+	isEvaluationFormFilled({ evaluatedBy, interviewer }: { evaluatedBy: string; interviewer: Interviewer }) {
+		return (
+			interviewer?.interviewer?._id === evaluatedBy ||
+			interviewer?.interviewer_group?.admins?.some(admin => admin._id === evaluatedBy)
+		);
+	}
+
+	isUserCurrentInterviewer({ interviewer }: { interviewer: Interviewer }): boolean {
+		return !!(
+			interviewer?.interviewer?._id === this.currentUserId ||
+			interviewer?.interviewer_group?.admins?.some(admin => admin._id === this.currentUserId)
+		);
+	}
+
+	getInterviewersNames({ interviewers }: { interviewers: Interviewer[] }): string[] {
+		const interviewersNames: string[] = [];
+
+		interviewers?.forEach(({ interviewer, interviewer_group }) => {
+			const groupName = interviewer_group?.name;
+			const hasGroupAdmins = interviewer_group?.admins?.length;
+
+			if (hasGroupAdmins) {
+				interviewersNames.push(...this.getInterviewersGroupNames({ interviewerGroup: interviewer_group }));
+				return;
+			}
+
+			if (interviewer) {
+				const fullName = this.fullNamePipe.transform(interviewer);
+				interviewersNames.push(groupName ? `${fullName} (${groupName})` : fullName);
+			}
+		});
+
+		return interviewersNames;
+	}
+
+	getInterviewersGroupNames({ interviewerGroup }: { interviewerGroup: UserGroup }): string[] {
+		return (
+			interviewerGroup?.admins?.map(
+				admin => `${this.fullNamePipe.transform(admin)} (${interviewerGroup.name})`,
+			) || []
+		);
+	}
+
+	checkIfEvaluationSubmitted({
+		evaluationForm,
+		userId,
+		interview,
+	}: {
+		evaluationForm: Evaluation;
+		userId: string;
+		interview: InterviewGETModel;
+	}): boolean {
+		const evaluatedBy = evaluationForm?.by?._id;
+		return (
+			evaluatedBy === userId ||
+			(evaluationForm?.submitted &&
+				interview?.interviewers?.some(({ interviewer_group = {} }) => {
+					const admins = interviewer_group?.admins;
+					const isEvaluatorPartOfTheGroup = admins?.some(({ _id }) => _id === evaluatedBy);
+					const isCurrentUserPartOfTheGroup = admins?.some(({ _id }) => _id === userId);
+					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
+				}))
+		);
 	}
 }
