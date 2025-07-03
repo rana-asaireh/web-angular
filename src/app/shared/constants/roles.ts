@@ -380,6 +380,7 @@ export const ADMIN_ROLES = {
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
+	DASHBORD_ITEM_VIEW_CANDIDATE_ANALUTICS: 'dashboardItems_view_candidate_analytics',
 };
 
 export const FIXED_ROLES = {
