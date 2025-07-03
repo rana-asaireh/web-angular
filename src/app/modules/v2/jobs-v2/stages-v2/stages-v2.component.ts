@@ -31,6 +31,8 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
 import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
+import { SocketEventsService } from '@shared/services/socket-events/socket-events.service';
+import { SOCKET_CHANNELS } from '@shared/constants/socket';
 import { Subscription } from 'rxjs';
 import { CandidateData } from '@shared/models/agency.model';
 import { User } from '@shared/models/user.model';
@@ -139,7 +141,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	lang!: string;
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	searchInputValue = '';
-	socketSubscription!: Subscription;
+	subscriptions = new Subscription();
 	canShowQuestionnairesFilters = false;
 	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
@@ -165,6 +167,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		private jobsV2Service: JobsV2Service,
 		private browsingService: BrowsingService,
 		private companyService: CompanyService,
+		private socketEventsService: SocketEventsService,
 	) {}
 
 	ngOnInit(): void {
@@ -184,6 +187,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			});
 		});
 		this.initializeUpdateJobDetailsListener();
+		this.subscribeToBannedCandidateEvent();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
@@ -559,14 +563,24 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			this.selectedApplicantsIds = [];
 		});
 	}
-	initializeUpdateJobDetailsListener() {
-		this.socketSubscription = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(
-			(jobPostId: String) => {
-				if (this.jobId === jobPostId) {
+	initializeUpdateJobDetailsListener(): void {
+		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {
+			if (this.jobId === jobPostId) {
+				this.getJobDetails(this.jobId);
+			}
+		});
+		this.subscriptions.add(sub);
+	}
+
+	subscribeToBannedCandidateEvent(): void {
+		const sub = this.socketEventsService
+			.on(SOCKET_CHANNELS.BANNED_CANDIDATE)
+			.subscribe(({ jobpost_ids }: { jobpost_ids?: string[] }) => {
+				if (jobpost_ids?.includes(this.jobId)) {
 					this.getJobDetails(this.jobId);
 				}
-			},
-		);
+			});
+		this.subscriptions.add(sub);
 	}
 
 	searchReset(): void {
@@ -801,6 +815,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
-		this.socketSubscription.unsubscribe();
+		this.subscriptions.unsubscribe();
 	}
 }
