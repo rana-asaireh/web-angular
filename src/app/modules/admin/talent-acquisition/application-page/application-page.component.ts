@@ -13,13 +13,15 @@ import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { JOB_APPLICATION_NAVIGATION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { STAGE_ORDER } from '@shared/constants/stages';
+import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { TranslateService } from '@ngx-translate/core';
 import { isNotNullable } from '@shared/utilities/object';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
+import { ChecklistActionService } from './application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -40,6 +42,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	isAgency = false;
 	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
 	socialMedia: { key: string; icon: string; value: string }[] = [];
+	checklistValues: ChecklistResponse[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
@@ -81,6 +84,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		private router: Router,
 		private translateService: TranslateService,
 		private mainNavService: MainNavMenuService,
+		private checklistActionService: ChecklistActionService,
 	) {}
 
 	ngOnInit(): void {
@@ -135,9 +139,23 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 					return stage._id === this.application?.current_stage.stage._id;
 				});
 				this.checkIfHasNextAndPreviousApplication();
+				this.loadChecklistValues();
 				this.loadProfile(data.jobseeker._id);
 				this.loadJobPost(data.job_post._id);
 			});
+	}
+
+	loadChecklistValues(): void {
+		const isChecklistWithUploadAction = this.stageToView?.actions?.some(
+			action => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
+		);
+		if (isChecklistWithUploadAction) {
+			this.checklistActionService
+				.getChecklistValues(this.application._id, this.stageToView?._id || '')
+				.subscribe((responseList: ChecklistResponse[]) => {
+					this.checklistValues = responseList;
+				});
+		}
 	}
 
 	checkIfHasNextAndPreviousApplication(): void {

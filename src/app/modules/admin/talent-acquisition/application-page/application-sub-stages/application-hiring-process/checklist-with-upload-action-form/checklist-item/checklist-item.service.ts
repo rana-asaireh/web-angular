@@ -31,6 +31,7 @@ export class ChecklistItemService {
 		private translateService: TranslateService,
 		private http: HttpClient,
 		private modalService: NgbModal,
+
 		private toastService: ToastService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
@@ -380,7 +381,8 @@ export class ChecklistItemService {
 					this.toastService.showToastMessage({
 						message: this.translateService.instant('talent_acquisition.incharge_defined_successfully'),
 					});
-					this.modalService.dismissAll();
+					modalRef.close();
+					console.log('here');
 					onSubmit();
 				})
 				.add(() => {
