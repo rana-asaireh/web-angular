@@ -509,7 +509,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
 		check_list_items_approvers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
 	}): void {
+		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
+			const modalRef = $event.modalRef;
+			if (modalRef) {
+				modalRef.componentInstance.loading = isLoading;
+			}
+		};
+
 		const params = {};
 		if ($event.filter) {
 			params[`${$event.filter}_from`] = $event.range.from;
@@ -548,20 +556,24 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			bulk_back_to_stage: $event.bulk_back_to_stage,
 			check_list_items_approvers: $event?.check_list_items_approvers,
 		};
-		this.closeModal();
-		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
-			this.formGroup.patchValue({
-				selectFirstPage: false,
-				selectAllPagesInput: false,
-			});
-			this.selectedApplicantsIds = [];
-		});
+		setModalRefLoading({ isLoading: true });
+		this.talentAcquisitionService
+			.submitBulkFeedback(params, bulkFeedbackData)
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.closeModal();
+				this.formGroup.patchValue({
+					selectFirstPage: false,
+					selectAllPagesInput: false,
+				});
+				this.selectedApplicantsIds = [];
+			})
+			.add(() => setModalRefLoading({ isLoading: false }));
 	}
 	initializeUpdateJobDetailsListener(): void {
 		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {
