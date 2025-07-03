@@ -1,6 +1,7 @@
 {
     "technical_settings": {
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
+        "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
         "both_posting_page": "الأحكام العامة (داخلي وخارجي)",
         "external_posting_page": "الأحكام العامة (خارجي)",
         "internal_posting_page": "الأحكام العامة (داخلي)",
@@ -81,6 +82,8 @@
         "enable_jobseeker_view_as_internal": "عرض المرشحين الداخليين",
         "session_excepted_users": "المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time": "العمر الافتراضي لكلمة السر",
+        "enable_logo_redirect": "رابط إعادة توجيه الشعار",
+        "redirect_url": "رابط إعادة التوجيه",
         "password_life_time_excepted_users": "المستخدمون المستثنون من كلمة المرور المحدودة",
         "number_of_passwords": "عدد كلمات السر",
         "can_see_current_process_stage": "يستطيع رؤية المرحلة الحالية",

@@ -53,8 +53,8 @@ export class CareerFairEventsListComponent implements OnInit {
 				query: queryParams?.term || '',
 			};
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadData();
+			const page = +(params.get('page') || '1');
+			this.loadData(page);
 		});
 	}
 
@@ -65,16 +65,12 @@ export class CareerFairEventsListComponent implements OnInit {
 		this.canViewDetails = this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_DETAILS);
 	}
 
-	loadData(): void {
+	loadData(page: number): void {
 		this.isLoading = true;
-		this.careerFairEventsService.getAll({ ...this.filter, page: this.paginationService.pagination.page }).subscribe(
+		this.careerFairEventsService.getAll({ ...this.filter, page }).subscribe(
 			(data: CareerFairEventList) => {
 				this.careerFairEventList = data;
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page,
-					data.totalDocs,
-					data.limit,
-				);
+				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 				this.isLoading = false;
 			},
 			() => {
@@ -113,7 +109,7 @@ export class CareerFairEventsListComponent implements OnInit {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.loadData();
+				this.loadData(this.paginationService.pagination.page);
 			});
 		});
 	}

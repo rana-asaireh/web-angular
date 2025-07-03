@@ -252,6 +252,9 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 
 	modifyFormTranslationsOnLanguageChange({ language }: { language: string }): void {
 		this.name = { ...this.name, validation: { required: this.defaultLanguage === language } };
+		if (!this.translationFields[this.selectedLanguage]) {
+			this.translationFields[this.selectedLanguage] = { name: '' };
+		}
 		this.translationFields[this.selectedLanguage].name = this.formGroup.value.name;
 		this.formGroup.controls.name.patchValue(this.translationFields?.[language]?.name);
 	}

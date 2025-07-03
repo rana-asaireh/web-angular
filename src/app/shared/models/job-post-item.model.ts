@@ -12,7 +12,7 @@ import { JobQuestionsGroup } from './job-questions.model';
 
 export interface Recruiter {
 	roles: string[];
-	job_seeker_sequential_id: number;
+	jssi: number;
 	deleted: boolean;
 	type: string;
 	_id: string;

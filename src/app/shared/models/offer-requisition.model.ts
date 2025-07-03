@@ -5,6 +5,8 @@ export interface OfferRequisition {
 	above_range_org_structure: boolean;
 	above_range_final_approvers: FinalApprovers[];
 	approvers_first: boolean;
+	auto_approve?: boolean;
+	number_of_days?: number;
 }
 
 export interface FinalApprovers {

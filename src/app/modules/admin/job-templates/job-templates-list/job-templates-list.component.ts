@@ -15,7 +15,7 @@ import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { apiPaths } from '@shared/api-paths';
 
@@ -60,8 +60,8 @@ export class JobTemplatesListComponent implements OnInit {
 				name: queryParams?.term || '',
 			};
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getJobTemplates(this.paginationService.pagination.page);
+			const page = +(params.get('page') || '1');
+			this.getJobTemplates(page);
 		});
 		this.initRoles();
 		this.initForm();
@@ -72,7 +72,7 @@ export class JobTemplatesListComponent implements OnInit {
 			key: 'bulCvs',
 			label: 'settings.job_templates.import_job_templates',
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				tooltip: 'man_power_plan.import_jobs_template',
 				hideTopLabel: true,
@@ -86,7 +86,7 @@ export class JobTemplatesListComponent implements OnInit {
 				customValidator: (file: File): Observable<boolean> => {
 					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
 					validateJobTemplateFileObservable.subscribe(() => {
-						this.getJobTemplates();
+						this.getJobTemplates(this.paginationService.pagination.page);
 					});
 					return validateJobTemplateFileObservable;
 				},
@@ -129,7 +129,7 @@ export class JobTemplatesListComponent implements OnInit {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPLOAD) || isSuperAdmin || isSiteEmployer;
 	}
 
-	getJobTemplates(page = 1, params = {}): void {
+	getJobTemplates(page: number, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
 			templates => {
 				this.paginationService.setPagination(page, templates.totalDocs, templates.limit);
@@ -181,7 +181,7 @@ export class JobTemplatesListComponent implements OnInit {
 
 	validateJobTemplateFile($event: any): void {
 		this.jobTemplateService.validateJobTemplateFile($event).subscribe(() => {
-			this.getJobTemplates();
+			this.getJobTemplates(this.paginationService.pagination.page);
 		});
 	}
 
