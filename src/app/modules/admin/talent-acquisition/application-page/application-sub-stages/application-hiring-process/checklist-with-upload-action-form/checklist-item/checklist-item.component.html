@@ -217,7 +217,8 @@
 				*ngIf="
 					((item.document && !isFileUploaded()) ||
 						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
-						((item.incharge.length || item?.assign_incharge_during_hiring_process) &&
+						((item.incharge.length ||
+							(item?.assign_incharge_during_hiring_process && !item?.defined_incharge?.defined)) &&
 							!item.two_way_upload)) &&
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
