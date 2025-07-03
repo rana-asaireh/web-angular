@@ -1,5 +1,5 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="(modal.close)">
-	<ng-template #itemTemplate>
+	x<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap justify-content-between">
 			<div
 				class="d-flex flex-wrap px-0 align-items-center flex-grow-1 mx-n1"
@@ -13,7 +13,7 @@
 						(keydown.enter)="searchClicked()"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-auto flex-grow-1 px-1">
+				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-auto flex-grow-1 p-1">
 					<hyr-dynamic-input-painter
 						[inputData]="jobTitle"
 						[formGroup]="formGroup"
@@ -22,7 +22,7 @@
 				</div>
 				<div
 					*ngFor="let input of inputsFilterSchema; let last = last"
-					class="col-auto px-1"
+					class="col-xl-auto col-sm-12 col-md-4 px-1"
 					[ngClass]="{ 'flex-grow-1': !last }"
 				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
@@ -43,7 +43,7 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="d-flex my-2">
+			<div class="row my-lg-0 my-2 pl-2">
 				<hyr-dynamic-input-painter
 					*ngIf="isWithSortingInput"
 					[formGroup]="formGroup"
@@ -85,7 +85,7 @@
 								>
 									{{ row[column.key] || '-' }}</span
 								>
-								<div class="d-flex" *ngIf="row[column.key]?.isButton">
+								<div class="d-flex px-2" *ngIf="row[column.key]?.isButton">
 									<hyr-button
 										size="btn-sm"
 										type="btn-outline-dark"
