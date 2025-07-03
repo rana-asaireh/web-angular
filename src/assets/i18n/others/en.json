@@ -237,6 +237,7 @@
         "view_attachment": "View Attachment",
         "enabled": "Enabled",
         "disabled": "Disabled",
-        "done": "Done"
+        "done": "Done",
+        "auto_approved":"Auto Approved"
     }
 }

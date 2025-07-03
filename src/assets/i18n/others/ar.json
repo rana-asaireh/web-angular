@@ -230,6 +230,7 @@
         "view_attachment": "عرض المرفق",
         "enabled": "فعّال",
         "disabled": "غير فعّال",
-        "done": "تم"
+        "done": "تم",
+        "auto_approved":"تمت الموافقة تلقائيًا"
     }
 }

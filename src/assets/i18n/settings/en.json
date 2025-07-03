@@ -1414,7 +1414,10 @@
         "min_salary":"Min Salary",
         "max_salary":"Max Salary",
         "average_salary":"Average Salary",
-        "salary_position_updated_successfully": "Salary position updated successfully"
+        "salary_position_updated_successfully": "Salary position updated successfully",
+        "enable_auto_approval":"Enable Auto Approval",
+        "auto_approval_trigger_after_days":" Auto-approval trigger after (days)",
+        "auto_approval_trigger_success": "Auto-approval trigger updated successfully"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"
