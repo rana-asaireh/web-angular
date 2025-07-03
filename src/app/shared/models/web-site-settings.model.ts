@@ -108,6 +108,8 @@ export interface WebsiteSettings {
 	apply_new_agency_work_flow: boolean;
 	phone_default_country: DropdownListItem;
 	password_life_time_enabled: boolean;
+	logo_redirect_url: string;
+	enable_logo_redirect: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;
@@ -188,6 +190,7 @@ export interface WebsiteSettings {
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
+	enable_cv_confirmation_on_apply: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

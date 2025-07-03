@@ -29,6 +29,9 @@ import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { COMPOSITE } from '@shared/constants/general';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { CvConfirmationModalComponent } from '../components/profile-v2/cv-confirmation-modal/cv-confirmation-modal.component';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -44,6 +47,8 @@ export class ProfileService {
 		private router: Router,
 		private route: ActivatedRoute,
 		private websiteSettingService: WebsiteSettingsService,
+		private modalService: NgbModal,
+		private toastService: ToastService,
 	) {}
 
 	agePipe = new AgePipe();
@@ -127,13 +132,13 @@ export class ProfileService {
 					}
 					return '-';
 				},
-				booleanType: (data: boolean | undefined) => {
+				booleanType: (data: boolean | string | undefined) => {
 					if (data === undefined) {
 						return '-';
 					}
-					return data
-						? this.translateService.instant('job_seeker.yes')
-						: this.translateService.instant('job_seeker.no');
+					return this.translateService.instant(
+						(typeof data === 'boolean' ? data : data === 'true') ? 'job_seeker.yes' : 'job_seeker.no',
+					);
 				},
 				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
 					if (rolesAndResponsibilities?.length === 1) {
@@ -224,6 +229,10 @@ export class ProfileService {
 	// submit general information modal data
 	submitGeneralInformation(data: {}): Observable<any> {
 		return this.http.put(apiPaths.jobSeeker.generalInformation, data);
+	}
+
+	updateCv({ fileKey }: { fileKey: string }): Observable<{}> {
+		return this.http.put(apiPaths.jobSeeker.updateCv, { cv: { file: fileKey, default: true } });
 	}
 
 	// submit tags modal data
@@ -335,5 +344,31 @@ export class ProfileService {
 			candidate_id,
 			education_information,
 		});
+	}
+
+	openCvConfirmationModal({ onSubmit }: { onSubmit: () => void }): void {
+		this.profile().subscribe(data => {
+			const modalReference = this.modalService.open(CvConfirmationModalComponent);
+			modalReference.componentInstance.profile = data;
+			modalReference.result
+				.then(() => {
+					onSubmit();
+				})
+				.catch(() => {});
+		});
+	}
+
+	downloadJobSeekerCV({ cvs }: { cvs: ({ file: string; default: boolean } | string)[] }): void {
+		const defaultCv = cvs.find(cv => typeof cv === 'object' && cv.default) as { file: string } | undefined;
+		const fileKey = defaultCv?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
+
+		if (fileKey) {
+			viewFile(fileKey, this.route, this.router);
+		} else {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
+				isWarning: true,
+			});
+		}
 	}
 }

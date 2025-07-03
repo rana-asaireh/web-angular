@@ -56,8 +56,8 @@ export class ChecklistModalComponent implements OnInit {
 			scrollable: false,
 		};
 		this.bodyMessage = this.isAccept
-			? 'talent_acquisition.document_confirmation_approve_message'
-			: 'talent_acquisition.document_confirmation_message_rejection';
+			? 'talent_acquisition.item_confirmation_approve_message'
+			: 'talent_acquisition.item_confirmation_message_rejection';
 	}
 
 	submit(): void {

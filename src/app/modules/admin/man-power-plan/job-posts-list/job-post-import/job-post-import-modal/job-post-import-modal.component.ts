@@ -12,7 +12,7 @@ import { Observable, Subject } from 'rxjs';
 import { JobPostListService } from '../../job-post-list.service';
 import * as Excel from 'exceljs';
 import { BULK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { BULK_JOB_POST_IMPORT_TYPE } from '@shared/constants/jobs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -80,7 +80,7 @@ export class JobPostImportModalComponent implements OnInit {
 			key: 'bulkJobPosts',
 			label: '',
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				icon: 'ri-upload-2-line',

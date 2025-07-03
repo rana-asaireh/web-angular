@@ -1,28 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { USER_TYPES } from '@shared/constants/users';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-
+import { UserSettingsService } from './user-settings.service';
+import { UserSettingsTabItem } from './user-settings.models';
 @Component({
 	selector: 'hyr-user-settings',
 	templateUrl: './user-settings.component.html',
 	styleUrls: ['./user-settings.component.scss'],
 })
 export class UserSettingsComponent implements OnInit {
-	USER_TYPES = USER_TYPES;
-	websiteSettings!: WebsiteSettings;
-	isSiteEmployer = false;
+	tabs: UserSettingsTabItem[] = [];
 
-	constructor(
-		public router: Router,
-		public currentUserService: CurrentUserService,
-		private websiteSettingService: WebsiteSettingsService,
-	) {}
+	constructor(public router: Router, private userSettingsService: UserSettingsService) {}
 
 	ngOnInit(): void {
-		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
-		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+		this.tabs = this.userSettingsService.getUserSettingsTabs();
+	}
+
+	get activeTabId(): string {
+		return this.router.url.split('?')[0];
 	}
 }

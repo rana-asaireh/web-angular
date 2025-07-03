@@ -1,5 +1,10 @@
 {
     "job_seeker": {
+        "cv_required" : "لا توجد سيرة ذاتية مرفوعة. يرجى تحميل سيرتك الذاتية للمتابعة",
+        "is_this_your_most_updated_cv" : "هل هذه أحدث نسخة من سيرتك الذاتية؟",
+        "update_cv": "السيرة الذاتية المحدثة",
+        "cv_updated_successfully": "تم تحديث السيرة الذاتية بنجاح",
+        "confirm_your_cv" : "تأكيد سيرتك الذاتية",
         "enter_your_password_to_confirm":"أدخل كلمة المرور لتأكيد هذا الإجراء",
 		"view_job_details": "عرض تفاصيل الوظيفة",
         "delete_account" : "حذف حسابي",
@@ -363,6 +368,8 @@
         "complete_profile":"اكمل الملف الشخصي",
         "complete_profile_message":"قم بإنشاء ملفك الشخصي عن طريق تحميل سيرتك الذاتية أو ملؤه يدويًا",
         "fill_manually":"التسجيل اليدوي",
+        "save_as_draft": "حفظ كمسودة",
+        "progress_saved_return_anytime_complete_registration": "تم حفظ تقدمك. يمكنك العودة في أي وقت لإكمال تسجيلك",
         "upload_cv_and_Fill":"تحميل السيرة الذاتية وملئها ",
         "upload_your_cv_message":"سيقوم النظام تلقائيًا بتحليل المستند لاستخراج المعلومات ذات الصلة.",
         "upload_your_cv":"حمّل سيرتك الذاتية",
