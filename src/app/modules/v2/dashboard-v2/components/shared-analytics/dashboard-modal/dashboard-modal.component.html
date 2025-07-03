@@ -13,7 +13,7 @@
 						(keydown.enter)="searchClicked()"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-auto flex-grow-1 p-1">
+				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-auto flex-grow-1 p-1 pb-2">
 					<hyr-dynamic-input-painter
 						[inputData]="jobTitle"
 						[formGroup]="formGroup"
