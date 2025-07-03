@@ -20,6 +20,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() stageToView: Stage | undefined;
 	@Input() applicationId = '';
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@Output() checklistValuesChanged = new EventEmitter();
 	checklistValues: ChecklistResponse[] = [];
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';

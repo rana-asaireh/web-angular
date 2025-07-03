@@ -382,7 +382,6 @@ export class ChecklistItemService {
 						message: this.translateService.instant('talent_acquisition.incharge_defined_successfully'),
 					});
 					modalRef.close();
-					console.log('here');
 					onSubmit();
 				})
 				.add(() => {

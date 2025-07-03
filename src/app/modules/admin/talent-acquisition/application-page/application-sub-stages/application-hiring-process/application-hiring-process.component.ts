@@ -84,6 +84,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() checklistValuesChanged: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	nextStage: Stage | null = null;
 	previousStage: Stage | null = null;
