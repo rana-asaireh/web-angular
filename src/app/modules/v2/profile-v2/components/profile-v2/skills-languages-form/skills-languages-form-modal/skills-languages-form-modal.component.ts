@@ -18,7 +18,6 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'job_seeker.skills',
 		closeLabel: 'others.cancel',
-		scrollable: false,
 	};
 	isSkillsValidationDisabled = false;
 	modalSubTitle = '';

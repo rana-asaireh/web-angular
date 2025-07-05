@@ -58,7 +58,7 @@ export class UserGroupModalComponent implements OnInit {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.roles,
 			placeholder: 'others.select',
-			config: { isSearchable: true },
+			config: { isSearchable: true, appendToRelativeWrapper: true },
 			validations: { exists: true },
 		};
 		this.usersInput = {
@@ -74,6 +74,7 @@ export class UserGroupModalComponent implements OnInit {
 				currentOption: this.group?.admins?.map(({ _id, full_name }) => {
 					return { key: _id, value: full_name };
 				}),
+				appendToRelativeWrapper: true,
 			},
 			validations: { exists: true },
 		};
@@ -83,7 +84,6 @@ export class UserGroupModalComponent implements OnInit {
 		this.modalSchema = {
 			title: this.group ? 'settings.admin.users_group.update_group' : 'settings.admin.users_group.create_new',
 			submitLabel: this.group ? 'others.update' : 'others.create',
-			scrollable: false,
 		};
 	}
 
