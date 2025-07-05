@@ -10,7 +10,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { decodeHtmlEntities } from '@shared/utilities/string';
 import { CUSTOM_FIELDS } from '@shared/constants/profile';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -35,7 +34,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	currentLanguage = this.currentUserService.getCurrentLanguage();
 	LANGUAGE = LANGUAGE;
 
-	constructor(public currentUserService: CurrentUserService, private translate: TranslateService) {}
+	constructor(public currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		if (this.field.seconderyInputs) {
@@ -87,32 +86,17 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 		return decodeHtmlEntities({ str });
 	}
 
-	getDropdownValue(): string {
-		if (this.field.multiple) {
-			return (
-				this.fieldValue
-					?.map(({ job_seeker }: { job_seeker: string }) =>
-						this.getTranslatedDropDownValue({ value: job_seeker }),
-					)
-					.join(this.translate.instant('others.comma_v4')) || '-'
-			);
-		}
-		return this.getTranslatedDropDownValue({ value: this.fieldValue?.job_seeker });
+	formatFieldValue({ fieldValue }: { fieldValue: string }) {
+		const { config, type } = this.field || {};
+		const { translationsPrefix, isConvertedCurrency } = config || {};
+		const { SINGLE_CHOICES, MULTIPLE_CHOICES } = INPUT_BUILDER_TYPES;
+
+		const isChoiceWithPrefix = translationsPrefix && [SINGLE_CHOICES, MULTIPLE_CHOICES].includes(type);
+
+		// no need to check from dropdown list because we use custom schema pipe for it ...
+		const prefix = isChoiceWithPrefix ? `${translationsPrefix}.` : '';
+		const value = isConvertedCurrency ? this.decodeHtmlEntities(fieldValue) : fieldValue;
+
+		return `${prefix}${value}`;
 	}
-
-	// Return the translated value if it exists.
-	// If no translation is found (i.e., translationKey === translatedValue),
-	// fall back to the original value without the prefix.
-	private getTranslatedDropDownValue = ({ value }: { value: string }): string => {
-		if (!value) {
-			return '-';
-		}
-		const translationKey = `${this.field?.config?.translationsPrefix}.${value}`;
-		const translatedValue = this.translate.instant(translationKey);
-
-		if (translatedValue && translatedValue !== translationKey) {
-			return translatedValue;
-		}
-		return value;
-	};
 }

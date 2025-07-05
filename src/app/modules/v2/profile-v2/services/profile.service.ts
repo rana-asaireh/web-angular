@@ -25,7 +25,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { isNotNullable } from '@shared/utilities/object';
 import { Translation } from '@shared/models/translations.model';
-import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
+import { CompositeSchemaUtilType, DropDownPipeSchema } from '@shared/models/profile-schema-builder.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -176,6 +176,24 @@ export class ProfileService {
 								}`
 						: '-';
 				},
+				dropdown_list: (fieldValue: DropDownPipeSchema | DropDownPipeSchema[], field: DynamicInput) => {
+					if (field.multiple && Array.isArray(fieldValue)) {
+						return (
+							fieldValue
+								.map(({ job_seeker }) => this.getTranslatedDropDownValue({ field, value: job_seeker }))
+								.join(this.translateService.instant('others.comma_v4')) || '-'
+						);
+					}
+
+					if (!field.multiple && fieldValue && !Array.isArray(fieldValue)) {
+						return this.getTranslatedDropDownValue({
+							field,
+							value: fieldValue.job_seeker,
+						});
+					}
+
+					return '-';
+				},
 			},
 			dataSource: {
 				tags: (field: DynamicInput) =>
@@ -209,6 +227,14 @@ export class ProfileService {
 			},
 		};
 	}
+
+	private getTranslatedDropDownValue = ({ field, value }: { field: DynamicInput; value: string }): string => {
+		if (!value) {
+			return '-';
+		}
+		const translationKey = `${field?.config?.translationsPrefix}.${value}`;
+		return this.translateService.instant(translationKey);
+	};
 
 	// submit skills modal data
 	submitSkills(data: any): Observable<any> {

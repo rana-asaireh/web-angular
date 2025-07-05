@@ -29,16 +29,13 @@
 				}"
 			></ng-container>
 		</p>
-		<p class="text-color" *ngIf="field.type === INPUT_BUILDER_TYPES?.DROPDOWN_LIST">
-			<ng-container [ngTemplateOutlet]="dropdownTemplate"></ng-container>
-		</p>
 		<p
 			[ngClass]="[
 				field.type === INPUT_BUILDER_TYPES?.UPLOAD && !!fieldValue ? 'text-info cursor-pointer' : 'text-color',
 				field.type === INPUT_BUILDER_TYPES?.PHONE && currentLanguage === LANGUAGE.AR ? 'ltr' : '',
 				isComposite ? 'mb-0' : ''
 			]"
-			*ngIf="![INPUT_BUILDER_TYPES?.DATE, INPUT_BUILDER_TYPES?.DROPDOWN_LIST].includes(field.type)"
+			*ngIf="field.type !== INPUT_BUILDER_TYPES?.DATE"
 			class="text-wrap"
 			(click)="
 				field.type === INPUT_BUILDER_TYPES?.UPLOAD &&
@@ -98,16 +95,7 @@
 	<span *ngIf="fieldValue === '-' && schema.fullWidth && checkIfVideo(fieldValue)"></span>
 
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
-		<span
-			[innerHTML]="
-				((field.type === INPUT_BUILDER_TYPES?.MULTIPLE_CHOICES ||
-					field.type === INPUT_BUILDER_TYPES?.SINGLE_CHOICES) &&
-				field?.config?.translationsPrefix
-					? field?.config?.translationsPrefix + '.'
-					: '') + (field?.config?.isConvertedCurrency ? decodeHtmlEntities('' + fieldValue) : '' + fieldValue)
-					| translate
-			"
-		></span>
+		<span [innerHTML]="formatFieldValue({fieldValue})| translate"></span>
 	</span>
 	<video controls class="w-100 h-100" *ngIf="checkIfVideo(fieldValue)" [src]="getProfileVideo(fieldValue)"></video>
 	<hyr-no-data-available
@@ -116,8 +104,4 @@
 			(field.key === 'summary' && fieldValue === '-')
 		"
 	></hyr-no-data-available>
-</ng-template>
-
-<ng-template #dropdownTemplate>
-	<span> {{ getDropdownValue() | translate }}</span>
 </ng-template>

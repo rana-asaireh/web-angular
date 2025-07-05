@@ -1,5 +1,6 @@
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Translation } from './translations.model';
+import { DynamicInput } from './dynamic-input.model';
 
 export interface SchemaUtilsType {
 	apiCalls?: {
@@ -42,6 +43,8 @@ export interface ProfileSchemaBuilderCustomView {
 	};
 }
 
+export type DropDownPipeSchema = { translations: Translation; name: string; job_seeker: string };
+
 export type PipeUtilsSchema = {
 	age: (data: string) => string;
 	date: (
@@ -54,4 +57,5 @@ export type PipeUtilsSchema = {
 	rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => string[] | string;
 	composite: (data: { value: string[] | CompositeSchemaUtilType[] }) => string[];
 	salary: (data: { currency: string; value: string }) => string;
+	dropdown_list: (fieldValue: DropDownPipeSchema, field: DynamicInput) => string;
 };
