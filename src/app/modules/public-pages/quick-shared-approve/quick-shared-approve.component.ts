@@ -269,6 +269,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			);
 			const componentInstance = this.sharedProfileActionModal.componentInstance;
 			if (action) {
+				componentInstance.enableCandidateSuggestedInterviewDates = true;
 				componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 				componentInstance.onAcceptReject = (data: AcceptProfileModalPayload) => {
 					this.confirmSharedProfileModal({ action, data, subscribe });

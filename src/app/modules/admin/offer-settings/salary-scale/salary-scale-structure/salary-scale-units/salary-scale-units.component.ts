@@ -56,8 +56,8 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			this.query = queryParams?.term || '';
 			this.selectedLevelId = queryParams?.levelId || '';
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadScaleLevels();
+			const page = +(params.get('page') || '1');
+			this.loadScaleLevels(page);
 		});
 		this.initRoles();
 	}
@@ -68,7 +68,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_UNITS_DELETE);
 	}
 
-	loadScaleLevels(): void {
+	loadScaleLevels(page: number): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(levels => {
 			this.stepperSalaryScaleLevelsData = levels.map(({ name }) => ({ levelName: name }));
 			this.levels = levels;
@@ -78,7 +78,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 					this.selectedLevelIndex = selectedLevel && selectedLevel?.order ? selectedLevel?.order - 1 : 0;
 				}
 				this.selectedLevelId = this.selectedLevelId || levels[0]._id;
-				this.getSalaryScaleUnitsByLevel();
+				this.getSalaryScaleUnitsByLevel(page);
 			}
 		});
 	}
@@ -94,21 +94,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		}
 	}
 
-	getSalaryScaleUnitsByLevel(): void {
+	getSalaryScaleUnitsByLevel(page: number): void {
 		this.salaryScaleService
-			.getSalaryScaleUnitsByLevel(
-				this.selectedLevelId,
-				this.paginationService.pagination.page,
-				this.selectedFilter,
-				this.query,
-			)
+			.getSalaryScaleUnitsByLevel(this.selectedLevelId, page, this.selectedFilter, this.query)
 			.subscribe(
 				(data: SalaryScaleUnitsModel) => {
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page || 1,
-						data.totalDocs,
-						data.limit,
-					);
+					this.paginationService.setPagination(page || 1, data.totalDocs, data.limit);
 					this.units = data;
 				},
 				() => {},
@@ -141,7 +132,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.getSalaryScaleUnitsByLevel();
+					this.getSalaryScaleUnitsByLevel(this.paginationService.pagination.page);
 				});
 			},
 			() => {},
@@ -161,7 +152,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
 							classname: 'bg-success text-light',
 						});
-						this.getSalaryScaleUnitsByLevel();
+						this.getSalaryScaleUnitsByLevel(this.paginationService.pagination.page);
 					});
 				}
 			},
@@ -185,7 +176,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
 							classname: 'bg-success text-light',
 						});
-						this.getSalaryScaleUnitsByLevel();
+						this.getSalaryScaleUnitsByLevel(this.paginationService.pagination.page);
 					});
 				}
 			},

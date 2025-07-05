@@ -21,6 +21,7 @@ import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { removeCookie, setCookieValue } from '@shared/utilities/cookies';
+import { ApiResponse } from '@shared/models/api-response';
 
 declare global {
 	interface Window {
@@ -340,12 +341,37 @@ export class CurrentUserService {
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
 			});
 		}
-		this.removeUserDataFromLocalStorage();
-		this.clearUserDataCookie();
-		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
-		if (withNavigationToAuth) {
-			window.location.href = `${window.location.origin}${path}`;
+		this.logOutSession({ refresh_token: this.getUserData()?.refresh_token }).subscribe(() => {
+			this.removeUserDataFromLocalStorage();
+			this.clearUserDataCookie();
+			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
+			if (withNavigationToAuth) {
+				window.location.href = `${window.location.origin}${path}`;
+			}
+		});
+	}
+	logOutSession({
+		sessionId,
+		refresh_token,
+	}: {
+		sessionId?: string;
+		refresh_token?: string;
+	}): Observable<ApiResponse> {
+		const currentUserId = this.getUserData()?.user?._id;
+		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		// If refresh_token is passed to the method, we are logging out the current session.
+		// Otherwise, we are logging out another session.
+		// If sessionId is not passed to the method, we are logging out the current session.
+		// Otherwise, we are logging out another session.
+		if (sessionId) {
+			url += `?session_id=${sessionId}`;
 		}
+		return this.http.put(url, { refresh_token });
+	}
+
+	logOutAllSessions(): Observable<ApiResponse> {
+		const currentUserId = this.getUserData()?.user?._id;
+		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
 	}
 
 	removeUserDataFromLocalStorage() {
@@ -640,8 +666,8 @@ export class CurrentUserService {
 	}
 
 	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
-		const { token, user } = this.getUserData();
-		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
+		const { token, user, refresh_token } = this.getUserData();
+		this.setUserData({ token, refresh_token, user: { ...user, ...dataToUpdate } }, true);
 	}
 
 	pushLoginEventToDataLayer(): void {

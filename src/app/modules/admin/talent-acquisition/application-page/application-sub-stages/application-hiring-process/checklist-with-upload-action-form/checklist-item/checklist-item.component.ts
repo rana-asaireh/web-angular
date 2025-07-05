@@ -252,6 +252,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				...(inputDefinition?.config || {}),
 				hideTopLabel: false,
 				markForCheck: true,
+				enum: true,
 			},
 			validations: {
 				...inputDefinition?.validations,
@@ -651,21 +652,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return false;
 				}
 			}
-			if (this.isCompositeType) {
-				return !this.lastAction;
-			}
 			return true;
 		}
+
+		if (this.isCompositeType) {
+			return !this.lastAction || this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED;
+		}
+
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
-
-			if (this.isCompositeType) {
-				return !this.lastAction;
-			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
@@ -1143,11 +1142,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			reference_check: referrersFormArray || [],
 		};
 		// multiple or single choice and comment exists send comment
-		if (
-			updateChecklistItemPayload.input_definition &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
-		) {
+		const typeInputDefinition = this.item.input_definition?.type || '';
+		const allowTypesToAddComment = [
+			INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+			INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		].includes(typeInputDefinition);
+		if (updateChecklistItemPayload.input_definition && allowTypesToAddComment) {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}

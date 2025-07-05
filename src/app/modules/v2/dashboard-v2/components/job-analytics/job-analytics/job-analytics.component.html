@@ -884,6 +884,20 @@
 					"
 				></hyr-dynamic-input-painter>
 			</div>
+			<div class="col-12 col-lg-2" *ngIf="isSiteMangerSystem">
+				<hyr-dynamic-input-painter
+					[inputData]="hiringStatusEmployer"
+					[formGroup]="formGroup"
+					(dropDownSearch)="fetchStatusEmployers($event, hiringStatusEmployer)"
+					(dropDownChanged)="
+						sectionsFilterApiTemplate({
+							sectionKey: 'hiringStatusEmployerParams',
+							apiPath: apiPaths.dashboard.currentHiringStatus,
+							wantedKey: 'current_hiring_status'
+						})
+					"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<div class="d-flex flex-wrap align-items-center row-gap-2 mx-n2">
 			<div
@@ -943,6 +957,20 @@
 					(dropDownChanged)="
 						sectionsFilterApiTemplate({
 							sectionKey: 'lastStageStatusParams',
+							apiPath: apiPaths.dashboard.getLastStageStatus,
+							wantedKey: 'last_stage_status'
+						})
+					"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-12 col-lg-2" *ngIf="isSiteMangerSystem">
+				<hyr-dynamic-input-painter
+					[inputData]="lastStageStatusEmployer"
+					[formGroup]="formGroup"
+					(dropDownSearch)="fetchStatusEmployers($event, lastStageStatusEmployer)"
+					(dropDownChanged)="
+						sectionsFilterApiTemplate({
+							sectionKey: 'lastStageStatusEmployerParams',
 							apiPath: apiPaths.dashboard.getLastStageStatus,
 							wantedKey: 'last_stage_status'
 						})

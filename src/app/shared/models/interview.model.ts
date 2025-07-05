@@ -7,6 +7,8 @@ import { Evaluation } from './evaluation.model';
 import { buttonType } from './button.model';
 import { ExtraFieldValue } from './extra-field.model';
 import { JobPostGETModel } from './job-post.model';
+import { Pagination } from './pagination.model';
+import { UserGroup } from './user.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -71,9 +73,20 @@ export interface By {
 
 export interface Interviewer {
 	evaluation_form?: EvaluationFormGetModel;
+	admins?: Admin[];
 	interviewer: Admin;
+	type?: string;
+	interviewer_group: UserGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
+	name?: string;
+	_id: string;
+}
+
+export interface InterviewerGroup {
+	admins: Admin[];
+	name: string;
+	_id: string;
 }
 
 export interface InterviewApprover {
@@ -150,13 +163,20 @@ export interface SuggestedDate {
 }
 
 export interface InterviewerPayload {
-	evaluation_form: string;
-	interviewer: string;
+	evaluation_form?: string;
+	interviewer?: string;
 	listener: boolean;
+	interviewer_group?: {
+		name: string;
+		admins: string[];
+		_id?: string;
+	};
 }
-export type InterviewerSuggestedDate = { date: Date; timezone: string };
-type interviewerSuggestedDatesItem = {
+export type InterviewerSuggestedDate = { date: Date; timezone: string; interviewer: Interviewer };
+export type InterviewerSuggestedDatesItem = {
 	interviewer: Admin;
+	interviewer_group?: UserGroup;
+	admins?: Admin[];
 	status: number;
 	suggested_dates: InterviewerSuggestedDate[];
 	listener: boolean;
@@ -164,8 +184,10 @@ type interviewerSuggestedDatesItem = {
 		_id: string;
 		name: string;
 	};
+	_id: string;
+	name: string;
 };
-export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];
+export type interviewerSuggestedDatesList = InterviewerSuggestedDatesItem[];
 
 export interface interviewTimeSlot {
 	time: string;
@@ -173,8 +195,10 @@ export interface interviewTimeSlot {
 	application?: string;
 }
 
-export interface InterviewMeetingDetails {
-	access_token: string;
-	meetingLinkType: string;
-	meetingLinkSource: string;
+export interface InterviewersListApiResponse extends Pagination {
+	docs: Interviewer[];
+}
+
+export interface Interviewers extends Admin {
+	admins?: Admin[];
 }

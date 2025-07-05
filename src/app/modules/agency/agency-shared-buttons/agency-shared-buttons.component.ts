@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { map, Observable } from 'rxjs';
@@ -34,7 +34,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 			key: 'bulCvs',
 			label: 'agency.import_bulk_cv',
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				fileUploadBtnIcon: 'ri-file-copy-2-line',

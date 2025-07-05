@@ -262,6 +262,22 @@ export interface UnsuccessfullStagePayload {
 	cc_stakeholders_roles?: string[];
 }
 
+export interface IApproversLevels {
+	recruiterCanConfirm: boolean;
+	hiringManagerCanConfirm: boolean;
+	agencyCanConfirm: boolean;
+	candidateCanConfirm: boolean;
+	officerCanConfirm: boolean;
+}
+
+export interface IInChargeLevels {
+	uploadFromAgency: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromOfficer: boolean;
+	uploadFromRecruiter: boolean;
+}
+
 export interface IJoiningDatesChanged {
 	joiningDates: SelectedDate[];
 	joiningDays: number[];
