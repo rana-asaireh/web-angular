@@ -366,25 +366,28 @@ export class MainNavMenuService {
 						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
-						...(websiteSettings.delegation_feature && {
-							children: [
-								{
-									title: 'settings.admin.users',
-									link: '/admin/users/list',
-									hasPermission: true,
-								},
-								{
-									title: 'settings.admin.granted_delegation',
-									link: '/admin/users/granted-users',
-									hasPermission: true,
-								},
-								{
-									title: 'settings.admin.users_group.title',
-									link: '/admin/users/group-users',
-									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST),
-								},
-							],
-						}),
+
+						children: [
+							...(websiteSettings.delegation_feature
+								? [
+										{
+											title: 'settings.admin.users',
+											link: '/admin/users/list',
+											hasPermission: true,
+										},
+										{
+											title: 'settings.admin.granted_delegation',
+											link: '/admin/users/granted-users',
+											hasPermission: true,
+										},
+								  ]
+								: []),
+							{
+								title: 'settings.admin.users_group.title',
+								link: '/admin/users/group-users',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST),
+							},
+						],
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
