@@ -14,7 +14,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'list',
-		canActivate: [GrantedAdminsListGuard],
+		canActivate: [AdminsListGuard],
 		component: UsersListComponent,
 	},
 	{

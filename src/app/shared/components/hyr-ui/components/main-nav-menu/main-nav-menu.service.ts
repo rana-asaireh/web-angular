@@ -26,6 +26,7 @@ export class MainNavMenuService {
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
+		const { delegation_feature } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
 		const canViewBudgetedVacancies =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -41,6 +42,8 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
+
 		const mainNavItems = [
 			{
 				section: 'dashboard',
@@ -343,7 +346,7 @@ export class MainNavMenuService {
 			// 	userType: USER_TYPES.ADMIN,
 			// 	hasPermission:
 			// 		false &&
-			// 		websiteSettings.delegation_feature &&
+			// 		delegation_feature &&
 			// 		![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
 			// 		!!this.userData?.delegated_users?.length,
 			// 	otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
@@ -353,7 +356,7 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-fill',
-				link: `/admin/users${websiteSettings.delegation_feature ? '/list' : ''}`,
+				link: `/admin/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
@@ -367,27 +370,25 @@ export class MainNavMenuService {
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 
-						children: [
-							...(websiteSettings.delegation_feature
-								? [
-										{
-											title: 'settings.admin.users',
-											link: '/admin/users/list',
-											hasPermission: true,
-										},
-										{
-											title: 'settings.admin.granted_delegation',
-											link: '/admin/users/granted-users',
-											hasPermission: true,
-										},
-								  ]
-								: []),
-							{
-								title: 'settings.admin.users_group.title',
-								link: '/admin/users/group-users',
-								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST),
-							},
-						],
+						...((delegation_feature || canViewUsersGroupTab) && {
+							children: [
+								{
+									title: 'settings.admin.users',
+									link: '/admin/users/list',
+									hasPermission: true,
+								},
+								{
+									title: 'settings.admin.granted_delegation',
+									link: '/admin/users/granted-users',
+									hasPermission: delegation_feature,
+								},
+								{
+									title: 'settings.admin.users_group.title',
+									link: '/admin/users/group-users',
+									hasPermission: canViewUsersGroupTab,
+								},
+							],
+						}),
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
