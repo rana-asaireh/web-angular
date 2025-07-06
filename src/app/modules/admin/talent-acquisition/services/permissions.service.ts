@@ -69,7 +69,7 @@ export class PermissionsService {
 							current_approver,
 						} = currentChecklist || {};
 
-						return (
+						const hasAgencyInCharge =
 							((!assign_incharge_during_hiring_process || defined_incharge?.defined) &&
 								incharge_levels?.some((inCharge: InchargeLevels) => {
 									return inCharge.incharge.includes(USER_TYPES.AGENCY);
@@ -78,8 +78,8 @@ export class PermissionsService {
 							level2_incharge?.includes(USER_TYPES.AGENCY) ||
 							current_approver?.approvers?.some((approver: string) => {
 								return approver === USER_TYPES.AGENCY;
-							})
-						);
+							});
+						return hasAgencyInCharge;
 					});
 				}
 				return;
