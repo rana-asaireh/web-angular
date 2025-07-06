@@ -108,6 +108,8 @@ export interface WebsiteSettings {
 	apply_new_agency_work_flow: boolean;
 	phone_default_country: DropdownListItem;
 	password_life_time_enabled: boolean;
+	logo_redirect_url: string;
+	enable_logo_redirect: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;
@@ -136,6 +138,7 @@ export interface WebsiteSettings {
 	hide_jobs_from_candidate_side: boolean;
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
+	show_referred_candidates_from_candidate_side: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
@@ -184,7 +187,10 @@ export interface WebsiteSettings {
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
+	sso_enabled: boolean;
+	enable_cv_confirmation_on_apply: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

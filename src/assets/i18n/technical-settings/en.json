@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
+        "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
         "enable_internal_data_hub" :"Enable Internal Data Hub",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "hiring_program_enabled":"Enable Hiring Programs",
@@ -65,6 +67,8 @@
         "show_nomination": "Show the nominee section in job post",
         "show_full_job_details": "Hiring manager - show full Job Details View",
         "password_life_time": "Password Life Time",
+        "enable_logo_redirect": "Logo Redirect URL",
+        "redirect_url": "Redirect Url",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions": "Limited Sessions",
         "session_excepted_users": "Session excepted users",
@@ -314,6 +318,23 @@
         "enable_salary_position": "Enable Salary Position",
         "testing_mode": "Testing Mode",
         "enable_interview_pdf_export": "Enable Interview PDF Export",
-        "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails"
+        "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails",
+        "currency_exchange": {
+            "title": "Currency Exchange",
+            "from_currency": "Currency from",
+            "to_currency": "Currency to",
+            "exchange_rate": "Exchange Rate",
+            "edit_currency": "Edit Currency Exchange",
+            "add_currency": "Add Currency Exchange",
+            "delete_currency":"delete",
+            "restore_currency":"restore",
+            "delete_currency_body" : "Are you sure you want to delete this currency exchange?",
+            "restore_currency_body" : "Are you sure you want to restore this currency exchange?",
+            "updated_successfully":"Currency exchange updated successfully",
+            "deleted_successfully" : "Currency exchange deleted successfully",
+            "restored_successfully" : "Currency exchange restored successfully",
+            "created_successfully" : "Currency exchange created successfully"
+        },
+        "show_referred_candidates_from_candidate_side": "Show Referred Candidates from Candidate Side"
     }
 }

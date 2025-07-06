@@ -9,6 +9,7 @@ import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { CUSTOM_FIELDS } from '@shared/constants/profile';
 
 @Component({
 	selector: 'hyr-profile-schema-builder',
@@ -31,6 +32,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	Array = Array;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	COMPOSITE = COMPOSITE;
+	CUSTOM_FIELDS = CUSTOM_FIELDS;
 	constructor(public modalService: NgbModal, private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnChanges(): void {
@@ -87,7 +89,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 				fields: [],
 				apiCallKey: 'customSection',
 				editModalButtonType: 'perCard',
-				section: 'custom_fields',
+				section: CUSTOM_FIELDS,
 			};
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
@@ -134,6 +136,14 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		}
 		if (!field.dependency?.length) {
 			field.dependency = [];
+		}
+	}
+
+	shouldShowCustomFiledSection({ field }: { field: DynamicInput }): boolean {
+		if (field?.children?.length) {
+			return field.children.some((child: DynamicInput) => !child?.isHiddenByCompoField);
+		} else {
+			return !field?.isHiddenByCompoField;
 		}
 	}
 
@@ -224,5 +234,10 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 				fields?.formatterKey === 'date' ? inputPipe(input, section?.[input]) : inputPipe(section?.[input]),
 			);
 		});
+	}
+
+	openModalClicked({ schema, field, index }: { schema: Schema; field: DynamicInput; index: number }): void {
+		const clonedSchema = { ...JSON.parse(JSON.stringify(schema)), fields: [field] };
+		this.openModal(clonedSchema, index);
 	}
 }

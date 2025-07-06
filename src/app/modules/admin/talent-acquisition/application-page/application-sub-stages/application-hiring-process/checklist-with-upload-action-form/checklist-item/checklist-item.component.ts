@@ -19,7 +19,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { User } from '@shared/models/user.model';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
@@ -47,17 +47,22 @@ import {
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
-import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, STAGE_ACTIONS } from '@shared/constants/stages';
+import {
+	CHECKLIST_INCHARGE_STATUS,
+	CHECKLIST_STATUS,
+	CHECKLIST_STATUS_CODE,
+	STAGE_ACTIONS,
+} from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { APPROVAL_STATUS, DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { isNotNullable } from '@shared/utilities/object';
-import { generateReferenceCheckAnswer } from '@shared/utilities/reference-check-utils';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
+import { SignatureData } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -247,6 +252,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				...(inputDefinition?.config || {}),
 				hideTopLabel: false,
 				markForCheck: true,
+				enum: true,
 			},
 			validations: {
 				...inputDefinition?.validations,
@@ -646,21 +652,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return false;
 				}
 			}
-			if (this.isCompositeType) {
-				return !this.lastAction;
-			}
 			return true;
 		}
+
+		if (this.isCompositeType) {
+			return !this.lastAction || this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED;
+		}
+
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 			const userInCharge = this.item.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
-
-			if (this.isCompositeType) {
-				return !this.lastAction;
-			}
 
 			if (
 				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(
@@ -678,10 +682,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
 					);
 				const isCurrentUserDidTheLastAction =
-					this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-					(isDynamicDocument ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
-							!!this.lastAction?.file));
+					(this.lastAction.created_by._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
+					isDynamicDocument ||
+					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && !!this.lastAction?.file);
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||
@@ -1108,7 +1111,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return formattedResponse;
 	}
 
-	saveItem(extraPayload: any = {}): void {
+	saveItem(
+		extraPayload: any = {},
+		signatureDetails?: SignatureData,
+		dynamicModal?: NgbModalRef,
+		signatureModal?: NgbModalRef,
+	): void {
+		const answer = this.getInputDefinitionAnswers();
+		if (signatureDetails) {
+			answer[0] = { ...answer[0], ...signatureDetails };
+		}
+		const { hospital, referrersFormArray } = this.formGroup?.getRawValue() || {};
 		this.isLoading = true;
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
@@ -1120,19 +1133,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			...(this.item.input_definition && {
 				input_definition: {
 					...this.item.input_definition,
-					answer: this.getInputDefinitionAnswers(),
+					answer,
 				},
 			}),
 			...extraPayload,
-			hospital: this.formGroup?.value.hospital,
+			hospital,
 			additional_data: additionalData || [],
+			reference_check: referrersFormArray || [],
 		};
 		// multiple or single choice and comment exists send comment
-		if (
-			updateChecklistItemPayload.input_definition &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
-		) {
+		const typeInputDefinition = this.item.input_definition?.type || '';
+		const allowTypesToAddComment = [
+			INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+			INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		].includes(typeInputDefinition);
+		if (updateChecklistItemPayload.input_definition && allowTypesToAddComment) {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
@@ -1147,6 +1163,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
 				}
+				dynamicModal?.close();
+				signatureModal?.close();
 			},
 			() => {
 				this.isLoading = false;
@@ -1174,9 +1192,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					',' +
 					(formValues[this.item.input_definition.label] || ''),
 			];
-		}
-		if (this.isReferenceCheckType) {
-			return generateReferenceCheckAnswer({ formValue: this.formGroup?.getRawValue()?.referrersFormArray });
 		}
 
 		if (this.item.input_definition?.is_joining_date_time) {
@@ -1207,33 +1222,52 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
+	private isSignatureRequiredForUser(): boolean {
+		if (!this.item.input_definition?.add_signature) {
+			return false;
+		}
+		const { incharge_levels: inchargeLevels = [] } = this.item || {};
+		const lastIncharge = inchargeLevels?.[inchargeLevels?.length - 1];
+		const lastStatus = lastIncharge?.status;
+		const roles = this.mapUserTypeToIncharge();
+		const { PENDING, COMPLETED } = CHECKLIST_INCHARGE_STATUS;
+
+		const isUserInCharge = lastIncharge?.incharge?.some(i => roles.some(r => r.toLowerCase() === i.toLowerCase()));
+
+		return (
+			!!lastIncharge &&
+			(isUserInCharge || this.isSuperAdmin) &&
+			// If there's only one incharge level, the backend doesn't return a status for it
+			// So we treat it as eligible without checking status
+			(inchargeLevels?.length === 1 || [PENDING, COMPLETED].includes(lastStatus || ''))
+		);
+	}
+
 	openDynamicDocumentModal(): void {
-		const modal = this.modalService.open(DynamicDocumentModalComponent, {
-			size: 'xl',
-			centered: true,
-		});
+		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
-		modal.result
-			.then(
-				(result: { answer: any; document_content?: string }) => {
-					if (this.item.input_definition) {
-						this.item.input_definition.answer = result.answer;
-						this.saveItem({
-							document_content: result.document_content,
-						});
-						// check if submit pdf is clicked
-						if (result.document_content) {
-							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-						}
+		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
+		modal.componentInstance.formSubmitted.subscribe({
+			next: (result: {
+				answer: any;
+				document_content?: string;
+				signatureData?: SignatureData;
+				signatureModal?: NgbModalRef;
+			}) => {
+				if (this.item.input_definition) {
+					const { answer, document_content, signatureData } = result;
+					this.item.input_definition.answer = answer;
+					this.saveItem({ document_content }, signatureData, modal, result.signatureModal);
+					if (document_content) {
+						this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 					}
-				},
-				() => {},
-			)
-			.catch(() => {});
+				}
+			},
+		});
 	}
 
 	loadBayanatiGradOptions(): void {

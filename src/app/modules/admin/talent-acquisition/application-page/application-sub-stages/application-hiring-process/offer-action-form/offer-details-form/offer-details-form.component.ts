@@ -53,6 +53,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { OfferDetailsFormService } from './offer-details-form.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -73,6 +74,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		public salaryRangeService: SalaryRangeService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private offerDetailsFormService: OfferDetailsFormService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1183,6 +1185,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const highestEducation = this.getHighestEducationInformation(
 			this.application?.jobseeker?.education_information || [],
 		);
+		const interviewDetails = this.application?.interviews;
 		const customFields = this.application?.jobseeker?.custom_fields ?? {};
 		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
 		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
@@ -1208,10 +1211,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Total_Experience}',
-				value: this.translateService.instant(
-					pluralTranslate.transform('nouns.year', this.application?.jobseeker?.years_of_experience),
-					{ count: this.application?.jobseeker?.years_of_experience || 0 },
-				),
+				value: this.application?.jobseeker?.years_of_experience
+					? this.translateService.instant(
+							pluralTranslate.transform('nouns.year', this.application?.jobseeker?.years_of_experience),
+							{ count: this.application?.jobseeker?.years_of_experience || 0 },
+					  )
+					: '',
 			},
 			{
 				name: '${Candidate_Highest_Education}',
@@ -1548,8 +1553,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${interviewers_list}',
 				value:
-					this.application?.interview?.interviewers?.map(obj => obj?.interviewer?.full_name).join(' , ') ||
-					'',
+					this.talentAcquisitionService
+						.getInterviewersNames({ interviewers: this.application.interview?.interviewers || [] })
+						.join(this.translateService.instant('others.comma_v4')) || '',
 			},
 			{
 				name: '${First_Name_Ar}',
@@ -1570,6 +1576,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Last_Salary_Scale_Unit}',
 				value: this.getLastSelectedSalaryScaleUnit(),
+			},
+			{
+				name: '${Interviews_Result}',
+				value: this.offerDetailsFormService.generateInterviewResultTable({ interviewDetails }),
+			},
+			{
+				name: '${Role_Description}',
+				value: this.offerDetailsFormService.generateRoleDescription({
+					roleDescription: this.jobPost?.extra_details?.job_description,
+				}),
 			},
 		];
 

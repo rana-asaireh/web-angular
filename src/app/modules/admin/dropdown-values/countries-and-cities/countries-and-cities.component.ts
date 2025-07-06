@@ -84,13 +84,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesSelectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: this.countrySearchQuery.name };
 
-			this.countriesPagination.page = +(params.get('page') || '1');
+			const page = +(params.get('page') || '1');
 			this.citiesPagination.page =
-				this.citiesList?.docs?.length &&
-				this.citiesList.docs.length / this.citiesPagination.pageSize >= +(params.get('page') || '1')
-					? (this.citiesPagination.page = +(params.get('page') || '1'))
+				this.citiesList?.docs?.length && this.citiesList.docs.length / this.citiesPagination.pageSize >= page
+					? page
 					: 1;
-			this.loadCountries();
+			this.loadCountries(page);
 		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
@@ -110,12 +109,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.canDeleteUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_DELETE);
 	}
 
-	loadCountries(): void {
+	loadCountries(page: number): void {
 		this.loading = true;
 		this.countriesAndCitiesService
 			.getCountriesList(
 				{
-					page: this.countriesPagination.page,
+					page,
 					name: this.countrySearchQuery.name,
 					status: this.countrySearchQuery.status,
 					sort: this.sort,
@@ -126,8 +125,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 				(res: CountriesList) => {
 					this.loading = false;
 					this.countriesList = res;
-					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
-					this.setPagination(this.countriesPagination, res.page, res.totalDocs, res.limit);
+					this.paginationService.setPagination(page, res.totalDocs, res.limit);
+					this.setPagination(this.countriesPagination, page, res.totalDocs, res.limit);
 				},
 				() => {
 					this.loading = false;
@@ -146,7 +145,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countrySearchQuery.status = $event.status;
 		}
 		this.countriesPagination.page = 1;
-		this.loadCountries();
+		this.loadCountries(1);
 	}
 
 	changeCountriesPage(event: any): void {
@@ -161,17 +160,17 @@ export class CountriesAndCitiesComponent implements OnInit {
 
 	selectCountry(country: Country): void {
 		this.selectedCountry = country;
-		this.loadCountryCities();
+		this.loadCountryCities(1);
 	}
 
-	loadCountryCities(): void {
+	loadCountryCities(page: number): void {
 		if (this.selectedCountry) {
 			this.loading = true;
 			let observable: Observable<CountriesList>;
 			if (this.isUniversity) {
 				observable = this.universitiesService.geUniversitiesList(
 					{
-						page: this.citiesPagination.page,
+						page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
 						sort: this.sort,
@@ -183,7 +182,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				observable = this.countriesAndCitiesService.getCitiesList(
 					this.selectedCountry?._id,
 					{
-						page: this.citiesPagination.page,
+						page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
 						sort: this.sort,
@@ -195,7 +194,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				(res: CitiesList) => {
 					this.loading = false;
 					this.citiesList = res;
-					this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+					this.setPagination(this.citiesPagination, page, res.totalDocs, res.limit);
 				},
 				() => {
 					this.loading = false;
@@ -215,7 +214,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.citiesSelectedFilter = this.citySearchQuery.status;
 		}
 		this.citiesPagination.page = 1;
-		this.loadCountryCities();
+		this.loadCountryCities(1);
 	}
 
 	changeCitiesPage(event: any): void {
@@ -305,7 +304,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								},
 							);
 							this.loading = false;
-							this.loadCountries();
+							this.loadCountries(this.countriesPagination.page);
 						},
 						() => {
 							this.loading = false;
@@ -354,7 +353,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									},
 								);
 								this.loading = false;
-								this.loadCountries();
+								this.loadCountries(this.countriesPagination.page);
 							},
 							() => {
 								this.loading = false;
@@ -397,7 +396,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									},
 								);
 								this.selectedCountry = null;
-								this.loadCountries();
+								this.loadCountries(this.countriesPagination.page);
 							},
 							() => {
 								this.loading = false;
@@ -469,7 +468,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									},
 								);
 								this.loading = false;
-								this.loadCountryCities();
+								this.loadCountryCities(this.citiesPagination.page);
 							},
 							() => {
 								this.loading = false;
@@ -541,7 +540,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								},
 							);
 							this.loading = false;
-							this.loadCountryCities();
+							this.loadCountryCities(this.citiesPagination.page);
 						},
 						() => {
 							this.loading = false;
@@ -591,7 +590,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									classname: 'bg-success text-light',
 								},
 							);
-							this.loadCountryCities();
+							this.loadCountryCities(this.citiesPagination.page);
 						},
 						() => {
 							this.loading = false;

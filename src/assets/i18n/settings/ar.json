@@ -192,6 +192,7 @@
             "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.delete_text_confirm": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
+            "roles.created_success_message":"تم إنشاء الدور بنجاح",
             "roles.edited_success_message":"تم تعديل الدور بنجاح",
             "roles.role_name": "اسم الدور",
             "status_key": "الحالة",
@@ -220,7 +221,37 @@
             "delegate_period": "فترة التفويض",
             "delegate": "تفويض",
             "not_specified": "غير محدد المدة",
-            "edit_user_delegation": "تعديل تفويض المستخدم"
+            "edit_user_delegation": "تعديل تفويض المستخدم",
+            "users_group": {
+                "title": "مجموعة المستخدمين",
+	            "users_in_group": "أعضاء المجموعة",
+	            "group_name": "اسم المجموعة",
+	            "role": "الدور",
+	            "create_new": "إضافة مجموعة مستخدمين",
+	            "update_group": "تحديث مجموعة المستخدمين",
+	            "delete_group_text_confirm": "هل أنت متأكد أنك تريد حذف {{group}} ؟",
+	            "create_success": "تم إنشاء مجموعة المستخدمين بنجاح",
+	            "update_success": "تم تحديث مجموعة المستخدمين بنجاح",
+	            "create_error": "حدث خطأ أثناء إنشاء مجموعة المستخدمين"
+	        },
+            "users.users_import_success": "تم استيراد بيانات المستخدمين بنجاح",
+            "access_requests": {
+                "access_requests": "طلبات الوصول",
+                "accept": "قبول",
+                "reject": "رفض",
+                "reason": "السبب",
+                "roles": "الأدوار",
+                "update_success": "تم تحديث طلب الوصول بنجاح",
+                "pending": "قيد الانتظار",
+                "rejected": "مرفوض",
+                "accepted": "مقبول",
+                "accept_admin_access_request": "قبول طلب الوصول الإداري",
+                "reject_admin_access_request": "رفض طلب الوصول الإداري",
+                "admin_access_request_accepted_confirm_msg": "هل أنت متأكد أنك تريد قبول هذا الطلب الإداري؟",
+                "admin_access_request_rejected_confirm_msg": "هل أنت متأكد أنك تريد رفض هذا الطلب الإداري؟",
+                "admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
+                "admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
+            }
         },
         "dropdown_values": {
             "coordinator_name" :"اسم المُنسّق",
@@ -602,6 +633,11 @@
             "evaluationForms_create": "إنشاء نماذج التقييم",
             "evaluationForms_update": "تحديث نماذج التقييم",
             "evaluationForms_delete": "حذف نماذج التقييم",
+            "adminGroups": "مجموعة المستخدمين",
+            "adminGroups_create": "إنشاء مجموعة المستخدمين",
+            "adminGroups_delete": "حذف مجموعة المستخدمين",
+            "adminGroups_list": "عرض مجموعة المستخدمين",
+            "adminGroups_update": "تحديث مجموعة المستخدمين",
             "dictionary_sync": "مزامنة القاموس",
             "dictionary_list": "قائمة القاموس",
             "dictionary_get": "الحصول على القاموس",
@@ -681,6 +717,7 @@
             "jobPost_approve": "الموافقة على إعلان وظيفة",
             "jobPost_re-open": "إعادة فتح إعلان الوظيفة",
             "jobPost_copy": "نسخ إعلان الوظيفة",
+            "jobPost_update_checklist_approvers":"تحديث المُعتمدين في مرحلة التهيئة",
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
             "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",
@@ -977,8 +1014,10 @@
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
             "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
-            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح"
-
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح",
+            "adminAccessRequest": "طلب الوصول الإداري",
+            "adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
+            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري"
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1379,7 +1418,10 @@
             "min_salary":"الحد الأدنى للراتب",
             "max_salary":"الحد الأقصى للراتب",
             "average_salary":"متوسط الراتب",
-            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح",
+            "enable_auto_approval":"تفعيل الموافقة التلقائية",
+            "auto_approval_trigger_after_days":"تنفيذ الموافقة التلقائية بعد (عدد أيام)",
+            "auto_approval_trigger_success": "تم تحديث تفعيل الموافقة التلقائية بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
@@ -1477,6 +1519,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "add_e_signature": "إضافة التوقيع الإلكتروني",
             "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
             "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
@@ -1581,6 +1624,8 @@
             "category_deleted_successfully": "تم حذف الفئة بنجاح",
             "category_item_deleted_successfully": "تم حذف عنصر الفئة بنجاح",
             "in_charge_required": "اسم المسؤول مطلوب",
+            "all_approvers_must_be_selected": "الرجاء تحديد جميع المعتمدين",
+            "all_in_charges_must_be_selected": "الرجاء تحديد جميع المسؤولين",
             "can_confirmed_required_v1": "اسم الموافق مطلوب",
             "update": "تحديث",
             "is_two_way_upload": "هل هو تحميل باتجاهين؟",
@@ -1860,9 +1905,11 @@
             "reference_check": "التحقق من المرجع",
             "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
-             "view_calender": "عرض التقويم",
+            "min_less_than_max_error": "يجب أن يكون الحد الأدنى لعدد المراجع أقل من الحد الأقصى.",
+            "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام",
-            "joining_date_time": "تاريخ و وقت الانضمام"
+            "joining_date_time": "تاريخ و وقت الانضمام",
+            "minimum_number_of_references": "الحد الأدنى لعدد المراجع"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
@@ -2021,7 +2068,7 @@
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",
-            "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
+            "jssi": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
             "create_new_visa": "إنشاء تأشيرة جديدة",

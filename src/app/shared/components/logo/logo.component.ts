@@ -3,6 +3,7 @@ import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service
 import { apiPaths } from '../../api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-logo',
@@ -21,20 +22,23 @@ export class LogoComponent implements OnInit {
 		private themeService: ThemeService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadImage();
 	}
 
-	navigate(event: any, isClickable: boolean | string): void {
+	navigate(event: MouseEvent, isClickable: boolean | string): void {
 		if (isClickable && isClickable !== 'false') {
-			this.router.navigate([`/`]);
+			const { logo_redirect_url } = this.websiteSettingService.getWebsiteSettings();
+			const language = this.currentUserService.getCurrentLanguage();
+			const logoRedirectUrl = logo_redirect_url?.replace('${Language}', language);
+			logo_redirect_url ? window.open(logoRedirectUrl, '_blank') : this.router.navigate(['/']);
 		} else {
 			event.preventDefault();
 		}
 	}
-
 	loadImage() {
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.logoUrl?.length) {

@@ -32,6 +32,10 @@ export const NAME_REGEX = /^\s*[a-zA-Z\u0621-\u064A]+([- ]?[a-zA-Z\u0621-\u064A]
 // with each word containing only alphanumeric characters (letters and numbers), including Arabic characters and dash symbol, and separated by one space
 export const ALPHA_NUM_DASH_REGEX = /^[A-Za-z0-9\u0621-\u064A\u0660-\u0669\-\s]+$/;
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A ]+$/;
+// Matches exactly one numeric digit (0–9). Used for single-digit input validation.
+export const ONE_NUM_REGEX = /^[0-9]{1}$/;
+// Matches exactly one character (a–z, A–Z). Used for single-character input validation.
+export const ONE_CHAR_REGEX = /^[a-zA-Z]{1}$/;
 // Only allow digits if decimalPlaces is 0)
 // Allow decimals if decimalPlaces > 0
 export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({

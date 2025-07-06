@@ -508,6 +508,16 @@
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						class="d-flex w-100"
+						[inputData]="hideReferredCandidates"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="enableCvConfirmationOnApply"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
 						[inputData]="aiPoweredCvDownload"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -606,6 +616,13 @@
 					<h6>
 						{{ 'technical_settings.currency_exchange_settings' | translate }}
 					</h6>
+
+					<div class="mb-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="disableAutomaticCurrencyExchange"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="row">
 						<div class="col-md-4">
 							<hyr-dynamic-input-painter
@@ -724,6 +741,18 @@
 							[formGroup]="formGroup"
 							[inputData]="enablePasswordLifeTime"
 							(checkboxUpdated)="enablePasswordLifeTimeInputs($event.event.control.value)"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableLogoRedirect"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3" *ngIf="formGroup?.get('enable_logo_redirect')?.value">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="logoRedirectUrl"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="my-3" *ngIf="isPasswordLifeTimeEnabled">

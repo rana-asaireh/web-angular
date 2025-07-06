@@ -18,6 +18,10 @@ export function objectWithoutNullableData(object: any): any {
 	return objectWithoutEmptyData;
 }
 
+export function deepEqual(firstObject: object, secondObject: object): boolean {
+	return JSON.stringify(firstObject) === JSON.stringify(secondObject);
+}
+
 export function isNotNullable(item: any): boolean {
 	if (typeof item !== 'undefined' && item !== null && item !== '') {
 		return true;

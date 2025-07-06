@@ -148,6 +148,7 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
 	JOB_POST_TAB_VIEW: 'jobPost_tab_view',
 	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE: 'jobPost_update_checklist_approvers',
 	JOB_POST_DETAILS: 'jobPost_details',
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
@@ -353,6 +354,10 @@ export const ADMIN_ROLES = {
 	COMPANY_CLASSIFICATION_CREATE: 'companyClassification_create',
 	COMPANY_CLASSIFICATION_UPDATE: 'companyClassification_update',
 	COMPANY_CLASSIFICATION_DELETE: 'companyClassification_delete',
+	USER_GROUP_CREATE: 'adminGroups_create',
+	USER_GROUP_UPDATE: 'adminGroups_update',
+	USER_GROUP_DELETE: 'adminGroups_delete',
+	USER_GROUP_LIST: 'adminGroups_list',
 	EMPLOYERS_LIST: 'employers_list',
 	EMPLOYERS_JOBS_LIST: 'employers_jobs_list',
 	ABILITY_TO_SEARCH_JOB_SEEKERS: 'ability_to_search_job_seekers',
@@ -373,6 +378,8 @@ export const ADMIN_ROLES = {
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
+	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 };
 
 export const FIXED_ROLES = {

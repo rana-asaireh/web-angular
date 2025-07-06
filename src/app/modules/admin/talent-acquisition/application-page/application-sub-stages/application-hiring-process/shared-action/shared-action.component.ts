@@ -168,6 +168,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (accept) {
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
 			componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+			componentInstance.enableCandidateSuggestedInterviewDates = true;
 			componentInstance.onAcceptReject = (result: AcceptProfileModalPayload) => {
 				this.modalConfirmed(result);
 			};

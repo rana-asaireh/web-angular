@@ -69,11 +69,11 @@
 				</span>
 				<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.full_name }}</span>
 			</div>
-			<div class="d-flex flex-column" *ngIf="visa?.jobseeker?.job_seeker_sequential_id">
+			<div class="d-flex flex-column" *ngIf="visa?.jobseeker?.jssi">
 				<span class="fs-14 text-heading font-weight-bold mb-1">
-					{{ 'settings.visa_management.job_seeker_sequential_id' | translate }}
+					{{ 'settings.visa_management.jssi' | translate }}
 				</span>
-				<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.job_seeker_sequential_id }}</span>
+				<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.jssi }}</span>
 			</div>
 		</div>
 	</ng-template>

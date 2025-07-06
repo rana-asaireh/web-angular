@@ -149,7 +149,7 @@ export class ChecklistActionService {
 	}): void {
 		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
 			centered: true,
-			size: 'lg',
+			size: 'xl',
 		});
 		modal.componentInstance.currentStage = currentStage;
 		modal.componentInstance.application = applicantData;

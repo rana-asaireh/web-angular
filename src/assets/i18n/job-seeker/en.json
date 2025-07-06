@@ -1,5 +1,10 @@
 {
     "job_seeker": {
+        "cv_required" : "No CV found. Please upload your CV to continue",
+        "is_this_your_most_updated_cv" : "Is this your most updated CV?",
+        "update_cv": "Updated CV",
+        "cv_updated_successfully": "CV updated successfully",
+        "confirm_your_cv" : "Confirm Your CV",
         "enter_your_password_to_confirm":"Enter your password to confirm",
         "view_job_details": "View Job Details",
         "delete_account": "Delete My Account",
@@ -273,6 +278,7 @@
         "shared_at": "Shared at",
         "no_shared_offers": "No Shared Offers with you yet",
         "no_shared_offers_new": "No Shared Offers with you yet",
+        "no_shared_items": "No items shared with you yet",
         "history": "History",
         "you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
         "skills_length_invalid": "you must select 3 to 5 skills",
@@ -357,6 +363,8 @@
         "years_of_experience_hint": "Calculated automatically based on your work experience",
         "complete_profile":"Complete Profile",
         "complete_profile_message":"Create your Profile by Uploading your CV or Creating it Manually",
+        "save_as_draft": "Save as Draft",
+        "progress_saved_return_anytime_complete_registration": "Your progress has been saved. You can return anytime  to complete your registration",
         "fill_manually":"Fill Manually",
         "upload_cv_and_Fill":"Upload CV & Fill",
         "upload_your_cv_message":"The system will automatically parse the document to extract relevant information.",
@@ -364,6 +372,13 @@
         "parsing_process_message_v1":"We are processing your data, this might take a few moments.",
         "upload_cv_for_parsing":"Upload CV for Parsing",
         "cancel_cv_parsing":"Cancel CV Parsing",
-        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?"
+        "cancel_cv_parsing_message":"Are you sure you want to cancel the CV parsing process?",
+        "refer_candidate": "Refer Candidate",
+        "phone": "Phone",
+        "upload_now": "Upload Now",
+        "candidate_referred_successfully": "Candidate referred successfully",
+        "error_referring_candidate": "Error referring candidate",
+        "referred_candidates": "Referred Candidates",
+        "last_update": "Last Update"
     }
 }
