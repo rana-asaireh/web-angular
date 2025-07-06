@@ -36,8 +36,10 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
-import { INTERNAL_HIRING_REFERENCES, JOB_DETAILS_ROUTE } from '@shared/constants/general';
+import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { JOB_DETAILS_ROUTE } from '@shared/constants/web-routes';
+
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
