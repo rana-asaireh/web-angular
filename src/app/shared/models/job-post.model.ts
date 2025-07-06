@@ -318,10 +318,6 @@ export interface PreferablePopulated {
 	gender: Gender;
 	marital_status: MaritalStatus;
 }
-export interface PreferablePopulatedLanguage {
-	language: DropdownListItem;
-	level: string;
-}
 
 export interface PreferablePopulatedLanguage {
 	language: DropdownListItem;
@@ -374,7 +370,6 @@ export interface JobPostGETModel {
 	basic_details: BasicDetailsPopulated;
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
-	jobQuestionsGroups?: string;
 	selection_criteria: SelectionCriteriaPopulated;
 	created_by: CreatedBy;
 	status_history: any[];

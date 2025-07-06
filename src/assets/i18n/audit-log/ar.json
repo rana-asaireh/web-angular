@@ -22,6 +22,7 @@
         "DELETE": "حذف",
         "RESTORE": "إستعادة",
         "EXPORT": "تصدير",
+        "data_will_be_saved_for_three_months": "سيتم حفظ هذه المعلومات لمدة ثلاثة اشهر فقط",
         "job_post_dashboard_report": "تقرير لوحة التحكم للوظائف",
         "applications_by_stage": "الطلبات حسب المرحلة",
         "job_post_details": "تفاصيل الوظيفة",

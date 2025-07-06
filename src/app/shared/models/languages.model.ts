@@ -1,6 +1,4 @@
 import { FilterStatusOptions } from './dropdown-values.model';
-import { Translations } from './job-post.model';
-
 export interface Language {
 	deleted?: boolean;
 	_id: string;
@@ -11,7 +9,6 @@ export interface Language {
 	created_at?: string;
 	updated_at?: string;
 	order?: number;
-	translations: Translations;
 }
 
 export interface JobSeekerLanguage {
