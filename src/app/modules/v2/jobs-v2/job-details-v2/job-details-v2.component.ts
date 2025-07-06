@@ -39,6 +39,7 @@ import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-pa
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 import { JOB_DETAILS_ROUTE } from '@shared/constants/web-routes';
+import { HTML_TAGS_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-details-v2',
@@ -314,7 +315,7 @@ export class JobDetailsV2Component implements OnInit {
 			this.jobDetails?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.isAllShareOptionsOff;
 	}
 	removeHtmlTags(data: string): string {
-		return data?.replace(/<\/?[^>]+(>|$)/g, '');
+		return data?.replace(HTML_TAGS_REGEX, '');
 	}
 
 	updateMeta(data: JobPostGETModel): void {
