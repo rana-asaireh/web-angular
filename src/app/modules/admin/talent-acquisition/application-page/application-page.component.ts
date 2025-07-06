@@ -24,6 +24,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -44,6 +45,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 	isAgency = false;
 	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
 	socialMedia: { key: string; icon: string; value: string }[] = [];
+	checklistValues: ChecklistResponse[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
@@ -142,6 +144,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
 					return stage._id === this.application?.current_stage.stage._id;
 				});
+				this.checklistValues = [];
 				this.checkIfHasNextAndPreviousApplication();
 				this.loadProfile(data.jobseeker._id);
 				this.loadJobPost(data.job_post._id);
@@ -274,6 +277,10 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
 			}
 		});
+	}
+
+	assignChecklistValues(checklistValues: ChecklistResponse[]): void {
+		this.checklistValues = checklistValues;
 	}
 
 	ngOnDestroy(): void {
