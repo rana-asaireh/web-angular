@@ -39,7 +39,7 @@ import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-pa
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 import { JOB_DETAILS_ROUTE } from '@shared/constants/web-routes';
-import { HTML_TAGS_REGEX } from '@shared/constants/general';
+import { removeHtmlTags } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-details-v2',
@@ -314,16 +314,13 @@ export class JobDetailsV2Component implements OnInit {
 		this.canShare =
 			this.jobDetails?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.isAllShareOptionsOff;
 	}
-	removeHtmlTags(data: string): string {
-		return data?.replace(HTML_TAGS_REGEX, '');
-	}
 
 	updateMeta(data: JobPostGETModel): void {
 		const { extra_details, basic_details, _id: id } = data || {};
 		const { default_social_sharing_image, site_keywords, main_site_title, company_name } =
 			this.websiteSettingsData || {};
 
-		const description = this.removeHtmlTags(extra_details?.job_description);
+		const description = removeHtmlTags(extra_details?.job_description);
 		const title = basic_details?.title;
 		const url = `${window.location.origin}${JOB_DETAILS_ROUTE.replace(':id', id)}`;
 		const imageUrl = default_social_sharing_image

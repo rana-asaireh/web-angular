@@ -1,11 +1,16 @@
 import { ElementRef } from '@angular/core';
 import { isNotNullable } from './object';
+import { HTML_TAGS_REGEX } from '@shared/constants/general';
 
 export const convertFromStringToBoolean = (value?: string | null): boolean => {
 	if (isNotNullable(value)) {
 		return value === 'true';
 	}
 	return false;
+};
+
+export const removeHtmlTags = ({ data }: { data: string }): string => {
+	return data?.replace(HTML_TAGS_REGEX, '');
 };
 
 export const trackById = (_: number, item: { _id: string }): string => {
