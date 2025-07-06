@@ -100,7 +100,7 @@
 	(scroll)="scroll.emit($event)"
 	(scrollToEnd)="scrollToEnd.emit($event)"
 	(outsideClick)="close()"
-	(panelCreated)="dropdownPanel = $event"
+	(dropDownPanel)="dropdownPanel = $event"
 	[class.ng-select-multiple]="multiple"
 	[id]="dropdownId"
 	role="listbox"
