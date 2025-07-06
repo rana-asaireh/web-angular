@@ -36,7 +36,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
-import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
+import { INTERNAL_HIRING_REFERENCES, JOB_DETAILS_ROUTE } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 @Component({
 	selector: 'hyr-job-details-v2',
@@ -311,19 +311,23 @@ export class JobDetailsV2Component implements OnInit {
 		this.canShare =
 			this.jobDetails?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.isAllShareOptionsOff;
 	}
+	removeHtmlTags(data: string): string {
+		return data?.replace(/<\/?[^>]+(>|$)/g, '');
+	}
 
 	updateMeta(data: JobPostGETModel): void {
 		const { extra_details, basic_details, _id: id } = data || {};
-		const { default_social_sharing_image, site_keywords } = this.websiteSettingsData || {};
+		const { default_social_sharing_image, site_keywords, main_site_title, company_name } =
+			this.websiteSettingsData || {};
 
-		const description = extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, '');
+		const description = removeHtmlTags(extra_details?.job_description);
 		const title = basic_details?.title;
-		const url = `${window.location.origin}/jobs/details/${id}`;
+		const url = `${window.location.origin}${JOB_DETAILS_ROUTE.replace(':id', id)}`;
 		const imageUrl = default_social_sharing_image
 			? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(default_social_sharing_image))
 			: '';
 		const keywords = site_keywords?.toString();
-		const siteName = this.websiteSettingsData?.main_site_title || this.websiteSettingsData?.company_name;
+		const siteName = main_site_title || company_name;
 
 		this.metaService.updateMeta([
 			{

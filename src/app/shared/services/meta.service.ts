@@ -9,30 +9,30 @@ export class MetaService {
 	constructor(private ngMeta: NgMeta) {}
 
 	updateMeta(metaDataList: Meta[]): void {
-		if (metaDataList.length) {
-			metaDataList.forEach((metaData: Meta) => {
-				// Handle name-based meta tags
-				if (metaData?.name) {
-					const meta = document.querySelector(`meta[name="${metaData.name}"]`);
-					if (meta) {
-						meta.setAttribute('content', metaData.content || '');
-					} else {
-						// If meta tag doesn't exist, create it
-						this.ngMeta.addTag({ name: metaData.name, content: metaData.content || '' });
-					}
-				}
-
-				// Handle property-based meta tags (Open Graph, Twitter Cards, etc.)
-				if (metaData?.property) {
-					const property = document.querySelector(`meta[property="${metaData.property}"]`);
-					if (property) {
-						property.setAttribute('content', metaData.content || '');
-					} else {
-						// If property meta tag doesn't exist, create it
-						this.ngMeta.addTag({ property: metaData.property, content: metaData.content || '' });
-					}
-				}
-			});
+		if (!metaDataList.length) {
+			return;
 		}
+
+		metaDataList.forEach(({ name, content, property }: Meta) => {
+			// Handle name-based meta tags
+			if (name) {
+				const meta = document.querySelector(`meta[name="${name}"]`);
+				if (meta) {
+					meta.setAttribute('content', content || '');
+				} else {
+					this.ngMeta.addTag({ name, content: content || '' });
+				}
+			}
+
+			// Handle property-based meta tags
+			if (property) {
+				const propMeta = document.querySelector(`meta[property="${property}"]`);
+				if (propMeta) {
+					propMeta.setAttribute('content', content || '');
+				} else {
+					this.ngMeta.addTag({ property, content: content || '' });
+				}
+			}
+		});
 	}
 }

@@ -4,19 +4,14 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://uat.hyrddsa.com/api',
-	recaptchaSiteKey: '6LfxU9wqAAAAAFdIrNjK_VI2eMUd0Ye7s6fG58No',
+	apiPath: 'http://localhost:8001/api',
+	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	cloudFlareRecaptchaSiteKey: '0x4AAAAAAAitm_NAAYvPHU1G',
 	googleTagManagerId: 'GTM-PFGKJSV5',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
 	appearInSearchEngine: 'false',
 };
-// uat 6LfxU9wqAAAAAFdIrNjK_VI2eMUd0Ye7s6fG58No
-// staging 6LeezcAqAAAAAOInG7UIVaqpbQgyu27mZN5LZdgh
-// https://uat.hyrddsa.com/api
-// https://staging.hyrddsa.com/api
-// https://multiemployer-staging.hyrddsa.com/api
 
 /*
  * For easier debugging in development mode, you can import the following file
