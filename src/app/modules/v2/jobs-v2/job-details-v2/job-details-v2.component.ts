@@ -320,7 +320,7 @@ export class JobDetailsV2Component implements OnInit {
 		const { default_social_sharing_image, site_keywords, main_site_title, company_name } =
 			this.websiteSettingsData || {};
 
-		const description = removeHtmlTags(extra_details?.job_description);
+		const description = this.removeHtmlTags(extra_details?.job_description);
 		const title = basic_details?.title;
 		const url = `${window.location.origin}${JOB_DETAILS_ROUTE.replace(':id', id)}`;
 		const imageUrl = default_social_sharing_image
