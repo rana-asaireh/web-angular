@@ -1,5 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
+import { ModalService } from '@shared/components/modal/modal.service';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -683,5 +685,28 @@ export class CurrentUserService {
 	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
 		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
 		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
+	}
+
+	updateUserInStorage({ user }: { user: User }): void {
+		const storage = localStorage.getItem('user') ? localStorage : sessionStorage;
+		const currentUserData = JSON.parse(storage.getItem('user') as string);
+		const updatedUserData = { ...currentUserData, user };
+		storage.setItem('user', JSON.stringify(updatedUserData));
+		this.updatedCurrentUser(updatedUserData);
+	}
+
+	handleAdminUpdated({ socketData }: { socketData: { user: string } }): void {
+		const authService = this.injector.get(AuthService);
+		const modalService = this.injector.get(ModalService);
+		const decryptedUser = authService.decrypt(socketData.user);
+		this.updateUserInStorage({ user: JSON.parse(decryptedUser) });
+		const modalRef = modalService.openConfirmationModal({
+			body: 'user_settings.settings_updated_reload',
+		});
+		modalRef.componentInstance.header = 'user_settings.update_confirmation';
+		modalRef.componentInstance.submitLabel = 'user_settings.reload_page';
+		modalRef.componentInstance.formSubmitted.subscribe(() => {
+			window.location.reload();
+		});
 	}
 }

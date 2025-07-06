@@ -3,4 +3,5 @@ export const SOCKET_CHANNELS = {
 	INTERNALS: 'internals',
 	QUEUE: 'queue',
 	MAINTENANCE: 'maintenance',
+	ADMIN_UPDATED: 'admin-updated',
 };

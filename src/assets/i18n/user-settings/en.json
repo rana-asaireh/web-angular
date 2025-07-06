@@ -1,5 +1,8 @@
 {
     "user_settings": {
+        "update_confirmation": "Update Confirmation",
+        "settings_updated_reload": "Your settings have been updated. To apply the changes, please reload the page.",
+        "reload_page": "Reload Page",
         "user_settings":"User Settings",
         "change_password_v1": "Change Password",
         "change_profile_picture": "Change profile picture",

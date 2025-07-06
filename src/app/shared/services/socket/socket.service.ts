@@ -64,6 +64,9 @@ export class SocketService {
 					this.takeActionsDependingOnQueueActionType[message_title]?.({ message_content });
 				},
 			);
+			this.socket.on(SOCKET_CHANNELS.ADMIN_UPDATED, (socketData: { user: string }) => {
+				this.currentUserService.handleAdminUpdated({ socketData });
+			});
 		}
 	}
 
