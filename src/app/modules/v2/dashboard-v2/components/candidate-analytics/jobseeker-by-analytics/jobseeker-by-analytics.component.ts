@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CandidateAnalyticsService } from '@v2/dashboard-v2/components/candidate-analytics/candidate-analytics.service';
 import { ChartData } from 'chart.js';
 import { CandidateAnalyticsJobSeekerAnalysis } from '@shared/models/dashboard-data.model';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -13,29 +11,45 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './jobseeker-by-analytics.component.html',
 	styleUrls: ['./jobseeker-by-analytics.component.scss'],
 })
-export class JobseekerByAnalyticsComponent {
-	barchartData: ChartData = this.candidateAnalyticsService.getJobSeekerByAnalyticsBarChartData({
-		jobseekerAnalysisData: [],
-	});
+export class JobseekerByAnalyticsComponent implements OnInit {
+	barchartData: ChartData = { labels: [], datasets: [] };
 	apiPaths = apiPaths;
-	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {
+	formGroup: FormGroup = new FormGroup({});
+	jobSeekerByYearInput?: DynamicInput;
+
+	constructor(private candidateAnalyticsService: CandidateAnalyticsService) {}
+
+	ngOnInit() {
 		this.getJobSeekerAnalysisData({ updateDropdown: true });
 	}
 
-	private getJobSeekerAnalysisData({ year, updateDropdown = false }: { year?: string; updateDropdown?: boolean }) {
-		this.candidateAnalyticsService.getJobseekerAnalysis({ year }).subscribe(data => {
+	getJobSeekerAnalysisData({ year, updateDropdown = false }: { year?: string; updateDropdown?: boolean }) {
+		this.candidateAnalyticsService.getJobseekerAnalysis({ year }).subscribe(candidateAnalyticsJobSeekerAnalysis => {
 			this.barchartData = this.candidateAnalyticsService.getJobSeekerByAnalyticsBarChartData({
-				jobseekerAnalysisData: data.job_seekers_analysis_per_month,
+				jobseekerAnalysisData: candidateAnalyticsJobSeekerAnalysis.job_seekers_analysis_per_month,
 			});
-			this.barchartData = { ...this.barchartData };
+
 			if (updateDropdown) {
-				this.updateYearsDropdown(data);
+				this.updateYearsDropdown({ candidateAnalyticsJobSeekerAnalysis });
 			}
 		});
 	}
 
-	private updateYearsDropdown(data: CandidateAnalyticsJobSeekerAnalysis) {
-		this.jobSeekerByYearInput.options = data.years_dropdown.map(
+	updateYearsDropdown({
+		candidateAnalyticsJobSeekerAnalysis: { years_dropdown, job_seekers_analysis_per_month },
+	}: {
+		candidateAnalyticsJobSeekerAnalysis: CandidateAnalyticsJobSeekerAnalysis;
+	}) {
+		const dropdownOptions = this.generateDropdownYearOptions({ options: years_dropdown });
+		this.jobSeekerByYearInput = this.candidateAnalyticsService.generateYearDropdown({
+			options: dropdownOptions,
+			answer: [`${job_seekers_analysis_per_month?.[0]?.year || ''}`],
+		});
+		this.jobSeekerByYearInput = { ...this.jobSeekerByYearInput };
+	}
+
+	generateDropdownYearOptions({ options }: { options: string[] }) {
+		return options.map(
 			(dropdownItem): Option => {
 				return {
 					_id: dropdownItem,
@@ -43,29 +57,9 @@ export class JobseekerByAnalyticsComponent {
 				};
 			},
 		);
-		this.jobSeekerByYearInput.answer = [`${data.job_seekers_analysis_per_month?.[0]?.year || ''}`];
-		this.jobSeekerByYearInput = { ...this.jobSeekerByYearInput };
 	}
 
-	formGroup: FormGroup = new FormGroup({});
-
-	jobSeekerByYearInput: DynamicInput = {
-		key: 'year',
-		placeholder: 'dashboard.year',
-		label: '',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		validations: {
-			exists: false,
-		},
-		config: {
-			hideTopLabel: true,
-			isSearchable: false,
-			canClearAll: false,
-		},
-	};
-
-	yearDropdownChanged({ event }: { event: { id: string; input: Dropdown } }) {
-		this.getJobSeekerAnalysisData({ year: event.id });
+	yearDropdownChanged({ year }: { year: string }) {
+		this.getJobSeekerAnalysisData({ year });
 	}
 }

@@ -8,14 +8,14 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="jobSeekerByYearInput"
-					(dropDownChanged)="yearDropdownChanged($event)"
+					(dropDownChanged)="yearDropdownChanged({ year: $event.event.id })"
 					size="sm"
 				></hyr-dynamic-input-painter>
 			</div>
 			<hyr-dashboard-export
 				size="btn-md"
 				label="dashboard.export"
-				[path]="apiPaths.dashboard.exportJobseekerAnalysis"
+				[path]="apiPaths.dashboard.candidateAnalytics.exportJobseekerAnalysis"
 				[params]="formGroup.value"
 			></hyr-dashboard-export>
 		</div>

@@ -1,9 +1,8 @@
-<!-- TODO: check the design with the designer -->
-<div class="d-flex flex-column flex-xl-row flex-wrap justify-content-between align-items-center row-gap-2 no-gutters">
-	<div class="position-relative">
+<div class="d-flex flex-wrap justify-content-between align-items-center row-gap-2 no-gutters h-100">
+	<div class="position-relative" *ngIf="doughnutChartOptions">
 		<canvas
 			baseChart
-			[datasets]="doughnutChartDatasets"
+			[datasets]="donutChartData"
 			[options]="doughnutChartOptions"
 			[legend]="true"
 			[type]="'doughnut'"
@@ -12,13 +11,12 @@
 		<div
 			class="position-absolute d-flex flex-column justify-content-center align-items-center w-100 h-100 top-0 row-gap-1"
 		>
-			<span class="font-weight-bold"> 258122 </span>
-			<span class="color-text fs-14">test</span>
+			<span class="font-weight-bold fs-30"> {{ totalNumber | number: NUMBER_ROUND_1_DIGITS }} </span>
+			<span class="color-text fs-14">{{ 'dashboard.application' | translate }}</span>
 		</div>
 	</div>
-
-	<div class="col-12 col-lg-4">
-		<div *ngFor="let item of doughnutChartDatasets" class="d-flex flex-column row-gap-1">
+	<div class="col-12 col-lg-6">
+		<div *ngFor="let item of donutChartData" class="d-flex flex-column row-gap-1">
 			<hyr-primary-card-wrapper
 				*ngFor="let value of item.data; index as i"
 				[withH100]="true"
@@ -29,15 +27,20 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex p-3">
 						<div
-							class="percentage-indicator rounded-circle mr-2"
-							[ngClass]="['bg-primary-' + (8 - (i + 1)) * 10]"
+							class="percentage-indicator rounded-circle mr-3"
+							[style.background-color]="item.backgroundColor?.[i]"
 						></div>
 						<div class="d-flex flex-column">
-							<span class="d-flex font-weight-bold">
-								<span>{{ value }}</span>
-								<span class="ml-1">(22%)</span>
+							<span
+								class="d-flex text-left font-weight-bold"
+								[ngClass]="currentLang === LANGUAGE.AR ? 'flex-reverse' : ''"
+							>
+								<span class="fs-32">{{ value | number: NUMBER_ROUND_1_DIGITS }}</span>
+								<span *ngIf="totalNumber" class="ml-1 fs-32"
+									>({{ (value / totalNumber) * 100 | number: NUMBER_ROUND_3_DIGITS }}%)</span
+								>
 							</span>
-							<span class="color-text fs-14">test</span>
+							<span class="color-text fs-14">{{   'dashboard.'+labels?.[i] | translate }}</span>
 						</div>
 					</div>
 				</ng-template>

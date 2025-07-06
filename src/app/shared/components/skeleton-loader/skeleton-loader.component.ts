@@ -8,5 +8,5 @@ import { rounded } from '@shared/models/image.model';
 })
 export class SkeletonLoaderComponent {
 	@Input() minHeight = '40px';
-	@Input() rounded?: rounded = 'rounded-lg';
+	@Input() rounded?: rounded = 'rounded';
 }

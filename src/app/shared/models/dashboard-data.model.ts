@@ -1,5 +1,5 @@
 import { ApprovedByJobSeeker, Applicant } from './applicant';
-import { AggregationBucket, Aggregations, ValueBucket } from './elastic.model';
+import { AggregationBucket, Aggregations, Hits, ValueBucket } from './elastic.model';
 import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
@@ -305,27 +305,49 @@ export interface JobSourcingItem {
 	backgroundColor: string;
 }
 
-export interface JobseekerData {
+type JobseekerByValueAnalysisItem = JobseekerByAnalysisItem & { value: ValueBucket };
+
+export interface CandidateAnalyticsJobseekerDataResponse {
 	total_candidate: number;
 	inactive_profile: number;
 	completed_profile: number;
 	incomplete_profile: number;
 	job_seeker_analysis: {
 		by_age_group: JobseekerByAnalysisItem[];
-		by_city: JobseekerByAnalysisItem & { value: ValueBucket }[];
-		by_country: JobseekerByAnalysisItem & { value: ValueBucket }[];
-		by_education: JobseekerByAnalysisItem & { value: ValueBucket }[];
-		by_nationality: JobseekerByAnalysisItem & { value: ValueBucket }[];
+		by_city: JobseekerByValueAnalysisItem[];
+		by_country: JobseekerByValueAnalysisItem[];
+		by_education: JobseekerByValueAnalysisItem[];
+		by_nationality: JobseekerByValueAnalysisItem[];
 		gender: GenderResponse;
 	};
 }
 
-export interface ProfileApplicantsStats {
+export interface InfoWithIconCardData {
+	count: number;
 	description: string;
-	total: number;
 	icon: string;
-	backgroundClass?: string;
-	textColor?: string;
+	backgroundClass: string;
+	textColor: string;
+	isLargeContainer?: boolean;
+}
+
+export interface JobSeekerRegistrationSources {
+	key: string;
+	count: number;
+}
+
+export interface CandidateAnalyticsJobApplicationDataResponse {
+	gender: GenderResponse;
+	job_seeker_registration_sources: JobSeekerRegistrationSources[];
+	total_applicants: number;
+	total_applications: number;
+}
+
+export interface CandidateAnalyticsJobApplicationByJobseekerResponse {
+	one_to_five_applications: number;
+	six_to_ten_applications: number;
+	more_than_ten_applications: number;
+	total_applicants: number;
 }
 
 export interface JobseekerByAnalysisItem {
@@ -335,7 +357,7 @@ export interface JobseekerByAnalysisItem {
 
 export interface JobSeekerRegistrationAnalysisType {
 	name: string;
-	path: (JobseekerByAnalysisItem & { value: ValueBucket }[]) | JobseekerByAnalysisItem[];
+	path: JobseekerByValueAnalysisItem[] | JobseekerByAnalysisItem[];
 }
 
 export interface GradientBarComponentDataType {
@@ -350,18 +372,6 @@ export interface GradientBarComponentDataType {
 	};
 }
 
-export interface JobApplicationData {
-	gender: GenderResponse;
-	job_seeker_registration_sources: {
-		agency: number;
-		job_portal: number;
-		other: number;
-		social_media: number;
-	};
-	total_applicants: number;
-	total_applications: number;
-}
-
 export interface CandidateAnalyticsJobSeekerAnalysisPerMonth {
 	year: string;
 	month: string;
@@ -371,4 +381,8 @@ export interface CandidateAnalyticsJobSeekerAnalysisPerMonth {
 export interface CandidateAnalyticsJobSeekerAnalysis {
 	job_seekers_analysis_per_month: CandidateAnalyticsJobSeekerAnalysisPerMonth[];
 	years_dropdown: string[];
+}
+
+export interface JobSeekerRecentRegistrationResponse {
+	hits: Hits;
 }

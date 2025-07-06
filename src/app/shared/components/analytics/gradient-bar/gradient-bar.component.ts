@@ -7,17 +7,16 @@ import { GradientBarComponentDataType } from '@shared/models/dashboard-data.mode
 	styleUrls: ['./gradient-bar.component.scss'],
 })
 export class GradientBarComponent {
-	@Input() data!: GradientBarComponentDataType;
+	@Input() titles: string[] = [];
+	@Input() gradientBarData!: GradientBarComponentDataType[];
+	@Input() providedTranslationLegendKey?: string;
+	@Input() background?: string[];
 
-	@Input() title = '';
-
-	getWidth(width: number): number {
-		return (width / this.data.doc_count) * 100;
+	getWidth({ currentItemCount, docCount }: { currentItemCount: number; docCount: number }): number {
+		return (currentItemCount / docCount) * 100;
 	}
 
-	background = {
-		male: () => 'bg-purple-100',
-		female: () => 'bg-danger-100',
-		not_specified: () => 'bg-purple-30',
-	};
+	getBackgroundColor({ index }: { index: number }): string {
+		return this.background ? this.background?.[index] : 'bg-primary-' + (index + 1) * 10;
+	}
 }
