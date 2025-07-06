@@ -33,6 +33,7 @@ import { COMPOSITE } from '@shared/constants/general';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CvConfirmationModalComponent } from '../components/profile-v2/cv-confirmation-modal/cv-confirmation-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { DEFAULT_PROFILE_FIELD_VALUE } from '@shared/constants/profile';
 
 @Injectable({
 	providedIn: 'root',
@@ -181,7 +182,7 @@ export class ProfileService {
 						return (
 							fieldValue
 								.map(({ job_seeker }) => this.getTranslatedDropDownValue({ field, value: job_seeker }))
-								.join(this.translateService.instant('others.comma_v4')) || '-'
+								.join(this.translateService.instant('others.comma_v4')) || DEFAULT_PROFILE_FIELD_VALUE
 						);
 					}
 
@@ -230,7 +231,7 @@ export class ProfileService {
 
 	private getTranslatedDropDownValue = ({ field, value }: { field: DynamicInput; value: string }): string => {
 		if (!value) {
-			return '-';
+			return DEFAULT_PROFILE_FIELD_VALUE;
 		}
 		const translationKey = `${field?.config?.translationsPrefix}.${value}`;
 		return this.translateService.instant(translationKey);
