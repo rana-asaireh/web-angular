@@ -115,6 +115,7 @@ export class OfferLetterService {
 			'${Candidate_Joining_Date}',
 			'${Long_Candidate_Joining_Date}',
 			'${Candidate_Signature}',
+			'${candidate_signed_date}',
 			'${Final_Approver_Signature}',
 			'${Initial_Signature}',
 			'${Approver[0-9]+_Signature}',
