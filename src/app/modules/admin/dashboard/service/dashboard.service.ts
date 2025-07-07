@@ -225,7 +225,7 @@ export class DashboardService {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return applications.hits.hits.map((applicant: Hit) => {
 			return {
-				ref_number: applicant?._source?.jobseeker?.job_seeker_sequential_id,
+				ref_number: applicant?._source?.jobseeker?.jssi,
 				candidate_name: applicant?._source?.jobseeker?.full_name,
 				candidate_email: applicant?._source?.jobseeker?.email,
 				years_of_experience: applicant?._source?.jobseeker?.years_of_experience,

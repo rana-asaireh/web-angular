@@ -13,6 +13,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { Router } from '@angular/router';
 import { EvaluationResultsModalComponent } from './evaluation-results-modal/evaluation-results-modal.component';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
@@ -43,6 +44,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		private websiteSettingService: WebsiteSettingsService,
 		private router: Router,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -93,27 +95,38 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 		this.interviewers?.forEach(interviewer => {
 			if (
 				!interviewer.listener &&
-				!this.evaluationResults.find(
-					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
-				) &&
+				!this.isEvaluationFormFilled({ interviewer }) &&
 				!this.isEvaluationFormHistory
 			) {
 				// add the interviewers that didn't submit any evaluation yet
+				const { first_name, middle_name, last_name } = interviewer.interviewer || {};
 				this.allEvaluationResults.push({
 					by: {
-						_id: interviewer.interviewer._id,
-						first_name: interviewer.interviewer.first_name,
-						middle_name: interviewer.interviewer.middle_name,
-						last_name: interviewer.interviewer.last_name,
+						_id: interviewer?.interviewer?._id || interviewer?.interviewer_group?.admins?.[0]?._id,
+						first_name: first_name || this.talentAcquisitionService.getInterviewerLabel({ interviewer }),
+						middle_name,
+						last_name,
 					},
-					version: this.interview?.evaluation_version?.find(
-						evaluation => evaluation.by === interviewer.interviewer._id,
+					version: this.interview?.evaluation_version?.find(evaluation =>
+						this.talentAcquisitionService.isEvaluationFormFilled({
+							evaluatedBy: evaluation.by,
+							interviewer,
+						}),
 					)
 						? 2
 						: 1,
 				} as Evaluation);
 			}
 		});
+	}
+
+	isEvaluationFormFilled({ interviewer }: { interviewer: Interviewer }): boolean {
+		return this.evaluationResults.some(evaluationResult =>
+			this.talentAcquisitionService.isEvaluationFormFilled({
+				evaluatedBy: evaluationResult.by._id,
+				interviewer,
+			}),
+		);
 	}
 
 	getActiveLayout(): void {

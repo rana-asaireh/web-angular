@@ -10,6 +10,9 @@ import {
 	UserEventCalendar,
 	UserSchedule,
 	UserScheduleStatus,
+	UserGroupList,
+	BulkUserPayload,
+	ImportUserError,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -81,6 +84,11 @@ export class UsersService {
 			httpParams = httpParams.append(param.name, param.value);
 		});
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
+	}
+
+	getAdminWithRoleWithGroups(role: string, params?: { term?: string; status?: string }): Observable<UserGroupList> {
+		const queryParams = params ? { params } : {};
+		return this.http.get<UserGroupList>(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams);
 	}
 
 	updateProfilePicture(profilePicture: string): Observable<any> {
@@ -181,5 +189,18 @@ export class UsersService {
 		}
 
 		return Promise.reject();
+	}
+
+	getUsersTemplate(): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.users.downloadUsersTemplate);
+	}
+
+	importUsers(
+		payload: BulkUserPayload[],
+	): Observable<{
+		message?: 'file imported Successfully';
+		errors?: ImportUserError[];
+	}> {
+		return this.http.post(apiPaths.admin.users.importUsers, payload);
 	}
 }

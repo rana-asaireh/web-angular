@@ -6,6 +6,7 @@ import { APPROVAL_STATUS, EVALUATION_APPROVAL_STATUS } from '@shared/constants/g
 import { Evaluation } from '@shared/models/evaluation.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-evaluation-approvers',
@@ -25,6 +26,7 @@ export class EvaluationApproversComponent implements OnChanges {
 		public currentUserService: CurrentUserService,
 		private interviewService: InterviewService,
 		private modalService: NgbModal,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -57,8 +59,10 @@ export class EvaluationApproversComponent implements OnChanges {
 	}
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[] | undefined, evaluation: Evaluation): boolean {
-		const evaluerId = evaluation.by._id;
-		return !!interviewers?.find(interviewer => interviewer.interviewer._id === evaluerId);
+		const evaluatedBy = evaluation.by._id;
+		return !!interviewers?.find(interviewer =>
+			this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
+		);
 	}
 	openReasonModal({ reason }: { reason: string }): void {
 		const modalReference = this.modalService.open(ModalComponent);

@@ -512,6 +512,11 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="enableCvConfirmationOnApply"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
 						class="d-flex w-100"
 						[inputData]="aiPoweredCvDownload"
 						[formGroup]="formGroup"
@@ -736,6 +741,18 @@
 							[formGroup]="formGroup"
 							[inputData]="enablePasswordLifeTime"
 							(checkboxUpdated)="enablePasswordLifeTimeInputs($event.event.control.value)"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableLogoRedirect"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3" *ngIf="formGroup?.get('enable_logo_redirect')?.value">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="logoRedirectUrl"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="my-3" *ngIf="isPasswordLifeTimeEnabled">

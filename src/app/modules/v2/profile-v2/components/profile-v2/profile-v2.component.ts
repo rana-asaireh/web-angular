@@ -34,6 +34,8 @@ import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.serv
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
+import { INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
+import { objectDeepCopy } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -181,6 +183,58 @@ export class ProfileV2Component implements OnInit {
 				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
 		});
 	}
+	customFieldDependency({
+		childField,
+		registrationFormStep,
+	}: {
+		childField: DynamicInput;
+		registrationFormStep: RegistrationFormStep;
+	}): void {
+		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
+			const targetFieldIndex = this.profileService.getAffectField(affected_field, registrationFormStep);
+			if (!targetFieldIndex) {
+				return;
+			}
+			const affectedTargetField =
+				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
+					targetFieldIndex[0].fieldIndex
+				];
+			if (!affectedTargetField) {
+				return;
+			}
+
+			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
+				targetFieldIndex[0].field?.key
+			]?.[0]?.[childField.key]?.toString();
+
+			let affectingFieldTargetValue = '';
+
+			if (childField.pre_defined) {
+				// Handle pre-defined fields with two possible sources of value:
+				// 1. Use the value from this.profile if available (submitted in the model).
+				// 2. Otherwise, use the value from the registration form (affectingFieldTargetValueFromCustomField).
+				affectingFieldTargetValue =
+					this.profile?.[childField.key]?.toString() || affectingFieldTargetValueFromCustomField;
+			} else {
+				affectingFieldTargetValue = affectingFieldTargetValueFromCustomField;
+			}
+			if (affectedTargetField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
+				let isHiddenByCompoField = false;
+				if (condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
+					const isValueIncluded = affecting_field_value.includes(affectingFieldTargetValue);
+					if (action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+						isHiddenByCompoField = !isValueIncluded;
+					} else if (action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
+						isHiddenByCompoField = isValueIncluded;
+					}
+				}
+				affectedTargetField.children[targetFieldIndex[0].subFieldIndex] = {
+					...affectedTargetField.children[targetFieldIndex[0].subFieldIndex],
+					isHiddenByCompoField,
+				};
+			}
+		});
+	}
 
 	getRegistrationFormDetails(id: string): void {
 		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
@@ -197,6 +251,12 @@ export class ProfileV2Component implements OnInit {
 									this.allFieldsArray.push(field);
 								} else {
 									field.children.forEach(childField => {
+										if (field?.type === COMPOSITE && childField?.pre_defined) {
+											childField = {
+												...childField,
+												[childField.key]: this.profile[childField.key],
+											};
+										}
 										this.allFieldsArray.push({ ...childField, sectionKey: field.key });
 									});
 								}
@@ -209,16 +269,24 @@ export class ProfileV2Component implements OnInit {
 											},
 										);
 									}
-									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
+
+									if (field?.children) {
+										field.children?.forEach(childField => {
+											this.customFieldDependency({
+												childField,
+												registrationFormStep: step,
+											});
+										});
+									}
 									if (!field.pre_defined) {
 										field.children?.forEach((compositeField: DynamicInput) => {
+											const profileValue = this.profile[compositeField.key];
 											if (!compositeField.pre_defined) {
 												customCompositeFields.push(compositeField);
 											} else if (
 												this.profile &&
-												(!this.profile[compositeField.key] ||
-													(Array.isArray(this.profile?.[compositeField.key]) &&
-														!this.profile?.[compositeField.key]?.length))
+												((!profileValue && typeof profileValue !== 'boolean') ||
+													(Array.isArray(profileValue) && !profileValue?.length))
 											) {
 												this.profile[compositeField.key] = this.profile[field.key][0][
 													compositeField.key
@@ -286,6 +354,7 @@ export class ProfileV2Component implements OnInit {
 		const componentInstance = this.sharedProfileActionModal.componentInstance;
 
 		if (accept) {
+			componentInstance.enableCandidateSuggestedInterviewDates = this.websiteSettings?.enable_candidate_suggested_interview_dates;
 			modalConfigInput.validation.required = this.websiteSettings?.acceptance_reason_required;
 			componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 			componentInstance.onAcceptReject = (result: AcceptProfileModalPayload) => {
@@ -358,6 +427,7 @@ export class ProfileV2Component implements OnInit {
 		};
 		this.editModal.componentInstance.websiteSettings = this.websiteSettings;
 		this.editModal.componentInstance.schemaUtils = this.schemaUtils.apiCalls;
+		this.editModal.componentInstance.allFieldsInCustomSection = objectDeepCopy(this.allFieldsArray);
 		this.editModal.componentInstance.isLoading = this.isLoading;
 		this.editModal.componentInstance.submitButtonClicked.subscribe(
 			(result: {

@@ -50,17 +50,17 @@ export class RolesListComponent implements OnInit {
 				name: queryParams?.term || '',
 			};
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getRoles();
+			const page = +(params.get('page') || '1');
+			this.getRoles(page);
 		});
 		this.initRoles();
 	}
 
-	getRoles(): void {
+	getRoles(page: number): void {
 		this.isLoading = true;
 		this.rolesService
 			.get({
-				page: this.paginationService.pagination.page,
+				page,
 				status: this.searchQuery.status || FilterStatusOptions.ACTIVE,
 				name: this.searchQuery.name || '',
 			})
@@ -80,7 +80,7 @@ export class RolesListComponent implements OnInit {
 							};
 						}),
 					};
-					this.paginationService.setPagination(roles.page, roles.totalDocs, roles.limit);
+					this.paginationService.setPagination(page, roles.totalDocs, roles.limit);
 					this.isLoading = false;
 				},
 				() => {
@@ -129,7 +129,7 @@ export class RolesListComponent implements OnInit {
 						},
 						() => {},
 						() => {
-							this.getRoles();
+							this.getRoles(this.paginationService.pagination.page);
 							scrollTo();
 							this.isLoading = false;
 						},

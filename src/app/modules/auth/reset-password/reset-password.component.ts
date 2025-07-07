@@ -34,6 +34,7 @@ export class ResetPasswordComponent implements OnInit {
 		validation: { required: true, shouldMatch: 'password', min: 8 },
 	});
 	formData = {};
+	withLogOut = false;
 
 	constructor(
 		private authService: AuthService,
@@ -48,6 +49,7 @@ export class ResetPasswordComponent implements OnInit {
 		// Get user id, token from the link
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
+		this.withLogOut = !!this.activatedRoute.snapshot.queryParamMap.get('with_logout');
 		this.validateToken();
 	}
 
@@ -80,6 +82,7 @@ export class ResetPasswordComponent implements OnInit {
 					}),
 					userId: this.userId,
 					token: this.token,
+					withLogOut: this.withLogOut,
 				})
 				.subscribe(
 					() => {

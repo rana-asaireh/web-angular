@@ -14,7 +14,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Interviewer, InterviewerSuggestedDatesItem, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -85,6 +85,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
+	selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[] = [];
 	nextStage: Stage | null = null;
 	previousStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
@@ -904,6 +905,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				interviewAdditionalInputs: this.interviewAdditionalInputs,
 				selectedDates: this.selectedDates,
 				formValue,
+				selectedInterviewersObject: this.selectedInterviewersObject,
 			})
 			.subscribe(
 				() => {
@@ -1246,8 +1248,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.activeInterview?.evaluation.filter(
 					(evaluation: Evaluation) =>
 						evaluation.submitted &&
-						this.activeInterview?.interviewers.some(
-							interviewer => interviewer.interviewer._id === evaluation.by?._id,
+						this.activeInterview?.interviewers.some(interviewer =>
+							this.talentAcquisitionService.isEvaluationFormFilled({
+								evaluatedBy: evaluation.by?._id,
+								interviewer,
+							}),
 						),
 				).length >= this.activeInterview?.interviewers?.filter(interviewer => !interviewer.listener)?.length
 			);

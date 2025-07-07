@@ -117,7 +117,9 @@ export class FiltersV2Service {
 		];
 		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
 			const tags = buckets.reduce((formattedFilterTags: SelectedFilterTag[], bucket: any) => {
-				if (params[key].includes(bucket.key)) {
+				const selectedValues = Array.isArray(params[key]) ? params[key] : [params[key]];
+
+				if (selectedValues.includes(bucket.key)) {
 					return [
 						{
 							key,
