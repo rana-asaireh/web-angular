@@ -11,6 +11,8 @@ import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model
 import * as Excel from 'exceljs';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { isPdf, viewFile } from '@shared/utilities/download-file';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,6 +23,8 @@ export class FilesService {
 		private toastService: ToastService,
 		public translate: TranslateService,
 		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	getFile(fileKey: string): Observable<any> {
@@ -129,5 +133,16 @@ export class FilesService {
 
 	checkDownloadAiCVStatus(jobSeekerId: string): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.checkDownloadAiCVStatus.replace('{jobSeekerId}', jobSeekerId));
+	}
+
+	openFile(fileKey: string): void {
+		if (isPdf(fileKey)) {
+			this.getFile(fileKey).subscribe(res => {
+				const url = URL.createObjectURL(res);
+				window.open(url, '_blank');
+			});
+		} else {
+			viewFile(fileKey, this.activatedRoute, this.router);
+		}
 	}
 }
