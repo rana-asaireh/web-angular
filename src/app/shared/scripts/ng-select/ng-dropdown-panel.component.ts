@@ -68,7 +68,6 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	@Output() scroll = new EventEmitter<{ start: number; end: number }>(); // eslint-disable-line  @angular-eslint/no-output-native
 	@Output() scrollToEnd = new EventEmitter<void>();
 	@Output() outsideClick = new EventEmitter<void>();
-	@Output() dropDownPanel = new EventEmitter<this>();
 
 	@ViewChild('content', { read: ElementRef, static: true }) contentElementRef: any;
 	@ViewChild('scroll', { read: ElementRef, static: true }) scrollElementRef: any;
@@ -132,7 +131,6 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 		this._handleOutsideClick();
 		this._appendDropdown();
 		this._setupMousedownListener();
-		this.dropDownPanel.emit(this);
 	}
 
 	ngOnChanges(changes: SimpleChanges) {
