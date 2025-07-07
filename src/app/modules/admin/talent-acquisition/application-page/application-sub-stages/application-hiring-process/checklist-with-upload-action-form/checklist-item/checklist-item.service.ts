@@ -409,10 +409,10 @@ export class ChecklistItemService {
 		}
 
 		return {
-			incharge_officers: level1Officers.length ? level1Officers : level2Officers,
+			incharge_officers: level1Officers?.concat(level2Officers),
 			level1_incharge: level1Incharge,
 			level2_incharge: level2Incharge,
-			incharge: level1Incharge,
+			incharge: level1Incharge?.concat(level2Incharge),
 		};
 	}
 
