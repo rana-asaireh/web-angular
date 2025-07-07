@@ -744,7 +744,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		additional_inputs,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
-			incharge_officers?.map((officer: User) => officer?._id || officer.toString())?.filter(item => item) || [];
+			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
 		const levels = can_confirm.map((level: any) => {
 			const approveCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)
