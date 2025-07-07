@@ -50,24 +50,20 @@ export class SystemLanguagesComponent implements OnInit {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
 				...(isNotNullable(queryParams?.term) && { name: queryParams?.term }),
 			};
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getDictionaryLanguagesList();
+			const page = +(params.get('page') || '1');
+			this.getDictionaryLanguagesList(page);
 		});
 	}
 
-	getDictionaryLanguagesList(): void {
+	getDictionaryLanguagesList(page: number): void {
 		this.dictionaryLanguagesService
 			.getDictionaryLanguagesList(this.apiPathsObject.list, {
 				...this.searchQuery,
-				page: this.paginationService.pagination.page,
+				page,
 			})
 			.subscribe(data => {
 				this.list = data;
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page,
-					data.totalDocs,
-					data.limit,
-				);
+				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 			});
 	}
 
@@ -95,7 +91,7 @@ export class SystemLanguagesComponent implements OnInit {
 							this.toastService.show('technical_settings.dictionary_language_added_successfully', {
 								classname: 'bg-success text-light',
 							});
-							this.getDictionaryLanguagesList();
+							this.getDictionaryLanguagesList(this.paginationService.pagination.page);
 						});
 				} else {
 					this.dictionaryLanguagesService
@@ -104,7 +100,7 @@ export class SystemLanguagesComponent implements OnInit {
 							this.toastService.show('technical_settings.dictionary_language_updated_successfully', {
 								classname: 'bg-success text-light',
 							});
-							this.getDictionaryLanguagesList();
+							this.getDictionaryLanguagesList(this.paginationService.pagination.page);
 						});
 				}
 			})
@@ -138,7 +134,7 @@ export class SystemLanguagesComponent implements OnInit {
 									},
 								);
 
-								this.getDictionaryLanguagesList();
+								this.getDictionaryLanguagesList(this.paginationService.pagination.page);
 							},
 							_ => {},
 							() => {},

@@ -222,6 +222,19 @@
             "delegate": "تفويض",
             "not_specified": "غير محدد المدة",
             "edit_user_delegation": "تعديل تفويض المستخدم",
+            "users_group": {
+                "title": "مجموعة المستخدمين",
+	            "users_in_group": "أعضاء المجموعة",
+	            "group_name": "اسم المجموعة",
+	            "role": "الدور",
+	            "create_new": "إضافة مجموعة مستخدمين",
+	            "update_group": "تحديث مجموعة المستخدمين",
+	            "delete_group_text_confirm": "هل أنت متأكد أنك تريد حذف {{group}} ؟",
+	            "create_success": "تم إنشاء مجموعة المستخدمين بنجاح",
+	            "update_success": "تم تحديث مجموعة المستخدمين بنجاح",
+	            "create_error": "حدث خطأ أثناء إنشاء مجموعة المستخدمين"
+	        },
+            "users.users_import_success": "تم استيراد بيانات المستخدمين بنجاح",
             "access_requests": {
                 "access_requests": "طلبات الوصول",
                 "accept": "قبول",
@@ -620,6 +633,11 @@
             "evaluationForms_create": "إنشاء نماذج التقييم",
             "evaluationForms_update": "تحديث نماذج التقييم",
             "evaluationForms_delete": "حذف نماذج التقييم",
+            "adminGroups": "مجموعة المستخدمين",
+            "adminGroups_create": "إنشاء مجموعة المستخدمين",
+            "adminGroups_delete": "حذف مجموعة المستخدمين",
+            "adminGroups_list": "عرض مجموعة المستخدمين",
+            "adminGroups_update": "تحديث مجموعة المستخدمين",
             "dictionary_sync": "مزامنة القاموس",
             "dictionary_list": "قائمة القاموس",
             "dictionary_get": "الحصول على القاموس",
@@ -1400,7 +1418,10 @@
             "min_salary":"الحد الأدنى للراتب",
             "max_salary":"الحد الأقصى للراتب",
             "average_salary":"متوسط الراتب",
-            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح"
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح",
+            "enable_auto_approval":"تفعيل الموافقة التلقائية",
+            "auto_approval_trigger_after_days":"تنفيذ الموافقة التلقائية بعد (عدد أيام)",
+            "auto_approval_trigger_success": "تم تحديث تفعيل الموافقة التلقائية بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
@@ -1885,9 +1906,11 @@
             "reference_check": "التحقق من المرجع",
             "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
             "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
-             "view_calender": "عرض التقويم",
+            "min_less_than_max_error": "يجب أن يكون الحد الأدنى لعدد المراجع أقل من الحد الأقصى.",
+            "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام",
-            "joining_date_time": "تاريخ و وقت الانضمام"
+            "joining_date_time": "تاريخ و وقت الانضمام",
+            "minimum_number_of_references": "الحد الأدنى لعدد المراجع"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
@@ -2046,7 +2069,7 @@
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",
-            "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
+            "jssi": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
             "create_new_visa": "إنشاء تأشيرة جديدة",

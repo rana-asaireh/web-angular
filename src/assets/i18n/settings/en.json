@@ -223,6 +223,19 @@
         "delegate":"Delegate",
         "not_specified":"Not Specified",
         "edit_user_delegation":"Edit User Delegation",
+        "users_group": {
+            "title":"Users Group",
+	        "users_in_group": "Users in Group",
+	        "group_name": "Group Name",
+	        "role": "Role",
+	        "create_new": "Create New User Group",
+	        "update_group": "Update User Group",
+	        "delete_group_text_confirm": "Are you sure you want to delete {{group}} ?",
+	        "create_success": "User group created successfully",
+	        "update_success": "User group updated successfully",
+	        "create_error": "Error creating user group"
+	    },
+        "users.users_import_success": "Users have been imported successfully",
         "access_requests": {
             "access_requests": "Access Requests",
             "accept": "Accept",
@@ -514,6 +527,11 @@
         "admins_create": "Admins - Create",
         "admins_update": "Admins - Update",
         "admins_delete": "Admins - Delete",
+        "adminGroups": "User Group",
+        "adminGroups_create": "User Group - Create",
+        "adminGroups_delete": "User Group - Delete",
+        "adminGroups_list": "User Group - List",
+        "adminGroups_update": "User Group - Update",
         "orgStructures_list": "Organization Structures - List",
         "orgStructures_get": "Organization Structures - Get",
         "orgStructures_create": "Organization Structures - Create",
@@ -1396,7 +1414,10 @@
         "min_salary":"Min Salary",
         "max_salary":"Max Salary",
         "average_salary":"Average Salary",
-        "salary_position_updated_successfully": "Salary position updated successfully"
+        "salary_position_updated_successfully": "Salary position updated successfully",
+        "enable_auto_approval":"Enable Auto Approval",
+        "auto_approval_trigger_after_days":" Auto-approval trigger after (days)",
+        "auto_approval_trigger_success": "Auto-approval trigger updated successfully"
     },
     "interview_settings": {
         "interview_settings": "Interview Settings"
@@ -1885,9 +1906,11 @@
         "reference_check": "Reference Check",
         "employee_email": "Employment Email",
         "maximum_number_of_references": "Maximum Number Of References",
+        "min_less_than_max_error": "Minimum number of references must be less than the maximum.",
          "view_calender":"View Calendar",
          "joining_date":"Joining Date",
-         "joining_date_time":"Joining Date Time"
+         "joining_date_time":"Joining Date Time",
+        "minimum_number_of_references": "Minimum Number Of References"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
@@ -2049,7 +2072,7 @@
     },
     "visa_management": {
         "issue_date_v1": "Issue Date",
-        "job_seeker_sequential_id": "Candidate Referance Id",
+        "jssi": "Candidate Referance Id",
         "candidate": "Candidate",
         "visa_management": "Visa Management",
         "create_new_visa": "Create New Visa",

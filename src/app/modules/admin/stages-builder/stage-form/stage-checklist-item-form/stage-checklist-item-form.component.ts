@@ -493,6 +493,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 
 	inChargeRequiredError = false;
+	showReferenceErrorMessageLimits = false;
 	canApproveError = false;
 	inChargeUploadError = false;
 	inChargeLevelsError = false;
@@ -574,13 +575,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 	) {}
-
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_check_list_item_v1'
 			: 'settings.stages_builder.add_new_check_list_item_v1';
 		this.modalSchema.submitLabel = this.modalSchema.title;
+
 		this.showCanApprove =
 			!!this?.itemObject?.document || this?.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT;
 		// here we need to load countries for all dropdowns: nationality and project location and countryOfResidence and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
@@ -665,6 +666,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 		// Used to make sure approvers custom emails get filled on Edit.
 		this.isFormLoading = false;
 		this.inChargeCheckBoxUpdated();
+		if (this.shouldDisableTypesInputOptions()) {
+			this.disableAdditionalInputOptionsInEditMode();
+		}
+	}
+
+	disableAdditionalInputOptionsInEditMode(): void {
+		this.form?.get('inputTypes')?.disable();
+	}
+	shouldDisableTypesInputOptions(): boolean {
+		const inputDefinitionType = this.itemObject?.input_definition?.type;
+		const typesToDisable = [REFERENCE_CHECK];
+		return !!(this.editMode && inputDefinitionType && typesToDisable.includes(inputDefinitionType));
 	}
 
 	initializeCompositeInputFields(): DynamicInput[] {
@@ -1130,7 +1143,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.inChargeUploadError = !isAssignInchargeEnabled && !this.isInChargeValid();
 		const hasInChargeError = this.inChargeUploadError || this.inChargeLevelsError;
 		this.canApproveError = this.isCanApproveRequired();
-		return !hasInChargeError && !this.canApproveError;
+		return !hasInChargeError && !this.canApproveError && !this.showReferenceErrorMessageLimits;
 	}
 
 	resetInchargeLevels(): void {
@@ -1376,6 +1389,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		});
 	}
+
 	enableDisableOfficerApproversDropdown(): void {
 		(this.form?.controls?.levels as FormArray).controls.forEach(formGroup => {
 			const officerCanConfirmValue = formGroup.value.officerCanConfirm;
@@ -1542,7 +1556,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	submitStageChecklistItemPopup(): void {
 		this.form?.markAllAsTouched();
-		this.inChargeRequiredError = !this.isInChargeValid();
+		this.checkReferenceLimits();
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		if (
 			this.selectedInputType === COMPOSITE &&
@@ -1633,6 +1647,21 @@ export class StageChecklistItemFormComponent implements OnInit {
 						: [],
 			};
 			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
+		}
+	}
+
+	checkReferenceLimits(): void {
+		if (!this.form) {
+			return;
+		}
+		if (this.selectedInputType === REFERENCE_CHECK) {
+			const {
+				minimum_number_of_references: minimumReference,
+				maximum_number_of_references: maximumReference,
+			} = this.form.getRawValue();
+			this.showReferenceErrorMessageLimits = minimumReference > maximumReference;
+		} else {
+			this.showReferenceErrorMessageLimits = false;
 		}
 	}
 

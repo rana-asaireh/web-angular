@@ -215,12 +215,26 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
-		<div class="w-25" *ngIf="formGroup.getRawValue().inputTypes === REFERENCE_CHECK">
-			<div class="mb-2">
-				{{ 'settings.form_builder.maximum_number_of_references' | translate }}
-				<hyr-required-field-indicator></hyr-required-field-indicator>
+		<div class="w-50 w-lg-100" *ngIf="formGroup.getRawValue().inputTypes === REFERENCE_CHECK">
+			<div class="row row-gap-2">
+				<div class="col-md-6">
+					<div class="mb-2">
+						{{ 'settings.form_builder.minimum_number_of_references' | translate }}
+						<hyr-required-field-indicator></hyr-required-field-indicator>
+					</div>
+					<hyr-counter [input]="minimumNumberOfReferences" [form]="formGroup"></hyr-counter>
+				</div>
+				<div class="col-md-6">
+					<div class="mb-2">
+						{{ 'settings.form_builder.maximum_number_of_references' | translate }}
+						<hyr-required-field-indicator></hyr-required-field-indicator>
+					</div>
+					<hyr-counter [input]="maximumNumberOfReferences" [form]="formGroup"></hyr-counter>
+				</div>
 			</div>
-			<hyr-counter [input]="maximumNumberOfReferences" [form]="formGroup"> </hyr-counter>
+			<div class="col-12 mt-2 p-0 fs-12 text-danger" *ngIf="showReferenceErrorMessageLimits">
+				{{ 'settings.form_builder.min_less_than_max_error' | translate }}
+			</div>
 		</div>
 
 		<!--  PlaceHolder -->

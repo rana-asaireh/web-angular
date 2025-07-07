@@ -160,18 +160,18 @@
 						class="d-flex flex-column gap-2 text-capitalize"
 						*ngIf="!form.value.two_way_upload || !form.value.document"
 					>
-						<hyr-dynamic-input-painter
-							[inputData]="uploadFromRecruiter"
-							[formGroup]="inchargeLevelGroup(index)"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="![BAYANATI_GRADE, REFERENCE_CHECK].includes(selectedInputType)"
-						></hyr-dynamic-input-painter>
-						<hyr-dynamic-input-painter
-							[inputData]="uploadFromHiringManager"
-							[formGroup]="inchargeLevelGroup(index)"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="![BAYANATI_GRADE, REFERENCE_CHECK].includes(selectedInputType)"
-						></hyr-dynamic-input-painter>
+						<ng-container *ngIf="selectedInputType !== REFERENCE_CHECK">
+							<hyr-dynamic-input-painter
+								[inputData]="uploadFromRecruiter"
+								[formGroup]="inchargeLevelGroup(index)"
+								(checkboxUpdated)="inChargeCheckBoxUpdated()"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="uploadFromHiringManager"
+								[formGroup]="inchargeLevelGroup(index)"
+								(checkboxUpdated)="inChargeCheckBoxUpdated()"
+							></hyr-dynamic-input-painter>
+						</ng-container>
 						<hyr-dynamic-input-painter
 							[inputData]="uploadFromAgency"
 							[formGroup]="inchargeLevelGroup(index)"
@@ -381,6 +381,7 @@
 				[showAddSignature]="true"
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
+				[showReferenceErrorMessageLimits]="showReferenceErrorMessageLimits"
 			></hyr-input-builder-form>
 			<ng-container *ngIf="[COMPOSITE].includes(selectedInputType)">
 				<div class="col-4 my-4 px-0">

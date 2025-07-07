@@ -46,8 +46,8 @@ export class DynamicDocumentsListComponent implements OnInit {
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.query = queryParams?.term || '';
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getAllDocuments(this.paginationService.pagination.page);
+			const page = +(params.get('page') || '1');
+			this.getAllDocuments(page);
 		});
 	}
 
@@ -57,12 +57,12 @@ export class DynamicDocumentsListComponent implements OnInit {
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_UPDATE);
 	}
 
-	getAllDocuments(page = 1): void {
+	getAllDocuments(page: number): void {
 		this.dynamicDocumentService
 			.getAll({ page, name: this.query, status: this.selectedFilter, limit: 10 })
 			.subscribe((data: DynamicDocumentsList) => {
 				this.dynamicDocumentsList = data;
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 			});
 	}
 
@@ -111,7 +111,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 					{ classname: 'bg-success text-light' },
 				);
 			}
-			this.getAllDocuments();
+			this.getAllDocuments(this.paginationService.pagination.page);
 		});
 	}
 

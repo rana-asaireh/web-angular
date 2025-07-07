@@ -51,9 +51,9 @@ export class OrgListComponent implements OnInit {
 				query: queryParams?.term || '',
 			};
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.paginationService.pagination.page = +(params.get('page') || '1');
+			const page = +(params.get('page') || '1');
 			// get org list
-			this.getAllList();
+			this.getAllList(page);
 		});
 		this.initRoles();
 	}
@@ -65,23 +65,19 @@ export class OrgListComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	getAllList(): any {
+	getAllList(page: number): any {
 		this.orgStructureService
 			.getAll({
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
-				page: this.paginationService.pagination.page,
+				page,
 				sort: 'created_at:desc',
 			})
 			.subscribe(
 				data => {
 					this.organizationList = data;
 					this.noResultsFound = !this.organizationList.docs.length;
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page,
-						data.totalDocs,
-						data.limit,
-					);
+					this.paginationService.setPagination(page, data.totalDocs, data.limit);
 				},
 				() => {},
 			);
@@ -127,7 +123,7 @@ export class OrgListComponent implements OnInit {
 							this.loading = false;
 						},
 						() => {
-							this.getAllList();
+							this.getAllList(this.paginationService.pagination.page);
 							this.loading = false;
 						},
 					);

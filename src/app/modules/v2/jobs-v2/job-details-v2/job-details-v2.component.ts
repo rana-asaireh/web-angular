@@ -37,6 +37,7 @@ import { JobsV2Service } from '../jobs-v2.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
+import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -61,6 +62,7 @@ export class JobDetailsV2Component implements OnInit {
 		private jobsV2Service: JobsV2Service,
 		private fieldTranslationPipe: getFieldTranslationPipe,
 		private dynamicPageService: DynamicPageService,
+		private profileService: ProfileService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -358,16 +360,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
-			if (this.generalProvisionContent) {
-				this.dynamicPageService.openGeneralProvisionModal({
-					Html: this.generalProvisionContent,
-					submit: () => {
-						this.openApplyJobModal();
-					},
-				});
-			} else {
-				this.openApplyJobModal();
-			}
+			this.openApplyingJobsProcessModal();
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
@@ -377,6 +370,29 @@ export class JobDetailsV2Component implements OnInit {
 			this.setRedirectUrlAfterRegistration();
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	openApplyingJobsProcessModal(): void {
+		if (!this.generalProvisionContent) {
+			this.openCvUpdateModal();
+			return;
+		}
+		this.dynamicPageService.openGeneralProvisionModal({
+			Html: this.generalProvisionContent,
+			submit: () => this.openCvUpdateModal(),
+		});
+	}
+
+	openCvUpdateModal(): void {
+		if (!this.websiteSettingsData.enable_cv_confirmation_on_apply) {
+			this.openApplyJobModal();
+			return;
+		}
+		this.profileService.openCvConfirmationModal({
+			onSubmit: () => {
+				this.openApplyJobModal();
+			},
+		});
 	}
 
 	openApplyJobModal(): void {

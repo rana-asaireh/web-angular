@@ -1,15 +1,15 @@
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, Subject, throwError } from 'rxjs';
-import { catchError, filter, switchMap, take } from 'rxjs/operators';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
+import { catchError, filter, finalize, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
-	tokenSubject = new Subject<string | null>();
+	tokenSubject = new BehaviorSubject<string | null>(null);
 	currentUserService: CurrentUserService | null = null;
 	router: Router | null = null;
 	authService: AuthService | null = null;
@@ -26,6 +26,7 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 
 	intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+		const refreshToken = this.currentUserService?.getUserData()?.refresh_token || '';
 		if (this.urlsToSkipAddingAuthorizationHeader.findIndex(url => req.url.includes(url)) < 0) {
 			const token = this.token || this.currentUserService?.getUserData()?.token || '';
 			if (this.token) {
@@ -41,7 +42,7 @@ export class AuthInterceptor implements HttpInterceptor {
 							!currentUrl.startsWith('/auth/uae-pass') && !currentUrl.startsWith('/auth/admin');
 						// get refresh tokens
 						if (token) {
-							return this.refreshToken(requestWithAuthHeader, next, token);
+							return this.refreshToken(requestWithAuthHeader, next, token, refreshToken);
 						}
 						if (isNotUaePassOrAdmin) {
 							// otherwise logout and redirect to login page
@@ -68,19 +69,26 @@ export class AuthInterceptor implements HttpInterceptor {
 		}
 		return throwError(err);
 	}
-	private refreshToken(request: HttpRequest<any>, next: HttpHandler, oldToken: string): Observable<HttpEvent<any>> {
+	private refreshToken(
+		request: HttpRequest<any>,
+		next: HttpHandler,
+		oldToken: string,
+		refresh_token: string,
+	): Observable<HttpEvent<any>> {
 		if (this.authService) {
 			if (!this.refreshingInProgress) {
 				this.refreshingInProgress = true;
 				this.tokenSubject.next(null);
-				return this.authService.refreshToken(oldToken).pipe(
+				return this.authService.refreshToken(oldToken, refresh_token).pipe(
 					switchMap(res => {
 						this.token = res.token;
 						this.currentUserService?.setToken(res.token);
 						this.tokenSubject.next(res.token);
-						this.refreshingInProgress = false;
 						// repeat failed request with new token
 						return next.handle(this.addAuthorizationHeader(request, res.token));
+					}),
+					finalize(() => {
+						this.refreshingInProgress = false;
 					}),
 				);
 			} else {

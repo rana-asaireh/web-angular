@@ -100,7 +100,7 @@ export class CalculateBenchmarkFormComponent implements OnInit {
 		this.form.patchValue({
 			project_location: latestLocation,
 			project_name: latestProject,
-			functional_area: this.candidate.functional_area,
+			functional_area: this.candidate.functional_area?._id,
 			job_title: latestJobTitle,
 			grade: this.candidate.internal_database_fields?.additional_info?.last_grade,
 		});

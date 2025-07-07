@@ -153,9 +153,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
 					.replace(
 						/\$\{interviewers\}/g,
-						`<div>${this.interviewers
-							?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-							?.join(this.translateService.instant('others.comma_v4'))}</div>`,
+						`<div>${this.talentAcquisitionService
+							.getInterviewersNames({ interviewers: this.interviewers })
+							.join(this.translateService.instant('others.comma_v4'))}</div>`,
 					)
 					.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 					.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)

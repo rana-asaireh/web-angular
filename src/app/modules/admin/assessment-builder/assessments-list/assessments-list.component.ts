@@ -52,8 +52,8 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 				query: queryParams?.term || '',
 			};
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getAssessments();
+			const page = +(params.get('page') || '1');
+			this.getAssessments(page);
 		});
 
 		this.initRoles();
@@ -65,15 +65,15 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_DELETE);
 	}
 
-	getAssessments(): void {
+	getAssessments(page: number): void {
 		const subScription = this.assessmentService
 			.getAssessments({
-				page: this.paginationService.pagination.page,
+				page,
 				...this.filter,
 			})
 			.subscribe((res: AssessmentList) => {
 				this.assessmentList = res;
-				this.paginationService.setPagination(this.paginationService.pagination.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(page, res.totalDocs, res.limit);
 			});
 		this.subScriptions.push(subScription);
 	}
@@ -113,7 +113,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.getAssessments();
+					this.getAssessments(this.paginationService.pagination.page);
 				});
 			})
 			.catch(() => {});
