@@ -1,7 +1,7 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { BULK_SHORTLIST_PAGES_TYPE, BulkBodyModel, JobSeekers } from '@shared/models/applicant';
-import { ActivatedRoute, Data, ParamMap, Params } from '@angular/router';
+import { ActivatedRoute, Data, ParamMap, Params, Router } from '@angular/router';
 import { DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -39,6 +39,7 @@ export class CandidateSearchV2Component implements OnInit {
 		private filtersV2Service: FiltersV2Service,
 		public route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -91,10 +92,23 @@ export class CandidateSearchV2Component implements OnInit {
 
 	routeQueryParamMapSubscribe(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
-			this.limit = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadCandidates();
+			if (!params.has('status') && this.isInitialLoad) {
+				this.setStatusQueryParamToActiveComplete();
+			} else {
+				const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
+				this.limit = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.loadCandidates();
+			}
+		});
+	}
+
+	setStatusQueryParamToActiveComplete(): void {
+		this.router.navigate([], {
+			queryParams: {
+				status: 'active_complete',
+			},
+			queryParamsHandling: 'merge',
 		});
 	}
 
