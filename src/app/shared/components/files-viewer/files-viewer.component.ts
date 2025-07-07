@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { documentType, viewerType } from '@shared/constants/inputs';
@@ -10,7 +10,7 @@ import { downloadFileUsingBlob, isPdf } from '@shared/utilities/download-file';
 	templateUrl: './files-viewer.component.html',
 	styleUrls: ['./files-viewer.component.scss'],
 })
-export class FilesViewerComponent implements OnInit {
+export class FilesViewerComponent implements OnInit, OnDestroy {
 	fileUrl = '';
 	fileKey = '';
 	documentLoaded = false;
@@ -22,7 +22,9 @@ export class FilesViewerComponent implements OnInit {
 	ngOnInit(): void {
 		this.fileKey = this.route.snapshot.queryParams?.fileKey || '';
 		this.type = isPdf(this.fileKey) ? 'PDF' : 'other';
-		this.generateFileUrl();
+		this.filesService.getFile(this.fileKey).subscribe(res => {
+			this.fileUrl = URL.createObjectURL(res);
+		});
 	}
 
 	generateFileUrl() {
@@ -37,5 +39,9 @@ export class FilesViewerComponent implements OnInit {
 
 	onDocumentLoaded(): void {
 		this.documentLoaded = true;
+	}
+
+	ngOnDestroy(): void {
+		URL.revokeObjectURL(this.fileUrl);
 	}
 }

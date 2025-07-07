@@ -7,9 +7,8 @@ import { Approver, SharedOffersModel } from '@shared/models/shared-offers.model'
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { viewFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { APPROVAL_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
@@ -19,6 +18,7 @@ import { OfferLetterContent } from '@shared/models/offer-letter';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 import { OfferService } from '@shared/services/offer/offer.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -77,11 +77,11 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
-		private route: ActivatedRoute,
 		private offerLetterService: OfferLetterService,
 		private jobsV2Service: JobsV2Service,
 		private offerService: OfferService,
 		private translationService: TranslateService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -181,7 +181,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	previewOffer(fileName: string): void {
-		viewFile(fileName, this.route, this.router);
+		this.filesService.openFile(fileName);
 	}
 
 	acceptOffer(

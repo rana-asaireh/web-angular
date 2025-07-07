@@ -11,8 +11,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { EducationInformation, Profile } from '@shared/models/profile.model';
-import { ActivatedRoute, Router } from '@angular/router';
-import { downloadFile, isImage, isVideo, viewFile } from '@shared/utilities/download-file';
+import { downloadFile, isImage, isVideo } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -45,8 +44,6 @@ export class ProfileService {
 		private translateService: TranslateService,
 		private tagsService: TagsService,
 		private currentUser: CurrentUserService,
-		private router: Router,
-		private route: ActivatedRoute,
 		private websiteSettingService: WebsiteSettingsService,
 		private modalService: NgbModal,
 		private toastService: ToastService,
@@ -191,7 +188,7 @@ export class ProfileService {
 					}),
 			},
 			actions: {
-				downloadFile: (fileKey: string) => this.downloadORViewFile(fileKey, this.route, this.router),
+				downloadFile: (fileKey: string) => this.downloadORViewFile(fileKey),
 			},
 			changeApiValue: {
 				tags: (value: Tag[]) => {
@@ -293,10 +290,10 @@ export class ProfileService {
 		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 
-	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
+	downloadORViewFile(fileKey: string): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey) && !isImage({ fileKey })) {
-			viewFile(fileKey, route, router);
+			this.filesService.openFile(fileKey);
 		} else {
 			downloadFile(fileUrl);
 		}
@@ -364,7 +361,7 @@ export class ProfileService {
 		const fileKey = defaultCv?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
 
 		if (fileKey) {
-			viewFile(fileKey, this.route, this.router);
+			this.filesService.openFile(fileKey);
 		} else {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
