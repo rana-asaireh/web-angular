@@ -92,7 +92,7 @@ export class CandidateSearchV2Component implements OnInit {
 
 	routeQueryParamMapSubscribe(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			if (!params.has('status') && this.isInitialLoad) {
+			if (this.isInitialLoad && !this.filtersV2Service.checkIsRouteHasQueryParams()) {
 				this.setStatusQueryParamToActiveComplete();
 			} else {
 				const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
