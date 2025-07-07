@@ -722,6 +722,11 @@ export class MainNavMenuService {
 						],
 					},
 					{
+						title: 'others.banned_candidates',
+						link: '/admin/banned-candidates',
+						hasPermission: this.currentUserService.isSuperAdmin(),
+					},
+					{
 						title: 'settings.offer_settings.offer_settings',
 						link: '/admin/offer-settings',
 						hasPermission:

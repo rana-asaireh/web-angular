@@ -2,6 +2,7 @@
     "validation": {
         "user_not_found":"User Not Found",
         "session_interrupted": "Session interrupted, please login again",
+        "account_banned":"This profile has been restricted. Please contact support for further information.",
         "should_be_at_least_characters" : "should be at least {{value}} characters",
         "should_be_a_valid_email" : "Should be a valid email",
         "validation_error": "Validation Error",
@@ -47,6 +48,7 @@
         "should_be_in_valid_format": "The value should be a valid format",
         "alpha_num_hint": "Value can only contain letters and numbers",
         "alpha_num_space_hint": "Value can only contain letters, numbers, and one space between each two words.",
-        "invalid_number": "Invalid phone number"
+        "invalid_number": "Invalid phone number",
+        "login_account_banned":"This profile has been restricted. Please contact support for further information."
     }
 }

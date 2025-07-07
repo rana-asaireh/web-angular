@@ -71,6 +71,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	sessionInterruptedError = false;
 	InviewsAccountInActiveError = false;
+	accountBannedError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
@@ -102,6 +103,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
+			this.accountBannedError = params.get('isAccountBanned') === 'true';
 			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
 			this.isUaePass = !!params.get('token');
 			const redirectAfterRegistration = params.get('redirectAfterRegistration');

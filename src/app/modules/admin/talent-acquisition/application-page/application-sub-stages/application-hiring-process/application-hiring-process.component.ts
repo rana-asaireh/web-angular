@@ -801,7 +801,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			});
 			// If the current stage = scrap stage, then the previous stage is the revision stage
 			if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
-				return stages[previousStageIndex + 1];
+				return stages[!previousStageIndex ? previousStageIndex + 1 : previousStageIndex];
 			} else if (
 				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL &&
 				previousStageIndex !== -1
