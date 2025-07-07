@@ -36,7 +36,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
-import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
+import { INTERNAL_HIRING_REFERENCES, TEXT_DIRECTIONS } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 @Component({
 	selector: 'hyr-job-details-v2',
@@ -610,5 +610,44 @@ export class JobDetailsV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	/**
+	 * Formats the job detail HTML (description or requirements) by ensuring proper text direction.
+	 *
+	 * CKEditor types in English by default, so it often does not add a "dir" attribute to elements.
+	 * When the system language changes to Arabic (or other RTL languages), we need to handle direction manually.
+	 *
+	 * CKEditor also does not set the "dir" attribute on <ul> and <ol> elements themselves.
+	 * Instead, it adds "dir" only to their child <li> elements.
+	 * This method extracts the direction from a <li> and applies it to its parent list element.
+	 *
+	 * For all other elements except <ul>, <ol>, and <li>, if they don't have a "dir" attribute,
+	 * we set it to "ltr" by default to maintain proper text direction.
+	 *
+	 * @param key - Either 'job_description' or 'job_requirements'
+	 */
+	getFormattedJobDetail({ key }: { key: 'job_description' | 'job_requirements' }): string {
+		const lang = this.currentUserLanguage;
+		const htmlContent = this.jobDetails?.translations?.[lang]?.[key] || this.jobDetails?.extra_details?.[key];
+
+		if (!htmlContent) {
+			return '';
+		}
+
+		const { RTL, LTR } = TEXT_DIRECTIONS;
+		const parser = new DOMParser();
+		const parsedDocument = parser.parseFromString(htmlContent, 'text/html');
+		parsedDocument.querySelectorAll('*:not([dir]):not(ul):not(ol):not(li)').forEach(el => {
+			el.setAttribute('dir', LTR);
+		});
+		parsedDocument.querySelectorAll('ol, ul').forEach(list => {
+			if (list.firstElementChild?.hasAttribute('dir')) {
+				list.setAttribute('dir', RTL);
+			} else {
+				list.setAttribute('dir', LTR);
+			}
+		});
+		return parsedDocument.body.innerHTML;
 	}
 }

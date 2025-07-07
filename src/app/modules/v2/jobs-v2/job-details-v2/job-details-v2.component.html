@@ -465,9 +465,8 @@
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
-								class="text-color paragraph-container text-wrap"
-								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
-								"
+								class="text-color paragraph-container text-wrap-auto text-start"
+								[innerHTML]="getFormattedJobDetail({ key: 'job_description' })"
 							></div>
 						</div>
 						<div class="pb-4 mb-3 border-bottom">
@@ -476,9 +475,8 @@
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
-								class="text-color paragraph-container text-wrap"
-								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||
-								jobDetails?.extra_details?.job_requirements"
+								class="text-color paragraph-container text-wrap-auto text-start"
+								[innerHTML]="getFormattedJobDetail({ key: 'job_requirements' })"
 							></div>
 						</div>
 

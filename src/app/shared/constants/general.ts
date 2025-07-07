@@ -375,3 +375,8 @@ export const TABLE_ACTIONS = {
 	EDIT: 'edit',
 	DELETE: 'delete',
 };
+
+export const TEXT_DIRECTIONS = {
+	RTL: 'rtl',
+	LTR: 'ltr',
+};
