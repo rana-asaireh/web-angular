@@ -142,6 +142,7 @@
 
 
 
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -244,7 +245,7 @@
 				[stages]="stages"
 				[profileFields]="profile"
 				[application]="application"
-				(checklistValuesChanged)="checklistValues = $event"
+				(checklistValuesChanged)="assignChecklistValues($event)"
 				[jobPost]="jobPost"
 				(refreshApplicant)="loadApplication()"
 			>

@@ -271,6 +271,10 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		});
 	}
 
+	assignChecklistValues(checklistValues: ChecklistResponse[]): void {
+		this.checklistValues = checklistValues;
+	}
+
 	ngOnDestroy(): void {
 		this.mainNavService.hideSlider = false;
 	}

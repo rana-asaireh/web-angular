@@ -54,24 +54,32 @@ export class PermissionsService {
 			const inChargeAgency = !!matchedCurrentStageCopy?.categories?.some((category: ActionCategory) => {
 				if (category.check_list) {
 					return category.check_list?.some((checkListItem: CheckListItem) => {
+						// there is a case when incharge users are not defined, we need to check them from checklist actions, not stages clones
 						const currentChecklist =
 							additionalData?.checklistValues?.find(
-								(checklistValuesItem: ChecklistResponse) =>
-									checklistValuesItem?.checklist?._id === checkListItem?._id,
+								({ checklist }: ChecklistResponse) => checklist?._id === checkListItem?._id,
 							)?.checklist || checkListItem;
 
-						return (
-							((!currentChecklist.assign_incharge_during_hiring_process ||
-								currentChecklist.defined_incharge?.defined) &&
-								currentChecklist.incharge_levels?.some((inCharge: InchargeLevels) => {
+						const {
+							assign_incharge_during_hiring_process,
+							defined_incharge,
+							incharge_levels,
+							level1_incharge,
+							level2_incharge,
+							current_approver,
+						} = currentChecklist || {};
+
+						const hasAgencyInCharge =
+							((!assign_incharge_during_hiring_process || defined_incharge?.defined) &&
+								incharge_levels?.some((inCharge: InchargeLevels) => {
 									return inCharge.incharge.includes(USER_TYPES.AGENCY);
 								})) ||
-							currentChecklist.level1_incharge?.includes(USER_TYPES.AGENCY) ||
-							currentChecklist.level2_incharge?.includes(USER_TYPES.AGENCY) ||
-							currentChecklist?.current_approver?.approvers?.some((approver: string) => {
+							level1_incharge?.includes(USER_TYPES.AGENCY) ||
+							level2_incharge?.includes(USER_TYPES.AGENCY) ||
+							current_approver?.approvers?.some((approver: string) => {
 								return approver === USER_TYPES.AGENCY;
-							})
-						);
+							});
+						return hasAgencyInCharge;
 					});
 				}
 				return;
