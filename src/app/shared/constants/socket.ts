@@ -3,4 +3,5 @@ export const SOCKET_CHANNELS = {
 	INTERNALS: 'internals',
 	QUEUE: 'queue',
 	MAINTENANCE: 'maintenance',
+	NAFATH_UPDATE_STATUS: 'nafath_update_status',
 };
