@@ -358,11 +358,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
+			this.enableDisableUploadFormControl();
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});
+		}
+	}
+
+	enableDisableUploadFormControl(): void {
+		if (!this.item?.input_definition?.type) {
+			const control = this.formGroup?.get(this.inputField.key);
+			this.enabledChecklistItem ? control?.enable() : control?.disable();
 		}
 	}
 
@@ -453,13 +461,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.formGroup = this.inputsGeneratorService.generateFormGroup(inputsArray);
 			}
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
-			if (!this.item.input_definition?.type) {
-				if (this.enabledChecklistItem) {
-					this.formGroup.get(this.inputField.key)?.enable();
-				} else {
-					this.formGroup.get(this.inputField.key)?.disable();
-				}
-			} else {
+			this.enableDisableUploadFormControl();
+			if (this.item.input_definition?.type) {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			}
@@ -559,7 +562,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isEnabledChecklistItem(): boolean {
-		if (this.item.request_on_demand && !this.itemValue?.checklist?.on_demand?.shared) {
+		const { on_demand, defined_incharge } = this.itemValue?.checklist || {};
+		const { request_on_demand, assign_incharge_during_hiring_process } = this.item;
+		if (
+			(request_on_demand && !on_demand?.shared) ||
+			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
+		) {
 			return false;
 		}
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
@@ -606,7 +614,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// make sure that current user is the same user that can do upload
 				return !!this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id);
 			}
-
 			return false;
 		}
 		if (
@@ -842,10 +849,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (!this.editableMode) {
 			return false;
 		}
-		if (!this.item.can_confirm?.length) {
+		const { can_confirm, assign_incharge_during_hiring_process, defined_incharge } = this.item || {};
+		const isChecklistDefined = !assign_incharge_during_hiring_process || defined_incharge?.defined;
+		const hasApprovers = can_confirm?.length;
+
+		if (!hasApprovers || !isChecklistDefined) {
 			// If no approvers are stored dont show button
 			return false;
 		}
+
 		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(({ _id }) =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
@@ -1412,5 +1424,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				second: 0,
 			},
 		];
+	}
+
+	editInchargeUsers(): void {
+		const modalConfig = {
+			checklistItem: this.item,
+			category_id: this.currentCategory._id,
+			jobApplicationId: this.application._id,
+			stage_id: this.currentStage._id,
+			onSubmit: () => this.checklistItemUpdated.emit(),
+		};
+		this.checklistItemService.openEditInchargeModal(modalConfig);
 	}
 }
