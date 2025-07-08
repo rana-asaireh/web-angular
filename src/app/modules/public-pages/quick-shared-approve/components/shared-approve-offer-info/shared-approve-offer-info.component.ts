@@ -23,6 +23,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() currentStageName!: string;
 	@Input() offerStage?: Stage;
 	@Input() currentLang!: string;
+	@Input() actionToken = '';
 	@Input() showJustLastOrgUnit = true;
 	@Input() showViewUploadedDocuments = false;
 	@Input() interviews?: InterviewGETModel[];
