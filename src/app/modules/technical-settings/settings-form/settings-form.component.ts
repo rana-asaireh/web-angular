@@ -253,6 +253,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableCompanyEmailDomain: DynamicInput = {
+		key: 'enable_company_email_domain',
+		label: 'technical_settings.enable_company_email_domain',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	canRescheduleInterview: DynamicInput = {
 		key: 'job_seeker_can_reschedule_interview',
 		label: 'technical_settings.can_reschedule_interview',
@@ -1793,6 +1803,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_company_email_domain,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -2045,6 +2056,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = show_candidate_document;
 			formValue.internal_database = !!internal_database;
 			formValue.enable_internal_data_hub = enable_internal_data_hub;
+			formValue.enable_company_email_domain = enable_company_email_domain;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2404,6 +2416,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_company_email_domain,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2650,6 +2663,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_company_email_domain,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,

@@ -20,7 +20,8 @@
 						[form]="form"
 						(textBoxChange)="
 							form.controls.email.valid &&
-								websiteSettings.enable_internal_data_hub &&
+								(websiteSettings.enable_internal_data_hub ||
+									websiteSettings.enable_company_email_domain) &&
 								checkifInternalCandidate({ email: $event.control.value })
 						"
 					></hyr-form-input>
