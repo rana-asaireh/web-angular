@@ -39,6 +39,7 @@
 						(clicked)="showChecklistItemApprovalModal({ isAccept: true })"
 						*ngIf="editableMode && canConfirm()"
 						type="btn-secondary"
+						[disabled]="isLoading"
 					></hyr-button>
 
 					<!-- rejected action allows lower role to re upload doc -->
@@ -47,12 +48,14 @@
 						label="talent_acquisition.reject"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: false })"
 						type="btn-pink-light"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: true })"
 						type="btn-green-light"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 				</ng-container>
@@ -130,12 +133,14 @@
 						label="talent_acquisition.reject"
 						type="btn-pink-light"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: false })"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
 						type="btn-green-light"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: true })"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 
@@ -150,6 +155,7 @@
 						"
 						(clicked)="openDynamicDocumentModal()"
 						type="btn-secondary"
+						[disabled]="isLoading"
 						label="talent_acquisition.fill"
 					></hyr-button>
 					<hyr-button
