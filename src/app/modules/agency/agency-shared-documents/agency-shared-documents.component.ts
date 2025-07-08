@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { AgencyDocument, PaginatedAgencyDocument } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { AgencyService } from '../services/agency.service';
 import { AgencyDocumentModalComponent } from './agency-document-modal/agency-document-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -15,6 +13,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-agency-shared-documents',
@@ -37,6 +36,7 @@ export class AgencySharedDocumentsComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 		private filterV2Service: FiltersV2Service,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -100,12 +100,7 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	downloadFile(document: AgencyDocument): void {
-		downloadFile(
-			apiPaths.files.getFile.replace(
-				'{file_key}',
-				encodeURIComponent(document.file_key) + `&file_name=${document.file_name}`,
-			),
-		);
+		this.filesService.downloadFile({ fileKey: document.file_key, fileName: document.file_name });
 	}
 
 	changePage(page: number): void {

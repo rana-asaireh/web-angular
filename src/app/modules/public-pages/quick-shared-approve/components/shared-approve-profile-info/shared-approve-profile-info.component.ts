@@ -1,10 +1,9 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-shared-approve-profile-info',
@@ -14,9 +13,14 @@ import { downloadFile } from '@shared/utilities/download-file';
 export class SharedApproveProfileInfoComponent implements OnChanges {
 	@Input() jobApplication!: Applicant;
 	@Input() currentLang!: string;
+	@Input() actionToken = '';
 	@Input() websiteSettings!: WebsiteSettings;
 
-	constructor(private toastService: ToastService, private translateService: TranslateService) {}
+	constructor(
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private filesService: FilesService,
+	) {}
 	numberOfSkillsToShow = 3;
 	ngOnChanges(change: SimpleChanges) {
 		if (change.currentLang.currentValue) {
@@ -25,7 +29,7 @@ export class SharedApproveProfileInfoComponent implements OnChanges {
 	}
 	downloadCV(fileName?: string): void {
 		if (fileName) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+			this.filesService.downloadFile({ fileKey: fileName, fileName, token: this.actionToken });
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
