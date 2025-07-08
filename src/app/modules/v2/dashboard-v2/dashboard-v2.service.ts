@@ -721,7 +721,10 @@ export class DashboardV2Service {
 						isButton: true,
 						icon: 'ri-download-fill',
 						clicked: () => {
-							this.filesService.downloadFile({ fileKey: offer_file, fileName: offer_file });
+							this.filesService.downloadFile({
+								fileKey: encodeURIComponent(offer_file),
+								fileName: offer_file,
+							});
 						},
 					},
 					total_salary: !isNaN(salary_to_be_offered)

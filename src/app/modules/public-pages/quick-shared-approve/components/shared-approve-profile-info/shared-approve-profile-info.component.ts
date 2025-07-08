@@ -29,7 +29,11 @@ export class SharedApproveProfileInfoComponent implements OnChanges {
 	}
 	downloadCV(fileName?: string): void {
 		if (fileName) {
-			this.filesService.downloadFile({ fileKey: fileName, fileName, token: this.actionToken });
+			this.filesService.downloadFile({
+				fileKey: encodeURIComponent(fileName),
+				fileName,
+				token: this.actionToken,
+			});
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',

@@ -51,7 +51,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserToken = this.currentUserService.getUserData().token;
+		this.currentUserToken = this.currentUserService?.getUserData()?.token;
 		this.getProcessLogs(this.application._id);
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.fullNameCandidate = this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;

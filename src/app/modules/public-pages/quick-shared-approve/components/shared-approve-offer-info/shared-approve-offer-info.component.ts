@@ -74,7 +74,11 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 	previewOffer(fileName?: string): void {
 		if (fileName) {
-			this.filesService.downloadFile({ fileKey: fileName, fileName, token: this.actionToken });
+			this.filesService.downloadFile({
+				fileKey: encodeURIComponent(fileName),
+				fileName,
+				token: this.actionToken,
+			});
 		}
 	}
 	viewJobDetails(jobId?: string): void {

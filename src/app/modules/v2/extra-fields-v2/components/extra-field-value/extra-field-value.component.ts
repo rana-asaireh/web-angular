@@ -18,6 +18,6 @@ export class ExtraFieldValueComponent implements OnInit {
 
 	constructor(private currentUserService: CurrentUserService) {}
 	ngOnInit(): void {
-		this.currentUserToken = this.currentUserService.getUserData().token;
+		this.currentUserToken = this.currentUserService?.getUserData()?.token;
 	}
 }

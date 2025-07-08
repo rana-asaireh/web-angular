@@ -117,7 +117,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			.subscribe((data: HireOfferModel[]) => {
 				const fileKey = data?.[0]?.[offerType];
 				if (fileKey) {
-					this.filesService.downloadFile({ fileKey });
+					this.filesService.downloadFile({ fileKey: encodeURIComponent(fileKey) });
 				} else {
 					this.toastService.show(this.translationService.instant('talent_acquisition.no_' + offerType), {
 						classname: 'bg-danger text-light',

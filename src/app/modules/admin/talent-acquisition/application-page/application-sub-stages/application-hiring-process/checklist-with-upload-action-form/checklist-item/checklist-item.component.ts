@@ -934,7 +934,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			this.filesService.downloadFile({ fileKey: fileName });
+			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName) });
 		}
 	}
 
