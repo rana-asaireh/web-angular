@@ -138,7 +138,7 @@ export class FilesService {
 	}
 
 	openFile(fileKey: string): void {
-		const token = this.currentUserService.getUserData().token;
+		const token = this.currentUserService?.getUserData()?.token;
 		viewFile({ fileKey, route: this.activatedRoute, router: this.router, token });
 	}
 }

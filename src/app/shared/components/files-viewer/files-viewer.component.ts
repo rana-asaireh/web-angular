@@ -33,7 +33,6 @@ export class FilesViewerComponent implements OnInit {
 	generateFileUrl() {
 		const currentUserToken = this.currentUserService?.getUserData()?.token;
 		this.fileUrl = `${apiPaths.files.getFile.replace('{file_key}', this.fileKey)}&token=${currentUserToken}`;
-		console.log(this.fileUrl);
 	}
 
 	downloadFile(): void {
