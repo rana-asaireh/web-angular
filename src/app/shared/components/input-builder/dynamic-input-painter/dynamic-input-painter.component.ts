@@ -27,6 +27,7 @@ import {
 import { isNotNullable } from '@shared/utilities/object';
 import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
+import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -166,6 +167,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
+						...(this.inputData?.validations?.pattern && {
+							pattern: convertPatternStringToRegExp({ pattern: this.inputData.validations.pattern }),
+						}),
 						max: this.inputData?.validations?.max,
 						min: this.inputData?.validations?.min,
 					},
