@@ -414,8 +414,7 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	private _updateYPosition(): void {
 		const select = this._select.getBoundingClientRect();
 		const parent = this._parent.getBoundingClientRect();
-		const scrollTop = this._parent.scrollTop;
-		const scrollLeft = this._parent.scrollLeft;
+		const { scrollTop, scrollLeft } = this._parent;
 
 		const offsetTop = select.top - parent.top + scrollTop;
 		const offsetLeft = select.left - parent.left + scrollLeft;

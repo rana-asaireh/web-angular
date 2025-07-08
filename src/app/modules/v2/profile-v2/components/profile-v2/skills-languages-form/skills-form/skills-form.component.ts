@@ -51,6 +51,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			isFlat: true,
 			dropdownTextTurncate: true,
 			withDeleted: true,
+			appendToRelativeWrapper: true,
 		},
 	});
 
@@ -62,6 +63,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			isFlat: true,
 			dropdownTextTurncate: true,
+			appendToRelativeWrapper: true,
 		},
 		validations: {
 			exists: true,

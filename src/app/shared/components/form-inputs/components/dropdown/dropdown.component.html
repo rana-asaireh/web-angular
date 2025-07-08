@@ -19,6 +19,7 @@
 			(remove)="removed($event)"
 			(clear)="cleared($event)"
 			(open)="opened($event)"
+			(close)="closed()"
 			[readonly]="input?.config?.isDisabled || input?.config?.isReadOnly"
 			[placeholder]="
 				input['placeholder']

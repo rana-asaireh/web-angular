@@ -37,6 +37,7 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			multiple: true,
+			appendToRelativeWrapper: true,
 		},
 		validations: {
 			exists: true,
