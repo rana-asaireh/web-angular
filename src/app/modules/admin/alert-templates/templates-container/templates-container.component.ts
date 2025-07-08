@@ -34,7 +34,6 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	@ViewChild(EditorFormComponent) itemTemplateRef!: EditorFormComponent;
 	@ViewChild(SmsEditorFormComponent) smsTemplateRef!: SmsEditorFormComponent;
 	mode = 'edit';
-	smsFormGroup: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;
@@ -264,20 +263,53 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 
 	submitSmsTemplate(smsTemplateData: AlertTemplate): void {
 		this.isLoading = true;
-		this.smsTemplatesService.update(smsTemplateData).subscribe(
-			() => {
+		const formValue = this.formGroup.value;
+
+		if (smsTemplateData._id) {
+			this.updateSmsTemplate(smsTemplateData);
+		} else {
+			const request: AlertTemplate = {
+				...smsTemplateData,
+				name: formValue.name,
+				action: formValue.action,
+				category: CUSTOM_EMAIL_KEY,
+				subject: formValue.subject,
+				content: formValue.sms_content,
+			};
+			this.createSmsTemplate(request);
+		}
+	}
+
+	updateSmsTemplate(template: AlertTemplate): void {
+		this.smsTemplatesService.update(template).subscribe({
+			next: () => {
 				this.toastService.show(
 					this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
 					{ classname: 'bg-success text-light' },
 				);
 				this.isLoading = false;
-				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
-				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
-			() => {
+			error: () => {
 				this.isLoading = false;
 			},
-		);
+		});
+	}
+
+	createSmsTemplate(request: AlertTemplate): void {
+		this.alertTemplatesService.createEmailTemplate(request).subscribe({
+			next: (newTemplate: AlertTemplate) => {
+				this.toastService.show(
+					this.translateService.instant('settings.email_templates.email_template_created_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				this.isLoading = false;
+				this.getAlertTemplatesList({ pre_defined: false });
+				this.getAlertTemplateDetails(newTemplate._id as string);
+			},
+			error: () => {
+				this.isLoading = false;
+			},
+		});
 	}
 
 	deleteAlertTemplate(emailTemplate: AlertTemplate): void {
