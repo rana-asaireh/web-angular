@@ -264,18 +264,17 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 
 	submitSmsTemplate(smsTemplateData: AlertTemplate): void {
 		this.isLoading = true;
-		const formValue = this.formGroup.value;
-
 		if (smsTemplateData._id) {
 			this.updateSmsTemplate(smsTemplateData);
 		} else {
+			const { name, action, subject, sms_content } = this.formGroup.value;
 			const request: AlertTemplate = {
 				...smsTemplateData,
-				name: formValue.name,
-				action: formValue.action,
+				name,
+				action,
 				category: CUSTOM_EMAIL_KEY,
-				subject: formValue.subject,
-				content: formValue.sms_content,
+				subject,
+				content: sms_content,
 			};
 			this.createSmsTemplate(request);
 		}
@@ -299,10 +298,11 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	createSmsTemplate(request: AlertTemplate): void {
 		this.alertTemplatesService.createEmailTemplate(request).subscribe({
 			next: (newTemplate: AlertTemplate) => {
-				this.toastService.show(
-					this.translateService.instant('settings.email_templates.email_template_created_successfully'),
-					{ classname: 'bg-success text-light' },
-				);
+				this.toastService.showToastMessage({
+					message: this.translateService.instant(
+						'settings.email_templates.email_template_created_successfully',
+					),
+				});
 				this.isLoading = false;
 				this.getAlertTemplatesList({ pre_defined: false });
 				this.getAlertTemplateDetails(newTemplate._id as string);
