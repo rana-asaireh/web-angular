@@ -42,7 +42,7 @@ import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-setting
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
-import convertNumberToWords from '@shared/utilities/convertNumberToWords';
+import convertNumberToWords, { getNumberFormat } from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -889,13 +889,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		if (!isNumberToWords) {
-			const currentLanguage = this.currentUserService.getCurrentLanguage();
-			const currentNumberFormat =
-				currentLanguage === LANGUAGE.AR ? NUMBER_TO_WORD_LOCALE_CODE.AR : NUMBER_TO_WORD_LOCALE_CODE.EN;
-			const formattedValue = parseFloat(String(value)).toLocaleString(currentNumberFormat, {
-				maximumFractionDigits: this.numberOfDecimalDigits,
-				minimumFractionDigits: this.numberOfDecimalDigits,
-			});
+			const formattedValue = this.formatNumberForCurrent(value, this.numberOfDecimalDigits);
+
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
 					? this.defaultCurrency?.translations?.AR?.name
@@ -935,6 +930,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				this.translateService.instant('settings.offer_settings.only_ar')
 			);
 		}
+	}
+
+	formatNumberForCurrent(value: number | undefined, numberOfDecimalDigits: number): string {
+		const currentNumberFormat = getNumberFormat(this.currentUserService.getCurrentLanguage());
+		return parseFloat(String(value)).toLocaleString(currentNumberFormat, {
+			maximumFractionDigits: numberOfDecimalDigits,
+			minimumFractionDigits: numberOfDecimalDigits,
+		});
 	}
 
 	// format benefit table based on benefit variable
