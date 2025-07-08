@@ -8,8 +8,20 @@
 		</div>
 
 		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="saveDocument()" *ngIf="!readOnly" label="others.save_for_later"></hyr-button>
-			<hyr-button (clicked)="saveDocument(true)" *ngIf="!readOnly" label="others.submit_form"></hyr-button>
+			<hyr-button
+				(clicked)="saveDocument()"
+				*ngIf="!readOnly"
+				label="others.save_for_later"
+				[disabled]="isLoading"
+				[loading]="isLoading"
+			></hyr-button>
+			<hyr-button
+				(clicked)="saveDocument(true)"
+				*ngIf="!readOnly"
+				label="others.submit_form"
+				[disabled]="isLoading"
+				[loading]="isLoading"
+			></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>
