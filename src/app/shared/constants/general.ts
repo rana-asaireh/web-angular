@@ -380,3 +380,7 @@ export const TEXT_DIRECTIONS = {
 	RTL: 'rtl',
 	LTR: 'ltr',
 };
+
+export const MIME_TYPES = {
+	html: 'text/html',
+};
