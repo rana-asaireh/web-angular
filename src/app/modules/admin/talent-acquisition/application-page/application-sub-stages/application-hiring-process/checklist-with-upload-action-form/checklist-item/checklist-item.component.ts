@@ -365,6 +365,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return !!approvers?.approvers?.length;
 			});
 		}
+		this.isLoading = false;
 	}
 
 	enableDisableUploadFormControl(): void {
@@ -540,21 +541,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		const { input_definition } = this.item || {};
 		const { is_joining_date, is_joining_date_time } = input_definition || {};
-
-		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant(
-					`talent_acquisition.${accepted ? 'approved_done_successfully' : 'rejection_done_successfully'}`,
-				),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
-			this.checklistItemUpdated.emit();
-			if (is_joining_date || is_joining_date_time) {
-				this.initializeDateInput();
-			}
-		});
+		this.isLoading = true;
+		this.ref.detectChanges();
+		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						`talent_acquisition.${accepted ? 'approved_done_successfully' : 'rejection_done_successfully'}`,
+					),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.checklistItemUpdated.emit();
+				if (is_joining_date || is_joining_date_time) {
+					this.initializeDateInput();
+				}
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	isFileUploaded(): boolean {
@@ -1133,6 +1140,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		const { hospital, referrersFormArray } = this.formGroup?.getRawValue() || {};
 		this.isLoading = true;
+		if (dynamicModal) {
+			dynamicModal.componentInstance.isLoading = true;
+		}
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
@@ -1168,7 +1178,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
-				this.isLoading = false;
 				const inputDefinition = this.item.input_definition;
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
@@ -1178,6 +1187,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			},
 			() => {
 				this.isLoading = false;
+
+				if (dynamicModal) {
+					dynamicModal.componentInstance.isLoading = false;
+				}
 				this.ref.detectChanges();
 			},
 		);
