@@ -888,14 +888,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
-
 		if (!isNumberToWords) {
+			const currentLanguage = this.currentUserService.getCurrentLanguage();
+			const currentNumberFormat =
+				currentLanguage === LANGUAGE.AR ? NUMBER_TO_WORD_LOCALE_CODE.AR : NUMBER_TO_WORD_LOCALE_CODE.EN;
+			const formattedValue = parseFloat(String(value)).toLocaleString(currentNumberFormat, {
+				maximumFractionDigits: this.numberOfDecimalDigits,
+				minimumFractionDigits: this.numberOfDecimalDigits,
+			});
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
 					? this.defaultCurrency?.translations?.AR?.name
 					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${fixedValue}`;
+				return `${currencyName} ${formattedValue}`;
 			}
 
 			const currencySource = defaultCurrency
@@ -910,10 +915,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
 				: decodedCurrency;
 
-			return `${currencyLabel} ${fixedValue}`;
+			return `${currencyLabel} ${formattedValue}`;
 		}
+
+		const fixedValue = +parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 		//  converted fixedValue to number using + , because we need the decimal value
-		fixedValue = +fixedValue;
 		if (language === LANGUAGE.EN) {
 			return (
 				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
