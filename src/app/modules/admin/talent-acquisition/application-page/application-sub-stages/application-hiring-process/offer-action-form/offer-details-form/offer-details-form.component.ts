@@ -889,7 +889,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		if (!isNumberToWords) {
-			const formattedValue = this.formatNumberForCurrent(value, this.numberOfDecimalDigits);
+			const formattedValue = this.formatNumberForCurrentLanguage(value, this.numberOfDecimalDigits);
 
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
@@ -932,7 +932,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	formatNumberForCurrent(value: number | undefined, numberOfDecimalDigits: number): string {
+	formatNumberForCurrentLanguage(value: number | undefined, numberOfDecimalDigits: number): string {
 		const currentNumberFormat = getNumberFormat(this.currentUserService.getCurrentLanguage());
 		return parseFloat(String(value)).toLocaleString(currentNumberFormat, {
 			maximumFractionDigits: numberOfDecimalDigits,
