@@ -11,7 +11,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { EducationInformation, Profile } from '@shared/models/profile.model';
-import { downloadFile, isImage, isVideo } from '@shared/utilities/download-file';
+import { isImage, isVideo } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -291,11 +291,10 @@ export class ProfileService {
 	}
 
 	downloadORViewFile(fileKey: string): void {
-		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey) && !isImage({ fileKey })) {
 			this.filesService.openFile(fileKey);
 		} else {
-			downloadFile(fileUrl);
+			this.filesService.downloadFile({ fileKey });
 		}
 	}
 	getUserProfilePicture(profilePictureUrl: string): Observable<{ sanitizedImg: SafeUrl; imgUrl: string }> {

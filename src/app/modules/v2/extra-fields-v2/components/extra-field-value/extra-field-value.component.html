@@ -4,7 +4,9 @@
 	</p>
 	<div class="d-flex justify-content-start w-100 px-4">
 		<a
-			[href]="apiPaths.files.getFile.replace('{file_key}', extraFieldValue.input.value)"
+			[href]="
+				apiPaths.files.getFile.replace('{file_key}', extraFieldValue.input.value) + '&token=' + currentUserToken
+			"
 			target="_blank"
 			*ngIf="
 				extraFieldValue.input.type === INPUT_BUILDER_TYPES.UPLOAD && extraFieldValue.input.value;

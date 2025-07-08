@@ -11,14 +11,16 @@ import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model
 import * as Excel from 'exceljs';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { viewFile } from '@shared/utilities/download-file';
-import { ActivatedRoute, Router } from '@angular/router';
+import { downloadFile, viewFile } from '@shared/utilities/download-file';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { CurrentUserService } from './current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class FilesService {
+	token = '';
+
 	constructor(
 		private http: HttpClient,
 		private toastService: ToastService,
@@ -27,7 +29,9 @@ export class FilesService {
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
 		private currentUserService: CurrentUserService,
-	) {}
+	) {
+		this.token = this.currentUserService?.getUserData()?.token;
+	}
 
 	getFile(fileKey: string): Observable<any> {
 		const url = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
@@ -129,7 +133,7 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	downloadFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
+	downloadCvFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.downloadCVAi.replace('{jobSeekerId}', jobSeekerId), { params });
 	}
 
@@ -140,5 +144,22 @@ export class FilesService {
 	openFile(fileKey: string): void {
 		const token = this.currentUserService?.getUserData()?.token;
 		viewFile({ fileKey, route: this.activatedRoute, router: this.router, token });
+	}
+
+	downloadFile({
+		fileKey,
+		params = {},
+		fileName,
+		token,
+	}: {
+		fileKey: string;
+		params?: Params;
+		fileName?: string;
+		token?: string;
+	}): void {
+		params.token = token || this.token;
+		const queryParams = new URLSearchParams(params).toString();
+		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
+		downloadFile(pathWithParams, fileName);
 	}
 }

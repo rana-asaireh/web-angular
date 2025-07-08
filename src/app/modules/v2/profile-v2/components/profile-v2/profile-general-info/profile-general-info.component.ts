@@ -1,13 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { apiPaths } from '@shared/api-paths';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/profile-video-modal/profile-video-modal.component';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
@@ -175,12 +173,12 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	}
 
 	downloadCV(language: string): void {
-		this.filesService.downloadFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
+		this.filesService.downloadCvFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
 			(fileData: { file_key: string }) => {
 				if (fileData.file_key) {
 					this.aiPoweredCVGenerationloading = false;
 					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+					this.filesService.downloadFile({ fileKey: fileData.file_key, fileName: fileData.file_key });
 				} else {
 					this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 						this.checkDownloadStatus();

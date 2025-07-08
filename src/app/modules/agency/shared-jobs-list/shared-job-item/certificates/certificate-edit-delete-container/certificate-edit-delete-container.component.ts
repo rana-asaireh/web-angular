@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { Certificate } from '@shared/models/certificate.model';
 import { FilesService } from '@shared/services/files.service';
-import { isVideo, downloadFile } from '@shared/utilities/download-file';
+import { isVideo } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-certificate-edit-delete-container',
@@ -23,11 +22,10 @@ export class CertificateEditDeleteContainerComponent implements OnInit {
 	}
 
 	downloadOrViewFile(fileKey: any): void {
-		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
 			this.filesService.openFile(fileKey);
 		} else {
-			downloadFile(fileUrl);
+			this.filesService.downloadFile({ fileKey });
 		}
 	}
 

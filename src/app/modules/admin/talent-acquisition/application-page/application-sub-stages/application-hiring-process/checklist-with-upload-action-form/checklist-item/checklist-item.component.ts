@@ -25,9 +25,7 @@ import { Applicant, JobOffer } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
-import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicDocumentModalComponent } from 'src/app/modules/admin/dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
-import { apiPaths } from '@shared/api-paths';
 import { JobTemplateService } from 'src/app/modules/admin/job-templates/services/job-template.service';
 import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -63,6 +61,7 @@ import { JoiningDateFieldService } from '@shared/services/joining-date-field.ser
 import { generateDateObject } from '@shared/utilities/dates';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { SignatureData } from '@shared/models/dynamic-document.model';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -152,6 +151,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private joiningDateInputService: JoiningDateFieldService,
 		private profileSchemaService: ProfileSchemaService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -939,16 +939,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	viewDefaultDocument(): void {
 		if (this.itemValue?.fixed_document) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.itemValue?.fixed_document)),
-			);
+			this.filesService.downloadFile({ fileKey: this.itemValue?.fixed_document });
 		}
 	}
 
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)));
+			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName) });
 		}
 	}
 
