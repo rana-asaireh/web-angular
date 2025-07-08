@@ -133,7 +133,7 @@ export interface WebsiteSettings {
 	login_and_signup_section_visibility: boolean;
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
-	enable_company_email_domain: boolean;
+	internal_candidates_as_admin_users: boolean;
 	custom_email_enabled: boolean;
 	hide_jobs_filter_from_candidate_side: boolean;
 	hide_jobs_from_candidate_side: boolean;

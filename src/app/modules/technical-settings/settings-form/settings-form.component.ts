@@ -253,9 +253,9 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	enableCompanyEmailDomain: DynamicInput = {
-		key: 'enable_company_email_domain',
-		label: 'technical_settings.enable_company_email_domain',
+	internalCandidatesAsAdminUsers: DynamicInput = {
+		key: 'internal_candidates_as_admin_users',
+		label: 'technical_settings.internal_candidates_as_admin_users',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1803,7 +1803,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
-				enable_company_email_domain,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -2056,7 +2056,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = show_candidate_document;
 			formValue.internal_database = !!internal_database;
 			formValue.enable_internal_data_hub = enable_internal_data_hub;
-			formValue.enable_company_email_domain = enable_company_email_domain;
+			formValue.internal_candidates_as_admin_users = internal_candidates_as_admin_users;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2416,7 +2416,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
-				enable_company_email_domain,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2663,7 +2663,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
-				enable_company_email_domain,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
