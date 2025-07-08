@@ -283,10 +283,9 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	updateSmsTemplate(template: AlertTemplate): void {
 		this.smsTemplatesService.update(template).subscribe({
 			next: () => {
-				this.toastService.show(
-					this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
-					{ classname: 'bg-success text-light' },
-				);
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
+				});
 				this.isLoading = false;
 			},
 			error: () => {
