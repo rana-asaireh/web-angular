@@ -524,7 +524,11 @@
 					<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter [inputData]="enableToggleUser" [formGroup]="formGroup">
+					<hyr-dynamic-input-painter
+						[inputData]="enableToggleUser"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="jobseekerViewUpdated()"
+					>
 					</hyr-dynamic-input-painter>
 
 					<hyr-dynamic-input-painter
