@@ -47,7 +47,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 		if (this.approverIndex) {
 			return;
 		}
-		this.officerOptions = this.officerOptions.filter(({ _id }) => !this.inchargeOfficers.includes(_id));
+		this.officerOptions = this.officerOptions.filter(({ _id }) => !this.inchargeOfficers?.includes(_id));
 	}
 
 	onApproverChanged({ value }: { value: string[] }): void {
