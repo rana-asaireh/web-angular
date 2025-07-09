@@ -402,7 +402,7 @@ export class CurrentUserService {
 						return 'admin/dashboard';
 					}
 
-					return `admin/${this.getDashboardDefaultPage()}`;
+					return this.getDashboardDefaultPage();
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
@@ -648,14 +648,13 @@ export class CurrentUserService {
 	}
 
 	getDashboardDefaultPage(): string {
-		console.log('this.haveDashboardAnalyticsPermissions(),', this.haveDashboardAnalyticsPermissions());
 		if (this.haveDashboardAnalyticsPermissions()) {
-			return 'dashboard/job-analytics';
+			return '/admin/dashboard/job-analytics';
 		}
 		if (this.haveDashboardCandidateAnalyticsPermissions()) {
-			return 'dashboard/candidate-analytics';
+			return '/admin/dashboard/candidate-analytics';
 		}
-		return 'dashboard/job-requisitions';
+		return '/admin/dashboard/job-requisitions';
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
