@@ -19,8 +19,6 @@ import { CurrentUserService } from './current-user/current-user.service';
 	providedIn: 'root',
 })
 export class FilesService {
-	token = '';
-
 	constructor(
 		private http: HttpClient,
 		private toastService: ToastService,
@@ -29,9 +27,7 @@ export class FilesService {
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
 		private currentUserService: CurrentUserService,
-	) {
-		this.token = this.currentUserService?.getUserData()?.token;
-	}
+	) {}
 
 	getFile(fileKey: string): Observable<any> {
 		const url = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
@@ -157,7 +153,7 @@ export class FilesService {
 		fileName?: string;
 		token?: string;
 	}): void {
-		params.token = token || this.token;
+		params.token = token || this.currentUserService?.getUserData()?.token;
 		const queryParams = new URLSearchParams(params).toString();
 		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
 		downloadFile(pathWithParams, fileName);

@@ -4,6 +4,7 @@ import { ApplicantDocument } from '@shared/models/applicant';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../application-detail.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-application-documents-list-details',
@@ -16,13 +17,16 @@ export class ApplicationDocumentsListDetailsComponent implements OnInit {
 
 	documents: ApplicantDocument[] = [];
 	isLoading = false;
+	currentUserToken = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private applicationDetailService: ApplicationDetailService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserToken = this.currentUserService?.getUserData()?.token;
 		if (this.applicationId) {
 			this.loadDocuments();
 		}
