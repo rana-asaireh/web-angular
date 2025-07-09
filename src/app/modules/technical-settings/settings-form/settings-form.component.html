@@ -115,11 +115,6 @@
 						[formGroup]="formGroup"
 						class="w-100 d-flex mb-3"
 					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						[inputData]="internalCandidatesAsAdminUsers"
-						[formGroup]="formGroup"
-						class="w-100 d-flex mb-3"
-					></hyr-dynamic-input-painter>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
 							[inputData]="companyDomain"
@@ -538,6 +533,11 @@
 						*ngIf="this.formGroup.value?.jobseeker_view_enabled"
 					>
 					</hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="EnableInternalCandidatesAsAdminUsers"
+						[formGroup]="formGroup"
+						class="w-100 d-flex mb-3"
+					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter

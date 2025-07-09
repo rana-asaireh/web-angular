@@ -253,9 +253,9 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	internalCandidatesAsAdminUsers: DynamicInput = {
+	EnableInternalCandidatesAsAdminUsers: DynamicInput = {
 		key: 'internal_candidates_as_admin_users',
-		label: 'technical_settings.internal_candidates_as_admin_users',
+		label: 'technical_settings.enable_internal_candidates_as_admin_users',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
