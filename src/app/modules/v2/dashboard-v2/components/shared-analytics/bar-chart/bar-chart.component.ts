@@ -14,15 +14,21 @@ export class BarChartComponent implements OnInit {
 	@Input() isHorizontal = false;
 	barChartLegend = false;
 	barChartOptions: ChartOptions = {
-		responsive: false,
+		responsive: true,
 		plugins: {
 			datalabels: {
 				anchor: 'end',
 				align: 'end',
+				clamp: true,
 				textAlign: 'center',
 				font: {
 					weight: 'bold',
 				},
+			},
+		},
+		layout: {
+			padding: {
+				top: 20,
 			},
 		},
 		scales: {

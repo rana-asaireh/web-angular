@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { GradientBarComponentDataType } from '@shared/models/dashboard-data.model';
 
 @Component({
@@ -6,11 +6,20 @@ import { GradientBarComponentDataType } from '@shared/models/dashboard-data.mode
 	templateUrl: './gradient-bar.component.html',
 	styleUrls: ['./gradient-bar.component.scss'],
 })
-export class GradientBarComponent {
+export class GradientBarComponent implements OnChanges {
 	@Input() titles: string[] = [];
 	@Input() gradientBarData!: GradientBarComponentDataType[];
 	@Input() providedTranslationLegendKey?: string;
 	@Input() background?: string[];
+	sum: number[] = [];
+
+	ngOnChanges(changes: SimpleChanges) {
+		if (changes.gradientBarData) {
+			this.gradientBarData.forEach(barData => {
+				this.sum.push(barData.active_jobs_ageing.buckets.reduce((sum, val) => sum + val.doc_count, 0));
+			});
+		}
+	}
 
 	getWidth({ currentItemCount, docCount }: { currentItemCount: number; docCount: number }): number {
 		return (currentItemCount / docCount) * 100;
