@@ -101,7 +101,7 @@ export class TalentAcquisitionService {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private fullNamePipe: FullNamePipe,
 	) {
-		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		this.currentUserId = this.currentUserService?.getCurrentUserId();
 	}
 
 	/**

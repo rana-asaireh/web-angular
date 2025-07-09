@@ -1,3 +1,4 @@
+import { Admin } from './admin.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { InterviewerSuggestedDate } from './interview.model';
 
@@ -22,6 +23,7 @@ export interface Comment {
 	suggested_dates: string[];
 	is_automated_reason?: boolean;
 	interviewer_suggested_dates?: InterviewerSuggestedDate[];
+	on_behalf?: Admin;
 }
 
 export interface TeamFeed {

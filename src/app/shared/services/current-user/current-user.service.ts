@@ -684,4 +684,13 @@ export class CurrentUserService {
 		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
 		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
+
+	getCurrentUserId(): string {
+		const { on_behalf, _id: currentUserId } = this.getUserData()?.user || {};
+		return on_behalf?._id || currentUserId;
+	}
+
+	getBehalfOfUserOrUserId({ user }: { user: User }): string {
+		return user?.on_behalf?._id || user?._id;
+	}
 }

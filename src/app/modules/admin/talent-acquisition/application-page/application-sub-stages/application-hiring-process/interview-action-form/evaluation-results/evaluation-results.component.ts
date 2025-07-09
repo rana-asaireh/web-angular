@@ -35,6 +35,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 	scoreFullMark = 5;
 	evaluationFormLayoutContent = '';
 	isRefillEvaluationEnabled = false;
+	currentUserId = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -48,6 +49,8 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserId = this.currentUserService.getCurrentUserId();
+
 		this.canViewEvaluation =
 			this.router.url?.includes('jobs/shared-profile-action?action') ||
 			this.router.url?.includes('jobs/shared-action?action') ||
@@ -58,8 +61,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) ||
 			!!this.interview?.approvers.some(
-				(approver: InterviewApprover) =>
-					this.currentUserService.getUserData().user._id === approver?.approver?._id,
+				(approver: InterviewApprover) => this.currentUserId === approver?.approver?._id,
 			);
 		this.loadWebsiteSetting();
 		this.getActiveLayout();

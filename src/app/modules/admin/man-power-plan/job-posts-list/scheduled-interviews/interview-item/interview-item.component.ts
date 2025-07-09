@@ -153,7 +153,7 @@ export class InterviewItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.currentUserId = this.currentUserService.getUserData().user._id;
+		this.currentUserId = this.currentUserService.getCurrentUserId();
 		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;

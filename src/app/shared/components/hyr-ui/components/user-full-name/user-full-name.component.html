@@ -1,0 +1,9 @@
+<span class="d-contents text-capitalize ml-1" *ngIf="user?.full_name as fullName">
+	{{ fullName + (onBehalf?.full_name ? ('others.comma_v4' | translate) : '') }}
+</span>
+<span class="d-contents ml-1" *ngIf="onBehalf?.full_name as onBehalfUserFullName">
+	{{ 'others.on_behalf' | translate }}
+	<span class="text-capitalize">
+		{{ onBehalfUserFullName }}
+	</span>
+</span>
