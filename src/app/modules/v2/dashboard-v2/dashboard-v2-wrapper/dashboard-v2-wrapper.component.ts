@@ -42,7 +42,7 @@ export class DashboardV2WrapperComponent implements OnInit, OnDestroy {
 	}
 
 	sethasMultipleRoutes(): void {
-		this.hasMultipleRoutes = !!this.routing.length;
+		this.hasMultipleRoutes = this.routing.length > 1;
 	}
 
 	ngOnDestroy() {
