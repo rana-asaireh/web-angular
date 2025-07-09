@@ -11,20 +11,7 @@ import { Subscription } from 'rxjs';
 export class DashboardV2WrapperComponent implements OnInit, OnDestroy {
 	activeId = 'job-analytics';
 	hasMultipleRoutes = false;
-	routing = [
-		{
-			route: 'job-analytics',
-			label: 'job_analytics',
-		},
-		{
-			route: 'job-requisitions',
-			label: 'job_requisitions',
-		},
-		{
-			route: 'candidate-analytics',
-			label: 'candidate_analytics',
-		},
-	];
+	routing: { route: string; label: string }[] = [];
 	routerSubscription: Subscription;
 	constructor(public router: Router, public currentUserService: CurrentUserService) {
 		this.routerSubscription = this.router.events.subscribe(() => {
@@ -36,9 +23,26 @@ export class DashboardV2WrapperComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
-		this.hasMultipleRoutes =
-			this.currentUserService.haveDashboardAnalyticsPermissions() &&
-			this.currentUserService.haveDashboardRequisitionPermissions();
+		this.initializeRouting();
+		this.sethasMultipleRoutes();
+	}
+
+	initializeRouting(): void {
+		this.routing = [
+			...(this.currentUserService.haveDashboardAnalyticsPermissions()
+				? [{ route: 'job-analytics', label: 'job_analytics' }]
+				: []),
+			...(this.currentUserService.haveDashboardRequisitionPermissions()
+				? [{ route: 'job-requisitions', label: 'job_requisitions' }]
+				: []),
+			...(this.currentUserService.haveDashboardCandidateAnalyticsPermissions()
+				? [{ route: 'candidate-analytics', label: 'candidate_analytics' }]
+				: []),
+		];
+	}
+
+	sethasMultipleRoutes(): void {
+		this.hasMultipleRoutes = !!this.routing.length;
 	}
 
 	ngOnDestroy() {

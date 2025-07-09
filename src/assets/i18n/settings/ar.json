@@ -1017,7 +1017,8 @@
             "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح",
             "adminAccessRequest": "طلب الوصول الإداري",
             "adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
-            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري"
+            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري",
+            "dashboardItems_view_candidate_analytics": "عرض تحليلات المرشحين"
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

@@ -607,10 +607,20 @@ export class CurrentUserService {
 		};
 	}
 
+	getUserDashboardCandidateAnalyticsPermissions(): { [key: string]: boolean } {
+		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
+		return {
+			[ADMIN_ROLES.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS]:
+				this.hasPermission(ADMIN_ROLES.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS) ||
+				seeAllDashboardSectionsPermission,
+		};
+	}
+
 	getUserDashboardPermissions(): { [key: string]: boolean } {
 		const permissions: { [key: string]: boolean } = {
 			...this.getUserDashboardAnalyticsPermissions(),
 			...this.getUserDashboardRequistionPermissions(),
+			...this.getUserDashboardCandidateAnalyticsPermissions(),
 		};
 		permissions.viewjobVacancyStats =
 			permissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES] ||
@@ -633,6 +643,10 @@ export class CurrentUserService {
 
 	haveDashboardRequisitionPermissions(): boolean {
 		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
+	}
+
+	haveDashboardCandidateAnalyticsPermissions(): boolean {
+		return Object.values(this.getUserDashboardCandidateAnalyticsPermissions()).some(permission => permission);
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
