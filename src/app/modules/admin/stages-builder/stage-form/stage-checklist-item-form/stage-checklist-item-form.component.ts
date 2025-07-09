@@ -491,6 +491,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			removeControllerOnDestroy: true,
 		},
 	};
+	useAsVariable: DynamicInput = {
+		key: 'use_as_variable',
+		label: 'settings.stages_builder.use_as_variable',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 
 	inChargeRequiredError = false;
 	showReferenceErrorMessageLimits = false;
@@ -558,6 +566,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 		'candidateCanConfirm',
 		'officerCanConfirm',
 		'officer_approvers',
+	];
+	inputTypesAsVariables = [
+		INPUT_BUILDER_TYPES.TEXT_INPUT,
+		INPUT_BUILDER_TYPES.DATE,
+		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		EMPLOYEE_EMAIL,
 	];
 
 	constructor(
@@ -742,6 +759,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		request_on_demand,
 		assign_incharge_during_hiring_process,
 		additional_inputs,
+		use_as_variable,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
 			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
@@ -868,6 +886,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_sensitive_data,
 			request_on_demand,
 			assign_incharge_during_hiring_process,
+			use_as_variable,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -1643,6 +1662,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					!formValue?.document && this.selectedInputType === COMPOSITE
 						? this.getAdditionalInputDefinitions()
 						: [],
+				use_as_variable: !!formValue.use_as_variable,
 			};
 			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
 		}

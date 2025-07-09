@@ -13,6 +13,8 @@
 					*ngFor="let variable of offerLetterVariables"
 				>
 				</hyr-copy>
+				<hyr-copy *ngFor="let variable of checklistVariables" [valueToCopy]="variable" [label]="variable">
+				</hyr-copy>
 			</div>
 		</div>
 

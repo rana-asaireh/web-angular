@@ -364,8 +364,14 @@
 			[ngClass]="![REFERENCE_CHECK].includes(selectedInputType) ? '' : 'border-top'"
 			*ngIf="form && !form.value.document"
 		>
-			<div class="mb-3">
+			<div class="mb-3 d-flex justify-content-between">
 				<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
+				<hyr-dynamic-input-painter
+					*ngIf="inputTypesAsVariables.includes(form.value?.inputTypes)"
+					[inputData]="useAsVariable"
+					[formGroup]="form"
+					class="mt-2"
+				></hyr-dynamic-input-painter>
 			</div>
 			<hyr-input-builder-form
 				[formGroup]="form"

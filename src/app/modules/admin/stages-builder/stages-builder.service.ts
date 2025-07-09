@@ -347,4 +347,12 @@ export class StagesBuilderService {
 					  },
 		);
 	}
+
+	getChecklistVariables(): Observable<string[]> {
+		return this.http.get<string[]>(apiPaths.admin.stagesBuilder.checklistVariables).pipe(
+			map(data => {
+				return data.map(variable => '${' + variable + '}');
+			}),
+		);
+	}
 }
