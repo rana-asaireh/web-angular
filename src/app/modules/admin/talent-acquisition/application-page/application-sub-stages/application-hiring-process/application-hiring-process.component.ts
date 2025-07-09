@@ -84,6 +84,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() checklistValuesChanged: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[] = [];
 	nextStage: Stage | null = null;
@@ -801,7 +802,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			});
 			// If the current stage = scrap stage, then the previous stage is the revision stage
 			if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
-				return stages[previousStageIndex + 1];
+				return stages[!previousStageIndex ? previousStageIndex + 1 : previousStageIndex];
 			} else if (
 				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL &&
 				previousStageIndex !== -1

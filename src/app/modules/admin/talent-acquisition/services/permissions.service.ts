@@ -8,6 +8,7 @@ import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES_KEYS } from '@shared/c
 import { USER_TYPES } from '@shared/constants/users';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Injectable({
 	providedIn: 'root',
@@ -53,16 +54,32 @@ export class PermissionsService {
 			const inChargeAgency = !!matchedCurrentStageCopy?.categories?.some((category: ActionCategory) => {
 				if (category.check_list) {
 					return category.check_list?.some((checkListItem: CheckListItem) => {
-						return (
-							checkListItem.incharge_levels?.some((inCharge: InchargeLevels) => {
-								return inCharge.incharge.includes(USER_TYPES.AGENCY);
-							}) ||
-							checkListItem.level1_incharge?.includes(USER_TYPES.AGENCY) ||
-							checkListItem.level2_incharge?.includes(USER_TYPES.AGENCY) ||
-							checkListItem?.current_approver?.approvers?.some((approver: string) => {
+						// there is a case when incharge users are not defined, we need to check them from checklist actions, not stages clones
+						const currentChecklist =
+							additionalData?.checklistValues?.find(
+								({ checklist }: ChecklistResponse) => checklist?._id === checkListItem?._id,
+							)?.checklist || checkListItem;
+
+						const {
+							assign_incharge_during_hiring_process,
+							defined_incharge,
+							incharge_levels,
+							level1_incharge,
+							level2_incharge,
+							current_approver,
+						} = currentChecklist || {};
+
+						const hasAgencyInCharge =
+							((!assign_incharge_during_hiring_process || defined_incharge?.defined) &&
+								incharge_levels?.some((inCharge: InchargeLevels) => {
+									return inCharge.incharge.includes(USER_TYPES.AGENCY);
+								})) ||
+							level1_incharge?.includes(USER_TYPES.AGENCY) ||
+							level2_incharge?.includes(USER_TYPES.AGENCY) ||
+							current_approver?.approvers?.some((approver: string) => {
 								return approver === USER_TYPES.AGENCY;
-							})
-						);
+							});
+						return hasAgencyInCharge;
 					});
 				}
 				return;

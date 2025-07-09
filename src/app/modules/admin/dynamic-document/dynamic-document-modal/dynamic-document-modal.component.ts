@@ -24,6 +24,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() addSignature = false;
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
+	@Input() isLoading = false;
 	@Output() formSubmitted = new EventEmitter<{
 		answer: any;
 		document_content?: string;

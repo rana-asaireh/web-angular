@@ -65,15 +65,17 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	}
 
 	getAvailableInputsList(removeAlreadySelectedFields = false): void {
-		this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }).subscribe((data: JobSeekerDynamicField) => {
-			this.availableInputsList = data?.docs;
-			if (removeAlreadySelectedFields) {
-				// remove field from fields list if already selected
-				this.compositeFieldsChildren.children?.forEach((field: DynamicInput) => {
-					this.removeItemFromAvailableInputsList(field.key as string);
-				});
-			}
-		});
+		this.fieldsBuilderService
+			.getAvailableInputsList({ limit: 500, with_upload: false })
+			.subscribe((data: JobSeekerDynamicField) => {
+				this.availableInputsList = data?.docs;
+				if (removeAlreadySelectedFields) {
+					// remove field from fields list if already selected
+					this.compositeFieldsChildren.children?.forEach((field: DynamicInput) => {
+						this.removeItemFromAvailableInputsList(field.key as string);
+					});
+				}
+			});
 	}
 
 	initFlatField(isFlatField: boolean = false): void {

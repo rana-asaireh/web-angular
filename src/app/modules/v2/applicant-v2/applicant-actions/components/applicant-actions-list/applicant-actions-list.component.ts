@@ -44,6 +44,7 @@ import { InterviewService } from '../../../../../admin/talent-acquisition/servic
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -94,6 +95,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
+	@Input() checklistValues: ChecklistResponse[] = [];
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: ApplicantAction[] = [];
 	activeModalAction = '';
@@ -987,6 +989,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
 					applicationData: this.applicantData,
 					jobDetails: this.jobDetails,
+					checklistValues: this.checklistValues,
 				}),
 
 			[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS]: () =>

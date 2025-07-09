@@ -603,6 +603,7 @@ export const apiPaths = {
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,
+			defineIncharge: `${environment.apiPath}/job-applications/{id}/define-incharge`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
@@ -811,6 +812,12 @@ export const apiPaths = {
 		requisitions: {
 			get: `${environment.apiPath}/requisitions/{type}`,
 			update: `${environment.apiPath}/requisitions/{type}`,
+		},
+		bannedCandidates: {
+			list: `${environment.apiPath}/banned-candidates`,
+			create: `${environment.apiPath}/banned-candidates`,
+			update: `${environment.apiPath}/banned-candidates/{id}`,
+			delete: `${environment.apiPath}/banned-candidates/{id}`,
 		},
 	},
 	jobSeeker: {
