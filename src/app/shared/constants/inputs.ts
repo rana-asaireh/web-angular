@@ -251,7 +251,7 @@ export const ALL_EXTENSIONS = [
 ];
 export const EXTENSIONS_MAP = {
 	'video/*': VIDEO_EXTENSIONS,
-	'image/*': IMAGE_EXTENSIONS,
+	'image/*': IMAGE_EXTENSIONS.filter(ext => ext !== 'ico'),
 	'.pdf': PDF_EXTENSIONS,
 	'.doc': ['doc'],
 	'.docx': ['docx'],
