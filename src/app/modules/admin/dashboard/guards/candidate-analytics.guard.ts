@@ -11,8 +11,7 @@ export class CandidateAnalyticsDashboardGuard implements CanActivate {
 
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return (
-			// TODO: add Candidate Analytics Permissions
-			this.currentUserService.haveDashboardRequisitionPermissions() ||
+			this.currentUserService.haveDashboardCandidateAnalyticsPermissions() ||
 			this.router.parseUrl(this.currentUserService.getUserDefaultPage())
 		);
 	}
