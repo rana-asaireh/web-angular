@@ -153,7 +153,7 @@ export class FilesService {
 		fileName?: string;
 		token?: string;
 	}): void {
-		params.token = token || this.currentUserService?.getUserData()?.token;
+		token ? (params.public_action_id = token) : (params.token = this.currentUserService?.getUserData()?.token);
 		const queryParams = new URLSearchParams(params).toString();
 		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
 		downloadFile(pathWithParams, fileName);
