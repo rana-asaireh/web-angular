@@ -307,6 +307,7 @@
         "avg_expected_salary": "Avg Expected Salary",
         "experience_level": "Experience Level",
         "count": "Count",
+        "job_applications_registration_sources": "Job Applications Registration Sources",
         "from_median": "From Median",
         "jobseekers_current_salary_analysis": "Jobseekers Current Salary Analysis",
         "recent_registrations": "Recent Registrations",
