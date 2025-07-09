@@ -3103,8 +3103,9 @@ export class SettingsFormComponent implements OnInit {
 		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
 	}
 	jobseekerViewUpdated(): void {
-		if (!this.formGroup.get('jobseeker_view_enabled')?.value) {
-			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
+		const control = this.formGroup.get('jobseeker_view_enabled');
+		if (!control?.value) {
+			control?.patchValue(false);
 		}
 	}
 }
