@@ -583,9 +583,6 @@ export class CurrentUserService {
 				seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_EXPORT_TO_EXCEL) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS]:
-				this.hasPermission(ADMIN_ROLES.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS) ||
-				seeAllDashboardSectionsPermission,
 		};
 	}
 
