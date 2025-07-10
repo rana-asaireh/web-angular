@@ -635,17 +635,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 			benefits.forEach((benefit: CalculatedBenefit, index: number) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
-				ss<td ${this.cellBorder} class="default"> ${+benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
-				</td>ss
+				<td ${this.cellBorder} class="default"> ${+benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
+				</td>
 
 				${
 					defaultBenefits
-						? `ss<td ${this.cellBorder} class="multiple-currencies"> ${
+						? `<td ${this.cellBorder} class="multiple-currencies"> ${
 								defaultBenefits[index].value
 									? this.formatBenefitNumber(defaultBenefits[index].value, false, '', true)
 									: ''
 						  }
-				</td>ss`
+				</td>`
 						: ''
 				}
 
