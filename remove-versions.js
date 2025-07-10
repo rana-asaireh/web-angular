@@ -1,0 +1,49 @@
+const fs = require('fs');
+const path = require('path');
+
+const buildDir = path.join(__dirname, 'dist/hyrdd/browser');
+const versionRegex = /version:"\d+\.\d+(\.\d+)?([-.a-zA-Z0-9_]+)?"/g;
+const replacementString = 'version:""';
+
+function processFiles(directory) {
+	fs.readdir(directory, { withFileTypes: true }, (err, files) => {
+		if (err) {
+			// If the dist directory doesn't exist, we can just log it and exit gracefully.
+			if (err.code === 'ENOENT') {
+				console.log('Build directory not found. Skipping version removal.');
+				return;
+			}
+			console.error('Error reading directory:', err);
+			return;
+		}
+
+		files.forEach(file => {
+			const fullPath = path.join(directory, file.name);
+			if (file.isDirectory()) {
+				processFiles(fullPath);
+			} else if (path.extname(file.name) === '.js') {
+				fs.readFile(fullPath, 'utf8', (err, data) => {
+					if (err) {
+						console.error(`Error reading file ${fullPath}:`, err);
+						return;
+					}
+
+					const modifiedData = data.replace(versionRegex, replacementString);
+
+					if (modifiedData !== data) {
+						fs.writeFile(fullPath, modifiedData, 'utf8', err => {
+							if (err) {
+								console.error(`Error writing file ${fullPath}:`, err);
+							} else {
+								console.log(`Processed and removed version numbers from ${fullPath}`);
+							}
+						});
+					}
+				});
+			}
+		});
+	});
+}
+
+console.log('Starting version removal process...');
+processFiles(buildDir);
