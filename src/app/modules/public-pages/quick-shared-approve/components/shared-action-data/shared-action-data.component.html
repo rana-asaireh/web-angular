@@ -36,7 +36,6 @@
 				[showJustLastOrgUnit]="showJustLastOrgUnit"
 				[showViewUploadedDocuments]="!!documents?.length"
 				[interviews]="interviews"
-				[actionToken]="actionToken"
 				[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
 			></hyr-shared-approve-offer-info>
 			<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
@@ -65,7 +64,6 @@
 		[jobApplication]="jobItem"
 		[currentLang]="language"
 		[websiteSettings]="websiteSettings"
-		[actionToken]="actionToken"
 	></hyr-shared-approve-profile-info>
 </div>
 <div class="px-0" *ngIf="actionType === pageActions.ON_SITE_SIGNATURE">

@@ -25,7 +25,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() showJustLastOrgUnit = true;
 	@Input() showViewUploadedDocuments = false;
 	@Input() interviews?: InterviewGETModel[];
-	@Input() actionToken = '';
 
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
@@ -77,7 +76,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 			this.filesService.downloadFile({
 				fileKey: encodeURIComponent(fileName),
 				fileName,
-				token: this.actionToken,
 			});
 		}
 	}
