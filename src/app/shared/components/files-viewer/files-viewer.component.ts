@@ -14,6 +14,8 @@ import { downloadFileUsingBlob, isPdf } from '@shared/utilities/download-file';
 export class FilesViewerComponent implements OnInit {
 	fileUrl = '';
 	fileKey = '';
+	blobFile: Blob | undefined;
+	canShowDownloadButton = false;
 	documentLoaded = false;
 	type: documentType = undefined;
 	viewer: viewerType = 'office';
@@ -28,6 +30,7 @@ export class FilesViewerComponent implements OnInit {
 		this.fileKey = this.route.snapshot.queryParams?.fileKey || '';
 		this.type = isPdf(this.fileKey) ? 'PDF' : 'other';
 		this.generateFileUrl();
+		this.checkIfDownloadable();
 	}
 
 	generateFileUrl() {
@@ -35,10 +38,15 @@ export class FilesViewerComponent implements OnInit {
 		this.fileUrl = `${apiPaths.files.getFile.replace('{file_key}', this.fileKey)}&token=${currentUserToken}`;
 	}
 
-	downloadFile(): void {
-		this.filesService.getFile(this.fileKey).subscribe(res => {
-			downloadFileUsingBlob(this.fileKey, res);
+	checkIfDownloadable(): void {
+		this.filesService.getFile(this.fileKey, true).subscribe(res => {
+			this.canShowDownloadButton = !!res;
+			this.blobFile = res;
 		});
+	}
+
+	downloadFile(): void {
+		downloadFileUsingBlob(this.fileKey, this.blobFile);
 	}
 
 	onDocumentLoaded(): void {

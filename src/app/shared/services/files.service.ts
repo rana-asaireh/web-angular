@@ -29,10 +29,11 @@ export class FilesService {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	getFile(fileKey: string): Observable<any> {
+	getFile(fileKey: string, supressError = false): Observable<any> {
 		const url = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		return this.http
 			.get(url, {
+				params: { [SUPPRESS_ERRORS_FLAG]: supressError },
 				responseType: 'blob',
 			})
 			.pipe(map((result: any) => result));
