@@ -534,7 +534,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	downloadFile(key: string): void {
-		this.filesService.downloadFile({ fileKey: key, fileName: key });
+		this.filesService.downloadFile({ fileKey: encodeURIComponent(key), fileName: key });
 	}
 
 	getJobDetails(id: null | string): any {
