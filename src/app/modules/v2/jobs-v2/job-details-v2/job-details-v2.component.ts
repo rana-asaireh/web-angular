@@ -20,6 +20,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-questionnaire-modal/job-questionnaire-modal.component';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
+import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -37,7 +38,6 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
-import { FilesService } from '@shared/services/files.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -63,7 +63,6 @@ export class JobDetailsV2Component implements OnInit {
 		private fieldTranslationPipe: getFieldTranslationPipe,
 		private dynamicPageService: DynamicPageService,
 		private profileService: ProfileService,
-		private filesService: FilesService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -534,7 +533,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	downloadFile(key: string): void {
-		this.filesService.downloadFile({ fileKey: encodeURIComponent(key), fileName: key });
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(key)), key);
 	}
 
 	getJobDetails(id: null | string): any {
