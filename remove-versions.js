@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const buildDir = path.join(__dirname, 'dist/hyrdd/browser');
+const buildDir = path.join(__dirname, 'app/dist/hyrdd/browser');
 const versionRegex = /version:"\d+\.\d+(\.\d+)?([-.a-zA-Z0-9_]+)?"/g;
 const replacementString = 'version:""';
 
