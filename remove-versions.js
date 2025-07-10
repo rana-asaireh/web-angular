@@ -38,8 +38,6 @@ function processFiles(directory) {
 								console.log(`Processed and removed version numbers from ${fullPath}`);
 							}
 						});
-					} else {
-						// console.log(`No version numbers found in ${fullPath}`);
 					}
 				});
 			}
