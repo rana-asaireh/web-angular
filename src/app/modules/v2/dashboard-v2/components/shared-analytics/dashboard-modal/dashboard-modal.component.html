@@ -1,8 +1,8 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="(modal.close)">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap justify-content-between">
+		<div class="d-flex flex-wrap justify-content-between row-gap-1">
 			<div
-				class="d-flex flex-wrap px-0 align-items-center flex-grow-1 mx-n1"
+				class="d-flex flex-wrap align-items-center row-gap-1 flex-grow-1 px-0 mx-n1"
 				[ngClass]="inputsFilterSchema.length ? 'col-lg-10' : 'col-lg-7'"
 			>
 				<div *ngIf="isShowSearchInput" class="col-auto flex-grow-1 px-1">
@@ -43,7 +43,7 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="d-flex my-2">
+			<div class="d-flex">
 				<hyr-dynamic-input-painter
 					*ngIf="isWithSortingInput"
 					[formGroup]="formGroup"
