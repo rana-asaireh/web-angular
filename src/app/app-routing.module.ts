@@ -31,6 +31,7 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
+import { BanningListGuard } from './app-guards/banning-list-candidates-guard/banning-list-candidates-guard.guard';
 
 const routes: Routes = [
 	{
@@ -266,6 +267,7 @@ const routes: Routes = [
 					import('./modules/admin/banned-candidates/banned-candidates.module').then(
 						m => m.BannedCandidatesModule,
 					),
+				canActivate: [BanningListGuard],
 			},
 			{
 				path: 'multi-employer',
