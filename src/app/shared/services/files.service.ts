@@ -142,18 +142,11 @@ export class FilesService {
 		viewFile({ fileKey, route: this.activatedRoute, router: this.router, token });
 	}
 
-	downloadFile({
-		fileKey,
-		params = {},
-		fileName,
-		token,
-	}: {
-		fileKey: string;
-		params?: Params;
-		fileName?: string;
-		token?: string;
-	}): void {
-		token ? (params.public_action_id = token) : (params.token = this.currentUserService?.getUserData()?.token);
+	downloadFile({ fileKey, params = {}, fileName }: { fileKey: string; params?: Params; fileName?: string }): void {
+		const publicActionToken = this.activatedRoute?.snapshot?.queryParams?.action;
+		publicActionToken
+			? (params.public_action_id = this.activatedRoute?.snapshot?.queryParams?.action)
+			: (params.token = this.currentUserService?.getUserData()?.token);
 		const queryParams = new URLSearchParams(params).toString();
 		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
 		downloadFile(pathWithParams, fileName);

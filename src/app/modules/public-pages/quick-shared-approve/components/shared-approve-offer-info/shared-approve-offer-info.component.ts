@@ -77,7 +77,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 			this.filesService.downloadFile({
 				fileKey: encodeURIComponent(fileName),
 				fileName,
-				token: this.actionToken,
 			});
 		}
 	}
