@@ -589,6 +589,26 @@ export default function (number: number, language: NUMBER_TO_WORD_LOCALE_CODE): 
 	}
 }
 
-export const getNumberFormat = (language: string): string => {
-	return language === LANGUAGE.AR ? NUMBER_TO_WORD_LOCALE_CODE.AR : NUMBER_TO_WORD_LOCALE_CODE.EN;
+export const getNumberFormatLocale = ({ targetLanguage }: { targetLanguage: string }): string => {
+	const { EN, AR } = NUMBER_TO_WORD_LOCALE_CODE;
+	return targetLanguage === LANGUAGE.AR ? AR : EN;
+};
+
+export const formatNumberForCurrentLanguage = ({
+	value,
+	numberOfDecimalDigits,
+	targetLanguage,
+}: {
+	value: number | undefined;
+	numberOfDecimalDigits: number;
+	targetLanguage: string;
+}): string => {
+	if (value === undefined) {
+		return '';
+	}
+	const currentNumberFormat = getNumberFormatLocale({ targetLanguage });
+	return parseFloat(String(value)).toLocaleString(currentNumberFormat, {
+		maximumFractionDigits: numberOfDecimalDigits,
+		minimumFractionDigits: numberOfDecimalDigits,
+	});
 };

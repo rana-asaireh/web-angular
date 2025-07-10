@@ -42,7 +42,7 @@ import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-setting
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
-import convertNumberToWords, { getNumberFormat } from '@shared/utilities/convertNumberToWords';
+import convertNumberToWords, { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -240,6 +240,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	currnetLanguagr = '';
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -253,6 +254,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
+		this.currnetLanguagr = this.currentUserService.getCurrentLanguage();
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();
 		}
@@ -633,17 +635,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 			benefits.forEach((benefit: CalculatedBenefit, index: number) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
-				<td ${this.cellBorder} class="default"> ${+benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
-				</td>
+				ss<td ${this.cellBorder} class="default"> ${+benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
+				</td>ss
 
 				${
 					defaultBenefits
-						? `<td ${this.cellBorder} class="multiple-currencies"> ${
+						? `ss<td ${this.cellBorder} class="multiple-currencies"> ${
 								defaultBenefits[index].value
 									? this.formatBenefitNumber(defaultBenefits[index].value, false, '', true)
 									: ''
 						  }
-				</td>`
+				</td>ss`
 						: ''
 				}
 
@@ -889,8 +891,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		if (!isNumberToWords) {
-			const formattedValue = this.formatNumberForCurrentLanguage(value, this.numberOfDecimalDigits);
-
+			const formattedValue = formatNumberForCurrentLanguage({
+				value,
+				numberOfDecimalDigits: this.numberOfDecimalDigits,
+				targetLanguage: this.currnetLanguagr,
+			});
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
 					? this.defaultCurrency?.translations?.AR?.name
@@ -930,14 +935,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				this.translateService.instant('settings.offer_settings.only_ar')
 			);
 		}
-	}
-
-	formatNumberForCurrentLanguage(value: number | undefined, numberOfDecimalDigits: number): string {
-		const currentNumberFormat = getNumberFormat(this.currentUserService.getCurrentLanguage());
-		return parseFloat(String(value)).toLocaleString(currentNumberFormat, {
-			maximumFractionDigits: numberOfDecimalDigits,
-			minimumFractionDigits: numberOfDecimalDigits,
-		});
 	}
 
 	// format benefit table based on benefit variable
