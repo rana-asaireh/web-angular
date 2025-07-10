@@ -30,7 +30,6 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() documents?: ApplicantDocument[];
 	@Input() adminAccessRequest?: AdminAccessRequestItem;
 	@Input() offerStage?: Stage;
-	@Input() actionToken = '';
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
 		APPROVER_OFFER_ACTION: string;

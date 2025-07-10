@@ -13,7 +13,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 export class SharedApproveProfileInfoComponent implements OnChanges {
 	@Input() jobApplication!: Applicant;
 	@Input() currentLang!: string;
-	@Input() actionToken = '';
 	@Input() websiteSettings!: WebsiteSettings;
 
 	constructor(

@@ -25,7 +25,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() showJustLastOrgUnit = true;
 	@Input() showViewUploadedDocuments = false;
 	@Input() interviews?: InterviewGETModel[];
-	@Input() actionToken = '';
 
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
