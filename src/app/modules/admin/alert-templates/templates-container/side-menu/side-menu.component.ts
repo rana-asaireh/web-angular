@@ -38,6 +38,7 @@ export class SideMenuComponent implements OnInit {
 			content: '',
 			name: '',
 			subject: '',
+			dateTime: '',
 			email_variables: [
 				'user_name',
 				'company_name',
@@ -60,10 +61,12 @@ export class SideMenuComponent implements OnInit {
 				'check_list_link',
 				'item_list',
 				'organization_name',
+				'candidate_joining_date',
 			],
 			email_enabled: true,
 			notification_enabled: false,
 			pre_defined: false,
+			enable_send_email: false,
 		});
 	}
 }

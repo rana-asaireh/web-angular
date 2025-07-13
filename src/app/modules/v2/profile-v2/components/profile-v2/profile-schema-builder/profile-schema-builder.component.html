@@ -12,8 +12,40 @@
 		<div class="mb-4 text-left">
 			<div class="d-flex flex-wrap row-gap-2 mx-n2 flex-grow-all-children">
 				<ng-container *ngFor="let field of schema?.fields">
-					<div class="col-12 col-lg-6 col-xl-4 px-2" *ngIf="!checkIfHiddenField(field.key)">
-						<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+					<div
+						class="col-12 col-lg-6 col-xl-4 px-2"
+						*ngIf="
+							schema.section === CUSTOM_FIELDS
+								? shouldShowCustomFiledSection({ field }) &&
+								  !checkIfHiddenField(field.key)
+								: !checkIfHiddenField(field.key)
+						"
+					>
+						<hyr-primary-card-wrapper
+							[showHeader]="schema.section === CUSTOM_FIELDS && !!field.children?.length"
+							[withPadding]="false"
+							[withH100]="true"
+						>
+							<ng-template #headerTemplate>
+								<div class="d-flex justify-content-between align-items-center w-100">
+									<h6 class="m-0 text-capitalize">
+										{{ 'fields_list.' + field.label | translate }}
+									</h6>
+									<hyr-button
+										*ngIf="
+											canEdit &&
+											(!Array?.isArray(findFieldValue(field.key, schema?.section)) ||
+												!schema.fullWidth) &&
+											((schema.editModalButtonType === 'perCard' &&
+												field?.formatterKey !== COMPOSITE) ||
+												field?.formatterKey === COMPOSITE)
+										"
+										icon="ri-pencil-fill"
+										type="btn-outline-dark"
+										(clicked)="openModalClicked({schema,field,index})"
+									></hyr-button>
+								</div>
+							</ng-template>
 							<ng-template #itemTemplate>
 								<ng-container
 									*ngTemplateOutlet="
@@ -30,13 +62,21 @@
 												*ngFor="let childFieldValue of fieldValue; let childIndex = index"
 											>
 												<div
-													class="text-wrap mb-2"
+													[ngClass]="{
+														'text-wrap mb-2':
+															schema.section !== CUSTOM_FIELDS ||
+															shouldShowCustomFiledSection({ field: compositeFieldChild })
+													}"
 													*ngFor="
 														let compositeFieldChild of field?.children;
 														let index = index
 													"
 												>
 													<hyr-profile-schema-builder-singular
+														*ngIf="
+															schema.section !== CUSTOM_FIELDS ||
+															shouldShowCustomFiledSection({ field: compositeFieldChild })
+														"
 														[schema]="schema"
 														[schemaUtils]="schemaUtils"
 														[isComposite]="true"
@@ -45,8 +85,6 @@
 														[fieldValue]=" fieldValue?.compositeFieldChild?.key || fieldValue?.[childIndex]?.[compositeFieldChild.key] || fieldValue"
 														(actionButtonClicked)="actionButtonClicked($event)"
 														[canEdit]="canEdit"
-														[compositeField]="field"
-														[compositeIndex]="index === 0 && childIndex === 0 ? index : -1"
 														[INPUT_BUILDER_TYPES]="INPUT_BUILDER_TYPES"
 														(openModalButtonClicked)="openModal($event.schema, index)"
 													>

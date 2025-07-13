@@ -4,8 +4,7 @@ import { AuditLogChangesModalComponent } from '../../audit-log-changes-modal/aud
 import { AuditLogService } from '../../services/audit-log.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AUDIT_ACTION_TYPE } from '@shared/constants/audit';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-audit-log-table',
@@ -14,13 +13,18 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class AuditLogTableComponent {
 	@Input() data: AuditLog[] = [];
+	@Input() columns!: { title: string; value: (auditLog: AuditLog) => string }[];
 	isLoading = false;
 
-	constructor(private auditLogService: AuditLogService, private modalService: NgbModal) {}
+	constructor(
+		private auditLogService: AuditLogService,
+		private modalService: NgbModal,
+		private filesService: FilesService,
+	) {}
 
 	viewChanges(auditLog: AuditLog): void {
 		if (auditLog.operation === AUDIT_ACTION_TYPE.EXPORT) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', auditLog.report_file || ''));
+			this.filesService.downloadFile({ fileKey: auditLog.report_file || '' });
 			return;
 		}
 		this.isLoading = true;

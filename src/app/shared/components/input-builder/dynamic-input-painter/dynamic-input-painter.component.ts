@@ -363,7 +363,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.DATE:
 				this.inputSchema = new Datepicker({
 					key: this.inputData.key || this.inputData.label,
-					value: this.generateDateValue(this.inputData.answer),
+					value: this.inputData.config?.multiple
+						? ((this.inputData.answer as unknown) as string)
+						: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
 					placeholder: this.inputData.placeholder
 						? this.inputData.placeholder
@@ -530,6 +532,15 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
+		const item = inputData.options?.find((option: Option) => {
+			return option.option === $event.id;
+		});
+		if (item?.with_comment) {
+			this.addCommentControl();
+		} else {
+			this.formGroup.removeControl(this.inputData?.label + '_comment');
+		}
+		this.isCommentBoxShown = item?.with_comment || false;
 		this.dropDownChanged.emit({ event: $event, input: inputData });
 	}
 
@@ -538,6 +549,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	dropDownItemCleared($event: any, inputData: DynamicInput): void {
+		const labelInput = this.inputData?.label;
+		const commentControlName = labelInput ? `${labelInput}_comment` : null;
+		if (commentControlName && this.formGroup.controls[commentControlName]) {
+			this.formGroup.removeControl(commentControlName);
+			this.isCommentBoxShown = false;
+		}
 		this.dropDownCleared.emit({ event: $event, input: inputData });
 	}
 

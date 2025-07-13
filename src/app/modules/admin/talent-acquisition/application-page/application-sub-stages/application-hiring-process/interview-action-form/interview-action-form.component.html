@@ -1,4 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.dismiss(false)" (submitClicked)="submit()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(closeButtonClicked)="modal.dismiss(false)"
+	(submitClicked)="submit()"
+	[isLoading]="isLoading"
+>
 	<ng-template #itemTemplate>
 		<div
 			*ngIf="
@@ -39,7 +44,8 @@
 						></hyr-button>
 						<hyr-button
 							*ngIf="
-								websiteSettings?.job_seeker_can_reschedule_interview &&
+								(websiteSettings?.job_seeker_can_reschedule_interview ||
+									websiteSettings?.enable_candidate_suggested_interview_dates) &&
 								activeInterview?.reschedule_suggestions &&
 								activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
 							"
@@ -160,7 +166,15 @@
 					*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 				>
 					<div class="d-flex flex-column w-50 bg-gray-600 p-2 rounded-lg col-12 col-lg-6 px-0">
-						<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
+						<div class="d-flex justify-content-between flex-wrap gap-2">
+							<label class="text-black font-weight-bold">{{ interviewersLabels[i] }}</label>
+							<hyr-button
+								*ngIf="selectedInterviewersObject?.[i]?.interviewer_group || selectedInterviewersObject?.[i]?.admins "
+								label="talent_acquisition.interviewers"
+								class="mb-2"
+								(clicked)="openInterviewersGroupModal({ index: i })"
+							></hyr-button>
+						</div>
 						<hyr-dynamic-input-painter
 							[inputData]="interviewListenersFormInputs[i]"
 							[formGroup]="evaluationFromGroup"
@@ -357,7 +371,8 @@
 					</div>
 					<div
 						*ngIf="
-							websiteSettings?.job_seeker_can_reschedule_interview &&
+							(websiteSettings?.job_seeker_can_reschedule_interview ||
+								websiteSettings?.enable_candidate_suggested_interview_dates) &&
 							candidateSuggestedDates?.dates?.length
 						"
 					>

@@ -23,6 +23,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		submitLabel: 'others.update',
 		closeLabel: 'others.cancel',
 		size: 'sm',
+		scrollable: false,
 	};
 	formArray = new FormArray([new FormGroup({})]);
 	keyReference = 0;

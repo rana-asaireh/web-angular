@@ -67,9 +67,11 @@ export class FoldersComponent implements OnInit {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
 				term: queryParams?.term || '',
 			};
-			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.getFolders();
+
+			// Get page directly from URL parameters
+			const page = +(params.get('page') || '1');
+			this.getFolders(page);
 		});
 		this.initRoles();
 	}
@@ -80,19 +82,13 @@ export class FoldersComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_DELETE);
 	}
 
-	getFolders(): void {
+	getFolders(page: number): void {
 		this.talentAcquisitionService
-			.getFolders(
-				{ page: this.paginationService.pagination.page, limit: this.paginationService.pagination.pageSize },
-				this.searchQuery,
-			)
+			.getFolders({ page, limit: this.paginationService.pagination.pageSize }, this.searchQuery)
 			.subscribe(data => {
 				this.folderList = data;
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page,
-					data.totalDocs,
-					data.limit,
-				);
+				// Update pagination service AFTER API response
+				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 			});
 	}
 
@@ -122,7 +118,7 @@ export class FoldersComponent implements OnInit {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.getFolders();
+					this.getFolders(this.paginationService.pagination.page);
 				});
 			})
 			.catch(() => {});
@@ -134,7 +130,7 @@ export class FoldersComponent implements OnInit {
 			modalReference.result.then(
 				result => {
 					this.talentAcquisitionService.createFolder(result).subscribe(() => {
-						this.getFolders();
+						this.getFolders(this.paginationService.pagination.page);
 						this.toastService.show(
 							this.translateService.instant('talent_acquisition.folder_added_successfully'),
 							{
@@ -156,7 +152,7 @@ export class FoldersComponent implements OnInit {
 								classname: 'bg-success text-light',
 							},
 						);
-						this.getFolders();
+						this.getFolders(this.paginationService.pagination.page);
 					});
 				},
 				() => {},

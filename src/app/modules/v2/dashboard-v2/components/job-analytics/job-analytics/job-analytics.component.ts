@@ -29,11 +29,15 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { OrgStructure } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { UsersList } from '@shared/models/user.model';
+import { User, UsersList } from '@shared/models/user.model';
 import { Subject, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { FilterPayload, LastStageJobsResponse, JobSourcingItem } from '@shared/models/dashboard-data.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { MultiEmployerService } from 'src/app/modules/v2/multi-Employer/service/multi-employer.service';
+import { SectionsParamsJobAnalytics } from '@shared/models/job-analytics-models'; // Import MultiEmployerService
+
 @Component({
 	selector: 'hyr-job-analytics',
 	templateUrl: './job-analytics.component.html',
@@ -245,6 +249,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			classes: 'h-md',
 		},
 	};
+	hiringStatusEmployer: DynamicInput = {
+		key: 'hiring_status_employer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+			isSearchable: true,
+		},
+	};
+	lastStageStatusEmployer: DynamicInput = {
+		key: 'last_stage_status_employer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+			isSearchable: true,
+		},
+	};
 	lastStageStatusTemplate: DynamicInput = {
 		key: 'last_stage_status_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -267,7 +291,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	OrgStructuresList: OrgStructure[] = [];
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	lastActivitiesPage = 1;
-	sectionsParams = {
+	sectionsParams: SectionsParamsJobAnalytics = {
 		jobsVsApplicationsParams: {},
 		jobsByCountriesAndCities: {},
 		vacancyAnalysisParams: {},
@@ -275,6 +299,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		funnelAnalytics: {},
 		recruitmentConversions: {},
 		lastStageStatusParams: {},
+		hiringStatusEmployerParams: {},
+		lastStageStatusEmployerParams: {},
 	};
 	isFilterLoaded = false;
 	allDataSubscription: Subscription | undefined;
@@ -295,6 +321,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		show_gulf_icon: false,
 	};
 	hasJobSourcingData = false;
+	isSiteMangerSystem = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -308,6 +335,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		private orgStructureService: OrgStructureService,
 		private usersService: UsersService,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
+		private multiEmployerService: MultiEmployerService,
 	) {}
 
 	ngOnInit(): void {
@@ -321,6 +350,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 	initData(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isSiteMangerSystem = this.currentUserService.isSiteMangerSystem();
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]) {
@@ -369,6 +399,12 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					});
 					this[stageTemplateInput] = { ...this[stageTemplateInput] };
 				});
+
+				this.assignDropdownOptions({
+					inputKey: 'lastStageStatusEmployer',
+					dataKey: 'last_stage_status_employer',
+				});
+				this.assignDropdownOptions({ inputKey: 'hiringStatusEmployer', dataKey: 'hiring_status_employer' });
 
 				this.jobDetails = [
 					{
@@ -425,6 +461,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						icon: 'ri-briefcase-fill',
 						status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
 					},
+					...(this.websiteSettings?.show_referred_candidates_from_candidate_side
+						? [
+								{
+									description: 'dashboard.total_no_of_referred_candidates',
+									total: this.allData?.total_number_of_referred_candidates,
+									icon: 'ri-list-check-3',
+									status: DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES,
+								},
+						  ]
+						: []),
 				];
 
 				this.applicationsStats = [
@@ -452,7 +498,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 		this.socialMediaSettings = this.websiteSettings?.social_media;
 	}
-
+	assignDropdownOptions({ inputKey, dataKey }: { inputKey: string; dataKey: string }): void {
+		const options = this.mapEmployerOptions({ data: this.allData?.[dataKey] });
+		this[inputKey] = {
+			...this[inputKey],
+			options,
+		};
+	}
+	mapEmployerOptions({ data }: { data: ElasticResponse }): Option[] {
+		const formattedData = this.filtersV2Service.formatElasticHits(data?.hits);
+		return (
+			formattedData?.docs?.map(({ _id, employer_info }: User) => {
+				const companyName = employer_info?.employer_company?.name ?? '';
+				return {
+					_id,
+					option: companyName,
+					label: companyName,
+				};
+			}) ?? []
+		);
+	}
 	generateLastStageStatusSummary(): void {
 		this.lastStageStatusSummary = (this.allData?.last_stage_status?.stages?.last_stage_counts?.buckets || []).map(
 			({ value, order, key }: AggregationBucket & { order: number; key: string }) => {
@@ -590,6 +655,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	openDashboardModal(status: string): void {
+		if (status === DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES) {
+			this.openReferredCandidatesModal();
+			return;
+		}
+
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
 			this.modal = this.dashboardV2Service.openJobApplicationsModal('dashboard.' + status + '_applications');
 			this.initApplications();
@@ -691,7 +761,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	openOffersDetailsModal({ isRejectedOfferType = true }: { isRejectedOfferType?: boolean }): void {
-		isRejectedOfferType;
 		this.modal = this.dashboardV2Service.openOffersModal({ isRejectedOfferType });
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.isShowSearchInput = false;
@@ -725,7 +794,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
 			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
 		};
-		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType || true);
+		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType ?? true);
 	}
 
 	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
@@ -902,6 +971,16 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 	}
 
+	fetchStatusEmployers(event: { data: { term: string } }, statusEmployerInput: DynamicInput): void {
+		const searchTerm = event?.data?.term || '';
+		this.multiEmployerService.getEmployersList({ term: searchTerm }).subscribe(data => {
+			statusEmployerInput = {
+				...statusEmployerInput,
+				options: this.mapEmployerOptions({ data }),
+			};
+		});
+	}
+
 	getJobstitlesList(event?: { data: { term: string } }): void {
 		this.dashboardV2Service
 			.getJobstitles({
@@ -959,6 +1038,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			custom_from,
 			custom_to,
 			hiring_status_stage_template,
+			hiring_status_employer,
+			last_stage_status_employer,
 			funnel_analytics_stage_template,
 			last_stage_status_template,
 		} = this.formGroup.getRawValue();
@@ -991,6 +1072,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			currentHiringStatusParams: {
 				...(hiring_status_stage_template && { hiring_status_stage_template }),
 			},
+			...(this.isSiteMangerSystem && {
+				hiringStatusEmployerParams: {
+					...(hiring_status_employer && { hiring_status_employer }),
+				},
+				lastStageStatusEmployerParams: {
+					...(last_stage_status_employer && { last_stage_status_employer }),
+				},
+			}),
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
 			},
@@ -1110,6 +1199,59 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.socialMediaSettings,
 		);
 		this.hasJobSourcingData = !this.jobSourcingDetails.length;
+	}
+
+	openReferredCandidatesModal(): void {
+		this.modal = this.dashboardV2Service.openReferredCandidatesModal();
+		this.modal.componentInstance.loading = true;
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportReferredCandidatesToExcel;
+		this.modal.componentInstance.toastMessage = 'dashboard.export_referred_candidates_to_excel';
+		this.modal.componentInstance.paramInput = { searchInput: 'term' };
+		this.modal.componentInstance.searchKey = 'term';
+		this.modal.componentInstance.pagination = this.pagination;
+
+		this.loadReferredCandidates({ page: 1 });
+
+		this.modal.componentInstance.pageChanged.subscribe(({ page = 1, term = '' }: FilterPayload) => {
+			this.loadReferredCandidates({ page, term });
+		});
+
+		this.modal.componentInstance.searchButtonClicked.subscribe(({ term }: FilterPayload) => {
+			this.loadReferredCandidates({ page: 1, term });
+		});
+	}
+
+	loadReferredCandidates({
+		page = 1,
+		term = '',
+	}: {
+		page?: number;
+		term?: string;
+	} = {}): void {
+		if (!this.modal) {
+			return;
+		}
+
+		this.modal.componentInstance.loading = true;
+
+		this.dashboardV2Service
+			.getReferredCandidates({
+				params: {
+					...objectWithoutNullableDataV2({ page, term }),
+					...this.route.snapshot.queryParams,
+				},
+			})
+			.subscribe((data: ElasticResponse) => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
+					this.pagination.page = page;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
+					this.modal.componentInstance.pagination = this.pagination;
+					this.modal.componentInstance.loading = false;
+				}
+			});
 	}
 
 	ngOnDestroy() {

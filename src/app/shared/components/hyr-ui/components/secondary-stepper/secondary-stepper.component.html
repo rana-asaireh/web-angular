@@ -19,26 +19,28 @@
 			>
 				{{ title | translate }}
 			</span>
-			<span
-				class="text-left pl-0 text-truncate-lg-one-line word-break-all"
-				[ngbTooltip]="step.levelName | viewToolTip"
-				placement="bottom"
-				[ngClass]="[
-					title
-						? 'fs-14 font-weight-bold ' + (currentLanguage === LANGUAGE.AR ? 'pl-2' : 'pr-2 ltr')
-						: 'fs-12 text-left text-color'
-				]"
-			>
-				{{ step.levelName }}
-			</span>
-			<span
-				class="fs-14 font-weight-bold text-truncate-one-line text-left"
-				[title]="step.unitName"
-				*ngIf="step?.unitName"
-			>
-				{{ step.unitName }}
-			</span>
+
+			<ng-container *ngTemplateOutlet="orgStructureDetails; context: { name: step.levelName, title: title }">
+			</ng-container>
+
+			<ng-container *ngIf="step?.unitName">
+				<ng-container
+					*ngTemplateOutlet="orgStructureDetails; context: { name: step.unitName, title: step?.unitName }"
+				>
+				</ng-container>
+			</ng-container>
 		</div>
 		<span class="triangle position-absolute"></span>
 	</div>
 </div>
+
+<ng-template #orgStructureDetails let-name="name" let-title="title">
+	<span
+		class="text-left text-truncate-lg-one-line word-break-all"
+		[ngbTooltip]="name | viewToolTip"
+		placement="bottom"
+		[ngClass]="[title ? 'fs-14 font-weight-bold pr-2 ' : 'fs-12 text-left text-color']"
+	>
+		{{ name }}
+	</span>
+</ng-template>

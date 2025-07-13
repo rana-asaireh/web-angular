@@ -27,6 +27,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from '../../../evaluation-form.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -80,6 +81,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		private toastService: ToastService,
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -87,12 +89,20 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	loadData(): void {
-		const settings = this.websiteSettingsService.getWebsiteSettings();
-		this.scoreFullMark = settings.evaluation_form_score;
-		this.evaluationFormScore = settings.enable_line_score_evaluation_form
+		const {
+			evaluation_form_score,
+			enable_line_score_evaluation_form,
+			company_name,
+			hide_evaluation_question_weight,
+			evaluation_form_general_comments_required,
+		} = this.websiteSettingsService.getWebsiteSettings();
+		this.scoreFullMark = evaluation_form_score;
+		this.evaluationFormScore = enable_line_score_evaluation_form
 			? this.scoreFullMark
 			: DEFAULT_EVALUATION_FORM_SCORE;
-		this.genarateContent({ company_name: settings?.company_name });
+		if (this.content) {
+			this.genarateContent({ company_name });
+		}
 		if (this.layoutVariables) {
 			Object.keys(this.layoutVariables).forEach(field => {
 				this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
@@ -100,7 +110,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		}
 		this.hideQuestionWeight =
 			!this.isApproverView &&
-			settings.hide_evaluation_question_weight &&
+			hide_evaluation_question_weight &&
 			!!this.interviewers.find(
 				interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
 			);
@@ -122,7 +132,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				evaluationFormScore: this.evaluationFormScore,
 				showComment: this.showComment,
 				hideQuestionWeight: this.hideQuestionWeight,
-				evaluationFormGeneralCommentsRequired: settings.evaluation_form_general_comments_required,
+				evaluationFormGeneralCommentsRequired: evaluation_form_general_comments_required,
 			},
 		};
 		this.score = this.totalScore;
@@ -130,40 +140,71 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	genarateContent({ company_name }: { company_name: string }) {
 		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
-		this.content =
-			'<div class="p-4">' +
-			this.content
-				.replace(/\$\{company_name\}/g, `<div class="w-100 justify-content-center"> ${company_name} </div>`)
-				.replace(
-					/\$\{content\}/g,
-					'<div class="mx-n4"><hyr-standard-evaluation-form></hyr-standard-evaluation-form></div>',
-				)
-				.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
-				.replace(
-					/\$\{interviewers\}/g,
-					`<div>${this.interviewers
-						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-						?.join(this.translateService.instant('others.comma_v4'))}</div>`,
-				)
-				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
-				.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
-				.replace(/\$\{position_id\}/g, `<div >${this.position_id}</div>`)
-				.replace(/\$\{position_title\}/g, `<div >${this.position_title}</div>`)
-				.replace(/\$\{level\}/g, `<div >${this.level}</div>`)
-				.replace(
-					/\$\{Saudi_ID\}/g,
-					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
-						this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
-						'',
-				)
-				.replace(
-					/\$\{logo\}/g,
-					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
-				)
-				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
-				// This is for to translate values inside the template
-				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
-		+'</div>';
+		const { job_post } = this.interview || {};
+		const { basic_details, extra_details } = job_post || {};
+		this.content = `
+		<div class="p-4">
+			 ${this.content
+					.replace(/\$\{company_name\}/g, `<div class="w-100 justify-content-center"> ${company_name} </div>`)
+					.replace(
+						/\$\{content\}/g,
+						'<div class="mx-n4"><hyr-standard-evaluation-form></hyr-standard-evaluation-form></div>',
+					)
+					.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
+					.replace(
+						/\$\{interviewers\}/g,
+						`<div>${this.talentAcquisitionService
+							.getInterviewersNames({ interviewers: this.interviewers })
+							.join(this.translateService.instant('others.comma_v4'))}</div>`,
+					)
+					.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
+					.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
+					.replace(/\$\{position_id\}/g, `<div >${this.position_id}</div>`)
+					.replace(/\$\{position_title\}/g, `<div >${this.position_title}</div>`)
+					.replace(/\$\{level\}/g, `<div >${this.level}</div>`)
+					.replace(
+						/\$\{Job_Title\}/g,
+						`<div >${this.getFieldTranslation.transform(job_post, 'title') || basic_details?.title}</div>`,
+					)
+					// this variable is for getting last selected organization unit
+					.replace(
+						/\$\{Department\}/g,
+						`<div >${this.getFieldTranslation.transform(
+							basic_details?.org_structure_units?.slice(-1)?.[0],
+							'name',
+						)}</div>`,
+					)
+					.replace(
+						/\$\{Sector\}/g,
+						`<div >${this.getFieldTranslation.transform(extra_details?.sector, 'job_post')}</div>`,
+					)
+					.replace(
+						/\$\{Candidate_Application_Id\}/g,
+						`<div >${this.interview?.job_application?.application_reference_id || ''}</div>`,
+					)
+					// This variable is for getting last selected salary scale unit
+					.replace(
+						/\$\{Job_Grade\}/g,
+						`<div >${this.getFieldTranslation.transform(
+							extra_details?.salary_scale_units?.slice(-1)?.[0],
+							'name',
+						)}</div>`,
+					)
+					.replace(
+						/\$\{Saudi_ID\}/g,
+						this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+							this.jobseeker?.custom_fields?.additional_details_?.[0]
+								?.national_id_or_passport_text_input ||
+							'',
+					)
+					.replace(
+						/\$\{logo\}/g,
+						'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
+					)
+					.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
+					// This is for to translate values inside the template
+					.replace(translationRegex, (_, inside) => this.translateService.instant(inside))}
+		</div>`;
 	}
 
 	generateApproversTable(): string {

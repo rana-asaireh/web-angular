@@ -71,11 +71,18 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 	}
 
 	getJobSeekerFieldsList(
-		$event: { page?: number; limit?: number; query?: string; filter?: FilterStatusOptions } = {
+		$event: {
+			with_upload?: boolean;
+			page?: number;
+			limit?: number;
+			query?: string;
+			filter?: FilterStatusOptions;
+		} = {
 			page: this.paginationService.pagination.page,
 			limit: 10,
 			query: this.searchQuery || '',
 			filter: this.filterStatus || FilterStatusOptions.ACTIVE,
+			with_upload: false,
 		},
 	): void {
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {

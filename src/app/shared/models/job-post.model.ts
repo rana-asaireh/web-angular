@@ -91,7 +91,7 @@ export interface ExtraDetails {
 	converted_expected_monthly_salary_from?: number;
 	converted_expected_monthly_salary_to?: number;
 	converted_currency?: string;
-	internal_hiring: boolean;
+	internal_hiring: InternalHiringType;
 	job_description: string;
 	job_requirements: string;
 	joining_date: string;
@@ -189,7 +189,7 @@ export interface OrgStructureUnit {
 
 export interface Recruiter {
 	roles: string[];
-	job_seeker_sequential_id: number;
+	jssi: number;
 	deleted: boolean;
 	type: string;
 	_id: string;
@@ -221,7 +221,7 @@ export type OrgStructureFieldsTranslations = {
 
 export interface Admin {
 	roles: string[];
-	job_seeker_sequential_id: number;
+	jssi: number;
 	deleted: boolean;
 	type: string;
 	_id: string;
@@ -288,7 +288,7 @@ export interface ExtraDetailsPopulated {
 	converted_expected_monthly_salary_from?: number;
 	converted_expected_monthly_salary_to?: number;
 	converted_currency?: string;
-	internal_hiring: boolean;
+	internal_hiring: InternalHiringType;
 	targeted_org_structures: OrgStructure[];
 	job_description: string;
 	job_requirements: string;
@@ -426,6 +426,8 @@ export interface JobPostGETModel {
 	suggested_by: CreatedBy;
 	job_vacancy_approvers?: FinalApprovers[];
 }
+
+export type InternalHiringType = 'yes' | 'no' | 'both';
 
 export interface JobPosts {
 	docs: JobPostGETModel[];

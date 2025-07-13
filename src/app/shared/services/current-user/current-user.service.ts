@@ -20,7 +20,8 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
-import { getAlpha } from '@shared/utilities/url';
+import { removeCookie, setCookieValue } from '@shared/utilities/cookies';
+import { ApiResponse } from '@shared/models/api-response';
 
 declare global {
 	interface Window {
@@ -229,12 +230,25 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
+
+			this.setUserDataCookie({ userData, noOfDays: 30 });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
+			this.setUserDataCookie({ userData });
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
+
+	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
+		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
+		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
+	};
+
+	clearUserDataCookie = () => {
+		removeCookie({ cookieName: 'CURRENT_USER' });
+	};
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
@@ -327,11 +341,37 @@ export class CurrentUserService {
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
 			});
 		}
-		this.removeUserDataFromLocalStorage();
-		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
-		if (withNavigationToAuth) {
-			window.location.href = `${window.location.origin}${getAlpha()}${path}`;
+		this.logOutSession({ refresh_token: this.getUserData()?.refresh_token }).subscribe(() => {
+			this.removeUserDataFromLocalStorage();
+			this.clearUserDataCookie();
+			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
+			if (withNavigationToAuth) {
+				window.location.href = `${window.location.origin}${path}`;
+			}
+		});
+	}
+	logOutSession({
+		sessionId,
+		refresh_token,
+	}: {
+		sessionId?: string;
+		refresh_token?: string;
+	}): Observable<ApiResponse> {
+		const currentUserId = this.getUserData()?.user?._id;
+		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		// If refresh_token is passed to the method, we are logging out the current session.
+		// Otherwise, we are logging out another session.
+		// If sessionId is not passed to the method, we are logging out the current session.
+		// Otherwise, we are logging out another session.
+		if (sessionId) {
+			url += `?session_id=${sessionId}`;
 		}
+		return this.http.put(url, { refresh_token });
+	}
+
+	logOutAllSessions(): Observable<ApiResponse> {
+		const currentUserId = this.getUserData()?.user?._id;
+		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
 	}
 
 	removeUserDataFromLocalStorage() {
@@ -362,9 +402,7 @@ export class CurrentUserService {
 						return 'admin/dashboard';
 					}
 
-					return this.haveDashboardAnalyticsPermissions()
-						? 'admin/dashboard/job-analytics'
-						: 'admin/dashboard/job-requisitions';
+					return this.getDashboardDefaultPage();
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
@@ -567,10 +605,20 @@ export class CurrentUserService {
 		};
 	}
 
+	getUserDashboardCandidateAnalyticsPermissions(): { [key: string]: boolean } {
+		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
+		return {
+			[ADMIN_ROLES.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS]:
+				this.hasPermission(ADMIN_ROLES.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS) ||
+				seeAllDashboardSectionsPermission,
+		};
+	}
+
 	getUserDashboardPermissions(): { [key: string]: boolean } {
 		const permissions: { [key: string]: boolean } = {
 			...this.getUserDashboardAnalyticsPermissions(),
 			...this.getUserDashboardRequistionPermissions(),
+			...this.getUserDashboardCandidateAnalyticsPermissions(),
 		};
 		permissions.viewjobVacancyStats =
 			permissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES] ||
@@ -595,7 +643,21 @@ export class CurrentUserService {
 		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
 	}
 
-	public pushDataLayer({ event, stack_trace, error_occurred_message }: DataLayer) {
+	haveDashboardCandidateAnalyticsPermissions(): boolean {
+		return Object.values(this.getUserDashboardCandidateAnalyticsPermissions()).some(permission => permission);
+	}
+
+	getDashboardDefaultPage(): string {
+		if (this.haveDashboardAnalyticsPermissions()) {
+			return '/admin/dashboard/job-analytics';
+		}
+		if (this.haveDashboardCandidateAnalyticsPermissions()) {
+			return '/admin/dashboard/candidate-analytics';
+		}
+		return '/admin/dashboard/job-requisitions';
+	}
+
+	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');
@@ -609,6 +671,9 @@ export class CurrentUserService {
 			user_name: full_name,
 			stack_trace,
 			error_occurred_message,
+			click_text,
+			platform,
+			language,
 		});
 	}
 
@@ -623,8 +688,8 @@ export class CurrentUserService {
 	}
 
 	updateUserDataInLocalStorage(dataToUpdate: { full_name: string; middle_name: string }): void {
-		const { token, user } = this.getUserData();
-		this.setUserData({ token, user: { ...user, ...dataToUpdate } }, true);
+		const { token, user, refresh_token } = this.getUserData();
+		this.setUserData({ token, refresh_token, user: { ...user, ...dataToUpdate } }, true);
 	}
 
 	pushLoginEventToDataLayer(): void {

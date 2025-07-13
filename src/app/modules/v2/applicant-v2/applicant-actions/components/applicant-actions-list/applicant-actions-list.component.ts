@@ -28,7 +28,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile, viewFile } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../../../admin/talent-acquisition/services/download-profile.service';
@@ -40,10 +40,12 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
-import { getAlpha } from '@shared/utilities/url';
+
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
+import { FilesService } from '@shared/services/files.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -69,12 +71,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
 		private currentUserService: CurrentUserService,
+		private filesService: FilesService,
 	) {}
 
 	@Input() actions: string[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
+	@Input() isMoveSharedApplicant = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -93,6 +97,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
+	@Input() checklistValues: ChecklistResponse[] = [];
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: ApplicantAction[] = [];
 	activeModalAction = '';
@@ -196,6 +201,15 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
 			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
+				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-line' : 'ri-arrow-right-line',
+				modal: this.moveCandidateToNextStageModal,
+				label: 'talent_acquisition.move_candidate_to_next_stage',
+				isAllowed: this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
+				),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
 				icon: 'ri-percent-fill',
 				label: 'talent_acquisition.detailed_matching_criteria',
@@ -265,9 +279,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				type: 'custom',
 				action: () => {
 					window.open(
-						`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
-							this.applicantData.jobseeker._id
-						}`,
+						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
 					);
 				},
 				label: 'talent_acquisition.view_profile',
@@ -421,7 +433,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: 'ri-briefcase-4-fill',
 				type: 'custom',
 				action: () => {
-					window.open(`${getAlpha()}/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				label: 'talent_acquisition.view_job_details',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
@@ -783,7 +795,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			});
 			return;
 		} else {
-			viewFile(fileKey, this.route, this.router);
+			this.filesService.openFile(fileKey);
 		}
 	}
 
@@ -912,7 +924,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		nextStageId: string;
 		notifyCandidate: boolean;
 		htmlProfile: string;
+		move_shared_applicant?: boolean;
 	}): void {
+		result.move_shared_applicant = this.isMoveSharedApplicant;
 		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
 				classname: 'bg-success text-light',
@@ -977,6 +991,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
 					applicationData: this.applicantData,
 					jobDetails: this.jobDetails,
+					checklistValues: this.checklistValues,
 				}),
 
 			[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS]: () =>

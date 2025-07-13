@@ -8,6 +8,8 @@ import { Schema } from '@shared/models/registration-form.model';
 import { isVideo } from '@shared/utilities/download-file';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { decodeHtmlEntities } from '@shared/utilities/string';
+import { CUSTOM_FIELDS } from '@shared/constants/profile';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -28,7 +30,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
 	seconderyInputsValues: string[] = [];
-
+	CUSTOM_FIELDS = CUSTOM_FIELDS;
 	currentLanguage = this.currentUserService.getCurrentLanguage();
 	LANGUAGE = LANGUAGE;
 
@@ -42,31 +44,32 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 
 	initializeSeconderyInputValues(): void {
 		this.field.subLabel = this.field.subLabel ? ` (${this.field.subLabel})` : '';
+
 		if (this.field.formatterKey === 'salary') {
-			this.fieldValue = this.schemaUtils.pipe.salary({
-				value: this.fields[this.field.key],
-				currency: this.field.currency || '',
-			});
+			const value = this.fields[this.field.key];
+			const currency = this.field.currency || '';
+			this.fieldValue = `${currency} ${value}`;
+		} else {
+			this.fieldValue = this.fields?.[this.field.key];
 		}
+
 		this.field.seconderyInputs?.forEach(input => {
-			input.subLabel = input.subLabel ? ` (${input.subLabel})` : '';
-			this.seconderyInputsValues.push(
-				this.schemaUtils.pipe[input?.formatterKey || 'text'](
-					input?.formatterKey === 'salary'
-						? { value: this.fields[input.key], currency: input.currency }
-						: this.fields[input.key],
-				),
-			);
+			input.subLabel = input.subLabel ? ` (${decodeHtmlEntities({ str: input.subLabel })})` : '';
+
+			const value = this.fields[input.key];
+			const currency = input.currency || '';
+
+			const formatted =
+				input?.formatterKey === 'salary'
+					? `${currency} ${value}`
+					: this.schemaUtils.pipe[input?.formatterKey || 'text'](value);
+
+			this.seconderyInputsValues.push(formatted);
 		});
 	}
 
 	openModalClicked(): void {
-		let clonedSchema = JSON.parse(JSON.stringify(this.schema));
-		if (this.isComposite) {
-			clonedSchema = { ...clonedSchema, fields: [this.compositeField] };
-		} else {
-			clonedSchema = { ...clonedSchema, fields: [this.field] };
-		}
+		const clonedSchema = { ...JSON.parse(JSON.stringify(this.schema)), fields: [this.field] };
 		this.openModalButtonClicked.emit({ schema: clonedSchema });
 	}
 	checkIfVideo(fieldValue: string): boolean {
@@ -77,5 +80,9 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	}
 	getProfileVideo(video: string): string {
 		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(video));
+	}
+
+	decodeHtmlEntities(str: string): string {
+		return decodeHtmlEntities({ str });
 	}
 }

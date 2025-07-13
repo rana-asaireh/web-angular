@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
@@ -16,13 +15,23 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { Observable } from 'rxjs';
+import { Observable, Subscriber } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { REDIRECT_AFTER_LONG_TIME, OFFER_INVITATION_STATUS, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { OfferRequisitionService } from '@modules/admin/offer-settings/offer-requisition/services/offer-requisition.service';
+import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { EducationInformation } from '@shared/models/profile.model';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
+import {
+	AccessRequestStatus,
+	AdminAccessRequestItem,
+} from '@modules/v2/admin-access-requests/models/admin-access-request.model';
+import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
+
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -36,6 +45,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		INTERVIEW_ACTION: 'interview-action',
 		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
 		ON_SITE_SIGNATURE: 'on-site-signature',
+		UPDATE_EDUCATION_INFORMATION: 'update-education-information',
+		ADMIN_ACCESS_REQUEST: 'admin-access-request',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -47,7 +58,9 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	adminAccessRequest?: AdminAccessRequestItem;
 	offerStage?: Stage;
+	sharedProfileActionModal!: NgbModalRef;
 	showPublicAction = false;
 	actionType = '';
 	actionToken = '';
@@ -86,7 +99,9 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private offerRequisitionService: OfferRequisitionService,
 		private currentUserService: CurrentUserService,
+		private profileService: ProfileService,
 	) {}
 
 	ngOnInit(): void {
@@ -146,6 +161,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 							this.offerStage = this.application?.job_post.stages_clone?.find((stage: Stage) => {
 								return stage._id === this.application?.current_stage.stage._id;
 							});
+							this.adminAccessRequest = data.admin_access_request;
 						} else if (data?.job_post) {
 							this.jobPost = data.job_post;
 						}
@@ -238,90 +254,113 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			);
 	}
 
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	setSharedProfileActionModalLoading({ isLoading }: { isLoading: boolean }) {
+		this.sharedProfileActionModal.componentInstance.isLoading = isLoading;
+	}
+
 	openProfileActionModal(action: boolean): Observable<void> {
 		return new Observable<void>(subscribe => {
-			let modalReference;
-			if (action) {
-				modalReference = this.modalService.open(AcceptProfileModalComponent);
-				modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-			} else {
-				modalReference = this.modalService.open(ReasonInputModalComponent);
-			}
-			modalReference.componentInstance.config = this.modalConfigInput;
-			modalReference.componentInstance.enableNotifyCandidate = false;
-			modalReference.result.then(
-				(data: { comment: string; dates?: Date[]; timezone?: string }) => {
-					if (action) {
-						this.talentAcquisitionService
-							.acceptApplicant(
-								this.application._id,
-								data.comment,
-								{ dates: data.dates, timezone: data.timezone },
-								this.approver._id,
-							)
-							.subscribe(() => {
-								this.toastService.show(
-									this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
-									{
-										classname: 'bg-success text-light',
-									},
-								);
-								this.showPublicAction = false;
-								this.automaticallyNavigateToDefaultUserPage();
-								subscribe.next();
-							});
-					} else {
-						this.talentAcquisitionService
-							.rejectApplicant(this.application._id, data.comment, this.approver._id)
-							.subscribe(() => {
-								this.toastService.show(
-									this.translateService.instant('talent_acquisition.profile_rejected_successfully'),
-									{
-										classname: 'bg-success text-light',
-									},
-								);
-								this.showPublicAction = false;
-								this.automaticallyNavigateToDefaultUserPage();
-								subscribe.next();
-							});
-					}
-				},
-				() => {},
+			this.sharedProfileActionModal = this.modalService.open(
+				action ? AcceptProfileModalComponent : ReasonInputModalComponent,
 			);
+			const componentInstance = this.sharedProfileActionModal.componentInstance;
+			if (action) {
+				componentInstance.enableCandidateSuggestedInterviewDates = true;
+				componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+				componentInstance.onAcceptReject = (data: AcceptProfileModalPayload) => {
+					this.confirmSharedProfileModal({ action, data, subscribe });
+				};
+			} else {
+				this.sharedProfileActionModal.result.then(
+					(data: AcceptProfileModalPayload) => {
+						this.confirmSharedProfileModal({ action, data, subscribe });
+					},
+					() => {},
+				);
+			}
+			componentInstance.config = this.modalConfigInput;
+			componentInstance.enableNotifyCandidate = false;
 		});
+	}
+
+	confirmSharedProfileModal({
+		action,
+		data,
+		subscribe,
+	}: {
+		action: boolean;
+		data: AcceptProfileModalPayload;
+		subscribe: Subscriber<void>;
+	}) {
+		this.setSharedProfileActionModalLoading({ isLoading: true });
+		if (action) {
+			this.talentAcquisitionService
+				.acceptApplicant(
+					this.application._id,
+					data.comment,
+					{ dates: data.dates, timezone: data.timezone },
+					this.approver._id,
+				)
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
+					this.sharedProfileActionModal?.close();
+					subscribe.next();
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
+		} else {
+			this.talentAcquisitionService
+				.rejectApplicant(this.application._id, data.comment, this.approver._id)
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.profile_rejected_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.showPublicAction = false;
+					this.automaticallyNavigateToDefaultUserPage();
+					this.sharedProfileActionModal?.close();
+					subscribe.next();
+				})
+				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
+		}
 	}
 
 	openOfferActionModal(offerActionData: { offerId: string; action: boolean }): void {
 		const query = `signature=true&approverId=${this.approver._id}`;
 		if (offerActionData.action) {
 			this.isActionButtonDisabled = true;
-			this.applicationDetailService
-				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
-				.subscribe(
-					data => {
-						const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-						modal.componentInstance.isSignatureRequired = data.signature;
-						modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-						modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-						modal.componentInstance.publicActionId = this.actionToken;
-						modal.componentInstance.stageName = this.currentStageName;
-
-						modal.result.then(
-							result => {
-								this.isActionButtonDisabled = true;
-								if (result) {
-									this.acceptOffer(offerActionData.offerId, result);
-								}
-							},
-							() => {
-								this.isActionButtonDisabled = false;
-							},
-						);
-					},
-					() => {
-						this.isActionButtonDisabled = false;
-					},
-				);
+			this.offerRequisitionService
+				.openAcceptOfferModal({
+					offerId: offerActionData.offerId,
+					queryParams: query,
+					isApproveReasonRequired: this.isApproveReasonRequired,
+					stageName: this.currentStageName,
+				})
+				.subscribe(modal => {
+					modal.result.then(
+						result => {
+							this.isActionButtonDisabled = true;
+							if (result) {
+								this.acceptOffer(offerActionData.offerId, result);
+							}
+						},
+						() => {
+							this.isActionButtonDisabled = false;
+						},
+					);
+				});
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
@@ -368,6 +407,10 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				}),
 				confirmButtonLabel: 'talent_acquisition.reject_reason',
 				commentRequired: !action,
+			},
+			[this.PUBLIC_PAGE_ACTIONS.ADMIN_ACCESS_REQUEST]: {
+				confirmButtonLabel: 'talent_acquisition.reject_reason',
+				commentRequired: false,
 			},
 		};
 		this.modalConfigInput.labels.modalTitle = actionModalInit[actionType].title;
@@ -500,47 +543,56 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			},
 		);
 	}
+
+	openAdminAccessRequestModal({ action }: { action: boolean }): void {
+		const modalReference = this.modalService.open(UpdateAccessRequestStatusModalComponent);
+		modalReference.componentInstance.adminAccessRequest = this.adminAccessRequest;
+		modalReference.componentInstance.status = action ? AccessRequestStatus.ACCEPTED : AccessRequestStatus.REJECTED;
+		modalReference.result.then(
+			() => {
+				this.setupPageData(this.actionToken);
+				this.firstTimeCandidateOfferActionTakenStatus = action
+					? this.SHARED_ITEM_STATUS.ACCEPTED
+					: this.SHARED_ITEM_STATUS.REJECTED;
+			},
+			() => {
+				this.isActionButtonDisabled = false;
+			},
+		);
+	}
+
 	getCurrentStageName(): string {
 		return this.offer?.stage
 			? this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, this.offer.stage)
 			: this.translateService.instant('job_seeker.offer');
 	}
+
 	openAcceptOfferModal(offerId: string): void {
 		this.isActionButtonDisabled = true;
-		this.applicationDetailService
-			.requiredApproveOfferFields({
-				offerId,
-				query: `signature=true&joining_date=true&approverId=${this.approver._id}`,
-			})
-			.subscribe(
-				data => {
-					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					modal.componentInstance.isSignatureRequired = data.signature;
-					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-					modal.componentInstance.isJoiningDateRequired = data.joining_date;
-					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-					modal.componentInstance.publicActionId = this.actionToken;
-					modal.componentInstance.stageName = this.currentStageName;
-					if (data.joining_date) {
-						modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
-					}
+		const { selected_joining_dates, allowed_joining_days } = this.application?.current_stage?.stage || {};
 
-					modal.result.then(
-						result => {
-							this.isActionButtonDisabled = true;
-							if (result) {
-								this.acceptOfferForJobSeeker(result);
-							}
-						},
-						() => {
-							this.isActionButtonDisabled = false;
-						},
-					);
-				},
-				() => {
-					this.isActionButtonDisabled = false;
-				},
-			);
+		this.offerRequisitionService
+			.openAcceptOfferModal({
+				offerId,
+				queryParams: `signature=true&joining_date=true&approverId=${this.approver._id}`,
+				isApproveReasonRequired: this.isApproveReasonRequired,
+				stageName: this.currentStageName,
+				selectedJoiningDates: selected_joining_dates,
+				allowedJoiningDays: allowed_joining_days,
+			})
+			.subscribe(modal => {
+				modal.result.then(
+					result => {
+						this.isActionButtonDisabled = true;
+						if (result) {
+							this.acceptOfferForJobSeeker(result);
+						}
+					},
+					() => {
+						this.isActionButtonDisabled = false;
+					},
+				);
+			});
 	}
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
@@ -560,6 +612,9 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				} else {
 					this.openRejectModal();
 				}
+				break;
+			case this.PUBLIC_PAGE_ACTIONS.ADMIN_ACCESS_REQUEST:
+				this.openAdminAccessRequestModal({ action });
 				break;
 		}
 	}
@@ -617,5 +672,25 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.destroyNavigationTimeout();
+	}
+
+	updateEducationInformation({ education_information }: { education_information: EducationInformation }): void {
+		this.isLoading = true;
+		this.profileService
+			.updateEducationInformation({
+				candidate_id: this.approver._id,
+				education_information,
+			})
+			.subscribe({
+				next: () => {
+					this.isLoading = false;
+					this.showPublicAction = false;
+					this.toastService.showToastMessage({ message: 'fields_list.education_update_success' });
+					this.automaticallyNavigateToDefaultUserPage();
+				},
+				error: () => {
+					this.isLoading = false;
+				},
+			});
 	}
 }

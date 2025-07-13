@@ -11,7 +11,7 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
+import { InternalHiringType, JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { MetaService } from '@shared/services/meta.service';
@@ -28,12 +28,16 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
-import { getAlpha } from '@shared/utilities/url';
+
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobsV2Service } from '../jobs-v2.service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
+import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
+import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -56,6 +60,9 @@ export class JobDetailsV2Component implements OnInit {
 		private authService: AuthService,
 		private fullNamePipe: FullNamePipe,
 		private jobsV2Service: JobsV2Service,
+		private fieldTranslationPipe: getFieldTranslationPipe,
+		private dynamicPageService: DynamicPageService,
+		private profileService: ProfileService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
@@ -99,6 +106,8 @@ export class JobDetailsV2Component implements OnInit {
 	isDatePublishedVisible = true;
 	isOrgStructureUnitsVisible = false;
 	orgStructureUnitsName = '';
+	jobSector?: string;
+	generalProvisionContent = '';
 
 	init(): void {
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
@@ -181,6 +190,7 @@ export class JobDetailsV2Component implements OnInit {
 				);
 			});
 			this.getMainInfoList();
+			this.setJobSector();
 		}
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
@@ -203,6 +213,19 @@ export class JobDetailsV2Component implements OnInit {
 				jobPost: this.jobDetails,
 			});
 		}
+	}
+
+	getGeneralProvisionContent({ internalHiringType }: { internalHiringType: InternalHiringType }): void {
+		this.dynamicPageService
+			.getDynamicPage({ name: INTERNAL_HIRING_REFERENCES[internalHiringType] })
+			.subscribe(data => {
+				this.generalProvisionContent = data.content;
+			});
+	}
+
+	setJobSector() {
+		const sector = this.jobDetails?.extra_details?.sector;
+		this.jobSector = this.fieldTranslationPipe.transform(sector, 'job_post');
 	}
 
 	ngOnInit(): void {
@@ -303,7 +326,7 @@ export class JobDetailsV2Component implements OnInit {
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: `${window.location.origin}${getAlpha()}/jobs/details/${data?._id}`,
+				content: `${window.location.origin}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
@@ -337,12 +360,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
-			// if questionnaire answer required
-			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
-				this.openQuestionModal();
-			} else {
-				this.openConfirmationModal();
-			}
+			this.openApplyingJobsProcessModal();
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
@@ -351,6 +369,38 @@ export class JobDetailsV2Component implements OnInit {
 			});
 			this.setRedirectUrlAfterRegistration();
 			this.router.navigateByUrl(urlTree.toString());
+		}
+	}
+
+	openApplyingJobsProcessModal(): void {
+		if (!this.generalProvisionContent) {
+			this.openCvUpdateModal();
+			return;
+		}
+		this.dynamicPageService.openGeneralProvisionModal({
+			Html: this.generalProvisionContent,
+			submit: () => this.openCvUpdateModal(),
+		});
+	}
+
+	openCvUpdateModal(): void {
+		if (!this.websiteSettingsData.enable_cv_confirmation_on_apply) {
+			this.openApplyJobModal();
+			return;
+		}
+		this.profileService.openCvConfirmationModal({
+			onSubmit: () => {
+				this.openApplyJobModal();
+			},
+		});
+	}
+
+	openApplyJobModal(): void {
+		// if questionnaire answer required
+		if (this.jobDetails?.questionnaires?.length) {
+			this.openQuestionModal();
+		} else {
+			this.openConfirmationModal();
 		}
 	}
 
@@ -418,7 +468,7 @@ export class JobDetailsV2Component implements OnInit {
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobDetails._id;
-		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobDetails._id;
+		modal.componentInstance.url = window.location.origin + '/jobs/details/' + this.jobDetails._id;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -491,6 +541,7 @@ export class JobDetailsV2Component implements OnInit {
 			data => {
 				this.jobDetails = data;
 				this.isLoadingData = false;
+				this.getGeneralProvisionContent({ internalHiringType: this.jobDetails?.extra_details.internal_hiring });
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},

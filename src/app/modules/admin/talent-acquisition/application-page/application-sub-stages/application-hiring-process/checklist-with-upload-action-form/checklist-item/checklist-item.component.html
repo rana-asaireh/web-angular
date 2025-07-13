@@ -7,6 +7,26 @@
 			</label>
 		</div>
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1">
+			<div class="my-1 w-100" *ngIf="isReferenceCheckType">
+				<hyr-reference-check-form
+					[formGroup]="formGroup"
+					[editableMode]="editableMode"
+					[enabledChecklistItem]="enabledChecklistItem"
+					[item]="item"
+					[itemValue]="itemValue"
+					[lastAction]="lastAction"
+				></hyr-reference-check-form>
+			</div>
+			<div class="w-100 my-1" *ngIf="isCompositeType">
+				<hyr-additional-inputs-checklist-item-form
+					[formGroup]="formGroup"
+					[editableMode]="editableMode"
+					[enabledChecklistItem]="enabledChecklistItem"
+					[item]="item"
+					[itemValue]="itemValue"
+					[lastAction]="lastAction"
+				></hyr-additional-inputs-checklist-item-form>
+			</div>
 			<div class="d-flex gap-1" *ngIf="isFileUploaded() && !item.input_definition?.type">
 				<ng-container>
 					<hyr-button
@@ -19,6 +39,7 @@
 						(clicked)="showChecklistItemApprovalModal({ isAccept: true })"
 						*ngIf="editableMode && canConfirm()"
 						type="btn-secondary"
+						[disabled]="isLoading"
 					></hyr-button>
 
 					<!-- rejected action allows lower role to re upload doc -->
@@ -27,12 +48,14 @@
 						label="talent_acquisition.reject"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: false })"
 						type="btn-pink-light"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: true })"
 						type="btn-green-light"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 				</ng-container>
@@ -86,6 +109,16 @@
 						[inputData]="checklistItemInputDefinition"
 						[disabled]="!enabledChecklistItem || !editableMode"
 					></hyr-dynamic-input-painter>
+
+					<ng-container *ngIf="item.input_definition?.is_joining_date_time">
+						<div class="mt-2">
+							<hyr-dynamic-input-painter
+								[inputData]="time"
+								[formGroup]="formGroup"
+								[disabled]="!enabledChecklistItem || !editableMode"
+							></hyr-dynamic-input-painter>
+						</div>
+					</ng-container>
 				</div>
 
 				<div class="d-flex mr-1 gap-1">
@@ -100,12 +133,14 @@
 						label="talent_acquisition.reject"
 						type="btn-pink-light"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: false })"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
 						type="btn-green-light"
 						(clicked)="showChecklistItemApprovalModal({ isAccept: true })"
+						[disabled]="isLoading"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 
@@ -120,6 +155,7 @@
 						"
 						(clicked)="openDynamicDocumentModal()"
 						type="btn-secondary"
+						[disabled]="isLoading"
 						label="talent_acquisition.fill"
 					></hyr-button>
 					<hyr-button
@@ -187,12 +223,22 @@
 				*ngIf="
 					((item.document && !isFileUploaded()) ||
 						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
-						(item.incharge.length && !item.two_way_upload)) &&
+						((item.incharge.length ||
+							(item?.assign_incharge_during_hiring_process && !item?.defined_incharge?.defined)) &&
+							!item.two_way_upload)) &&
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>
-				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
-				<span class="fs-12 font-italic text-color text-break">
+				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING" class="text-warning font-weight-bold">{{
+					'talent_acquisition.pending' | translate
+				}}</span>
+				<span
+					class="fs-12 font-italic text-color text-break"
+					*ngIf="
+						(!item.request_on_demand || itemValue?.checklist?.on_demand?.shared) &&
+						(!item.assign_incharge_during_hiring_process || itemValue?.checklist?.defined_incharge?.defined)
+					"
+				>
 					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
 					<span
 						class="fs-12 font-italic text-color"
@@ -201,6 +247,26 @@
 						{{ 'talent_acquisition.first' | translate }}
 					</span>
 				</span>
+				<hyr-button
+					*ngIf="
+						item.request_on_demand &&
+						!itemValue?.checklist?.on_demand?.shared &&
+						canShareChecklistWithIncharge
+					"
+					label="talent_acquisition.share_with_in_charge"
+					type="btn-secondary"
+					(clicked)="openShareChecklistItemModal()"
+				></hyr-button>
+				<hyr-button
+					*ngIf="
+						item.assign_incharge_during_hiring_process &&
+						!itemValue?.checklist?.defined_incharge?.defined &&
+						canShareChecklistWithIncharge
+					"
+					label="talent_acquisition.define_incharges"
+					type="btn-secondary"
+					(clicked)="editInchargeUsers()"
+				></hyr-button>
 			</label>
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"

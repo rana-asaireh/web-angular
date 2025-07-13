@@ -1,3 +1,9 @@
 .rounded-md {
 	border-radius: 25px;
 }
+@media print {
+	.name-container {
+		background: transparent;
+		padding: 0 !important;
+	}
+}

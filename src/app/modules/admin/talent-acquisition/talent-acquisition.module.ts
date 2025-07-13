@@ -86,6 +86,7 @@ import { InterviewSuggestedDatesComponent } from './application-page/application
 import { RescheduleInterviewRequestModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { BulkFeedbackFileUploadCheckModalComponent } from './components/bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
 import { BulkInterviewComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
+
 import { InviewsModule } from '@v2/inviews/inviews.module';
 import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
@@ -98,7 +99,11 @@ import { OnsiteInvitationOfferStatusComponent } from './application-page/applica
 import { ExtraFieldsV2Module } from '@v2/extra-fields-v2/extra-fields-v2.module';
 import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
 import { InternalDataHubModule } from '@modules/v2/internal-data-hub/internal-data-hub.module';
+import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/interview-form-modal/interview-form-modal.component';
 import { WeightedActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.component';
+import { ReferenceCheckFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/reference-check-form/reference-check-form.component';
+import { AdditionalInputsItemFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/additional-inputs-item-form/additional-inputs-item-form.component';
+import { EditInchargeModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/edit-incharge-modal/edit-incharge-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -161,6 +166,8 @@ const declarations = [
 	ProfileApprovalProcessLogComponent,
 	BulkFeedbackFileUploadCheckModalComponent,
 	ChecklistItemApproversModalComponent,
+	BulkInterviewComponent,
+	InterviewFormModalComponent,
 ];
 @NgModule({
 	declarations: [
@@ -180,7 +187,6 @@ const declarations = [
 		InterviewersCalendarViewModalComponent,
 		InterviewSuggestedDatesComponent,
 		RescheduleInterviewRequestModalComponent,
-		BulkInterviewComponent,
 		ApplicationDocumentsListDetailsComponent,
 		ApplicationTeamFeedsModalComponent,
 		SuggestedCandidateCardComponent,
@@ -189,6 +195,9 @@ const declarations = [
 		OfferInvitationHistoryModalComponent,
 		OnsiteInvitationOfferStatusComponent,
 		WeightedActionFormComponent,
+		ReferenceCheckFormComponent,
+		AdditionalInputsItemFormComponent,
+		EditInchargeModalComponent,
 	],
 	imports: [
 		CommonModule,
@@ -213,7 +222,7 @@ const declarations = [
 		CcStakeholderModule,
 		InternalDataHubModule,
 	],
-	exports: [declarations],
+	exports: [declarations, InterviewSuggestedDatesComponent],
 	providers: [DatePipe],
 })
 export class TalentAcquisitionModule {}

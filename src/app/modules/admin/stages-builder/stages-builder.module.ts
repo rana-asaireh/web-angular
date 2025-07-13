@@ -17,6 +17,7 @@ import { StagesBuilderComponent } from './stages-builder/stages-builder.componen
 import { NotificationsStageModalComponent } from './notifications-stage-modal/notifications-stage-modal.component';
 import { CustomEmailsChecklistComponent } from './stage-form/custom-emails-checklist/custom-emails-checklist.component';
 import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
+import { JoiningDateModalComponent } from './joining-date-modal/joining-date-modal.component';
 import { WeightedFormComponent } from './stage-form/weighted-form/weighted-form.component';
 @NgModule({
 	declarations: [
@@ -30,6 +31,7 @@ import { WeightedFormComponent } from './stage-form/weighted-form/weighted-form.
 		StagesBuilderComponent,
 		NotificationsStageModalComponent,
 		CustomEmailsChecklistComponent,
+		JoiningDateModalComponent,
 		WeightedFormComponent,
 	],
 	imports: [

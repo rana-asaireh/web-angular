@@ -125,6 +125,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter<any>();
+	@Output() registrationFormIncludesMissingValues: EventEmitter<boolean> = new EventEmitter<boolean>();
 	stageTemplateRetrigger = 0;
 	hiringProgramsList: HiringProgramModel[] = [];
 	isHiringProgramEnabled = false;
@@ -1364,6 +1365,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	getRegistrationForms(): void {
 		this.registrationFormService.getRegistrationFormList().subscribe(data => {
+			this.registrationFormIncludesMissingValues.emit(
+				this.checkIfCurrentRegistrationFormValuesAreMissing({ registrationFormList: data }),
+			);
 			this.registrationForms = data;
 			this.registrationFormsDropdown.options = this.registrationForms.map((registrationForm, index) => {
 				return {
@@ -1373,6 +1377,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		});
+	}
+
+	private checkIfCurrentRegistrationFormValuesAreMissing({
+		registrationFormList,
+	}: {
+		registrationFormList: RegistrationForm[];
+	}): boolean {
+		const availableFormIds = new Set(registrationFormList.map(form => form._id));
+		const selectedFormIds = this.formInitialValue?.jobseeker_registration_form ?? [];
+		return selectedFormIds.some((formId: string) => !availableFormIds.has(formId));
 	}
 
 	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
@@ -1777,7 +1791,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const endDate = yearMonthDay(changes?.formInitialValue?.currentValue?.jobRequestEndDate);
 				if (this.today.getTime() > new Date(endDate).getTime()) {
 					this.form.controls.numberOfVacancies.disable();
-					this.salaryScaleLevelsFormGroup.disable();
+					this.salaryScaleLevelsFormGroup?.disable();
 				}
 			}
 		}
@@ -2311,7 +2325,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.hiringManagersList = hiringManagers;
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
-					if (!this.suggestedJob) {
+					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
 						this.setRecruitersInDropdown(fromTemplate);
 					}
 					this.addLevelHiringManagersFormGroup();

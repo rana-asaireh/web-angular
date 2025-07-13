@@ -122,10 +122,12 @@
 										*ngIf="sharedApplication?.jobseeker?.expected_monthly_salary; else empty"
 										class="text-color"
 									>
-										{{ sharedApplication?.jobseeker?.expected_monthly_salary }}
 										<span>{{
-											sharedApplication?.jobseeker?.preferred_currency?.abbreviation
+											decodeHtmlEntities(
+												sharedApplication?.jobseeker?.preferred_currency?.abbreviation || ''
+											)
 										}}</span>
+										{{ sharedApplication?.jobseeker?.expected_monthly_salary }}
 									</p>
 								</div>
 								<div class="mb-3">

@@ -33,6 +33,7 @@ import {
 	URL_REGEX,
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
+	HTTPS_URL_REGEX,
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -401,6 +402,24 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	disableAutomaticCurrencyExchange: DynamicInput = {
+		key: 'switch_exchange_currency_to_automatic_mode',
+		label: 'technical_settings.disable_automatic_currency_exchange',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
+	enableCvConfirmationOnApply: DynamicInput = {
+		key: 'enable_cv_confirmation_on_apply',
+		label: 'technical_settings.enable_cv_confirmation_on_apply',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	currencyExchangeServiceUrl: DynamicInput = {
 		key: 'currency_exchange_url',
 		label: 'technical_settings.currency_exchange_url',
@@ -529,6 +548,29 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+		},
+	};
+	enableLogoRedirect: DynamicInput = {
+		key: 'enable_logo_redirect',
+		label: 'technical_settings.enable_logo_redirect',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	logoRedirectUrl: DynamicInput = {
+		key: 'logo_redirect_url',
+		label: 'technical_settings.redirect_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			pattern: HTTPS_URL_REGEX,
+			exists: true,
+		},
+		config: {
+			removeControllerOnDestroy: true,
 		},
 	};
 	passwordLifeTime: DynamicInput = {
@@ -812,6 +854,28 @@ export class SettingsFormComponent implements OnInit {
 	enableAutomaticDetectionTimezone: DynamicInput = {
 		key: 'enable_automatic_detection_timezone',
 		label: 'technical_settings.enable_automatic_detection_timezone',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableInterviewPdfExport: DynamicInput = {
+		key: 'enable_print_interview_details',
+		label: 'technical_settings.enable_interview_pdf_export',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enabletestingMode: DynamicInput = {
+		key: 'enable_testing_mode',
+		label: 'technical_settings.testing_mode',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1210,6 +1274,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	weightedForm: DynamicInput = {
+		key: 'weighted_form_enabled',
+		label: 'technical_settings.weighted_form_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
 		label: 'technical_settings.calculate_years_of_experience_automatically',
@@ -1342,6 +1417,50 @@ export class SettingsFormComponent implements OnInit {
 	hiringProgramCheckbox: DynamicInput = {
 		key: 'hiring_program_enabled',
 		label: 'technical_settings.hiring_program_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableCandidateSuggestedInterviewDates: DynamicInput = {
+		key: 'enable_candidate_suggested_interview_dates',
+		label: 'technical_settings.enable_candidate_suggested_interview_dates',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableMultiPeriodJoiningDateCalendar: DynamicInput = {
+		key: 'enable_multi_period_joining_date_calendar',
+		label: 'technical_settings.enable_multi_period_joining_date_calendar',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableAutoBccRecruitersOnCandidateEmails: DynamicInput = {
+		key: 'enable_auto_bcc_recruiters_on_candidate_emails',
+		label: 'technical_settings.enable_auto_bcc_recruiters_on_candidate_emails',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	hideReferredCandidates: DynamicInput = {
+		key: 'show_referred_candidates_from_candidate_side',
+		label: 'technical_settings.show_referred_candidates_from_candidate_side',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1598,6 +1717,25 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableSalaryPosition: DynamicInput = {
+		key: 'enable_salary_position',
+		label: 'technical_settings.enable_salary_position',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	enableCompositeFieldLogic: DynamicInput = {
+		key: 'checklist_composite_field_logic_enabled',
+		label: 'technical_settings.checklist_composite_field_logic_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1650,6 +1788,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
@@ -1729,9 +1869,20 @@ export class SettingsFormComponent implements OnInit {
 				show_national_security_id,
 				enable_share_with_client,
 				enable_offer_expiration_date,
+				checklist_composite_field_logic_enabled,
 				linkedin_job_posting_settings,
 				google_meet_settings,
 				hiring_program_enabled,
+				weighted_form_enabled,
+				enable_candidate_suggested_interview_dates,
+				enable_multi_period_joining_date_calendar,
+				enable_salary_position,
+				enable_auto_bcc_recruiters_on_candidate_emails,
+				enable_print_interview_details,
+				switch_exchange_currency_to_automatic_mode,
+				enable_cv_confirmation_on_apply,
+				enable_testing_mode,
+				show_referred_candidates_from_candidate_side,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1890,6 +2041,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
 			formValue.password_life_time_enabled = password_life_time_enabled;
+			formValue.logo_redirect_url = logo_redirect_url;
+			formValue.enable_logo_redirect = !!enable_logo_redirect;
 			this.isPasswordLifeTimeEnabled = password_life_time_enabled;
 			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = show_candidate_document;
@@ -1967,6 +2120,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.numberOfPasswords = password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [number_of_decimals_digits_for_benefits?.toString()];
+			this.logoRedirectUrl.answer = [logo_redirect_url?.toString()];
 			this.numberOfPasswords.answer = [password_history?.toString() || 0 + ''];
 			this.evaluationFormRefillEnabled.value = evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = enable_line_score_evaluation_form;
@@ -1994,8 +2148,18 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
+			formValue.checklist_composite_field_logic_enabled = !!checklist_composite_field_logic_enabled;
 			formValue.hiring_program_enabled = hiring_program_enabled;
-
+			formValue.enable_multi_period_joining_date_calendar = enable_multi_period_joining_date_calendar;
+			formValue.enable_auto_bcc_recruiters_on_candidate_emails = !!enable_auto_bcc_recruiters_on_candidate_emails;
+			formValue.weighted_form_enabled = weighted_form_enabled;
+			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
+			formValue.enable_salary_position = enable_salary_position;
+			formValue.enable_print_interview_details = enable_print_interview_details;
+			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
+			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
+			formValue.enable_testing_mode = enable_testing_mode;
+			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2238,6 +2402,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
@@ -2332,9 +2498,20 @@ export class SettingsFormComponent implements OnInit {
 				automatic_parsing_cv_enabled,
 				job_post_job_type,
 				enable_offer_expiration_date,
+				checklist_composite_field_logic_enabled,
 				linkedin_job_posting_enabled,
 				google_meet_enabled,
 				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
+				enable_auto_bcc_recruiters_on_candidate_emails,
+				weighted_form_enabled,
+				enable_candidate_suggested_interview_dates,
+				enable_salary_position,
+				enable_print_interview_details,
+				switch_exchange_currency_to_automatic_mode,
+				enable_cv_confirmation_on_apply,
+				enable_testing_mode,
+				show_referred_candidates_from_candidate_side,
 			} = this.formGroup.value;
 
 			const {
@@ -2473,6 +2650,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
 				show_candidate_document,
@@ -2512,6 +2691,7 @@ export class SettingsFormComponent implements OnInit {
 				edit_job_on_publish: !!edit_job_on_publish,
 				notify_candidate_once_moved: !!notify_candidate_once_moved,
 				hide_comment_section_in_evaluation_form: !!hide_comment_section_in_evaluation_form,
+				enable_candidate_suggested_interview_dates: !!enable_candidate_suggested_interview_dates,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!enable_line_score_evaluation_form
 					: false,
@@ -2581,7 +2761,17 @@ export class SettingsFormComponent implements OnInit {
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
 				hiring_program_enabled,
+				enable_multi_period_joining_date_calendar,
+				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_offer_expiration_date,
+				checklist_composite_field_logic_enabled,
+				weighted_form_enabled,
+				enable_salary_position,
+				enable_print_interview_details,
+				switch_exchange_currency_to_automatic_mode,
+				enable_testing_mode,
+				enable_cv_confirmation_on_apply,
+				show_referred_candidates_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -2637,8 +2827,12 @@ export class SettingsFormComponent implements OnInit {
 			job_post_sector,
 			job_post_job_type,
 		} = websiteSettings.default_values || {};
-		const { session_excluded_users, password_life_time_excluded_users, phone_default_country } =
-			websiteSettings || {};
+		const {
+			session_excluded_users,
+			password_life_time_excluded_users,
+			phone_default_country,
+			default_currency_obj,
+		} = websiteSettings || {};
 		if (session_excluded_users) {
 			session_excluded_users.map(user => {
 				this.sessionsLimitationExceptedUsers = this.setupCurrentOption(
@@ -2683,6 +2877,17 @@ export class SettingsFormComponent implements OnInit {
 				this.phoneDefaultCountry,
 			) as any;
 		}
+		if (default_currency_obj?._id) {
+			this.defaultCurrency = this.setupCurrentOption(
+				{
+					id: -1,
+					key: default_currency_obj._id,
+					value: default_currency_obj.name,
+				},
+				this.defaultCurrency,
+			) as Dropdown<string>;
+		}
+
 		if (job_post_country_of_residence) {
 			this.jobPostCountryOfResidence = this.setupCurrentOption(
 				{

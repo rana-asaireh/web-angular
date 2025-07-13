@@ -55,6 +55,7 @@
         "at": "at",
         "take_action_on_interview": "Accept / Reject interview",
         "accept": "Accept",
+        "decline" : "Decline",
         "reject": "Reject",
         "asc": "Asc",
         "desc": "Desc",
@@ -101,6 +102,7 @@
         "go_to_homepage": "Go To Homepage",
         "no_results": "No Results",
         "api_error": "API error occurred",
+        "offline_error": "You're offline. Please check your internet connection.",
         "profile": "Profile",
         "sign_out": "Sign Out",
         "settings": "Settings",
@@ -232,6 +234,21 @@
         "view": "View",
         "end_date":"End Date",
         "start_date":"Start Date",
-        "view_attachment": "View Attachment"
+        "view_attachment": "View Attachment",
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "done": "Done",
+        "auto_approved":"Auto Approved",
+        "banned_candidates":"Banned Candidates",
+        "candidate_id": "Candidate ID",
+        "ban_reason": "Ban Reason",
+        "ban_end_date": "Ban End Date",
+        "add_banned_candidate":"Add Banned Candidate",
+        "edit_banned_candidate":"Edit Banned Candidate",
+        "delete_banned_candidate_modal_title":"Delete Ban Record",
+        "delete_banned_candidate_modal_body":"Are You Sure You Want to Delete This Ban?",
+        "candidate_banned_successfully": "Candidate was successfully banned",
+        "banned_candidate_updated_successfully": "Ban record updated successfully",
+        "candidate_unbanned_successfully": "Candidate was successfully unbanned"
     }
 }

@@ -148,6 +148,7 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
 	JOB_POST_TAB_VIEW: 'jobPost_tab_view',
 	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE: 'jobPost_update_checklist_approvers',
 	JOB_POST_DETAILS: 'jobPost_details',
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
@@ -180,12 +181,14 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
 	JOB_APPLICATION_EXPORT: 'jobApplication_export',
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
+	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
 	CANDIDATE_SEARCH_EXPORT_TO_EXCEL: 'candidateSearch_export_to_excel',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
+	INTERVIEW_SCHEDULE: 'interview_schedule',
 	INTERVIEW_SHOW_PROFILE: 'interview_show_profile',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
@@ -334,7 +337,9 @@ export const ADMIN_ROLES = {
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
 	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
 	JOB_OFFER_EXPORT_TO_EXCEL: 'jobOffer_export_to_excel',
+	JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN: 'jobOffer_share_with_candidate_from_shared_offers_screen',
 	AUDIT_LOG_LIST: 'auditLog_list',
+	AUDIT_LOG_SECURITY_LIST: 'auditLog_security_list',
 	CAREER_FAIR_EVENTS_LIST: 'careerFairEvent_list',
 	CAREER_FAIR_EVENTS_CREATE: 'careerFairEvent_create',
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
@@ -349,6 +354,10 @@ export const ADMIN_ROLES = {
 	COMPANY_CLASSIFICATION_CREATE: 'companyClassification_create',
 	COMPANY_CLASSIFICATION_UPDATE: 'companyClassification_update',
 	COMPANY_CLASSIFICATION_DELETE: 'companyClassification_delete',
+	USER_GROUP_CREATE: 'adminGroups_create',
+	USER_GROUP_UPDATE: 'adminGroups_update',
+	USER_GROUP_DELETE: 'adminGroups_delete',
+	USER_GROUP_LIST: 'adminGroups_list',
 	EMPLOYERS_LIST: 'employers_list',
 	EMPLOYERS_JOBS_LIST: 'employers_jobs_list',
 	ABILITY_TO_SEARCH_JOB_SEEKERS: 'ability_to_search_job_seekers',
@@ -369,6 +378,9 @@ export const ADMIN_ROLES = {
 	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
+	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
+	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 };
 
 export const FIXED_ROLES = {
@@ -430,6 +442,7 @@ export const FIXED_ROLES_KEYS = {
 export const APPLICANT_ACTIONS_KEYS = {
 	VIEW_DOCUMENTS: 'view_documents',
 	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
+	MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'move_shared_applicant_to_next_stage',
 	RANK_APPLICATION: 'rank_application',
 	PICTURE_AS_PDF: 'picture_as_pdf',
 	SHOW_PROFILE: 'show_profile',
@@ -495,6 +508,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary/agency',
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
+	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {

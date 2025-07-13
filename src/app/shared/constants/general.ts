@@ -28,6 +28,8 @@ export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
+export const NUMBER_ROUND_1_DIGITS = '1.0-0';
+export const NUMBER_ROUND_3_DIGITS = '1.1-2';
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
@@ -134,6 +136,7 @@ export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-z
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
+export const HTTPS_URL_REGEX = /^(https?:\/\/)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const NUMBERS_REGEX = /^[0-9]+$/;
@@ -328,12 +331,24 @@ export const DYNAMIC_PAGES_CODES = {
 	LANDING_PAGE: 'landing-page',
 	TERMS_AND_CONDITIONS_PAGE: 'terms-and-conditions-page',
 	PRIVACY_POLICY_PAGE: 'privacy-policy-page',
+	TERMS_AND_CONDITIONS_INTERNAL_POSTING_PAGE: 'terms-and-conditions-internal-posting-page',
+	TERMS_AND_CONDITIONS_EXTERNAL_POSTING_PAGE: 'terms-and-conditions-external-posting-page',
+	TERMS_AND_CONDITIONS_BOTH_POSTING_PAGE: 'terms-and-conditions-both-posting-page',
+};
+
+export const INTERNAL_HIRING_REFERENCES = {
+	both: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_BOTH_POSTING_PAGE,
+	no: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_EXTERNAL_POSTING_PAGE,
+	yes: DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_INTERNAL_POSTING_PAGE,
 };
 
 export const DYNAMIC_PAGES_TRANSLATIONS_KEYS: { [key: string]: string } = {
 	[DYNAMIC_PAGES_CODES.LANDING_PAGE]: 'technical_settings.landing_page',
 	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_PAGE]: 'technical_settings.terms_and_conditions',
 	[DYNAMIC_PAGES_CODES.PRIVACY_POLICY_PAGE]: 'technical_settings.privacy_policy',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_INTERNAL_POSTING_PAGE]: 'technical_settings.internal_posting_page',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_EXTERNAL_POSTING_PAGE]: 'technical_settings.external_posting_page',
+	[DYNAMIC_PAGES_CODES.TERMS_AND_CONDITIONS_BOTH_POSTING_PAGE]: 'technical_settings.both_posting_page',
 };
 
 export enum APPROVAL_STATUS {
@@ -354,3 +369,11 @@ export enum QUEUE_JOB_STATUS {
 export enum QUEUE_JOB_ACTION_TYPE {
 	CV_POPULATING = 'cv_populating',
 }
+export const DOCUMENT_FILE_TYPES = ['application/x-cfb', 'doc', 'docx'];
+export const FILE_TYPES = ['video', 'pdf', ...DOCUMENT_FILE_TYPES];
+export const EXCLUDED_COUNTRIES_CODES = ['IL'];
+
+export const TABLE_ACTIONS = {
+	EDIT: 'edit',
+	DELETE: 'delete',
+};

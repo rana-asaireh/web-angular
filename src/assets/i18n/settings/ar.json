@@ -1,6 +1,7 @@
 {
     "settings": {
         "help": "المساعدة",
+        "header_banner_message" : "هذا موقع بيئة تجارب تابع لشركة KABi وهو موقع تجريبي لا يمثل الجهة",
         "hiring_program": {
             "candidate_matching_formula" : "صيغة مطابقة المرشح",
             "sub_field":"حقل فرعي مطابق",
@@ -34,6 +35,8 @@
             "comparison_order": "الفارق المسموح للدرجة"
         },
         "sorting_criteria": {
+            "sector": "قطاع",
+            "skills": "مهارات",
             "sorting_criteria": "معيار الترتيب",
             "select_criteria": "اختر معيار",
             "similar_job_titles": "عناوين الوظائف المتشابهة",
@@ -162,6 +165,8 @@
         },
         "admin": {
             "users": "المستخدمون",
+            "users.this_candidate_already_exists" : "المرشح موجود بالفعل كمستخدم داخلي",
+            "users.convert_to_admin" : "تحويل إلى مسؤول",
             "users.create_label": "إنشاء علامة المستخدمين ",
             "users.create_button": "إنشاء زر المستخدمين",
             "users.last_active_on": "آخر نشاط في",
@@ -187,6 +192,7 @@
             "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.delete_text_confirm": "هل أنت متأكد أنك تريد حذف {{role}}؟",
             "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
+            "roles.created_success_message":"تم إنشاء الدور بنجاح",
             "roles.edited_success_message":"تم تعديل الدور بنجاح",
             "roles.role_name": "اسم الدور",
             "status_key": "الحالة",
@@ -215,7 +221,37 @@
             "delegate_period": "فترة التفويض",
             "delegate": "تفويض",
             "not_specified": "غير محدد المدة",
-            "edit_user_delegation": "تعديل تفويض المستخدم"
+            "edit_user_delegation": "تعديل تفويض المستخدم",
+            "users_group": {
+                "title": "مجموعة المستخدمين",
+	            "users_in_group": "أعضاء المجموعة",
+	            "group_name": "اسم المجموعة",
+	            "role": "الدور",
+	            "create_new": "إضافة مجموعة مستخدمين",
+	            "update_group": "تحديث مجموعة المستخدمين",
+	            "delete_group_text_confirm": "هل أنت متأكد أنك تريد حذف {{group}} ؟",
+	            "create_success": "تم إنشاء مجموعة المستخدمين بنجاح",
+	            "update_success": "تم تحديث مجموعة المستخدمين بنجاح",
+	            "create_error": "حدث خطأ أثناء إنشاء مجموعة المستخدمين"
+	        },
+            "users.users_import_success": "تم استيراد بيانات المستخدمين بنجاح",
+            "access_requests": {
+                "access_requests": "طلبات الوصول",
+                "accept": "قبول",
+                "reject": "رفض",
+                "reason": "السبب",
+                "roles": "الأدوار",
+                "update_success": "تم تحديث طلب الوصول بنجاح",
+                "pending": "قيد الانتظار",
+                "rejected": "مرفوض",
+                "accepted": "مقبول",
+                "accept_admin_access_request": "قبول طلب الوصول الإداري",
+                "reject_admin_access_request": "رفض طلب الوصول الإداري",
+                "admin_access_request_accepted_confirm_msg": "هل أنت متأكد أنك تريد قبول هذا الطلب الإداري؟",
+                "admin_access_request_rejected_confirm_msg": "هل أنت متأكد أنك تريد رفض هذا الطلب الإداري؟",
+                "admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
+                "admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
+            }
         },
         "dropdown_values": {
             "coordinator_name" :"اسم المُنسّق",
@@ -597,6 +633,11 @@
             "evaluationForms_create": "إنشاء نماذج التقييم",
             "evaluationForms_update": "تحديث نماذج التقييم",
             "evaluationForms_delete": "حذف نماذج التقييم",
+            "adminGroups": "مجموعة المستخدمين",
+            "adminGroups_create": "إنشاء مجموعة المستخدمين",
+            "adminGroups_delete": "حذف مجموعة المستخدمين",
+            "adminGroups_list": "عرض مجموعة المستخدمين",
+            "adminGroups_update": "تحديث مجموعة المستخدمين",
             "dictionary_sync": "مزامنة القاموس",
             "dictionary_list": "قائمة القاموس",
             "dictionary_get": "الحصول على القاموس",
@@ -634,6 +675,7 @@
             "jobPost_action": "إجراء إعلان الوظيفة",
             "interview": "مقابلة",
             "interview_create": "إنشاء مقابلة",
+            "interview_schedule": "جدولة المقابلات المعلقة",
             "interview_evaluation": "تقييم مقابلة",
             "jobOffer_send_for_approvers": "إرسال عرض عمل للمعتمدين",
             "jobOffer_general_information": "معلومات عرض العمل العامة",
@@ -675,6 +717,7 @@
             "jobPost_approve": "الموافقة على إعلان وظيفة",
             "jobPost_re-open": "إعادة فتح إعلان الوظيفة",
             "jobPost_copy": "نسخ إعلان الوظيفة",
+            "jobPost_update_checklist_approvers":"تحديث المُعتمدين في مرحلة التهيئة",
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
             "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",
@@ -684,6 +727,7 @@
             "jobApplication_skip_bulk_feedback_stage": "تخطي مرحلة التغذية الراجعة في طلب التوظيف",
             "jobApplication_view_documents": "عرض وثائق طلب التوظيف",
             "jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
+            "jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
             "jobOffer_update": "تحديث عرض العمل",
             "jobOffer_list": "قائمة عرض العمل",
             "jobOffer_history": "سجل عرض العمل",
@@ -890,6 +934,7 @@
             "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
             "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
             "auditLog_list": "عرض سجل التعديلات",
+            "auditLog_security_list": "عرض سجل تعديلات الأمان",
             "auditLog": "سجل التعديلات",
             "careerFairEvent": "معرض الوظائف",
             "careerFairEvent_list": "قائمة معرض الوظائف",
@@ -968,7 +1013,12 @@
             "company_update": "الشركة - تعديل",
             "company_delete": "الشركة - حذف",
             "jobVacancyRequisitions": "طلب شاغر وظيفي",
-            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث"
+            "jobVacancyRequisitions_update": "طلب شاغر وظيفي - تحديث",
+            "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح",
+            "adminAccessRequest": "طلب الوصول الإداري",
+            "adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
+            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري",
+            "dashboardItems_view_candidate_analytics": "عرض تحليلات المرشحين"
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1332,7 +1382,7 @@
             "benefit": "مزايا",
             "deduction": "خصم",
             "free_text": "نص حر",
-            "no_selected_add":"لم يتم إضافة {{selectedTab}}",
+            "no_selected_add": "لم يتم إضافة {{selectedTab}}",
             "benefit_name": "اسم الميزة",
             "variable_name_v1": "اسم المتغير",
             "formula": "المعادلة",
@@ -1361,7 +1411,18 @@
             "approvers_list": "قائمة المعتمدين",
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
-            "approval_flow": "مسار الموافقة"
+            "approval_flow": "مسار الموافقة",
+            "salary_position": "وظيفة الراتب",
+            "add_salary_position": "إضافة وظيفة الراتب",
+            "edit_salary_position": "تعديل وظيفة الراتب",
+            "position_name":"اسم الوظيفة",
+            "min_salary":"الحد الأدنى للراتب",
+            "max_salary":"الحد الأقصى للراتب",
+            "average_salary":"متوسط الراتب",
+            "salary_position_updated_successfully": "تم تحديث وظيفة الراتب بنجاح",
+            "enable_auto_approval":"تفعيل الموافقة التلقائية",
+            "auto_approval_trigger_after_days":"تنفيذ الموافقة التلقائية بعد (عدد أيام)",
+            "auto_approval_trigger_success": "تم تحديث تفعيل الموافقة التلقائية بنجاح"
         },
         "interview_settings": {
             "interview_settings": "إعدادات المقابلة"
@@ -1411,7 +1472,17 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
-            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل"
+            "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
+            "email_timing": "توقيت البريد الإلكتروني",
+            "date_time": "التاريخ والوقت",
+            "before": "قبل",
+            "after": "بعد",
+            "joining_date_time": "تاريخ و وقت الانضمام",
+             "email_trigger_based_on": "اختيار النقطة المرجعية",
+             "num_of_days": "عدد الأيام",
+             "num_of_hours": "عدد الساعات",
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1449,6 +1520,9 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "add_e_signature": "إضافة التوقيع الإلكتروني",
+            "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
+            "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
             "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
             "bypass_stage_hint": "يسمح بتخطي هذه المرحلة إذا لزم الأمر.",
             "notify_candidate_resign_hint": "إشعار المرشح للاستقالة من وظيفته الحالية.",
@@ -1551,6 +1625,8 @@
             "category_deleted_successfully": "تم حذف الفئة بنجاح",
             "category_item_deleted_successfully": "تم حذف عنصر الفئة بنجاح",
             "in_charge_required": "اسم المسؤول مطلوب",
+            "all_approvers_must_be_selected": "الرجاء تحديد جميع المعتمدين",
+            "all_in_charges_must_be_selected": "الرجاء تحديد جميع المسؤولين",
             "can_confirmed_required_v1": "اسم الموافق مطلوب",
             "update": "تحديث",
             "is_two_way_upload": "هل هو تحميل باتجاهين؟",
@@ -1580,7 +1656,7 @@
             "exportable": "قابل للتصدير",
             "templates": {
                 "header": "قوالب المراحل",
-                "create": "انشاء قال جديد",
+                "create": "انشاء قالب جديد",
                 "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
@@ -1612,9 +1688,21 @@
             "total_score": "إجمالي النقاط",
             "value": "القيمة",
             "calculated_score": "النقاط المحسوبة",
+            "calculations": "الحسابات",
+            "points": "نقاط",
+            "name": "الاسم",
+            "evaluation_score" : "نقاط التقييم",
+            "assign_incharge_during_hiring_process": "تحديد المسؤول خلال عملية التوظيف  ",
             "field": "حقل",
             "criteria_name": "المعيار",
-            "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح"
+            "weighted_form_submitted_successfully": "تم ارسال النموذج المعتمد على الأوزان بنجاح",
+            "request_on_demand": "طلب عند الحاجة",
+            "auto_calculated": "حساب المعيار تلقائيا",
+            "configuration": "إعدادات حساب المعيار",
+            "editable": "قابل للتعديل",
+            "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا",
+             "selecting_joining_date": "اختيار تاريخ الانضمام",
+            "select_joining_date": "حدد تاريخ الانضمام"
         },
         "job_questions": {
             "name_v1": "الاسم",
@@ -1648,6 +1736,7 @@
             "label_en": "التسمية باللغة الإنجليزية",
             "career_fair": "معرض الوظائف",
             "is_sensitive_data": "بيانات حساسة",
+            "is_secondary_email": "استخدم كالبريد الإلكتروني الثانوي",
             "prefix": "البادئة",
             "max_number_of_characters_v2": "اقصى عدد  من الحروف",
             "today": "اليوم",
@@ -1694,6 +1783,7 @@
             "configs": "الاعدادات",
             "dynamic_document": "مستند ديناميكي",
             "form_builder": "منشئ النماذج",
+            "number_of_inputs": "عدد المدخلات",
             "fields_builder": "منشئ حقول",
             "reg_form_builder_list": "قائمة منشئ نماذج التسجيل",
             "add_new": "أضف جديد",
@@ -1813,7 +1903,15 @@
                 "created_successfully": "تم إنشاء التصنيف الجديد بنجاح!",
                 "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف التصنيف {{category}}؟",
                 "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة التصنيف {{category}}؟"
-            }
+            },
+            "reference_check": "التحقق من المرجع",
+            "employee_email": "البريد الإلكتروني المتعلق بالتوظيف",
+            "maximum_number_of_references": "الحد الأقصى لعدد المراجع",
+            "min_less_than_max_error": "يجب أن يكون الحد الأدنى لعدد المراجع أقل من الحد الأقصى.",
+            "view_calender": "عرض التقويم",
+            "joining_date": "تاريخ الانضمام",
+            "joining_date_time": "تاريخ و وقت الانضمام",
+            "minimum_number_of_references": "الحد الأدنى لعدد المراجع"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
@@ -1972,7 +2070,7 @@
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",
-            "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
+            "jssi": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
             "create_new_visa": "إنشاء تأشيرة جديدة",
@@ -2015,7 +2113,8 @@
             "dynamic_document_delete_confirmation": "هل أنت متأكد انك تريد حذف المستند الديناميكي؟",
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
-            "dynamic_document": "مستند ديناميكي"
+            "dynamic_document": "مستند ديناميكي",
+            "click_to_upload": "إضعط هنا لرفع صورة"
         },
         "requisitions": {
             "job_vacancy": "طلب شاغر وظيفي",

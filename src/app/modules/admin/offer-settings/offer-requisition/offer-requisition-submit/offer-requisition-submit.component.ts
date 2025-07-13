@@ -19,7 +19,8 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	isApproverFirst = true;
 	loaded = false;
 	inRange = false;
-
+	autoApprove = false;
+	numberOfDays = 0;
 	constructor(
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
@@ -31,8 +32,11 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	ngOnInit(): void {
 		this.type = this.activatedRoute.snapshot.paramMap.get('type');
 		this.activatedRoute.queryParams.subscribe(params => {
-			this.isApproverFirst = params.approvers_first === 'true';
-			this.inRange = params.in_range === 'true';
+			const { approvers_first, in_range, auto_approve, number_of_days } = params;
+			this.isApproverFirst = approvers_first === 'true';
+			this.inRange = in_range === 'true';
+			this.autoApprove = auto_approve === 'true';
+			this.numberOfDays = number_of_days ? +number_of_days : 0;
 		});
 		this.loadOfferRequisition();
 	}
@@ -75,22 +79,24 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		}
 		this.currentOfferRequisition = request;
 		this.loading = true;
-		this.offerRequisitionService.update(request).subscribe(
-			() => {
-				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {
-					classname: 'bg-success text-light',
-				});
-				setTimeout(() => {
+		this.offerRequisitionService
+			.update({ ...request, auto_approve: this.autoApprove, number_of_days: this.numberOfDays })
+			.subscribe(
+				() => {
+					this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {
+						classname: 'bg-success text-light',
+					});
+					setTimeout(() => {
+						this.loading = false;
+						this.router.navigate(['/admin/offer-settings/offer-requisition']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
 					this.loading = false;
-					this.router.navigate(['/admin/offer-settings/offer-requisition']);
-				}, REDIRECT_AFTER_TIME);
-			},
-			() => {
-				this.loading = false;
-				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_failed'), {
-					classname: 'bg-danger text-light',
-				});
-			},
-		);
+					this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_failed'), {
+						classname: 'bg-danger text-light',
+					});
+				},
+			);
 	}
 }

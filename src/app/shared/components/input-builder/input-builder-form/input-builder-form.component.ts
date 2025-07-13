@@ -17,15 +17,18 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_INPUTS,
+	DYNAMIC_DOCUMENT,
+	EMPLOYEE_EMAIL,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	MAX_FLOAT_LENGTH,
+	REFERENCE_CHECK,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -35,6 +38,8 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { JoiningDateModalComponent } from '@modules/admin/stages-builder/joining-date-modal/joining-date-modal.component';
+import { IJoiningDatesChanged } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -63,13 +68,22 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
 	@Input() resetOnChangeInputType = true;
+	@Input() showReferenceErrorMessageLimits = false;
 	@Output() inputTypeChanged = new EventEmitter();
+	@Output() joiningDatesChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
+	@Input() showIsJoiningDateCheckBox = false;
+	@Input() showIsJoiningDateTimeCheckBox = false;
+	@Input() showAddSignature = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() showTranslatedLabels = false;
 	@Input() showVisibilityConfiguration = false;
 	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
+	isJoiningDateCheckBoxShown = false;
+	isJoiningDateTimeCheckBoxShown = false;
+	isAddSignatureCheckBoxShown = false;
+	isSecondaryEmailCheckBoxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -78,6 +92,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	defaultLanguage = '';
 	LANGUAGE = LANGUAGE;
 	websiteSettings?: WebsiteSettings;
+	REFERENCE_CHECK = REFERENCE_CHECK;
+	canShowAcceptCustomValues = false;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -101,6 +117,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			hideTopLabel: true,
 		},
 	});
+	isSecondaryEmailCheckbox: DynamicInput | undefined;
 
 	dropdownValues?: InputBase<string>;
 	acceptedUploadTypes: InputBase<string> = new Dropdown({
@@ -287,6 +304,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
+			removeControllerOnDestroy: true,
 		},
 	};
 	minAge: DynamicInput = {
@@ -351,6 +369,36 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 	};
 
+	maximumNumberOfReferences: InputBase<number> = new InputBase({
+		label: '',
+		key: 'maximum_number_of_references',
+		validation: {
+			required: true,
+		},
+		config: {
+			min: 1,
+		},
+		value: 1,
+	});
+
+	minimumNumberOfReferences: InputBase<number> = new InputBase({
+		label: '',
+		key: 'minimum_number_of_references',
+		validation: {
+			required: true,
+		},
+		config: {
+			min: 1,
+		},
+		value: 1,
+	});
+
+	joningDateCheckBox?: DynamicInput;
+	joningDateTimeCheckBox?: DynamicInput;
+	addSignature?: DynamicInput;
+	selectedJoiningDates?: SelectedDate[];
+	selectedJoiningDays?: number[];
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private translateService: TranslateService,
@@ -358,7 +406,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		private modalService: NgbModal,
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
-		private inputBuilderService: InputBuilderService,
+		public inputBuilderService: InputBuilderService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -366,6 +414,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.getWebsiteSettings();
 		this.initializeForm();
 		this.generateDropdownValuesInput();
+		this.checkCanAcceptCustomValues();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
 			min: this.min.value,
@@ -375,8 +424,32 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 	}
 
+	checkCanAcceptCustomValues(): void {
+		this.canShowAcceptCustomValues = this.inputBuilderService.canAddCustomValues({
+			inputKey: this.inputData?.key,
+			form: this.formGroup,
+		});
+	}
+
 	getWebsiteSettings() {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	openCalenderModal(): void {
+		const joiningDateModal = this.modalService.open(JoiningDateModalComponent);
+		const modalComponentInstance = joiningDateModal.componentInstance;
+		modalComponentInstance.allowedJoiningDates = this.selectedJoiningDays;
+		modalComponentInstance.selectedJoiningDates = this.selectedJoiningDates;
+		modalComponentInstance.isMultiPeriodJoiningDateCalendar = this.websiteSettings?.enable_multi_period_joining_date_calendar;
+		modalComponentInstance.formGroup = this.formGroup;
+		joiningDateModal.result.then(({ joiningDates }: IJoiningDatesChanged) => {
+			this.selectedJoiningDates = joiningDates;
+			this.selectedJoiningDays = joiningDates.map(({ day }) => day);
+			this.joiningDatesChanged.emit({
+				joiningDates: this.selectedJoiningDates,
+				joiningDays: this.selectedJoiningDays,
+			});
+		});
 	}
 
 	generateDropdownValuesInput() {
@@ -414,6 +487,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				exists: this.defaultLanguage === LANGUAGE.EN,
 			},
 		};
+	}
+
+	get isJoiningDate(): boolean {
+		return this.formGroup?.value?.is_joining_date;
+	}
+
+	get isJoiningDateTime(): boolean {
+		return this.formGroup?.value?.is_joining_date_time;
 	}
 
 	ngAfterViewInit(): void {
@@ -458,6 +539,60 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
+	initializeJoiningDateCheckBox({ value }: { value: boolean }): void {
+		this.joningDateCheckBox = {
+			key: 'is_joining_date',
+			label: 'settings.form_builder.joining_date',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
+	initializeJoiningDateTimeCheckBox({ value }: { value: boolean }): void {
+		this.joningDateTimeCheckBox = {
+			key: 'is_joining_date_time',
+			label: 'settings.form_builder.joining_date_time',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
+	initializeAddSignature({ value }: { value: boolean }): void {
+		this.addSignature = {
+			key: 'add_signature',
+			label: 'settings.stages_builder.add_e_signature',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+	initializeSecondaryEmailCheckBox({ value }: { value: boolean }): void {
+		this.isSecondaryEmailCheckbox = {
+			key: 'is_secondary_email',
+			label: 'settings.form_builder.is_secondary_email',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value,
+			config: {
+				hideTopLabel: true,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
 	initializeForm(): void {
 		this.choice = new TextArea({
 			key: 'choice',
@@ -473,6 +608,15 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		});
 
+		this.initializeJoiningDateCheckBox({
+			value: !!this.inputData?.is_joining_date,
+		});
+		this.initializeJoiningDateTimeCheckBox({
+			value: !!this.inputData?.is_joining_date_time,
+		});
+		this.initializeAddSignature({ value: !!this.inputData?.add_signature });
+		this.initializeSecondaryEmailCheckBox({ value: !!this.inputData?.config?.is_secondary_email });
+
 		// show sub/all input types options
 		this.availableInputTypesOption = this.getAvailableInputTypesAsOptions();
 		this.fillAdditionalInputTypes();
@@ -486,8 +630,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = !!this.inputData.validations?.min;
-			this.maxDate.value = !!this.inputData.validations?.max;
+			this.minDate.value = !!this.inputData.validations?.min_date;
+			this.maxDate.value = !!this.inputData.validations?.max_date;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
@@ -500,7 +644,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.multiple.value = this.inputData.multiple;
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
-			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
+			this.canAcceptCustomValues.value = this.inputData?.config?.addTag;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
 			this.isVisibleToInternalDatabaseView.value = this.inputData?.visible_to_internal_data_hub_view;
@@ -508,6 +652,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
+			this.maximumNumberOfReferences.value = this.inputData.maximum_number_of_references;
+			this.minimumNumberOfReferences.value = this.inputData.minimum_number_of_references;
+			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
+			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -516,6 +664,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		if (!this.showTranslatedLabels && this.showLabel) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		}
+		if (this.inputData?.type === REFERENCE_CHECK) {
+			this.addReferenceLimitsControlsToFormGroup();
 		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
@@ -570,6 +721,24 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		}
 		this.updateNumberOfCharactersValidation();
 		this.checkIfCanShowSensitiveCheckbox();
+		this.checkIfCanShowJoiningDateCheckbox();
+		this.checkIfCanShowJoiningDateTimeCheckbox();
+		this.checkIfCanSecondaryEmailCheckbox();
+		this.checkIfCanShowAddSignatureCheckbox();
+	}
+
+	addReferenceLimitsControlsToFormGroup(): void {
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
+		referenceLimits.forEach(reference => {
+			this.formGroup.addControl(reference.key, this.inputsGenerator.generateFormControl(reference));
+		});
+	}
+
+	removeReferenceLimitsControlsFromFormGroup(): void {
+		const referenceLimits = [this.maximumNumberOfReferences, this.minimumNumberOfReferences];
+		referenceLimits.forEach(reference => {
+			this.formGroup.removeControl(reference.key);
+		});
 	}
 
 	checkIfCanShowSensitiveCheckbox(): void {
@@ -581,6 +750,26 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				this.inputBuilderInputs.TEXT_INPUT,
 				this.inputBuilderInputs.PHONE,
 			].includes(this.formGroup.getRawValue().inputTypes);
+	}
+
+	checkIfCanShowJoiningDateCheckbox(): void {
+		this.isJoiningDateCheckBoxShown =
+			this.showIsJoiningDateCheckBox && this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
+	}
+
+	checkIfCanShowJoiningDateTimeCheckbox(): void {
+		this.isJoiningDateTimeCheckBoxShown =
+			this.showIsJoiningDateTimeCheckBox &&
+			this.inputBuilderInputs.DATE === this.formGroup.getRawValue().inputTypes;
+	}
+
+	checkIfCanShowAddSignatureCheckbox(): void {
+		this.isAddSignatureCheckBoxShown =
+			this.showAddSignature && this.formGroup.getRawValue().inputTypes === DYNAMIC_DOCUMENT;
+	}
+
+	checkIfCanSecondaryEmailCheckbox(): void {
+		this.isSecondaryEmailCheckBoxShown = EMPLOYEE_EMAIL === this.formGroup.getRawValue().inputTypes;
 	}
 
 	removeAllControls(): void {
@@ -596,6 +785,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'inputValues',
 			'dropdownValues',
 			'is_sensitive_data',
+			'is_joining_date',
+			'is_joining_date_time',
+			'add_signature',
 		].forEach(control => this.formGroup.removeControl(control));
 	}
 
@@ -742,47 +934,57 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.min.validation = { max: this.max.value };
 	}
 
-	inputTypesChanged($event: any): void {
+	inputTypesChanged($event: { id: string }): void {
+		const {
+			DROPDOWN_LIST,
+			DROPDOWN_VALUES: DROPDOWN_VALUES_KEY,
+			DATE,
+			MULTIPLE_CHOICES,
+			SINGLE_CHOICES,
+		} = INPUT_BUILDER_TYPES;
 		this.selectedInputTypeValue = $event.id;
 		if (this.resetOnChangeInputType) {
 			this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
 		}
-		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && this.dropdownValues) {
+		if ($event.id === DROPDOWN_VALUES_KEY && this.dropdownValues) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else if (this.formGroup.contains('dropdownValues')) {
 			this.formGroup.removeControl('dropdownValues');
 		}
+		if ($event.id === REFERENCE_CHECK) {
+			this.maximumNumberOfReferences.value = 1;
+			this.minimumNumberOfReferences.value = 1;
+			this.addReferenceLimitsControlsToFormGroup();
+		} else {
+			this.removeReferenceLimitsControlsFromFormGroup();
+		}
 
 		this.initShowFilterAsInput();
-		if ($event.id !== INPUT_BUILDER_TYPES.SINGLE_CHOICES && $event.id !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+		if (![SINGLE_CHOICES, MULTIPLE_CHOICES, DROPDOWN_LIST].includes($event.id)) {
 			this.inputValues.clear();
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
+		if ($event.id !== DATE) {
+			if (this.joningDateCheckBox) {
+				this.joningDateCheckBox.value = false;
+			}
+			if (this.joningDateTimeCheckBox) {
+				this.joningDateTimeCheckBox.value = false;
+			}
+		}
 		this.resetInputValidations();
 		this.checkIfCanShowSensitiveCheckbox();
+		this.checkIfCanShowJoiningDateCheckbox();
+		this.checkIfCanShowJoiningDateTimeCheckbox();
+		this.checkIfCanSecondaryEmailCheckbox();
+		this.checkIfCanShowAddSignatureCheckbox();
 		this.inputTypeChanged.emit($event);
-	}
-
-	resetInputFilterInput(): void {
-		// hide filter for textarea and upload inputs
-		if (
-			this.inputData?.config &&
-			(this.selectedInputTypeValue === INPUT_BUILDER_TYPES.UPLOAD ||
-				this.selectedInputTypeValue === INPUT_BUILDER_TYPES.FREE_TEXT)
-		) {
-			this.inputData.searchable = false;
-			this.formGroup.patchValue({ searchable: false });
-			this.formGroup.patchValue({ show_filter_as: null });
-		}
-
-		if (this.formGroup.value.searchable) {
-			this.formGroup.patchValue({ show_filter_as: this.selectedInputTypeValue });
-		}
 	}
 
 	dropDownValueChanged($event: any): void {
 		this.selectedDropDownValue = $event.id;
+		this.checkCanAcceptCustomValues();
 	}
 
 	initShowFilterAsInput(inputData?: DynamicInput | undefined): void {
@@ -961,5 +1163,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(option)}`),
 			};
 		});
+	}
+
+	onJoiningCheckboxChange({ isJoiningDate }: { isJoiningDate: boolean }): void {
+		const joiningDateControl = this.formGroup.get('is_joining_date');
+		const joiningDateTimeControl = this.formGroup.get('is_joining_date_time');
+		isJoiningDate ? joiningDateTimeControl?.setValue(false) : joiningDateControl?.setValue(false);
 	}
 }

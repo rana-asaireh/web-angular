@@ -3,10 +3,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Applicant } from '@shared/models/applicant';
-import { Stage, StageAction } from '@shared/models/stages.model';
+import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
@@ -16,6 +16,10 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { EditApprovalsModalResultData } from '../edit-approvers-modal/edit-approvers-modal.model';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
 	templateUrl: './move-candidate-to-next-stage-modal.component.html',
@@ -27,6 +31,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	nextStage!: Stage;
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() candidateMovedToNextStage = new EventEmitter<any>();
+	@Output() formSubmitted = new EventEmitter<EditApprovalsModalResultData>();
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
 	formGroup: FormGroup = new FormGroup({});
@@ -45,6 +50,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private downloadProfileService: DownloadProfileService,
 		private currentUserService: CurrentUserService,
 		private stageBuilderService: StagesBuilderService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -64,6 +70,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			title: this.modalHeader,
 			submitLabel: 'others.yes',
 			isCloseButtonShown: false,
+			scrollable: false,
 		};
 	}
 
@@ -129,26 +136,52 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
-		let htmlProfile = '';
-		if (
-			this.nextStage?.actions &&
-			this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)
-		) {
+		this.handleNextStageActions();
+	}
+
+	private handleNextStageActions(): void {
+		const nextStageActions = this.nextStage?.actions || [];
+
+		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
 			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
 				(data: any) => {
-					htmlProfile = data;
-					this.closeConfirmationModal(htmlProfile);
+					this.closeConfirmationModal({ htmlProfile: data });
 				},
 				() => {
 					this.closeConfirmationModal();
 				},
 			);
+		} else if (
+			nextStageActions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
+		) {
+			this.openEditApprovalModal();
 		} else {
 			this.closeConfirmationModal();
 		}
 	}
 
-	closeConfirmationModal(htmlProfile?: string): void {
+	openEditApprovalModal(): void {
+		const modalRef = this.talentAcquisitionService.openEditApproversModal({
+			stage: this.nextStage,
+			applicantIds: [this.applicantData._id],
+		});
+
+		modalRef.componentInstance.formSubmitted.subscribe((checkListItemApprovers: EditApprovalsModalResultData) => {
+			modalRef.componentInstance.loading = true;
+			this.closeConfirmationModal({ checkListItemApprovers, modalRef });
+		});
+	}
+
+	closeConfirmationModal({
+		htmlProfile,
+		checkListItemApprovers,
+		modalRef,
+	}: {
+		htmlProfile?: string;
+		checkListItemApprovers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
+	} = {}): void {
 		const { notify_candidate: notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
 		const result = {
 			applicantDataId: this.applicantData._id,
@@ -156,9 +189,15 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			cc_stakeholders,
 			notifyCandidate,
 			htmlProfile,
+			check_list_items_approvers: checkListItemApprovers,
 			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
+			...(modalRef && {
+				setModalLoadingFalse: () => {
+					modalRef.componentInstance.loading = false;
+				},
+			}),
 		};
-		this.modal.close(result);
+		this.formSubmitted.emit(result);
 		this.candidateMovedToNextStage.emit(result);
 		this.closeModal.emit();
 	}

@@ -10,7 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
 import { AgencyService } from '../../services/agency.service';
-import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-shared-job-item',
@@ -43,7 +43,7 @@ export class SharedJobItemComponent implements OnInit {
 			label: 'agency.import_bulk_cv',
 			validation: { required: false },
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				fileUploadType: 'as-button',

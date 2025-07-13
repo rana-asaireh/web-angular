@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthenticatedGuard } from './guards/authenticated.guard';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
-import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
@@ -31,6 +30,7 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
+import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 
 const routes: Routes = [
 	{
@@ -89,6 +89,14 @@ const routes: Routes = [
 			{
 				path: 'users',
 				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
+			},
+
+			{
+				path: 'access-requests',
+				loadChildren: () =>
+					import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
+						m => m.AdminAccessRequestsModule,
+					),
 			},
 			{
 				path: 'hiring-program',
@@ -251,6 +259,13 @@ const routes: Routes = [
 				path: 'career-fair-events',
 				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
 				canActivate: [CareerFairGuard],
+			},
+			{
+				path: 'banned-candidates',
+				loadChildren: () =>
+					import('./modules/admin/banned-candidates/banned-candidates.module').then(
+						m => m.BannedCandidatesModule,
+					),
 			},
 			{
 				path: 'multi-employer',

@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -10,6 +10,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 
 @Component({
 	selector: 'hyr-accept-offer-modal',
@@ -30,7 +31,8 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 	@Input() isSignatureRequired = false;
 	@Input() isInitialSignatureRequired = false;
 	@Input() isApproveReasonRequired = false;
-	@Input() allowedJoiningDates?: number[];
+	@Input() allowedJoiningDates: number[] = []; // Array of allowed days [1, 2, 3, ...]
+	@Input() selectedJoiningDates: SelectedDate[] = []; // Array of allowed date objects { day, month, year }[]
 	@Input() publicActionId!: string;
 	@Input() stageName!: string;
 	isUserLoggedIn = false;
@@ -43,6 +45,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private currentuserService: CurrentUserService,
 		private recaptchaService: RecaptchaService,
+		private joiningDateInputService: JoiningDateFieldService,
 	) {}
 
 	reason: DynamicInput = {
@@ -64,10 +67,11 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 		},
 		config: {
 			markDisabled: (date: NgbDate): boolean => {
-				if (!this.allowedJoiningDates?.length) {
-					return false;
-				}
-				return !this.allowedJoiningDates.includes(date.day);
+				return this.joiningDateInputService.checkDisabledDates({
+					dateValue: date,
+					joiningDates: this.selectedJoiningDates,
+					joiningDays: this.allowedJoiningDates,
+				});
 			},
 		},
 	};
@@ -86,6 +90,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 				}) || this.config.labels.modalTitle,
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
+			scrollable: false,
 		};
 		this.checkIfReasonRequired();
 	}
@@ -101,6 +106,7 @@ export class AcceptOfferModalComponent implements OnInit, OnDestroy {
 	}
 
 	submit(): void {
+		this.formGroup.markAllAsTouched();
 		if (this.isJoiningDateRequired) {
 			this.formGroup.value.joining_date = yearMonthDay(this.formGroup.value.joining_date);
 		}

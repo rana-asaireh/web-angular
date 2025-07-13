@@ -9,6 +9,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,11 +21,12 @@ export class MainNavMenuService {
 	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
 
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
+		const { delegation_feature } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
 		const canViewBudgetedVacancies =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -32,6 +34,15 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
+		const havePermissionToViewJobsTabs =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
 
 		const mainNavItems = [
 			{
@@ -40,7 +51,7 @@ export class MainNavMenuService {
 				id: '1',
 				icon: 'ri-dashboard-3-fill',
 				children: [],
-				link: '/admin/dashboard/job-analytics',
+				link: this.currentUserService.getDashboardDefaultPage(),
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
@@ -98,8 +109,8 @@ export class MainNavMenuService {
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer(),
-
+							this.currentUserService.isSiteEmployer() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -131,6 +142,11 @@ export class MainNavMenuService {
 									(this.currentUserService.isSuperAdmin() ||
 										this.currentUserService.isSiteEmployer() ||
 										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
+							},
+							{
+								title: 'talent_acquisition.pending_interview_scheduling',
+								link: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
 							},
 							{
 								title: 'fields_list.completed_interviews',
@@ -172,7 +188,7 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: true,
+						hasPermission: !this.currentUserService.isSiteManager() && havePermissionToViewJobsTabs,
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -199,14 +215,9 @@ export class MainNavMenuService {
 				],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					!this.currentUserService.isSiteMangerSystem() &&
-					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-						this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-						this.currentUserService.isSuperAdmin() ||
-						this.currentUserService.isSiteEmployer() ||
-						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
+					!this.currentUserService.isSiteManager() &&
+					(havePermissionToViewJobsTabs ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE)),
 			},
 			{
 				section: 'profile',
@@ -233,6 +244,11 @@ export class MainNavMenuService {
 						title: 'job_seeker.my_jobs',
 						link: '/job-seeker/jobs/my-jobs',
 						hasPermission: !websiteSettings?.hide_my_jobs_from_candidate_side,
+					},
+					{
+						title: 'job_seeker.referred_candidates',
+						link: '/job-seeker/jobs/referred-candidates',
+						hasPermission: this.jobSeekerJobsService.shouldDisplayReferredCandidates(),
 					},
 					{
 						title: 'job_seeker.suggested_jobs',
@@ -288,6 +304,7 @@ export class MainNavMenuService {
 				hasPermission:
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
+				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
 			},
 			{
 				section: 'career-fair-events',
@@ -329,7 +346,7 @@ export class MainNavMenuService {
 			// 	userType: USER_TYPES.ADMIN,
 			// 	hasPermission:
 			// 		false &&
-			// 		websiteSettings.delegation_feature &&
+			// 		delegation_feature &&
 			// 		![USER_TYPES.SYSTEM, USER_TYPES.JOB_SEEKER].some(userType => userType === this.userData?.type) &&
 			// 		!!this.userData?.delegated_users?.length,
 			// 	otherIncludedLinksInsideSection: ['/admin/delegation-transactions'],
@@ -339,7 +356,7 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-fill',
-				link: `/admin/users${websiteSettings.delegation_feature ? '/list' : ''}`,
+				link: `/admin/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
@@ -352,7 +369,8 @@ export class MainNavMenuService {
 						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
-						...(websiteSettings.delegation_feature && {
+
+						...((delegation_feature || canViewUsersGroupTab) && {
 							children: [
 								{
 									title: 'settings.admin.users',
@@ -362,10 +380,22 @@ export class MainNavMenuService {
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: true,
+									hasPermission: delegation_feature,
+								},
+								{
+									title: 'settings.admin.users_group.title',
+									link: '/admin/users/group-users',
+									hasPermission: canViewUsersGroupTab,
 								},
 							],
 						}),
+					},
+					{
+						title: 'settings.admin.access_requests.access_requests',
+						link: '/admin/access-requests',
+						hasPermission:
+							websiteSettings.sso_enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST),
 					},
 					{
 						title: 'settings.hiring_program.hiring_programs',
@@ -692,6 +722,11 @@ export class MainNavMenuService {
 						],
 					},
 					{
+						title: 'others.banned_candidates',
+						link: '/admin/banned-candidates',
+						hasPermission: this.currentUserService.isSuperAdmin(),
+					},
+					{
 						title: 'settings.offer_settings.offer_settings',
 						link: '/admin/offer-settings',
 						hasPermission:
@@ -958,6 +993,13 @@ export class MainNavMenuService {
 							!this.currentUserService.isEmployerSystem() &&
 							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},
+					{
+						title: 'audit_log.audit_log_security_settings',
+						link: '/admin/audit-log/security',
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_SECURITY_LIST),
+					},
 				],
 			},
 			{
@@ -977,6 +1019,16 @@ export class MainNavMenuService {
 				icon: 'ri-settings-6-fill',
 				children: [],
 				link: '/system-admin/technical-support',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'currency-rates',
+				title: 'technical_settings.currency_exchange.title',
+				id: '22',
+				icon: 'ri-exchange-line',
+				children: [],
+				link: '/system-admin/currency-rates',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
@@ -1044,7 +1096,7 @@ export class MainNavMenuService {
 				id: '16',
 				icon: 'ri-user-fill',
 				children: [],
-				link: `agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
+				link: `/agency/agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
 				userType: USER_TYPES.AGENCY,
 				hasPermission: true,
 			},

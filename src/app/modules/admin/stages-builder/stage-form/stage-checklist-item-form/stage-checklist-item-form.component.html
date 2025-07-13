@@ -1,4 +1,8 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closePopup()" [isLoading]="isUploading">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitStageChecklistItemPopup()"
+	[isLoading]="isUploading"
+>
 	<ng-template #itemTemplate>
 		<div class="px-3 mt-3" *ngIf="form">
 			<div class="col-12 col-lg-6 mb-3 px-2">
@@ -12,17 +16,8 @@
 						(dropDownSearch)="
 							loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()
 						"
-						(dropdownChanged)="
-							countriesChanged(
-								$event,
-								'projectLocations',
-								'selectedProjectLocations',
-								'excludeProjectLocations'
-							)
-						"
-						(dropdownCleared)="
-							selectedCountryCleared('selectedProjectLocations', 'excludeProjectLocations')
-						"
+						(dropdownChanged)="countriesChanged($event, 'projectLocations', 'selectedProjectLocations')"
+						(dropdownCleared)="selectedCountryCleared('selectedProjectLocations')"
 					></hyr-form-input>
 					<hyr-form-input class="mt-3" [input]="excludeProjectLocations" [form]="form"></hyr-form-input>
 				</div>
@@ -37,16 +32,9 @@
 							loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
 						"
 						(dropdownChanged)="
-							countriesChanged(
-								$event,
-								'candidateNationalities',
-								'selectedCandidateNationalities',
-								'excludeCandidateNationalities'
-							)
+							countriesChanged($event, 'candidateNationalities', 'selectedCandidateNationalities')
 						"
-						(dropdownCleared)="
-							selectedCountryCleared('selectedCandidateNationalities', 'excludeCandidateNationalities')
-						"
+						(dropdownCleared)="selectedCountryCleared('selectedCandidateNationalities')"
 					></hyr-form-input>
 					<hyr-form-input class="mt-3" [input]="excludeCandidateNationalities" [form]="form"></hyr-form-input>
 				</div>
@@ -57,22 +45,16 @@
 						(dropDownSearch)="
 							loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()
 						"
-						(dropdownChanged)="
-							countriesChanged(
-								$event,
-								'countryOfResidence',
-								'selectedCountryOfResidence',
-								'excludeCountriesOfResidence'
-							)
-						"
-						(dropdownCleared)="
-							selectedCountryCleared('selectedCountryOfResidence', 'excludeCountriesOfResidence')
-						"
+						(dropdownChanged)="countriesChanged($event, 'countryOfResidence', 'selectedCountryOfResidence')"
+						(dropdownCleared)="selectedCountryCleared('selectedCountryOfResidence')"
 					></hyr-form-input>
 					<hyr-form-input class="mt-3" [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
 				</div>
 			</div>
-			<div class="row border-bottom py-4 px-2" *ngIf="salaryScaleLevelsSchemas.length">
+			<div
+				class="row border-bottom py-4 px-2"
+				*ngIf="![REFERENCE_CHECK].includes(selectedInputType) && salaryScaleLevelsSchemas.length"
+			>
 				<label class="col-12 mt-2 font-weight-bolder text-capitalize">
 					{{ 'man_power_plan.salary_scale_levels' | translate }}</label
 				>
@@ -102,7 +84,10 @@
 				</div>
 			</div>
 
-			<div class="row border-bottom p-4" *ngIf="isMultiInchargeShown">
+			<div
+				class="row border-bottom p-4"
+				*ngIf="![REFERENCE_CHECK].includes(selectedInputType) && isMultiInchargeShown"
+			>
 				<div>
 					<label class="font-weight-bolder">
 						{{ 'settings.stages_builder.in_charge' | translate
@@ -131,49 +116,81 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-12 px-2 pt-3 pb-4">
+			<div class="col-12 px-2 pt-3" [ngClass]="{ 'pb-4': this.selectedInputType !== REFERENCE_CHECK }">
 				<div
-					class="d-flex flex-column"
 					*ngFor="let level of inchargeLevels?.controls; let index = index; let last = last"
-					class="px-2 pt-4"
-					[ngClass]="{ 'pb-4': last }"
+					class="pt-4"
+					[ngClass]="{ 'pb-4': last, 'px-2': this.selectedInputType !== REFERENCE_CHECK }"
 				>
-					<label class="mt-2 font-weight-bolder text-capitalize"
-						><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
-						{{ 'settings.stages_builder.in_charge' | translate }}
-						<hyr-required-field-indicator></hyr-required-field-indicator>
-					</label>
+					<div class="d-flex justify-content-between">
+						<label class="mt-2 font-weight-bolder text-capitalize"
+							><span *ngIf="form.value.is_multi_levels_incharge"> {{ index + 1 }}- </span>
+							{{ 'settings.stages_builder.in_charge' | translate }}
+							<hyr-required-field-indicator
+								*ngIf="!this.form?.value?.assign_incharge_during_hiring_process"
+							></hyr-required-field-indicator>
+						</label>
+						<div
+							class="d-flex gap-2 flex-wrap align-items-center"
+							*ngIf="!index && selectedInputType !== REFERENCE_CHECK"
+						>
+							<hyr-dynamic-input-painter
+								[inputData]="requestOnDemandInput"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									uncheckOtherFieldIfChecked({
+										checked: $event.event.control.value,
+										field: assignInchargeDuringHiringProcess.key
+									})
+								"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="assignInchargeDuringHiringProcess"
+								[formGroup]="form"
+								(checkboxUpdated)="
+									uncheckOtherFieldIfChecked({
+										checked: $event.event.control.value,
+										field: requestOnDemandInput.key
+									})
+								"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
 					<div
 						class="d-flex flex-column gap-2 text-capitalize"
 						*ngIf="!form.value.two_way_upload || !form.value.document"
 					>
-						<hyr-dynamic-input-painter
-							[inputData]="uploadFromRecruiter"
-							[formGroup]="inchargeLevelGroup(index)"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-dynamic-input-painter>
-						<hyr-dynamic-input-painter
-							[inputData]="uploadFromHiringManager"
-							[formGroup]="inchargeLevelGroup(index)"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-dynamic-input-painter>
+						<ng-container *ngIf="selectedInputType !== REFERENCE_CHECK">
+							<hyr-dynamic-input-painter
+								[inputData]="uploadFromRecruiter"
+								[formGroup]="inchargeLevelGroup(index)"
+								(checkboxUpdated)="inChargeCheckBoxUpdated()"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="uploadFromHiringManager"
+								[formGroup]="inchargeLevelGroup(index)"
+								(checkboxUpdated)="inChargeCheckBoxUpdated()"
+							></hyr-dynamic-input-painter>
+						</ng-container>
 						<hyr-dynamic-input-painter
 							[inputData]="uploadFromAgency"
 							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="selectedInputType !== BAYANATI_GRADE && !multiEmployerEnabled"
+							*ngIf="
+								![BAYANATI_GRADE, REFERENCE_CHECK].includes(selectedInputType) && !multiEmployerEnabled
+							"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							[inputData]="uploadFromCandidate"
 							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="selectedInputType !== BAYANATI_GRADE"
+							*ngIf="![BAYANATI_GRADE, REFERENCE_CHECK].includes(selectedInputType)"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							[inputData]="uploadFromOfficer"
 							[formGroup]="inchargeLevelGroup(index)"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="selectedInputType !== BAYANATI_GRADE"
+							*ngIf="![BAYANATI_GRADE, REFERENCE_CHECK].includes(selectedInputType)"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							class="officer-list w-100"
@@ -181,14 +198,24 @@
 							[formGroup]="inchargeLevelGroup(index)"
 							(dropDownChanged)="officersListUpdated()"
 							[disabled]="!form.value?.inchargeLevels?.[index].uploadFromOfficer"
-							*ngIf="inchargeOfficersInputs[index] && selectedInputType !== BAYANATI_GRADE"
+							*ngIf="
+								inchargeOfficersInputs[index] &&
+								![BAYANATI_GRADE, REFERENCE_CHECK].includes(selectedInputType)
+							"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="d-flex row" *ngIf="form.value.document && form.value.two_way_upload">
+					<div
+						class="d-flex row"
+						*ngIf="
+							[REFERENCE_CHECK].includes(selectedInputType) ||
+							(form.value.document && form.value.two_way_upload)
+						"
+					>
 						<hyr-dynamic-input-painter
 							[inputData]="level1Incharge"
 							[formGroup]="form"
 							class="col-12 col-lg-4 mt-2"
+							[disabled]="[REFERENCE_CHECK].includes(selectedInputType)"
 							(dropDownChanged)="level1InchargeChanged()"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
@@ -199,13 +226,23 @@
 							*ngIf="form.value.level1_incharge?.includes(IN_CHARGE.OFFICER)"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="d-flex row" *ngIf="form.value.document && form.value.two_way_upload">
+					<div
+						class="d-flex row"
+						*ngIf="
+							[REFERENCE_CHECK].includes(selectedInputType) ||
+							(form.value.document && form.value.two_way_upload)
+						"
+					>
 						<hyr-dynamic-input-painter
 							[inputData]="level2Incharge"
 							[formGroup]="form"
+							[disabled]="[REFERENCE_CHECK].includes(selectedInputType)"
 							class="col-12 col-lg-4 mt-2"
 							(dropDownChanged)="level2InchargeChanged()"
 						></hyr-dynamic-input-painter>
+						<p *ngIf="[REFERENCE_CHECK].includes(selectedInputType)" class="text-color col-12 mt-3">
+							{{ 'settings.stages_builder.references_will_be_included_automatically' | translate }}
+						</p>
 						<hyr-dynamic-input-painter
 							class="col-12 col-lg-4 mt-2"
 							[inputData]="inchargeOfficers"
@@ -214,14 +251,19 @@
 							*ngIf="form.value.level2_incharge?.includes(IN_CHARGE.OFFICER)"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="text-danger fs-11">
-						<div *ngIf="inChargeRequiredError" class="my-1">
+					<div class="text-danger fs-11 col-12 px-0">
+						<div *ngIf="inChargeUploadError" class="my-1">
 							{{ 'settings.stages_builder.in_charge_required' | translate }}
 						</div>
 					</div>
 				</div>
+				<div class="text-danger fs-11">
+					<div *ngIf="inChargeLevelsError" class="my-1">
+						{{ 'settings.stages_builder.all_in_charges_must_be_selected' | translate }}
+					</div>
+				</div>
 			</div>
-			<div class="row border-bottom border-top py-4 px-2">
+			<div class="row border-bottom border-top py-4 px-2" *ngIf="![REFERENCE_CHECK].includes(selectedInputType)">
 				<div class="d-flex flex-column gap-2 col-12 col-lg-6">
 					<hyr-form-input
 						*ngIf="isFieldShown"
@@ -235,7 +277,12 @@
 						[inputData]="isSensitiveDataCheckbox"
 						[formGroup]="form"
 					></hyr-dynamic-input-painter>
-					<hyr-form-input class="text-capitalize" [input]="requiredField" [form]="form"></hyr-form-input>
+					<hyr-form-input
+						*ngIf="![REFERENCE_CHECK].includes(selectedInputType)"
+						class="text-capitalize"
+						[input]="requiredField"
+						[form]="form"
+					></hyr-form-input>
 					<div
 						class="fit-width-content"
 						*ngIf="
@@ -300,9 +347,11 @@
 					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
 					(form.value.document &&
 						form.value.two_way_upload &&
-						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)))
+						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)) ||
+					this.selectedInputType === REFERENCE_CHECK)
 			"
 			class="border-bottom p-4"
+			[ngClass]="{ 'border-top': this.selectedInputType === REFERENCE_CHECK }"
 		>
 			<hyr-custom-emails-checklist
 				[form]="form"
@@ -310,7 +359,11 @@
 				[itemObject]="itemObject"
 			></hyr-custom-emails-checklist>
 		</div>
-		<div class="col-12 p-4 border-bottom" *ngIf="form && !form.value.document">
+		<div
+			class="col-12 p-4 border-bottom"
+			[ngClass]="![REFERENCE_CHECK].includes(selectedInputType) ? '' : 'border-top'"
+			*ngIf="form && !form.value.document"
+		>
 			<div class="mb-3">
 				<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
 			</div>
@@ -320,11 +373,50 @@
 				[availableInputTypes]="availableInputTypes"
 				[additionalInputOptions]="availableAdditionalInputOptions"
 				(inputTypeChanged)="inputTypeChanged($event)"
+				(joiningDatesChanged)="joiningDatesChanged($event)"
 				[resetOnChangeInputType]="false"
 				[showIsSensitiveDataCheckbox]="true"
+				[showIsJoiningDateCheckBox]="true"
+				[showIsJoiningDateTimeCheckBox]="true"
+				[showAddSignature]="true"
 				[showConfirmationMessageForSensitiveDataCheckbox]="false"
 				[fullWidth]="true"
+				[showReferenceErrorMessageLimits]="showReferenceErrorMessageLimits"
 			></hyr-input-builder-form>
+			<ng-container *ngIf="[COMPOSITE].includes(selectedInputType)">
+				<div class="col-4 my-4 px-0">
+					<hyr-form-input
+						[input]="dynamicInputLevelsCounter"
+						(decrement)="removeLastDynamicInput()"
+						(increment)="addDynamicInput()"
+						[form]="form"
+					></hyr-form-input>
+				</div>
+				<div class="d-flex flex-column gap-2">
+					<div *ngFor="let inputLevel of inputLevels.controls; let index = index">
+						<label class="mt-2 font-weight-bolder text-capitalize"
+							><span> {{ index + 1 }}- </span>
+							{{ 'settings.form_builder.input' | translate }}
+							<hyr-required-field-indicator></hyr-required-field-indicator>
+						</label>
+						<hyr-input-builder-form
+							[formGroup]="$any(inputLevel)"
+							[showDependency]="isCompositeFieldLogicEnabled"
+							[formFields]="compositeInputFields"
+							[inputData]="itemObject?.additional_inputs?.[index]"
+							[availableInputTypes]="availableInputTypes"
+							[resetOnChangeInputType]="false"
+							[showIsSensitiveDataCheckbox]="false"
+							[showConfirmationMessageForSensitiveDataCheckbox]="false"
+							[fullWidth]="true"
+							[showValidations]="isCompositeFieldLogicEnabled"
+							[showNumberOfCharacters]="isCompositeFieldLogicEnabled"
+							[showWithComment]="false"
+						></hyr-input-builder-form>
+					</div>
+				</div>
+			</ng-container>
+
 			<div *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT" class="mt-3">
 				<hyr-form-input
 					[form]="form"
@@ -434,7 +526,7 @@
 								(checkboxUpdated)="canConfirmCheckboxUpdated(index)"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
-								[inputData]="officerApprovers"
+								[inputData]="index ? multiOfficerApprovers : officerApprovers"
 								[formGroup]="levelGroup(index)"
 								(dropDownChanged)="officersListUpdated()"
 								[disabled]="!form.value?.levels?.[index]?.officerCanConfirm"
@@ -445,7 +537,7 @@
 			</div>
 			<div class="error-messages text-danger fs-11">
 				<div *ngIf="canApproveError" class="my-1">
-					{{ 'settings.stages_builder.can_confirmed_required_v1' | translate }}
+					{{ 'settings.stages_builder.all_approvers_must_be_selected' | translate }}
 				</div>
 			</div>
 		</div>

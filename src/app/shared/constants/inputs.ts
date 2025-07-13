@@ -149,6 +149,7 @@ export enum DROPDOWN_VALUES {
 	HUB_COMPANY_SIZE = 'hub_company_size',
 	COMMUNICATION_CHANNEL = 'communication_channel',
 	COMPANY = 'company',
+	REFERRED_BY = 'referred_by',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {
@@ -188,6 +189,9 @@ export const UNLIMITED_LIST_LIMIT = 1000;
 export const VISA_MANAGEMENT = 'visa_management';
 export const DYNAMIC_DOCUMENT = 'dynamic_document';
 export const BAYANATI_GRADE = 'bayanati_grade';
+export const REFERENCE_CHECK = 'reference_check';
+export const COMPOSITE = 'composite';
+export const EMPLOYEE_EMAIL = 'employee_email';
 export const TEXT_INPUT_DEFAULT_MIN_MAX = {
 	min: 1,
 	max: 1000,
@@ -293,3 +297,6 @@ export enum TEXT_BOX_INPUT_TYPE {
 export const NUMBER_OF_CANDIDATES_FILTER = [10, 25, 50];
 
 export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), BAYANATI_GRADE, VISA_MANAGEMENT];
+
+export const FILE_UPLOAD_EXCEL_ACCEPT_VALUES =
+	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel';

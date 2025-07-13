@@ -9,6 +9,8 @@ import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
+import { Params } from '@angular/router';
+import { Observable } from 'rxjs';
 
 export interface DynamicInput {
 	_id?: string;
@@ -25,6 +27,9 @@ export interface DynamicInput {
 	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
+	is_joining_date?: boolean; // for date input
+	allowed_joining_days?: number[]; // for date input
+	selected_joining_dates?: SelectedDate[]; // for date input
 	value?: any;
 	values?: any[]; // for populated answers
 	dropdown_values_options_exist?: boolean;
@@ -54,6 +59,10 @@ export interface DynamicInput {
 	currency?: string;
 	is_sensitive_data?: boolean;
 	visible_to_internal_data_hub_view?: boolean;
+	maximum_number_of_references?: number;
+	minimum_number_of_references?: number;
+	is_joining_date_time?: boolean;
+	add_signature?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -63,7 +72,9 @@ export interface DynamicInputConfigs {
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
+	fileUploadBtnIcon?: string;
 	labelTemplate?: TemplateRef<any>;
+	is_secondary_email?: boolean;
 	classes?: string;
 	addTag?: boolean | ((term: string) => Promise<unknown>);
 	labelClasses?: string;
@@ -72,10 +83,12 @@ export interface DynamicInputConfigs {
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
+	markForCheck?: boolean;
 	isReadOnly?: boolean;
 	orderMaxLimit?: number;
 	radioListClasses?: string;
 	translationsPrefix?: string;
+	labelTranslationVariables?: { [key: string]: string | number };
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
 	with_bar?: boolean;
@@ -99,7 +112,6 @@ export interface DynamicInputConfigs {
 	customDatePicker?: boolean; // Used to change design Date picker
 	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
-	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
@@ -115,12 +127,13 @@ export interface DynamicInputConfigs {
 	isFlat?: boolean;
 	relatedRangeFilterKey?: string;
 	fileUploadType?: fileUpload;
+	fileUploadBtnSize?: string;
+	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
-	isTagMenu?: boolean;
 	publicActionId?: string;
 	fileMaxSize?: string;
 	uploadButtonLabel?: string;
@@ -151,6 +164,8 @@ export interface DynamicInputConfigs {
 	uploadFailed?: () => void;
 	isUploadedFilePublic?: boolean;
 	with_order?: boolean;
+	customValidator?: (file: File) => Observable<boolean>;
+	clearable?: boolean;
 }
 
 export interface Validations {
@@ -223,7 +238,7 @@ export interface SchemaConfig {
 	if not passed as true the filter will not check for
 	website settings value and will always show the section/options
 	*/
-	fieldVisibiltyDependsOn?: string;
+	fieldVisibilityDependsOn?: string;
 	affectedFiltersToReset?: string[];
 	deletedOptions?: string[];
 	abilityToShowDeletedItems?: boolean;
@@ -240,10 +255,16 @@ export interface SchemaConfig {
 	countryKey?: string;
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 	isWithTextTruncate?: boolean;
+	action?: string;
+	params?: Params;
 }
 
 export interface DateObjectFormat {
 	year: number;
 	month: number;
 	day: number;
+}
+
+export interface DynamicDocumentInputAnswer {
+	[key: string]: string;
 }

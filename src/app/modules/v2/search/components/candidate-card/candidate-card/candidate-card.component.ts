@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { getAlpha } from '@shared/utilities/url';
+
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -20,6 +20,7 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -116,8 +117,13 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
 		if (this.websiteSettings && this.profile) {
-			this.currency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
-			this.defaultCurrency = this.websiteSettings?.default_currency_obj.abbreviation;
+			this.currency = decodeHtmlEntities({
+				str: this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency,
+			});
+
+			this.defaultCurrency = decodeHtmlEntities({
+				str: this.websiteSettings?.default_currency_obj.abbreviation,
+			});
 		}
 	}
 
@@ -182,9 +188,7 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 	}
 
 	viewProfile(): void {
-		window.open(
-			`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
-		);
+		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`);
 	}
 
 	loadCandidate(): void {

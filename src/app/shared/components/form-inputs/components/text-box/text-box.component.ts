@@ -10,7 +10,6 @@ import {
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
-	SimpleChanges,
 } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
@@ -41,6 +40,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	minErrorMsg = false;
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
+	layoutDirection = 'ltr';
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -160,6 +160,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.layoutDirection = document?.dir;
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
@@ -172,8 +173,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (this.input.validation && this.validationDiffer && simpleChanges.keyReference) {
+	ngOnChanges(): void {
+		if (this.input?.validation && this.validationDiffer) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
 			if (changes) {

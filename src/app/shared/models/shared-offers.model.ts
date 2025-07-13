@@ -36,11 +36,15 @@ export interface Approver extends ApprovedByJobseeker {
 
 	order: number;
 	action_by: Admin;
+	auto_approve: boolean;
 	on_behalf: Admin;
 }
 
 export interface SharedOffersModel {
 	_id: string;
+	approvers_first: boolean;
+	approvers_updated: boolean;
+	shared_with_approvers: boolean;
 	approved_by_jobseeker: ApprovedByJobseeker;
 	approved_by_approvers: number;
 	offer_letter: OfferLetter;

@@ -18,6 +18,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -49,6 +50,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private surveyLayoutService: SurveyLayoutService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.criteriaNamesList = [];
 	}
@@ -66,6 +68,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 				return {
 					_id: this.removeSpaces(criteriaForm.name),
 					name: criteriaForm.name,
+					display_name: this.getFieldTranslation.transform(criteriaForm),
 				};
 			});
 		}
@@ -122,11 +125,12 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			this.criteriaFormsList.categories.push({
 				_id: this.removeSpaces(event.input.key),
 				name: event.input.label,
+				display_name: event.input.label,
 			});
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+			const index = this.criteriaFormsList.categories.findIndex((element: SurveyGetModel) => {
 				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
 			});
 			this.removeCategory(index);
@@ -277,7 +281,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
 			return;
 		}
-		const categories = this.generateSurveyPayload().categories;
+		const surveyData = this.generateSurveyPayload();
 		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
@@ -285,7 +289,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.form = this.formGroup;
-		modal.componentInstance.categories = categories;
+		modal.componentInstance.categories = surveyData;
 		modal.componentInstance.content = this.surveyLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.survey_marking_criteria;
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
@@ -304,7 +308,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory(index);
+				this.removeCategory(this.criteriaFormsList.categories[index].name);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});

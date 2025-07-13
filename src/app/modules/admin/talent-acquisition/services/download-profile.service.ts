@@ -105,7 +105,7 @@ export class DownloadProfileService {
 						}
 						let fieldValue = '';
 						if (education[fieldKey]?._id) {
-							fieldValue = education[fieldKey]?.translations[currentLang]?.job_seeker;
+							fieldValue = education[fieldKey]?.translations?.[currentLang]?.job_seeker;
 						} else if (Array.isArray(education[fieldKey])) {
 							fieldValue = education[fieldKey].join(', ');
 						} else if (
@@ -220,7 +220,7 @@ export class DownloadProfileService {
 			?.map((fieldKey: any) => {
 				let customFieldValue = '';
 				if (jobSeeker?.custom_fields[fieldKey]?._id) {
-					customFieldValue = jobSeeker?.custom_fields[fieldKey]?.translations[currentLang]?.job_seeker;
+					customFieldValue = jobSeeker?.custom_fields?.[fieldKey]?.translations?.[currentLang]?.job_seeker;
 				} else if (Array.isArray(jobSeeker?.custom_fields[fieldKey])) {
 					jobSeeker?.custom_fields[fieldKey].forEach((field: any) => {
 						for (const [key, value] of Object.entries(field)) {
@@ -311,7 +311,6 @@ export class DownloadProfileService {
                 }
                 .d-block {
           display: block;
-        
           -webkit-flex-wrap: wrap;
                     flex-wrap: wrap;
                 }
@@ -348,7 +347,6 @@ export class DownloadProfileService {
                 .section-body div {
                     -webkit-flex-wrap: wrap;
                     justify-content: space-between;
-        
                 }
                 .section-item {
         display: inline-block;
@@ -368,7 +366,6 @@ export class DownloadProfileService {
                     flex-wrap: wrap;
                     background: #fafafaa3;
                     margin-bottom: 10px;
-        
                 }
                 p {
                 padding: 1px 0;
@@ -391,12 +388,10 @@ export class DownloadProfileService {
                 * {
                     overflow-wrap: break-word;
                     font-family: "Loew Next Arabic";
-        
                 }
                 h2, h6 {
                     margin: 4px 0;
                 }
-        
             </style>
         </head>
         <body class="${translate.currentLang}">
@@ -553,7 +548,6 @@ export class DownloadProfileService {
                     <h2>${this.translate.instant('job_seeker.certificates')}</h2>
                       <div class="d-block w-100">
                          ${this.getCertificates(jobSeeker)}
-        
                     </div>
                 </div>
                 <div class="section-body ${jobSeeker.skills?.length ? '' : 'd-none'}">

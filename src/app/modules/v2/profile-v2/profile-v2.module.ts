@@ -26,6 +26,7 @@ import { ProfileSchemaBuilderSingularComponent } from './components/profile-v2/p
 import { ProfileSchemaBuilderMultipleBadgedValuesComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-multiple-badged-values/profile-schema-builder-multiple-badged-values.component';
 import { ProfileSchemaBuilderCustomViewHeaderComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-custom-view-header/profile-schema-builder-custom-view-header.component';
 import { InternalDataHubModule } from '../internal-data-hub/internal-data-hub.module';
+import { CvConfirmationModalComponent } from './components/profile-v2/cv-confirmation-modal/cv-confirmation-modal.component';
 const declarations = [
 	ProfileV2Component,
 	ProfileSubmitModalComponent,
@@ -50,6 +51,7 @@ const declarations = [
 		ProfileSchemaBuilderSingularComponent,
 		ProfileSchemaBuilderMultipleBadgedValuesComponent,
 		ProfileSchemaBuilderCustomViewHeaderComponent,
+		CvConfirmationModalComponent,
 	],
 	imports: [
 		CommonModule,

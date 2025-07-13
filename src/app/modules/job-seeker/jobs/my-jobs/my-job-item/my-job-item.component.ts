@@ -10,7 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JOB_SEEKER_ACTIONS_KEYS, USER_TYPES } from '@shared/constants/users';
 
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { RESCHEDULE_INTERVIEW_STATUS, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
 import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
@@ -58,6 +58,10 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
 	acceptingInterview = false;
 	rejectingInterview = false;
+	canCandidateSuggestInterviewDateOnReject = false;
+	jobPostTitle = '';
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	hasChecklistItems = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -87,6 +91,14 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				return offer.active_offer && offer.stage === this.currentStage?._id;
 			});
 		}
+
+		this.getJobTitle();
+	}
+
+	getJobTitle() {
+		this.jobPostTitle =
+			this.jobItem?.job_post?.translations?.[this.language]?.title ||
+			this.jobItem?.job_post?.basic_details?.title;
 	}
 
 	ngOnChanges(changes: SimpleChanges) {
@@ -116,11 +128,20 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.canSeeStages = this.websiteSettings.job_seeker_can_see_stages;
-		this.canSeeAllUploadedDocuments = this.websiteSettings.show_candidate_document;
-		this.canSeeCurrentProcessStage = this.websiteSettings.job_seeker_can_see_current_process_stage;
-		this.candidateCanUpdateJoiningDate = this.websiteSettings.job_seeker_can_update_joining_date;
-		this.canRescheduleInterview = this.websiteSettings.job_seeker_can_reschedule_interview;
+		const {
+			job_seeker_can_see_stages,
+			show_candidate_document,
+			job_seeker_can_see_current_process_stage,
+			job_seeker_can_update_joining_date,
+			job_seeker_can_reschedule_interview,
+			enable_candidate_suggested_interview_dates,
+		} = this.websiteSettings || {};
+		this.canSeeStages = job_seeker_can_see_stages;
+		this.canSeeAllUploadedDocuments = show_candidate_document;
+		this.canSeeCurrentProcessStage = job_seeker_can_see_current_process_stage;
+		this.candidateCanUpdateJoiningDate = job_seeker_can_update_joining_date;
+		this.canRescheduleInterview = job_seeker_can_reschedule_interview;
+		this.canCandidateSuggestInterviewDateOnReject = enable_candidate_suggested_interview_dates;
 		this.setUpActionList();
 		this.setUpJobDetailsCard();
 	}
@@ -283,5 +304,9 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 				},
 			},
 		];
+	}
+
+	onChecklistLoaded({ hasItems }: { hasItems: boolean }): void {
+		this.hasChecklistItems = hasItems;
 	}
 }

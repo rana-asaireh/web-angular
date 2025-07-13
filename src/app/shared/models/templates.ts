@@ -22,6 +22,14 @@ export interface AlertTemplate {
 	deleted?: boolean;
 	notification_translations?: Translation;
 	sms_translations?: Translation;
+	is_delay_hidden?: boolean;
+	schedule_email_enabled?: boolean;
+	schedule_email_config?: {
+		when?: string;
+		reference_point?: string;
+		days?: number;
+		hours?: number;
+	};
 }
 
 export interface CustomEmail {

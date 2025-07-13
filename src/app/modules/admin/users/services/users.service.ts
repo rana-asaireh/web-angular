@@ -10,6 +10,9 @@ import {
 	UserEventCalendar,
 	UserSchedule,
 	UserScheduleStatus,
+	UserGroupList,
+	BulkUserPayload,
+	ImportUserError,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -83,6 +86,11 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
 
+	getAdminWithRoleWithGroups(role: string, params?: { term?: string; status?: string }): Observable<UserGroupList> {
+		const queryParams = params ? { params } : {};
+		return this.http.get<UserGroupList>(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams);
+	}
+
 	updateProfilePicture(profilePicture: string): Observable<any> {
 		return this.http.put(apiPaths.admin.users.updateProfilePicture, { profile_picture: profilePicture });
 	}
@@ -111,18 +119,16 @@ export class UsersService {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.exportAdmins, { params });
 	}
 
-	getCurrentJobTitleFromWorkExperience(workExperiences: WorkExperience[]): string {
+	getLatestWorkExperience(workExperiences: WorkExperience[]): WorkExperience {
 		const sortedWorkExperiences = workExperiences.sort((itemA: any, itemB: any) => {
 			const firstItem: any = new Date(itemA.start_date);
 			const secondItem: any = new Date(itemB.start_date);
 			return secondItem - firstItem;
 		});
 		return (
-			(
-				sortedWorkExperiences?.find((item: any) => item.default) ||
-				sortedWorkExperiences?.find((item: any) => item.currently_working) ||
-				sortedWorkExperiences?.[0]
-			)?.job || ''
+			sortedWorkExperiences?.find((item: any) => item.default) ||
+			sortedWorkExperiences?.find((item: any) => item.currently_working) ||
+			sortedWorkExperiences?.[0]
 		);
 	}
 
@@ -151,6 +157,12 @@ export class UsersService {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.loginCheck);
 	}
 
+	checkIfinternalCandidate({ email }: { email: string }): Observable<{ is_internal_candidate: boolean }> {
+		return this.http.get<{ is_internal_candidate: boolean }>(
+			apiPaths.admin.users.isInternalCandidate.replace('{email}', email),
+		);
+	}
+
 	mapUsersToOptions(users: User[] | Admin[]): Option[] {
 		return users.map(user => {
 			return {
@@ -177,5 +189,18 @@ export class UsersService {
 		}
 
 		return Promise.reject();
+	}
+
+	getUsersTemplate(): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.users.downloadUsersTemplate);
+	}
+
+	importUsers(
+		payload: BulkUserPayload[],
+	): Observable<{
+		message?: 'file imported Successfully';
+		errors?: ImportUserError[];
+	}> {
+		return this.http.post(apiPaths.admin.users.importUsers, payload);
 	}
 }

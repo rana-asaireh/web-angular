@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables';
+@import 'variables.scss';
 
 @mixin box-sizing() {
 	-webkit-box-sizing: border-box;
@@ -234,6 +234,12 @@
 				transform: rotate(360deg);
 			}
 		}
+	}
+
+	.ng-select-top.ng-dropdown-panel {
+		display: flex;
+		flex-direction: column-reverse;
+		margin-bottom: 0.25rem !important;
 	}
 
 	.ng-arrow-wrapper {

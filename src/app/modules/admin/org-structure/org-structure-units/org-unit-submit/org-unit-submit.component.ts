@@ -14,6 +14,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-org-unit-submit',
@@ -71,6 +72,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.modalSchema = {
 			title: !this.unitId ? 'settings.org_structure.unit.create_new_unit' : 'settings.update',
 			submitLabel: !this.unitId ? 'others.submit' : 'settings.update',
+			scrollable: false,
 		};
 	}
 
@@ -102,11 +104,12 @@ export class OrgUnitSubmitComponent implements OnInit {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
 			if (!this.form.invalid) {
+				const formValue = objectDeepCopy(this.form.value);
 				const orgUnitTranslation = {};
-				this.form.value.translations.forEach((translation: any) => {
+				formValue.translations.forEach((translation: any) => {
 					orgUnitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
 				});
-				const formData = this.form.value;
+				const formData = formValue;
 				// to keep support old data in the backend
 				formData.name = orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
 					? orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name

@@ -75,7 +75,12 @@
 							<hyr-form-input [input]="canBeSkipped" [form]="form"></hyr-form-input>
 						</ng-container>
 						<div *ngIf="isWeightedFormStageAction">
-							<hyr-weighted-form [formGroup]="form" [stageDetails]="stageDetails"></hyr-weighted-form>
+							<hyr-weighted-form
+								[formGroup]="form"
+								[stageDetails]="stageDetails"
+								(criteriaFieldsUpdated)="criteriaFields = $event"
+								[criteriaFields]="criteriaFields"
+							></hyr-weighted-form>
 						</div>
 						<ng-container *ngIf="isOfferCycleStageAction">
 							<hyr-dynamic-input-painter
@@ -135,7 +140,11 @@
 						</ng-container>
 					</div>
 					<div class="col-12 mt-3" *ngIf="form.value.joining_date_required && isOfferCycleStageAction">
-						<hyr-dynamic-input-painter [inputData]="joiningDates" [formGroup]="form">
+						<hyr-dynamic-input-painter
+							[inputData]="joiningDates"
+							[formGroup]="form"
+							(dateChanged)="dateChanged({ date: $event.event.date })"
+						>
 						</hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -268,7 +277,7 @@
 				<hyr-button
 					*ngIf="canAddNewCheckListItem"
 					type="btn-secondary"
-					(clicked)="openAddNewCheckListItem(category)"
+					(clicked)="openAddNewCheckListItem({category})"
 					label="settings.stages_builder.add_new_check_list_item_v1"
 				>
 				</hyr-button>

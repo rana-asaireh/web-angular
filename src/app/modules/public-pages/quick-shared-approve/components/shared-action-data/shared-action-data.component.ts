@@ -1,9 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AdminAccessRequestItem } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { EducationInformation } from '@shared/models/profile.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -26,6 +28,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
+	@Input() adminAccessRequest?: AdminAccessRequestItem;
 	@Input() offerStage?: Stage;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
@@ -34,12 +37,17 @@ export class SharedActionDataComponent implements OnInit {
 		INTERVIEW_ACTION: string;
 		CANDIDATE_OFFER_ACTION: string;
 		ON_SITE_SIGNATURE: string;
+		UPDATE_EDUCATION_INFORMATION: string;
+		ADMIN_ACCESS_REQUEST: string;
 	};
 	@Input() currentStageName!: string;
 	@Input() showJustLastOrgUnit = true;
+	@Input() isLoading = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	@Output() invitationAction = new EventEmitter();
+	@Output() updateEducationInformationSubmitted = new EventEmitter();
+
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
@@ -61,6 +69,10 @@ export class SharedActionDataComponent implements OnInit {
 		if (this.offer) {
 			this.replaceOfferVariables();
 		}
+	}
+
+	get approverAsJobSeeker(): JobSeeker {
+		return this.approver as JobSeeker;
 	}
 
 	resetAcceptRejectValues() {
@@ -133,5 +145,9 @@ export class SharedActionDataComponent implements OnInit {
 				this.offer.routing_doc_content,
 			);
 		}
+	}
+
+	updateEducationInformationClicked(event: { education_information: EducationInformation }): void {
+		this.updateEducationInformationSubmitted.emit(event);
 	}
 }

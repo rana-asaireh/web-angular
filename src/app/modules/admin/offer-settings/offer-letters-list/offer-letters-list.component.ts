@@ -58,20 +58,20 @@ export class OfferLettersListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.term || '',
 			};
-			this.paginationService.pagination.page = +(params.get('page') || '1');
+			const page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 
 			// get offer list list
-			this.getAllList();
+			this.getAllList(page);
 			this.getOfferLetterRolePermissions();
 		});
 	}
 
-	getAllList(): void {
+	getAllList(page: number): void {
 		this.isLoading = true;
 		this.offerLetterTypeService[this.offerType]
 			.getAll({
-				page: this.paginationService.pagination.page,
+				page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
 				limit: '12',
@@ -80,11 +80,7 @@ export class OfferLettersListComponent implements OnInit {
 			.subscribe(
 				data => {
 					this.offerLettersList = data;
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page,
-						data.totalDocs,
-						data.limit,
-					);
+					this.paginationService.setPagination(page, data.totalDocs, data.limit);
 					this.isLoading = false;
 				},
 				() => {
@@ -140,7 +136,7 @@ export class OfferLettersListComponent implements OnInit {
 						},
 						() => {
 							// set search bar filter to active
-							this.getAllList();
+							this.getAllList(this.paginationService.pagination.page);
 							this.loading = false;
 						},
 					);

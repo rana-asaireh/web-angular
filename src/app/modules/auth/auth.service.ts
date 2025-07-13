@@ -23,7 +23,6 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
-import { getAlpha } from '@shared/utilities/url';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -31,6 +30,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
+import { ApiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -62,7 +62,9 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
-	) {}
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	/**
 	 * Submit login request to get user data
@@ -145,30 +147,29 @@ export class AuthService {
 	 * Submit a request to reset the password
 	 * @return Observable
 	 */
-	resetPassword(restPasswordData: any): Observable<any> {
-		return this.http
-			.put(
-				apiPaths.auth.restPassword
-					.replace('{id}', restPasswordData.userId)
-					.replace('{token}', restPasswordData.token),
-				restPasswordData,
-				this.httpOptions,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	resetPassword(restPasswordData: any): Observable<ApiResponse> {
+		const { userId, token, withLogOut } = restPasswordData;
+		let url = apiPaths.auth.restPassword.replace('{id}', userId).replace('{token}', token);
+		// If an unusual login is detected, a reset email link will sent to the user with flag with_logout=true to logout from all sessions
+		if (withLogOut) {
+			url += '&with_logout=true';
+		}
+		return this.http.put(url, restPasswordData, this.httpOptions).pipe(
+			map((data: ApiResponse) => {
+				return data;
+			}),
+		);
 	}
 
 	/**
 	 * Submit a request to reset the password
 	 * @return Observable
 	 */
-	refreshToken(oldToken: string): Observable<any> {
+	refreshToken(oldToken: string, refresh_token: string): Observable<any> {
 		return this.http
 			.post(apiPaths.auth.refreshToken, {
 				token: oldToken,
+				refresh_token,
 			})
 			.pipe(
 				map((data: any) => {
@@ -215,7 +216,13 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	microsoftAuth(clientId: string, authority: string): Observable<{ accessToken: string }> {
+	microsoftAuth({
+		authority,
+		clientId,
+	}: {
+		authority: string;
+		clientId: string;
+	}): Observable<{ accessToken: string }> {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
@@ -244,7 +251,7 @@ export class AuthService {
 		});
 	}
 
-	zoomAuth(clientId: string): Observable<string> {
+	zoomAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
@@ -268,6 +275,8 @@ export class AuthService {
 					}
 					this.zoomChannel?.close();
 				};
+			} else {
+				subscribe.error('interview.there_is_a_problem_with_zoom_code');
 			}
 		});
 	}
@@ -442,10 +451,11 @@ export class AuthService {
 			)
 			.pipe(
 				map((prepareUserData: UserData) => {
-					prepareUserData = this.prepareUserData(prepareUserData);
-					this.currentUser.setUserData(prepareUserData, true);
-					this.currentUser.pushLoginEventToDataLayer();
-
+					if (prepareUserData?.token) {
+						prepareUserData = this.prepareUserData(prepareUserData);
+						this.currentUser.setUserData(prepareUserData, true);
+						this.currentUser.pushLoginEventToDataLayer();
+					}
 					return prepareUserData;
 				}),
 			);
@@ -474,7 +484,6 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					getAlpha() +
 					`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,
@@ -674,9 +683,7 @@ export class AuthService {
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
-		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${
-			window.location.origin + getAlpha()
-		}/auth`;
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
 	}
 
 	onLoginPassed(returnUrl?: string): void {
@@ -733,11 +740,12 @@ export class AuthService {
 		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
+				const refresh_token = userData.refresh_token;
 				userData = this.prepareUserData(userData);
 				this.currentUserService.setUserData(userData, true);
 				this.currentUserService?.setToken(token);
 				location.replace(this.currentUserService.getUserDefaultPage());
-				return { user: userData.user, token };
+				return { user: userData.user, token, refresh_token };
 			}),
 		);
 	}
@@ -854,6 +862,7 @@ export class AuthService {
 		return this.http.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload).pipe(
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
+				const refresh_token = userData.refresh_token;
 				userData = this.prepareUserData(userData);
 				this.currentUserService.setUserData(userData, true);
 				this.currentUserService?.setToken(token);
@@ -866,7 +875,7 @@ export class AuthService {
 					location.replace(redirectPath);
 				}
 
-				return { user: userData.user, token };
+				return { user: userData.user, token, refresh_token };
 			}),
 		);
 	}

@@ -5,7 +5,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { camelCase, upperCase } from '@shared/utilities/string';
+import { camelCase, decodeHtmlEntities, upperCase } from '@shared/utilities/string';
 import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
@@ -39,10 +39,12 @@ export class WebsiteSettingsService {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {
 				data.default_currency_obj = data.default_currency;
-				if (
+				const shouldGetCurrencyTranslation =
 					data.default_currency.translations &&
-					this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN
-				) {
+					this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN &&
+					data.default_currency.symbol !== 'SR';
+
+				if (shouldGetCurrencyTranslation) {
 					data.default_currency =
 						data.default_currency.translations[
 							upperCase(this.currentUserService.getCurrentLanguage())
@@ -53,7 +55,10 @@ export class WebsiteSettingsService {
 					data.translations?.[LANGUAGE.EN.toUpperCase()]?.company_name ||
 					data.translations?.[LANGUAGE.AR.toUpperCase()]?.company_name;
 				this.hiddenFields = data.hidden_fields;
-				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
+
+				data.default_currency = decodeHtmlEntities({
+					str: data?.default_currency.abbreviation || data?.default_currency || '',
+				});
 				this.updateTheme({
 					logo: data.logo,
 					primary_color: data.primary_color,

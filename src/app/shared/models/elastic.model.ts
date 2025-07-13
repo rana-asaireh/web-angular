@@ -14,6 +14,7 @@ export interface AggregationBucket {
 }
 export interface Aggregations {
 	value?: Aggregations;
+	filter_out?: Aggregations;
 	buckets: AggregationBucket[];
 }
 export interface Hit {

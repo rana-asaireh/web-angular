@@ -17,13 +17,16 @@
 			[interviewSlot]="interviewSlot"
 			[interviews]="interviews"
 			[documents]="documents"
+			[adminAccessRequest]="adminAccessRequest"
 			[currentStageName]="currentStageName"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 			[offerStage]="offerStage"
 			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			[websiteSettings]="websiteSettings"
+			[isLoading]="isLoading"
 			(actionClicked)="setVariablesFromRouter()"
 			(invitationAction)="doActionOnInvitation($event)"
+			(updateEducationInformationSubmitted)="updateEducationInformation($event)"
 		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!showPublicAction && !invalidStage && !isLoading" class="bg-white p-4">
@@ -74,6 +77,7 @@
 			showPublicAction &&
 			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
 			actionType !== PUBLIC_PAGE_ACTIONS.ON_SITE_SIGNATURE &&
+			actionType !== PUBLIC_PAGE_ACTIONS.UPDATE_EDUCATION_INFORMATION &&
 			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
 			!invalidStage
 		"

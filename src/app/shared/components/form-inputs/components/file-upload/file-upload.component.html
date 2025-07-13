@@ -34,12 +34,12 @@
 			class="m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="
 				input.config?.showPreviewContainer &&
-				!['drag', 'with-button'].includes(input.config?.fileUploadType) &&
+				!['drag', 'with-button', 'as-button'].includes(input.config?.fileUploadType) &&
 				(input.config?.fileUploadType !== undefined ? true : false)
 			"
 			[ngClass]="[
 				input.config?.fileUploadType ? input.config?.fileUploadType : 'drag',
-				uploader.files.length ? 'd-none' : 'd-flex',
+				uploader.files.length && input.config?.fileUploadType !== 'as-button' ? 'd-none' : 'd-flex',
 				!input?.config?.asButton ? 'uploader-wrapper' : '',
 				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
 				input.config?.fileUploadType === 'with-button' ? 'with-button' : '',
@@ -107,9 +107,8 @@
 					<hyr-button
 						*ngIf="
 							!input.config?.multiple &&
-							(input.config?.fileUploadType === 'with-button' ||
-								input.config?.fileUploadType === 'as-button') &&
-							!uploader!.files.length
+							((input.config?.fileUploadType === 'with-button' && !uploader!.files.length) ||
+								input.config?.fileUploadType === 'as-button')
 						"
 						[type]="input?.config?.fileUploadBtnType ??'btn-secondary'"
 						[icon]="input?.config?.fileUploadBtnIcon"
@@ -139,6 +138,8 @@
 						[hideLabelOn]="input.config?.hideLabelOn || ''"
 						[blockOn]="input.config?.blockOn || 'none'"
 						[block]="input.config?.block"
+						[disabled]="isUploading"
+						[loading]="isUploading"
 					></hyr-button>
 				</div>
 			</div>
@@ -162,24 +163,15 @@
 					<span
 						class="drag-drop-icon"
 						*ngIf="
-							uploadedFile?.file?.type.includes('video') ||
-								fileItem?.file?.type?.includes('video') ||
-								uploadedFile?.file?.type.includes('pdf') ||
-								fileItem?.file?.type?.includes('pdf') ||
-								uploadedFile?.file?.type.includes('doc') ||
-								uploadedFile?.file?.type.includes('docx') ||
-								fileItem?.file?.type?.includes('doc') ||
-								fileItem?.file?.type?.includes('docx');
+							isFileTypes({ file: uploadedFile?.file }) || isFileTypes({ file: fileItem?.file });
 							else isImage
 						"
 						><i
-							[ngClass]="[
-							uploadedFile?.file?.type.includes('doc') ||
-							uploadedFile?.file?.type.includes('docx') ||
-							fileItem?.file?.type?.includes('doc') ||
-							fileItem?.file?.type?.includes('docx') ?'ri-file-text-line':
-							input?.config?.icon ??'ri-upload-2-line'
-							]"
+							[ngClass]="
+                        isDocumentFileType({file:uploadedFile?.file}) || isDocumentFileType({file:fileItem?.file})
+                          ? 'ri-file-text-line'
+                          : input?.config?.icon ?? 'ri-upload-2-line'
+                      "
 							class="upload-icon text-primary position-absolute"
 						></i
 					></span>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -19,7 +20,13 @@ import { TranslateService } from '@ngx-translate/core';
 	styleUrls: ['./accept-profile-modal.component.scss'],
 })
 export class AcceptProfileModalComponent implements OnInit {
+	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
+	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
+	@Input() shouldAddDefaultDate = true;
+	@Input() title?: string;
+	@Input() submitLabel?: string;
+	@Input() enableCandidateSuggestedInterviewDates = false;
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -31,6 +38,9 @@ export class AcceptProfileModalComponent implements OnInit {
 		validations: {
 			exists: true,
 			min: generateDateObject(new Date()),
+		},
+		config: {
+			removeControllerOnDestroy: true,
 		},
 	};
 	modalSchema: ModalWrapper = {
@@ -49,13 +59,14 @@ export class AcceptProfileModalComponent implements OnInit {
 		config: {
 			meridian: true,
 			spinners: false,
+			removeControllerOnDestroy: true,
 		},
 		validations: {
 			exists: true,
 		},
 	};
 	language = '';
-
+	@Input() shouldShowDeleteForSuggestedDate = false;
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -68,13 +79,8 @@ export class AcceptProfileModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initialComment();
-		this.modalSchema = {
-			submitLabel: !this.fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request',
-			title: !this.fromCandidateSite
-				? 'talent_acquisition.accept_profile'
-				: 'talent_acquisition.reschedule_interview',
-		};
-		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.initializeModalSchema();
+		this.initializeUserInfo();
 	}
 
 	getWebsiteSettings(): void {
@@ -106,8 +112,11 @@ export class AcceptProfileModalComponent implements OnInit {
 			validations: {
 				exists: true,
 			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
 		};
-		if (!this.suggestedDates?.length) {
+		if (this.shouldAddDefaultDate) {
 			this.addNewDate();
 		}
 	}
@@ -131,13 +140,14 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			if (this.suggestedDates?.controls?.length) {
-				this.modal.close(this.formatResponse());
+				this.onAcceptReject(this.formatResponse());
 			} else {
-				this.modal.close({ comment: this.formGroup.value.comment });
+				const { comment, reason } = this.formGroup.value;
+				this.onAcceptReject({ comment, reason });
 			}
 		}
 	}
-	formatResponse(): void {
+	formatResponse(): AcceptProfileModalPayload {
 		const formattedDate = this.formGroup.value.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };
@@ -180,5 +190,28 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	removeFormGroup(index: number): void {
 		this.suggestedDates.removeAt(index);
+	}
+
+	initializeUserInfo(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	initializeModalSchema(): void {
+		const isFromCandidateSite = this.fromCandidateSite;
+
+		this.modalSchema = {
+			submitLabel: isFromCandidateSite ? 'talent_acquisition.request' : 'talent_acquisition.save',
+			title: isFromCandidateSite
+				? 'talent_acquisition.reschedule_interview'
+				: 'talent_acquisition.accept_profile',
+		};
+
+		if (this.title) {
+			this.modalSchema.title = this.title;
+		}
+
+		if (this.submitLabel) {
+			this.modalSchema.submitLabel = this.submitLabel;
+		}
 	}
 }

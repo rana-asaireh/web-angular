@@ -1,5 +1,5 @@
 <div class="d-flex flex-column vh-100">
-	<div class="d-flex justify-content-end p-3">
+	<div *ngIf="canShowDownloadButton" class="d-flex justify-content-end p-3">
 		<hyr-button label="talent_acquisition.download" classes="btn-primary" (clicked)="downloadFile()"> </hyr-button>
 	</div>
 
@@ -17,13 +17,4 @@
 		class="vh-100"
 		[ngClass]="[!documentLoaded ? 'd-none' : '']"
 	></ngx-doc-viewer>
-
-	<pdf-viewer
-		*ngIf="type === 'PDF'"
-		[src]="fileUrl"
-		[original-size]="true"
-		[render-text]="true"
-		(after-load-complete)="onDocumentLoaded()"
-		[ngClass]="[documentLoaded ? 'vh-100' : '']"
-	></pdf-viewer>
 </div>

@@ -17,7 +17,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, isObjectId } from '@shared/utilities/object';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputOptionsService } from '../../services/dynamic-input-options/dynamic-input-options.service';
@@ -123,13 +123,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 				this.form.removeControl(this.fieldSchema.key);
 			}
 			this.form.addControl(this.fieldSchema.key, this.inputsGenerator.generateFormControl(this.fieldSchema));
-			if (
-				(this.selectedCountry ||
-					(this.dropdownKey &&
-						this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
-						this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)) &&
-				!this.optionsExist
-			) {
+			if (this.dropdownKey && !this.optionsExist) {
 				this.loadList();
 			}
 
@@ -156,12 +150,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
 		if (this.dropdownKey && !this.isApiCallDisabled) {
-			const predefinedDropdownValues = apiPaths.admin.dropdownValues[this.dropdownKey];
-			const predefinedSystemDropdowns = DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey];
 			if (
-				this.dropdownKey &&
-				(this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE ||
-					(!predefinedDropdownValues && !predefinedSystemDropdowns))
+				this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE ||
+				!this.checkIfPredefinedSystemOrDropdownValues()
 			) {
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
@@ -173,20 +164,32 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					},
 				);
 			} else if (this.dropdownKey) {
+				const isCityOrUniversity =
+					this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES;
+				if (isCityOrUniversity && !this.selectedCountry) {
+					if (isObjectId(this.form?.value[this.fieldSchema.key])) {
+						this.checkIfCurrentValueExist();
+					}
+					return;
+				}
 				const options = {
 					name: term,
-					...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
-						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
+					...(isCityOrUniversity && {
 						selectedCountry: this.selectedCountry,
 					}),
 					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
-					...(this.dropdownKey === REJECTION_REASON && { sort: 'order:asc' }),
+					...(this.dropdownKey === REJECTION_REASON ||
+					this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER
+						? { sort: 'order:asc' }
+						: {}),
 					...(this.dropdownKey === DROPDOWN_VALUES.SKILLS && term && { sort: '_score:desc' }),
 					...(this.dropdownKey === DROPDOWN_VALUES.GENDERS && { sort: 'created_at:desc' }),
 				};
-				this.listService.getList(predefinedDropdownValues, options, this.dropdownType).subscribe(data => {
-					this.setupDropDownOptions(data.docs);
-				});
+				this.listService
+					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
+					.subscribe(data => {
+						this.setupDropDownOptions(data.docs);
+					});
 			}
 		}
 	}
@@ -241,7 +244,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 						}
 						return false;
 					});
-					this.checkIfSingleOptionExists(currentOption, singleValue);
+					if (isObjectId(singleValue)) {
+						this.checkIfSingleOptionExists(currentOption, singleValue);
+					}
 				});
 			} else {
 				const currentOption = this.fieldSchema.options?.find(option => {
@@ -250,7 +255,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					}
 					return false;
 				});
-				this.checkIfSingleOptionExists(currentOption, valueToLookFor);
+				if (isObjectId(valueToLookFor)) {
+					this.checkIfSingleOptionExists(currentOption, valueToLookFor);
+				}
 			}
 		} else {
 			// allow after the first check
@@ -258,9 +265,21 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 		}
 	}
 
+	checkIfPredefinedSystemOrDropdownValues(): boolean {
+		if (this.dropdownKey) {
+			const predefinedDropdownValues = apiPaths.admin.dropdownValues[this.dropdownKey];
+			const predefinedSystemDropdowns = DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey];
+			return predefinedDropdownValues || predefinedSystemDropdowns;
+		}
+		return false;
+	}
+
 	checkIfSingleOptionExists(currentOption: any, valueToLookFor: string): void {
 		if (!currentOption && this.form && this.dropdownKey) {
-			if (this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+			if (
+				this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE ||
+				!this.checkIfPredefinedSystemOrDropdownValues()
+			) {
 				this.dropdownListService.getItem(valueToLookFor, this.dropdownKey).subscribe(data => {
 					this.fieldSchema.options?.unshift({
 						id: this.fieldSchema.options.length,

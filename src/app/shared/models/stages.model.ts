@@ -1,4 +1,4 @@
-import { DynamicInput } from './dynamic-input.model';
+import { DynamicInput, SelectedDate } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
@@ -42,6 +42,7 @@ export interface Stage {
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
+	selected_joining_dates?: SelectedDate[];
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
@@ -104,6 +105,7 @@ export interface CheckListItem {
 	name: string;
 	actions: ChecklistAction[];
 	incharge_levels: InchargeLevels[];
+	allowed_first_level_approvers: string[];
 	project_locations: DropdownListItem[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
@@ -140,10 +142,28 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	request_on_demand?: boolean;
+	on_demand?: {
+		shared?: boolean;
+		shared_at?: Date;
+		shared_by?: string;
+		original_incharge?: string[];
+		original_incharge_officers?: string[];
+	};
+	assign_incharge_during_hiring_process?: boolean;
+	defined_incharge?: DefinedIncharges;
+	maximum_number_of_references?: number;
+	additional_inputs?: DynamicInput[];
 }
 
+export interface DefinedIncharges {
+	defined?: boolean;
+	defined_at?: Date;
+	defined_by?: string;
+	original_incharge_levels?: { original_incharge?: string[]; original_incharge_officers?: string[] }[];
+}
 export interface InchargeLevels {
-	order: number;
+	order?: number;
 	incharge: string[];
 	incharge_officers: string[];
 	status?: string;
@@ -225,6 +245,7 @@ export interface StageDto {
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
+	selected_joining_dates?: SelectedDate[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
@@ -249,18 +270,62 @@ export interface UnsuccessfullStagePayload {
 	cc_stakeholders_roles?: string[];
 }
 
+export interface IApproversLevels {
+	recruiterCanConfirm: boolean;
+	hiringManagerCanConfirm: boolean;
+	agencyCanConfirm: boolean;
+	candidateCanConfirm: boolean;
+	officerCanConfirm: boolean;
+}
+
+export interface IInChargeLevels {
+	uploadFromAgency: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromOfficer: boolean;
+	uploadFromRecruiter: boolean;
+}
+
+export interface IJoiningDatesChanged {
+	joiningDates: SelectedDate[];
+	joiningDays: number[];
+}
+
 export interface WeightedFormItemPayload {
 	_id: string;
 	value: number;
+	weight: number;
 }
 
 export interface WeightedFormField {
 	weight: number;
-	translations: Translation;
+	auto_calculated?: boolean;
+	translations?: Translation;
 	fieldLabel?: string;
 	name?: string;
 	value?: number;
 	_id?: string;
+	criteria_id?: string;
+	criteria_fields?: CriteriaField[];
+	editable?: boolean;
+}
+
+export interface WeightedFormAutoCalculatedFields {
+	translations: Translation;
+	name: string;
+	key: string;
+	_id: string;
+	custom_options: WeightedFormAutoCalculatedFieldsOption[];
+	with_configuration: boolean;
+}
+export interface WeightedFormAutoCalculatedFieldsOption {
+	translations: Translation;
+	name: string;
+}
+
+export interface CriteriaField {
+	id: string;
+	point: string;
 }
 
 export interface WeightedFormFieldValue {

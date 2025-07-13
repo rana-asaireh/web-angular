@@ -1,0 +1,18 @@
+<h6 *ngIf="item.input_definition?.label as label" class="font-weight-bold mb-3">{{ label }}</h6>
+<div class="d-flex flex-wrap mx-n2 row-gap-2" *ngIf="inputsFormArray">
+	<hyr-registration-form-section-form
+		class="w-100"
+		[registrationSection]="schema"
+		[formSections]="[schema]"
+		[sectionIndex]="0"
+		[registrationFormStep]="RegistrationFormStep"
+		[sectionsFormArray]="inputsFormArray"
+		[profileData]="profile"
+		[assignDefaultValuesFromTechnicalSettings]="false"
+		[websiteSettings]="websiteSettings"
+		[withTranslationPrefix]="false"
+		[showMainTitles]="false"
+		[isDisabled]="!editableMode || !enabledChecklistItem"
+		[addReferenceCheck]="true"
+	></hyr-registration-form-section-form>
+</div>

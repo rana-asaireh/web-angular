@@ -13,54 +13,78 @@ import { EditorConfig } from '@shared/models/editor.model';
 })
 export class EditorService {
 	toolbar =
-		'code   image  link  undo redo  formatselect  bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | fontfamily fontsize | table ';
+		'code   image  link  undo redo   bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | sizeselect | fontselect  fontsizeselect| table ';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
+	plugins =
+		'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage';
 
 	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
 		this.language = this.currentUserService.getCurrentLanguage();
 	}
 
 	getConfig({ editorConfig }: { editorConfig?: EditorConfig }): EditorComponentTiny['init'] {
+		const { shouldConvertUrl, removeScriptHost } = editorConfig || {};
 		return {
 			base_url: '/tinymce',
 			suffix: '.min',
-			plugins: 'lists link image table code help wordcount code image pagebreak fullscreen directionality table ',
+			height: 400,
+			license_key: 'gpl',
+			plugins: this.getPlugins({ excludedPlugins: editorConfig?.excludedPlugins }),
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
 			menubar: false,
 			branding: false,
-			valid_children: '+body[style]',
+			relative_urls: false,
+			remove_script_host: removeScriptHost ?? true,
+			document_base_url: window.location.origin,
+			valid_children: '+body[style],+div[style]',
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
-			images_upload_handler: blobInfo => this.getImagesUploadHandler({ blobInfo }),
+			images_upload_handler: (blobInfo, success, failure) =>
+				this.getImagesUploadHandler({ blobInfo, success, failure }),
+			urlconverter_callback: (url: string, node: any) => {
+				if (node === 'img' && shouldConvertUrl) {
+					if (!url.startsWith('http')) {
+						return `${window.location.origin}/${url.replace(/^\/+/, '')}`;
+					}
+					return url;
+				}
+
+				// Leave other tags unchanged
+				return url;
+			},
 		};
 	}
 
-	private getImagesUploadHandler({
+	getImagesUploadHandler({
 		blobInfo,
+		success,
+		failure,
 	}: {
 		blobInfo: { blob: () => Blob; filename: () => string };
+		success: (url: string) => void;
+		failure: (err: string) => void;
 	}): Promise<string> {
 		const file = new File([blobInfo.blob()], blobInfo.filename());
-		return new Promise((resolve, reject) => {
+		return new Promise(() => {
 			const form = new FormData();
 			form.append('file', file);
 			form.append('persist', String(true));
 			const api = apiPaths.files.upload;
 			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 			const request = this.httpClient.request<{ file_key: string }>(req);
-			this.getImageFileRequest({ request, resolve, reject });
+			this.getImageFileRequest({ request, resolve: success, reject: failure });
 		});
 	}
 
-	private getImageFileRequest({
+	getImageFileRequest({
 		request,
 		resolve,
 		reject,
 	}: {
 		request: Observable<HttpEvent<{ file_key: string }>>;
-		resolve: (value: PromiseLike<string> | string) => void;
+		resolve: (url: string) => void;
 		reject: (reason?: any) => void;
 	}) {
 		request.subscribe(
@@ -76,19 +100,28 @@ export class EditorService {
 		);
 	}
 
-	private getToolbar({ excludedButtons }: { excludedButtons?: string[] }) {
+	getToolbar({ excludedButtons }: { excludedButtons?: string[] }) {
 		return !excludedButtons?.length
 			? this.toolbar
-			: this.removeButtonsFromToolbar({
-					excludedButtons,
+			: this.removeListFromItem({
+					list: this.toolbar,
+					excludedItemsFromList: excludedButtons,
 			  });
 	}
 
-	removeButtonsFromToolbar({ excludedButtons }: { excludedButtons: string[] }): string {
-		const toolbarButtons = this.toolbar.split(' ');
-		const updatedToolbar = toolbarButtons.filter(button => !excludedButtons.includes(button));
+	getPlugins({ excludedPlugins }: { excludedPlugins?: string[] }) {
+		return !excludedPlugins?.length
+			? this.plugins
+			: this.removeListFromItem({
+					list: this.plugins,
+					excludedItemsFromList: excludedPlugins,
+			  });
+	}
 
-		return updatedToolbar.join(' ');
+	removeListFromItem({ list, excludedItemsFromList }: { list: string; excludedItemsFromList: string[] }): string {
+		const listItem = list.split(' ');
+		const updatedItem = listItem.filter(item => !excludedItemsFromList.includes(item));
+		return updatedItem.join(' ');
 	}
 
 	onReady({ editor }: { editor: EditorComponentTiny['editor'] }): void {

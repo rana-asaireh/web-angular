@@ -1,11 +1,12 @@
 import { ApprovedByJobSeeker, Applicant } from './applicant';
-import { AggregationBucket, Aggregations } from './elastic.model';
+import { AggregationBucket, Aggregations, Hits, ValueBucket } from './elastic.model';
 import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { DropdownItem, DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { Comment } from './team-feeds.model';
 import { Stage } from './stages.model';
+import { GenderResponse } from '@shared/models/analytics-model';
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -229,6 +230,8 @@ export interface DashboardOffer {
 	candidate_nationality: DropdownListItem;
 	user_roles: { name: string; translations: Translation }[];
 	approvers_first: boolean;
+	salary_to_be_offered: number;
+	job_units: DropdownItem[];
 }
 
 export interface DashboardOffersList extends PaginatedResponse {
@@ -300,4 +303,86 @@ export interface JobSourcingItem {
 	source: string;
 	icon: string;
 	backgroundColor: string;
+}
+
+type JobseekerByValueAnalysisItem = JobseekerByAnalysisItem & { value: ValueBucket };
+
+export interface CandidateAnalyticsJobseekerDataResponse {
+	total_candidate: number;
+	inactive_profile: number;
+	completed_profile: number;
+	incomplete_profile: number;
+	job_seeker_analysis: {
+		by_age_group: JobseekerByAnalysisItem[];
+		by_city: JobseekerByValueAnalysisItem[];
+		by_country: JobseekerByValueAnalysisItem[];
+		by_education: JobseekerByValueAnalysisItem[];
+		by_nationality: JobseekerByValueAnalysisItem[];
+		gender: GenderResponse;
+	};
+}
+
+export interface InfoWithIconCardData {
+	count: number;
+	description: string;
+	icon: string;
+	backgroundClass: string;
+	textColor: string;
+	isLargeContainer?: boolean;
+}
+
+export interface JobSeekerRegistrationSources {
+	key: string;
+	count: number;
+}
+
+export interface CandidateAnalyticsJobApplicationDataResponse {
+	gender: GenderResponse;
+	job_seeker_registration_sources: JobSeekerRegistrationSources[];
+	total_applicants: number;
+	total_applications: number;
+}
+
+export interface CandidateAnalyticsJobApplicationByJobseekerResponse {
+	one_to_five_applications: number;
+	six_to_ten_applications: number;
+	more_than_ten_applications: number;
+	total_applicants: number;
+}
+
+export interface JobseekerByAnalysisItem {
+	key: string;
+	doc_count: number;
+}
+
+export interface JobSeekerRegistrationAnalysisType {
+	name: string;
+	path: JobseekerByValueAnalysisItem[] | JobseekerByAnalysisItem[];
+}
+
+export interface GradientBarComponentDataType {
+	doc_count: number;
+	active_jobs_ageing: {
+		buckets: {
+			key: string;
+			from: number;
+			to: number;
+			doc_count: number;
+		}[];
+	};
+}
+
+export interface CandidateAnalyticsJobSeekerAnalysisPerMonth {
+	year: string;
+	month: string;
+	doc_count: number;
+}
+
+export interface CandidateAnalyticsJobSeekerAnalysis {
+	job_seekers_analysis_per_month: CandidateAnalyticsJobSeekerAnalysisPerMonth[];
+	years_dropdown: string[];
+}
+
+export interface JobSeekerRecentRegistrationResponse {
+	hits: Hits;
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput, SelectedDate } from '@shared/models/dynamic-input.model';
 import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
@@ -19,6 +19,7 @@ export class InputBuilderService {
 		inputData: DynamicInput | null = null,
 		isWithTranslations = false,
 		removeControllerOnDestroy = false,
+		selectedJoiningDate?: SelectedDate[],
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		return {
@@ -82,9 +83,11 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 				...(isNotNullable(formValues.dropdownValues) && { withDeleted: true }),
 				...(isNotNullable(formValues.can_accept_custom_values) && {
-					isTagMenu: true,
-					customTagHint: 'others.press_enter_to_add',
-					can_accept_custom_values: formValues.can_accept_custom_values,
+					...(formValues.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+						formValues.dropdownValues === 'skills' && {
+							can_accept_custom_values: formValues.can_accept_custom_values,
+						}),
+					addTag: formValues.can_accept_custom_values,
 				}),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
@@ -99,6 +102,7 @@ export class InputBuilderService {
 				}),
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
+				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -114,7 +118,18 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
+			...(isNotNullable(formValues.is_joining_date) && {
+				is_joining_date: !!formValues.is_joining_date,
+			}),
+			...(isNotNullable(formValues.is_joining_date_time) && {
+				is_joining_date_time: !!formValues.is_joining_date_time,
+				allowed_joining_days: formValues.allowed_joining_days,
+				selected_joining_dates: selectedJoiningDate,
+			}),
+			add_signature: !!formValues.add_signature,
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
+			maximum_number_of_references: formValues.maximum_number_of_references,
+			minimum_number_of_references: formValues.minimum_number_of_references,
 		};
 	}
 
@@ -145,5 +160,12 @@ export class InputBuilderService {
 		return this.http
 			.get<string[]>(apiPaths.admin.dropdownValues.customDropdown)
 			.pipe(customOptions => customOptions);
+	}
+
+	canAddCustomValues({ inputKey, form }: { inputKey?: string; form?: FormGroup }): boolean {
+		return (
+			['university_or_school', 'field_of_study'].includes(inputKey || '') ||
+			form?.value?.dropdownValues === 'skills'
+		);
 	}
 }
