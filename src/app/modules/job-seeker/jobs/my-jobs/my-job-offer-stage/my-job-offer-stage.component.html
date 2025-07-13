@@ -9,7 +9,7 @@
 		{{ 'job_seeker.no_shared_offers_new' | translate }}
 	</span>
 </div>
-<div class="d-flex flex-wrap no-gutters p-3 row-gap-3 text-left" *ngIf="jobItem && !!activeOffer">
+<div class="d-flex flex-wrap no-gutters p-3 row-gap-3 text-left" *ngIf="jobItem && activeOffer">
 	<div *ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()">
 		<div class="d-flex">
 			<div class="d-flex align-items-center bg-primary-5 px-2 rounded">
