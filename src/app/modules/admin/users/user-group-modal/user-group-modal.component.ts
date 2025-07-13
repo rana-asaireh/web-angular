@@ -58,7 +58,7 @@ export class UserGroupModalComponent implements OnInit {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.roles,
 			placeholder: 'others.select',
-			config: { isSearchable: true, appendToRelativeWrapper: true },
+			config: { isSearchable: true, appendToRelativeWrapper: true, dropdownPosition: 'auto' },
 			validations: { exists: true },
 		};
 		this.usersInput = {
@@ -75,6 +75,7 @@ export class UserGroupModalComponent implements OnInit {
 					return { key: _id, value: full_name };
 				}),
 				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 			validations: { exists: true },
 		};

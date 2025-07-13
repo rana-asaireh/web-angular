@@ -131,6 +131,9 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 		this._handleOutsideClick();
 		this._appendDropdown();
 		this._setupMousedownListener();
+		if (this.appendTo) {
+			this.handleResize();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges) {
@@ -180,6 +183,7 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	adjustPosition() {
+		this._updateXPosition();
 		this._updateYPosition();
 	}
 
@@ -248,6 +252,14 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 		}
 
 		this._zone.run(() => this.outsideClick.emit());
+	}
+
+	handleResize(): void {
+		this._zone.runOutsideAngular(() => {
+			fromEvent(window, 'resize')
+				.pipe(auditTime(10), takeUntil(this._destroy$))
+				.subscribe(() => this.adjustPosition());
+		});
 	}
 
 	private _onItemsChange(items: NgOption[], firstChange: boolean) {

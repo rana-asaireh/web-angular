@@ -35,6 +35,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		options: [],
 		config: {
 			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 	};
 	actionDropdown!: DynamicInput;
@@ -63,6 +64,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 			}),
 			config: {
 				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 		};
 		this.keyReference = Math.random();

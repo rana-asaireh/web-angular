@@ -100,6 +100,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 					index: this.approverIndex + 1,
 				},
 				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 			options: this.approversList,
 		};
@@ -118,6 +119,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 				multiple: true,
 				removeControllerOnDestroy: true,
 				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 			options: this.officerOptions,
 		};
