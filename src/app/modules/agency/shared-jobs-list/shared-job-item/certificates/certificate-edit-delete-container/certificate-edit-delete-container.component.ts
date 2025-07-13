@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { Certificate } from '@shared/models/certificate.model';
-import { isVideo, viewFile, downloadFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
+import { isVideo } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-certificate-edit-delete-container',
@@ -16,18 +15,17 @@ export class CertificateEditDeleteContainerComponent implements OnInit {
 	@Output() deleteCertificateClicked = new EventEmitter();
 	notFoundTranslation = '';
 
-	constructor(private router: Router, private route: ActivatedRoute, private translateService: TranslateService) {}
+	constructor(private translateService: TranslateService, private filesService: FilesService) {}
 
 	ngOnInit(): void {
 		this.getNotFoundTranslation();
 	}
 
 	downloadOrViewFile(fileKey: any): void {
-		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
-			viewFile(fileKey, this.route, this.router);
+			this.filesService.openFile(fileKey);
 		} else {
-			downloadFile(fileUrl);
+			this.filesService.downloadFile({ fileKey });
 		}
 	}
 

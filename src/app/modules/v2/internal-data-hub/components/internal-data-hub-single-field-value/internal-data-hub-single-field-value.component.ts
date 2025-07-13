@@ -3,6 +3,7 @@ import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-internal-data-hub-single-field-value',
@@ -16,10 +17,12 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 	apiPaths = apiPaths;
 	fieldValue = '';
 	translationPrefix = '';
+	currentUserToken = '';
 
-	constructor(private getFieldTranslation: getFieldTranslationPipe) {}
+	constructor(private getFieldTranslation: getFieldTranslationPipe, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.currentUserToken = this.currentUserService?.getUserData()?.token;
 		this.initializeValues();
 	}
 
