@@ -3,6 +3,7 @@ const path = require('path');
 
 const buildDir = path.join(process.cwd(), 'dist');
 const versionRegex = /(\w*version)(\s*[:=\s]\s*v?)("?)(\d+\.\d+(?:\.\d+)?(?:[-.a-zA-Z0-9_]+)?)("?)/gi;
+const singleDigitVersionRegex = /(majorVersion):"(\d+)"/gi;
 
 function processFiles(directory) {
 	fs.readdir(directory, { withFileTypes: true }, (err, files) => {
@@ -27,10 +28,11 @@ function processFiles(directory) {
 						return;
 					}
 
-					const modifiedData = data.replace(
+					let modifiedData = data.replace(
 						versionRegex,
 						(match, p1, p2, p3, p4, p5) => `${p1}${p2}${p3}${p5}`,
 					);
+					modifiedData = modifiedData.replace(singleDigitVersionRegex, (match, p1) => `${p1}:""`);
 
 					if (modifiedData !== data) {
 						fs.writeFile(fullPath, modifiedData, 'utf8', err => {
