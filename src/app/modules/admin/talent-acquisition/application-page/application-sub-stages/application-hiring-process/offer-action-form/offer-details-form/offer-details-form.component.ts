@@ -42,7 +42,7 @@ import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-setting
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
-import convertNumberToWords from '@shared/utilities/convertNumberToWords';
+import convertNumberToWords, { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -240,6 +240,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	currnetLanguage = '';
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -253,6 +254,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
+		this.currnetLanguage = this.currentUserService.getCurrentLanguage();
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();
 		}
@@ -888,14 +890,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
-
 		if (!isNumberToWords) {
+			const formattedValue = formatNumberForCurrentLanguage({
+				value,
+				numberOfDecimalDigits: this.numberOfDecimalDigits,
+				targetLanguage: this.currnetLanguage,
+			});
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
 					? this.defaultCurrency?.translations?.AR?.name
 					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${fixedValue}`;
+				return `${currencyName} ${formattedValue}`;
 			}
 
 			const currencySource = defaultCurrency
@@ -910,10 +915,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
 				: decodedCurrency;
 
-			return `${currencyLabel} ${fixedValue}`;
+			return `${currencyLabel} ${formattedValue}`;
 		}
+
+		const fixedValue = +parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 		//  converted fixedValue to number using + , because we need the decimal value
-		fixedValue = +fixedValue;
 		if (language === LANGUAGE.EN) {
 			return (
 				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
