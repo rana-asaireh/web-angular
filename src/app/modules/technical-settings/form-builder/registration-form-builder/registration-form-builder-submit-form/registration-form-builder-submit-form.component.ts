@@ -175,24 +175,22 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }),
 		]).subscribe(([registrationFormDetails, availableInputsList]) => {
 			this.registrationFormData = registrationFormDetails;
+			const { description, category, name } = registrationFormDetails;
 			this.mainRegistrationFormGroup.patchValue({
-				formName: registrationFormDetails.name,
-				category:
-					typeof registrationFormDetails.category === 'string'
-						? registrationFormDetails.category
-						: registrationFormDetails.category?._id,
-				description_en: registrationFormDetails.description?.translations?.EN || '',
-				description_ar: registrationFormDetails.description?.translations?.AR || '',
+				formName: name,
+				category: typeof category === 'string' ? category : category?._id,
+				description_en: description?.translations?.EN || '',
+				description_ar: description?.translations?.AR || '',
 			});
-			if (registrationFormDetails.category && typeof registrationFormDetails.category !== 'string') {
+			if (category && typeof category !== 'string') {
 				this.categoryInput = {
 					...this.categoryInput,
 					config: {
 						...(this.categoryInput.config || {}),
 						currentOption: {
 							id: -1,
-							key: registrationFormDetails.category._id,
-							value: registrationFormDetails.category.name,
+							key: category._id,
+							value: category.name,
 						},
 					},
 				};
@@ -445,6 +443,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		if (isSectionsFormValid && isAllStepsContainsSections && this.mainRegistrationFormGroup.value.formName) {
 			this.isCreateBtnDisabled = true;
+			const { description_en, description_ar } = this.mainRegistrationFormGroup.value;
 			const formSchema: RegistrationForm = {
 				_id: this.registrationFormId,
 				name: this.mainRegistrationFormGroup.value.formName.trim(),
@@ -474,13 +473,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					};
 				}),
 				description: {
-					description:
-						this.mainRegistrationFormGroup.value.description_en ||
-						this.mainRegistrationFormGroup.value.description_ar ||
-						'',
+					description: description_en || description_ar || '',
 					translations: {
-						AR: this.mainRegistrationFormGroup.value.description_ar || '',
-						EN: this.mainRegistrationFormGroup.value.description_en || '',
+						AR: description_ar || '',
+						EN: description_en || '',
 					},
 				},
 			};
