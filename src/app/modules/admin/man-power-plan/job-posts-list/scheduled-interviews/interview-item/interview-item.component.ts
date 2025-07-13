@@ -564,7 +564,12 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
-		const evaluatedBy = evaluation.by?._id;
+		const evaluatedBy = this.currentUserService.getBehalfOfUserOrUserId({ object: evaluation });
+		console.log(
+			!!interviewers?.filter(interviewer =>
+				this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
+			).length,
+		);
 		return !!interviewers?.filter(interviewer =>
 			this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
 		).length;

@@ -690,7 +690,7 @@ export class CurrentUserService {
 		return on_behalf?._id || currentUserId;
 	}
 
-	getBehalfOfUserOrUserId({ user }: { user: User }): string {
-		return user?.on_behalf?._id || user?._id;
+	getBehalfOfUserOrUserId({ object, key = 'by' }: { object: any; key?: string }): string {
+		return object?.on_behalf?._id || object?.[key]?._id;
 	}
 }

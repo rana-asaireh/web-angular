@@ -111,7 +111,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 					},
 					version: this.interview?.evaluation_version?.find(evaluation =>
 						this.talentAcquisitionService.isEvaluationFormFilled({
-							evaluatedBy: evaluation.by,
+							evaluatedBy: evaluation.on_behalf._id || evaluation.by,
 							interviewer,
 						}),
 					)

@@ -25,6 +25,7 @@ export interface Response {
 	created_at: Date;
 	updated_at: Date;
 	by?: InterviewByResponse;
+	on_behalf: Admin;
 }
 export interface InterviewByResponse {
 	at: Date;
@@ -120,7 +121,7 @@ export interface InterviewGETModel extends InterviewSlotGET {
 	stage: string;
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
-	evaluation_version?: { by: string; version: number }[];
+	evaluation_version?: { by: string; version: number; on_behalf: Admin }[];
 	reminder?: string;
 	updated_at?: string;
 	additional_information?: ExtraFieldValue[];
