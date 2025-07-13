@@ -147,7 +147,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	initFormDetailsAndAvailableInputsList(): void {
 		combineLatest([
 			this.registrationFormBuilderService.getRegistrationFormDetails(this.registrationFormId),
-			this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }),
+			this.fieldsBuilderService.getAvailableInputsList({ limit: 500, with_upload: false }),
 		]).subscribe(([registrationFormDetails, availableInputsList]) => {
 			this.registrationFormData = registrationFormDetails;
 			this.mainRegistrationFormGroup.patchValue({
@@ -187,12 +187,14 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	getAvailableInputsList(removeAlreadySelectedFields = false): void {
-		this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }).subscribe((data: JobSeekerDynamicField) => {
-			this.availableInputsList = data.docs;
-			if (removeAlreadySelectedFields) {
-				this.loopAvailableFieldsToRemoveSelected();
-			}
-		});
+		this.fieldsBuilderService
+			.getAvailableInputsList({ limit: 500, with_upload: false })
+			.subscribe((data: JobSeekerDynamicField) => {
+				this.availableInputsList = data.docs;
+				if (removeAlreadySelectedFields) {
+					this.loopAvailableFieldsToRemoveSelected();
+				}
+			});
 	}
 
 	loopAvailableFieldsToRemoveSelected(): void {
