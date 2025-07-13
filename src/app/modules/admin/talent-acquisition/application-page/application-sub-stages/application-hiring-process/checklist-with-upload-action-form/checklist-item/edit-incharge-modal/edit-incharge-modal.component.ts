@@ -111,6 +111,7 @@ export class EditInchargeModalComponent implements OnInit {
 				required: true,
 			},
 			config: {
+				min: 1,
 				isDisabled: true,
 			},
 		});
