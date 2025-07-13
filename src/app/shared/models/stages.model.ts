@@ -144,6 +144,7 @@ export interface CheckListItem {
 	cc_stakeholders_emails: string[];
 	maximum_number_of_references?: number;
 	request_on_demand?: boolean;
+	use_as_variable?: boolean;
 	on_demand?: {
 		shared?: boolean;
 		shared_at?: Date;

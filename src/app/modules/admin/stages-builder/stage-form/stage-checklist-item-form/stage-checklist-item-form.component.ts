@@ -741,6 +741,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		request_on_demand,
 		assign_incharge_during_hiring_process,
 		additional_inputs,
+		use_as_variable,
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
 			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
@@ -867,6 +868,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			is_sensitive_data,
 			request_on_demand,
 			assign_incharge_during_hiring_process,
+			use_as_variable,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -1642,6 +1644,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					!formValue?.document && this.selectedInputType === COMPOSITE
 						? this.getAdditionalInputDefinitions()
 						: [],
+				use_as_variable: !!formValue.use_as_variable,
 			};
 			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
 		}

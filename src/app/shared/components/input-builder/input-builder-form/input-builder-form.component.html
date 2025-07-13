@@ -12,6 +12,11 @@
 						[inputData]="isSecondaryEmailCheckbox"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="showUseAsVariableCheckBox && inputTypesAsVariables.includes(formGroup.value?.inputTypes)"
+						[inputData]="useAsVariable"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input
 						*ngIf="isSensitiveCheckboxShown"
 						[input]="isSensitiveDataCheckbox"
