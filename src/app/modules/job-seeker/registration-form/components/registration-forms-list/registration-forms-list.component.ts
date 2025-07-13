@@ -143,4 +143,12 @@ export class RegistrationFormsListComponent implements OnInit {
 		this.isOnLandingPage = !this.isUserLoggedIn && this.isRegistrationShown;
 		this.isOnRegistrationFormListPage = this.isUserLoggedIn && this.router.url === '/auth/registration-forms-list';
 	}
+
+	getFormDescription({ form }: { form: RegistrationForm }): string {
+		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		const formDescription = form.description;
+		const translations = formDescription?.translations;
+
+		return translations?.[language as keyof typeof translations] || formDescription?.description || '';
+	}
 }

@@ -78,6 +78,29 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	currentMoveType = this.moveTypes.EXTERNAL;
 	websiteSettings!: WebsiteSettings;
 	lang = LANGUAGE.EN;
+	descriptionEnInput: DynamicInput = {
+		key: 'description_en',
+		label: 'settings.form_builder.form_description_en_label',
+		placeholder: 'Enter',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		config: {
+			removeControllerOnDestroy: true,
+			hideTopLabel: false,
+			rows: 5,
+		},
+	};
+
+	descriptionArInput: DynamicInput = {
+		key: 'description_ar',
+		label: 'settings.form_builder.form_description_ar_label',
+		placeholder: 'Enter',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		config: {
+			removeControllerOnDestroy: true,
+			hideTopLabel: false,
+			rows: 5,
+		},
+	};
 
 	constructor(
 		public modalService: NgbModal,
@@ -97,6 +120,8 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.loadWebsiteSettings();
 		this.getAvailableInputsList();
 		this.defineStepsFormArray();
+		this.mainRegistrationFormGroup.addControl('description_en', new FormControl(''));
+		this.mainRegistrationFormGroup.addControl('description_ar', new FormControl(''));
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.registrationFormId = params.get('id') as string;
 			if (this.registrationFormId) {
@@ -156,6 +181,8 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					typeof registrationFormDetails.category === 'string'
 						? registrationFormDetails.category
 						: registrationFormDetails.category?._id,
+				description_en: registrationFormDetails.description?.translations?.EN || '',
+				description_ar: registrationFormDetails.description?.translations?.AR || '',
 			});
 			if (registrationFormDetails.category && typeof registrationFormDetails.category !== 'string') {
 				this.categoryInput = {
@@ -446,6 +473,16 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 						}),
 					};
 				}),
+				description: {
+					description:
+						this.mainRegistrationFormGroup.value.description_en ||
+						this.mainRegistrationFormGroup.value.description_ar ||
+						'',
+					translations: {
+						AR: this.mainRegistrationFormGroup.value.description_ar || '',
+						EN: this.mainRegistrationFormGroup.value.description_en || '',
+					},
+				},
 			};
 			this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
 		} else {

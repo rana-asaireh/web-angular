@@ -36,6 +36,13 @@ export interface RegistrationForm {
 	translations: Translation;
 	created_at?: Date;
 	updated_at?: Date;
+	description?: {
+		description?: string;
+		translations?: {
+			AR?: string;
+			EN?: string;
+		};
+	};
 }
 
 export interface Schema extends RegistrationFormSection {
