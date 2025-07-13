@@ -191,7 +191,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			}
 		} else {
 			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-				centered: true,
 				size: 'xl',
 			});
 			modal.componentInstance.currentStage = this.currentStageName;

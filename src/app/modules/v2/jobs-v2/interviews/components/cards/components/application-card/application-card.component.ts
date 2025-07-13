@@ -65,7 +65,6 @@ export class ApplicationCardComponent implements OnInit {
 	}
 	openOnboardingModal({ applicantData, currentStage }: { applicantData: Applicant; currentStage: Stage }): void {
 		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-			centered: true,
 			size: 'xl',
 		});
 		modal.componentInstance.currentStage = currentStage;
