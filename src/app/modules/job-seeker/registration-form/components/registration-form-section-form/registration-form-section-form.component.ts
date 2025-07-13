@@ -990,10 +990,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										}
 									});
 								} else {
-									const control = this.sectionField(
-										targetFieldIndex[0]?.sectionIndex,
-										targetFieldIndex[0].fieldIndex,
-									).controls?.[registrationFormField.key];
+									const { sectionIndex, fieldIndex } = targetFieldIndex?.[0];
+									const control = this.sectionField(sectionIndex, fieldIndex).controls?.[
+										registrationFormField.key
+									];
 									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
 										registrationFormField.isHidden = false;
 										control?.patchValue(this.profileData[registrationFormField.key]);
