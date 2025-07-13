@@ -313,3 +313,6 @@ export interface ImportUserError {
 	message?: string;
 	msg?: string;
 }
+export interface InternalCandidateResponse {
+	is_internal_candidate: boolean;
+}

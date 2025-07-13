@@ -71,7 +71,7 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 			findWithGroups: environment.apiPath + '/admins/with-groups',
-			isInternalCandidate: environment.apiPath + '/admins/{email}/is-internal-candidate',
+			isInternalCandidate: environment.apiPath + '/admins/is-internal-candidate',
 			exportAdmins: `${environment.apiPath}/admins/export`,
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,

@@ -535,7 +535,11 @@
 					<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter [inputData]="enableToggleUser" [formGroup]="formGroup">
+					<hyr-dynamic-input-painter
+						[inputData]="enableToggleUser"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="jobseekerViewUpdated({ value: $event?.event?.control?.value })"
+					>
 					</hyr-dynamic-input-painter>
 
 					<hyr-dynamic-input-painter
@@ -544,6 +548,11 @@
 						*ngIf="this.formGroup.value?.jobseeker_view_enabled"
 					>
 					</hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="EnableInternalCandidatesAsAdminUsers"
+						[formGroup]="formGroup"
+						class="w-100 d-flex mb-3"
+					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter

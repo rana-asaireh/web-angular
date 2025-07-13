@@ -418,8 +418,8 @@ export class UserModalComponent implements OnInit {
 		}
 	}
 
-	checkifInternalCandidate({ email }: { email: string }): void {
-		this.userService.checkIfinternalCandidate({ email }).subscribe(({ is_internal_candidate }) => {
+	checkIfInternalCandidate({ email }: { email: string }): void {
+		this.userService.checkIfInternalCandidate({ email }).subscribe(({ is_internal_candidate }) => {
 			this.isInternalCandidate = is_internal_candidate;
 		});
 	}
