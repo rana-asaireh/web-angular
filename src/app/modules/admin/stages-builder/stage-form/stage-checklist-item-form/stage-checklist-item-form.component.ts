@@ -491,14 +491,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			removeControllerOnDestroy: true,
 		},
 	};
-	useAsVariable: DynamicInput = {
-		key: 'use_as_variable',
-		label: 'settings.stages_builder.use_as_variable',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-		},
-	};
 
 	inChargeRequiredError = false;
 	showReferenceErrorMessageLimits = false;
@@ -566,15 +558,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		'candidateCanConfirm',
 		'officerCanConfirm',
 		'officer_approvers',
-	];
-	inputTypesAsVariables = [
-		INPUT_BUILDER_TYPES.TEXT_INPUT,
-		INPUT_BUILDER_TYPES.DATE,
-		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		EMPLOYEE_EMAIL,
 	];
 
 	constructor(
