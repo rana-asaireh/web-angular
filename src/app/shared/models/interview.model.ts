@@ -25,6 +25,7 @@ export interface Response {
 	created_at: Date;
 	updated_at: Date;
 	by?: InterviewByResponse;
+	on_behalf: Admin;
 }
 export interface InterviewByResponse {
 	at: Date;
