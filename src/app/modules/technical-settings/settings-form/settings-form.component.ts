@@ -3102,8 +3102,8 @@ export class SettingsFormComponent implements OnInit {
 	loadJobTypes({ type, term }: { type: string; term?: string }): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
 	}
-	jobseekerViewUpdated(): void {
-		if (!this.formGroup.get('jobseeker_view_enabled')?.value) {
+	jobseekerViewUpdated({ value }: { value: boolean }): void {
+		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
 		}
 	}

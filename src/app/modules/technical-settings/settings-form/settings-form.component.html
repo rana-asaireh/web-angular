@@ -527,7 +527,7 @@
 					<hyr-dynamic-input-painter
 						[inputData]="enableToggleUser"
 						[formGroup]="formGroup"
-						(checkboxUpdated)="jobseekerViewUpdated()"
+						(checkboxUpdated)="jobseekerViewUpdated({ value: $event?.event?.control?.value })"
 					>
 					</hyr-dynamic-input-painter>
 
