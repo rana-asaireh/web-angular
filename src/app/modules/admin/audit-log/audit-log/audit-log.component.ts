@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-audit-log',
@@ -31,7 +32,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 		},
 		{
 			title: 'audit_log.user_name',
-			value: ({ user }: AuditLog) => user?.full_name,
+			value: ({ user }: AuditLog) => this.getUserFullName({ user }),
 		},
 		{
 			title: 'audit_log.email_user',
@@ -56,6 +57,8 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 			},
 		},
 	];
+	onBehalfTranslation = '';
+	commaTranslation = '';
 	auditLogList!: AuditLog[];
 	websiteSettings!: WebsiteSettings;
 	isLoading = true;
@@ -80,6 +83,8 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
+		this.onBehalfTranslation = this.translateService.instant('others.on_behalf');
+		this.commaTranslation = this.translateService.instant('others.comma_v4');
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParams.subscribe((params: Params) => {
 			const queryParams = params;
@@ -163,6 +168,15 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 			replaceUrl: false,
 			queryParamsHandling: 'merge',
 		});
+	}
+
+	getUserFullName({ user }: { user: Admin }): string {
+		const userFullName = user?.full_name;
+		const onBehalUserFullName = user?.on_behalf?.full_name;
+
+		return `${userFullName}${
+			onBehalUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${onBehalUserFullName}` : ``
+		}`;
 	}
 
 	ngOnDestroy(): void {
