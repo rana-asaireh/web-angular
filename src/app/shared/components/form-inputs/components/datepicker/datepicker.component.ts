@@ -255,4 +255,10 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.maxDateFormatted = yearMonthDay(this.input.validation.max);
 		}
 	}
+
+	clear(): void {
+		this.form.controls[this.input.key].reset();
+		this.input.value = undefined;
+		this.dateModel = null;
+	}
 }

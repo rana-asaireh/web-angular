@@ -261,6 +261,13 @@ const routes: Routes = [
 				canActivate: [CareerFairGuard],
 			},
 			{
+				path: 'banned-candidates',
+				loadChildren: () =>
+					import('./modules/admin/banned-candidates/banned-candidates.module').then(
+						m => m.BannedCandidatesModule,
+					),
+			},
+			{
 				path: 'multi-employer',
 				loadChildren: () =>
 					import('./modules/v2/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),

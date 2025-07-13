@@ -39,10 +39,12 @@ export class WebsiteSettingsService {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {
 				data.default_currency_obj = data.default_currency;
-				if (
+				const shouldGetCurrencyTranslation =
 					data.default_currency.translations &&
-					this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN
-				) {
+					this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN &&
+					data.default_currency.symbol !== 'SR';
+
+				if (shouldGetCurrencyTranslation) {
 					data.default_currency =
 						data.default_currency.translations[
 							upperCase(this.currentUserService.getCurrentLanguage())

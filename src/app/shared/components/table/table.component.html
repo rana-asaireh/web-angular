@@ -1,0 +1,46 @@
+<div class="mt-3">
+	<hyr-spinner *ngIf="!rows"></hyr-spinner>
+	<ng-container *ngIf="rows?.length; else noResults">
+		<table class="table-container w-100 text-left">
+			<thead>
+				<tr>
+					<th scope="col" *ngFor="let col of columnDefinitions" class="text-headings table-header-item w-25">
+						{{ col.header | translate }}
+					</th>
+					<th scope="col" *ngIf="actions.length > 0" class="text-headings text-right table-header-item">
+						{{ actionsHeaderLabel | translate }}
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let row of rows" class="table-row">
+					<td
+						*ngFor="let col of columnDefinitions"
+						class="text-body break-word-all fs-16 table-truncate-cell"
+					>
+						<ng-container *ngIf="getColumnValue({ col, row }) as cellValue">
+							<span [title]="cellValue">
+								{{ cellValue }}
+							</span>
+						</ng-container>
+					</td>
+					<td *ngIf="actions.length > 0" class="d-flex gap-1 justify-content-end">
+						<ng-container *ngFor="let action of actions">
+							<hyr-button
+								*ngIf="!action.canShow || action.canShow(row)"
+								[type]="action.buttonType"
+								[icon]="action.icon"
+								[label]="action.label ?? ''"
+								(clicked)="onActionClick({ actionId: action.actionId, row })"
+							>
+							</hyr-button>
+						</ng-container>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</ng-container>
+	<ng-template #noResults>
+		<hyr-no-results-found [noResultsFound]="true" wraperClasses="min-vh-100"></hyr-no-results-found>
+	</ng-template>
+</div>

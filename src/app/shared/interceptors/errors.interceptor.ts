@@ -79,6 +79,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					'expired_system',
 					'session_interrupted',
 					'user_not_found',
+					'account_banned',
 				].includes(error?.error?.message);
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
@@ -95,6 +96,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						'expired_system',
 						'login.needed',
 						'user_not_found',
+						'account_banned',
 					].includes(error?.error?.message)
 				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
@@ -104,6 +106,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							relativeTo: this.activatedRoute,
 							...(['session_interrupted'].includes(error?.error?.message) && {
 								queryParams: { ['isSessionInterrupted']: true },
+							}),
+							...(['account_banned'].includes(error?.error?.message) && {
+								queryParams: { ['isAccountBanned']: true },
 							}),
 						})
 						.then(() => {
@@ -117,7 +122,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
-				if (error.status !== 401 && !suppressErrors) {
+				if (error.status !== 401 && !suppressErrors && error.error?.message !== 'login_account_banned') {
 					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
 					const messageType = error?.error?.message_type;
 					if (error?.error?.errors?.length) {
