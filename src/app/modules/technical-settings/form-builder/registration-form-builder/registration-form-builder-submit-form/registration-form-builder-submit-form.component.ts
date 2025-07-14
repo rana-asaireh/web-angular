@@ -120,8 +120,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.loadWebsiteSettings();
 		this.getAvailableInputsList();
 		this.defineStepsFormArray();
-		this.mainRegistrationFormGroup.addControl('description_en', new FormControl(''));
-		this.mainRegistrationFormGroup.addControl('description_ar', new FormControl(''));
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.registrationFormId = params.get('id') as string;
 			if (this.registrationFormId) {
