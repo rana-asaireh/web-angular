@@ -305,7 +305,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				});
 				this.isLoading = false;
 				this.getAlertTemplatesList({ pre_defined: false });
-				this.getAlertTemplateDetails(newTemplate._id as string);
+				this.getAlertTemplateDetails(newTemplate._id);
 			},
 			error: () => {
 				this.isLoading = false;
