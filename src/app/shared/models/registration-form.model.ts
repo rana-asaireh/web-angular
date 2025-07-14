@@ -38,10 +38,7 @@ export interface RegistrationForm {
 	updated_at?: Date;
 	description?: {
 		description?: string;
-		translations?: {
-			AR?: string;
-			EN?: string;
-		};
+		translations?: Translation;
 	};
 }
 

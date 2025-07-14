@@ -149,6 +149,6 @@ export class RegistrationFormsListComponent implements OnInit {
 		const formDescription = form.description;
 		const translations = formDescription?.translations;
 
-		return translations?.[language as keyof typeof translations] || formDescription?.description || '';
+		return (translations?.[language as keyof typeof translations] || formDescription?.description || '') as string;
 	}
 }

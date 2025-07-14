@@ -57,9 +57,11 @@
 								<div
 									class="d-flex flex-column align-items-center justify-content-center text-color registration-card-body h-100"
 								>
-									<div class="d-flex justify-content-end position-absolute top-0 right-0 w-100 p-2">
+									<div
+										*ngIf="form.description"
+										class="d-flex justify-content-end position-absolute top-0 right-0 w-100 p-2"
+									>
 										<i
-											*ngIf="form.description"
 											class="ri-error-warning-line fs-20"
 											[ngbPopover]="getFormDescription({ form })"
 											placement="bottom"
