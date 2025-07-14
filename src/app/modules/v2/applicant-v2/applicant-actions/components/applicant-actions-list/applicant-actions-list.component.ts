@@ -44,8 +44,8 @@ import { InterviewService } from '../../../../../admin/talent-acquisition/servic
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
-import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { FilesService } from '@shared/services/files.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
