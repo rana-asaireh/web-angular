@@ -631,6 +631,7 @@ export const apiPaths = {
 				getWeightedFormCriteria: `${environment.apiPath}/application-stages/criteria`,
 			},
 			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
+			checklistVariables: `${environment.apiPath}/job-applications/{application_id}/checklist-variables`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -685,6 +686,7 @@ export const apiPaths = {
 				environment.apiPath +
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
+			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,

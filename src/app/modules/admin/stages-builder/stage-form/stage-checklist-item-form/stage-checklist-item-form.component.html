@@ -364,7 +364,7 @@
 			[ngClass]="![REFERENCE_CHECK].includes(selectedInputType) ? '' : 'border-top'"
 			*ngIf="form && !form.value.document"
 		>
-			<div class="mb-3">
+			<div class="mb-3 d-flex justify-content-between">
 				<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
 			</div>
 			<hyr-input-builder-form
@@ -376,6 +376,7 @@
 				(joiningDatesChanged)="joiningDatesChanged($event)"
 				[resetOnChangeInputType]="false"
 				[showIsSensitiveDataCheckbox]="true"
+				[showUseAsVariableCheckBox]="true"
 				[showIsJoiningDateCheckBox]="true"
 				[showIsJoiningDateTimeCheckBox]="true"
 				[showAddSignature]="true"

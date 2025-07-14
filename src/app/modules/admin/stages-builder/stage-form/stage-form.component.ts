@@ -487,6 +487,7 @@ export class StageFormComponent implements OnInit {
 								request_on_demand,
 								assign_incharge_during_hiring_process,
 								additional_inputs,
+								use_as_variable,
 							}) => {
 								return {
 									_id,
@@ -543,6 +544,7 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders_roles,
 									request_on_demand,
 									assign_incharge_during_hiring_process,
+									use_as_variable,
 								};
 							},
 						)
