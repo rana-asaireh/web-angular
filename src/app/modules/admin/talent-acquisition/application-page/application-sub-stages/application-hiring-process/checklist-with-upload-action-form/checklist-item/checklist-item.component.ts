@@ -842,10 +842,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	hasHiringManagerInApprovers(): boolean {
+		return this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
+	}
+
 	isHiringManagerTurn(): boolean {
 		const isHiringManager = this.currentUserService.isHiringManager();
-		const isHiringManagerInApprovers = this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
-		if (!isHiringManager || !isHiringManagerInApprovers) {
+		if (!isHiringManager || !this.hasHiringManagerInApprovers()) {
 			return false;
 		}
 		return (
