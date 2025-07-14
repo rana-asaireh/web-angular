@@ -843,7 +843,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	hasHiringManagerInApprovers(): boolean {
-		return this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
+		return !!this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
 	}
 
 	isHiringManagerTurn(): boolean {
