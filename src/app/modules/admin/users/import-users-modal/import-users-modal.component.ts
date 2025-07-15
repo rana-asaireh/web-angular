@@ -146,7 +146,7 @@ export class ImportUsersModalComponent implements OnInit {
 				not_specified:
 					typeof not_specified === 'boolean'
 						? not_specified
-						: this.getValue({ cell: not_specified })?.toUpperCase() === 'TRUE',
+						: String(this.getValue({ cell: not_specified }))?.toUpperCase() === 'TRUE',
 				delegate_period_from: this.getValue({ cell: delegate_period_from }),
 				delegate_period_to: this.getValue({ cell: delegate_period_to }),
 			};
