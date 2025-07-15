@@ -72,8 +72,9 @@ export class SocketService {
 					this.socketEventsService.emit(SOCKET_CHANNELS.BANNED_CANDIDATE, data);
 				},
 			);
-			this.socket.on(SOCKET_CHANNELS.ADMIN_UPDATED, (socketData: { user: string }) => {
-				this.currentUserService.handleAdminUpdated({ socketData });
+
+			this.socket.on(SOCKET_CHANNELS.ADMIN_UPDATED, ({ message_content }: SocketData) => {
+				this.currentUserService.handleAdminUpdated({ user: message_content?.user });
 			});
 		}
 	}

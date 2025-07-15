@@ -709,19 +709,11 @@ export class CurrentUserService {
 		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
 
-	updateUserInStorage({ user }: { user: User }): void {
-		const storage = localStorage.getItem('user') ? localStorage : sessionStorage;
-		const currentUserData = JSON.parse(storage.getItem('user') as string);
-		const updatedUserData = { ...currentUserData, user };
-		storage.setItem('user', JSON.stringify(updatedUserData));
-		this.updatedCurrentUser(updatedUserData);
-	}
-
-	handleAdminUpdated({ socketData }: { socketData: { user: string } }): void {
+	handleAdminUpdated({ user }: { user: string }): void {
 		const authService = this.injector.get(AuthService);
 		const modalService = this.injector.get(ModalService);
-		const decryptedUser = authService.decrypt(socketData.user);
-		this.updateUserInStorage({ user: JSON.parse(decryptedUser) });
+		const decryptedUser = authService.decrypt(user);
+		this.updateUserDataInLocalStorage(JSON.parse(decryptedUser));
 		const modalRef = modalService.openConfirmationModal({
 			body: 'user_settings.settings_updated_reload',
 		});
