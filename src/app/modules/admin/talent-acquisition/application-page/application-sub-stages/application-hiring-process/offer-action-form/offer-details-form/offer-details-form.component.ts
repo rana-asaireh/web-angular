@@ -1629,12 +1629,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 	selectedSalaryScaleUnits(): Option[] | [] {
 		const selectedSalaryScaleUnits: Option[] = [];
-		console.log(this.salaryScaleSelectedUnits);
 		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
 			this.salaryScaleLevelsSchemas.forEach(input => {
 				input?.options?.forEach(unitOption => {
 					if (selectedUnit === unitOption._id) {
-						console.log('unitOption', unitOption, selectedUnit);
 						selectedSalaryScaleUnits.push(unitOption);
 					}
 				});
@@ -1711,16 +1709,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	generateSalaryScaleUnits(className: string = ''): string {
 		// generate salary scale units from selected dropdowns
-		const selectedSalaryScaleUnits: Option[] = [];
-		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
-			this.salaryScaleLevelsSchemas.forEach(input => {
-				input?.options?.forEach(unitOption => {
-					if (selectedUnit === unitOption._id) {
-						selectedSalaryScaleUnits.push(unitOption);
-					}
-				});
-			});
-		});
+		const selectedSalaryScaleUnits = this.selectedSalaryScaleUnits();
 		if (!selectedSalaryScaleUnits.length) {
 			return '';
 		}

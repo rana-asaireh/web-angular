@@ -30,3 +30,8 @@ export interface FilterOptions {
 	name?: string;
 	status?: string;
 }
+
+export interface Unit {
+	name?: string;
+	translations?: Translation;
+}
