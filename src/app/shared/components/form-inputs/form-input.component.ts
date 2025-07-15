@@ -74,7 +74,7 @@ export class FormInputComponent implements OnDestroy, OnInit {
 
 	ngOnInit(): void {
 		this.initializeLabelTranslationVariables();
-		if (this.input?.validation) {
+		if (this.input.validation?.pattern) {
 			this.updateInputValidationPattern();
 		}
 	}
@@ -82,9 +82,7 @@ export class FormInputComponent implements OnDestroy, OnInit {
 		const pattern = this.input.validation?.pattern;
 		this.input.validation = {
 			...this.input.validation,
-			...(pattern && {
-				pattern: convertPatternStringToRegExp({ pattern }),
-			}),
+			pattern: convertPatternStringToRegExp({ pattern }),
 		};
 	}
 	// to get input label specially radio input
