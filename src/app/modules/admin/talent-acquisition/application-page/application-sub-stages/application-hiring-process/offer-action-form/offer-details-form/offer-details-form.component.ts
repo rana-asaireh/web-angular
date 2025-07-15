@@ -55,6 +55,7 @@ import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
+import { replaceAllNumberedTemplateVariables } from '@shared/utilities/replace-all-numbered-template-variables';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -1603,6 +1604,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			...this.checklistVariables,
 		];
 
+		const prefixVariablesToReplace = [
+			{
+				prefix: 'Org_Structure_Units_',
+				units: this.application.job_post.basic_details.org_structure_units,
+			},
+			{
+				prefix: 'Salary_Scale_Units_',
+				units: this.selectedSalaryScaleUnits(),
+			},
+		];
+		prefixVariablesToReplace.forEach(({ prefix, units }) => {
+			offer = replaceAllNumberedTemplateVariables({ content: offer, units, prefix });
+		});
+
 		if (offer) {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
@@ -1611,6 +1626,21 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+	selectedSalaryScaleUnits(): Option[] | [] {
+		const selectedSalaryScaleUnits: Option[] = [];
+		console.log(this.salaryScaleSelectedUnits);
+		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
+			this.salaryScaleLevelsSchemas.forEach(input => {
+				input?.options?.forEach(unitOption => {
+					if (selectedUnit === unitOption._id) {
+						console.log('unitOption', unitOption, selectedUnit);
+						selectedSalaryScaleUnits.push(unitOption);
+					}
+				});
+			});
+		});
+		return selectedSalaryScaleUnits;
 	}
 
 	getShortDate({ date }: { date: string | Date }): string {
