@@ -11,7 +11,6 @@ import { map } from 'rxjs/operators';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -95,19 +94,18 @@ export class RegistrationFormService {
 						field[field.key].forEach((subField: any) => {
 							if (subField) {
 								Object.keys(subField).forEach((subFieldKey: string) => {
-									const subFieldItem = subField[subFieldKey];
-									const value = subFieldItem[subFieldKey];
-
-									if (value === null || value === undefined) {
-										delete subFieldItem[subFieldKey];
-									} else if (subFieldItem.type === INPUT_BUILDER_TYPES.DATE) {
-										subFieldItem[subFieldKey] = yearMonthDay(value);
+									if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
+										subField[subFieldKey][subFieldKey] = yearMonthDay(
+											subField[subFieldKey][subFieldKey],
+										);
 									} else if (
-										subFieldItem.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
-										Array.isArray(value)
+										subField[subFieldKey].type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
+										Array.isArray(subField[subFieldKey][subFieldKey])
 									) {
-										value.forEach((option: Option, index: number) => {
-											value[index] = option.label ? option.label : option;
+										subField[subFieldKey][subFieldKey]?.forEach((option: any, index: number) => {
+											subField[subFieldKey][subFieldKey][index] = option.label
+												? option.label
+												: option;
 										});
 									}
 								});
