@@ -1604,30 +1604,32 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			...this.checklistVariables,
 		];
 
+		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
+		const salaryScaleUnits = this.selectedSalaryScaleUnits();
 		const prefixVariablesToReplace = [
 			{
 				prefix: 'Org_Structure_Units_',
-				units: this.application.job_post.basic_details.org_structure_units,
+				units: orgStructureUnits,
 			},
 			{
 				prefix: 'Org_Structure_Units_rtl_',
-				units: this.application.job_post.basic_details.org_structure_units,
+				units: orgStructureUnits,
 			},
 			{
 				prefix: 'Org_Structure_Units_ltr_',
-				units: this.application.job_post.basic_details.org_structure_units,
+				units: orgStructureUnits,
 			},
 			{
 				prefix: 'Salary_Scale_Units_',
-				units: this.selectedSalaryScaleUnits(),
+				units: salaryScaleUnits,
 			},
 			{
 				prefix: 'Salary_Scale_Units_rtl_',
-				units: this.selectedSalaryScaleUnits(),
+				units: salaryScaleUnits,
 			},
 			{
 				prefix: 'Salary_Scale_Units_ltr_',
-				units: this.selectedSalaryScaleUnits(),
+				units: salaryScaleUnits,
 			},
 		];
 		prefixVariablesToReplace.forEach(({ prefix, units }) => {
@@ -1642,6 +1644,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+	createPrefixUnits(prefixBase: string, units: Option[] | []) {
+		return ['_', '_rtl_', '_ltr_'].map(suffix => ({
+			prefix: `${prefixBase}${suffix}`,
+			units,
+		}));
 	}
 	selectedSalaryScaleUnits(): Option[] | [] {
 		const selectedSalaryScaleUnits: Option[] = [];

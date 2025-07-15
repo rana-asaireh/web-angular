@@ -342,14 +342,32 @@ export class DynamicDocumentService {
 							},
 							...checklistVariables,
 						];
+						const orgStructureUnits = basic_details?.org_structure_units;
+						const salaryScaleUnits = extra_details?.salary_scale_units;
 						const prefixVariablesToReplace = [
 							{
 								prefix: 'Org_Structure_Units_',
-								units: basic_details?.org_structure_units || [],
+								units: orgStructureUnits,
+							},
+							{
+								prefix: 'Org_Structure_Units_rtl_',
+								units: orgStructureUnits,
+							},
+							{
+								prefix: 'Org_Structure_Units_ltr_',
+								units: orgStructureUnits,
 							},
 							{
 								prefix: 'Salary_Scale_Units_',
-								units: extra_details?.salary_scale_units || [],
+								units: salaryScaleUnits,
+							},
+							{
+								prefix: 'Salary_Scale_Units_rtl_',
+								units: salaryScaleUnits,
+							},
+							{
+								prefix: 'Salary_Scale_Units_ltr_',
+								units: salaryScaleUnits,
 							},
 						];
 						prefixVariablesToReplace.forEach(({ prefix, units }) => {

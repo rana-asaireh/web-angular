@@ -31,7 +31,7 @@ export interface FilterOptions {
 	status?: string;
 }
 
-export interface Unit {
+export interface BaseUnit {
 	name?: string;
 	translations?: Translation;
 }

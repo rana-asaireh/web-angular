@@ -1,4 +1,4 @@
-import { Unit } from '@shared/models/genders.model';
+import { BaseUnit } from '@shared/models/genders.model';
 
 /**
  * Replaces numbered template variables in a string with corresponding unit names.
@@ -17,7 +17,7 @@ export function replaceAllNumberedTemplateVariables({
 	units,
 }: {
 	content: string;
-	units: Unit[] | [];
+	units: BaseUnit[] | [];
 	prefix: string;
 }): string {
 	const isRtl = prefix.includes('_rtl_');
@@ -32,8 +32,6 @@ export function replaceAllNumberedTemplateVariables({
 		} else {
 			name = translations?.EN?.name || translations?.AR?.name || defaultName;
 		}
-		console.log('placeholder, name', { placeholder, name });
-		// Replace the placeholder in the content string with the determined name
 		content = content.replace(placeholder, name);
 	});
 	// After replacing all known units, remove any remaining placeholders that were not matched
