@@ -1610,7 +1610,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				units: this.application.job_post.basic_details.org_structure_units,
 			},
 			{
+				prefix: 'Org_Structure_Units_rtl_',
+				units: this.application.job_post.basic_details.org_structure_units,
+			},
+			{
+				prefix: 'Org_Structure_Units_ltr_',
+				units: this.application.job_post.basic_details.org_structure_units,
+			},
+			{
 				prefix: 'Salary_Scale_Units_',
+				units: this.selectedSalaryScaleUnits(),
+			},
+			{
+				prefix: 'Salary_Scale_Units_rtl_',
+				units: this.selectedSalaryScaleUnits(),
+			},
+			{
+				prefix: 'Salary_Scale_Units_ltr_',
 				units: this.selectedSalaryScaleUnits(),
 			},
 		];
