@@ -1150,7 +1150,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.isGenerateChanged.emit({ isOfferEditModeActive: true });
 		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
-		this.offerEditorInputChanged(this.offerEditorContent);
 	}
 
 	onSubmit(): void {
@@ -1595,6 +1594,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
+			if (this.websiteSettings.enable_salary_percentage_calculation) {
+				offer = this.calculatePercentageSalary({ offer });
+			}
 			return offer;
 		}
 		return '';
