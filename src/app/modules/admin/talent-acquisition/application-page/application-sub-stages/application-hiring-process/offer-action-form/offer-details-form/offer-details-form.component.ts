@@ -240,7 +240,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
-	currnetLanguage = '';
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -254,7 +253,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
-		this.currnetLanguage = this.currentUserService.getCurrentLanguage();
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();
 		}
@@ -894,7 +892,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			const formattedValue = formatNumberForCurrentLanguage({
 				value,
 				numberOfDecimalDigits: this.numberOfDecimalDigits,
-				targetLanguage: this.currnetLanguage,
+				targetLanguage: LANGUAGE.EN,
 			});
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
@@ -1546,7 +1544,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Base_Salary}',
-				value: this.formGroup?.get('salaryToBeOffer')?.value,
+				value: this.formatBenefitNumber(this.formGroup?.get('salaryToBeOffer')?.value, false),
 			},
 			{
 				name: '${Applicant_Name_Ar}',
