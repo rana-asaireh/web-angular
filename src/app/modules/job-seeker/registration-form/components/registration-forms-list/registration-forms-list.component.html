@@ -47,7 +47,7 @@
 						(click)="registrationFormClicked(form, !navigatebybutton)"
 					>
 						<hyr-primary-card-wrapper
-							class="w-100 h-100"
+							class="w-100 h-100 position-relative"
 							[withH100]="true"
 							[background]="'bg-inherit'"
 							[showHeader]="false"
@@ -57,6 +57,19 @@
 								<div
 									class="d-flex flex-column align-items-center justify-content-center text-color registration-card-body h-100"
 								>
+									<div
+										*ngIf="form.description"
+										class="d-flex justify-content-end position-absolute top-0 right-0 w-100 p-2"
+									>
+										<i
+											class="ri-error-warning-line fs-20"
+											[ngbPopover]="getFormDescription({ form })"
+											placement="bottom"
+											triggers="click"
+											(click)="$event.stopPropagation()"
+										></i>
+									</div>
+
 									<div
 										*ngIf="form.image || form.icon"
 										class="d-flex flex-column assets-container align-items-center"

@@ -1913,7 +1913,9 @@
             "view_calender": "عرض التقويم",
             "joining_date": "تاريخ الانضمام",
             "joining_date_time": "تاريخ و وقت الانضمام",
-            "minimum_number_of_references": "الحد الأدنى لعدد المراجع"
+            "minimum_number_of_references": "الحد الأدنى لعدد المراجع",
+            "form_description_ar_label": "وصف النموذج - العربية",
+            "form_description_en_label": "وصف النموذج - الإنجليزية"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",

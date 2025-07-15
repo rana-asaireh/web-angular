@@ -1614,6 +1614,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
+			if (this.websiteSettings.enable_salary_percentage_calculation) {
+				offer = this.calculatePercentageSalary({ offer });
+			}
 			return offer;
 		}
 		return '';
