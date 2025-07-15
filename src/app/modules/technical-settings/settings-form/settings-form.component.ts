@@ -1414,9 +1414,9 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	preventAutoPopulationOfLookups: DynamicInput = {
+	enableCvLookupAutoPopulation: DynamicInput = {
 		key: 'prevent_auto_population_of_lookups',
-		label: 'technical_settings.prevent_auto_population_of_lookups',
+		label: 'technical_settings.enable_cv_lookup_auto_population',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {

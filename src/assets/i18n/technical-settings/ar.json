@@ -303,7 +303,7 @@
         "registration_form_categories_enabled": "تصنيفات نماذج التسجيل",
         "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
         "automatic_parsing_cv_enabled": "تمكين التحليل التلقائي للسيرة الذاتية",
-        "prevent_auto_population_of_lookups": "تفعيل الملء التلقائي في السير الذاتية",
+        "enable_cv_lookup_auto_population": "تفعيل الملء التلقائي في السير الذاتية",
         "show_html_and_styles_editor": "إظهار محرر HTML والتنسيقات",
         "hide_html_and_styles_editor": "إخفاء محرر HTML والتنسيقات",
         "show_javascript_editor": "إظهار محرر Javascript",
