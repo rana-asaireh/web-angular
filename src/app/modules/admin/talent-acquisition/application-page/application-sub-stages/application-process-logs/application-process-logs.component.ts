@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
@@ -27,7 +27,7 @@ import { InviewsService } from '@v2/inviews/services/inviews.service';
 	templateUrl: './application-process-logs.component.html',
 	styleUrls: ['./application-process-logs.component.scss'],
 })
-export class ApplicationProcessLogsComponent implements OnInit {
+export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	logs!: ProcessLog[];
@@ -50,14 +50,20 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		private inviewsService: InviewsService,
 	) {}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.application?.currentValue) {
+			this.getProcessLogs(this.application._id);
+			this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+			this.fullNameCandidate =
+				this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;
+			this.titleJobPost =
+				this.application?.job_post?.translations?.[this.lang]?.title ||
+				this.application?.job_post?.basic_details?.title;
+		}
+	}
+
 	ngOnInit(): void {
 		this.currentUserToken = this.currentUserService?.getUserData()?.token;
-		this.getProcessLogs(this.application._id);
-		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.fullNameCandidate = this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;
-		this.titleJobPost =
-			this.application?.job_post?.translations?.[this.lang]?.title ||
-			this.application?.job_post?.basic_details?.title;
 	}
 
 	hasStageInfo(processLog: ProcessLog): boolean {
