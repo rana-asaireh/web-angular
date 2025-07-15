@@ -42,7 +42,7 @@ export class ZoomSettingsComponent implements OnChanges {
 
 	zoomEnabled: DynamicInput = {
 		key: 'zoom_enabled',
-		label: 'technical_settings.zoom_enabled',
+		label: 'technical_settings.enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,

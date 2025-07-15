@@ -51,7 +51,7 @@ export class MainNavMenuService {
 				id: '1',
 				icon: 'ri-dashboard-3-fill',
 				children: [],
-				link: '/admin/dashboard/job-analytics',
+				link: this.currentUserService.getDashboardDefaultPage(),
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
@@ -720,6 +720,11 @@ export class MainNavMenuService {
 								],
 							},
 						],
+					},
+					{
+						title: 'others.banned_candidates',
+						link: '/admin/banned-candidates',
+						hasPermission: this.currentUserService.isSuperAdmin(),
 					},
 					{
 						title: 'settings.offer_settings.offer_settings',

@@ -179,8 +179,10 @@ import { ScoreComponent } from '@shared/components/hyr-ui/components/score/score
 import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 import { PhoneNumberComponent } from './components/hyr-ui/components/phone-number/phone-number.component';
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
+import { TableComponent } from './components/table/table.component';
 
 const components = [
+	TableComponent,
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
 	secondaryStepperComponent,
@@ -225,7 +227,6 @@ const components = [
 	viewToolTipPipe,
 	PeriodPipe,
 	ColoredArrowStepperComponent,
-	AgePipe,
 	WizardNumberComponent,
 	DegreeLevelComponent,
 	RatingComponent,

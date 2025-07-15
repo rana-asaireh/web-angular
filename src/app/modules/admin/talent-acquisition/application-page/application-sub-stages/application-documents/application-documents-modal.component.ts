@@ -18,6 +18,7 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 	@Input() applicationId = '';
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() closeButtonClicked = new EventEmitter();
+	token = '';
 	documents: ApplicantDocument[] = [];
 	isLoading = false;
 	schema: ModalWrapper = {
@@ -38,6 +39,9 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.generateDocumentsTabs();
+
+		this.token = this.currentUserService?.getUserData()?.token;
+
 		if (this.applicationId) {
 			this.loadDocuments();
 		}
@@ -76,7 +80,9 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		this.isDownloadingApplicationDocuments = true;
 		this.talentAcquisitionService.downloadApplicationDocuments({ applicationId: this.applicationId }).subscribe(
 			({ file_key }: { file_key: string }) => {
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file_key)));
+				downloadFile(
+					`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file_key))}&token=${this.token}`,
+				);
 				this.isDownloadingApplicationDocuments = false;
 			},
 			() => {

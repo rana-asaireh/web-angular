@@ -26,6 +26,7 @@ export interface DynamicInput {
 	multi_select?: boolean;
 	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
+	use_as_variable?: boolean;
 	config?: DynamicInputConfigs;
 	is_joining_date?: boolean; // for date input
 	allowed_joining_days?: number[]; // for date input
@@ -165,6 +166,7 @@ export interface DynamicInputConfigs {
 	isUploadedFilePublic?: boolean;
 	with_order?: boolean;
 	customValidator?: (file: File) => Observable<boolean>;
+	clearable?: boolean;
 }
 
 export interface Validations {

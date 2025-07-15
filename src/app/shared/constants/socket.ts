@@ -3,5 +3,6 @@ export const SOCKET_CHANNELS = {
 	INTERNALS: 'internals',
 	QUEUE: 'queue',
 	MAINTENANCE: 'maintenance',
+	BANNED_CANDIDATE: 'banned_candidate',
 	ADMIN_UPDATED: 'admin-updated',
 };

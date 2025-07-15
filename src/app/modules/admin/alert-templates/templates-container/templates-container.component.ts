@@ -64,6 +64,8 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 		validations: { exists: true },
 		options: [],
 	};
+	checklistVariables: string[] = [];
+
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -84,6 +86,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 		this.getWebsiteSettings();
 		this.initRoles();
 		this.getDictionaryLanguages();
+		this.getChecklistVariables();
 	}
 
 	getStageActions(): void {
@@ -101,6 +104,12 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 
 	initRoles(): void {
 		this.canResetAllEmailsTemplate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_RESET);
+	}
+
+	getChecklistVariables(): void {
+		this.stageBuilderService.getChecklistVariables().subscribe((variables: string[]) => {
+			this.checklistVariables = variables;
+		});
 	}
 
 	getDictionaryLanguages(): void {

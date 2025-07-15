@@ -46,6 +46,7 @@
 				<hyr-applicant-actions-list
 					[applicantData]="application"
 					[jobDetails]="jobPost"
+					[checklistValues]="checklistValues"
 					(actionPerformed)="loadApplication()"
 					*ngIf="isAdmin && jobPost"
 					[actions]="actions"
@@ -111,7 +112,6 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
-
 
 
 
@@ -246,6 +246,7 @@
 				[stages]="stages"
 				[profileFields]="profile"
 				[application]="application"
+				(checklistValuesChanged)="assignChecklistValues($event)"
 				[jobPost]="jobPost"
 				(refreshApplicant)="loadApplication()"
 			>

@@ -28,6 +28,8 @@ export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
 export const LONG_DEBOUNCE_TIME = 800;
+export const NUMBER_ROUND_1_DIGITS = '1.0-0';
+export const NUMBER_ROUND_3_DIGITS = '1.1-2';
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
@@ -370,3 +372,8 @@ export enum QUEUE_JOB_ACTION_TYPE {
 export const DOCUMENT_FILE_TYPES = ['application/x-cfb', 'doc', 'docx'];
 export const FILE_TYPES = ['video', 'pdf', ...DOCUMENT_FILE_TYPES];
 export const EXCLUDED_COUNTRIES_CODES = ['IL'];
+
+export const TABLE_ACTIONS = {
+	EDIT: 'edit',
+	DELETE: 'delete',
+};

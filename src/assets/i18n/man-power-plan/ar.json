@@ -45,6 +45,7 @@
         "man_power_plan": "خطة الطاقة البشرية",
         "previous_stage": "المرحلة السابقة",
         "external_shares": "المشاركة الخارجية",
+        "copy_job_button": "نسخ وطلب الوظيفة",
         "budgeted_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "published_jobs": "الوظائف المنشورة",
         "job_requisitions": "طلبات العمل",
@@ -358,6 +359,7 @@
         "reject_vacancy_confirmation": "هل أنت متأكد أنك تريد رفض هذا الشاغر؟",
         "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
         "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!",
-        "salary_scale_units": "وحدات سلم الرواتب"
+        "salary_scale_units": "وحدات سلم الرواتب",
+        "registration_form_value_not_exists":"تم حذف استمارة أو أكثر من استمارات تسجيل الباحثين عن عمل المستهدفين المرتبطة بهذا الإعلان الوظيفي"
     }
 }

@@ -1,20 +1,20 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NOMINATED_CANDIDATE_ACTIONS } from '@shared/constants/jobs';
 import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../../job-post-list.service';
 import { UpdateNominationFormModalComponent } from '../../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 import { buttonType } from '@shared/models/button.model';
 import { CandidateData } from '@shared/models/agency.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-nominated-candidate-actions',
@@ -31,6 +31,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
 	@Output() nominatedCandidateRemoved = new EventEmitter<any>();
+	token = '';
 
 	actions!: SheetModalActionsList;
 	// TODO: handel Update action
@@ -48,9 +49,12 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private jobPostListService: JobPostListService,
+		private currentUserService: CurrentUserService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
+		this.token = this.currentUserService?.getUserData()?.token;
 		this.actions = [
 			...(!this.nominatedCandidate.applied
 				? [
@@ -97,9 +101,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 			});
 			return;
 		}
-		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey) + `&file_name=${fileKey}`),
-		);
+		this.filesService.downloadFile({ fileKey, params: { file_name: fileKey } });
 	}
 
 	openApplyToJobModal(): void {

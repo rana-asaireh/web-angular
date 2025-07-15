@@ -2,9 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HireOfferModel, HiringOfferModel } from '@shared/models/hiring-offer.model';
-import { downloadFile } from '@shared/utilities/download-file';
 import { Stage } from '@shared/models/stages.model';
-import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -21,6 +19,7 @@ import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { OfferService } from '@shared/services/offer/offer.service';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -70,6 +69,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		private translationService: TranslateService,
 		private timezoneService: TimezonesService,
 		private offerService: OfferService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -115,10 +115,9 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 				this.editableMode,
 			)
 			.subscribe((data: HireOfferModel[]) => {
-				if (data?.[0]?.[offerType]) {
-					downloadFile(
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data?.[0]?.[offerType])),
-					);
+				const fileKey = data?.[0]?.[offerType];
+				if (fileKey) {
+					this.filesService.downloadFile({ fileKey: encodeURIComponent(fileKey) });
 				} else {
 					this.toastService.show(this.translationService.instant('talent_acquisition.no_' + offerType), {
 						classname: 'bg-danger text-light',

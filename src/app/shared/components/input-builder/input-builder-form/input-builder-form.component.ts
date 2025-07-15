@@ -73,6 +73,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Output() joiningDatesChanged = new EventEmitter();
 	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() showIsJoiningDateCheckBox = false;
+	@Input() showUseAsVariableCheckBox = false;
 	@Input() showIsJoiningDateTimeCheckBox = false;
 	@Input() showAddSignature = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
@@ -94,6 +95,24 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	websiteSettings?: WebsiteSettings;
 	REFERENCE_CHECK = REFERENCE_CHECK;
 	canShowAcceptCustomValues = false;
+	inputTypesAsVariables = [
+		INPUT_BUILDER_TYPES.TEXT_INPUT,
+		INPUT_BUILDER_TYPES.DATE,
+		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		EMPLOYEE_EMAIL,
+	];
+
+	useAsVariable: DynamicInput = {
+		key: 'use_as_variable',
+		label: 'settings.stages_builder.use_as_variable',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -395,6 +414,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	joningDateCheckBox?: DynamicInput;
 	joningDateTimeCheckBox?: DynamicInput;
+	useAsVariableCheckbox?: DynamicInput;
 	addSignature?: DynamicInput;
 	selectedJoiningDates?: SelectedDate[];
 	selectedJoiningDays?: number[];
@@ -592,6 +612,17 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
+	initializeUseAsVariableCheckBox({ value }: { value: boolean }): void {
+		this.useAsVariable = {
+			key: 'use_as_variable',
+			value,
+			label: 'settings.stages_builder.use_as_variable',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
 
 	initializeForm(): void {
 		this.choice = new TextArea({
@@ -610,6 +641,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 		this.initializeJoiningDateCheckBox({
 			value: !!this.inputData?.is_joining_date,
+		});
+		this.initializeUseAsVariableCheckBox({
+			value: !!this.inputData?.use_as_variable,
 		});
 		this.initializeJoiningDateTimeCheckBox({
 			value: !!this.inputData?.is_joining_date_time,

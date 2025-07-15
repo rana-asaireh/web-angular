@@ -40,6 +40,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	isProcessLogCollapsed: { [key in number]: boolean } = {};
 	fullNameCandidate = '';
 	titleJobPost = '';
+	currentUserToken = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -50,6 +51,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserToken = this.currentUserService?.getUserData()?.token;
 		this.getProcessLogs(this.application._id);
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.fullNameCandidate = this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;
@@ -182,7 +184,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				});
 
 				if (!!comment?.reason && isUploadedDoc) {
-					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
+					filePath = `${apiPaths.files.getFile.replace(
+						'{file_key}',
+						encodeURIComponent(comment?.reason),
+					)}&token=${this.currentUserToken}`;
 				}
 				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(
 					fullComment,

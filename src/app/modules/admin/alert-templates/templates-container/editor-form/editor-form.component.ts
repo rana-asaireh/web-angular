@@ -49,6 +49,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	@Input() selectedLanguage!: string;
 	@Input() backgroundColorButton!: string;
+	@Input() checklistVariables: string[] = [];
 	@Output() selectedLanguageChange = new EventEmitter<string>();
 	isDelayShown?: Boolean;
 	editorContent = '';
