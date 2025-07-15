@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable } from '@angular/core';
-import { NgbModal, NgbTimeStruct, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -29,7 +29,7 @@ import {
 	RESCHEDULE_INTERVIEW_ACTIONS,
 } from '@shared/constants/stages';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput, Option, SelectedDates } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, IFullNgbTimeStruct, SelectedDates } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -521,6 +521,47 @@ export class InterviewService {
 		});
 		modal.componentInstance.interviewers = interviewers;
 	}
+	getFilteredTimesFromSelectedDates(
+		selectedDates: SelectedDates,
+	): { filteredTimes: string[]; someOriginalTimesInvalid: boolean } {
+		const filteredTimes: string[] = [];
+		let isInvalidTime = false;
+
+		Object.keys(selectedDates).forEach(date => {
+			if (!selectedDates[date]?.slots?.value) {
+				return;
+			}
+			selectedDates[date].slots.value.forEach((slotTime: { time: IFullNgbTimeStruct }) => {
+				isInvalidTime = isInvalidTime || slotTime?.time?.hourIn12Format === '00';
+				filteredTimes.push(yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time));
+			});
+		});
+
+		return { filteredTimes, someOriginalTimesInvalid: isInvalidTime };
+	}
+
+	prepareFilteredInterviewTimes({
+		formValue,
+		selectedDates,
+	}: {
+		formValue: any;
+		selectedDates: SelectedDates;
+	}): {
+		filteredTimes: string[];
+		someOriginalTimesInvalid: boolean;
+	} {
+		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			const { time, date } = formValue;
+			const isInvalidTime = time?.hourIn12Format === '00';
+			const filteredTimes = [yearMonthDay(date) + 'T' + hoursMinutesSeconds(time)];
+			return {
+				filteredTimes,
+				someOriginalTimesInvalid: isInvalidTime,
+			};
+		} else {
+			return this.getFilteredTimesFromSelectedDates(selectedDates);
+		}
+	}
 
 	checkInterviewersAvailability({
 		formValue,
@@ -533,27 +574,14 @@ export class InterviewService {
 			if (!this.websiteSettings.microsoft_settings?.enabled) {
 				return subscriber.next();
 			}
-
+			const { filteredTimes } = this.prepareFilteredInterviewTimes({ formValue, selectedDates });
 			const body: UserSchedule = {
 				duration:
 					formValue.interviewDuration === 'custom' ? formValue.customDuration : formValue.interviewDuration,
 				interviewers: formValue.interviewers,
 				timezone: formValue.timeZone,
-				interview_times: [],
+				interview_times: filteredTimes,
 			};
-			if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
-				body.interview_times = [yearMonthDay(formValue.date) + 'T' + hoursMinutesSeconds(formValue.time)];
-			} else {
-				Object.keys(selectedDates).forEach(date => {
-					if (selectedDates[date]) {
-						selectedDates[date].slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
-							body.interview_times.push(
-								yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time),
-							);
-						});
-					}
-				});
-			}
 			this.usersService.getSchedule(body).subscribe(
 				(data: UserScheduleStatus[]) => {
 					const busyTimes = data.filter(
