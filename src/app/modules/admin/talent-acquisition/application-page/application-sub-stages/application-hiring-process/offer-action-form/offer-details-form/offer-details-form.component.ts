@@ -1150,6 +1150,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.isGenerateChanged.emit({ isOfferEditModeActive: true });
 		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
+		this.offerEditorInputChanged(this.offerEditorContent);
 	}
 
 	onSubmit(): void {
