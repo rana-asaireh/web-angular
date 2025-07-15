@@ -20,8 +20,6 @@ export function replaceAllNumberedTemplateVariables({
 	units: Unit[] | [];
 	prefix: string;
 }): string {
-	console.log('prefix, units', { prefix, units });
-
 	const isRtl = prefix.includes('_rtl_');
 	units.forEach((unit, index) => {
 		// Construct the placeholder string (e.g., '${Org_Structure_Units_0}')
@@ -40,7 +38,6 @@ export function replaceAllNumberedTemplateVariables({
 	});
 	// After replacing all known units, remove any remaining placeholders that were not matched
 	// This handles cases where there might be more placeholders than available units.
-	console.log('prefix', { prefix });
 	const regex = new RegExp(`\\\$\{${prefix}\\d+\\}`, 'g');
 	content = content.replace(regex, '');
 	return content;
