@@ -17,6 +17,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 import { handleBackspaceFocusNavigation } from '@shared/utilities/helpers';
 import { handleMfaInputOverwrite } from '../input-builder/dynamic-input-painter/dynamic-input-painter.service';
+import { decrypt } from '@shared/utilities/crypto.util';
 
 @Component({
 	selector: 'hyr-multi-factor-authentication-email-modal',
@@ -107,7 +108,7 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit, Aft
 		this.recaptchaService.executeRecaptcha({ action: 'VERIFY_TOKEN' }).then(({ token }) => {
 			this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues, token }).subscribe(
 				({ code }: { code: string }) => {
-					const userCode = this.authService.decrypt(code);
+					const userCode = decrypt({ text: code });
 					if (userCode === allValues) {
 						this.modal.close(true);
 						this.isLoading = false;

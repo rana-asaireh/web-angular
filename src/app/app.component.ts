@@ -13,6 +13,7 @@ import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
+import { GeneralSocketEventsHandlerService } from '@shared/services/socket/general-socket-events.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -23,6 +24,7 @@ export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	constructor(
 		public currentUserService: CurrentUserService,
+		public generalSocketEventsHandlerService: GeneralSocketEventsHandlerService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
 		private phoneInputService: PhoneInputService,

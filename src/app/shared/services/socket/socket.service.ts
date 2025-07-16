@@ -74,7 +74,7 @@ export class SocketService {
 			);
 
 			this.socket.on(SOCKET_CHANNELS.ADMIN_UPDATED, ({ message_content }: SocketData) => {
-				this.currentUserService.handleAdminUpdated({ user: message_content?.user });
+				this.socketEventsService.emit(SOCKET_CHANNELS.ADMIN_UPDATED, { user: message_content?.user });
 			});
 		}
 	}
