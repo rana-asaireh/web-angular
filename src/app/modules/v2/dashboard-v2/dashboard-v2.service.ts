@@ -31,6 +31,7 @@ import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
+import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 
 @Injectable({
 	providedIn: 'root',
@@ -728,7 +729,11 @@ export class DashboardV2Service {
 						},
 					},
 					total_salary: !isNaN(salary_to_be_offered)
-						? parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits)
+						? formatNumberForCurrentLanguage({
+								value: parseFloat(String(salary_to_be_offered)),
+								numberOfDecimalDigits: this.numberOfDecimalDigits,
+								targetLanguage: LANGUAGE.EN,
+						  })
 						: '',
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
@@ -736,7 +741,6 @@ export class DashboardV2Service {
 			},
 		);
 	}
-
 	getRecruitmentConversionsList(params: any): Observable<any> {
 		return this.http.get(apiPaths.dashboard.recruitmentConversions, { params }).pipe(
 			map((data: any) => {
