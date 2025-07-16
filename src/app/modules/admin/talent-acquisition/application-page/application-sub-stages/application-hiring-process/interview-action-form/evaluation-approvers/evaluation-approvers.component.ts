@@ -59,7 +59,7 @@ export class EvaluationApproversComponent implements OnChanges {
 	}
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[] | undefined, evaluation: Evaluation): boolean {
-		const evaluatedBy = this.currentUserService.getBehalfOfUserOrUserId({ object: evaluation });
+		const evaluatedBy = evaluation.by._id;
 		return !!interviewers?.find(interviewer =>
 			this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
 		);

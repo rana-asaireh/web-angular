@@ -96,7 +96,7 @@ export interface InterviewApprover {
 	status: number;
 	reason?: string;
 	at?: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface InterviewActionFormDetails {

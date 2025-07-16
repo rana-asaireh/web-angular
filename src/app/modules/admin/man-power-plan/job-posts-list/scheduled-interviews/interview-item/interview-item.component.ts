@@ -153,7 +153,7 @@ export class InterviewItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.currentUserId = this.currentUserService.getCurrentUserId();
+		this.currentUserId = this.currentUserService.getUserData().user._id;
 		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
@@ -564,12 +564,8 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
-		const evaluatedBy = this.currentUserService.getBehalfOfUserOrUserId({ object: evaluation });
-		console.log(
-			!!interviewers?.filter(interviewer =>
-				this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
-			).length,
-		);
+		const evaluatedBy = evaluation.by?._id;
+
 		return !!interviewers?.filter(interviewer =>
 			this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
 		).length;

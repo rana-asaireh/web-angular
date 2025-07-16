@@ -172,10 +172,10 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 	getUserFullName({ user }: { user: Admin }): string {
 		const userFullName = user?.full_name;
-		const onBehalUserFullName = user?.on_behalf?.full_name;
+		const delegateeUserFullName = user?.full_name;
 
-		return `${userFullName}${
-			onBehalUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${onBehalUserFullName}` : ``
+		return `${delegateeUserFullName || userFullName}${
+			delegateeUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${userFullName}` : ``
 		}`;
 	}
 

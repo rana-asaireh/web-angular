@@ -681,16 +681,7 @@ export class CurrentUserService {
 	}
 
 	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
-		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
-		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
-	}
-
-	getCurrentUserId(): string {
-		const { on_behalf, _id: currentUserId } = this.getUserData()?.user || {};
-		return on_behalf?._id || currentUserId;
-	}
-
-	getBehalfOfUserOrUserId({ object, key = 'by' }: { object: any; key?: string }): string {
-		return object?.on_behalf?._id || object?.[key]?._id;
+		const { _id: currentUserId, delegatee } = this.getUserData()?.user || {};
+		return (delegatee?._id ? delegatee._id : currentUserId) === targetUserId;
 	}
 }

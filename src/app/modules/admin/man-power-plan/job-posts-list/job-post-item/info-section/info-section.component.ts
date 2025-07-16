@@ -123,8 +123,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	getjobPostLatestStatusData(): void {
-		const { on_behalf, by, at, status } = this.jobPost?.latest_status || {};
-		this.jobPostLatestStatusOnBehalf = on_behalf;
+		const { delegatee, by, at, status } = this.jobPost?.latest_status || {};
+		this.jobPostLatestStatusOnBehalf = delegatee;
 		this.jobPostLatestStatusBy = by;
 		this.jobPostLatestStatusAt = at;
 		this.statusOfjobPostLatestStatus = status;

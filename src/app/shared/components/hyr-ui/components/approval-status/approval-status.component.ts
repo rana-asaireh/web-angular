@@ -12,7 +12,7 @@ import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 export class ApprovalStatusComponent implements OnInit {
 	// TODO:unify user and Admin Types
 	@Input() approver?: Admin[] | Admin | any;
-	@Input() onBehalf?: Admin | any;
+	@Input() delegatee?: Admin | any;
 	@Input() status: APPROVAL_STATUS = APPROVAL_STATUS.PENDING;
 	@Input() isShowLast = false;
 	@Input() approverNameKey = 'full_name';

@@ -1,7 +1,7 @@
 {
     "others": {
         "hide" : "إخفاء",
-        "on_behalf":"نيابة عن",
+        "delegatee":"نيابة عن",
         "acting_on_behalf_of":"التصرف نيابةً عن",
         "confirm_leave_page":"تأكيد مغادرة الصفحة",
         "confirmation_leave_pgae_message":"إذا غادرت هذه الصفحة، سيتم فقدان اي بيانات غير محفوظة. هل أنت متأكد أنك تريد المتابعة؟",

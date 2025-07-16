@@ -28,7 +28,7 @@ export interface Approver {
 	auto_approve: boolean;
 	action_by: string;
 	action_at: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface ApproversData extends WithFullName {

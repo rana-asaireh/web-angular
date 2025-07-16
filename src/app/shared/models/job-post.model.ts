@@ -49,7 +49,7 @@ export interface Status {
 	reason: string;
 	by: User;
 	at: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 export interface FinalApprovers {
 	admins: Admin[];

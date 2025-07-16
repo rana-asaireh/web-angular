@@ -214,7 +214,7 @@ export interface Approver {
 	action_by?: User;
 	action_at?: Date;
 	shared_at?: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface StageDto {
