@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { combineLatest } from 'rxjs';
-import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -15,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SHARED_OFFERS_ACTIONS } from '@shared/constants/jobs';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-actions-modal-v2',
@@ -57,8 +57,8 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private route: ActivatedRoute,
 		private permissionsService: PermissionsService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -165,7 +165,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	downloadCV(): void {
 		const fileName = this.jobSeeker.cvs.find(cv => cv.default)?.file;
 		if (fileName) {
-			viewFile(fileName, this.route, this.router);
+			this.filesService.openFile(fileName);
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',

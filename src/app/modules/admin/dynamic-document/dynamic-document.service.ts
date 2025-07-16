@@ -36,6 +36,7 @@ import { FileUploadAdapter } from '@shared/components/form-inputs/components/fil
 import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
+import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -55,6 +56,7 @@ export class DynamicDocumentService {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
+		private checklistItemService: ChecklistItemService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -117,7 +119,11 @@ export class DynamicDocumentService {
 		projectLocations?: DropdownListItem[],
 	): Observable<DynamicDocument> {
 		return new Observable(subscribe => {
-			const dataLoader = [this.getById(id), this.themeService.themeObservable$];
+			const dataLoader = [
+				this.getById(id),
+				this.themeService.themeObservable$,
+				this.checklistItemService.getChecklistItemVariables({ jobApplicationId: application._id }),
+			];
 			if (hospitalId) {
 				dataLoader.push(
 					this.listService.getItem(
@@ -130,7 +136,7 @@ export class DynamicDocumentService {
 			}
 
 			combineLatest(dataLoader).subscribe(
-				([data, theme, hospital]) => {
+				([data, theme, checklistVariables, hospital]) => {
 					theme = theme as Theme;
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					const comma = this.translateService.instant('others.comma_v4');
@@ -332,6 +338,7 @@ export class DynamicDocumentService {
 								name: '${last_incharge_e_signature}',
 								value: this.getSignature({ inputAnswer: currentAnswer }),
 							},
+							...checklistVariables,
 						];
 
 						if (currentStage) {
