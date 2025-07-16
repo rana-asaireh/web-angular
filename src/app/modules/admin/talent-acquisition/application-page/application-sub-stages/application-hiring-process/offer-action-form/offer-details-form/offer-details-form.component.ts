@@ -55,7 +55,7 @@ import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
-import { replaceAllNumberedTemplateVariables } from '@shared/utilities/replace-all-numbered-template-variables';
+import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -78,6 +78,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private offerDetailsFormService: OfferDetailsFormService,
 		private checklistItemService: ChecklistItemService,
+		private documentHelperVariablesService: DocumentHelperVariablesService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1606,36 +1607,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
 		const salaryScaleUnits = this.selectedSalaryScaleUnits();
-		const prefixVariablesToReplace = [
-			{
-				prefix: 'Org_Structure_Units_',
-				units: orgStructureUnits,
-			},
-			{
-				prefix: 'Org_Structure_Units_rtl_',
-				units: orgStructureUnits,
-			},
-			{
-				prefix: 'Org_Structure_Units_ltr_',
-				units: orgStructureUnits,
-			},
-			{
-				prefix: 'Salary_Scale_Units_',
-				units: salaryScaleUnits,
-			},
-			{
-				prefix: 'Salary_Scale_Units_rtl_',
-				units: salaryScaleUnits,
-			},
-			{
-				prefix: 'Salary_Scale_Units_ltr_',
-				units: salaryScaleUnits,
-			},
-		];
-		prefixVariablesToReplace.forEach(({ prefix, units }) => {
-			offer = replaceAllNumberedTemplateVariables({ content: offer, units, prefix });
+		const prefixVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
+			orgStructureUnits,
+			salaryScaleUnits,
 		});
-
+		offer = this.documentHelperVariablesService.replaceHelperVariables({
+			prefixVariablesToReplace,
+			content: offer,
+		});
 		if (offer) {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
@@ -1645,12 +1624,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 		return '';
 	}
-	createPrefixUnits(prefixBase: string, units: Option[] | []) {
-		return ['_', '_rtl_', '_ltr_'].map(suffix => ({
-			prefix: `${prefixBase}${suffix}`,
-			units,
-		}));
-	}
+
 	selectedSalaryScaleUnits(): Option[] | [] {
 		const selectedSalaryScaleUnits: Option[] = [];
 		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {

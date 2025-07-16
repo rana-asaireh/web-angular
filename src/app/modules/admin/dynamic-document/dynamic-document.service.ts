@@ -37,7 +37,7 @@ import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
-import { replaceAllNumberedTemplateVariables } from '@shared/utilities/replace-all-numbered-template-variables';
+import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -58,6 +58,7 @@ export class DynamicDocumentService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
+		private documentHelperVariablesService: DocumentHelperVariablesService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -344,38 +345,13 @@ export class DynamicDocumentService {
 						];
 						const orgStructureUnits = basic_details?.org_structure_units;
 						const salaryScaleUnits = extra_details?.salary_scale_units;
-						const prefixVariablesToReplace = [
-							{
-								prefix: 'Org_Structure_Units_',
-								units: orgStructureUnits,
-							},
-							{
-								prefix: 'Org_Structure_Units_rtl_',
-								units: orgStructureUnits,
-							},
-							{
-								prefix: 'Org_Structure_Units_ltr_',
-								units: orgStructureUnits,
-							},
-							{
-								prefix: 'Salary_Scale_Units_',
-								units: salaryScaleUnits,
-							},
-							{
-								prefix: 'Salary_Scale_Units_rtl_',
-								units: salaryScaleUnits,
-							},
-							{
-								prefix: 'Salary_Scale_Units_ltr_',
-								units: salaryScaleUnits,
-							},
-						];
-						prefixVariablesToReplace.forEach(({ prefix, units }) => {
-							documentContent = replaceAllNumberedTemplateVariables({
-								content: documentContent,
-								units,
-								prefix,
-							});
+						const prefixVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
+							orgStructureUnits,
+							salaryScaleUnits,
+						});
+						documentContent = this.documentHelperVariablesService.replaceHelperVariables({
+							prefixVariablesToReplace,
+							content: documentContent,
 						});
 
 						if (currentStage) {
