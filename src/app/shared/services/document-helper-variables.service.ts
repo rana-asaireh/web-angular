@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BaseUnit } from '@shared/models/genders.model';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -11,29 +12,29 @@ export class DocumentHelperVariablesService {
 		orgStructureUnits,
 		salaryScaleUnits,
 	}: {
-		orgStructureUnits: BaseUnit[] | [];
-		salaryScaleUnits: BaseUnit[] | [];
-	}): { prefix: string; units: BaseUnit[] | [] }[] {
+		orgStructureUnits?: BaseUnit[];
+		salaryScaleUnits?: BaseUnit[];
+	}): { prefix: string; units: BaseUnit[] }[] {
 		return [
 			{
 				prefix: 'Org_Structure_Units',
-				units: orgStructureUnits,
+				units: orgStructureUnits ?? [],
 			},
 			{
 				prefix: 'Salary_Scale_Units',
-				units: salaryScaleUnits,
+				units: salaryScaleUnits ?? [],
 			},
-		];
+		].filter(({ units }) => units?.length);
 	}
 
 	replaceHelperVariables({
-		prefixVariablesToReplace,
+		helperVariablesToReplace,
 		content,
 	}: {
 		content: string;
-		prefixVariablesToReplace: { prefix: string; units: BaseUnit[] | [] }[];
+		helperVariablesToReplace?: { prefix: string; units: BaseUnit[] }[];
 	}): string {
-		prefixVariablesToReplace.forEach(({ prefix, units }) => {
+		helperVariablesToReplace?.forEach(({ prefix, units }) => {
 			content = this.replaceUnitPlaceholders({
 				content,
 				units,
@@ -61,21 +62,22 @@ export class DocumentHelperVariablesService {
 		prefix,
 	}: {
 		content: string;
-		units: BaseUnit[] | [];
+		units: BaseUnit[];
 		prefix: string;
 	}): string {
 		units.forEach((unit, index) => {
-			// Construct the placeholder string (e.g., '${Org_Structure_Units_0}')
-			const rtlPlaceholder = `\${${prefix}_rtl_${index}}`;
-			const ltrPlaceholder = `\${${prefix}_ltr_${index}}`;
-			const placeholder = `\${${prefix}_${index}}`;
 			const { translations } = unit || {};
 			const defaultName = unit?.name || '';
-			content = content.replace(placeholder, translations?.EN?.name || translations?.AR?.name || defaultName);
-			content = content.replace(rtlPlaceholder, translations?.AR?.name || defaultName);
-			content = content.replace(ltrPlaceholder, translations?.EN?.name || translations?.AR?.name || defaultName);
+			const translatedOrDefaultName = translations?.EN?.name || translations?.AR?.name || defaultName;
+			const placeholders = [
+				{ key: `\${${prefix}_rtl_${index}}`, value: translatedOrDefaultName },
+				{ key: `\${${prefix}_ltr_${index}}`, value: translations?.AR?.name || defaultName },
+				{ key: `\${${prefix}_${index}}`, value: translatedOrDefaultName },
+			];
+			placeholders.forEach(({ key, value }) => {
+				content = replaceAllTemplateVariablesOccurrences(content, key, value);
+			});
 		});
-		// هنا ضع منطق الاستبدال الفعلي
-		return content; // مؤقتاً
+		return content;
 	}
 }

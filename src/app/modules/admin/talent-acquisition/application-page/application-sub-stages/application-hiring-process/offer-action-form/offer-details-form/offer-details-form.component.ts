@@ -1607,12 +1607,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
 		const salaryScaleUnits = this.selectedSalaryScaleUnits();
-		const prefixVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
+		const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
 			orgStructureUnits,
 			salaryScaleUnits,
 		});
 		offer = this.documentHelperVariablesService.replaceHelperVariables({
-			prefixVariablesToReplace,
+			helperVariablesToReplace,
 			content: offer,
 		});
 		if (offer) {

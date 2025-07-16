@@ -345,12 +345,12 @@ export class DynamicDocumentService {
 						];
 						const orgStructureUnits = basic_details?.org_structure_units;
 						const salaryScaleUnits = extra_details?.salary_scale_units;
-						const prefixVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
+						const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
 							orgStructureUnits,
 							salaryScaleUnits,
 						});
 						documentContent = this.documentHelperVariablesService.replaceHelperVariables({
-							prefixVariablesToReplace,
+							helperVariablesToReplace,
 							content: documentContent,
 						});
 
