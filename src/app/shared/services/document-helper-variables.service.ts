@@ -66,16 +66,17 @@ export class DocumentHelperVariablesService {
 		units: BaseUnit[];
 		prefix: string;
 	}): string {
-		units.forEach((unit, index) => {
-			const { translations } = unit || {};
-			const defaultName = unit?.name || '';
-			const translatedOrDefaultName = translations?.EN?.name || translations?.AR?.name || defaultName;
+		units.forEach(({ name = '', translations }, index) => {
+			const enName = translations?.EN?.name;
+			const arName = translations?.AR?.name;
+			const defaultName = name;
+			const translatedOrDefaultName = enName || arName || defaultName;
 			const placeholders = [
-				{ key: `\${${prefix}_rtl_${index}}`, value: translatedOrDefaultName },
-				{ key: `\${${prefix}_ltr_${index}}`, value: translations?.AR?.name || defaultName },
-				{ key: `\${${prefix}_${index}}`, value: translatedOrDefaultName },
+				[`\${${prefix}_rtl_${index}}`, translatedOrDefaultName],
+				[`\${${prefix}_ltr_${index}}`, arName || defaultName],
+				[`\${${prefix}_${index}}`, translatedOrDefaultName],
 			];
-			placeholders.forEach(({ key, value }) => {
+			placeholders.forEach(([key, value]) => {
 				content = replaceAllTemplateVariablesOccurrences(content, key, value);
 			});
 		});
