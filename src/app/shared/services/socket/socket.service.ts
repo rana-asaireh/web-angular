@@ -14,6 +14,7 @@ import { AiCvParsingService } from '@v2/ai-cv-parsing/ai-cv-parsing-service.serv
 import { QUEUE_JOB_ACTION_TYPE } from '@shared/constants/general';
 import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
 import { SocketEventsService } from '../socket-events/socket-events.service';
+import { GeneralSocketEventsHandlerService } from './general-socket-events.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,6 +29,7 @@ export class SocketService {
 		private aiCvParsingService: AiCvParsingService,
 		private maintenanceBannerService: MaintenanceBannerService,
 		private socketEventsService: SocketEventsService,
+		private generalSocketEventsHandlerService: GeneralSocketEventsHandlerService,
 	) {
 		this.initializeSocket();
 	}
@@ -74,7 +76,7 @@ export class SocketService {
 			);
 
 			this.socket.on(SOCKET_CHANNELS.ADMIN_UPDATED, ({ message_content }: SocketData) => {
-				this.socketEventsService.emit(SOCKET_CHANNELS.ADMIN_UPDATED, { user: message_content?.user });
+				this.generalSocketEventsHandlerService.handleAdminUpdated({ user: message_content?.user });
 			});
 		}
 	}
