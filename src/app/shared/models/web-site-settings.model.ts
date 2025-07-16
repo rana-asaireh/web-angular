@@ -191,7 +191,7 @@ export interface WebsiteSettings {
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
 	enable_cv_confirmation_on_apply: boolean;
-	prevent_auto_population_of_lookups: boolean;
+	enable_cv_lookup_auto_population: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
