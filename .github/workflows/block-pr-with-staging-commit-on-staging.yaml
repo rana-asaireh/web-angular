@@ -1,4 +1,4 @@
-name: Prevent Staging Merges
+name: Prevent Staging Merges on Staging
 
 on:
   pull_request:
