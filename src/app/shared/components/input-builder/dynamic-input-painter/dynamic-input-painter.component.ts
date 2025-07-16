@@ -215,10 +215,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-column' : 'flex-row',
 						isDisabled: this.disabled,
 						checkedValues: this.inputData?.answer,
-						values: this.inputData?.options?.map((option: any, index) => {
+						values: this.inputData?.options?.map((option: any) => {
 							const isShown = option?.schemaConfig?.isCheckBoxShown;
 							return {
-								key: option._id || `${option.option}-${index}`,
+								key: option._id || `${option.option}`,
 								value: option.option,
 								label: option.label,
 								secondary_label: option.count || option.secondary_label,
