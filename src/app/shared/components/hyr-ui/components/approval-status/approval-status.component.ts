@@ -18,6 +18,7 @@ export class ApprovalStatusComponent implements OnInit {
 	@Input() approverNameKey = 'full_name';
 	@Input() autoApprove = false;
 	approverName? = '';
+	onBehalfName? = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
@@ -34,6 +35,10 @@ export class ApprovalStatusComponent implements OnInit {
 			this.approverNameKey,
 			this.translateService.instant('others.comma_v4'),
 		);
+		if (this.delegatee) {
+			this.onBehalfName = this.approverName;
+			this.approverName = this.delegatee.full_name;
+		}
 	}
 
 	get getApprovalStatusKey(): string {
