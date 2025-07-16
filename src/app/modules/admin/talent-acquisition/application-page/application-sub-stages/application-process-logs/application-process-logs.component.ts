@@ -52,18 +52,21 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.application?.currentValue) {
-			this.getProcessLogs(this.application._id);
-			this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-			this.fullNameCandidate =
-				this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;
-			this.titleJobPost =
-				this.application?.job_post?.translations?.[this.lang]?.title ||
-				this.application?.job_post?.basic_details?.title;
+			this.processApplicationData();
 		}
 	}
 
 	ngOnInit(): void {
 		this.currentUserToken = this.currentUserService?.getUserData()?.token;
+	}
+
+	processApplicationData(): void {
+		const { jobseeker, job_post } = this.application || {};
+		this.getProcessLogs(this.application._id);
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+
+		this.fullNameCandidate = jobseeker?.first_name + ' ' + jobseeker?.last_name;
+		this.titleJobPost = job_post?.translations?.[this.lang]?.title || job_post?.basic_details?.title;
 	}
 
 	hasStageInfo(processLog: ProcessLog): boolean {
