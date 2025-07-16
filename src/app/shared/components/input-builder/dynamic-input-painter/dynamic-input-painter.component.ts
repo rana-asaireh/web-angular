@@ -218,7 +218,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						values: this.inputData?.options?.map((option: any) => {
 							const isShown = option?.schemaConfig?.isCheckBoxShown;
 							return {
-								key: option._id || `${option.option}`,
+								key: option._id || option.option,
 								value: option.option,
 								label: option.label,
 								secondary_label: option.count || option.secondary_label,
