@@ -85,18 +85,4 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	decodeHtmlEntities(str: string): string {
 		return decodeHtmlEntities({ str });
 	}
-
-	formatFieldValue({ fieldValue }: { fieldValue: string }) {
-		const { config, type } = this.field || {};
-		const { translationsPrefix, isConvertedCurrency } = config || {};
-		const { SINGLE_CHOICES, MULTIPLE_CHOICES } = INPUT_BUILDER_TYPES;
-
-		const hasPrefix = translationsPrefix && [SINGLE_CHOICES, MULTIPLE_CHOICES].includes(type);
-
-		// no need to check from dropdown list because we use custom schema pipe for it ...
-		const prefix = hasPrefix ? `${translationsPrefix}.` : '';
-		const value = isConvertedCurrency ? this.decodeHtmlEntities(fieldValue) : fieldValue;
-
-		return `${prefix}${value}`;
-	}
 }

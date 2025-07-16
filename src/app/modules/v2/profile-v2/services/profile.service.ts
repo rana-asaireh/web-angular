@@ -23,8 +23,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { isNotNullable } from '@shared/utilities/object';
-import { Translation } from '@shared/models/translations.model';
-import { CompositeSchemaUtilType, DropDownPipeSchema } from '@shared/models/profile-schema-builder.model';
+import { CompositeSchemaUtilType, ProfileTranslationPipe } from '@shared/models/profile-schema-builder.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -105,7 +104,7 @@ export class ProfileService {
 					});
 					return text || '-';
 				},
-				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
+				text: (data: ProfileTranslationPipe | string[]) => {
 					if (Array.isArray(data) && data?.length) {
 						return data
 							.map((fieldData: any) => {
@@ -174,23 +173,14 @@ export class ProfileService {
 								}`
 						: '-';
 				},
-				dropdown_list: (fieldValue: DropDownPipeSchema | DropDownPipeSchema[], field: DynamicInput) => {
-					if (field.multiple && Array.isArray(fieldValue)) {
-						return (
-							fieldValue
-								.map(({ job_seeker }) => this.getTranslatedDropDownValue({ field, value: job_seeker }))
-								.join(this.translateService.instant('others.comma_v4')) || DEFAULT_PROFILE_FIELD_VALUE
-						);
-					}
-
-					if (!field.multiple && fieldValue && !Array.isArray(fieldValue)) {
-						return this.getTranslatedDropDownValue({
-							field,
-							value: fieldValue.job_seeker,
-						});
-					}
-
-					return '-';
+				dropdown_list: (fieldValue: ProfileTranslationPipe | ProfileTranslationPipe[], field: DynamicInput) => {
+					return this.dropDownListFormatValue({ fieldValue, field });
+				},
+				multiple_choices: (fieldValue: string[], field: DynamicInput) => {
+					return this.multipleChoicesFormatValue({ fieldValue, field });
+				},
+				single_choices: (fieldValue: string, field: DynamicInput) => {
+					return this.getTranslatedValue({ value: fieldValue, field });
 				},
 			},
 			dataSource: {
@@ -226,11 +216,44 @@ export class ProfileService {
 		};
 	}
 
-	private getTranslatedDropDownValue = ({ field, value }: { field: DynamicInput; value: string }): string => {
+	multipleChoicesFormatValue = ({ fieldValue, field }: { fieldValue: string[]; field: DynamicInput }): string => {
+		if (!fieldValue?.length) {
+			return DEFAULT_PROFILE_FIELD_VALUE;
+		}
+
+		return fieldValue
+			.map(value => this.getTranslatedValue({ field, value }))
+			.join(this.translateService.instant('others.comma_v4'));
+	};
+
+	dropDownListFormatValue = ({
+		fieldValue,
+		field,
+	}: {
+		fieldValue: ProfileTranslationPipe | ProfileTranslationPipe[];
+		field: DynamicInput;
+	}) => {
+		if (!field.multiple && !Array.isArray(fieldValue)) {
+			return this.getTranslatedValue({
+				field,
+				value: fieldValue.job_seeker,
+			});
+		}
+		if (Array.isArray(fieldValue)) {
+			return fieldValue
+				.map(({ job_seeker }) => this.getTranslatedValue({ field, value: job_seeker }))
+				.join(this.translateService.instant('others.comma_v4'));
+		}
+
+		return DEFAULT_PROFILE_FIELD_VALUE;
+	};
+
+	getTranslatedValue = ({ field, value }: { field: DynamicInput; value: string }): string => {
 		if (!value) {
 			return DEFAULT_PROFILE_FIELD_VALUE;
 		}
-		const translationKey = `${field?.config?.translationsPrefix}.${value}`;
+		const translationsPrefix = field.config?.translationsPrefix || '';
+		const translationKey = `${translationsPrefix}.${value}`;
 		return this.translateService.instant(translationKey);
 	};
 
