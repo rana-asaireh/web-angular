@@ -13,7 +13,6 @@ import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
-
 @Component({
 	selector: 'hyr-root',
 	templateUrl: './app.component.html',

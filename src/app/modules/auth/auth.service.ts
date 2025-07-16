@@ -31,6 +31,7 @@ import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-plat
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 import { ApiResponse } from '@shared/models/api-response';
+import { decrypt } from '@shared/utilities/crypto.util';
 
 @Injectable({
 	providedIn: 'root',
@@ -614,22 +615,9 @@ export class AuthService {
 			});
 	}
 
-	// Decryption for the incoming user data after login
-	decrypt(text: any) {
-		const algorithm = 'aes-256-ctr';
-		const ENCRYPTION_KEY = Buffer.from('FoCKvdLslUuB4y3EZlKate7XGottHski1LmyqJHvUhs=', 'base64');
-		const textParts = text.split(':');
-		const iv = Buffer.from(textParts.shift(), 'hex');
-		const encryptedText = Buffer.from(textParts.join(':'), 'hex');
-		const decipher = crypto.createDecipheriv(algorithm, ENCRYPTION_KEY, iv);
-		let decrypted = decipher.update(encryptedText);
-		decrypted = Buffer.concat([decrypted, decipher.final()]);
-		return decrypted.toString();
-	}
-
 	//Prepare the data after recieve the token and load as how the system need the data recieved
 	prepareUserData(data: any): UserData {
-		data.user = JSON.parse(this.decrypt(data.user));
+		data.user = JSON.parse(decrypt({ text: data.user }));
 		return data;
 	}
 

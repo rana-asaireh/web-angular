@@ -1,5 +1,8 @@
 {
     "user_settings": {
+        "update_confirmation": "تأكيد التحديث",
+        "settings_updated_reload": "تم تحديث إعداداتك. لتطبيق التغييرات، يرجى إعادة تحميل الصفحة.",
+        "reload_page": "إعادة تحميل الصفحة",
         "user_settings":"إعدادات المستخدم",
         "change_password_v1": "تعديل كلمة المرور",
         "change_profile_picture": "تغيير الصورة الشخصية",

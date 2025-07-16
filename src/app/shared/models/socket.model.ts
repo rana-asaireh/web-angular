@@ -16,6 +16,7 @@ export interface MessageContent {
 	job_post_id: string;
 	status: QUEUE_JOB_STATUS;
 	message: MaintenanceDetailsMessage;
+	user: string;
 }
 
 export interface QueueSocketCvPopulatingResponse {
