@@ -1,0 +1,28 @@
+name: Prevent Staging Merges
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  block-staging-merge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # Full history required for merge-base check
+
+      - name: Fetch staging branch
+        run: git fetch origin staging
+
+      - name: Check if staging is part of the branch history
+        run: |
+          if git merge-base --is-ancestor origin/staging HEAD; then
+            echo ":x: This branch includes commits from staging. Merging from staging into working branches is not allowed."
+            exit 1
+          else
+            echo ":white_check_mark: Staging is not part of this branch history. Proceeding."
+          fi
