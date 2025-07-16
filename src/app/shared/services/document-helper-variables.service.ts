@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BaseUnit } from '@shared/models/genders.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { DocumentHelperVariables } from '@shared/models/document-helper-variables.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,7 +15,7 @@ export class DocumentHelperVariablesService {
 	}: {
 		orgStructureUnits?: BaseUnit[];
 		salaryScaleUnits?: BaseUnit[];
-	}): { prefix: string; units: BaseUnit[] }[] {
+	}): DocumentHelperVariables[] {
 		return [
 			{
 				prefix: 'Org_Structure_Units',
@@ -32,7 +33,7 @@ export class DocumentHelperVariablesService {
 		content,
 	}: {
 		content: string;
-		helperVariablesToReplace?: { prefix: string; units: BaseUnit[] }[];
+		helperVariablesToReplace?: DocumentHelperVariables[];
 	}): string {
 		helperVariablesToReplace?.forEach(({ prefix, units }) => {
 			content = this.replaceUnitPlaceholders({
