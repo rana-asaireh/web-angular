@@ -233,19 +233,19 @@ export class ProfileService {
 		fieldValue: ProfileTranslationPipe | ProfileTranslationPipe[];
 		field: DynamicInput;
 	}) => {
-		if (!field.multiple && !Array.isArray(fieldValue)) {
-			return this.getTranslatedValue({
-				field,
-				value: fieldValue.job_seeker,
-			});
-		}
 		if (Array.isArray(fieldValue)) {
+			if (!fieldValue.length) {
+				return DEFAULT_PROFILE_FIELD_VALUE;
+			}
 			return fieldValue
 				.map(({ job_seeker }) => this.getTranslatedValue({ field, value: job_seeker }))
 				.join(this.translateService.instant('others.comma_v4'));
 		}
 
-		return DEFAULT_PROFILE_FIELD_VALUE;
+		return this.getTranslatedValue({
+			field,
+			value: fieldValue.job_seeker,
+		});
 	};
 
 	getTranslatedValue = ({ field, value }: { field: DynamicInput; value: string }): string => {
