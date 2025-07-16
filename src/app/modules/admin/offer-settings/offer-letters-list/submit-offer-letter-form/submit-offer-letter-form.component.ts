@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -19,7 +19,7 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 	templateUrl: './submit-offer-letter-form.component.html',
 	styleUrls: ['./submit-offer-letter-form.component.scss'],
 })
-export class SubmitOfferLetterFormComponent implements OnChanges {
+export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	@Input() offerType!: OfferLettersType;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
@@ -54,18 +54,15 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		public salaryRangeService: SalaryRangeService,
 		private stagesBuilderService: StagesBuilderService,
 	) {}
+	ngOnInit(): void {
+		this.getVariables();
+		this.getChecklistVariables();
+	}
 
 	ngOnChanges(): void {
 		this.generateFormControls();
 		if (this.salaryScaleLevels?.length) {
 			this.generateSalaryScaleLevels();
-		}
-		if (!this.offerLetterVariables) {
-			this.getVariables();
-		}
-
-		if (!this.checklistVariables?.length) {
-			this.getChecklistVariables();
 		}
 	}
 
