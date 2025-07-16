@@ -14,8 +14,6 @@ export class UserFullNameComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
-		if (this.delegatee) {
-			this.actor = this.delegatee;
-		}
+		this.actor = this.delegatee || this.user;
 	}
 }

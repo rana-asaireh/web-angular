@@ -230,6 +230,7 @@ export interface Admin {
 	last_name: string;
 	full_name: string;
 	email: string;
+	delegatee?: Admin;
 	created_at: string;
 	updated_at: string;
 	phone_number: string;
@@ -403,6 +404,7 @@ export interface JobPostGETModel {
 		};
 		body: string;
 		at: Date;
+		delegatee?: Admin;
 	};
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
