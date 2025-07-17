@@ -1443,6 +1443,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableCvLookupAutoPopulation: DynamicInput = {
+		key: 'enable_cv_lookup_auto_population',
+		label: 'technical_settings.enable_cv_lookup_auto_population',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	hiringProgramCheckbox: DynamicInput = {
 		key: 'hiring_program_enabled',
 		label: 'technical_settings.hiring_program_enabled',
@@ -1898,6 +1908,7 @@ export class SettingsFormComponent implements OnInit {
 				job_vacancy_approver_cycle_enabled,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				enable_cv_lookup_auto_population,
 				on_hold_email_enabled,
 				show_national_security_id,
 				enable_share_with_client,
@@ -2182,6 +2193,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.disable_skills_validation = disable_skills_validation;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
+			formValue.enable_cv_lookup_auto_population = !!enable_cv_lookup_auto_population;
 			formValue.show_national_security_id = !show_national_security_id;
 			formValue.enable_share_with_client = enable_share_with_client;
 			formValue.enable_offer_expiration_date = !!enable_offer_expiration_date;
@@ -2537,6 +2549,7 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				enable_cv_lookup_auto_population,
 				job_post_job_type,
 				enable_offer_expiration_date,
 				checklist_composite_field_logic_enabled,
@@ -2807,6 +2820,7 @@ export class SettingsFormComponent implements OnInit {
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
 				automatic_parsing_cv_enabled,
+				enable_cv_lookup_auto_population,
 				hiring_program_enabled,
 				enable_multi_period_joining_date_calendar,
 				enable_auto_bcc_recruiters_on_candidate_emails,
