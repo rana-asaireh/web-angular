@@ -63,10 +63,10 @@
 									>
 										<i
 											class="ri-error-warning-line fs-20"
-											[ngbPopover]="getFormDescription({ form })"
+											[ngbPopover]="popoverContent"
 											placement="bottom"
 											triggers="click"
-											(click)="$event.stopPropagation()"
+											(click)="registrationFormIconClicked({event: $event, form}) "
 										></i>
 									</div>
 
@@ -115,6 +115,9 @@
 						></hyr-no-results-found>
 					</div>
 				</div>
+				<ng-template #popoverContent>
+					<div [innerHTML]="generatedFormDescription" onclick="event.stopPropagation();"></div>
+				</ng-template>
 			</div>
 		</div>
 	</div>
