@@ -99,19 +99,23 @@ export class DocumentHelperVariablesService {
 		if (!orgStructureUnits?.length) {
 			return '';
 		}
-		let orgStructureUnitsString = `<div>${tableStyle} <table class="main-table"><tbody>`;
-		orgStructureUnits.forEach(orgStructureUnit => {
-			orgStructureUnitsString += '<tr>';
-			if (className === 'ltr' || !className) {
-				orgStructureUnitsString += ` <td ${cellBorder} class="ltr">${orgStructureUnit?.translations?.EN?.name}</td>`;
-			}
-			if (className === 'rtl' || !className) {
-				orgStructureUnitsString += `<td ${cellBorder} class="rtl">${orgStructureUnit?.translations?.AR?.name}</td>`;
-			}
-			orgStructureUnitsString += '</tr>';
-		});
-		orgStructureUnitsString += '</tbody></table></div>';
-		return orgStructureUnitsString;
+
+		const showLTR = className === 'ltr' || !className;
+		const showRTL = className === 'rtl' || !className;
+
+		const rows = orgStructureUnits
+			.map(unit => {
+				const ltrCell = showLTR
+					? `<td ${cellBorder} class="ltr">${unit?.translations?.EN?.name || ''}</td>`
+					: '';
+				const rtlCell = showRTL
+					? `<td ${cellBorder} class="rtl">${unit?.translations?.AR?.name || ''}</td>`
+					: '';
+				return `<tr>${ltrCell}${rtlCell}</tr>`;
+			})
+			.join('');
+
+		return `<div>${tableStyle} <table class="main-table"><tbody>${rows}</tbody></table></div>`;
 	}
 
 	generateSalaryScaleUnits({
@@ -125,23 +129,22 @@ export class DocumentHelperVariablesService {
 		cellBorder?: string;
 		className?: string;
 	}): string {
-		// generate salary scale units from selected dropdowns
 		if (!selectedSalaryScaleUnits.length) {
 			return '';
 		}
 
-		let salaryScaleUnitsString = `<div>${tableStyle}<table class="main-table"><tbody>`;
-		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option | BaseUnit) => {
-			salaryScaleUnitsString += '<tr>';
-			if (className === 'ltr' || !className) {
-				salaryScaleUnitsString += ` <td ${cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
-			}
-			if (className === 'rtl' || !className) {
-				salaryScaleUnitsString += `<td ${cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
-			}
-			salaryScaleUnitsString += '</tr>';
-		});
-		salaryScaleUnitsString += '</tbody></table></div>';
-		return salaryScaleUnitsString;
+		const showLTR = className !== 'rtl';
+		const showRTL = className !== 'ltr';
+
+		const rows = selectedSalaryScaleUnits
+			.map((unit: Option | BaseUnit) => {
+				const { EN, AR } = unit?.translations || {};
+				const ltrCell = showLTR ? `<td ${cellBorder} class="ltr">${EN?.name ?? ''}</td>` : '';
+				const rtlCell = showRTL ? `<td ${cellBorder} class="rtl">${AR?.name ?? ''}</td>` : '';
+				return `<tr>${ltrCell}${rtlCell}</tr>`;
+			})
+			.join('');
+
+		return `<div>${tableStyle}<table class="main-table"><tbody>${rows}</tbody></table></div>`;
 	}
 }
