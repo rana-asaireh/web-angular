@@ -48,6 +48,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
+	@Input() questionnairesFilters?: JobQuestionsFilterResult[];
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() shareWithClientSubmitted = new EventEmitter();
 	@Output() uploadCandidateCvActionClicked = new EventEmitter();
@@ -100,7 +101,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	};
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	questionnairesFilters?: JobQuestionsFilterResult[];
 
 	constructor(
 		public modalService: NgbModal,
@@ -247,6 +247,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
 	}
+
 	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
 		this.questionnairesFilters = questionnairesFilter;
 		this.questionnaireFilterSubmitted.emit(questionnairesFilter);
