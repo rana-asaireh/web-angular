@@ -26,7 +26,6 @@ export class PageHeaderWrapperComponent implements OnChanges {
 	@Input() isCandidateSearch = false;
 	@Input() customizedFilter = false;
 	@Input() listOfCustomizedFilters?: { [key: string]: boolean };
-	@Input() excludedFiltersFromRest?: string[];
 	@Output() searchSubmit = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
