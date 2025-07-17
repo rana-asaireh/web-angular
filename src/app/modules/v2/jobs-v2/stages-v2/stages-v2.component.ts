@@ -179,6 +179,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			this.selectedStageInUrl = newSelectedStageInUrl;
+			if (params.has('questionnaireFilters')) {
+				this.questionnairesFilterSubmitted(JSON.parse(params.get('questionnaireFilters') as string));
+			}
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				if (this.jobId) {
@@ -468,6 +471,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.canShowQuestionnairesFilters = !!questionnairesFilters?.filter(
 			questionnaireFilter => questionnaireFilter?.filters?.length,
 		)?.length;
+		this.filtersV2Service.submitSearch({
+			key: 'questionnaireFilters',
+			value: this.canShowQuestionnairesFilters ? JSON.stringify(this.questionnairesFilters) : undefined,
+		});
 	}
 
 	closeModal(): void {
@@ -596,7 +603,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.selectedAll = false;
 		this.setAllSelected(false);
 		this.formGroup.reset();
+		this.resetQuestionnairesFilters();
 		this.urlParams = {};
+	}
+
+	resetQuestionnairesFilters(): void {
+		this.questionnairesFilters = [];
+		this.canShowQuestionnairesFilters = false;
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
