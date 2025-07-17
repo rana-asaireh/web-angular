@@ -252,7 +252,7 @@ export class ProfileService {
 		if (!value) {
 			return DEFAULT_PROFILE_FIELD_VALUE;
 		}
-		const translationsPrefix = field.config?.translationsPrefix || '';
+		const translationsPrefix = field?.config?.translationsPrefix || '';
 		const translationKey = `${translationsPrefix}.${value}`;
 		return this.translateService.instant(translationKey);
 	};
