@@ -5,7 +5,7 @@
         "no_interviewers_selected": "لا يوجد مقابلين مختارين",
         "there_is_a_problem_with_zoom_code":"هناك مشكلة في كوود الزووم",
         "there_is_a_problem_with_webex":"هناك مشكلة في ويبكس",
-        "minimum_time_should_be_or_more": "يجب أن يكون الحد الأدنى للوقت 1 أو أكثر",
+        "minimum_time_should_be_one_hour_or_more": "يجب أن يكون الحد الأدنى للوقت ساعة واحده أو أكثر",
         "timezone": {
             "Asia/Jerusalem" : "آسيا/ القدس",
             "Asia/Dubai" : "آسيا/ دبي",
