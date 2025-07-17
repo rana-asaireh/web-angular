@@ -1912,7 +1912,8 @@
          "joining_date_time":"Joining Date Time",
         "minimum_number_of_references": "Minimum Number Of References",
         "form_description_en_label": "Description - English",
-        "form_description_ar_label": "Description - Arabic"
+        "form_description_ar_label": "Description - Arabic",
+        "click_here": "Click Here"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

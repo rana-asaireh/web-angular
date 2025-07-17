@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormCategoriesService } from 'src/app/modules/technical-settings/form-builder/registration-form-categories/services/registration-form-categories.service';
 import { RegistrationFormCategoryList } from '@shared/models/registration-form-category.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -44,6 +45,7 @@ export class RegistrationFormsListComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	clickedFormIcon = '';
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -51,6 +53,7 @@ export class RegistrationFormsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private registrationFormCategoriesService: RegistrationFormCategoriesService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -144,11 +147,30 @@ export class RegistrationFormsListComponent implements OnInit {
 		this.isOnRegistrationFormListPage = this.isUserLoggedIn && this.router.url === '/auth/registration-forms-list';
 	}
 
-	getFormDescription({ form }: { form: RegistrationForm }): string {
+	registrationFormIconClicked({ event, form }: { event: MouseEvent; form: RegistrationForm }): void {
+		event.stopPropagation();
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const formDescription = form.description;
 		const translations = formDescription?.translations;
 
-		return (translations?.[language as keyof typeof translations] || formDescription?.description || '') as string;
+		this.clickedFormIcon = this.convertDescriptionWithClickableLink({
+			description: (translations?.[language as keyof typeof translations] ||
+				formDescription?.description ||
+				'') as string,
+		});
+	}
+
+	convertDescriptionWithClickableLink({ description }: { description: string }): string {
+		const match = description.match(/\$\{link=(.*?)\}/);
+		if (!match) {
+			return description;
+		}
+
+		const url = match[1];
+		const anchorTag = `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">${this.translateService.instant(
+			'settings.form_builder.click_here',
+		)}</a>`;
+
+		return description.replace(match[0], anchorTag);
 	}
 }
