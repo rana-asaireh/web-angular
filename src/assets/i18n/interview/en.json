@@ -5,6 +5,7 @@
         "no_interviewers_selected": "No Interviewers Selected",
         "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code",
         "there_is_a_problem_with_webex":"There is a problem with the webex",
+        "minimum_time_should_be_or_more": "Minimum time should be 1 or more",
         "timezone": {
             "Asia/Jerusalem" : "Asia/Jerusalem",
             "Asia/Dubai" : "Asia/Dubai",
