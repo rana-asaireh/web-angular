@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BaseUnit } from '@shared/models/genders.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { DocumentHelperVariables } from '@shared/models/document-helper-variables.model';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -81,5 +82,65 @@ export class DocumentHelperVariablesService {
 			});
 		});
 		return content;
+	}
+
+	generateOrgStructureUnits({
+		orgStructureUnits,
+		tableStyle = '<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>',
+		cellBorder = 'style="border: 1px solid #DCDBD4;"',
+		className = '',
+	}: {
+		orgStructureUnits: BaseUnit[];
+		tableStyle?: string;
+		cellBorder?: string;
+		className?: string;
+	}): string {
+		if (!orgStructureUnits?.length) {
+			return '';
+		}
+		let orgStructureUnitsString = `<div>${tableStyle} <table class="main-table"><tbody>`;
+		orgStructureUnits.forEach(orgStructureUnit => {
+			orgStructureUnitsString += '<tr>';
+			if (className === 'ltr' || !className) {
+				orgStructureUnitsString += ` <td ${cellBorder} class="ltr">${orgStructureUnit?.translations?.EN?.name}</td>`;
+			}
+			if (className === 'rtl' || !className) {
+				orgStructureUnitsString += `<td ${cellBorder} class="rtl">${orgStructureUnit?.translations?.AR?.name}</td>`;
+			}
+			orgStructureUnitsString += '</tr>';
+		});
+		orgStructureUnitsString += '</tbody></table></div>';
+		return orgStructureUnitsString;
+	}
+
+	generateSalaryScaleUnits({
+		selectedSalaryScaleUnits,
+		tableStyle = '<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>',
+		cellBorder = 'style="border: 1px solid #DCDBD4;"',
+		className = '',
+	}: {
+		selectedSalaryScaleUnits: (Option | BaseUnit)[];
+		tableStyle?: string;
+		cellBorder?: string;
+		className?: string;
+	}): string {
+		// generate salary scale units from selected dropdowns
+		if (!selectedSalaryScaleUnits.length) {
+			return '';
+		}
+
+		let salaryScaleUnitsString = `<div>${tableStyle}<table class="main-table"><tbody>`;
+		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option | BaseUnit) => {
+			salaryScaleUnitsString += '<tr>';
+			if (className === 'ltr' || !className) {
+				salaryScaleUnitsString += ` <td ${cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
+			}
+			if (className === 'rtl' || !className) {
+				salaryScaleUnitsString += `<td ${cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
+			}
+			salaryScaleUnitsString += '</tr>';
+		});
+		salaryScaleUnitsString += '</tbody></table></div>';
+		return salaryScaleUnitsString;
 	}
 }
