@@ -153,12 +153,12 @@ export class RegistrationFormsListComponent implements OnInit {
 		const formDescription = form.description;
 		const translations = formDescription?.translations;
 		const description = translations?.[language] || formDescription?.description || '';
-		this.generatedFormDescription = this.generateFormDescription({
+		this.generatedFormDescription = this.generateAnchorLinkForFormDescription({
 			description,
 		});
 	}
 
-	generateFormDescription({ description }: { description: string }): string {
+	generateAnchorLinkForFormDescription({ description }: { description: string }): string {
 		const match = description.match(/\$\{link=(.*?)\}/);
 		if (!match) {
 			return description;
