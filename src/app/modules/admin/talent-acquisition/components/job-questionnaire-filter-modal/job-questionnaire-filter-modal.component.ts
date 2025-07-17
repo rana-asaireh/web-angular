@@ -69,7 +69,7 @@ export class JobQuestionnaireFilterModalComponent implements OnChanges {
 		);
 	}
 
-	resetFilters(): void {
+	resetAll(): void {
 		this.formGroup.reset();
 		this.formSubmitted.emit([]);
 		this.closeModal.emit();
@@ -86,7 +86,7 @@ export class JobQuestionnaireFilterModalComponent implements OnChanges {
 					value = [value];
 				}
 				if (Array.isArray(value) && value.length) {
-					questionnaires[index].filters.push({ label, answer: value });
+					questionnaires?.[index]?.filters.push({ label, answer: value });
 				}
 			});
 		});
