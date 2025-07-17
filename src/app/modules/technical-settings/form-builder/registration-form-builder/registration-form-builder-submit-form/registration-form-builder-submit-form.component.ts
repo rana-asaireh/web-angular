@@ -472,13 +472,15 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 						}),
 					};
 				}),
-				description: {
-					description: description_en || description_ar || '',
-					translations: {
-						AR: description_ar || '',
-						EN: description_en || '',
+				...((description_en || description_ar) && {
+					description: {
+						description: description_en || description_ar || '',
+						translations: {
+							AR: description_ar || '',
+							EN: description_en || '',
+						},
 					},
-				},
+				}),
 			};
 			this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
 		} else {

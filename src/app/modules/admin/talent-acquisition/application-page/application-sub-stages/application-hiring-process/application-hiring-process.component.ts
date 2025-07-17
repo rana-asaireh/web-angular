@@ -869,6 +869,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			formValue,
 			selectedDates: this.selectedDates,
 		});
+		if (this.interviewForm.valid && someOriginalTimesInvalid) {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('interview.minimum_time_should_be_one_hour_or_more'),
+				isWarning: true,
+			});
+		}
 		if (
 			this.interviewForm.valid &&
 			!someOriginalTimesInvalid &&
