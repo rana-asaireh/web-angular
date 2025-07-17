@@ -924,6 +924,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
 				' ' +
 				this.generatedCurrencyInWords?.EN?.name +
+				' ' +
 				this.translateService.instant('settings.offer_settings.only_en')
 			);
 		} else {
@@ -931,6 +932,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
 				' ' +
 				this.generatedCurrencyInWords?.AR?.name +
+				' ' +
 				this.translateService.instant('settings.offer_settings.only_ar')
 			);
 		}
