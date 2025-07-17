@@ -45,7 +45,7 @@ export class RegistrationFormsListComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	clickedFormIcon = '';
+	generatedFormDescription = '';
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -152,25 +152,23 @@ export class RegistrationFormsListComponent implements OnInit {
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		const formDescription = form.description;
 		const translations = formDescription?.translations;
-
-		this.clickedFormIcon = this.convertDescriptionWithClickableLink({
-			description: (translations?.[language as keyof typeof translations] ||
-				formDescription?.description ||
-				'') as string,
+		const description = translations?.[language] || formDescription?.description || '';
+		this.generatedFormDescription = this.generateFormDescription({
+			description,
 		});
 	}
 
-	convertDescriptionWithClickableLink({ description }: { description: string }): string {
+	generateFormDescription({ description }: { description: string }): string {
 		const match = description.match(/\$\{link=(.*?)\}/);
 		if (!match) {
 			return description;
 		}
 
-		const url = match[1];
-		const anchorTag = `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">${this.translateService.instant(
+		const [text, url] = match;
+		const anchorTag = `<a href="${url}" class="text-primary" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">${this.translateService.instant(
 			'settings.form_builder.click_here',
 		)}</a>`;
 
-		return description.replace(match[0], anchorTag);
+		return description.replace(text, anchorTag);
 	}
 }
