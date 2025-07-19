@@ -893,49 +893,52 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
+		const fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 
 		if (!isNumberToWords) {
-			if (language === LANGUAGE.AR) {
-				const currencyName = defaultCurrency
-					? this.defaultCurrency?.translations?.AR?.name
-					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${fixedValue}`;
-			}
-
-			const currencySource = defaultCurrency
-				? this.defaultCurrency?.abbreviation ?? ''
-				: this.generatedCurrency ?? '';
-
-			const shouldDecode = currencySource.includes('&#x') || currencySource.includes('&');
-			const decodedCurrency = shouldDecode ? decodeHtmlEntities({ str: currencySource }) : currencySource;
-			const isSar = /^[\uE000-\uF8FF]$/.test(decodedCurrency);
-
-			const currencyLabel = isSar
-				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
-				: decodedCurrency;
-
-			return `${currencyLabel} ${fixedValue}`;
+			return this.formatNumericValue(fixedValue, language, defaultCurrency);
 		}
-		//  converted fixedValue to number using + , because we need the decimal value
-		fixedValue = +fixedValue;
-		if (language === LANGUAGE.EN) {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-				' ' +
-				this.generatedCurrencyInWords?.EN?.name +
-				' ' +
-				this.translateService.instant('settings.offer_settings.only_en')
-			);
-		} else {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-				' ' +
-				this.generatedCurrencyInWords?.AR?.name +
-				' ' +
-				this.translateService.instant('settings.offer_settings.only_ar')
-			);
+
+		return this.formatNumberToWords(+fixedValue, language);
+	}
+
+	formatNumericValue(fixedValue: string, language?: string, defaultCurrency = false): string {
+		if (language === LANGUAGE.AR) {
+			const currencyName = defaultCurrency
+				? this.defaultCurrency?.translations?.AR?.name
+				: this.generatedCurrencyInWords?.AR?.name;
+			return `${currencyName} ${fixedValue}`;
 		}
+
+		const currencySource = defaultCurrency
+			? this.defaultCurrency?.abbreviation ?? ''
+			: this.generatedCurrency ?? '';
+
+		const shouldDecode = currencySource.includes('&#x') || currencySource.includes('&');
+		const decodedCurrency = shouldDecode ? decodeHtmlEntities({ str: currencySource }) : currencySource;
+		const isSar = /^[\uE000-\uF8FF]$/.test(decodedCurrency);
+
+		const currencyLabel = isSar
+			? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
+			: decodedCurrency;
+
+		return `${currencyLabel} ${fixedValue}`;
+	}
+
+	formatNumberToWords(value: number, language?: string): string {
+		const localeCode = language === LANGUAGE.EN ? NUMBER_TO_WORD_LOCALE_CODE.EN : NUMBER_TO_WORD_LOCALE_CODE.AR;
+
+		const currency =
+			language === LANGUAGE.EN
+				? this.generatedCurrencyInWords?.EN?.name
+				: this.generatedCurrencyInWords?.AR?.name;
+
+		const translationKey =
+			language === LANGUAGE.EN ? 'settings.offer_settings.only_en' : 'settings.offer_settings.only_ar';
+
+		return `${convertNumberToWords(value, localeCode)} ${currency} ${this.translateService.instant(
+			translationKey,
+		)}`;
 	}
 
 	// format benefit table based on benefit variable
