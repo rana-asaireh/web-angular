@@ -590,12 +590,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 		let dateValue = '';
 		if (value) {
 			if (Array.isArray(value)) {
-				dateValue = value[0];
+				dateValue = value?.[0];
 			} else {
 				dateValue = value;
 			}
 
-			if (typeof dateValue !== 'object') {
+			if (typeof dateValue !== 'object' && dateValue) {
 				dateValue = generateDateObject(dateValue);
 			}
 		}
