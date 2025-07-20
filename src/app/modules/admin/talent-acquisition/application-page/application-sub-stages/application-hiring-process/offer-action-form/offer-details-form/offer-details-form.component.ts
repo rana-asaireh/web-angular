@@ -200,9 +200,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	currentOfferLetter!: any;
 	currentRoutingDoc?: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
-	tableStyle =
-		'<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>';
-	cellBorder = 'style="border: 1px solid #DCDBD4;"';
+	tableStyle = '';
+	cellBorder = '';
 	generatedCurrency?: string;
 	generatedCurrencyInWords?: Translation;
 	offerBenefitsModal!: NgbModalRef;
@@ -247,6 +246,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	checklistVariables: { name: string; value: string }[] = [];
 
 	ngOnInit(): void {
+		this.tableStyle = this.documentHelperVariablesService.getDefaultTableStyle;
+		this.cellBorder = this.documentHelperVariablesService.getCellBorder;
 		this.initializeForm();
 		this.getOfferLetters();
 		this.getOfferInformation();
@@ -1495,27 +1496,27 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Org_Structure_Units}',
-				value: this.documentHelperVariablesService.generateOrgStructureUnits({
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
 					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
 				}),
 			},
 			{
 				name: '${Org_Structure_Units_Ltr}',
-				value: this.documentHelperVariablesService.generateOrgStructureUnits({
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
 					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
 					className: 'ltr',
 				}),
 			},
 			{
 				name: '${Org_Structure_Units_Rtl}',
-				value: this.documentHelperVariablesService.generateOrgStructureUnits({
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
 					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
 					className: 'rtl',
 				}),
 			},
 			{
 				name: '${Salary_Scale_Units}',
-				value: this.documentHelperVariablesService.generateSalaryScaleUnits({
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
 					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
 				}),
 			},
@@ -1527,14 +1528,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Salary_Scale_Units_Ltr}',
-				value: this.documentHelperVariablesService.generateSalaryScaleUnits({
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
 					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
 					className: 'ltr',
 				}),
 			},
 			{
 				name: '${Salary_Scale_Units_Rtl}',
-				value: this.documentHelperVariablesService.generateSalaryScaleUnits({
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
 					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
 					className: 'rtl',
 				}),

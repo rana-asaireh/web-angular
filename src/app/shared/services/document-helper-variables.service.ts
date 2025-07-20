@@ -9,8 +9,16 @@ import { Option } from '@shared/models/dynamic-input.model';
 })
 export class DocumentHelperVariablesService {
 	constructor() {}
+	private readonly cellBorder = 'style="border: 1px solid #DCDBD4;"';
 	private readonly defaultTableStyle =
 		'<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>';
+
+	get getDefaultTableStyle(): string {
+		return this.defaultTableStyle;
+	}
+	get getCellBorder(): string {
+		return this.defaultTableStyle;
+	}
 	generateHelperVariables({
 		orgStructureUnits,
 		salaryScaleUnits,
@@ -85,10 +93,10 @@ export class DocumentHelperVariablesService {
 		return content;
 	}
 
-	generateOrgStructureUnits({
+	generateOrgStructureUnitsFunction({
 		orgStructureUnits,
 		tableStyle = this.defaultTableStyle,
-		cellBorder = 'style="border: 1px solid #DCDBD4;"',
+		cellBorder = this.cellBorder,
 		className = '',
 	}: {
 		orgStructureUnits: BaseUnit[];
@@ -118,10 +126,10 @@ export class DocumentHelperVariablesService {
 		return `<div>${tableStyle} <table class="main-table"><tbody>${rows}</tbody></table></div>`;
 	}
 
-	generateSalaryScaleUnits({
+	generateSalaryScaleUnitsFunction({
 		selectedSalaryScaleUnits,
 		tableStyle = this.defaultTableStyle,
-		cellBorder = 'style="border: 1px solid #DCDBD4;"',
+		cellBorder = this.cellBorder,
 		className = '',
 	}: {
 		selectedSalaryScaleUnits: (Option | BaseUnit)[];

@@ -343,13 +343,13 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Org_Structure_Units}',
-								value: this.documentHelperVariablesService.generateOrgStructureUnits({
+								value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
 									orgStructureUnits: basic_details?.org_structure_units,
 								}),
 							},
 							{
 								name: '${Salary_Scale_Units}',
-								value: this.documentHelperVariablesService.generateSalaryScaleUnits({
+								value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
 							},
