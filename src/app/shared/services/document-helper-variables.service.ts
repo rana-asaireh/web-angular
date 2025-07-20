@@ -2,13 +2,23 @@ import { Injectable } from '@angular/core';
 import { BaseUnit } from '@shared/models/genders.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { DocumentHelperVariables } from '@shared/models/document-helper-variables.model';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DocumentHelperVariablesService {
 	constructor() {}
+	private readonly cellBorder = 'style="border: 1px solid #DCDBD4;"';
+	private readonly defaultTableStyle =
+		'<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>';
 
+	get getDefaultTableStyle(): string {
+		return this.defaultTableStyle;
+	}
+	get getCellBorder(): string {
+		return this.defaultTableStyle;
+	}
 	generateHelperVariables({
 		orgStructureUnits,
 		salaryScaleUnits,
@@ -81,5 +91,68 @@ export class DocumentHelperVariablesService {
 			});
 		});
 		return content;
+	}
+
+	generateOrgStructureUnitsTable({
+		orgStructureUnits,
+		tableStyle = this.defaultTableStyle,
+		cellBorder = this.cellBorder,
+		className = '',
+	}: {
+		orgStructureUnits: BaseUnit[];
+		tableStyle?: string;
+		cellBorder?: string;
+		className?: string;
+	}): string {
+		if (!orgStructureUnits?.length) {
+			return '';
+		}
+
+		const showLTR = className === 'ltr' || !className;
+		const showRTL = className === 'rtl' || !className;
+
+		const rows = orgStructureUnits
+			.map(unit => {
+				const ltrCell = showLTR
+					? `<td ${cellBorder} class="ltr">${unit?.translations?.EN?.name || ''}</td>`
+					: '';
+				const rtlCell = showRTL
+					? `<td ${cellBorder} class="rtl">${unit?.translations?.AR?.name || ''}</td>`
+					: '';
+				return `<tr>${ltrCell}${rtlCell}</tr>`;
+			})
+			.join('');
+
+		return `<div>${tableStyle} <table class="main-table"><tbody>${rows}</tbody></table></div>`;
+	}
+
+	generateSalaryScaleUnitsTable({
+		selectedSalaryScaleUnits,
+		tableStyle = this.defaultTableStyle,
+		cellBorder = this.cellBorder,
+		className = '',
+	}: {
+		selectedSalaryScaleUnits: (Option | BaseUnit)[];
+		tableStyle?: string;
+		cellBorder?: string;
+		className?: string;
+	}): string {
+		if (!selectedSalaryScaleUnits.length) {
+			return '';
+		}
+
+		const showLTR = className !== 'rtl';
+		const showRTL = className !== 'ltr';
+
+		const rows = selectedSalaryScaleUnits
+			.map((unit: Option | BaseUnit) => {
+				const { EN, AR } = unit?.translations || {};
+				const ltrCell = showLTR ? `<td ${cellBorder} class="ltr">${EN?.name ?? ''}</td>` : '';
+				const rtlCell = showRTL ? `<td ${cellBorder} class="rtl">${AR?.name ?? ''}</td>` : '';
+				return `<tr>${ltrCell}${rtlCell}</tr>`;
+			})
+			.join('');
+
+		return `<div>${tableStyle}<table class="main-table"><tbody>${rows}</tbody></table></div>`;
 	}
 }

@@ -341,6 +341,18 @@ export class DynamicDocumentService {
 								name: '${last_incharge_e_signature}',
 								value: this.getSignature({ inputAnswer: currentAnswer }),
 							},
+							{
+								name: '${Org_Structure_Units}',
+								value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
+									orgStructureUnits: basic_details?.org_structure_units,
+								}),
+							},
+							{
+								name: '${Salary_Scale_Units}',
+								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
+									selectedSalaryScaleUnits: extra_details.salary_scale_units,
+								}),
+							},
 							...checklistVariables,
 						];
 						const orgStructureUnits = basic_details?.org_structure_units;
