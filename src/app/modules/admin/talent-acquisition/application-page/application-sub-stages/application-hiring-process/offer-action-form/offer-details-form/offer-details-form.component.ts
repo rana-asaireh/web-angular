@@ -895,11 +895,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 
-		if (!isNumberToWords) {
-			return this.formatNumericValue(fixedValue, language, defaultCurrency);
-		}
-
-		return this.formatNumberToWords(+fixedValue, language);
+		return isNumberToWords
+			? this.formatNumberToWords(+fixedValue, language)
+			: this.formatNumericValue(fixedValue, language, defaultCurrency);
 	}
 
 	formatNumericValue(fixedValue: string, language?: string, defaultCurrency = false): string {
