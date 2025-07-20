@@ -15,7 +15,7 @@ export class MsTeamsSettingsComponent implements OnChanges {
 
 	msTeamsEnabled: DynamicInput = {
 		key: 'msteams_enabled',
-		label: 'technical_settings.microsoft_teams.enabled',
+		label: 'technical_settings.enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,

@@ -1009,7 +1009,8 @@
         "jobOffer_share_with_candidate_from_shared_offers_screen": "Shared offers - Show Share with Candidate",
         "adminAccessRequest": "Admin Access Request",
         "adminAccessRequest_update_status": "Admin Access Request - Update Status",
-        "adminAccessRequest_list": "Admin Access Request - List"
+        "adminAccessRequest_list": "Admin Access Request - List",
+        "dashboardItems_view_candidate_analytics": "View Candidate Analytics"
     },
     "evaluation_form": {
         "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
@@ -1703,7 +1704,8 @@
          "selecting_joining_date":"Selecting A Joining Date",
          "select_joining_date":"Select a Joining Date",
          "view_calender":"View Calendar",
-         "joining_date":"Joining Date"
+         "joining_date":"Joining Date",
+         "use_as_variable": "Use as Variable"
     },
     "job_questions": {
         "name_v1": "Name",

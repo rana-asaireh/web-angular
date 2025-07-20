@@ -143,6 +143,7 @@ export interface CheckListItem {
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
 	request_on_demand?: boolean;
+	use_as_variable?: boolean;
 	on_demand?: {
 		shared?: boolean;
 		shared_at?: Date;

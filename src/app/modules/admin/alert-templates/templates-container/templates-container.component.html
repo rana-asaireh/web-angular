@@ -95,6 +95,7 @@
 									[backgroundColorButton]="primaryColor"
 									(previewEmailClicked)="preview($event)"
 									[isCustomTemplates]="isCustomTemplates"
+									[checklistVariables]="isCustomTemplates ? checklistVariables : []"
 									(formSubmitted)="submitAlertTemplate($event)"
 								>
 								</hyr-alerts-center-editor-form>
@@ -130,6 +131,7 @@
 									(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
 									[alertType]="ALERT_TYPE.NOTIFICATION"
 									[backgroundColorButton]="primaryColor"
+									[checklistVariables]="isCustomTemplates ? checklistVariables : []"
 								>
 								</hyr-alerts-center-editor-form>
 							</ng-template>

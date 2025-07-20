@@ -1017,7 +1017,8 @@
             "jobOffer_share_with_candidate_from_shared_offers_screen": "عروض مشاركة - عرض شارك مع المرشح",
             "adminAccessRequest": "طلب الوصول الإداري",
             "adminAccessRequest_update_status": "تحديث حالة طلب الوصول الإداري",
-            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري"
+            "adminAccessRequest_list": "قائمة طلبات الوصول الإداري",
+            "dashboardItems_view_candidate_analytics": "عرض تحليلات المرشحين"
         },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1381,7 +1382,7 @@
             "benefit": "مزايا",
             "deduction": "خصم",
             "free_text": "نص حر",
-            "no_selected_add":"لم يتم إضافة {{selectedTab}}",
+            "no_selected_add": "لم يتم إضافة {{selectedTab}}",
             "benefit_name": "اسم الميزة",
             "variable_name_v1": "اسم المتغير",
             "formula": "المعادلة",
@@ -1701,7 +1702,8 @@
             "editable": "قابل للتعديل",
             "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا",
              "selecting_joining_date": "اختيار تاريخ الانضمام",
-            "select_joining_date": "حدد تاريخ الانضمام"
+            "select_joining_date": "حدد تاريخ الانضمام",
+            "use_as_variable": "استخدم كمتغير"
         },
         "job_questions": {
             "name_v1": "الاسم",
