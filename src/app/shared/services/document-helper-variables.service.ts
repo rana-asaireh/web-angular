@@ -17,7 +17,7 @@ export class DocumentHelperVariablesService {
 		return this.defaultTableStyle;
 	}
 	get getCellBorder(): string {
-		return this.defaultTableStyle;
+		return this.cellBorder;
 	}
 	generateHelperVariables({
 		orgStructureUnits,
@@ -123,7 +123,7 @@ export class DocumentHelperVariablesService {
 			})
 			.join('');
 
-		return `<div>${tableStyle} <table class="main-table"><tbody>${rows}</tbody></table></div>`;
+		return `<div >${tableStyle} <table class="main-table"><tbody>${rows}</tbody></table></div>`;
 	}
 
 	generateSalaryScaleUnitsTable({
