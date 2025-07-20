@@ -82,7 +82,7 @@ export class DocumentHelperVariablesService {
 			const defaultName = name;
 			const translatedOrDefaultName = enName || arName || defaultName;
 			const placeholders = [
-				[`\${${prefix}_rtl_${index}}`, `<span class="rtl">${arName || defaultName}</span>`],
+				[`\${${prefix}_rtl_${index}}`, arName || defaultName],
 				[`\${${prefix}_ltr_${index}}`, translatedOrDefaultName],
 				[`\${${prefix}_${index}}`, translatedOrDefaultName],
 			];
