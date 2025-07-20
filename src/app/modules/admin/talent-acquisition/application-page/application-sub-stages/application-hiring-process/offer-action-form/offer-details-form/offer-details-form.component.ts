@@ -342,6 +342,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (
+			changes.application &&
+			changes.application.currentValue?.current_stage?.stage?._id !==
+				changes.application.previousValue?.current_stage?.stage?._id
+		) {
+			this.formGroup.reset();
+			this.getOfferLetters();
+		}
 		this.isOfferWithRoutingDoc();
 		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
 			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
