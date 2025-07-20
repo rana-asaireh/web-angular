@@ -342,11 +342,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (
-			changes.application &&
-			changes.application.currentValue?.current_stage?.stage?._id !==
-				changes.application.previousValue?.current_stage?.stage?._id
-		) {
+		const { currentValue, previousValue } = changes.application;
+		const currentStageId = currentValue?.current_stage?.stage?._id;
+		const previousStageId = previousValue?.current_stage?.stage?._id;
+		if (currentStageId !== previousStageId) {
 			this.formGroup.reset();
 			this.getOfferLetters();
 		}
