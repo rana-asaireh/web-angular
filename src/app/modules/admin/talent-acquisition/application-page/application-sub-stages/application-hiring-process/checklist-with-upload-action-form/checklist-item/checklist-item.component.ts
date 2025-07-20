@@ -156,7 +156,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserId = this.currentUserService.getUserData()._id;
+		this.currentUserId = this.currentUserService.getUserData()?.user?._id;
 		setTimeout(() => {
 			this.initializeUserData();
 			this.processInputDefinition();
