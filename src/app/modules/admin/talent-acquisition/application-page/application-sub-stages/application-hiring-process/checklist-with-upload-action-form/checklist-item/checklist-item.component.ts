@@ -136,6 +136,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
+	currentUserId = '';
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -155,6 +156,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserId = this.currentUserService.getUserData()._id;
 		setTimeout(() => {
 			this.initializeUserData();
 			this.processInputDefinition();
@@ -858,8 +860,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return false;
 		}
 
-		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(
+			({ _id }) => this.currentUserId === _id,
 		);
 
 		const hiringManagerTurns = this.isHiringManagerTurn();

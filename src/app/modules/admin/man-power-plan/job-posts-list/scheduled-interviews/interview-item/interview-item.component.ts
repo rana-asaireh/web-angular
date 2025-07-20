@@ -546,8 +546,8 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	checkApproval(): void {
-		this.currentApprover = this.interview.approvers?.find(approver =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver?.approver?._id }),
+		this.currentApprover = this.interview.approvers?.find(
+			approver => this.currentUserId === approver?.approver?._id,
 		);
 		const approvers = this.interview.approvers;
 		this.canApprove =

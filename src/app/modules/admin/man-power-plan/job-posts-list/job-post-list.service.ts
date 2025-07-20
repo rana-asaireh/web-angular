@@ -253,6 +253,7 @@ export class JobPostListService {
 			toastMessage: 'man_power_plan.vacancy_approved_successfully',
 		},
 	];
+	currentUserId = '';
 
 	jobPostActions = {
 		editJob: (event: JobPostActionClickedEvent) => this.openJobPostSubmit(event),
@@ -269,7 +270,9 @@ export class JobPostListService {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-	) {}
+	) {
+		this.currentUserId = this.currentUserService.getUserData()?.user?._id;
+	}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -642,9 +645,7 @@ export class JobPostListService {
 		const currentApprover = jobPost.job_vacancy_approvers?.find(
 			({ status }) => !status || status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
 		);
-		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) => this.currentUserId === _id);
 
 		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
 		if (canPerformAction) {
@@ -659,11 +660,7 @@ export class JobPostListService {
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
-		return approvers.some(approver =>
-			approver.admins.some(({ _id }) =>
-				this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-			),
-		);
+		return approvers.some(approver => approver.admins.some(({ _id }) => this.currentUserId === _id));
 	}
 
 	getJobLatestStatus(jobPost: JobPostGETModel | JobPostItem): any {
@@ -671,9 +668,7 @@ export class JobPostListService {
 	}
 
 	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
-		return jobPost?.current_approvers?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+		return jobPost?.current_approvers?.some(({ _id }) => this.currentUserId === _id);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {

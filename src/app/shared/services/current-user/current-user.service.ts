@@ -679,9 +679,4 @@ export class CurrentUserService {
 	isLoggedInAndNotJobSeeker(): boolean {
 		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
 	}
-
-	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
-		const { _id: currentUserId } = this.getUserData()?.user || {};
-		return currentUserId === targetUserId;
-	}
 }
