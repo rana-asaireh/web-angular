@@ -93,7 +93,7 @@ export class DocumentHelperVariablesService {
 		return content;
 	}
 
-	generateOrgStructureUnitsFunction({
+	generateOrgStructureUnitsTable({
 		orgStructureUnits,
 		tableStyle = this.defaultTableStyle,
 		cellBorder = this.cellBorder,
@@ -126,7 +126,7 @@ export class DocumentHelperVariablesService {
 		return `<div>${tableStyle} <table class="main-table"><tbody>${rows}</tbody></table></div>`;
 	}
 
-	generateSalaryScaleUnitsFunction({
+	generateSalaryScaleUnitsTable({
 		selectedSalaryScaleUnits,
 		tableStyle = this.defaultTableStyle,
 		cellBorder = this.cellBorder,

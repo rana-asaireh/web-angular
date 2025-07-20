@@ -1496,27 +1496,27 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Org_Structure_Units}',
-				value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
 					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
 				}),
 			},
 			{
 				name: '${Org_Structure_Units_Ltr}',
-				value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
 					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
 					className: 'ltr',
 				}),
 			},
 			{
 				name: '${Org_Structure_Units_Rtl}',
-				value: this.documentHelperVariablesService.generateOrgStructureUnitsFunction({
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
 					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
 					className: 'rtl',
 				}),
 			},
 			{
 				name: '${Salary_Scale_Units}',
-				value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
 				}),
 			},
@@ -1528,14 +1528,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Salary_Scale_Units_Ltr}',
-				value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
 					className: 'ltr',
 				}),
 			},
 			{
 				name: '${Salary_Scale_Units_Rtl}',
-				value: this.documentHelperVariablesService.generateSalaryScaleUnitsFunction({
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
 					className: 'rtl',
 				}),
