@@ -1211,6 +1211,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			_father_name_ar_text_input: fatherNameAr = '',
 			_grand_father_name_ar_text_input: grandFatherNameAr = '',
 		} = fullNameArFields;
+		const selectedSalaryScaleUnits = this.selectedSalaryScaleUnits();
 
 		const variablesToReplace = [
 			{
@@ -1517,7 +1518,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Salary_Scale_Units}',
 				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
-					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
+					selectedSalaryScaleUnits,
 				}),
 			},
 			{
@@ -1529,14 +1530,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Salary_Scale_Units_Ltr}',
 				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
-					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
+					selectedSalaryScaleUnits,
 					className: 'ltr',
 				}),
 			},
 			{
 				name: '${Salary_Scale_Units_Rtl}',
 				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
-					selectedSalaryScaleUnits: this.selectedSalaryScaleUnits(),
+					selectedSalaryScaleUnits,
 					className: 'rtl',
 				}),
 			},
@@ -1617,10 +1618,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		];
 
 		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
-		const salaryScaleUnits = this.selectedSalaryScaleUnits();
 		const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
 			orgStructureUnits,
-			salaryScaleUnits,
+			salaryScaleUnits: selectedSalaryScaleUnits,
 		});
 		offer = this.documentHelperVariablesService.replaceHelperVariables({
 			helperVariablesToReplace,
