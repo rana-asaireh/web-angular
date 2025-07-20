@@ -144,9 +144,11 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			const fullStageComment: string[] = [];
 			if (stage?.stage?.name === APPLICATION_STAGES.APPLIED) {
 				fullStageComment.push(
-					this.application.jobseeker.first_name,
-					this.application.jobseeker.last_name,
-					stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name,
+					this.fullNameCandidate,
+					this.translateService.instant(stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name, {
+						candidate_name: this.fullNameCandidate,
+						job_title: this.titleJobPost,
+					}),
 				);
 			} else {
 				fullStageComment.push(
@@ -180,7 +182,11 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					if (comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS) {
 						return this.translateService.instant('talent_acquisition.team_feeds') + ' : ' + word;
 					}
-					return this.translateService.instant(word, { stageName: this.getCurrentStageName(stage) });
+					return this.translateService.instant(word, {
+						stageName: this.getCurrentStageName(stage),
+						candidate_name: this.fullNameCandidate,
+						job_title: this.titleJobPost,
+					});
 				});
 
 				if (!!comment?.reason && isUploadedDoc) {
