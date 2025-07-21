@@ -5,6 +5,7 @@
         "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
         "enable_internal_data_hub" :"Enable Internal Data Hub",
         "enable_banned_candidate_screen": "Enable Banned Candidates screen",
+        "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",

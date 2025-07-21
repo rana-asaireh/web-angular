@@ -462,7 +462,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 		// if is new then no value
 		if (subFieldControlValue.isNew) {
-			subfield.answer = undefined;
+			subfield.answer =
+				subfield?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES && subFieldKey
+					? subFieldControlValue?.[subFieldKey]
+					: undefined;
 			return subfield;
 		}
 
@@ -838,7 +841,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
 					(!applyCheckboxAction && fieldData.checkboxTargetValue) ||
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && !affectingFieldTargetValue);
-
 				if (registrationFormField) {
 					switch (dependency.action) {
 						case INPUT_DEPENDENCY_ACTIONS.OPTIONAL:

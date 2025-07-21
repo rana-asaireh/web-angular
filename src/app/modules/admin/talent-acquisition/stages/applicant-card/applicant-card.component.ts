@@ -16,9 +16,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
-import { ChecklistActionService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { decodeHtmlEntities } from '@shared/utilities/string';
+import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -72,7 +72,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
-		private checklistActionService: ChecklistActionService,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
@@ -191,10 +190,16 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 				});
 			}
 		} else {
-			this.checklistActionService.openChecklistActionModal({
-				currentStage: this.currentStageName,
-				applicantData: this.applicantData,
+			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
+				size: 'xl',
 			});
+			modal.componentInstance.currentStage = this.currentStageName;
+			modal.componentInstance.application = this.applicantData;
+			modal.componentInstance.jobPost = this.applicantData.job_post;
+			modal.result.then(
+				_ => {},
+				() => {},
+			);
 		}
 	}
 }

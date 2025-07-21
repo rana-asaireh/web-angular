@@ -273,20 +273,53 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 
 	submitSmsTemplate(smsTemplateData: AlertTemplate): void {
 		this.isLoading = true;
-		this.smsTemplatesService.update(smsTemplateData).subscribe(
-			() => {
-				this.toastService.show(
-					this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
-					{ classname: 'bg-success text-light' },
-				);
+		if (smsTemplateData._id) {
+			this.updateSmsTemplate(smsTemplateData);
+		} else {
+			this.createSmsTemplate(smsTemplateData);
+		}
+	}
+
+	updateSmsTemplate(template: AlertTemplate): void {
+		this.smsTemplatesService.update(template).subscribe({
+			next: () => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
+				});
 				this.isLoading = false;
-				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
-				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
-			() => {
+			error: () => {
 				this.isLoading = false;
 			},
-		);
+		});
+	}
+
+	createSmsTemplate(smsTemplateData: AlertTemplate): void {
+		const { name, action, subject, sms_content } = this.formGroup.value;
+		const request: AlertTemplate = {
+			...smsTemplateData,
+			name,
+			action,
+			category: CUSTOM_EMAIL_KEY,
+			subject,
+			content: sms_content,
+		};
+
+		this.alertTemplatesService.createEmailTemplate(request).subscribe({
+			next: (newTemplate: AlertTemplate) => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant(
+						'settings.email_templates.email_template_created_successfully',
+					),
+				});
+				this.isLoading = false;
+				this.getAlertTemplatesList({ pre_defined: false });
+				this.getAlertTemplateDetails(newTemplate._id);
+			},
+			error: () => {
+				this.isLoading = false;
+			},
+		});
 	}
 
 	deleteAlertTemplate(emailTemplate: AlertTemplate): void {

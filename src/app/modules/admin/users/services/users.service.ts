@@ -13,6 +13,7 @@ import {
 	UserGroupList,
 	BulkUserPayload,
 	ImportUserError,
+	InternalCandidateResponse,
 } from '@shared/models/user.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { WorkExperience } from '@shared/models/work-experience.model';
@@ -157,10 +158,8 @@ export class UsersService {
 		return this.http.get<ApiResponse>(apiPaths.admin.users.loginCheck);
 	}
 
-	checkIfinternalCandidate({ email }: { email: string }): Observable<{ is_internal_candidate: boolean }> {
-		return this.http.get<{ is_internal_candidate: boolean }>(
-			apiPaths.admin.users.isInternalCandidate.replace('{email}', email),
-		);
+	checkIfInternalCandidate({ email }: { email: string }): Observable<InternalCandidateResponse> {
+		return this.http.post<InternalCandidateResponse>(apiPaths.admin.users.isInternalCandidate, { email });
 	}
 
 	mapUsersToOptions(users: User[] | Admin[]): Option[] {

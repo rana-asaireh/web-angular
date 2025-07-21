@@ -263,6 +263,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	EnableInternalCandidatesAsAdminUsers: DynamicInput = {
+		key: 'internal_candidates_as_admin_users',
+		label: 'technical_settings.enable_internal_candidates_as_admin_users',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	canRescheduleInterview: DynamicInput = {
 		key: 'job_seeker_can_reschedule_interview',
 		label: 'technical_settings.can_reschedule_interview',
@@ -1815,6 +1825,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database,
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -2073,6 +2084,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.internal_database = !!internal_database;
 			formValue.enable_internal_data_hub = enable_internal_data_hub;
 			formValue.enable_banned_candidate_screen = enable_banned_candidate_screen;
+			formValue.internal_candidates_as_admin_users = internal_candidates_as_admin_users;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2435,6 +2447,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database,
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2689,6 +2702,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database,
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
@@ -3138,5 +3152,10 @@ export class SettingsFormComponent implements OnInit {
 
 	loadJobTypes({ type, term }: { type: string; term?: string }): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
+	}
+	jobseekerViewUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
+		}
 	}
 }
