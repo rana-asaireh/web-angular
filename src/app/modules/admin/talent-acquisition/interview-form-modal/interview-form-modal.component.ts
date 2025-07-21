@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewerSuggestedDatesItem, InterviewGETModel } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewService } from '../services/interview.service';
 import { FormGroup } from '@angular/forms';
@@ -27,6 +27,7 @@ export class InterviewFormModalComponent implements OnInit {
 	interviewFormSubmitted = false;
 	isSubmitButtonEnabled = true;
 	selectedDates: SelectedDates = {};
+	selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -102,6 +103,7 @@ export class InterviewFormModalComponent implements OnInit {
 				interviewAdditionalInputs: this.interviewAdditionalInputs,
 				selectedDates: this.selectedDates,
 				formValue,
+				selectedInterviewersObject: this.selectedInterviewersObject,
 			})
 			.subscribe({
 				next: () => {

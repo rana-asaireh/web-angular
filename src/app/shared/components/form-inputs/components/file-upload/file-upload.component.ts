@@ -57,6 +57,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService, this.recaptchaService);
 	isCursorNotAllowed = false;
 	cropperOptions = { minCropBoxWidth: 55, minCropBoxHeight: 55 };
+	isUploading = false;
 	captions: UploaderCaptions = {
 		dropzone: {
 			title: 'title',
@@ -118,6 +119,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		this.adapter.persist = this.input?.config?.persist || false;
 		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
 		this.adapter.isUploadedFilePublic = this.input?.config?.isUploadedFilePublic || false;
+		this.adapter.isProfilePicture = this.input.key === 'profile_picture';
 		this.translateService
 			.stream(['others.crop', 'others.cancel'])
 			.subscribe((text: { ['others.crop']: string; ['others.cancel']: string }) => {
@@ -216,6 +218,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 			this.input?.config?.uploadStarted?.();
 			this.fileSrcs = this.uploader.files.map((fileItem: FilePreviewModel) => this.sanitizeURL(fileItem.file));
 			this.isImgBroken = false;
+			this.isUploading = true;
 		}
 	}
 
@@ -224,12 +227,14 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
 		this.input?.config?.fileUploaded?.({ fileKey: data.uploadResponse.file_key });
+		this.isUploading = false;
 	}
 
 	uploadFail(): void {
 		this.uploadFailed.emit();
 		this.input?.config?.uploadFailed?.();
 		this.removeFiles();
+		this.isUploading = false;
 	}
 
 	validationFailed(validationError: ValidationError): void {

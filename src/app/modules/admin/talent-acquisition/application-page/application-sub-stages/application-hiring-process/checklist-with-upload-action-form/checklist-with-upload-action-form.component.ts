@@ -22,6 +22,9 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();
+	@Output() checklistLoaded = new EventEmitter<boolean>();
+	@Output() checklistValuesChanged = new EventEmitter<ChecklistResponse[]>();
+
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
 	canDoActionOnJobApplication = true;
@@ -82,6 +85,8 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 						),
 					);
 					this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length);
+					this.checklistLoaded.emit(this.emptyCheckList);
+					this.checklistValuesChanged.emit(this.checklistValues);
 				}
 				this.loaded = true;
 			},

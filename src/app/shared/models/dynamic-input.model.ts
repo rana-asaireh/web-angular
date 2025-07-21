@@ -9,6 +9,8 @@ import { FormArray } from '@angular/forms';
 import { formInputSize } from './form-input.model';
 import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
+import { Params } from '@angular/router';
+import { Observable } from 'rxjs';
 
 export interface DynamicInput {
 	_id?: string;
@@ -24,6 +26,7 @@ export interface DynamicInput {
 	multi_select?: boolean;
 	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
+	use_as_variable?: boolean;
 	config?: DynamicInputConfigs;
 	is_joining_date?: boolean; // for date input
 	allowed_joining_days?: number[]; // for date input
@@ -58,7 +61,9 @@ export interface DynamicInput {
 	is_sensitive_data?: boolean;
 	visible_to_internal_data_hub_view?: boolean;
 	maximum_number_of_references?: number;
+	minimum_number_of_references?: number;
 	is_joining_date_time?: boolean;
+	add_signature?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -68,6 +73,7 @@ export interface DynamicInputConfigs {
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
+	fileUploadBtnIcon?: string;
 	labelTemplate?: TemplateRef<any>;
 	is_secondary_email?: boolean;
 	classes?: string;
@@ -83,6 +89,7 @@ export interface DynamicInputConfigs {
 	orderMaxLimit?: number;
 	radioListClasses?: string;
 	translationsPrefix?: string;
+	labelTranslationVariables?: { [key: string]: string | number };
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
 	with_bar?: boolean;
@@ -121,6 +128,8 @@ export interface DynamicInputConfigs {
 	isFlat?: boolean;
 	relatedRangeFilterKey?: string;
 	fileUploadType?: fileUpload;
+	fileUploadBtnSize?: string;
+	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
 	isSearchable?: boolean;
@@ -156,6 +165,8 @@ export interface DynamicInputConfigs {
 	uploadFailed?: () => void;
 	isUploadedFilePublic?: boolean;
 	with_order?: boolean;
+	customValidator?: (file: File) => Observable<boolean>;
+	clearable?: boolean;
 }
 
 export interface Validations {
@@ -249,6 +260,7 @@ export interface SchemaConfig {
 	checkAffectedFiltersToResetOnSubmit?: boolean;
 	isWithTextTruncate?: boolean;
 	action?: string;
+	params?: Params;
 }
 
 export interface DateObjectFormat {

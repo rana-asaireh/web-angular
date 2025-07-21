@@ -36,6 +36,7 @@ import { FileUploadAdapter } from '@shared/components/form-inputs/components/fil
 import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
+import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -55,6 +56,7 @@ export class DynamicDocumentService {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
+		private checklistItemService: ChecklistItemService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -95,6 +97,19 @@ export class DynamicDocumentService {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
 	}
 
+	getSignature({ inputAnswer }: { inputAnswer: DynamicDocumentInputAnswer[] }): string {
+		const { pad_signature, signature_image } = inputAnswer?.[0] || {};
+
+		const signatureSrc =
+			pad_signature || (signature_image ? apiPaths.files.getFile.replace('{file_key}', signature_image) : '');
+		// its important to add img tag with alt Signature
+		// because document content will be parsed as html and set the new signature and send it to BE
+		const isHidden = !signatureSrc;
+		const style = isHidden ? 'style="display:none"' : '';
+
+		return `<img class="signature-img" src="${signatureSrc}" alt="Signature" ${style}/>`;
+	}
+
 	prepareDynamicDocumentContent(
 		id: string,
 		application: Applicant,
@@ -104,7 +119,11 @@ export class DynamicDocumentService {
 		projectLocations?: DropdownListItem[],
 	): Observable<DynamicDocument> {
 		return new Observable(subscribe => {
-			const dataLoader = [this.getById(id), this.themeService.themeObservable$];
+			const dataLoader = [
+				this.getById(id),
+				this.themeService.themeObservable$,
+				this.checklistItemService.getChecklistItemVariables({ jobApplicationId: application._id }),
+			];
 			if (hospitalId) {
 				dataLoader.push(
 					this.listService.getItem(
@@ -117,7 +136,7 @@ export class DynamicDocumentService {
 			}
 
 			combineLatest(dataLoader).subscribe(
-				([data, theme, hospital]) => {
+				([data, theme, checklistVariables, hospital]) => {
 					theme = theme as Theme;
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					const comma = this.translateService.instant('others.comma_v4');
@@ -315,6 +334,11 @@ export class DynamicDocumentService {
 								name: '${Saudi_ID}',
 								value: saudiId || additionalDetails?.[0]?.national_id_or_passport_text_input || '',
 							},
+							{
+								name: '${last_incharge_e_signature}',
+								value: this.getSignature({ inputAnswer: currentAnswer }),
+							},
+							...checklistVariables,
 						];
 
 						if (currentStage) {
@@ -575,6 +599,10 @@ export class DynamicDocumentService {
 		if (answer?.length) {
 			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
 			const form = doc.querySelector('form');
+			//remove all checked boxes , then add the answers again
+			form?.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+				checkbox.removeAttribute('checked');
+			});
 			if (form) {
 				Object.keys(answer[0]).forEach(key => {
 					const input = form[key];
@@ -835,6 +863,7 @@ export class DynamicDocumentService {
 									imageContainer.innerHTML = this.generateImageElement({
 										fileKey: result.body.file_key,
 									});
+									this.createCancelButton({ input, imageContainer });
 									uploadInput.value = '';
 								}
 							},

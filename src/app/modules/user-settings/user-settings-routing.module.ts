@@ -10,6 +10,7 @@ import { UpdateEmployerProfileComponent } from './update-employer-profile/update
 import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employer-guard.guard';
 import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/jobseeker-privacy-settings.component';
 import { IsJobSeekerGuard } from '../job-seeker/guards/is-job-seeker.guard';
+import { LoginActivityListComponent } from './login-activity/login-activity-list.component';
 
 const routes: Routes = [
 	{
@@ -30,6 +31,7 @@ const routes: Routes = [
 				canActivate: [IsEmployerGuard],
 				component: UpdateEmployerProfileComponent,
 			},
+			{ path: 'login-activity', component: LoginActivityListComponent },
 		],
 	},
 ];

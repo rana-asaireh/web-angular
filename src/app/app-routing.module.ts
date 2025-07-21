@@ -90,6 +90,14 @@ const routes: Routes = [
 				path: 'users',
 				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
 			},
+
+			{
+				path: 'access-requests',
+				loadChildren: () =>
+					import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
+						m => m.AdminAccessRequestsModule,
+					),
+			},
 			{
 				path: 'hiring-program',
 				canActivate: [HiringProgramGuard],
@@ -251,6 +259,13 @@ const routes: Routes = [
 				path: 'career-fair-events',
 				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
 				canActivate: [CareerFairGuard],
+			},
+			{
+				path: 'banned-candidates',
+				loadChildren: () =>
+					import('./modules/admin/banned-candidates/banned-candidates.module').then(
+						m => m.BannedCandidatesModule,
+					),
 			},
 			{
 				path: 'multi-employer',

@@ -1,0 +1,127 @@
+<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
+	<ng-template #headerTemplate>
+		<div
+			class="d-flex flex-column no-gutters flex-xxxl-row justify-content-between align-items-xxxl-center flex-grow-all-children w-100 gap-1"
+		>
+			<span class="font-weight-bold heading-color col-3">
+				{{ 'dashboard.recent_registrations' | translate }}
+			</span>
+			<div class="d-flex flex-wrap justify-content-end flex-grow-all-children no-gutters gap-1 ml-xxl-auto w-100">
+				<hyr-dynamic-input-painter
+					class="col-12 col-sm-3"
+					[inputData]="education"
+					[formGroup]="formGroup"
+					(dropDownChanged)="handleFilterChanged({ event: $event.event })"
+					size="md"
+				>
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					class="col-12 col-sm-3"
+					[inputData]="filterStartDate"
+					[formGroup]="formGroup"
+					size="md"
+					(dateChanged)="
+						handleFilterChanged({
+							event: $event.event,
+							additionalFunctionKey: 'updateToDateMaxDateValidation'
+						})
+					"
+				>
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					class="col-12 col-sm-3"
+					[inputData]="filterEndDate"
+					[formGroup]="formGroup"
+					size="md"
+					(dateChanged)="
+						handleFilterChanged({
+							event: $event.event,
+							additionalFunctionKey: 'updateFromDateMaxDateValidation'
+						})
+					"
+				>
+				</hyr-dynamic-input-painter>
+
+				<hyr-dashboard-export
+					size="btn-md"
+					label="dashboard.export"
+					[path]="apiPaths.dashboard.candidateAnalytics.exportJobSeekerRecentRegistrations"
+					[params]="getExportParams()"
+				></hyr-dashboard-export>
+			</div>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap border-bottom p-3 gap-1 no-gutters flex-grow-all-children bg-white">
+			<hyr-dynamic-input-painter
+				class="col-12 col-sm-4"
+				[inputData]="nationality"
+				[formGroup]="formGroup"
+				(dropDownChanged)="handleFilterChanged({ event: $event.event })"
+				size="md"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-12 col-sm-3"
+				[inputData]="country"
+				[formGroup]="formGroup"
+				(dropDownChanged)="
+					handleFilterChanged({ event: $event.event, additionalFunctionKey: 'assignSelectedCountry' })
+				"
+				size="md"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-12 col-sm-4"
+				[inputData]="city"
+				[formGroup]="formGroup"
+				[renderCountryWithCity]="false"
+				[selectedCountry]="selectedCountry"
+				(dropDownChanged)="handleFilterChanged({ event: $event.event })"
+				size="md"
+			></hyr-dynamic-input-painter>
+		</div>
+		<hyr-scrollable-container-wrapper
+			(scrolledToEnd)="!isLoading && loadNextPageOnScrollEnd()"
+			[hasNextPage]="!isLoading && checkIfHasNextPage()"
+		>
+			<ng-template #itemTemplate>
+				<div class="recent-registrations-container">
+					<div *ngIf="isLoading" class="d-flex justify-content-center align-items-center h-100">
+						<hyr-primary-spinner></hyr-primary-spinner>
+					</div>
+					<ng-container *ngIf="!isLoading">
+						<div class="d-flex flex-wrap row-gap-2 no-gutters pt-3 h-100" *ngIf="users?.length">
+							<div
+								class="d-flex px-3 pb-3 border-bottom"
+								*ngFor="let user of users; let last = last"
+								[ngClass]="last ? 'col' : 'col-12 col-md-6'"
+							>
+								<hyr-recent-registrations-image [user]="user"></hyr-recent-registrations-image>
+								<div class="d-flex flex-column ml-2">
+									<span
+										class="heading-color font-weight-bold text-truncate user-info-container fs-14"
+										>{{ user?._source?.full_name }}</span
+									>
+									<span class="text-color text-truncate user-info-container">{{
+										user?._source?.work_experiences
+									}}</span>
+									<span
+										class="text-color text-truncate user-info-container"
+										>{{ user?._source?.current_country_of_residence?.translations?.[currentLang]?.job_seeker }}</span
+									>
+								</div>
+							</div>
+						</div>
+
+						<hyr-no-results-found
+							*ngIf="!users.length && !isLoading"
+							[noResultsFound]="true"
+							[withH100]="true"
+							[withMinVH100]="false"
+							class="w-100"
+						></hyr-no-results-found>
+					</ng-container>
+				</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
+	</ng-template>
+</hyr-primary-card-wrapper>

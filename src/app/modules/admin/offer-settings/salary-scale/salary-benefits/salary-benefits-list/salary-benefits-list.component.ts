@@ -50,8 +50,8 @@ export class SalaryBenefitsListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.term || '',
 			};
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getSalaryBenefits(this.searchQuery.status, this.searchQuery.name);
+			const page = +(params.get('page') || '1');
+			this.getSalaryBenefits(page, this.searchQuery.status, this.searchQuery.name);
 		});
 		this.initRoles();
 	}
@@ -62,14 +62,12 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
 	}
 
-	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, term?: string): void {
-		this.salaryBenefitsService
-			.getSalaryBenefits(status, this.paginationService.pagination.page, term)
-			.subscribe((data: any) => {
-				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
-				this.benefitsList = data;
-				this.searchLoading = false;
-			});
+	getSalaryBenefits(page: number, status: string = FilterStatusOptions.ACTIVE, term?: string): void {
+		this.salaryBenefitsService.getSalaryBenefits(status, page, term).subscribe((data: any) => {
+			this.paginationService.setPagination(page, data.totalDocs, data.limit);
+			this.benefitsList = data;
+			this.searchLoading = false;
+		});
 	}
 
 	changePage(event: any): void {
@@ -92,7 +90,10 @@ export class SalaryBenefitsListComponent implements OnInit {
 				if (result) {
 					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe(() => {
 						this.benefitsList.docs.splice(index, 1);
-						this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE);
+						this.getSalaryBenefits(
+							this.paginationService.pagination.page,
+							this.searchQuery.status || FilterStatusOptions.ACTIVE,
+						);
 						this.toastService.show(
 							this.translateService.instant(
 								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',

@@ -28,7 +28,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile, viewFile } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../../../admin/talent-acquisition/services/download-profile.service';
@@ -44,6 +44,8 @@ import { InterviewService } from '../../../../../admin/talent-acquisition/servic
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
+import { FilesService } from '@shared/services/files.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -69,6 +71,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
 		private currentUserService: CurrentUserService,
+		private filesService: FilesService,
 	) {}
 
 	@Input() actions: string[] = [];
@@ -94,6 +97,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
+	@Input() checklistValues: ChecklistResponse[] = [];
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: ApplicantAction[] = [];
 	activeModalAction = '';
@@ -791,7 +795,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			});
 			return;
 		} else {
-			viewFile(fileKey, this.route, this.router);
+			this.filesService.openFile(fileKey);
 		}
 	}
 
@@ -987,6 +991,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
 					applicationData: this.applicantData,
 					jobDetails: this.jobDetails,
+					checklistValues: this.checklistValues,
 				}),
 
 			[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS]: () =>

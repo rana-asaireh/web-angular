@@ -37,6 +37,12 @@
 				{{ 'validation.session_interrupted' | translate }}</span
 			>
 			<span
+				class="badge badge-danger text-wrap-auto w-100 fs-14 mb-3 mt-2 p-3 text-white font-weight-normal d-flex align-items-center text-left"
+				*ngIf="accountBannedError"
+				><i class="ri-error-warning-fill text-white px-2"></i>
+				{{ 'validation.account_banned' | translate }}</span
+			>
+			<span
 				class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
 				*ngIf="InviewsAccountInActiveError"
 				>{{ 'inviews.inviews_account_inactive' | translate }}</span

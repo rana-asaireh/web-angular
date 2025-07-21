@@ -90,7 +90,7 @@ export interface JobSeeker {
 	completed_at: Date;
 	reset_password_sent_at: Date;
 	reset_password_token: string;
-	job_seeker_sequential_id: number;
+	jssi: number;
 	ratings: Rating[];
 	folder?: string;
 	score?: number;
@@ -234,7 +234,7 @@ export interface Applicant {
 	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
-	interview?: { _id: string; interviewers: InterviewerInfo[] };
+	interview?: { _id: string; interviewers: Interviewer[] };
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];

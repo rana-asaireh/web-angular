@@ -27,13 +27,13 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';
 import { DEFAULT_DATE_FORMAT, NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
-import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { FilesService } from '@shared/services/files.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -50,6 +50,7 @@ export class DashboardService {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private filesService: FilesService,
 	) {
 		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings().show_applications_by_hiring_manager;
 	}
@@ -225,7 +226,7 @@ export class DashboardService {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return applications.hits.hits.map((applicant: Hit) => {
 			return {
-				ref_number: applicant?._source?.jobseeker?.job_seeker_sequential_id,
+				ref_number: applicant?._source?.jobseeker?.jssi,
 				candidate_name: applicant?._source?.jobseeker?.full_name,
 				candidate_email: applicant?._source?.jobseeker?.email,
 				years_of_experience: applicant?._source?.jobseeker?.years_of_experience,
@@ -454,13 +455,10 @@ export class DashboardService {
 					isButton: true,
 					icon: 'file_download',
 					clicked: () => {
-						downloadFile(
-							apiPaths.files.getFile.replace(
-								'{file_key}',
-								encodeURIComponent(rejectedOfferData.offer_file),
-							),
-							rejectedOfferData.offer_file,
-						);
+						this.filesService.downloadFile({
+							fileKey: rejectedOfferData.offer_file,
+							fileName: rejectedOfferData.offer_file,
+						});
 					},
 				},
 			};

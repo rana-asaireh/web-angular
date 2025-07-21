@@ -49,6 +49,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	@Input() selectedLanguage!: string;
 	@Input() backgroundColorButton!: string;
+	@Input() checklistVariables: string[] = [];
 	@Output() selectedLanguageChange = new EventEmitter<string>();
 	isDelayShown?: Boolean;
 	editorContent = '';
@@ -263,6 +264,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_enabled: notificationEnabledControl,
 			delay_enabled_toggle: delayEnabledToggleControl,
 			enable_send_email: enableSendEmailControl,
+			emailTiming: emailTimingControl,
 			dateTime,
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
@@ -306,6 +308,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 		const { when = '', reference_point = '', days = 0, hours = 0 } = schedule_email_config ?? {};
 		this.emailTiming.answer = [when];
+		emailTimingControl?.patchValue(when);
 		this.referencePoint.answer = [reference_point];
 		let dateTimeValue = `${days}d, ${hours}hr`;
 		this.emailScheduleLabel = dateTimeValue;
@@ -423,6 +426,12 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	cloneTemplateData(): void {
 		this.templateDataClone = cloneTemplateDataObject(this.templateData);
 	}
+	changeEmailTiming(): void {
+		this.templateData.schedule_email_config = {
+			...this.templateData.schedule_email_config,
+			when: this.formGroup.get(this.emailTiming.key)?.value || '',
+		};
+	}
 
 	saveFormDataToTemplateData(): void {
 		if (!this.formGroup || !this.templateData || !this.selectedLanguage) {
@@ -440,6 +449,9 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					content: this.editorContent,
 				},
 			};
+			if (this.formGroup.get('enable_send_email')?.value) {
+				this.saveAutomatedEmailValues();
+			}
 		} else if (this.alertType === NOTIFICATION) {
 			this.templateData.notification_translations = {
 				...notification_translations,
@@ -449,21 +461,21 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					notification_content: this.editorContent,
 				},
 			};
-
-			const when = this.formGroup.get('emailTiming')?.value || '';
-			const reference_point = this.formGroup.get('referencePoint')?.value || '';
-			const scheduleLabel = this.emailScheduleLabel || '';
-			const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
-			const days = Number(daysRaw);
-			const hours = Number(hoursRaw);
-
-			this.templateData.schedule_email_config = {
-				when,
-				reference_point,
-				days,
-				hours,
-			};
 		}
+	}
+
+	saveAutomatedEmailValues(): void {
+		const scheduleLabel = this.emailScheduleLabel || '';
+		const [daysRaw = '0', hoursRaw = '0'] = scheduleLabel.match(/\d+/g) || [];
+		const days = Number(daysRaw);
+		const hours = Number(hoursRaw);
+
+		this.templateData.schedule_email_config = {
+			when: this.formGroup.get('emailTiming')?.value || '',
+			reference_point: this.formGroup.get('referencePoint')?.value || '',
+			days,
+			hours,
+		};
 	}
 
 	onDateTimeClicked(): void {

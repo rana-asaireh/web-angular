@@ -10,7 +10,6 @@ import {
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
-	SimpleChanges,
 } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
@@ -174,8 +173,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (this.input.validation && this.validationDiffer && simpleChanges.keyReference) {
+	ngOnChanges(): void {
+		if (this.input?.validation && this.validationDiffer) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
 			if (changes) {

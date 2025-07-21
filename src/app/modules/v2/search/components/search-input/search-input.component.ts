@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -6,17 +6,20 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-search-input',
 	templateUrl: './search-input.component.html',
 	styleUrls: ['./search-input.component.scss'],
 })
-export class SearchInputComponent implements OnChanges {
+export class SearchInputComponent implements OnInit, OnChanges {
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
 	@Input() value = '';
+	@Input() showSearchHint = false;
 	@Input() searchInputFormGroup = new FormGroup({ term: new FormControl('') });
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
@@ -37,13 +40,28 @@ export class SearchInputComponent implements OnChanges {
 		},
 	};
 	searchInputValue = '';
+	tooltipPlacement = 'bottom-right';
 
-	constructor(private filtersV2Service: FiltersV2Service, private paginationService: PaginationService) {}
+	constructor(
+		private filtersV2Service: FiltersV2Service,
+		private paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		this.getTooltipPlacement();
+	}
 
 	ngOnChanges(): void {
 		this.searchInputFormGroup
 			.get(JOB_POST_GENERAL.TERM)
 			?.patchValue(this.value ? this.value : this.filtersV2Service.setSearchInputValue());
+	}
+
+	getTooltipPlacement(): void {
+		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+			this.tooltipPlacement = 'bottom-left';
+		}
 	}
 
 	searchSubmit(event: FormGroup): void {

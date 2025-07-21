@@ -11,9 +11,12 @@ import { USER_TYPES } from '@shared/constants/users';
 })
 export class ApplicationDocumentsListComponent {
 	@Input() documents: ApplicantDocument[] = [];
+	@Input() token = '';
 	USER_TYPES = USER_TYPES;
 
 	downloadFile(document: ApplicantDocument): void {
-		downloadFileUsingUrl(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)));
+		downloadFileUsingUrl(
+			`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file))}&token=${this.token}`,
+		);
 	}
 }

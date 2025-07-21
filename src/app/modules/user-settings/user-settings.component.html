@@ -1,67 +1,25 @@
 <hyr-primary-card-wrapper [withShadow]="false" [withPadding]="false" [withH100]="true">
 	<ng-template #headerTemplate>
-		<span class="font-weight-bolder text-heading"> {{ 'user_settings.user_settings' | translate }} </span>
+		<span class="font-weight-bolder text-heading">{{ 'user_settings.user_settings' | translate }}</span>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="text-left">
+		<div class="d-flex flex-column h-100 text-left">
 			<div
 				class="tabs-container fs-14 py-3 px-3"
-				[ngClass]="[router.url !== '/user-settings/update-employer-profile' ? 'mb-3' : '']"
+				[ngClass]="[activeTabId !== '/user-settings/update-employer-profile' ? 'mb-3' : '']"
 			>
-				<ul ngbNav [activeId]="router.url">
-					<li
-						ngbNavItem
-						domId="/user-settings/change-password"
-						*ngIf="websiteSettings?.login_and_signup_section_visibility"
-					>
-						<a ngbNavLink routerLink="change-password">
-							{{ 'user_settings.change_password_v1' | translate }}
-						</a>
-					</li>
-					<li ngbNavItem domId="/user-settings/change-profile-picture" *ngIf="!isSiteEmployer">
-						<a ngbNavLink routerLink="change-profile-picture">
-							{{ 'user_settings.change_profile_picture' | translate }}
-						</a>
-					</li>
-					<li
-						ngbNavItem
-						domId="/user-settings/change-security-settings"
-						*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
-					>
-						<a ngbNavLink routerLink="change-security-settings">
-							{{ 'technical_settings.security_settings_v1' | translate }}
-						</a>
-					</li>
-					<li
-						ngbNavItem
-						domId="/user-settings/change-privacy-settings"
-						*ngIf="currentUserService.getUserType() === USER_TYPES.JOB_SEEKER"
-					>
-						<a ngbNavLink routerLink="change-privacy-settings">
-							{{ 'technical_settings.privacy_settings' | translate }}
-						</a>
-					</li>
-					<li
-						ngbNavItem
-						domId="/user-settings/integration-settings"
-						*ngIf="
-							currentUserService.getUserType() === USER_TYPES.ADMIN &&
-							websiteSettings?.microsoft_settings?.enabled
-						"
-					>
-						<a ngbNavLink routerLink="integration-settings">
-							{{ 'user_settings.integration_settings' | translate }}
-						</a>
-					</li>
-					<li ngbNavItem domId="/user-settings/update-employer-profile" *ngIf="isSiteEmployer">
-						<a ngbNavLink routerLink="update-employer-profile">{{
-							'user_settings.update_profile' | translate
-						}}</a>
-					</li>
+				<ul ngbNav [activeId]="activeTabId">
+					<ng-container *ngFor="let tab of tabs">
+						<li *ngIf="tab.showCondition" ngbNavItem [domId]="tab.id">
+							<a ngbNavLink [routerLink]="tab.route">
+								{{ tab.label | translate }}
+							</a>
+						</li>
+					</ng-container>
 				</ul>
 			</div>
 
-			<div class="px-3">
+			<div class="px-3 flex-grow-1">
 				<router-outlet></router-outlet>
 			</div>
 		</div>

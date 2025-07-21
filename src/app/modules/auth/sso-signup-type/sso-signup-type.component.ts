@@ -4,6 +4,7 @@ import { AuthService } from '../auth.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { UserData } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-sso-signup-type',
@@ -22,6 +23,7 @@ export class SsoSignupTypeComponent implements OnInit {
 		},
 	];
 	returnUrl?: string;
+	showSuccessMessage = false;
 
 	constructor(
 		private authService: AuthService,
@@ -55,8 +57,12 @@ export class SsoSignupTypeComponent implements OnInit {
 				accessToken,
 				userType: type,
 			})
-			.subscribe(() => {
-				this.authService.onLoginPassed();
+			.subscribe((userData: UserData) => {
+				if (userData?.token) {
+					this.authService.onLoginPassed();
+				} else {
+					this.showSuccessMessage = true;
+				}
 			});
 	}
 }

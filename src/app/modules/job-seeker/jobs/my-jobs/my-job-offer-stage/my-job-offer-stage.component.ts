@@ -4,13 +4,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, JobOffer } from '@shared/models/applicant';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { OfferRequisitionService } from '@modules/admin/offer-settings/offer-requisition/services/offer-requisition.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -25,6 +24,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private offerRequisitionService: OfferRequisitionService,
+		private filesService: FilesService,
 	) {}
 
 	@Input() jobItem!: Applicant;
@@ -64,7 +64,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer && this.activeOffer.offer_file) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)));
+			this.filesService.downloadFile({ fileKey: encodeURIComponent(this.activeOffer.offer_file) });
 		}
 	}
 

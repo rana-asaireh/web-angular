@@ -1,0 +1,21 @@
+<div *ngIf="checkItem">
+	<p class="font-weight-bold">{{ checkItem.name }}</p>
+	<hyr-form-input
+		*ngIf="counterInput"
+		[input]="counterInput"
+		(decrement)="removeLastLevel()"
+		(increment)="addLevel()"
+		[form]="formGroup"
+		class="mb-2"
+	></hyr-form-input>
+	<div class="d-flex flex-column gap-2 mt-3 mb-2" *ngFor="let approver of approversLevels; let i = index">
+		<hyr-edit-approvers-approver-item
+			[approver]="approver"
+			[allowedApprovers]="checkItem?.allowed_first_level_approvers || []"
+			[formGroup]="geApproversListFormGroup({ approverIndex: i })"
+			[approverIndex]="i"
+			[officerOptions]="officerOptions"
+			[inchargeOfficers]="lastInchargeOfficerLevel"
+		></hyr-edit-approvers-approver-item>
+	</div>
+</div>
