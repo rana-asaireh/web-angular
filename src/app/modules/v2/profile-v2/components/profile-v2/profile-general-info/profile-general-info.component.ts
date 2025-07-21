@@ -1,19 +1,15 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile, viewFile } from '@shared/utilities/download-file';
 import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/profile-video-modal/profile-video-modal.component';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
-import { ActivatedRoute, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
@@ -25,6 +21,7 @@ import { AiCvDownloadOptionsModalComponent } from 'src/app/modules/job-seeker/pr
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
+import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -73,14 +70,12 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 		private sanitizer: DomSanitizer,
 		private modalService: NgbModal,
 		private toastService: ToastService,
-		private translateService: TranslateService,
 		private candidateSearchService: CandidateSearchService,
 		private tagsService: TagsService,
-		private router: Router,
-		private route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
 		private usersService: UsersService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
+		public profileService: ProfileService,
 	) {}
 
 	ngOnInit(): void {
@@ -120,21 +115,6 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	openProfileVideoModal(video: string): void {
 		const profileVideoModal = this.modalService.open(ProfileVideoModalComponent, { size: 'lg' });
 		profileVideoModal.componentInstance.video = video;
-	}
-	getCv(): void {
-		let fileKey = '';
-		if (this.profile && this.profile.cvs && this.profile.cvs.find(item => item.default)) {
-			fileKey = this.profile.cvs.find(item => item.default)?.file;
-		} else if (this.profile?.cvs?.[0]) {
-			fileKey = this.profile.cvs[0]?.file;
-		}
-		if (!fileKey) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
-				classname: 'bg-danger text-light',
-			});
-		} else {
-			viewFile(fileKey, this.route, this.router);
-		}
 	}
 
 	addTags(event: any): void {
@@ -193,12 +173,12 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	}
 
 	downloadCV(language: string): void {
-		this.filesService.downloadFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
+		this.filesService.downloadCvFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
 			(fileData: { file_key: string }) => {
 				if (fileData.file_key) {
 					this.aiPoweredCVGenerationloading = false;
 					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+					this.filesService.downloadFile({ fileKey: fileData.file_key, fileName: fileData.file_key });
 				} else {
 					this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 						this.checkDownloadStatus();

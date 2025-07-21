@@ -50,7 +50,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 			const currency = this.field.currency || '';
 			this.fieldValue = `${currency} ${value}`;
 		} else {
-			this.fieldValue = this.fields[this.field.key];
+			this.fieldValue = this.fields?.[this.field.key];
 		}
 
 		this.field.seconderyInputs?.forEach(input => {

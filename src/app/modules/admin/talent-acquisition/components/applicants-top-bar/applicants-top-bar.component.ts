@@ -48,6 +48,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
+	@Input() questionnairesFilters?: JobQuestionsFilterResult[];
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() shareWithClientSubmitted = new EventEmitter();
 	@Output() uploadCandidateCvActionClicked = new EventEmitter();
@@ -100,7 +101,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	};
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	questionnairesFilters?: JobQuestionsFilterResult[];
 
 	constructor(
 		public modalService: NgbModal,
@@ -155,7 +155,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateCanShowShareWithClientCondition(): void {
-		this.canShareWithClient = this.hasAtleastOneApplicantSelected && this.isShareWithClientEnabled;
+		this.canShareWithClient =
+			this.hasAtleastOneApplicantSelected &&
+			this.isShareWithClientEnabled &&
+			this.isUserAllowedToShareWithClients();
 	}
 
 	assignValuesFromWebsiteSettings(): void {
@@ -244,9 +247,20 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
 	}
+
 	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
 		this.questionnairesFilters = questionnairesFilter;
 		this.questionnaireFilterSubmitted.emit(questionnairesFilter);
+	}
+
+	isUserAllowedToShareWithClients(): boolean {
+		return (
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+		);
 	}
 
 	canViewSuggestedCandidates(): boolean {
@@ -254,7 +268,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SUGGESTED_CANDIDATES)
@@ -266,7 +279,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV)

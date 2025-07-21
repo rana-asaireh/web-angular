@@ -22,7 +22,7 @@
 				</div>
 				<div
 					*ngFor="let input of inputsFilterSchema; let last = last"
-					class="col-auto px-1"
+					class="rectangle-offer-date col-auto px-1"
 					[ngClass]="{ 'flex-grow-1': !last }"
 				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
@@ -61,7 +61,10 @@
 			</div>
 		</div>
 		<div class="mx-n4 pt-3">
-			<div class="border-top border-bottom" *ngIf="!loading && rows.length">
+			<div
+				class="border-top border-bottom table-responsive modal-table-scroll overflow-auto"
+				*ngIf="!loading && rows.length"
+			>
 				<table class="w-100 table-container m-0">
 					<thead>
 						<tr>
