@@ -105,16 +105,20 @@
 					</div>
 				</div>
 				<div>
-					<hyr-dynamic-input-painter
-						[inputData]="internalDatabase"
-						[formGroup]="formGroup"
-						class="w-100 d-flex mb-3"
-					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						[inputData]="internalDataHubInput"
-						[formGroup]="formGroup"
-						class="w-100 d-flex mb-3"
-					></hyr-dynamic-input-painter>
+					<div class="d-flex flex-column gap-1 mt-1 mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="internalDatabase"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="internalDataHubInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="bannedCandidateScreen"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
 							[inputData]="companyDomain"
