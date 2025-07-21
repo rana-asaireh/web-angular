@@ -8,6 +8,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicDocument, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-submit-dynamic-document',
@@ -20,6 +21,7 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	editorContent = '';
 	dynamicDocumentVariables: DynamicDocumentVariable[] = [];
+	checklistVariables: string[] = [];
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.dynamic_document.name',
@@ -36,6 +38,7 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 		private translateService: TranslateService,
 		private inputsGenerator: InputsGeneratorService,
 		private dynamicDocumentService: DynamicDocumentService,
+		private stagesBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -57,6 +60,10 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	getVariables(): void {
 		this.dynamicDocumentService.getVariables().subscribe((data: DynamicDocumentVariable[]) => {
 			this.dynamicDocumentVariables = data;
+		});
+
+		this.stagesBuilderService.getChecklistVariables().subscribe((data: string[]) => {
+			this.checklistVariables = data;
 		});
 	}
 

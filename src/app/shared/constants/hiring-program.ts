@@ -4,10 +4,9 @@ export const HIRING_PROGRAM_FORMULA_KEY = 'matching_formula';
 
 export const HAS_VALUE_KEY = '$hasValue';
 
-export const OTHER_OPTIONS_RELATION: Option[] = [
-	{ _id: '$eq', option: '=' },
-	{ _id: HAS_VALUE_KEY, option: 'settings.form_builder.has_value' },
-];
+export const HAS_VALUE_OPTION = { _id: HAS_VALUE_KEY, option: 'settings.form_builder.has_value' };
+
+export const OTHER_OPTIONS_RELATION: Option[] = [{ _id: '$eq', option: '=' }, HAS_VALUE_OPTION];
 
 export const ALL_OPTIONS_RELATIONS: Option[] = [
 	{ _id: '$lt', option: '<' },

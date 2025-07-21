@@ -207,7 +207,6 @@ export const IMAGE_EXTENSIONS = [
 	'pjpeg',
 	'pjp',
 	'png',
-	'ico',
 	'bmp',
 	'cur',
 	'tif',

@@ -71,6 +71,9 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.actions.currentValue) {
+			this.fillActions();
+		}
 		const activeStagePreviousValue = changes?.activeStage?.previousValue;
 		if (changes?.numberOfSelectedItems?.currentValue) {
 			this.updateSelectionCounter();

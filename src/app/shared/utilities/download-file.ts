@@ -38,14 +38,16 @@ function getUrl({
 	router,
 	queryParams,
 	route,
+	token,
 }: {
 	fileKey: string;
 	router?: Router;
-	queryParams: { fileKey: string };
+	queryParams: { fileKey: string; token?: string };
 	route?: ActivatedRoute;
+	token?: string;
 }) {
 	return isPdf(fileKey)
-		? apiPaths.files.getFile.replace('{file_key}', fileKey)
+		? `${apiPaths.files.getFile.replace('{file_key}', fileKey)}${token ? `&token=${token}` : ``}`
 		: router
 				?.createUrlTree([`/viewer`], {
 					queryParams,
@@ -54,10 +56,20 @@ function getUrl({
 				.toString();
 }
 
-export function viewFile(fileKey: string, route?: ActivatedRoute, router?: Router): void {
+export function viewFile({
+	fileKey,
+	route,
+	router,
+	token,
+}: {
+	fileKey: string;
+	route?: ActivatedRoute;
+	router?: Router;
+	token?: string;
+}): void {
 	const queryParams = { fileKey };
 
-	const url = getUrl({ fileKey, router, queryParams, route });
+	const url = getUrl({ fileKey, router, queryParams, route, token });
 	window.open(url, '_blank');
 }
 
