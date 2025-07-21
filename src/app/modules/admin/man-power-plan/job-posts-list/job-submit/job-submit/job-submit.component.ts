@@ -829,6 +829,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		jobExtraFieldsFromJobPost: ExtraField[],
 	): void {
 		if (!jobExtraFieldsSource?.length) {
+			this.jobExtraFields = [];
 			return;
 		}
 		const jobPostFieldsMap = new Map((jobExtraFieldsFromJobPost || []).map(field => [field.key, field]));
