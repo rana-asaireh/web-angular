@@ -17,6 +17,7 @@ import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 import { Router } from '@angular/router';
 import { isNotNullable } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { InterviewGETModel } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -243,6 +244,15 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 			default:
 				break;
 		}
+	}
+
+	shouldShowInterviewSection({ interview }: { interview: InterviewGETModel }): boolean {
+		return (
+			interview &&
+			interview?.details &&
+			!interview?.details?.response &&
+			interview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
+		);
 	}
 
 	setUpActionList(): void {

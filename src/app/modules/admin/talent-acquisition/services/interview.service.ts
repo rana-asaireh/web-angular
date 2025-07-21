@@ -680,9 +680,6 @@ export class InterviewService {
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.shouldAddDefaultDate = false;
 		componentInstance.shouldShowDeleteForSuggestedDate = true;
-		componentInstance.onAcceptReject = (result: { accepted: boolean; reason?: string }): void => {
-			modalReference.close(result);
-		};
 		if (title) {
 			componentInstance.title = title;
 		}
@@ -698,12 +695,14 @@ export class InterviewService {
 		jobItem,
 		reason,
 		rescheduleInterviewData,
+		onFailure,
 	}: {
 		easyApproval: boolean;
 		interviewSlot: InterviewGETModel;
 		jobItem: Applicant;
 		reason: string;
 		rescheduleInterviewData?: SuggestedDate;
+		onFailure: () => void;
 	}): void {
 		const { dates = [], timezone = '', reason: rescheduleReason = '' } = rescheduleInterviewData || {};
 		const body = {
@@ -721,13 +720,18 @@ export class InterviewService {
 			},
 		};
 
-		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(() => {
-			this.toastService.showToastMessage({
-				message: this.translateService.instant('job_seeker.interview_rejected_successfully'),
-				isWarning: false,
-			});
-			window.location.reload();
-		});
+		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(
+			() => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('job_seeker.interview_rejected_successfully'),
+					isWarning: false,
+				});
+				window.location.reload();
+			},
+			() => {
+				onFailure();
+			},
+		);
 	}
 
 	openInterviewersGroupsModal({
