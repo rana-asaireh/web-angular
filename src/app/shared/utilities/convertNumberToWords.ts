@@ -1,6 +1,7 @@
 import { NUMBERS_REGEX } from '@shared/constants/general';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { ToWords } from 'to-words';
+import { LANGUAGE } from '@shared/constants/website-settings';
 /* eslint-disable */
 /**
  *
@@ -587,3 +588,27 @@ export default function (number: number, language: NUMBER_TO_WORD_LOCALE_CODE): 
 		return convertNumberToOtherWord(number, language);
 	}
 }
+
+export const getNumberFormatLocale = ({ targetLanguage }: { targetLanguage: string }): string => {
+	const { EN, AR } = NUMBER_TO_WORD_LOCALE_CODE;
+	return targetLanguage === LANGUAGE.AR ? AR : EN;
+};
+
+export const formatNumberForCurrentLanguage = ({
+	value,
+	numberOfDecimalDigits,
+	targetLanguage,
+}: {
+	value: number | undefined;
+	numberOfDecimalDigits: number;
+	targetLanguage: string;
+}): string => {
+	if (value === undefined) {
+		return '';
+	}
+	const currentNumberFormat = getNumberFormatLocale({ targetLanguage });
+	return parseFloat(String(value)).toLocaleString(currentNumberFormat, {
+		maximumFractionDigits: numberOfDecimalDigits,
+		minimumFractionDigits: numberOfDecimalDigits,
+	});
+};

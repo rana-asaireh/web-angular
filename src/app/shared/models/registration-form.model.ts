@@ -1,5 +1,5 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { Translation } from '@shared/models/translations.model';
+import { Translation, TranslationDropdownValue } from '@shared/models/translations.model';
 import { ProfileSchemaBuilderCustomView } from './profile-schema-builder.model';
 import { RegistrationFormCategory } from './registration-form-category.model';
 
@@ -36,6 +36,10 @@ export interface RegistrationForm {
 	translations: Translation;
 	created_at?: Date;
 	updated_at?: Date;
+	description?: {
+		description?: string;
+		translations?: TranslationDropdownValue;
+	};
 }
 
 export interface Schema extends RegistrationFormSection {

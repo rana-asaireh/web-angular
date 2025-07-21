@@ -32,7 +32,6 @@ export class EditApproversModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.update_approvers',
 		withPadding: false,
-		scrollable: false,
 	};
 	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
 
