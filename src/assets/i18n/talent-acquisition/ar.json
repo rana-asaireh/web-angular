@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "download_process_logs": "تنزيل سجلات العمليات",
         "approver": "الموافق {{index}}",
         "incharge": "المسؤول {{index}}",
         "incharge_officers":"أخصائي التهيئة {{index}}",

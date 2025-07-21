@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "download_process_logs": "Download Process Logs",
         "approver":"Approver {{index}}",
         "incharge":"Incharge {{index}}",
         "incharge_officers":"Officers {{index}}",
