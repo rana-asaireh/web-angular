@@ -833,13 +833,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			return;
 		}
 		const jobPostFieldsMap = new Map((jobExtraFieldsFromJobPost || []).map(field => [field.key, field]));
-		this.jobExtraFields = (jobExtraFieldsSource || []).map(sourceField => {
-			if (jobPostFieldsMap.has(sourceField.key)) {
-				const jobPostField = jobPostFieldsMap.get(sourceField.key);
-				return { ...sourceField, ...jobPostField };
-			}
-			return sourceField;
-		});
+		this.jobExtraFields = (jobExtraFieldsSource ?? []).map(sourceField => ({
+			...sourceField,
+			...(jobPostFieldsMap.has(sourceField.key) ? jobPostFieldsMap.get(sourceField.key) : {}),
+		}));
 	}
 
 	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
