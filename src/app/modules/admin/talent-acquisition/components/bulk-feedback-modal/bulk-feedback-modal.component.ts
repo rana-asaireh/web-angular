@@ -10,7 +10,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
-import { EXCEL_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -193,7 +193,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			key: 'bulkJobPosts',
 			label: 'talent_acquisition.import_bulk_feedback_v2',
 			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				accept: FILE_UPLOAD_EXCEL_ACCEPT_VALUES,
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				fileUploadType: 'as-button',
@@ -351,13 +351,14 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		});
 
 		modalRef.componentInstance.formSubmitted.subscribe((checkListItemsApprovers: EditApprovalsModalResultData) => {
-			this.submitForm({ checkListItemsApprovers });
+			this.submitForm({ checkListItemsApprovers, modalRef });
 		});
 	}
 
 	submitForm({
 		rejectionReason,
 		checkListItemsApprovers,
+		modalRef,
 	}: {
 		rejectionReason?: {
 			reason?: string;
@@ -366,6 +367,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			notify_candidate?: boolean;
 		};
 		checkListItemsApprovers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
 	} = {}): void {
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
@@ -378,6 +380,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
+			modalRef,
 			...rejectionReason,
 		});
 	}

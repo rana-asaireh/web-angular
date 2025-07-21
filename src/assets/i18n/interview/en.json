@@ -1,10 +1,13 @@
 {
     "interview": {
+        "are_you_sure_you_want_to_remove":"Are you sure you want to remove this interviewer from your selection?",
+        "group" : "Group",
         "select_evaluation_form": "Select Evaluation Form",
         "multipe_forms_found_please_select": "Please select evaluation form to fill",
         "no_interviewers_selected": "No Interviewers Selected",
         "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code",
         "there_is_a_problem_with_webex":"There is a problem with the webex",
+        "minimum_time_should_be_one_hour_or_more": "Minimum time should be one hour or more",
         "timezone": {
             "Asia/Jerusalem" : "Asia/Jerusalem",
             "Asia/Dubai" : "Asia/Dubai",

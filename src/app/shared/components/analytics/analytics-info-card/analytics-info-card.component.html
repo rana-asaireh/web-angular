@@ -4,8 +4,8 @@
 	[ngClass]="[info.background ?? 'bg-primary-100',info.rounded ? 'rounded-lg':'',info?.alignItems ?? '',info?.withH100 ? 'h-100' : '',]"
 >
 	<div
-		class="d-flex flex-column rounded-lg w-100 no-gutters p-3"
-		[ngClass]="[isCentered ? 'align-items-center' : '']"
+		class="d-flex flex-column rounded-lg w-100 no-gutters"
+		[ngClass]="[isCentered ? 'align-items-center' : '', info.padding ?? 'p-3']"
 	>
 		<p
 			class="fs-34 font-weight-bolder text-wrap m-0"

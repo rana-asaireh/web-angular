@@ -31,6 +31,8 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
 import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
+import { SocketEventsService } from '@shared/services/socket-events/socket-events.service';
+import { SOCKET_CHANNELS } from '@shared/constants/socket';
 import { Subscription } from 'rxjs';
 import { CandidateData } from '@shared/models/agency.model';
 import { User } from '@shared/models/user.model';
@@ -139,7 +141,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	lang!: string;
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	searchInputValue = '';
-	socketSubscription!: Subscription;
+	subscriptions = new Subscription();
 	canShowQuestionnairesFilters = false;
 	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
@@ -165,6 +167,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		private jobsV2Service: JobsV2Service,
 		private browsingService: BrowsingService,
 		private companyService: CompanyService,
+		private socketEventsService: SocketEventsService,
 	) {}
 
 	ngOnInit(): void {
@@ -176,6 +179,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			this.selectedStageInUrl = newSelectedStageInUrl;
+			if (params.has('questionnaireFilters')) {
+				this.questionnairesFilterSubmitted(JSON.parse(params.get('questionnaireFilters') as string));
+			}
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				if (this.jobId) {
@@ -184,6 +190,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			});
 		});
 		this.initializeUpdateJobDetailsListener();
+		this.subscribeToBannedCandidateEvent();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
@@ -464,6 +471,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.canShowQuestionnairesFilters = !!questionnairesFilters?.filter(
 			questionnaireFilter => questionnaireFilter?.filters?.length,
 		)?.length;
+		this.filtersV2Service.submitSearch({
+			key: 'questionnaireFilters',
+			value: this.canShowQuestionnairesFilters ? JSON.stringify(this.questionnairesFilters) : undefined,
+		});
 	}
 
 	closeModal(): void {
@@ -505,7 +516,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
 		check_list_items_approvers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
 	}): void {
+		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
+			const modalRef = $event.modalRef;
+			if (modalRef) {
+				modalRef.componentInstance.loading = isLoading;
+			}
+		};
+
 		const params = {};
 		if ($event.filter) {
 			params[`${$event.filter}_from`] = $event.range.from;
@@ -544,29 +563,43 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			bulk_back_to_stage: $event.bulk_back_to_stage,
 			check_list_items_approvers: $event?.check_list_items_approvers,
 		};
-		this.closeModal();
-		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
-			this.formGroup.patchValue({
-				selectFirstPage: false,
-				selectAllPagesInput: false,
-			});
-			this.selectedApplicantsIds = [];
-		});
+		setModalRefLoading({ isLoading: true });
+		this.talentAcquisitionService
+			.submitBulkFeedback(params, bulkFeedbackData)
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.closeModal();
+				this.formGroup.patchValue({
+					selectFirstPage: false,
+					selectAllPagesInput: false,
+				});
+				this.selectedApplicantsIds = [];
+			})
+			.add(() => setModalRefLoading({ isLoading: false }));
 	}
-	initializeUpdateJobDetailsListener() {
-		this.socketSubscription = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(
-			(jobPostId: String) => {
-				if (this.jobId === jobPostId) {
+	initializeUpdateJobDetailsListener(): void {
+		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {
+			if (this.jobId === jobPostId) {
+				this.getJobDetails(this.jobId);
+			}
+		});
+		this.subscriptions.add(sub);
+	}
+
+	subscribeToBannedCandidateEvent(): void {
+		const sub = this.socketEventsService
+			.on(SOCKET_CHANNELS.BANNED_CANDIDATE)
+			.subscribe(({ jobpost_ids }: { jobpost_ids?: string[] }) => {
+				if (jobpost_ids?.includes(this.jobId)) {
 					this.getJobDetails(this.jobId);
 				}
-			},
-		);
+			});
+		this.subscriptions.add(sub);
 	}
 
 	searchReset(): void {
@@ -582,7 +615,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.selectedAll = false;
 		this.setAllSelected(false);
 		this.formGroup.reset();
+		this.resetQuestionnairesFilters();
 		this.urlParams = {};
+	}
+
+	resetQuestionnairesFilters(): void {
+		this.questionnairesFilters = [];
+		this.canShowQuestionnairesFilters = false;
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
@@ -801,6 +840,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
-		this.socketSubscription.unsubscribe();
+		this.subscriptions.unsubscribe();
+	}
+
+	get showSelectionBar(): boolean {
+		const { _id: activeStageId = '', name = '' } = this.activeStage;
+		return !!((this.selectionActions?.length || activeStageId) && name !== APPLICATION_STAGES.APPLICATION);
 	}
 }

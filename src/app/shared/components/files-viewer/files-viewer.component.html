@@ -1,5 +1,5 @@
 <div class="d-flex flex-column vh-100">
-	<div class="d-flex justify-content-end p-3">
+	<div *ngIf="canShowDownloadButton" class="d-flex justify-content-end p-3">
 		<hyr-button label="talent_acquisition.download" classes="btn-primary" (clicked)="downloadFile()"> </hyr-button>
 	</div>
 

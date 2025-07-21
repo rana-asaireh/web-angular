@@ -3,7 +3,7 @@
 		{{ 'settings.offer_settings.approval_flow' | translate }}
 	</div>
 	<div class="d-flex flex-wrap row-cols-md-2 mx-n2 mb-3">
-		<div class="p-2 cursor-pointer" (click)="setApproversFirst()">
+		<div class="p-2 cursor-pointer" (click)="setApproversFirst({})">
 			<hyr-primary-card-wrapper
 				[showHeader]="false"
 				[withPrimaryBorder]="formGroup.getRawValue().approvers_first"
@@ -13,7 +13,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="p-2 cursor-pointer" (click)="setApproversFirst(false)">
+		<div class="p-2 cursor-pointer" (click)="setApproversFirst({ value: false })">
 			<hyr-primary-card-wrapper
 				[showHeader]="false"
 				[withPrimaryBorder]="!formGroup.getRawValue().approvers_first"
@@ -34,7 +34,7 @@
 			icon="ri-flow-chart"
 			[formGroup]="formGroup"
 			[input]="inRangeOrgCheckBox"
-			(itemClicked)="orgStructureModal(true)"
+			(itemClicked)="orgStructureModal({ inRange: true })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 
@@ -57,7 +57,7 @@
 			icon="ri-flow-chart"
 			[formGroup]="formGroup"
 			[input]="aboveRangeOrgCheckBox"
-			(itemClicked)="orgStructureModal(false)"
+			(itemClicked)="orgStructureModal({ inRange: false })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 
@@ -69,5 +69,12 @@
 			(itemClicked)="viewFixed({ inRange: false })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
+	</div>
+	<div class="d-flex flex-column row-cols-md-2 p-2 gap-2">
+		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="autoApprovalInput"></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[formGroup]="formGroup"
+			[inputData]="autoApprovalAfterDaysInput"
+		></hyr-dynamic-input-painter>
 	</div>
 </div>

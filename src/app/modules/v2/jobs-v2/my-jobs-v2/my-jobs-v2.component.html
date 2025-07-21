@@ -9,6 +9,7 @@
 	[searchSchema]="myJobsSchema"
 	[websiteSettings]="websiteSettings"
 	[searchInputValue]="searchInputValue"
+	[showSearchHint]="true"
 	(resetSearch)="reset()"
 ></hyr-page-header-wrapper>
 <hyr-my-jobs-statistics *ngIf="canSeeJobsStatus" [isMyJobsUpdated]="isMyJobsUpdated"></hyr-my-jobs-statistics>

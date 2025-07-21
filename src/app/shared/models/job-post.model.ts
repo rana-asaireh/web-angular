@@ -189,7 +189,7 @@ export interface OrgStructureUnit {
 
 export interface Recruiter {
 	roles: string[];
-	job_seeker_sequential_id: number;
+	jssi: number;
 	deleted: boolean;
 	type: string;
 	_id: string;
@@ -221,7 +221,7 @@ export type OrgStructureFieldsTranslations = {
 
 export interface Admin {
 	roles: string[];
-	job_seeker_sequential_id: number;
+	jssi: number;
 	deleted: boolean;
 	type: string;
 	_id: string;

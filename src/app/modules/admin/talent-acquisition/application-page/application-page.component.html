@@ -46,6 +46,7 @@
 				<hyr-applicant-actions-list
 					[applicantData]="application"
 					[jobDetails]="jobPost"
+					[checklistValues]="checklistValues"
 					(actionPerformed)="loadApplication()"
 					*ngIf="isAdmin && jobPost"
 					[actions]="actions"
@@ -87,7 +88,7 @@
 							<span class="mb-1 text-color">
 								{{ 'talent_acquisition.ref_id' | translate }}:
 								<span class="text-primary">
-									{{ application?.jobseeker?.job_seeker_sequential_id }}
+									{{ application?.jobseeker?.jssi }}
 								</span>
 							</span>
 
@@ -111,6 +112,12 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
+
+
+
+
+
 
 
 
@@ -241,6 +248,7 @@
 				[stages]="stages"
 				[profileFields]="profile"
 				[application]="application"
+				(checklistValuesChanged)="assignChecklistValues($event)"
 				[jobPost]="jobPost"
 				(refreshApplicant)="loadApplication()"
 			>
