@@ -8,6 +8,9 @@ import {
 	OnChanges,
 	SimpleChanges,
 	ChangeDetectorRef,
+	ElementRef,
+	Renderer2,
+	OnDestroy,
 } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase, Option } from '../../input-base';
@@ -24,7 +27,7 @@ import { AddTagFn } from '@ng-select/ng-select/lib/ng-select.component';
 	templateUrl: './dropdown.component.html',
 	styleUrls: ['./dropdown.component.scss'],
 })
-export class DropdownComponent implements OnInit, OnChanges {
+export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	menuModel: undefined | string | string[];
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
@@ -46,7 +49,17 @@ export class DropdownComponent implements OnInit, OnChanges {
 	term = '';
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
-	constructor(private skillService: SkillsService, private cdr: ChangeDetectorRef) {
+	// The dynamically found scrollable parent of the dropdown
+	scrollableParent: HTMLElement | Window | null = null;
+	// The listener function for the scroll event, stored so it can be removed later
+	scrollListener?: () => void;
+
+	constructor(
+		private skillService: SkillsService,
+		private cdr: ChangeDetectorRef,
+		private renderer: Renderer2, // // Used to add and remove the scroll event listener in a safe and Angular-compliant way
+		private el: ElementRef,
+	) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -117,8 +130,12 @@ export class DropdownComponent implements OnInit, OnChanges {
 				this.searchBarElement.nativeElement.focus();
 			}
 		});
-
+		this.addScrollListener();
 		this.dropdownOpened.emit({ id, input: this.input });
+	}
+
+	closed(): void {
+		this.removeScrollListener();
 	}
 
 	get addTagFn(): boolean | AddTagFn {
@@ -221,5 +238,92 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 	searchInputUpdated(event: any): void {
 		this.select.filter(event.target.value);
+	}
+
+	/**
+	 * Recursively traverses up the DOM tree to find the first parent element that is scrollable.
+	 * This is necessary because the dropdown might be inside a modal or other container
+	 * that has its own scrollbar.
+	 * @param node The starting HTML element
+	 * @returns The scrollable parent element, or null if none is found.
+	 */
+	getScrollableParent({ node }: { node: HTMLElement | null }): HTMLElement | Window | null {
+		if (node == null) {
+			// If reached top of DOM, consider window as fallback scrollable container
+			return window;
+		}
+		if (node.scrollHeight > node.clientHeight) {
+			const style = getComputedStyle(node);
+			if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
+				return node;
+			}
+		}
+		return this.getScrollableParent({ node: node.parentElement as HTMLElement });
+	}
+
+	/**
+	 * Finds the scrollable parent and attaches a scroll event listener to it.
+	 * When the parent is scrolled, the dropdown is closed
+	 */
+	addScrollListener(): void {
+		this.scrollableParent = this.getScrollableParent({ node: this.el.nativeElement });
+		if (this.scrollableParent) {
+			this.scrollListener = this.renderer.listen(this.scrollableParent, 'scroll', () => {
+				if (this.select?.isOpen && this.select.dropdownPanel) {
+					this.isSelectHidden()
+						? this.setDropdownVisibility({ hidden: true })
+						: this.setDropdownVisibility({ hidden: false });
+				}
+			});
+		}
+	}
+
+	setDropdownVisibility({ hidden }: { hidden: boolean }): void {
+		this.renderer.setStyle(this.select.dropdownPanel._dropdown, 'visibility', hidden ? 'hidden' : 'visible');
+		if (!hidden) {
+			this.select.dropdownPanel.adjustPosition();
+		}
+	}
+
+	isSelectHidden(): boolean {
+		if (!this.select || !this.select.element) {
+			return true;
+		}
+		const container = this.select.element.querySelector('.ng-select-container');
+		if (!container) {
+			return true;
+		}
+
+		const containerRect = container.getBoundingClientRect();
+		// Check if the container is outside the vertical bounds of the viewport
+		if (containerRect.top > window.innerHeight || containerRect.bottom < 0) {
+			return true;
+		}
+
+		// If there's a scrollable parent (and it's not the window),
+		// check whether the container is vertically outside of that parent's visible area
+		if (this.scrollableParent && this.scrollableParent !== window) {
+			const parentRect = (this.scrollableParent as HTMLElement).getBoundingClientRect();
+			const isOutsideParent = containerRect.top > parentRect.bottom || containerRect.bottom < parentRect.top;
+			if (isOutsideParent) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Removes the scroll event listener to prevent memory leaks when the component is destroyed
+	 * or the dropdown is closed.
+	 */
+	removeScrollListener(): void {
+		if (this.scrollListener) {
+			this.scrollListener();
+		}
+	}
+
+	ngOnDestroy(): void {
+		this.removeScrollListener();
 	}
 }

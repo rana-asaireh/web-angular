@@ -71,6 +71,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validation: {
 			required: true,
