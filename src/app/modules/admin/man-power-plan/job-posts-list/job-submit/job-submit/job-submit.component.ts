@@ -828,24 +828,13 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		jobExtraFieldsSource: ExtraField[],
 		jobExtraFieldsFromJobPost: ExtraField[],
 	): void {
-		if (!jobExtraFieldsSource?.length) {
-			// TBDiscuss: if the extra fields are deleted, it remove the old one.
-			this.jobExtraFields = [];
-			return;
-		}
-		// keeps the old extra fields if the extra fields are deleted
-		this.jobExtraFields = jobExtraFieldsFromJobPost;
-		jobExtraFieldsSource.forEach((field: ExtraField) => {
-			// find index from JobPostExtraFields, if field from JobExtraFields is exists
-			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (
-				index === -1 &&
-				!this.router.url.includes('requestJob') &&
-				!this.router.url.includes('publish') &&
-				!this.router.url.includes('edit-vacancy')
-			) {
-				this.jobExtraFields.push(field);
+		const jobPostFieldsMap = new Map((jobExtraFieldsFromJobPost || []).map(field => [field.key, field]));
+		this.jobExtraFields = (jobExtraFieldsSource || []).map(sourceField => {
+			if (jobPostFieldsMap.has(sourceField.key)) {
+				const jobPostField = jobPostFieldsMap.get(sourceField.key);
+				return { ...sourceField, ...jobPostField };
 			}
+			return sourceField;
 		});
 	}
 
