@@ -377,3 +377,9 @@ export const TABLE_ACTIONS = {
 	EDIT: 'edit',
 	DELETE: 'delete',
 };
+
+export const ROUTES_JOBS = {
+	JOBSEEKER_ALL_JOBS: '/job-seeker/jobs/all-jobs',
+	JOBSEEKER_MY_JOBS: '/job-seeker/jobs/my-jobs',
+	JOBSEEKER_SUGGESTED_JOBS: '/job-seeker/jobs/suggested-jobs',
+};
