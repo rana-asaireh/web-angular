@@ -58,7 +58,9 @@
 												apiPaths.files.getFile.replace(
 													'{file_key}',
 													encodeURIComponent(comment.reason)
-												)
+												) +
+												'&token=' +
+												currentUserToken
 											"
 										>
 											{{ comment.reason }}

@@ -11,6 +11,9 @@ import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model
 import * as Excel from 'exceljs';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { downloadFile, viewFile } from '@shared/utilities/download-file';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { CurrentUserService } from './current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,12 +24,16 @@ export class FilesService {
 		private toastService: ToastService,
 		public translate: TranslateService,
 		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
-	getFile(fileKey: string): Observable<any> {
+	getFile(fileKey: string, supressError = false): Observable<any> {
 		const url = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		return this.http
 			.get(url, {
+				params: { [SUPPRESS_ERRORS_FLAG]: supressError },
 				responseType: 'blob',
 			})
 			.pipe(map((result: any) => result));
@@ -123,11 +130,26 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	downloadFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
+	downloadCvFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.downloadCVAi.replace('{jobSeekerId}', jobSeekerId), { params });
 	}
 
 	checkDownloadAiCVStatus(jobSeekerId: string): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.checkDownloadAiCVStatus.replace('{jobSeekerId}', jobSeekerId));
+	}
+
+	openFile(fileKey: string): void {
+		const token = this.currentUserService?.getUserData()?.token;
+		viewFile({ fileKey, route: this.activatedRoute, router: this.router, token });
+	}
+
+	downloadFile({ fileKey, params = {}, fileName }: { fileKey: string; params?: Params; fileName?: string }): void {
+		const publicActionToken = this.activatedRoute?.snapshot?.queryParams?.action;
+		publicActionToken
+			? (params.public_action_id = this.activatedRoute?.snapshot?.queryParams?.action)
+			: (params.token = this.currentUserService?.getUserData()?.token);
+		const queryParams = new URLSearchParams(params).toString();
+		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
+		downloadFile(pathWithParams, fileName);
 	}
 }

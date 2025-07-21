@@ -48,7 +48,7 @@ export class WebexSettingsComponent implements OnChanges {
 	};
 	webexEnabled: DynamicInput = {
 		key: 'webex_enabled',
-		label: 'technical_settings.webex_enabled',
+		label: 'technical_settings.enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,
