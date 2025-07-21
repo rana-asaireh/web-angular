@@ -2,7 +2,7 @@ import { CardStylesObject, TranslatedStatisticsItem } from '@shared/models/my-jo
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobsService } from '../../services/jobs.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 
 @Component({
 	selector: 'hyr-my-jobs-statistics',
@@ -13,6 +13,7 @@ export class MyJobsStatisticsComponent implements OnInit, OnChanges {
 	@Input() isMyJobsUpdated = false;
 	statistics: TranslatedStatisticsItem[] = [];
 	currentUserLanguage = '';
+	params: Params = {};
 
 	constructor(
 		private jobsService: JobsService,
@@ -26,19 +27,25 @@ export class MyJobsStatisticsComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.isMyJobsUpdated) {
-			this.getStatistics();
+			this.getMyJobsStatistics({ params: this.params });
 		}
 	}
 
 	getStatistics(): void {
 		this.route.queryParams.subscribe(params => {
-			this.jobsService.getMyJobsStatistics({ params }).subscribe(data => {
-				this.statistics = data?.map((statistic: TranslatedStatisticsItem, index) => {
-					return this.getStatisticsCardStyle({ statistic, index });
-				});
+			this.params = params;
+			this.getMyJobsStatistics({ params });
+		});
+	}
+
+	getMyJobsStatistics({ params }: { params: Params }): void {
+		this.jobsService.getMyJobsStatistics({ params }).subscribe(data => {
+			this.statistics = data?.map((statistic: TranslatedStatisticsItem, index) => {
+				return this.getStatisticsCardStyle({ statistic, index });
 			});
 		});
 	}
+
 	getStatisticsCardStyle(data: { statistic: TranslatedStatisticsItem; index: number }): TranslatedStatisticsItem {
 		let styleObject!: CardStylesObject;
 		switch (data.index) {

@@ -1,13 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
@@ -38,6 +37,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private interviewService: InterviewService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -73,7 +73,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 	previewOffer(fileName?: string): void {
 		if (fileName) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+			this.filesService.downloadFile({
+				fileKey: encodeURIComponent(fileName),
+				fileName,
+			});
 		}
 	}
 	viewJobDetails(jobId?: string): void {

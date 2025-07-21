@@ -5,6 +5,7 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FormGroup } from '@angular/forms';
 import { USER_TYPES } from '@shared/constants/users';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -19,6 +20,8 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() stageToView: Stage | undefined;
 	@Input() applicationId = '';
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@Output() checklistValuesChanged = new EventEmitter();
+	checklistValues: ChecklistResponse[] = [];
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';
 	PROCESS_LOGS = 'process_logs';

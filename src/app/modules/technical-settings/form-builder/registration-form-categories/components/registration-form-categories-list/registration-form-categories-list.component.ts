@@ -49,12 +49,12 @@ export class RegistrationFormCategoriesListComponent implements OnInit {
 				name: term || '',
 			};
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getRegistrationFormCategories(this.paginationService.pagination.page);
+			const page = +(params.get('page') || '1');
+			this.getRegistrationFormCategories(page);
 		});
 	}
 
-	getRegistrationFormCategories(page = 1, params = {}): void {
+	getRegistrationFormCategories(page: number, params = {}): void {
 		this.isLoading = true;
 		this.registrationFormCategoriesService.getList({ ...params, page, ...this.searchQuery }).subscribe(
 			categories => {

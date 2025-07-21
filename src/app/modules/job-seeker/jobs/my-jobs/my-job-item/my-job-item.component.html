@@ -106,7 +106,9 @@
 				</div>
 			</div>
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
-				<hyr-my-job-selected-stage [jobItem]="jobItem"></hyr-my-job-selected-stage>
+				<hyr-my-job-selected-stage [jobItem]="jobItem" [hasChecklistItems]="hasChecklistItems">
+					></hyr-my-job-selected-stage
+				>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.OFFER_CYCLE)">
 				<hyr-my-job-offer-stage
@@ -123,7 +125,10 @@
 					[currentStage]="currentStage"
 					[application]="jobItem"
 					[jobPost]="jobItem.job_post"
-				></hyr-checklist-with-upload-action-form>
+					(checklistLoaded)="onChecklistLoaded({ hasItems: $event })"
+				>
+					></hyr-checklist-with-upload-action-form
+				>
 			</div>
 			<div *ngIf="isStage(stageActions.ASSESSMENT)">
 				<hyr-my-job-assessment-stage
@@ -141,7 +146,7 @@
 			></hyr-logo>
 		</div>
 		<div class="d-flex flex-wrap flex-row-reverse flex-lg-row gap-1 align-items-baseline">
-			<hyr-job-render-action [actions]="userActions">
+			<hyr-job-render-action [actions]="userActions" (actionClicked)="actionClicked($event)">
 				<ng-template #jobRenderActionsTemplate>
 					<ng-container *ngFor="let action of userActions">
 						<hyr-button

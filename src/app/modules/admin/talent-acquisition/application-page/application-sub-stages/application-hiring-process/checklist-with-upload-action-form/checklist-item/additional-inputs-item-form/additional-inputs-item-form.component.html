@@ -7,12 +7,12 @@
 		[sectionIndex]="0"
 		[registrationFormStep]="RegistrationFormStep"
 		[sectionsFormArray]="inputsFormArray"
-		[profileData]="{ additional_data: lastAction?.additional_data }"
+		[profileData]="profile"
 		[assignDefaultValuesFromTechnicalSettings]="false"
 		[websiteSettings]="websiteSettings"
 		[withTranslationPrefix]="false"
 		[showMainTitles]="false"
-		[isDisabled]="!editableMode || !enabledChecklistItem || !!lastAction"
+		[isDisabled]="!editableMode || !enabledChecklistItem"
 		[addReferenceCheck]="true"
 	></hyr-registration-form-section-form>
 </div>

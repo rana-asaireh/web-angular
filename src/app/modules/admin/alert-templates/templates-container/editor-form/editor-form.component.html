@@ -41,6 +41,7 @@
 					<hyr-dynamic-input-painter
 						[inputData]="emailTiming"
 						[formGroup]="formGroup"
+						(dropDownChanged)="changeEmailTiming()"
 						class="col-12 col-md-6 col-lg-4"
 					></hyr-dynamic-input-painter>
 
@@ -76,6 +77,12 @@
 			<div class="d-flex flex-wrap gap-1 variables">
 				<hyr-copy
 					*ngFor="let variable of emailTemplateVariables"
+					[label]="variable"
+					[valueToCopy]="variable"
+				></hyr-copy>
+
+				<hyr-copy
+					*ngFor="let variable of checklistVariables"
 					[label]="variable"
 					[valueToCopy]="variable"
 				></hyr-copy>

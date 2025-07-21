@@ -105,6 +105,7 @@ export interface CheckListItem {
 	name: string;
 	actions: ChecklistAction[];
 	incharge_levels: InchargeLevels[];
+	allowed_first_level_approvers: string[];
 	project_locations: DropdownListItem[];
 	exclude_project_locations: boolean;
 	candidate_nationalities: string[];
@@ -142,19 +143,28 @@ export interface CheckListItem {
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
 	request_on_demand?: boolean;
+	use_as_variable?: boolean;
 	on_demand?: {
-		shared?: Boolean;
+		shared?: boolean;
 		shared_at?: Date;
 		shared_by?: string;
 		original_incharge?: string[];
 		original_incharge_officers?: string[];
 	};
+	assign_incharge_during_hiring_process?: boolean;
+	defined_incharge?: DefinedIncharges;
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
 }
 
+export interface DefinedIncharges {
+	defined?: boolean;
+	defined_at?: Date;
+	defined_by?: string;
+	original_incharge_levels?: { original_incharge?: string[]; original_incharge_officers?: string[] }[];
+}
 export interface InchargeLevels {
-	order: number;
+	order?: number;
 	incharge: string[];
 	incharge_officers: string[];
 	status?: string;
@@ -259,6 +269,22 @@ export interface UnsuccessfullStagePayload {
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+}
+
+export interface IApproversLevels {
+	recruiterCanConfirm: boolean;
+	hiringManagerCanConfirm: boolean;
+	agencyCanConfirm: boolean;
+	candidateCanConfirm: boolean;
+	officerCanConfirm: boolean;
+}
+
+export interface IInChargeLevels {
+	uploadFromAgency: boolean;
+	uploadFromCandidate: boolean;
+	uploadFromHiringManager: boolean;
+	uploadFromOfficer: boolean;
+	uploadFromRecruiter: boolean;
 }
 
 export interface IJoiningDatesChanged {

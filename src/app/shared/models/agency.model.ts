@@ -61,6 +61,7 @@ export interface CandidateData {
 	cv_link?: string;
 	expected_monthly_salary_percentage_range?: string;
 	cv_trace_id?: string;
+	summary?: string;
 }
 
 export interface AgencyModel extends PaginatedResponse {

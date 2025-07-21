@@ -92,6 +92,7 @@
 <!--invite candidate to apply job modal-->
 <ng-template #inviteCandidateToJobModal>
 	<hyr-invite-candidate-to-job-modal
+		[userId]="applicantData.jobseeker._id"
 		[currentJobPost]="applicantData?.job_post?._id"
 		(closeModal)="closeModal()"
 		(invitedToJob)="inviteCandidateToApply($event)"

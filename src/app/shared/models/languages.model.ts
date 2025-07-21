@@ -1,5 +1,4 @@
 import { FilterStatusOptions } from './dropdown-values.model';
-
 export interface Language {
 	deleted?: boolean;
 	_id: string;

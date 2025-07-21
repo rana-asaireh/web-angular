@@ -111,6 +111,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	timeZoneOffset?: string;
 	getClickableLink = getClickableLink;
 	isCandidateSuggestedInterviewDatesEnabled = false;
+	enableCandidateSuggestedInterviewDates = false;
 
 	constructor(
 		private jobsService: JobsService,
@@ -170,6 +171,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.enableCandidateSuggestedInterviewDates = websiteSettings?.enable_candidate_suggested_interview_dates;
 		this.isCandidateSuggestedInterviewDatesEnabled = !!websiteSettings.enable_candidate_suggested_interview_dates;
 	}
 
@@ -268,6 +270,12 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			);
 		}
 
+		if (this.slots.length === 1) {
+			this.slotForm.patchValue({
+				slotsRadio: this.slots[0]._id,
+			});
+		}
+
 		if (this.interview.additional_information) {
 			this.extraFieldsService.parseValues(this.interview.additional_information);
 		}
@@ -294,6 +302,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		const { componentInstance } = this.interviewActionModal;
 		componentInstance.fromCandidateSite = true;
 		componentInstance.isApproveReasonRequired = true;
+		componentInstance.enableCandidateSuggestedInterviewDates = this.enableCandidateSuggestedInterviewDates;
 		componentInstance.shouldShowDeleteForSuggestedDate = true;
 		componentInstance.onAcceptReject = (data: RescheduleInterviewBody) => {
 			this.setInterviewActionModalLoading(true);

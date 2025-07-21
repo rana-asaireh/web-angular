@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
+        "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
         "both_posting_page": "الأحكام العامة (داخلي وخارجي)",
         "external_posting_page": "الأحكام العامة (خارجي)",
         "internal_posting_page": "الأحكام العامة (داخلي)",
@@ -80,6 +82,8 @@
         "enable_jobseeker_view_as_internal": "عرض المرشحين الداخليين",
         "session_excepted_users": "المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time": "العمر الافتراضي لكلمة السر",
+        "enable_logo_redirect": "رابط إعادة توجيه الشعار",
+        "redirect_url": "رابط إعادة التوجيه",
         "password_life_time_excepted_users": "المستخدمون المستثنون من كلمة المرور المحدودة",
         "number_of_passwords": "عدد كلمات السر",
         "can_see_current_process_stage": "يستطيع رؤية المرحلة الحالية",
@@ -149,7 +153,6 @@
         "marital_status": "الحالة_الزوجبة",
         "microsoft_teams": {
             "title_v1": "مايكروسوفت تيمز",
-            "enabled": "فعال",
             "api_link": "لنك الAPI",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
             "client_id": "رقم العميل",
@@ -206,6 +209,7 @@
         "google_meet": "جوجل ميت",
         "zoom": "زووم",
         "webex_v1": "سيسكو ويبيكس",
+        "linkedin": "لينكد ان",
         "other": "اخرى",
         "suggest_interview_date": "اقتراح موعد المقابلة",
         "evaluation_form_settings": "اعدادات نموذج التقييم",
@@ -220,12 +224,12 @@
         "zoom_api_link_v1": "رابط واجهة برمجة تطبيقات زووم",
         "zoom_client_id": "رقم الزووم للعميل",
         "zoom_secret_id": "رقم الزووم السري",
-        "zoom_enabled": "مفعل",
         "webex_api_link": "رابط ويبيكس واجهة برمجة التطبيقات",
         "webex_client_id": "رقم ويبيكس للعميل",
         "webex_secret_id": "رقم ويبيكس العميل السري",
         "webex_scope": "مجال ويبيكس",
-        "webex_enabled": "مفعل",
+        "enabled": "مفعل",
+        "linkedin_company_id": "رقم لينكد ان للشركة",      
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",
@@ -246,7 +250,6 @@
         "career_fair_enabled": "تفعيل معرض الوظائف",
         "microsoft": {
             "title": "مايكروسوفت",
-            "enabled": "مفعل",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
             "scope": "المجال",
             "client_id": "رقم العميل",
@@ -268,7 +271,6 @@
         "can_reschedule_interview": "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "inviews": {
             "title": "إنفيوز",
-            "enabled": "مفعل",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
             "secret_key": "المفتاح السري"
         },
@@ -316,6 +318,21 @@
         "enable_salary_position": "تمكين وظيفة الراتب",
         "testing_mode": "وضع الاختبار",
         "enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
-        "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين"
+        "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين",
+        "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
+        "currency_exchange": {
+            "title": "صرف العملات",
+            "from_currency": "العملة من",
+            "to_currency": "العملة إلى",
+            "exchange_rate": "سعر الصرف",
+            "edit_currency": "تعديل سعر صرف العملة",
+            "add_currency": "إضافة سعر صرف العملة",
+            "updated_successfully":"تم تحديث سعر صرف العملة بنجاح",
+            "delete_currency_body" : "هل أنت متأكد أنك تريد حذف سعر صرف هذه العملة؟",
+            "restore_currency_body" : "هل أنت متأكد أنك تريد استعادة سعر صرف هذه العملة؟",
+            "deleted_successfully" : "تم حذف سعر صرف العملة بنجاح",
+            "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
+            "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
+        }
     }
 }

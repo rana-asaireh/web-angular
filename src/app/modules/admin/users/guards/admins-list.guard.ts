@@ -3,20 +3,13 @@ import { CanActivate, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AdminsListGuard implements CanActivate {
-	constructor(
-		private currentUserService: CurrentUserService,
-		private websiteSettingsService: WebsiteSettingsService,
-	) {}
+	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return (
-			!this.websiteSettingsService.getWebsiteSettings().delegation_feature &&
-			this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST)
-		);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST);
 	}
 }

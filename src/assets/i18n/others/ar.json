@@ -8,6 +8,7 @@
         "no_attachments_found":"لا توجد مرفقات",
         "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
+        "search_bar_hint": "استخدم * للإكمال التلقائي، و~ للبحث التقريبي (fuzzy search)، و\"النص هنا\" للمطابقة الدقيقة، وAND للتقاطع، وOR للاتحاد. أما بالنسبة للأحرف الخاصة مثل [!,@,#,$, ...]، فقم بوضع شرطة مائلة عكسية \\ قبل الحرف.",
         "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",
         "new_version": "التصميم الجديد",
         "create_strong_password": "إنشاء كلمة مرور قوية",
@@ -98,6 +99,7 @@
         "go_to_homepage": "اذهب إلى الصفحة الرئيسية",
         "no_results": "لا نتائج",
         "api_error": "حدث خطأ API",
+        "offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
         "profile": "حساب تعريفي",
         "sign_out": "خروج",
         "settings": "إعدادات",
@@ -227,6 +229,19 @@
         "end_date":"تاريخ النهاية",
         "view_attachment": "عرض المرفق",
         "enabled": "فعّال",
-        "disabled": "غير فعّال"
+        "disabled": "غير فعّال",
+        "done": "تم",
+        "auto_approved":"تمت الموافقة تلقائيًا",
+        "banned_candidates":"المرشحون المحظورون",
+        "candidate_id": "معرف المرشح",
+        "ban_reason": "سبب الحظر",
+        "ban_end_date": "تاريخ انتهاء الحظر",
+        "add_banned_candidate": "إضافة مرشح محظور",
+        "edit_banned_candidate": "تعديل بيانات المرشح المحظور",
+        "delete_banned_candidate_modal_title": "حذف سجل الحظر",
+        "delete_banned_candidate_modal_body": "هل أنت متأكد من حذف هذا الحظر؟",
+        "candidate_banned_successfully": "تم حظر المرشح بنجاح",
+        "banned_candidate_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
+        "candidate_unbanned_successfully": "تم رفع الحظر عن المرشح بنجاح"
     }
 }
