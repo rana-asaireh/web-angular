@@ -92,10 +92,10 @@
 </div>
 
 <ng-template #errorMsg>
-	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1 invalid-feedback"
 		>{{ 'validation.minimum_value_should_be_or_more' | translate: { value: this.input?.validation?.min } }}
 	</label>
-	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">{{
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1 invalid-feedback">{{
 		'validation.maximum_value_should_be_or_less' | translate: { value: this.input?.validation?.max }
 	}}</label>
 </ng-template>
