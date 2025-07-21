@@ -202,3 +202,5 @@ export interface InterviewersListApiResponse extends Pagination {
 export interface Interviewers extends Admin {
 	admins?: Admin[];
 }
+
+export type SuggestedDateWithExtraField = SuggestedDate & { extra_fields?: { [key: string]: string | number } };
