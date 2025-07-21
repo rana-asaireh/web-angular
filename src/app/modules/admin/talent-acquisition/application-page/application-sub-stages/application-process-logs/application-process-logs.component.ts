@@ -143,9 +143,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.logs?.forEach(stage => {
 			const fullStageComment: string[] = [];
 			if (stage?.stage?.name === APPLICATION_STAGES.APPLIED) {
+				const { name, translations } = stage?.stage || {};
 				fullStageComment.push(
 					this.fullNameCandidate,
-					this.translateService.instant(stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name, {
+					this.translateService.instant(translations?.[this.lang]?.name || name, {
 						candidate_name: this.fullNameCandidate,
 						job_title: this.titleJobPost,
 					}),
