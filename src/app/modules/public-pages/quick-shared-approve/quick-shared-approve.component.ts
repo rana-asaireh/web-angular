@@ -31,6 +31,7 @@ import {
 	AdminAccessRequestItem,
 } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
+import { OrgStructureUnitsService } from '@modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -102,6 +103,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		private offerRequisitionService: OfferRequisitionService,
 		private currentUserService: CurrentUserService,
 		private profileService: ProfileService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnInit(): void {
@@ -422,7 +424,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
 			this.canAssignRecruiter
-				? this.openJobRequestionWithAssignRecruiterModal({ action })
+				? this.checkIfCanAssignRecruiter({ action })
 				: this.openJobRequestionDefaultModal({ action });
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
@@ -434,6 +436,16 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				})
 				.catch(() => {});
 		}
+	}
+
+	checkIfCanAssignRecruiter({ action }: { action: boolean }): void {
+		this.orgStructureUnitsService.checkIfcanAssignRecruiter({ jobPostId: this.jobPost?._id }).subscribe({
+			next: ({ can_assign_recruiter }) => {
+				can_assign_recruiter
+					? this.openJobRequestionWithAssignRecruiterModal({ action })
+					: this.openJobRequestionDefaultModal({ action });
+			},
+		});
 	}
 
 	openJobRequestionWithAssignRecruiterModal({ action }: { action: boolean }): void {

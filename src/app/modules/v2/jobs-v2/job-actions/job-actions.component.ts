@@ -430,7 +430,7 @@ export class JobActionsComponent implements OnInit {
 	}
 	canOpenAssignRecruitersModal(action: { key: string }): void {
 		if (this.approvers.length && this.approvers?.[0]?.unit_id) {
-			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
+			this.orgStructureUnitsService.checkIfcanAssignRecruiter({ jobPostId: this.jobPost._id }).subscribe(data => {
 				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
 			});
 		} else {
