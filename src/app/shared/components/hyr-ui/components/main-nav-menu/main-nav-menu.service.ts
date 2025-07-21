@@ -42,6 +42,7 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
 
 		const shouldShowAllJobs = !websiteSettings?.hide_jobs_from_candidate_side;
 		const shouldShowMyJobs = !websiteSettings?.hide_my_jobs_from_candidate_side;
@@ -50,8 +51,6 @@ export class MainNavMenuService {
 			: shouldShowMyJobs
 			? ROUTES_JOBS.JOBSEEKER_MY_JOBS
 			: ROUTES_JOBS.JOBSEEKER_SUGGESTED_JOBS;
-
-		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
 
 		const mainNavItems = [
 			{

@@ -29,7 +29,7 @@ import {
 	RESCHEDULE_INTERVIEW_ACTIONS,
 } from '@shared/constants/stages';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput, Option, IFullNgbTimeStruct, SelectedDates } from '@shared/models/dynamic-input.model';
+import { DynamicInput, IFullNgbTimeStruct, Option, SelectedDates } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';

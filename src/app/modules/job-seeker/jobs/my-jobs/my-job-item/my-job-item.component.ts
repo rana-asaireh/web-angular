@@ -248,6 +248,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 
 	shouldShowInterviewSection({ interview }: { interview: InterviewGETModel }): boolean {
 		return (
+			interview &&
 			interview?.details &&
 			!interview?.details?.response &&
 			interview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED

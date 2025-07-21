@@ -60,8 +60,8 @@ import { JoiningDateFieldService } from '@shared/services/joining-date-field.ser
 import { generateDateObject } from '@shared/utilities/dates';
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { SignatureData } from '@shared/models/dynamic-document.model';
-import { FilesService } from '@shared/services/files.service';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
