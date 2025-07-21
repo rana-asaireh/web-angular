@@ -842,4 +842,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.modalService.dismissAll();
 		this.subscriptions.unsubscribe();
 	}
+
+	get showSelectionBar(): boolean {
+		const { _id: activeStageId = '', name = '' } = this.activeStage;
+		return !!((this.selectionActions?.length || activeStageId) && name !== APPLICATION_STAGES.APPLICATION);
+	}
 }

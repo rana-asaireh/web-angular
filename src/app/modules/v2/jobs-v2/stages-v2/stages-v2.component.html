@@ -124,7 +124,7 @@
 			<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
 				<div class="col-12 col-lg-6">
 					<hyr-selection-bar
-						*ngIf="selectionActions?.length || activeStage?._id"
+						*ngIf="showSelectionBar"
 						[activeStage]="activeStage"
 						[showSelectFirstPage]="applicantsList.docs.length > 0"
 						[showSelectAllPages]="applicantsList.totalPages > 1"
