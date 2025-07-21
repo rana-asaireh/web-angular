@@ -215,10 +215,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 						this.isLoading = false;
 						this.setSharedProfileActionModalLoading({ isLoading: false });
 					},
-					complete: () => {
-						this.isLoading = false;
-						this.setSharedProfileActionModalLoading({ isLoading: false });
-					},
 				});
 		} else if (this.application) {
 			// reject
@@ -231,10 +227,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 					this.closeModal();
 				},
 				error: () => {
-					this.isLoading = false;
-					this.setSharedProfileActionModalLoading({ isLoading: false });
-				},
-				complete: () => {
 					this.isLoading = false;
 					this.setSharedProfileActionModalLoading({ isLoading: false });
 				},
