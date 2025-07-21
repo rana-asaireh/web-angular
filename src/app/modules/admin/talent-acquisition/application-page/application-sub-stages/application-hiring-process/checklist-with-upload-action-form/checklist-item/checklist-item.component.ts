@@ -33,7 +33,6 @@ import { IntegrationsService } from '@shared/services/integrations/integrations.
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
-
 import {
 	BAYANATI_GRADE,
 	COMPOSITE,
@@ -61,6 +60,7 @@ import { JoiningDateFieldService } from '@shared/services/joining-date-field.ser
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { SignatureData } from '@shared/models/dynamic-document.model';
+import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
 
 @Component({
@@ -512,7 +512,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	showChecklistItemApprovalModal({ isAccept }: { isAccept: boolean }): void {
-		const modal = this.checklistAction.openChecklistApprovalModal({ isAccept, checklistItem: this.item });
+		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
+		modal.componentInstance.isAccept = isAccept;
+		modal.componentInstance.checklistItem = this.item;
 		modal.result.then(
 			(result: any) => {
 				this.checklistItemApproval({ accepted: isAccept, result });
