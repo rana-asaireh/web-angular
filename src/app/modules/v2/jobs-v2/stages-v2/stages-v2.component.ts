@@ -179,6 +179,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			this.selectedStageInUrl = newSelectedStageInUrl;
+			if (params.has('questionnaireFilters')) {
+				this.questionnairesFilterSubmitted(JSON.parse(params.get('questionnaireFilters') as string));
+			}
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				if (this.jobId) {
@@ -468,6 +471,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.canShowQuestionnairesFilters = !!questionnairesFilters?.filter(
 			questionnaireFilter => questionnaireFilter?.filters?.length,
 		)?.length;
+		this.filtersV2Service.submitSearch({
+			key: 'questionnaireFilters',
+			value: this.canShowQuestionnairesFilters ? JSON.stringify(this.questionnairesFilters) : undefined,
+		});
 	}
 
 	closeModal(): void {
@@ -509,7 +516,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
 		check_list_items_approvers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
 	}): void {
+		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
+			const modalRef = $event.modalRef;
+			if (modalRef) {
+				modalRef.componentInstance.loading = isLoading;
+			}
+		};
+
 		const params = {};
 		if ($event.filter) {
 			params[`${$event.filter}_from`] = $event.range.from;
@@ -548,20 +563,24 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			bulk_back_to_stage: $event.bulk_back_to_stage,
 			check_list_items_approvers: $event?.check_list_items_approvers,
 		};
-		this.closeModal();
-		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
-			this.formGroup.patchValue({
-				selectFirstPage: false,
-				selectAllPagesInput: false,
-			});
-			this.selectedApplicantsIds = [];
-		});
+		setModalRefLoading({ isLoading: true });
+		this.talentAcquisitionService
+			.submitBulkFeedback(params, bulkFeedbackData)
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.closeModal();
+				this.formGroup.patchValue({
+					selectFirstPage: false,
+					selectAllPagesInput: false,
+				});
+				this.selectedApplicantsIds = [];
+			})
+			.add(() => setModalRefLoading({ isLoading: false }));
 	}
 	initializeUpdateJobDetailsListener(): void {
 		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {
@@ -596,7 +615,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.selectedAll = false;
 		this.setAllSelected(false);
 		this.formGroup.reset();
+		this.resetQuestionnairesFilters();
 		this.urlParams = {};
+	}
+
+	resetQuestionnairesFilters(): void {
+		this.questionnairesFilters = [];
+		this.canShowQuestionnairesFilters = false;
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
@@ -816,5 +841,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.subscriptions.unsubscribe();
+	}
+
+	get showSelectionBar(): boolean {
+		const { _id: activeStageId = '', name = '' } = this.activeStage;
+		return !!((this.selectionActions?.length || activeStageId) && name !== APPLICATION_STAGES.APPLICATION);
 	}
 }
