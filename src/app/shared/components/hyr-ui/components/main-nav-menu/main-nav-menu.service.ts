@@ -724,7 +724,8 @@ export class MainNavMenuService {
 					{
 						title: 'others.banned_candidates',
 						link: '/admin/banned-candidates',
-						hasPermission: this.currentUserService.isSuperAdmin(),
+						hasPermission:
+							websiteSettings.enable_banned_candidate_screen && this.currentUserService.isSuperAdmin(),
 					},
 					{
 						title: 'settings.offer_settings.offer_settings',

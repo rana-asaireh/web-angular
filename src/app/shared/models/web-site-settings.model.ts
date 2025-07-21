@@ -192,6 +192,7 @@ export interface WebsiteSettings {
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
 	enable_cv_confirmation_on_apply: boolean;
+	enable_banned_candidate_screen: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -211,6 +212,7 @@ export interface WebsiteSettingsDefaultValues {
 	interview_time_zone?: DropdownListItem;
 	job_post_minimum_education?: DropdownListItem;
 	job_post_job_type?: DropdownListItem;
+	job_seeker_preferred_currency: Currency;
 }
 
 export interface LogoTheme {
