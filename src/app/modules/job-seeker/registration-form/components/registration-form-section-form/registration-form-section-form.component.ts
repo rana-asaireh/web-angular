@@ -95,8 +95,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	renderStepSectionsForm(): void {
 		let sectionFieldsGroup: FormGroup[] = [];
-		const { jobseeker_sector, jobseeker_nationality, jobseeker_country_of_residence } =
-			this.websiteSettings?.default_values || {};
+		const {
+			jobseeker_sector,
+			jobseeker_nationality,
+			jobseeker_country_of_residence,
+			job_seeker_preferred_currency,
+		} = this.websiteSettings?.default_values || {};
 		// loop on sections fields schema to generate the form
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
 			// if no value for field and there is default value for sector then init the field with the default
@@ -109,6 +113,14 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			) {
 				const jobSeekerSectorId = jobseeker_sector?._id;
 				field.value = field.answer = jobSeekerSectorId;
+			} else if (
+				this.assignDefaultValuesFromTechnicalSettings &&
+				field.dropdown_values_key === DROPDOWN_VALUES.CURRENCIES &&
+				!this.profileData[field.key] &&
+				!this.isDraftRegistration &&
+				job_seeker_preferred_currency
+			) {
+				field.value = field.answer = job_seeker_preferred_currency?._id;
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (

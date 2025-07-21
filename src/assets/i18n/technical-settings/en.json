@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "preferred_currency":"Preferred Currency",
         "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
         "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
         "enable_internal_data_hub" :"Enable Internal Data Hub",

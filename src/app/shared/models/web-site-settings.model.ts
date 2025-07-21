@@ -211,6 +211,7 @@ export interface WebsiteSettingsDefaultValues {
 	interview_time_zone?: DropdownListItem;
 	job_post_minimum_education?: DropdownListItem;
 	job_post_job_type?: DropdownListItem;
+	job_seeker_preferred_currency: Currency;
 }
 
 export interface LogoTheme {
