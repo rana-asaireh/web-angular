@@ -91,6 +91,8 @@ export class UserModalComponent implements OnInit {
 		config: {
 			multiple: true,
 			isSearchable: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validation: { required: true },
 	});
@@ -102,6 +104,8 @@ export class UserModalComponent implements OnInit {
 		config: {
 			multiple: true,
 			isSearchable: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		options: [],
 	});
