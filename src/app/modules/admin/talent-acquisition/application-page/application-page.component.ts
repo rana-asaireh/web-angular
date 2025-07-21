@@ -2,6 +2,10 @@ import { Profile } from '@shared/models/profile.model';
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+import { SocketEventsService } from '@shared/services/socket-events/socket-events.service';
+import { SOCKET_CHANNELS } from '@shared/constants/socket';
+import { takeUntil } from 'rxjs/operators';
+import { BaseSubscriptionComponent } from '@shared/components/base-subscription/base-subscription.component';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -20,13 +24,14 @@ import { isNotNullable } from '@shared/utilities/object';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-application-page',
 	templateUrl: './application-page.component.html',
 	styleUrls: ['./application-page.component.scss'],
 })
-export class ApplicationPageComponent implements OnInit, OnDestroy {
+export class ApplicationPageComponent extends BaseSubscriptionComponent implements OnInit, OnDestroy {
 	@Output() stageToViewChange = new EventEmitter();
 	stageToView: Stage | undefined;
 	applicationId = '';
@@ -40,6 +45,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	isAgency = false;
 	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
 	socialMedia: { key: string; icon: string; value: string }[] = [];
+	checklistValues: ChecklistResponse[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
@@ -81,7 +87,10 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		private router: Router,
 		private translateService: TranslateService,
 		private mainNavService: MainNavMenuService,
-	) {}
+		private socketEventsService: SocketEventsService,
+	) {
+		super();
+	}
 
 	ngOnInit(): void {
 		// this page is accessible from agency and admin, we need to make sure agency do not see unauthorized info
@@ -106,6 +115,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 			};
 		}
 		this.mainNavService.hideSlider = true;
+		this.subscribeToBannedCandidateEvent();
 	}
 
 	loadProfile(id: string): void {
@@ -134,6 +144,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
 					return stage._id === this.application?.current_stage.stage._id;
 				});
+				this.checklistValues = [];
 				this.checkIfHasNextAndPreviousApplication();
 				this.loadProfile(data.jobseeker._id);
 				this.loadJobPost(data.job_post._id);
@@ -268,7 +279,25 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		});
 	}
 
+	assignChecklistValues(checklistValues: ChecklistResponse[]): void {
+		this.checklistValues = checklistValues;
+	}
+
 	ngOnDestroy(): void {
 		this.mainNavService.hideSlider = false;
+		super.ngOnDestroy();
+	}
+
+	private subscribeToBannedCandidateEvent(): void {
+		this.socketEventsService
+			.on(SOCKET_CHANNELS.BANNED_CANDIDATE)
+			.pipe(takeUntil(this.ngUnsubscribe))
+			.subscribe({
+				next: ({ application_ids }: { application_ids?: string[] }) => {
+					if (application_ids?.includes(this.applicationId)) {
+						this.loadApplication();
+					}
+				},
+			});
 	}
 }

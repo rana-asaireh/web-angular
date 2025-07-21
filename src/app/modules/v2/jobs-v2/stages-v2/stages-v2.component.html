@@ -36,6 +36,7 @@
 				[websiteSettings]="websiteSettings"
 				[selectedApplicantsIds]="selectedApplicantsIds"
 				[isPopulatingCv]="isPopulatingCv"
+				[questionnairesFilters]="questionnairesFilters"
 				class="w-lg-100"
 			></hyr-applicants-top-bar>
 			<hyr-back [isDisabled]="isPopulatingCv" class="w-lg-100"></hyr-back>
@@ -91,6 +92,7 @@
 					[searchSchema]="jobsStagesSchema"
 					[websiteSettings]="websiteSettings"
 					[searchInputValue]="searchInputValue"
+					[showSearchHint]="true"
 					(resetSearch)="searchReset()"
 				>
 					<ng-template #item>
@@ -112,6 +114,7 @@
 							[websiteSettings]="websiteSettings"
 							[selectedApplicantsIds]="selectedApplicantsIds"
 							[isPopulatingCv]="isPopulatingCv"
+							[questionnairesFilters]="questionnairesFilters"
 							*ngIf="jobDetails"
 							class="w-100"
 						></hyr-applicants-top-bar>
@@ -151,6 +154,7 @@
 					[websiteSettings]="websiteSettings"
 					[selectedApplicantsIds]="selectedApplicantsIds"
 					[isPopulatingCv]="isPopulatingCv"
+					[questionnairesFilters]="questionnairesFilters"
 					class="w-lg-100"
 				></hyr-applicants-top-bar>
 			</div>

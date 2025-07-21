@@ -1,7 +1,11 @@
 {
     "talent_acquisition": {
         "approver": "الموافق {{index}}",
+        "incharge": "المسؤول {{index}}",
+        "incharge_officers":"أخصائي التهيئة {{index}}",
+        "incharge_defined_successfully" : "تم تعريف المستخدمين المسؤولين بنجاح",
         "education_information" : "معلومات التعليم",
+        "define_incharges" : "تحديد المسؤولين",
         "submission_date" : "تاريخ الإرسال",
         "schedule_interview" : "جدولة مقابلة",
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
@@ -535,8 +539,8 @@
         "add_surveys": "اضافة استبيانات",
         "Can't add more": "لا يمكن اضافة المزيد",
         "back_to_stage": "الرجوع إلى {{stage}}",
-        "document_confirmation_message_rejection": "هل أنت متأكد أنك تريد رفض هذا المستند؟",
-        "document_confirmation_approve_message": "هل أنت متأكد أنك تريد قبول هذا المستند؟",
+        "item_confirmation_message_rejection": "هل أنت متأكد أنك تريد رفض هذا العنصر؟",
+        "item_confirmation_approve_message": "هل أنت متأكد أنك تريد اعتماد هذا العنصر؟",
         "rejection_reason_placeholder": "الرجاء إدخال سبب الرفض",
         "rejection_done_successfully": "تم رفض المستند بنجاح",
         "approved_done_successfully": "تمت الموافقة على المستند بنجاح",
@@ -867,6 +871,8 @@
         "interview_index":"المقابلة #{{interviewIndex}}",
         "interviewer":"المحاور",
         "recommendation":"التوصية",
-        "general_comments":"تعليقات عامة"
+        "general_comments":"تعليقات عامة",
+        "import_users":"استيراد المستخدمين",
+        "download_user_template": "تحميل نموذج المستخدمين"
     }
 }

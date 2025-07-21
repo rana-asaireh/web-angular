@@ -12,6 +12,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryRangeService } from '../../salary-scale/salary-range/salary-range.service';
 import { OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -43,6 +44,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
+	checklistVariables: string[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -50,6 +52,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		private routingDocService: RoutingDocService,
 		private location: Location,
 		public salaryRangeService: SalaryRangeService,
+		private stagesBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnChanges(): void {
@@ -59,6 +62,10 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		}
 		if (!this.offerLetterVariables) {
 			this.getVariables();
+		}
+
+		if (!this.checklistVariables?.length) {
+			this.getChecklistVariables();
 		}
 	}
 
@@ -115,6 +122,12 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 					} as OfferLetterVariables;
 				});
 			});
+	}
+
+	getChecklistVariables(): void {
+		this.stagesBuilderService.getChecklistVariables().subscribe((variables: string[]) => {
+			this.checklistVariables = variables;
+		});
 	}
 
 	editorInputChanged(editorContent: string): void {

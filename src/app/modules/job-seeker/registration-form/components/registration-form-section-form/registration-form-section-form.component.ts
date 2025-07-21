@@ -39,6 +39,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() showMainTitles = true;
 	@Input() showSectionsTitle = true;
 	@Input() showCompositeWrapper = true;
+	@Input() isDraftRegistration = false;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
@@ -103,6 +104,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 				!this.profileData[field.key] &&
+				!this.isDraftRegistration &&
 				jobseeker_sector
 			) {
 				const jobSeekerSectorId = jobseeker_sector?._id;
@@ -113,6 +115,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
 				!this.profileData[field.key] &&
+				!this.isDraftRegistration &&
 				jobseeker_nationality
 			) {
 				const jobSeekerNationalityId = jobseeker_nationality?._id;
@@ -123,6 +126,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
 				!this.profileData[field.key] &&
+				!this.isDraftRegistration &&
 				jobseeker_country_of_residence
 			) {
 				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
@@ -371,7 +375,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		return this.registrationFormStep?.sections
 			.map((section: RegistrationFormSection, sectionIndex: number) => {
 				fieldIndex = section.fields.findIndex((field: DynamicInput) => {
-					if (field.children?.length) {
+					if (field?.children?.length) {
 						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
 							//HYR-9931 added key because id could be changed from backend  , this one is applied STC Client.
 							return (subField._id || subField?.key) === targetInputId;
@@ -451,15 +455,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		}
 
 		if (subfield.type !== INPUT_BUILDER_TYPES.DATE && this.profileData[fieldKey]?.[compositeIndex]) {
-			subfield.answer =
-				[INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(subfield.type) &&
-				subfield.multiple
-					? this.profileData[fieldKey][compositeIndex][subFieldKey].map((item: Item) => {
-							return item?._id || item;
-					  })
-					: this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
-					? this.profileData[fieldKey][compositeIndex][subFieldKey]._id
-					: this.profileData[fieldKey][compositeIndex][subFieldKey];
+			const subfieldValue = this.profileData[fieldKey][compositeIndex][subFieldKey];
+			const isDropdownType = [INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(
+				subfield.type,
+			);
+			if (isDropdownType && subfield.multiple && subfieldValue) {
+				subfield.answer = subfieldValue?.map((item: Item) => {
+					return item?._id || item;
+				});
+			} else if (subfieldValue?._id) {
+				subfield.answer = subfieldValue._id;
+			} else {
+				subfield.answer = subfieldValue;
+			}
 		} else if (
 			subfield.type === INPUT_BUILDER_TYPES.DATE &&
 			!Number.isNaN(subFieldControlValue?.[subFieldKey]?.year)
@@ -982,14 +990,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										}
 									});
 								} else {
+									const { sectionIndex, fieldIndex } = targetFieldIndex?.[0];
+									const control = this.sectionField(sectionIndex, fieldIndex).controls?.[
+										registrationFormField.key
+									];
 									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
 										registrationFormField.isHidden = false;
+										control?.patchValue(this.profileData[registrationFormField.key]);
 									} else {
 										registrationFormField.isHidden = true;
-										this.sectionField(
-											targetFieldIndex[0]?.sectionIndex,
-											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key]?.patchValue(null);
+										control?.patchValue(null);
 										registrationFormField.answer = undefined;
 									}
 								}

@@ -165,3 +165,14 @@ export const mapDaysToCurrentMonthDates = ({
 		year: currentYear,
 	}));
 };
+
+/**
+ * Returns tomorrow's date as an `NgbDate` object.
+ * Useful for setting the `minDate` in ng-bootstrap datepickers.
+ *
+ * returns {NgbDate} Tomorrow's date (e.g., NgbDate { year: 2025, month: 6, day: 24 })
+ */
+export const getTomorrowDate = (): NgbDate => {
+	const tomorrow = new Date(Date.now() + 864e5);
+	return new NgbDate(tomorrow.getFullYear(), tomorrow.getMonth() + 1, tomorrow.getDate());
+};

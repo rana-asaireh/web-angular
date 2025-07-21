@@ -33,6 +33,7 @@ import {
 	URL_REGEX,
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
+	HTTPS_URL_REGEX,
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -410,6 +411,15 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	enableCvConfirmationOnApply: DynamicInput = {
+		key: 'enable_cv_confirmation_on_apply',
+		label: 'technical_settings.enable_cv_confirmation_on_apply',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	currencyExchangeServiceUrl: DynamicInput = {
 		key: 'currency_exchange_url',
 		label: 'technical_settings.currency_exchange_url',
@@ -538,6 +548,29 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+		},
+	};
+	enableLogoRedirect: DynamicInput = {
+		key: 'enable_logo_redirect',
+		label: 'technical_settings.enable_logo_redirect',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	logoRedirectUrl: DynamicInput = {
+		key: 'logo_redirect_url',
+		label: 'technical_settings.redirect_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			pattern: HTTPS_URL_REGEX,
+			exists: true,
+		},
+		config: {
+			removeControllerOnDestroy: true,
 		},
 	};
 	passwordLifeTime: DynamicInput = {
@@ -1755,6 +1788,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
@@ -1835,6 +1870,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_share_with_client,
 				enable_offer_expiration_date,
 				checklist_composite_field_logic_enabled,
+				linkedin_job_posting_settings,
 				google_meet_settings,
 				hiring_program_enabled,
 				weighted_form_enabled,
@@ -1844,6 +1880,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
+				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 			} = websiteSettings;
@@ -1969,6 +2006,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
+			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
+			formValue.linkedin_job_posting_company_id = linkedin_job_posting_settings?.required_fields?.company_id;
 			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
 			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
@@ -2002,6 +2041,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
 			formValue.password_life_time_enabled = password_life_time_enabled;
+			formValue.logo_redirect_url = logo_redirect_url;
+			formValue.enable_logo_redirect = !!enable_logo_redirect;
 			this.isPasswordLifeTimeEnabled = password_life_time_enabled;
 			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = show_candidate_document;
@@ -2079,6 +2120,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.numberOfPasswords = password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [number_of_decimals_digits_for_benefits?.toString()];
+			this.logoRedirectUrl.answer = [logo_redirect_url?.toString()];
 			this.numberOfPasswords.answer = [password_history?.toString() || 0 + ''];
 			this.evaluationFormRefillEnabled.value = evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = enable_line_score_evaluation_form;
@@ -2115,6 +2157,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.enable_print_interview_details = enable_print_interview_details;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
+			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			this.ref.detectChanges();
@@ -2359,6 +2402,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
@@ -2454,6 +2499,7 @@ export class SettingsFormComponent implements OnInit {
 				job_post_job_type,
 				enable_offer_expiration_date,
 				checklist_composite_field_logic_enabled,
+				linkedin_job_posting_enabled,
 				google_meet_enabled,
 				hiring_program_enabled,
 				enable_multi_period_joining_date_calendar,
@@ -2463,6 +2509,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
+				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 			} = this.formGroup.value;
@@ -2481,6 +2528,7 @@ export class SettingsFormComponent implements OnInit {
 				fake_emails_restriction,
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
+				linkedin_job_posting_company_id,
 				google_meet_client_id,
 				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
@@ -2553,6 +2601,8 @@ export class SettingsFormComponent implements OnInit {
 				inviews_api_link,
 				inviews_secret_key,
 				default_currency,
+				linkedin_job_posting_enabled,
+				linkedin_job_posting_company_id,
 				google_meet_enabled,
 				google_meet_client_id,
 				google_meet_client_secret,
@@ -2600,6 +2650,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
 				password_life_time_enabled,
+				logo_redirect_url,
+				enable_logo_redirect,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
 				show_candidate_document,
@@ -2718,6 +2770,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_print_interview_details,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
+				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(

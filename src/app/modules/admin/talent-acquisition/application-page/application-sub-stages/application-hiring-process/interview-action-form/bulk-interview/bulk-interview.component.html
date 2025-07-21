@@ -241,12 +241,24 @@
 
 					<div
 						class="d-flex no-gutters w-100 mb-3 px-2 flex-wrap"
-						[ngClass]="[websiteSettings?.enable_interviewer_suggested_dates ? 'row-cols-3' : 'row-cols-2']"
+						[ngClass]="[isInterviewersSuggestedDatesEnabled ? 'row-cols-3' : 'row-cols-2']"
 						*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 					>
 						<div class="px-2">
 							<div class="d-flex flex-column bg-gray-600 p-2 rounded-lg">
-								<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
+								<div class="d-flex justify-content-between flex-wrap gap-2">
+									<label class="text-black font-weight-bold">{{ interviewersLabels[i] }}</label>
+									<hyr-button
+										*ngIf="
+											isInterviewerGroup({
+												selectedInterviewerObject: selectedInterviewersObject[i]
+											})
+										"
+										label="talent_acquisition.interviewers"
+										class="mb-2"
+										(clicked)="openInterviewersGroupModal({ index: i })"
+									></hyr-button>
+								</div>
 								<hyr-dynamic-input-painter
 									[inputData]="interviewListenersFormInputs[i]"
 									[formGroup]="evaluationFromGroup"
@@ -265,10 +277,7 @@
 								size="md"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div
-							class="px-2 suggested-dates-container"
-							*ngIf="websiteSettings?.enable_interviewer_suggested_dates"
-						>
+						<div class="px-2 suggested-dates-container" *ngIf="isInterviewersSuggestedDatesEnabled">
 							<hyr-button
 								*ngIf="!interviewersSuggestedDatesList?.[i]?.status"
 								label="talent_acquisition.request_suggested_dates"
@@ -626,7 +635,7 @@
 		<p class="text-color">{{ activeInterview.jobseeker.email }}</p>
 		<p>
 			<span>{{ 'talent_acquisition.ref_id' | translate }}</span>
-			<span class="text-color">:{{ activeInterview?.jobseeker?.job_seeker_sequential_id }}</span>
+			<span class="text-color">:{{ activeInterview?.jobseeker?.jssi }}</span>
 		</p>
 		<p>
 			<span>{{ 'talent_acquisition.position' | translate }}</span>
