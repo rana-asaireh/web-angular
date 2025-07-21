@@ -80,6 +80,7 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	buildTemplatesInput(): void {
 		this.stagesBuilderService.getTemplates().subscribe((templates: StageTemplateList) => {
 			this.stagesTemplate = {
+				...this.stagesTemplate,
 				key: 'stage_template',
 				label: 'man_power_plan.stage_template',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -96,6 +97,9 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 					};
 				}),
 			};
+			if (this.stageTemplate) {
+				this.handleStageTemplateChange();
+			}
 			if (!this.stageClone?.length) {
 				this.ref.detectChanges();
 				if (templates.docs?.length === 1) {
@@ -119,41 +123,10 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 			this.stageTemplateChanged();
 		}
 		if (changes.stageTemplate?.currentValue) {
-			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
-			if (!stageTemplateExists) {
-				this.stagesBuilderService
-					.getTemplateById(this.stageTemplate || '')
-					.subscribe((stageTemplateDoc: StageTemplate) => {
-						if (
-							this.stagesTemplate &&
-							(!stageTemplateDoc.deleted || (this.numberOfApplications && !this.isCopy))
-						) {
-							this.stagesTemplate = {
-								...this.stagesTemplate,
-								options: [
-									{
-										_id: stageTemplateDoc._id || '',
-										option: stageTemplateDoc.name || '',
-									},
-									...(this.stagesTemplate?.options || []),
-								],
-							};
-							this.loadStages(this.stageTemplate || '');
-						} else if (stageTemplateDoc.deleted && (!this.numberOfApplications || this.isCopy)) {
-							this.stageTemplateDeleted.emit();
-							this.stageList = [];
-							this.stageClone = [];
-							this.initializeStageListAndStagesDropdown(this.isCopy);
-						}
-					});
-			}
+			this.handleStageTemplateChange();
 		}
 		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
-			if (this.stageTemplateEnabled && this.stageTemplate) {
-				this.loadStages(this.stageTemplate || '', false);
-			} else {
-				this.initializeStageListAndStagesDropdown(this.isCopy);
-			}
+			this.handleStageCloneOrListChange();
 		}
 		if (changes.numberOfApplications && this.numberOfApplications && !this.isCopy) {
 			this.form.get(this.stagesDropdown.key)?.disable();
@@ -167,45 +140,24 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		});
 	}
 
+	filterDeletedStagesFromStageClone(): void {
+		const stageIds = new Set(this.stageList.map(({ _id }: Stage) => _id));
+		this.stageClone = this.stageClone.filter(({ _id }: Stage) => stageIds.has(_id));
+	}
+
 	initializeStageListAndStagesDropdown(isCopy: boolean): void {
+		// `this.isCopy` may differ from the `isCopy` parameter.
+		if (this.isCopy || !this.numberOfApplications) {
+			this.filterDeletedStagesFromStageClone();
+		}
 		if (!isCopy) {
-			const newStagesList: Stage[] = [];
-			// add all the stages in stageClone
-			this.stageClone.forEach(stage => {
-				newStagesList.push(stage);
-			});
-			// add the stages that are not already in stageClone
-			this.stageList.forEach(stage => {
-				if (!this.stageClone.find(stageCloneItem => stageCloneItem._id === stage._id)) {
-					newStagesList.push(stage);
-				}
-			});
-			// sort newStageList based on stage order
-			newStagesList.sort((stage1, stage2) => {
-				return stage1.order - stage2.order;
-			});
-			this.stageList = newStagesList;
+			this.stageList = this.updateStageList();
 		}
 		this.stagesDropdown = {
 			...this.stagesDropdown,
-			options: this.stageList.map(stage => {
-				let name = stage.name;
-				if (stage.translations && this.translateService.currentLang !== LANGUAGE.EN) {
-					name = stage.translations[this.translateService.currentLang.toUpperCase()].name;
-				}
-				return {
-					_id: stage._id,
-					option: name,
-					disabled: stage.fixed,
-				};
-			}),
+			options: this.getStagesDropdownOptions({ stageList: this.stageList }),
 		};
-		let selectedStages: Stage[] = [];
-		if (this.stageClone.length && !isCopy) {
-			selectedStages = this.stageClone;
-		} else {
-			selectedStages = this.stageList;
-		}
+		const selectedStages = !isCopy && !!this.stageClone.length ? this.stageClone : this.stageList;
 		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
 		}
@@ -271,6 +223,79 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 				this.initializeStageListAndStagesDropdown(false);
 			});
 	}
+
+	handleStageTemplateChange(): void {
+		if (!this.stagesTemplate) {
+			return;
+		}
+		const currentStageTemplate = this.stagesTemplate.options?.find(({ _id }) => _id === this.stageTemplate);
+		if (!currentStageTemplate) {
+			this.fetchStageTemplateById();
+		}
+	}
+
+	fetchStageTemplateById(): void {
+		this.stagesBuilderService.fetchStageTemplateById({
+			stageTemplate: this.stageTemplate,
+			stagesTemplate: this.stagesTemplate,
+			numberOfApplications: this.numberOfApplications,
+			isCopy: this.isCopy,
+			updateStageTemplate: ({ stageTemplateDoc }) => this.updateStageTemplate({ stageTemplateDoc }),
+			loadStages: (stageTemplate: string) => this.loadStages(stageTemplate),
+			handleDeletedStageTemplate: () => this.handleDeletedStageTemplate(),
+		});
+	}
+
+	handleDeletedStageTemplate(): void {
+		this.stageTemplateDeleted.emit();
+		this.stageList = [];
+		this.stageClone = [];
+		this.initializeStageListAndStagesDropdown(this.isCopy);
+	}
+
+	handleStageCloneOrListChange(): void {
+		if (this.stageTemplateEnabled && this.stageTemplate) {
+			this.loadStages(this.stageTemplate || '', false);
+		} else {
+			this.initializeStageListAndStagesDropdown(this.isCopy);
+		}
+	}
+
+	updateStageList(): Stage[] {
+		const cloneIds = new Set<string>(this.stageClone.map(stage => stage._id));
+		const mergedStages = [...this.stageClone];
+
+		mergedStages.push(...this.stageList.filter(stage => !cloneIds.has(stage._id)));
+
+		mergedStages.sort((a, b) => a.order - b.order);
+		return mergedStages;
+	}
+
+	updateStageTemplate({ stageTemplateDoc }: { stageTemplateDoc: StageTemplate }): void {
+		this.stagesTemplate = this.stagesBuilderService.updateStageTemplate({
+			stageTemplateDoc,
+			stagesTemplate: this.stagesTemplate,
+		});
+	}
+
+	getStagesDropdownOptions({ stageList }: { stageList: Stage[] }) {
+		return stageList.map(({ _id, name, translations, fixed }) => {
+			const currentLang = this.translateService.currentLang.toUpperCase();
+			if (translations && currentLang !== LANGUAGE.EN) {
+				name = translations[currentLang]?.name || name;
+			}
+			return {
+				_id,
+				option: name,
+				disabled: fixed,
+			};
+		});
+	}
+
+	get isEditDisabled(): boolean {
+		return (!!this.numberOfApplications && !this.isCopy) || !this.canEditOnPublish;
+	}
+
 	ngOnDestroy() {
 		this.hiringProgramSubscription?.unsubscribe();
 	}

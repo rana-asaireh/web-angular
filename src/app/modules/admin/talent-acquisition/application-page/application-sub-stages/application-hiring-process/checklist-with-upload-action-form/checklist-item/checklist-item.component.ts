@@ -334,7 +334,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	checkOfficersCanDoActions(officers: User[]): boolean {
-		return !!officers.find((officer: User) => (officer?._id || officer) === this.currentUserObject?._id);
+		return !!officers.some(({ _id }: User) =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -842,15 +844,21 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	hasHiringManagerInApprovers(): boolean {
+		return !!this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
+	}
+
 	isHiringManagerTurn(): boolean {
-		const currentUser = this.currentUserService.getUserData()?.user;
+		const isHiringManager = this.currentUserService.isHiringManager();
+		if (!isHiringManager || !this.hasHiringManagerInApprovers()) {
+			return false;
+		}
 		return (
-			this.currentUserService.isHiringManager() &&
-			this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER) &&
-			currentUser &&
-			!!this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
-				admins.some(({ _id }) => _id === currentUser._id),
-			)
+			this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+				admins.some(
+					({ _id }) => _id && this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+				),
+			) || false
 		);
 	}
 
