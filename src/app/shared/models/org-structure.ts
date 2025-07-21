@@ -90,6 +90,6 @@ export interface OrgStructureUnitModel extends PaginatedResponse {
 	docs: Unit[];
 }
 
-export interface canAssignRecruitersResponse {
+export interface CanAssignRecruitersResponse {
 	can_assign_recruiter: boolean;
 }

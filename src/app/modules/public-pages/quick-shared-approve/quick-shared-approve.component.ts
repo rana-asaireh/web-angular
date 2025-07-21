@@ -32,6 +32,7 @@ import {
 } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
 import { OrgStructureUnitsService } from '@modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
+import { CanAssignRecruitersResponse } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -439,8 +440,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	}
 
 	checkIfCanAssignRecruiter({ action }: { action: boolean }): void {
-		this.orgStructureUnitsService.checkIfcanAssignRecruiter({ jobPostId: this.jobPost?._id }).subscribe({
-			next: ({ can_assign_recruiter }) => {
+		this.orgStructureUnitsService.checkIfCanAssignRecruiter({ jobPostId: this.jobPost?._id }).subscribe({
+			next: ({ can_assign_recruiter }: CanAssignRecruitersResponse) => {
 				can_assign_recruiter
 					? this.openJobRequestionWithAssignRecruiterModal({ action })
 					: this.openJobRequestionDefaultModal({ action });
