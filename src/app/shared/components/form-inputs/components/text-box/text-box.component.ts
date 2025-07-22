@@ -69,13 +69,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			this.minErrorMsg = true;
 		}
 	}
-	updateInputValidationPattern(): void {
-		const pattern = this.input.validation?.pattern;
-		this.input.validation = {
-			...this.input.validation,
-			pattern: convertPatternStringToRegExp({ pattern }),
-		};
-	}
 
 	validateMax(): void {
 		if (
@@ -207,6 +200,13 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (pattern && !isPatternRegExp) {
 			this.updateInputValidationPattern();
 		}
+	}
+	updateInputValidationPattern(): void {
+		const pattern = this.input.validation?.pattern;
+		this.input.validation = {
+			...this.input.validation,
+			pattern: convertPatternStringToRegExp({ pattern }),
+		};
 	}
 
 	validationChanged(changes: any): void {
