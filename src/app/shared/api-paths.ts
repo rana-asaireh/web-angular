@@ -640,6 +640,7 @@ export const apiPaths = {
 			updateBasicDetails: `${environment.apiPath}/job-post/{job_post_id}/basic-details`,
 			assignRecruiter: `${environment.apiPath}/job-post/{job_post_id}/assign-recruiter`,
 			bulkAssignRecruiter: `${environment.apiPath}/job-post/bulk-assign-recruiter`,
+			canAssignRecruiters: `${environment.apiPath}/job-post/{id}/approver-can-assign-recruiter`,
 			getOrgStructuresRecruiters: `${environment.apiPath}/job-post/org-structures-recruiters`,
 			delete: `${environment.apiPath}/job-post/{job_post_id}`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,

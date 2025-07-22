@@ -93,3 +93,7 @@ export interface UnitModel extends Omit<Unit, 'level'> {
 export interface OrgStructureUnitModel extends PaginatedResponse {
 	docs: Unit[];
 }
+
+export interface CanAssignRecruitersResponse {
+	can_assign_recruiter: boolean;
+}
