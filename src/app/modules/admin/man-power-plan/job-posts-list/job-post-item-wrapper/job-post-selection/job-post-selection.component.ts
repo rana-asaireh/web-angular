@@ -116,10 +116,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				this.jobPostListService.currentApproverExistsIn(jobPost.basic_details.approvers),
 		);
 		if (!hasApprovers) {
-			this.actions = this.actions.filter(
-				({ key }) => key !== JOB_POST_ITEM_ACTIONS.REJECT_JOB && key !== JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
-			);
+			this.removeApproveAndRejectActions();
 		}
+	}
+	removeApproveAndRejectActions(): void {
+		this.actions = this.actions.filter(
+			({ key }) => key !== JOB_POST_ITEM_ACTIONS.REJECT_JOB && key !== JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
+		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
