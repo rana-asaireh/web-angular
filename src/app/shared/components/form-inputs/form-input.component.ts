@@ -5,7 +5,6 @@ import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
-import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -72,20 +71,10 @@ export class FormInputComponent implements OnDestroy, OnInit {
 			config: {},
 		};
 	}
-
 	ngOnInit(): void {
 		this.initializeLabelTranslationVariables();
-		if (this.input.validation?.pattern) {
-			this.updateInputValidationPattern();
-		}
 	}
-	updateInputValidationPattern(): void {
-		const pattern = this.input.validation?.pattern;
-		this.input.validation = {
-			...this.input.validation,
-			pattern: convertPatternStringToRegExp({ pattern }),
-		};
-	}
+
 	// to get input label specially radio input
 	getInputLabel(): string {
 		return this.input.controlType === CONTROLLER_TYPES.RADIO
