@@ -69,6 +69,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isCandidateStatusesNotFound = false;
 	canShowShareOfferWithCandidate = false;
+	showRejectionMessage = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -149,6 +150,13 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				currentStageClone,
 				activeOffer: sharedOffersItem,
 			});
+	}
+
+	shouldShowRejectionMessage(): void {
+		this.showRejectionMessage =
+			((!this.isSharedWithCandidate && this.isStatusRejected) ||
+				(this.isSharedWithCandidate && this.isCandidateStatusRejected)) &&
+			!this.isStatusAccepted;
 	}
 
 	getCurrentStageClone({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }) {
