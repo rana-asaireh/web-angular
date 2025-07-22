@@ -205,8 +205,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				.acceptApplicant(this.application._id, event.comment, { dates: event.dates, timezone: event.timezone })
 				.subscribe({
 					next: () => {
-						this.toastService.show('talent_acquisition.profile_accepted_successfully', {
-							classname: 'bg-success text-light',
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
 						});
 						this.refreshApplicant.emit({});
 						this.closeModal();
