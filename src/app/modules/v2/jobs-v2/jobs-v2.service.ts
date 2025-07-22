@@ -18,6 +18,7 @@ import { Observable } from 'rxjs';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -289,5 +290,37 @@ export class JobsV2Service {
 				)
 				.catch(() => subscribe.complete());
 		});
+	}
+
+	/**
+	 * Formats the job detail HTML (description or requirements) by ensuring proper text direction.
+	 *
+	 * CKEditor types in English by default, so it often does not add a "dir" attribute to elements.
+	 * When the system language changes to Arabic (or other RTL languages), we need to handle direction manually.
+	 *
+	 * CKEditor also does not set the "dir" attribute on <ul> and <ol> elements themselves.
+	 * Instead, it adds "dir" only to their child <li> elements.
+	 * This method extracts the direction from a <li> and applies it to its parent list element.
+	 *
+	 * For all other elements except <ul>, <ol>, and <li>, if they don't have a "dir" attribute,
+	 * we set it to "ltr" by default to maintain proper text direction.
+	 *
+	 * @param jobDetailHtmlContent - The HTML content to format.
+	 */
+	getFormattedJobDetail({ jobDetailHtmlContent }: { jobDetailHtmlContent: string }): string {
+		if (!jobDetailHtmlContent) {
+			return '';
+		}
+
+		const { RTL, LTR } = TEXT_DIRECTIONS;
+		const parser = new DOMParser();
+		const document = parser.parseFromString(jobDetailHtmlContent, MIME_TYPES.html as DOMParserSupportedType);
+		document.querySelectorAll('*:not([dir]):not(ul):not(ol):not(li)').forEach(el => {
+			el.setAttribute('dir', LTR);
+		});
+		document.querySelectorAll('ol, ul').forEach(list => {
+			list.setAttribute('dir', list.firstElementChild?.hasAttribute('dir') ? RTL : LTR);
+		});
+		return document?.body?.innerHTML ?? '';
 	}
 }
