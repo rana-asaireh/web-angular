@@ -1,18 +1,17 @@
-import { Component, EventEmitter, Input, Output, OnDestroy, OnInit, OnChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy, OnInit } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
-import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 
 @Component({
 	selector: 'hyr-form-input',
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnDestroy, OnInit, OnChanges {
+export class FormInputComponent implements OnDestroy, OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -71,26 +70,10 @@ export class FormInputComponent implements OnDestroy, OnInit, OnChanges {
 			config: {},
 		};
 	}
-
-	ngOnChanges(): void {
-		if (this.input.validation?.pattern) {
-			this.updateInputValidationPattern();
-		}
-	}
-
 	ngOnInit(): void {
 		this.initializeLabelTranslationVariables();
-		if (this.input.validation?.pattern) {
-			this.updateInputValidationPattern();
-		}
 	}
-	updateInputValidationPattern(): void {
-		const pattern = this.input.validation?.pattern;
-		this.input.validation = {
-			...this.input.validation,
-			pattern: convertPatternStringToRegExp({ pattern }),
-		};
-	}
+
 	// to get input label specially radio input
 	getInputLabel(): string {
 		return this.input.controlType === CONTROLLER_TYPES.RADIO

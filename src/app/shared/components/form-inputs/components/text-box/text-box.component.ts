@@ -20,6 +20,7 @@ import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
+import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -67,6 +68,13 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			this.form.controls[this.input.key].setErrors({ minError: true });
 			this.minErrorMsg = true;
 		}
+	}
+	updateInputValidationPattern(): void {
+		const pattern = this.input.validation?.pattern;
+		this.input.validation = {
+			...this.input.validation,
+			pattern: convertPatternStringToRegExp({ pattern }),
+		};
 	}
 
 	validateMax(): void {
@@ -165,6 +173,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
 		}
+		if (this.input.validation?.pattern) {
+			this.updateInputValidationPattern();
+		}
 	}
 
 	ngAfterViewInit(): void {
@@ -189,6 +200,11 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 		if (this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
+		}
+		const pattern = this.input.validation?.pattern;
+		const isPatternRegExp = pattern instanceof RegExp;
+		if (pattern && !isPatternRegExp) {
+			this.updateInputValidationPattern();
 		}
 	}
 
