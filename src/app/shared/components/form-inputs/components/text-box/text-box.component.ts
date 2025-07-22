@@ -173,9 +173,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
 		}
-		if (this.input.validation?.pattern) {
-			this.updateInputValidationPattern();
-		}
+		this.validatePattern();
 	}
 
 	ngAfterViewInit(): void {
@@ -201,6 +199,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
+		this.validatePattern();
+	}
+	private validatePattern(): void {
 		const pattern = this.input.validation?.pattern;
 		const isPatternRegExp = pattern instanceof RegExp;
 		if (pattern && !isPatternRegExp) {
