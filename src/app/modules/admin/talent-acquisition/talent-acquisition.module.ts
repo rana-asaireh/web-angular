@@ -103,6 +103,7 @@ import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/i
 import { WeightedActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.component';
 import { ReferenceCheckFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/reference-check-form/reference-check-form.component';
 import { AdditionalInputsItemFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/additional-inputs-item-form/additional-inputs-item-form.component';
+import { EditInchargeModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/edit-incharge-modal/edit-incharge-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -196,6 +197,7 @@ const declarations = [
 		WeightedActionFormComponent,
 		ReferenceCheckFormComponent,
 		AdditionalInputsItemFormComponent,
+		EditInchargeModalComponent,
 	],
 	imports: [
 		CommonModule,

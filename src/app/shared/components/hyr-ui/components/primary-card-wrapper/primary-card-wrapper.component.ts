@@ -1,4 +1,4 @@
-import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
+import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
 
 @Component({
 	selector: 'hyr-primary-card-wrapper',
@@ -19,4 +19,7 @@ export class PrimaryCardWrapperComponent {
 	@Input() withShadow = true;
 	@Input() withOuterBorder = false;
 	@Input() isRounded = true;
+	@Input() scrollable = false;
+	@Input() hasNextPage = false;
+	@Output() scrolledToEnd = new EventEmitter();
 }

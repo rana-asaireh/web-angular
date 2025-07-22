@@ -1,14 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { apiPaths } from '@shared/api-paths';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { ProcessLog } from '@shared/models/process-logs.model';
-import { downloadFile } from '@shared/utilities/download-file';
 import { OffersListHistoryComponent } from '../../../application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ApplicationDetailService } from '../../../../application-detail.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-offer-process-log',
@@ -29,6 +28,7 @@ export class OfferProcessLogComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 		private applicationDetailService: ApplicationDetailService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,7 +45,7 @@ export class OfferProcessLogComponent implements OnInit {
 	}
 
 	previewFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey));
+		this.filesService.downloadFile({ fileKey });
 	}
 
 	showOffersHistoryModal(): void {

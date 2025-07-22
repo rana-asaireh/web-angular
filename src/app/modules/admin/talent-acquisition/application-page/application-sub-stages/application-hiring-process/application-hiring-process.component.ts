@@ -84,6 +84,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() checklistValuesChanged: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	selectedInterviewersObject: (Interviewer | InterviewerSuggestedDatesItem)[] = [];
 	nextStage: Stage | null = null;
@@ -864,8 +865,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.interviewForm.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		const formValue = this.interviewForm.value;
+		const { someOriginalTimesInvalid } = this.interviewService.prepareFilteredInterviewTimes({
+			formValue,
+			selectedDates: this.selectedDates,
+		});
+		if (this.interviewForm.valid && someOriginalTimesInvalid) {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('interview.minimum_time_should_be_one_hour_or_more'),
+				isWarning: true,
+			});
+		}
 		if (
 			this.interviewForm.valid &&
+			!someOriginalTimesInvalid &&
 			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
 		) {
 			this.inviteBtnDisabled = true;

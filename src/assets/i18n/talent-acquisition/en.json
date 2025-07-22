@@ -1,6 +1,11 @@
 {
     "talent_acquisition": {
+        "download_process_logs": "Download Process Logs",
         "approver":"Approver {{index}}",
+        "incharge":"Incharge {{index}}",
+        "incharge_officers":"Officers {{index}}",
+        "define_incharges" : "Define Incharges",
+        "incharge_defined_successfully" : "Incharge users defined successfully ",
         "education_information" : "Education Information",
         "submission_date" : "Submission Date",
         "schedule_interview" : "Schedule Interview",

@@ -133,6 +133,7 @@ export interface WebsiteSettings {
 	login_and_signup_section_visibility: boolean;
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
+	internal_candidates_as_admin_users: boolean;
 	custom_email_enabled: boolean;
 	hide_jobs_filter_from_candidate_side: boolean;
 	hide_jobs_from_candidate_side: boolean;
@@ -174,6 +175,7 @@ export interface WebsiteSettings {
 	google_api_key: string;
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
+	linkedin_job_posting_settings: ActiveService;
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
@@ -191,6 +193,7 @@ export interface WebsiteSettings {
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
 	enable_cv_confirmation_on_apply: boolean;
+	enable_banned_candidate_screen: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
@@ -210,6 +213,7 @@ export interface WebsiteSettingsDefaultValues {
 	interview_time_zone?: DropdownListItem;
 	job_post_minimum_education?: DropdownListItem;
 	job_post_job_type?: DropdownListItem;
+	job_seeker_preferred_currency: Currency;
 }
 
 export interface LogoTheme {
