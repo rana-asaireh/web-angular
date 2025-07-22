@@ -166,7 +166,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
 		}
-		this.validatePattern();
 	}
 
 	ngAfterViewInit(): void {
