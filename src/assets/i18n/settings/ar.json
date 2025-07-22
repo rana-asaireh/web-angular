@@ -1473,6 +1473,7 @@
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
             "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "candidate_dashboard_emails": "رسائل لوحة تحكم المرشحين",
             "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
             "email_timing": "توقيت البريد الإلكتروني",
             "date_time": "التاريخ والوقت",
