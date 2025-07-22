@@ -23,7 +23,7 @@ export interface Comment {
 	suggested_dates: string[];
 	is_automated_reason?: boolean;
 	interviewer_suggested_dates?: InterviewerSuggestedDate[];
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface TeamFeed {

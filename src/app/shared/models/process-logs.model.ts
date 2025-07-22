@@ -22,7 +22,7 @@ export interface By {
 	last_name: string;
 	full_name: string;
 	at: Date;
-	on_behalf: Admin;
+	delegatee: Admin;
 }
 
 export interface StageObj {

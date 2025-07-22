@@ -7,7 +7,7 @@ export interface Evaluation {
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
 	by: User;
-	on_behalf: Admin;
+	delegatee: Admin;
 	submitted: boolean;
 	created_at: Date;
 	updated_at: Date;

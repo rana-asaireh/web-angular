@@ -4,7 +4,7 @@
 	<span *ngIf="isAdmin" class="font-weight-bold mb-1 fs-17"
 		><hyr-user-full-name
 			[user]="interview.details.response?.by"
-			[delegatee]="interview.details.response.on_behalf"
+			[delegatee]="interview.details.response.delegatee"
 		></hyr-user-full-name>
 	</span>
 	<div class="mt-1">

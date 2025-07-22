@@ -2,7 +2,7 @@
 	{{ (actor.name || (actor | fullName)) + (delegatee ? ('others.comma_v4' | translate) : '') }}
 </span>
 <span class="d-contents ml-1" *ngIf="delegatee">
-	{{ 'others.on_behalf' | translate }}
+	{{ 'others.delegatee' | translate }}
 	<span class="text-capitalize">
 		{{ user.name || (user | fullName) }}
 	</span>

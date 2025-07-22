@@ -9,7 +9,7 @@
 							<span class="font-weight-bold text-capitalize">
 								<hyr-user-full-name
 									[user]="log.created_by"
-									[delegatee]="log.created_by.on_behalf"
+									[delegatee]="log.created_by.delegatee"
 								></hyr-user-full-name>
 							</span>
 							<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
@@ -44,7 +44,7 @@
 									<span class="text-capitalize font-weight-bold mb-1" *ngIf="comment?.by">
 										<hyr-user-full-name
 											[user]="comment.by"
-											[delegatee]="comment.on_behalf"
+											[delegatee]="comment.delegatee"
 										></hyr-user-full-name>
 									</span>
 									<hyr-date class="fs-12 text-color mb-2" [date]="comment.at"></hyr-date>
