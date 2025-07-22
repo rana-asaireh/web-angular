@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy, OnInit, OnChanges } from '@angular/core';
 import { InputBase } from './input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
@@ -12,7 +12,7 @@ import { convertPatternStringToRegExp } from '@shared/utilities/regular-expressi
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnDestroy, OnInit {
+export class FormInputComponent implements OnDestroy, OnInit, OnChanges {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -70,6 +70,12 @@ export class FormInputComponent implements OnDestroy, OnInit {
 			options: [],
 			config: {},
 		};
+	}
+
+	ngOnChanges(): void {
+		if (this.input.validation?.pattern) {
+			this.updateInputValidationPattern();
+		}
 	}
 
 	ngOnInit(): void {
