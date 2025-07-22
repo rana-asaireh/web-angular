@@ -264,6 +264,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							config: {
 								isDisabled: this.disabled,
 								isSearchable: true,
+								appendToRelativeWrapper: this.inputData?.config?.appendToRelativeWrapper,
 							},
 							validation: {
 								required: this.inputData?.validations?.exists,

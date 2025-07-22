@@ -112,6 +112,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		},
 		config: {
 			withDeleted: true,
+			appendToRelativeWrapper: true,
 		},
 	};
 	time: DynamicInput = {
@@ -253,6 +254,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				hideTopLabel: false,
 				markForCheck: true,
 				enum: true,
+				appendToRelativeWrapper: true,
 			},
 			validations: {
 				...inputDefinition?.validations,
@@ -396,7 +398,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		this.checklistItemInputDefinition = {
 			...input_definition,
-			config: { ...input_definition.config, markForCheck: true },
+			config: { ...input_definition.config, markForCheck: true, appendToRelativeWrapper: true },
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			answer: undefined,
 		};
@@ -1336,6 +1338,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.item.input_definition) {
 			this.checklistItemInputDefinition = { ...this.item.input_definition };
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			this.checklistItemInputDefinition.config = {
+				...(this.checklistItemInputDefinition.config || {}),
+				appendToRelativeWrapper: true,
+			};
 		}
 		this.checkIfChecklistRequired();
 		this.ref.detectChanges();
@@ -1375,6 +1381,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				config: {
 					multiple: true,
+					appendToRelativeWrapper: true,
 				},
 				validations: {
 					exists: true,
