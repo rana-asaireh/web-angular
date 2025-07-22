@@ -1,4 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()" (closeButtonClicked)="closeModal.emit()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="onSubmit()"
+	(closeButtonClicked)="closeModal.emit()"
+	[isLoading]="loading"
+>
 	<ng-template #itemTemplate>
 		<div class="break-word">
 			{{ modalBody }}
