@@ -93,6 +93,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.generatereasonMessage();
 		this.findMoveToOfferStageTime();
 		this.checkIfCanShowShareWithCandidate({ sharedOffersItem: this.sharedOffersItem });
+		this.shouldShowRejectionMessage();
 	}
 
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {
