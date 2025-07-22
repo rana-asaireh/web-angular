@@ -1,7 +1,11 @@
 {
     "technical_settings": {
+        "preferred_currency":"Preferred Currency",
         "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
+        "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
         "enable_internal_data_hub" :"Enable Internal Data Hub",
+        "enable_banned_candidate_screen": "Enable Banned Candidates screen",
+        "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
@@ -66,6 +70,8 @@
         "show_nomination": "Show the nominee section in job post",
         "show_full_job_details": "Hiring manager - show full Job Details View",
         "password_life_time": "Password Life Time",
+        "enable_logo_redirect": "Logo Redirect URL",
+        "redirect_url": "Redirect Url",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions": "Limited Sessions",
         "session_excepted_users": "Session excepted users",
@@ -151,7 +157,6 @@
         "marital_status": "marital_status",
         "microsoft_teams": {
             "title_v1": "Microsoft Teams",
-            "enabled": "Enabled",
             "api_link_v1": "MSTeams API Link",
             "client_id": "MSTeams Client Id",
             "authority": "MSTeams Authority Link"
@@ -206,6 +211,7 @@
         "google_meet": "Google Meet",
         "zoom": "Zoom",
         "webex_v1": "Cisco Webex",
+        "linkedin": "LinkedIn",
         "other": "Other",
         "evaluation_form_settings": "Evaluation Form Settings",
         "evaluation_form_score": "Evaluation Form Score",
@@ -219,12 +225,12 @@
         "zoom_api_link_v1": "Zoom Api Link",
         "zoom_client_id": "Zoom Client Id",
         "zoom_secret_id": "Zoom Secret Id",
-        "zoom_enabled": "Enabled",
         "webex_api_link": "Webex Api Link",
         "webex_client_id": "Webex Client Id",
         "webex_secret_id": "Webex Client Secret Id",
         "webex_scope": "Webex Scope",
-        "webex_enabled": "Enabled",
+        "linkedin_company_id": "LinkedIn Company Id",
+        "enabled": "Enabled",
         "google_meet_client_id": "Google Meet Client Id",
         "google_meet_secret_id": "Google Meet Secret Id",
         "google_meet_enabled": "Enabled",
@@ -246,7 +252,6 @@
         "career_fair_enabled": "Career Fair Enabled",
         "microsoft": {
             "title": "Microsoft Integration",
-            "enabled": "Enabled",
             "api_link_v1": "API Link",
             "scope": "Scope",
             "client_id": "Client id",
@@ -263,7 +268,6 @@
         "renew_system_remaining_days": "Renew System Remaining Days",
         "inviews": {
             "title": "Inviews Integration",
-            "enabled": "Enabled",
             "api_link_v1": "API Link",
             "secret_key": "Secret Key"
         },

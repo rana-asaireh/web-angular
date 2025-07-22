@@ -215,9 +215,9 @@ export class ItemsList {
 		if (key?.indexOf('.') === -1) {
 			return option[key];
 		} else {
-			const keys: string[] = key.split('.');
+			const keys: string[] = key?.split('.');
 			let value = option;
-			for (let i = 0, len = keys.length; i < len; ++i) {
+			for (let i = 0, len = keys?.length; i < len; ++i) {
 				if (value == null) {
 					return null;
 				}

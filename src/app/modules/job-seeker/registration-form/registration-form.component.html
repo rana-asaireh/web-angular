@@ -1,6 +1,6 @@
 <ng-container *ngIf="!isLoading">
 	<div
-		*ngIf="isAutomaticParsingCvEnabled && !isFillManuallyTypeSelected && completeStep === 0 && !isProfileAiParsed"
+		*ngIf="shouldShowFillTypeSelection"
 		class="d-flex justify-content-center align-items-center flex-wrap h-100 row-gap-3 no-gutters"
 		[ngClass]="{ 'justify-content-xl-between': !isPopulatingCv }"
 	>
@@ -16,14 +16,7 @@
 		>
 		</hyr-fill-form-type-selection>
 	</div>
-	<div
-		class="d-flex flex-column w-100 pb-3"
-		*ngIf="
-			isAutomaticParsingCvEnabled
-				? isFillManuallyTypeSelected || completeStep > 0 || isProfileAiParsed
-				: stepsCount
-		"
-	>
+	<div class="d-flex flex-column w-100 pb-3" *ngIf="shouldShowRegistrationFormContent">
 		<div class="d-flex justify-content-start px-3 px-md-0 my-4">
 			<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>
 		</div>
@@ -41,6 +34,7 @@
 						[registrationSection]="section"
 						[formSections]="formSections"
 						[sectionIndex]="sectionIndex"
+						[isDraftRegistration]="isDraftRegistration"
 						[registrationFormStep]="registrationFormStep"
 						[profileData]="profileData"
 						[sectionsFormArray]="sectionsFormArray"
@@ -54,21 +48,26 @@
 					<div class="move-btn mr-2">
 						<hyr-button
 							size="btn-lg"
+							(clicked)="submit({ isDraft: true })"
+							label="job_seeker.save_as_draft"
+							[disabled]="isSubmitDisabled"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div class="move-btn mr-2" *ngIf="shouldShowBackButton">
+						<hyr-button
+							size="btn-lg"
 							type="btn-outline-primary"
 							(clicked)="back()"
 							label="others.back"
 							[disabled]="isSubmitDisabled"
-							*ngIf="
-								activeStepNumber ||
-								(isAutomaticParsingCvEnabled && completeStep === 0 && !isProfileAiParsed)
-							"
 							[block]="true"
 						></hyr-button>
 					</div>
 					<div class="move-btn">
 						<hyr-button
 							size="btn-lg"
-							(clicked)="submit()"
+							(clicked)="submit({})"
 							[disabled]="isSubmitDisabled"
 							[label]="stepsCount === activeStepNumber + 1 ? 'others.finish' : 'others.next'"
 							[block]="true"

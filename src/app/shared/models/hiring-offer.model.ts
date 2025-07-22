@@ -25,6 +25,7 @@ export interface Approver {
 	shared_at: Date;
 	order: number;
 	initial_pad_signature?: string;
+	auto_approve: boolean;
 	action_by: string;
 	action_at: Date;
 	on_behalf?: Admin;

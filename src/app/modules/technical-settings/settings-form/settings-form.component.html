@@ -28,6 +28,13 @@
 								(dropDownSearch)="dropdownSearched($event, jobSeekerSector)"
 							></hyr-form-input>
 						</div>
+						<div class="my-3">
+							<hyr-form-input
+								[input]="jobSeekerPreferredCurrency"
+								[form]="formGroup"
+								(dropDownSearch)="dropdownSearched($event, jobSeekerPreferredCurrency)"
+							></hyr-form-input>
+						</div>
 					</div>
 					<div class="col-md-6 bg-body p-3 border-bottom border-top border-right">
 						<span class="font-weight-bold fs-15">{{ 'technical_settings.job_post' | translate }}</span>
@@ -105,16 +112,20 @@
 					</div>
 				</div>
 				<div>
-					<hyr-dynamic-input-painter
-						[inputData]="internalDatabase"
-						[formGroup]="formGroup"
-						class="w-100 d-flex mb-3"
-					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						[inputData]="internalDataHubInput"
-						[formGroup]="formGroup"
-						class="w-100 d-flex mb-3"
-					></hyr-dynamic-input-painter>
+					<div class="d-flex flex-column gap-1 mt-1 mb-3">
+						<hyr-dynamic-input-painter
+							[inputData]="internalDatabase"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="internalDataHubInput"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="bannedCandidateScreen"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
 							[inputData]="companyDomain"
@@ -512,6 +523,11 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="enableCvConfirmationOnApply"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
 						class="d-flex w-100"
 						[inputData]="aiPoweredCvDownload"
 						[formGroup]="formGroup"
@@ -519,7 +535,11 @@
 					<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter [inputData]="enableToggleUser" [formGroup]="formGroup">
+					<hyr-dynamic-input-painter
+						[inputData]="enableToggleUser"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="jobseekerViewUpdated({ value: $event?.event?.control?.value })"
+					>
 					</hyr-dynamic-input-painter>
 
 					<hyr-dynamic-input-painter
@@ -528,6 +548,11 @@
 						*ngIf="this.formGroup.value?.jobseeker_view_enabled"
 					>
 					</hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="EnableInternalCandidatesAsAdminUsers"
+						[formGroup]="formGroup"
+						class="w-100 d-flex mb-3"
+					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
@@ -574,7 +599,7 @@
 					></hyr-ms-teams-settings>
 
 					<div class="my-3">
-						<hr class="w-100" />
+						<hr />
 						<hyr-zoom-settings
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
@@ -587,27 +612,34 @@
 						></hyr-google-settings>
 					</div>
 					<div class="my-3">
-						<hr class="w-100" />
+						<hr />
 						<hyr-microsoft-settings
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
 						></hyr-microsoft-settings>
 					</div>
 					<div class="my-3">
-						<hr class="w-100" />
+						<hr />
 						<hyr-inviews-settings
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
 						></hyr-inviews-settings>
 					</div>
 					<div class="my-3">
-						<hr class="w-100" />
+						<hr />
 						<hyr-webex-settings
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
 						></hyr-webex-settings>
 					</div>
-					<hr class="w-100" />
+					<div class="my-3">
+						<hr />
+						<hyr-linkedin-settings
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-linkedin-settings>
+					</div>
+					<hr />
 					<h6>
 						{{ 'technical_settings.currency_exchange_settings' | translate }}
 					</h6>
@@ -736,6 +768,18 @@
 							[formGroup]="formGroup"
 							[inputData]="enablePasswordLifeTime"
 							(checkboxUpdated)="enablePasswordLifeTimeInputs($event.event.control.value)"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableLogoRedirect"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3" *ngIf="formGroup?.get('enable_logo_redirect')?.value">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="logoRedirectUrl"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="my-3" *ngIf="isPasswordLifeTimeEnabled">

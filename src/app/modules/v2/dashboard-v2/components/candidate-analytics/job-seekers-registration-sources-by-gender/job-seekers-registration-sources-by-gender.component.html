@@ -1,0 +1,32 @@
+<hyr-primary-card-wrapper [withH100]="true">
+	<ng-template #headerTemplate>
+		<div class="d-flex align-items-center justify-content-between w-100 gap-1">
+			<span class="font-weight-bolder heading-color">
+				{{ 'dashboard.job_seekers_registration_sources' | translate }}
+			</span>
+			<hyr-dashboard-export
+				size="btn-md"
+				label="dashboard.export"
+				[path]="apiPaths.dashboard.candidateAnalytics.exportJobSeekerRegistrationsGender"
+			></hyr-dashboard-export>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div>
+			<hyr-gender-cards
+				[genderData]="genderDataResponse"
+				[total]="totalGenderCounts"
+				[gendersProperties]="genderProperties"
+			>
+			</hyr-gender-cards>
+			<div class="d-flex flex-column row-gap-2 mt-4">
+				<hyr-gradient-bar
+					*ngIf="jobApplicationGenderGradientBar && jobseekerGenderGradientBar"
+					[gradientBarData]="[jobseekerGenderGradientBar, jobApplicationGenderGradientBar]"
+					[titles]="['dashboard.job_seekers', 'dashboard.applications']"
+					[background]="['bg-purple-100', 'bg-danger-100']"
+				></hyr-gradient-bar>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

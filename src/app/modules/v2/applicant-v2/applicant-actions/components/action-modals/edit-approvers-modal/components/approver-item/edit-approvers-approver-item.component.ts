@@ -47,7 +47,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 		if (this.approverIndex) {
 			return;
 		}
-		this.officerOptions = this.officerOptions.filter(({ _id }) => !this.inchargeOfficers.includes(_id));
+		this.officerOptions = this.officerOptions.filter(({ _id }) => !this.inchargeOfficers?.includes(_id));
 	}
 
 	onApproverChanged({ value }: { value: string[] }): void {
@@ -99,6 +99,8 @@ export class EditApproversApproverItemComponent implements OnInit {
 				labelTranslationVariables: {
 					index: this.approverIndex + 1,
 				},
+				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 			options: this.approversList,
 		};
@@ -116,6 +118,8 @@ export class EditApproversApproverItemComponent implements OnInit {
 			config: {
 				multiple: true,
 				removeControllerOnDestroy: true,
+				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 			options: this.officerOptions,
 		};

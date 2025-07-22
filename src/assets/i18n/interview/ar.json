@@ -1,10 +1,13 @@
 {
     "interview": {
+        "are_you_sure_you_want_to_remove":"هل أنت متأكد أنك تريد إزالة هذا المقابل من قائمتك؟",
+        "group" : "مجموعة",
         "select_evaluation_form": "اختر اختبار التقييم",
         "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",
         "no_interviewers_selected": "لا يوجد مقابلين مختارين",
         "there_is_a_problem_with_zoom_code":"هناك مشكلة في كوود الزووم",
         "there_is_a_problem_with_webex":"هناك مشكلة في ويبكس",
+        "minimum_time_should_be_one_hour_or_more": "يجب أن يكون الحد الأدنى للوقت ساعة واحده أو أكثر",
         "timezone": {
             "Asia/Jerusalem" : "آسيا/ القدس",
             "Asia/Dubai" : "آسيا/ دبي",

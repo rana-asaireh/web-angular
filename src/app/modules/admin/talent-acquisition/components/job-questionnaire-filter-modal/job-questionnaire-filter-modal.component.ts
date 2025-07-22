@@ -69,22 +69,26 @@ export class JobQuestionnaireFilterModalComponent implements OnChanges {
 		);
 	}
 
-	submitQuestionnaireFilter(isReset = false): void {
+	resetAll(): void {
+		this.formGroup.reset();
+		this.formSubmitted.emit([]);
+		this.closeModal.emit();
+	}
+
+	submitQuestionnaireFilter(): void {
 		const questionnaires: JobQuestionsFilterResult[] = [];
 		const formValue = this.formGroup.value;
 		this.questionnaires?.forEach(({ questions, _id, name }, index) => {
 			questionnaires.push({ id: _id, name, filters: [] });
-			if (!isReset) {
-				questions.forEach(({ label }) => {
-					let value = formValue?.[label];
-					if (value && !Array.isArray(value)) {
-						value = [value];
-					}
-					if (Array.isArray(value) && value.length) {
-						questionnaires[index].filters.push({ label, answer: value });
-					}
-				});
-			}
+			questions.forEach(({ label }) => {
+				let value = formValue?.[label];
+				if (value && !Array.isArray(value)) {
+					value = [value];
+				}
+				if (Array.isArray(value) && value.length) {
+					questionnaires?.[index]?.filters.push({ label, answer: value });
+				}
+			});
 		});
 		if (questionnaires) {
 			this.formSubmitted.emit(questionnaires);

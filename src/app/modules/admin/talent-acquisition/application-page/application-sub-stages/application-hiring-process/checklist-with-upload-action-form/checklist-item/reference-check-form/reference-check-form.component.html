@@ -1,10 +1,16 @@
-<h6 class="font-weight-bold mb-3">{{ 'talent_acquisition.reference_check' | translate }}</h6>
+<h6 class="font-weight-bold mb-2">{{ 'talent_acquisition.reference_check' | translate }}</h6>
+<h6 class="text-color fs-12 font-italic">
+	{{ 'settings.form_builder.minimum_number_of_references' | translate }}: {{ minimumNumberOfReferences }}
+</h6>
 <div class="d-flex flex-wrap mx-n2 row-gap-2">
 	<ng-container *ngFor="let referrerForm of referrerFormArray.controls; let last = last; let index = index">
 		<hyr-button
 			type="btn-outline-danger"
 			icon="ri-delete-bin-fill"
-			*ngIf="editableMode && enabledChecklistItem && referrerFormArray.controls.length > 1"
+			*ngIf="this.editableMode &&
+			this.enabledChecklistItem &&
+			!this.lastAction?.reference_check?.[0]?.reference_name?.length &&
+			this.referrerFormArray?.value?.length > this.minimumNumberOfReferences"
 			(clicked)="removeReferrer({index})"
 			class="d-flex justify-content-end col-12"
 		></hyr-button>

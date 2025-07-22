@@ -12,7 +12,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -42,7 +42,7 @@ import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-setting
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
-import convertNumberToWords from '@shared/utilities/convertNumberToWords';
+import convertNumberToWords, { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -54,6 +54,8 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { OfferDetailsFormService } from './offer-details-form.service';
+import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
+import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -75,6 +77,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		public salaryRangeService: SalaryRangeService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private offerDetailsFormService: OfferDetailsFormService,
+		private checklistItemService: ChecklistItemService,
+		private documentHelperVariablesService: DocumentHelperVariablesService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -196,9 +200,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	currentOfferLetter!: any;
 	currentRoutingDoc?: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
-	tableStyle =
-		'<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } .main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } *{ font-family: inherit,"Saudi-Riyal"} </style>';
-	cellBorder = 'style="border: 1px solid #DCDBD4;"';
+	tableStyle = '';
+	cellBorder = '';
 	generatedCurrency?: string;
 	generatedCurrencyInWords?: Translation;
 	offerBenefitsModal!: NgbModalRef;
@@ -240,8 +243,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	activeOfferTypeTab = 'offer_letter';
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	checklistVariables: { name: string; value: string }[] = [];
 
 	ngOnInit(): void {
+		this.tableStyle = this.documentHelperVariablesService.getDefaultTableStyle;
+		this.cellBorder = this.documentHelperVariablesService.getCellBorder;
 		this.initializeForm();
 		this.getOfferLetters();
 		this.getOfferInformation();
@@ -298,6 +304,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					});
 			}
 		}
+
+		this.getChecklistItemsVariables();
 	}
 
 	getHiringManagers(): string {
@@ -888,14 +896,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return '';
 		}
 
-		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
-
 		if (!isNumberToWords) {
+			const formattedValue = formatNumberForCurrentLanguage({
+				value,
+				numberOfDecimalDigits: this.numberOfDecimalDigits,
+				targetLanguage: LANGUAGE.EN,
+			});
 			if (language === LANGUAGE.AR) {
 				const currencyName = defaultCurrency
 					? this.defaultCurrency?.translations?.AR?.name
 					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${fixedValue}`;
+				return `${currencyName} ${formattedValue}`;
 			}
 
 			const currencySource = defaultCurrency
@@ -910,10 +921,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				? `<span style="font-family: 'Saudi-Riyal'">${decodedCurrency}</span>`
 				: decodedCurrency;
 
-			return `${currencyLabel} ${fixedValue}`;
+			return `${currencyLabel} ${formattedValue}`;
 		}
+
+		const fixedValue = +parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 		//  converted fixedValue to number using + , because we need the decimal value
-		fixedValue = +fixedValue;
 		if (language === LANGUAGE.EN) {
 			return (
 				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
@@ -1026,6 +1038,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			});
 			this.getSalaryScaleUnits(data.job_post.extra_details.salary_scale_units);
 		});
+	}
+
+	getChecklistItemsVariables(): void {
+		this.checklistItemService
+			.getChecklistItemVariables({ jobApplicationId: this.applicationId })
+			.subscribe((variables: { name: string; value: string }[]) => {
+				this.checklistVariables = variables;
+			});
 	}
 
 	getWebsiteSettings(): void {
@@ -1195,6 +1215,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			_father_name_ar_text_input: fatherNameAr = '',
 			_grand_father_name_ar_text_input: grandFatherNameAr = '',
 		} = fullNameArFields;
+		const selectedSalaryScaleUnits = this.selectedSalaryScaleUnits();
 
 		const variablesToReplace = [
 			{
@@ -1480,25 +1501,29 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Org_Structure_Units}',
-				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
+					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
+				}),
 			},
 			{
 				name: '${Org_Structure_Units_Ltr}',
-				value: this.generateOrgStructureUnits(
-					this.application.job_post.basic_details.org_structure_units,
-					'ltr',
-				),
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
+					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
+					className: 'ltr',
+				}),
 			},
 			{
 				name: '${Org_Structure_Units_Rtl}',
-				value: this.generateOrgStructureUnits(
-					this.application.job_post.basic_details.org_structure_units,
-					'rtl',
-				),
+				value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
+					orgStructureUnits: this.application.job_post.basic_details.org_structure_units,
+					className: 'rtl',
+				}),
 			},
 			{
 				name: '${Salary_Scale_Units}',
-				value: this.generateSalaryScaleUnits(),
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
+					selectedSalaryScaleUnits,
+				}),
 			},
 			{
 				name: '${Salary_position}',
@@ -1508,11 +1533,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Salary_Scale_Units_Ltr}',
-				value: this.generateSalaryScaleUnits('ltr'),
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
+					selectedSalaryScaleUnits,
+					className: 'ltr',
+				}),
 			},
 			{
 				name: '${Salary_Scale_Units_Rtl}',
-				value: this.generateSalaryScaleUnits('rtl'),
+				value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
+					selectedSalaryScaleUnits,
+					className: 'rtl',
+				}),
 			},
 			{
 				name: '${Candidate_Highest_Education_Degree}',
@@ -1540,7 +1571,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Base_Salary}',
-				value: this.formGroup?.get('salaryToBeOffer')?.value,
+				value: this.formatBenefitNumber(this.formGroup?.get('salaryToBeOffer')?.value, false),
 			},
 			{
 				name: '${Applicant_Name_Ar}',
@@ -1553,8 +1584,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${interviewers_list}',
 				value:
-					this.application?.interview?.interviewers?.map(obj => obj?.interviewer?.full_name).join(' , ') ||
-					'',
+					this.talentAcquisitionService
+						.getInterviewersNames({ interviewers: this.application.interview?.interviewers || [] })
+						.join(this.translateService.instant('others.comma_v4')) || '',
 			},
 			{
 				name: '${First_Name_Ar}',
@@ -1586,16 +1618,43 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					roleDescription: this.jobPost?.extra_details?.job_description,
 				}),
 			},
+			...this.checklistVariables,
 		];
 
+		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
+		const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
+			orgStructureUnits,
+			salaryScaleUnits: selectedSalaryScaleUnits,
+		});
+		offer = this.documentHelperVariablesService.replaceHelperVariables({
+			helperVariablesToReplace,
+			content: offer,
+		});
 		if (offer) {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
+			if (this.websiteSettings.enable_salary_percentage_calculation) {
+				offer = this.calculatePercentageSalary({ offer });
+			}
 			return offer;
 		}
 		return '';
+	}
+
+	selectedSalaryScaleUnits(): Option[] | [] {
+		const selectedSalaryScaleUnits: Option[] = [];
+		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
+			this.salaryScaleLevelsSchemas.forEach(input => {
+				input?.options?.forEach(unitOption => {
+					if (selectedUnit === unitOption._id) {
+						selectedSalaryScaleUnits.push(unitOption);
+					}
+				});
+			});
+		});
+		return selectedSalaryScaleUnits;
 	}
 
 	getShortDate({ date }: { date: string | Date }): string {
@@ -1636,24 +1695,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 		return orgStructureUnit.translations?.EN?.name || orgStructureUnit?.name || '';
 	}
-	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
-		if (!orgStructureUnits) {
-			return '';
-		}
-		let orgStructureUnitsString = `<div>${this.tableStyle} <table class="main-table"><tbody>`;
-		orgStructureUnits.forEach(orgStructureUnit => {
-			orgStructureUnitsString += '<tr>';
-			if (className === 'ltr' || !className) {
-				orgStructureUnitsString += ` <td ${this.cellBorder} class="ltr">${orgStructureUnit?.translations?.EN?.name}</td>`;
-			}
-			if (className === 'rtl' || !className) {
-				orgStructureUnitsString += `<td ${this.cellBorder} class="rtl">${orgStructureUnit?.translations?.AR?.name}</td>`;
-			}
-			orgStructureUnitsString += '<tr/>';
-		});
-		orgStructureUnitsString += '</tbody></table></div>';
-		return orgStructureUnitsString;
-	}
 
 	getLastSelectedSalaryScaleUnit(): string {
 		const lastSelectedIndex = this.salaryScaleUnits.length - 1;
@@ -1662,37 +1703,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			({ _id }) => _id === lastSelectedSalaryScaleUnit,
 		);
 		return selectedSalaryScaleUnitObject?.option || '';
-	}
-
-	generateSalaryScaleUnits(className: string = ''): string {
-		// generate salary scale units from selected dropdowns
-		const selectedSalaryScaleUnits: Option[] = [];
-		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
-			this.salaryScaleLevelsSchemas.forEach(input => {
-				input?.options?.forEach(unitOption => {
-					if (selectedUnit === unitOption._id) {
-						selectedSalaryScaleUnits.push(unitOption);
-					}
-				});
-			});
-		});
-		if (!selectedSalaryScaleUnits.length) {
-			return '';
-		}
-
-		let salaryScaleUnitsString = `<div>${this.tableStyle}<table class="main-table"><tbody>`;
-		selectedSalaryScaleUnits.forEach((salaryScaleUnit: Option) => {
-			salaryScaleUnitsString += '<tr>';
-			if (className === 'ltr' || !className) {
-				salaryScaleUnitsString += ` <td ${this.cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
-			}
-			if (className === 'rtl' || !className) {
-				salaryScaleUnitsString += `<td ${this.cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
-			}
-			salaryScaleUnitsString += '<tr/>';
-		});
-		salaryScaleUnitsString += '</tbody></table></div>';
-		return salaryScaleUnitsString;
 	}
 
 	offerLettersSearched(event: any): void {

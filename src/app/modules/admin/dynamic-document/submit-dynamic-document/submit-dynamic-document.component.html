@@ -22,6 +22,11 @@
 						[valueToCopy]="'${' + variable.name + '}'"
 						[label]="'${' + variable.name + '}'"
 					></hyr-copy>
+					<hyr-copy
+						*ngFor="let variable of checklistVariables"
+						[valueToCopy]="variable"
+						[label]="variable"
+					></hyr-copy>
 				</div>
 			</div>
 			<div class="my-4">

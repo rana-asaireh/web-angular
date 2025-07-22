@@ -127,7 +127,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 					return;
 				} else if (filterInput.dataSource) {
-					this.loadingUnElasticData('', filterInput, filterInput?.dataSource, false, true);
+					this.loadUnElasticData({
+						filterInput,
+						filterName: filterInput?.dataSource,
+						isInitialLoad: true,
+					});
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
@@ -290,16 +294,27 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
-		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
+		const { data, filterInput } = event;
+		this.loadUnElasticData({
+			name: data?.term || '',
+			filterInput,
+			filterName: filterInput?.dataSource,
+		});
 	}
 
-	loadingUnElasticData(
+	loadUnElasticData({
 		name = '',
-		filterInput: DynamicInput,
-		filterName: string = '',
+		filterInput,
+		filterName = '',
 		loadMoreContent = false,
 		isInitialLoad = false,
-	): any {
+	}: {
+		name?: string;
+		filterInput: DynamicInput;
+		filterName?: string;
+		loadMoreContent?: boolean;
+		isInitialLoad?: boolean;
+	}): any {
 		const loadData = {
 			orgStructure: () => {
 				const param = { search: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
@@ -399,7 +414,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			userRole: () => {
-				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const param = {
+					...filterInput.schemaConfig?.params,
+					name,
+					page: this.getPageForScroll(filterInput, loadMoreContent),
+				};
 
 				return this.rolesService.get(param).subscribe(data => {
 					const filterOptions = filterInput.options;
@@ -623,7 +642,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	dropdownScrolledToEnd(filterInput: DynamicInput, $event: any): void {
-		this.loadingUnElasticData($event.term || '', filterInput, filterInput?.dataSource, true);
+		this.loadUnElasticData({
+			name: $event.term || '',
+			filterInput,
+			filterName: filterInput?.dataSource,
+			loadMoreContent: true,
+		});
 	}
 
 	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {

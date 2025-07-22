@@ -17,12 +17,14 @@
 			>
 				<ng-template #defaultLabelTemplate>
 					<span class="ng-value-icon" (click)="unselect(item)" aria-hidden="true">×</span>
-					<span
-						[ngClass]="!multiple ? 'single' : ''"
-						class="ng-value-label text-truncate"
-						[ngItemLabel]="checkValue(item.label)"
-						[escape]="escapeHTML"
-					></span>
+					<span class="text-wrap-auto">
+						<span
+							[ngClass]="!multiple ? 'single' : ''"
+							class="ng-value-label break-word"
+							[ngItemLabel]="checkValue(item.label)"
+							[escape]="escapeHTML"
+						></span>
+					</span>
 				</ng-template>
 
 				<ng-template
@@ -99,7 +101,6 @@
 	(scrollToEnd)="scrollToEnd.emit($event)"
 	(outsideClick)="close()"
 	[class.ng-select-multiple]="multiple"
-	[ngClass]="appendTo ? classes : null"
 	[id]="dropdownId"
 	role="listbox"
 	aria-label="Options list"

@@ -16,8 +16,8 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ProcessLog } from '@shared/models/process-logs.model';
 import { CheckListItem } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
+import { FilesService } from '@shared/services/files.service';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
-import { downloadFile } from '@shared/utilities/download-file';
 import { combineLatest } from 'rxjs';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
@@ -45,6 +45,7 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 		private listService: ListService,
 		private modalService: NgbModal,
 		private visaManagementService: VisaManagementService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -135,7 +136,7 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 
 	downloadDocument(fileKey?: string): void {
 		if (fileKey) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey));
+			this.filesService.downloadFile({ fileKey });
 		}
 	}
 

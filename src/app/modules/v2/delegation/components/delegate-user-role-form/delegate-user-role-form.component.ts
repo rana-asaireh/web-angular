@@ -28,6 +28,10 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		validations: {
 			exists: true,
 		},
+		config: {
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
+		},
 	};
 	delegationPeriodDateFrom!: DynamicInput;
 	delegationPeriodDateTo!: DynamicInput;
@@ -37,6 +41,8 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			multiple: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validations: {
 			exists: true,
@@ -69,6 +75,7 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		this.generateDelegateRoleOptions();
 		if (!this.isGrantedUsersListType) {
 			this.handleDelegateRoleWhenUserRoleChangeSubscription();
+			this.generateDelegateRoleOptionsWhenUserRoleChanged({ userRolesValue: this.initialUserRolesValue });
 		}
 	}
 
@@ -149,6 +156,10 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 		}
 
 		this.generateDelegationPeriodDates({});
+	}
+
+	get initialUserRolesValue() {
+		return this.userFormGroup.get('roles')?.value;
 	}
 
 	generateDelegateRoleOptions(): void {

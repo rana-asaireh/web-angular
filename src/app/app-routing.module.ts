@@ -31,6 +31,7 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
+import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
 
 const routes: Routes = [
 	{
@@ -259,6 +260,14 @@ const routes: Routes = [
 				path: 'career-fair-events',
 				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
 				canActivate: [CareerFairGuard],
+			},
+			{
+				path: 'banned-candidates',
+				loadChildren: () =>
+					import('./modules/admin/banned-candidates/banned-candidates.module').then(
+						m => m.BannedCandidatesModule,
+					),
+				canActivate: [BannedCandidatesGuard],
 			},
 			{
 				path: 'multi-employer',

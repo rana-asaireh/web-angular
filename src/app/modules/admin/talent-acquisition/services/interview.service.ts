@@ -1,15 +1,22 @@
 import { EventEmitter, Injectable } from '@angular/core';
-import { NgbModal, NgbTimeStruct, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { map, Observable, switchMap } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
-import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
+import { EVALUATION_APPROVAL_STATUS, MODAL_TYPE } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InterviewGETModel, RescheduleInterviewBody, Slot, SuggestedDate } from '@shared/models/interview.model';
+import {
+	Interviewer,
+	InterviewerSuggestedDatesItem,
+	InterviewGETModel,
+	RescheduleInterviewBody,
+	Slot,
+	SuggestedDate,
+} from '@shared/models/interview.model';
 import { InterviewListHistoryModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
@@ -22,7 +29,7 @@ import {
 	RESCHEDULE_INTERVIEW_ACTIONS,
 } from '@shared/constants/stages';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
+import { DynamicInput, IFullNgbTimeStruct, Option, SelectedDates } from '@shared/models/dynamic-input.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -32,7 +39,7 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewersCalendarViewModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
-import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
+import { UserGroup, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { UsersService } from '@modules/admin/users/services/users.service';
@@ -42,6 +49,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/interview-form-modal/interview-form-modal.component';
 import { ReasonForRejectionComponent } from '@modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { UserGroupService } from '@modules/admin/users/user-group.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -61,6 +69,7 @@ export class InterviewService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private usersService: UsersService,
 		private processFilterService: ProcessFiltersService,
+		private userGroupService: UserGroupService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -461,7 +470,7 @@ export class InterviewService {
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			size: 'xl',
 		});
-		const { first_name, last_name, job_seeker_sequential_id } = interview.job_application.jobseeker;
+		const { first_name, last_name, jssi } = interview.job_application.jobseeker;
 		const { categories, evaluation_marking_criteria, recommendation_options, name, show_comment } =
 			evaluationForm || {};
 		const { job_post_number, basic_details, extra_details } = interview?.job_post || {};
@@ -472,7 +481,7 @@ export class InterviewService {
 		modal.componentInstance.recommendationOptions = recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
-		modal.componentInstance.candidate_reference_no = job_seeker_sequential_id;
+		modal.componentInstance.candidate_reference_no = jssi;
 		modal.componentInstance.position_id = job_post_number || '';
 		modal.componentInstance.position_title = basic_details?.title || '';
 		modal.componentInstance.level = salary_scale_units?.[0]?.translations?.[currentLang]?.name || '';
@@ -512,6 +521,47 @@ export class InterviewService {
 		});
 		modal.componentInstance.interviewers = interviewers;
 	}
+	getFilteredTimesFromSelectedDates(
+		selectedDates: SelectedDates,
+	): { filteredTimes: string[]; someOriginalTimesInvalid: boolean } {
+		const filteredTimes: string[] = [];
+		let isInvalidTime = false;
+
+		Object.keys(selectedDates).forEach(date => {
+			if (!selectedDates[date]?.slots?.value) {
+				return;
+			}
+			selectedDates[date].slots.value.forEach((slotTime: { time: IFullNgbTimeStruct }) => {
+				isInvalidTime = isInvalidTime || slotTime?.time?.hourIn12Format === '00';
+				filteredTimes.push(yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time));
+			});
+		});
+
+		return { filteredTimes, someOriginalTimesInvalid: isInvalidTime };
+	}
+
+	prepareFilteredInterviewTimes({
+		formValue,
+		selectedDates,
+	}: {
+		formValue: any;
+		selectedDates: SelectedDates;
+	}): {
+		filteredTimes: string[];
+		someOriginalTimesInvalid: boolean;
+	} {
+		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			const { time, date } = formValue;
+			const isInvalidTime = time?.hourIn12Format === '00';
+			const filteredTimes = [yearMonthDay(date) + 'T' + hoursMinutesSeconds(time)];
+			return {
+				filteredTimes,
+				someOriginalTimesInvalid: isInvalidTime,
+			};
+		} else {
+			return this.getFilteredTimesFromSelectedDates(selectedDates);
+		}
+	}
 
 	checkInterviewersAvailability({
 		formValue,
@@ -524,27 +574,14 @@ export class InterviewService {
 			if (!this.websiteSettings.microsoft_settings?.enabled) {
 				return subscriber.next();
 			}
-
+			const { filteredTimes } = this.prepareFilteredInterviewTimes({ formValue, selectedDates });
 			const body: UserSchedule = {
 				duration:
 					formValue.interviewDuration === 'custom' ? formValue.customDuration : formValue.interviewDuration,
 				interviewers: formValue.interviewers,
 				timezone: formValue.timeZone,
-				interview_times: [],
+				interview_times: filteredTimes,
 			};
-			if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
-				body.interview_times = [yearMonthDay(formValue.date) + 'T' + hoursMinutesSeconds(formValue.time)];
-			} else {
-				Object.keys(selectedDates).forEach(date => {
-					if (selectedDates[date]) {
-						selectedDates[date].slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
-							body.interview_times.push(
-								yearMonthDay(selectedDates[date]) + 'T' + hoursMinutesSeconds(slotTime.time),
-							);
-						});
-					}
-				});
-			}
 			this.usersService.getSchedule(body).subscribe(
 				(data: UserScheduleStatus[]) => {
 					const busyTimes = data.filter(
@@ -671,9 +708,6 @@ export class InterviewService {
 		componentInstance.isApproveReasonRequired = true;
 		componentInstance.shouldAddDefaultDate = false;
 		componentInstance.shouldShowDeleteForSuggestedDate = true;
-		componentInstance.onAcceptReject = (result: { accepted: boolean; reason?: string }): void => {
-			modalReference.close(result);
-		};
 		if (title) {
 			componentInstance.title = title;
 		}
@@ -689,12 +723,14 @@ export class InterviewService {
 		jobItem,
 		reason,
 		rescheduleInterviewData,
+		onFailure,
 	}: {
 		easyApproval: boolean;
 		interviewSlot: InterviewGETModel;
 		jobItem: Applicant;
 		reason: string;
 		rescheduleInterviewData?: SuggestedDate;
+		onFailure: () => void;
 	}): void {
 		const { dates = [], timezone = '', reason: rescheduleReason = '' } = rescheduleInterviewData || {};
 		const body = {
@@ -712,12 +748,87 @@ export class InterviewService {
 			},
 		};
 
-		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(() => {
-			this.toastService.showToastMessage({
-				message: this.translateService.instant('job_seeker.interview_rejected_successfully'),
-				isWarning: false,
-			});
-			window.location.reload();
+		this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(
+			() => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('job_seeker.interview_rejected_successfully'),
+					isWarning: false,
+				});
+				window.location.reload();
+			},
+			() => {
+				onFailure();
+			},
+		);
+	}
+
+	openInterviewersGroupsModal({
+		interviewersGroup,
+		isSubmitted,
+	}: {
+		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem;
+		isSubmitted: () => void;
+	}): void {
+		const groupId = interviewersGroup?.interviewer_group?._id || interviewersGroup?._id;
+		const interviewersObject = interviewersGroup?.interviewer_group || interviewersGroup;
+
+		this.userGroupService.getUserGroupById({ groupId }).subscribe({
+			next: userGroup => {
+				const options: Option[] =
+					userGroup.admins?.map(({ _id, full_name = '' }) => {
+						return { _id, option: full_name };
+					}) || [];
+				const modalReference = this.modalService.open(ModalComponent);
+				modalReference.componentInstance.type = MODAL_TYPES.FORM;
+				modalReference.componentInstance.header = 'talent_acquisition.interviewers';
+				modalReference.componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
+				modalReference.componentInstance.inputs = this.getInterviewersGroupInputs({
+					interviewersGroup: interviewersObject,
+					options,
+				});
+
+				modalReference.result
+					.then(({ admins }) => {
+						const selectedInterviewers = [
+							...(interviewersObject.admins || []),
+							...(userGroup.admins || []),
+						].filter(
+							(user, index, self) =>
+								self.findIndex(u => u._id === user._id) === index && // remove duplicates by _id
+								admins.includes(user._id),
+						);
+						interviewersObject.admins = selectedInterviewers;
+						isSubmitted();
+					})
+					.catch(() => {});
+			},
 		});
+	}
+
+	getInterviewersGroupInputs({
+		interviewersGroup,
+		options = [],
+	}: {
+		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem | UserGroup;
+		options?: Option[];
+	}): DynamicInput[] {
+		const currentOption = interviewersGroup?.admins?.map(({ _id, full_name }) => {
+			return { key: _id, value: full_name || '' };
+		});
+
+		return [
+			{
+				key: 'admins',
+				answer: interviewersGroup?.admins?.map(({ _id }) => _id),
+				label: 'talent_acquisition.interviewers',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					multiple: true,
+					currentOption,
+				},
+				options,
+				validations: { exists: true },
+			},
+		];
 	}
 }
