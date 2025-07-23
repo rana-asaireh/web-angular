@@ -6,7 +6,6 @@
 				<hyr-required-field-indicator *ngIf="item.required_field"></hyr-required-field-indicator>
 			</label>
 		</div>
-		{{ enabledChecklistItem }}{{ editableMode }}
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1">
 			<div class="my-1 w-100" *ngIf="isReferenceCheckType">
 				<hyr-reference-check-form
