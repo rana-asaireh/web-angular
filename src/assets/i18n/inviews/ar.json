@@ -9,6 +9,7 @@
         "expired" : "منتهي الصلاحية",
         "subspended" :"موقوف",
         "resend_inviews_invitation_v1": "إعادة إرسال دعوة إنفيوز",
+        "completed_inviews": "تم اكمال مقابلة انفيوز من طرف المرشح ",
         "re_invite_header" :"الموافقة على إعادة إرسال دعوة إنفيوز",
         "re_invite_body" :"هل أنت متأكد أنك تريد إعادة إرسال دعوة إنفيوز ؟",
         "withdraw_header" : "سحب الدعوة",
