@@ -575,6 +575,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isEnabledChecklistItem(): boolean {
 		const { on_demand, defined_incharge } = this.itemValue?.checklist || {};
 		const { request_on_demand, assign_incharge_during_hiring_process } = this.item;
+		const isCurrentUserIncharge = this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
+
 		if (
 			(request_on_demand && !on_demand?.shared) ||
 			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
@@ -674,6 +676,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		if (this.isCompositeType) {
+			if (!isCurrentUserIncharge) {
+				return isCurrentUserIncharge;
+			}
 			return !this.lastAction || this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED;
 		}
 
@@ -722,20 +727,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						checklistItem: this.itemValue.checklist,
 					});
 				} else {
-					return this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
+					return isCurrentUserIncharge;
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
 					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
-					this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item }) ||
+					isCurrentUserIncharge ||
 					this.isOfficerAndInCharge
 				);
 			}
 		}
-		return (
-			this.isOfficerAndInCharge || this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
-		);
+		return this.isOfficerAndInCharge || isCurrentUserIncharge;
 	}
 
 	isCurrentUserCanConfirm(): boolean {
