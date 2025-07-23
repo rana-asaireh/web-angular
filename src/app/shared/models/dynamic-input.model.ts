@@ -262,6 +262,7 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
+	checkMissingFilterOptions?: boolean;
 }
 
 export interface DateObjectFormat {

@@ -17,7 +17,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
  */
 @Injectable({ providedIn: 'root' })
 export class MultiModelSearchService {
-	constructor(private http: HttpClient, private currentUser: CurrentUserService) {}
+	currentLanguage = '';
+	constructor(private http: HttpClient, private currentUser: CurrentUserService) {
+		this.currentLanguage = this.currentUser.getCurrentLanguage().toUpperCase();
+	}
 
 	fetchAndFormatOptions({
 		filterInput,
@@ -32,7 +35,7 @@ export class MultiModelSearchService {
 			return of([]);
 		}
 
-		return this.getByIds({ model, ids: missingIds }).pipe(map(results => this.formatResults({ results, model })));
+		return this.getByIds({ model, ids: missingIds }).pipe(map(results => this.formatResults({ results })));
 	}
 
 	private getByIds({ model, ids }: { model: string; ids: string[] }): Observable<any[]> {
@@ -44,12 +47,12 @@ export class MultiModelSearchService {
 		return this.http.get<any[]>(path, { params });
 	}
 
-	private formatResults({ results, model }: { results: any[]; model: string }): Option[] {
-		return results.map(item => this.getOption({ item, model }));
+	private formatResults({ results }: { results: any[] }): Option[] {
+		return results.map(item => this.getOption({ item }));
 	}
 
-	private getOption({ item, model }: { item: any; model: string }): Option {
-		const itemLabel = this.getItemLabel({ item, model });
+	private getOption({ item }: { item: any }): Option {
+		const itemLabel = this.getItemLabel({ item });
 		return {
 			_id: item._id,
 			label: itemLabel,
@@ -57,18 +60,9 @@ export class MultiModelSearchService {
 		};
 	}
 
-	private getItemLabel({ item, model }: { item: any; model: string }): string {
-		const { byUser, roles } = SEARCH_MODEL_MAPPING;
+	private getItemLabel({ item }: { item: any }): string {
 		const { full_name = '', translations, name = '' } = item || {};
-		const userLanguage = this.currentUser.getCurrentLanguage().toUpperCase();
-		switch (model) {
-			case byUser:
-				return full_name;
-			case roles:
-				return translations ? translations[userLanguage]?.name || name : name;
-			default:
-				return name;
-		}
+		return full_name || translations?.[this.currentLanguage]?.name || name || '';
 	}
 
 	private findMissingIds({ filterInput }: { filterInput: DynamicInput }): string[] {

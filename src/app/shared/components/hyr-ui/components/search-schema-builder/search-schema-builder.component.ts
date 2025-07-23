@@ -19,7 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { INTERVIEW_TYPES, SEARCH_MODEL_MAPPING } from '@shared/constants/general';
+import { INTERVIEW_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
@@ -548,7 +548,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 		const subscription = loadData[filterName]();
 
-		if (isInitialLoad && Object.keys(SEARCH_MODEL_MAPPING).includes(filterName)) {
+		if (isInitialLoad && filterInput.schemaConfig?.checkMissingFilterOptions) {
 			subscription?.add(() => {
 				this.handleMissingOptions({ filterInput, filterName });
 			});

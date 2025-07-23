@@ -88,6 +88,9 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 								options: [],
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 								answer: [],
+								schemaConfig: {
+									checkMissingFilterOptions: true,
+								},
 							},
 					  ]
 					: []),

@@ -22,6 +22,7 @@ export const getUsersSchema = ({
 					},
 					schemaConfig: {
 						scrollToEndEnabled: true,
+						checkMissingFilterOptions: true,
 					},
 					key: 'roles',
 					label: 'role',
@@ -39,6 +40,7 @@ export const getUsersSchema = ({
 					},
 					schemaConfig: {
 						scrollToEndEnabled: true,
+						checkMissingFilterOptions: true,
 					},
 					key: 'org_structures',
 					label: 'organization_structure',
