@@ -19,10 +19,6 @@ export class JobPostApproversComponent implements OnInit {
 	lastJobPostApprovalStatus?: StatusHistory;
 
 	ngOnInit() {
-		this.setLastJobPostApprovalStatus();
-	}
-
-	setLastJobPostApprovalStatus() {
 		this.lastJobPostApprovalStatus = this.jobPost?.latest_status;
 	}
 
