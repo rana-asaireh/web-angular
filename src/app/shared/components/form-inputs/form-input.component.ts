@@ -70,10 +70,10 @@ export class FormInputComponent implements OnDestroy, OnInit {
 			config: {},
 		};
 	}
-
 	ngOnInit(): void {
 		this.initializeLabelTranslationVariables();
 	}
+
 	// to get input label specially radio input
 	getInputLabel(): string {
 		return this.input.controlType === CONTROLLER_TYPES.RADIO

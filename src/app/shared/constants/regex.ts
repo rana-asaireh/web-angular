@@ -36,6 +36,8 @@ export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A ]+$/;
 export const ONE_NUM_REGEX = /^[0-9]{1}$/;
 // Matches exactly one character (a–z, A–Z). Used for single-character input validation.
 export const ONE_CHAR_REGEX = /^[a-zA-Z]{1}$/;
+//Regular expression to parse a string representation of a RegExp
+export const REGEXP_STRING_PATTERN = /^\/(.+)\/([a-z]*)$/i;
 // Only allow digits if decimalPlaces is 0)
 // Allow decimals if decimalPlaces > 0
 export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({
