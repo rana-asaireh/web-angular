@@ -24,6 +24,7 @@ import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
+import { MultiModelSearchService } from '@shared/services/multi-model-search/multi-model-search.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -80,6 +81,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private jobPostListService: JobPostListService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private auditLogService: AuditLogService,
+		private multiModelSearchService: MultiModelSearchService,
 	) {}
 
 	ngOnChanges(): void {
@@ -125,7 +127,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 					return;
 				} else if (filterInput.dataSource) {
-					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
+					this.loadUnElasticData({
+						filterInput,
+						filterName: filterInput?.dataSource,
+						isInitialLoad: true,
+					});
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
@@ -288,10 +294,27 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
-		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
+		const { data, filterInput } = event;
+		this.loadUnElasticData({
+			name: data?.term || '',
+			filterInput,
+			filterName: filterInput?.dataSource,
+		});
 	}
 
-	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
+	loadUnElasticData({
+		name = '',
+		filterInput,
+		filterName = '',
+		loadMoreContent = false,
+		isInitialLoad = false,
+	}: {
+		name?: string;
+		filterInput: DynamicInput;
+		filterName?: string;
+		loadMoreContent?: boolean;
+		isInitialLoad?: boolean;
+	}): any {
 		const loadData = {
 			orgStructure: () => {
 				const param = { search: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
@@ -422,18 +445,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
-			// userOrganizationStructure: () => {
-			// 	return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
-			// 		(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
-			// 			return {
-			// 				_id: orgStructure._id,
-			// 				option: orgStructure.name,
-			// 				label: orgStructure.name,
-			// 			};
-			// 		})),
-			// 			(filterInput.keyReference = Math.random());
-			// 	});
-			// },
 			dictionaryCategory: () => {
 				return this.dictionaryService.getCategories().subscribe((data: DictionaryCategory[]) => {
 					filterInput.options = data.map(category => {
@@ -535,7 +546,25 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			},
 		};
 
-		return loadData[filterName]();
+		const subscription = loadData[filterName]();
+
+		if (isInitialLoad && filterInput.schemaConfig?.checkMissingFilterOptions) {
+			subscription?.add(() => {
+				this.handleMissingOptions({ filterInput, filterName });
+			});
+		}
+		return subscription;
+	}
+
+	private handleMissingOptions({ filterInput, filterName }: { filterInput: DynamicInput; filterName: string }): void {
+		this.multiModelSearchService
+			.fetchAndFormatOptions({ filterInput, filterName })
+			.subscribe((newOptions: Option[]) => {
+				if (newOptions.length > 0) {
+					filterInput.options = [...(filterInput.options || []), ...newOptions];
+					filterInput.keyReference = Math.random();
+				}
+			});
 	}
 
 	getPageForScroll(filterInput: DynamicInput, loadMoreContent = false): number {
@@ -613,7 +642,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	dropdownScrolledToEnd(filterInput: DynamicInput, $event: any): void {
-		this.loadingUnElasticData($event.term || '', filterInput, filterInput?.dataSource, true);
+		this.loadUnElasticData({
+			name: $event.term || '',
+			filterInput,
+			filterName: filterInput?.dataSource,
+			loadMoreContent: true,
+		});
 	}
 
 	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {

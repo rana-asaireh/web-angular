@@ -822,6 +822,7 @@ export const apiPaths = {
 			update: `${environment.apiPath}/banned-candidates/{id}`,
 			delete: `${environment.apiPath}/banned-candidates/{id}`,
 		},
+		multiModelSearch: `${environment.apiPath}/multi-model-search/{model}`,
 	},
 	jobSeeker: {
 		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
