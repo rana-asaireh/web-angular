@@ -16,14 +16,14 @@ export class JobPostApproversComponent implements OnInit {
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
 	@Input() showRequisitionStatusTitle = false;
-	lastStatus?: StatusHistory;
+	lastJobPostApprovalStatus?: StatusHistory;
 
 	ngOnInit() {
-		this.intiateLastStatus();
+		this.setLastJobPostApprovalStatus();
 	}
 
-	intiateLastStatus() {
-		this.lastStatus = this.jobPost?.latest_status;
+	setLastJobPostApprovalStatus() {
+		this.lastJobPostApprovalStatus = this.jobPost?.latest_status;
 	}
 
 	APPROVAL_STATUS = APPROVAL_STATUS;
