@@ -108,8 +108,11 @@ export class JobDetailsV2Component implements OnInit {
 	orgStructureUnitsName = '';
 	jobSector?: string;
 	generalProvisionContent = '';
+	jobDescription = '';
+	jobRequirements = '';
 
 	init(): void {
+		this.setFormattedJobDetails();
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
 		const {
 			show_org_structure_unit,
@@ -617,5 +620,10 @@ export class JobDetailsV2Component implements OnInit {
 			this.jobDetails?.translations?.[this.currentUserLanguage]?.[key] || this.jobDetails?.extra_details?.[key];
 
 		return this.jobsV2Service.getFormattedJobDetail({ jobDetailHtmlContent: jobDetailHtmlContent ?? '' });
+	}
+
+	setFormattedJobDetails(): void {
+		this.jobDescription = this.getFormattedJobDetail({ key: 'job_description' });
+		this.jobRequirements = this.getFormattedJobDetail({ key: 'job_requirements' });
 	}
 }
