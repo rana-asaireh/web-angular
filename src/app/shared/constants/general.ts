@@ -383,10 +383,3 @@ export const ROUTES_JOBS = {
 	JOBSEEKER_MY_JOBS: '/job-seeker/jobs/my-jobs',
 	JOBSEEKER_SUGGESTED_JOBS: '/job-seeker/jobs/suggested-jobs',
 };
-
-export const SEARCH_MODEL_MAPPING: { [key: string]: string } = {
-	orgStructure: 'org-structures',
-	userRole: 'roles',
-	recruiterName: 'admins',
-	byUser: 'admins',
-};

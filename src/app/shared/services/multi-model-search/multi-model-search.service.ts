@@ -4,20 +4,25 @@ import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import { apiPaths } from '@shared/api-paths';
-import { SEARCH_MODEL_MAPPING } from '@shared/constants/general';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 /**
  * Service to fetch missing selected values from multiple models.
  * To add a new model:
- * 1. Add the new model to the `SEARCH_MODEL_MAPPING` constant in `src/app/shared/constants/general.ts`.
+ * 1. Add the new model to the `dataSourceModelMap`.
  *    The key should be the `dataSource` name from the filter schema, and the value should be the model name.
  * 2. If the label for the new model is not `name`, add a new case to the `getItemLabel` method.
  */
 @Injectable({ providedIn: 'root' })
 export class MultiModelSearchService {
 	currentLanguage = '';
+	dataSourceModelMap: { [key: string]: string } = {
+		orgStructure: 'org-structures',
+		userRole: 'roles',
+		recruiterName: 'admins',
+		byUser: 'admins',
+	};
 	constructor(private http: HttpClient, private currentUser: CurrentUserService) {
 		this.currentLanguage = this.currentUser.getCurrentLanguage().toUpperCase();
 	}
@@ -29,7 +34,7 @@ export class MultiModelSearchService {
 		filterInput: DynamicInput;
 		filterName: string;
 	}): Observable<Option[]> {
-		const model = SEARCH_MODEL_MAPPING[filterName];
+		const model = this.dataSourceModelMap[filterName];
 		const missingIds = this.findMissingIds({ filterInput });
 		if (!filterInput.answer?.length || !model || !missingIds.length) {
 			return of([]);
