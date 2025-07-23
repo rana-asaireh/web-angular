@@ -252,7 +252,7 @@ export class ChecklistItemService {
 	}
 
 	isCurrentUserInchargeOfficer({ checklistItem }: { checklistItem: CheckListItem }): boolean {
-		return !!checklistItem?.incharge_officers?.some(officer => this.userId === officer._id);
+		return !!checklistItem?.incharge_officers?.some(({ _id }) => this.userId === _id);
 	}
 
 	isCurrentUserDidActionOrIncharge({

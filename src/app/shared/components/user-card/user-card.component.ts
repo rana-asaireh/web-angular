@@ -91,8 +91,7 @@ export class UserCardComponent implements OnInit {
 
 	getUserFullName(): void {
 		const { full_name, type, name, delegatee } = this.user || {};
-		this.userFullName =
-			(delegatee ? delegatee.full_name : type === USER_TYPES.AGENCY ? name || full_name : full_name) || '';
+		this.userFullName = delegatee?.full_name ?? (type === USER_TYPES.AGENCY ? name ?? full_name : full_name) ?? '';
 	}
 
 	checkCurrentUserPath(): void {
