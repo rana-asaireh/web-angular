@@ -32,4 +32,16 @@
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>
 	</div>
+	<div *ngIf="!approvers?.length && lastJobPostApprovalStatus">
+		<span class="font-italic">
+			<hyr-approval-status
+				[status]="jobStatus[lastJobPostApprovalStatus?.status?.name || '']"
+				[approver]="lastJobPostApprovalStatus?.by"
+				[onBehalf]="lastJobPostApprovalStatus?.on_behalf"
+			></hyr-approval-status>
+		</span>
+		<span *ngIf="lastJobPostApprovalStatus?.at">
+			{{ 'others.on' | translate }} <hyr-date [date]="lastJobPostApprovalStatus?.at"></hyr-date>
+		</span>
+	</div>
 </div>
