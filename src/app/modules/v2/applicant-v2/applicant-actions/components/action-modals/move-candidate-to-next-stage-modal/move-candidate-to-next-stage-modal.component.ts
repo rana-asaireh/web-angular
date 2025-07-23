@@ -34,6 +34,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<EditApprovalsModalResultData>();
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
+	@Input() loading = false;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
 	modalSchema!: ModalWrapper;
