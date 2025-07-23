@@ -693,16 +693,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 			if (this.item.document || isDynamicDocument) {
+				const isCurrentUserIncharge = this.checklistItemService.isCurrentUserIncharge({
+					checklistItem: this.item,
+				});
 				const canDoActionOnDynamicDocument =
-					!this.lastAction?.file ||
-					!!(
-						this.lastAction.file &&
-						this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
-					);
+					!this.lastAction?.file || !!(this.lastAction.file && isCurrentUserIncharge);
 				const isCurrentUserDidTheLastAction =
 					(this.lastAction.created_by._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
-					isDynamicDocument ||
-					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && !!this.lastAction?.file);
+					(isDynamicDocument &&
+						this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
+						!!this.lastAction?.file &&
+						isCurrentUserIncharge);
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||
