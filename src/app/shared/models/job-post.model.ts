@@ -422,7 +422,10 @@ export interface JobPostGETModel {
 	closed_vacancies: number;
 	shared_with: SharedWith[];
 	requested_by: Admin;
+	requested_by_delegatee: Admin;
 	published_by: Admin;
+	published_by_delegatee: Admin;
+	closed_by_delegatee: Admin;
 	closed_by: Admin;
 	closing_date?: Date;
 	suggested_by: CreatedBy;
