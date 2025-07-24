@@ -523,13 +523,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		);
 	}
 
-	canConfirmDocument() {
-		return (
-			this.item?.input_definition?.type === DYNAMIC_DOCUMENT &&
-			this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })
-		);
-	}
-
 	checklistItemApproval({
 		accepted,
 		result,
@@ -585,13 +578,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const isCurrentUserIncharge = this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
 		const { created_by: lastActionCreatedBy, response: lastActionResponse, file: fileByLastAction } =
 			this.lastAction ?? {};
+		const isLastActionResponseRejected = lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED;
+		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
+		const canConfirmDocument = (isDynamicDocument && isCurrentUserIncharge) || isLastActionResponseRejected;
+
 		if (
 			(request_on_demand && !on_demand?.shared) ||
 			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
 		) {
 			return false;
 		}
-		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
 		if (this.item.two_way_upload) {
 			if (this.lastAction) {
 				if (
@@ -659,14 +655,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						return (
 							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id &&
 								this.item.input_definition?.type !== DYNAMIC_DOCUMENT) ||
-							this.canConfirmDocument() ||
-							lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED
+							canConfirmDocument
 						);
 					} else {
 						return (
 							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && isDynamicDocument) ||
-							this.canConfirmDocument() ||
-							lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED
+							canConfirmDocument
 						);
 					}
 				}
@@ -681,11 +675,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		if (this.isCompositeType) {
-			return (
-				!isCurrentUserIncharge ||
-				!this.lastAction ||
-				lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED
-			);
+			return !isCurrentUserIncharge || !this.lastAction || isLastActionResponseRejected;
 		}
 
 		// if there is an action, that mean one of the incharge uploaded or checked the item
