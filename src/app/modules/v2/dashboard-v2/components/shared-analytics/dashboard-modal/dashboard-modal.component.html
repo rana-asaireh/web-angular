@@ -1,11 +1,11 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="(modal.close)">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap justify-content-between row-gap-1">
+		<div class="d-flex flex-wrap justify-content-between row-gap-1 no-gutters">
 			<div
 				class="d-flex flex-wrap align-items-center row-gap-1 flex-grow-1 px-0 mx-n1"
-				[ngClass]="inputsFilterSchema.length ? 'col-lg-10' : 'col-lg-7'"
+				[ngClass]="inputsFilterSchema.length ? 'col-xl-10' : 'col-lg-7'"
 			>
-				<div *ngIf="isShowSearchInput" class="col-auto flex-grow-1 px-1">
+				<div *ngIf="isShowSearchInput" class="col-12 col-xl-auto flex-grow-1 px-1">
 					<hyr-dynamic-input-painter
 						*ngIf="searchInput"
 						[formGroup]="formGroup"
@@ -13,7 +13,7 @@
 						(keydown.enter)="searchClicked()"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-auto flex-grow-1 px-1">
+				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-12 col-xl-auto flex-grow-1 px-1">
 					<hyr-dynamic-input-painter
 						[inputData]="jobTitle"
 						[formGroup]="formGroup"
@@ -22,7 +22,7 @@
 				</div>
 				<div
 					*ngFor="let input of inputsFilterSchema; let last = last"
-					class="rectangle-offer-date col-auto px-1"
+					class="col-12 col-xl-auto px-1"
 					[ngClass]="{ 'flex-grow-1': !last }"
 				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
@@ -43,19 +43,20 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="d-flex">
+			<div class="d-flex col-12 col-xl-auto row-gap-1 no-gutters">
 				<hyr-dynamic-input-painter
 					*ngIf="isWithSortingInput"
 					[formGroup]="formGroup"
 					[inputData]="sortTypeInput"
 					(checkboxUpdated)="sortTypeChanged()"
 				></hyr-dynamic-input-painter>
-				<div class="d-flex" [ngClass]="{ 'ml-2': isWithSortingInput }">
+				<div class="col-12 col-xl-auto">
 					<hyr-dashboard-export
 						[path]="path"
 						[params]="params"
 						[dashboardFilterQueryString]="dashboardFilterQueryString"
 						[toastMessage]="toastMessage"
+						[isBlock]="true"
 					></hyr-dashboard-export>
 				</div>
 			</div>
