@@ -598,7 +598,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return false;
 				}
 				if (
-					this.currentUserObject?._id === lastActionCreatedBy?._id?._id ||
+					isLastActionByCurrentUser ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 				) {
 					return true;
