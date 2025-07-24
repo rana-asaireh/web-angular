@@ -315,10 +315,15 @@ export class JobsV2Service {
 		const { RTL, LTR } = TEXT_DIRECTIONS;
 		const parser = new DOMParser();
 		const document = parser.parseFromString(jobDetailHtmlContent, MIME_TYPES.html as DOMParserSupportedType);
-		document.querySelectorAll('*:not([dir]):not(ul):not(ol):not(li)').forEach(el => {
-			el.setAttribute('dir', LTR);
+		const elementsWithoutDir = document.querySelectorAll('*:not([dir]):not(ul):not(ol):not(li)');
+		const listElements = document.querySelectorAll('ol, ul');
+
+		elementsWithoutDir.forEach(el => {
+			const isInsideRTL = el.closest('[dir="rtl"]');
+			el.setAttribute('dir', isInsideRTL ? RTL : LTR);
 		});
-		document.querySelectorAll('ol, ul').forEach(list => {
+
+		listElements.forEach(list => {
 			list.setAttribute('dir', list.firstElementChild?.hasAttribute('dir') ? RTL : LTR);
 		});
 		return document?.body?.innerHTML ?? '';
