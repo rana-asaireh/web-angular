@@ -10,7 +10,6 @@ import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { upperCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
@@ -18,7 +17,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -237,22 +235,11 @@ export class UserModalComponent implements OnInit {
 	}
 
 	setRolesOptions(roles: Role[]): void {
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			roles.forEach((role: Role) => {
-				if (
-					role.translations &&
-					role.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
-				) {
-					role.name = role.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
-				}
-			});
-		}
-
 		this.roles.options = roles.map((role: any) => {
 			return {
 				id: role._id,
 				key: role._id,
-				value: role.name,
+				value: this.getFieldTranslation.transform(role),
 			};
 		});
 	}
