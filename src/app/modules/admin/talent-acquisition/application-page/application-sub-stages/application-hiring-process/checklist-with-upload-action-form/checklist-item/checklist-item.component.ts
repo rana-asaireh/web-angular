@@ -580,7 +580,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction ?? {};
 		const isLastActionResponseRejected = lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED;
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
-		const canConfirmDocument = (isDynamicDocument && isCurrentUserIncharge) || isLastActionResponseRejected;
+		const canUploadDocument = (isDynamicDocument && isCurrentUserIncharge) || isLastActionResponseRejected;
 
 		if (
 			(request_on_demand && !on_demand?.shared) ||
@@ -653,14 +653,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (this.item.document || isDynamicDocument) {
 					if (this.item.can_confirm?.length) {
 						return (
-							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id &&
-								this.item.input_definition?.type !== DYNAMIC_DOCUMENT) ||
-							canConfirmDocument
+							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
+							canUploadDocument
 						);
 					} else {
 						return (
 							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && isDynamicDocument) ||
-							canConfirmDocument
+							canUploadDocument
 						);
 					}
 				}
@@ -698,17 +697,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				const isCurrentUserDidTheLastAction =
 					(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
 					isDynamicDocument ||
-					(lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED && !!fileByLastAction);
+					(isLastActionResponseRejected && !!fileByLastAction);
 				if (this.item.can_confirm?.length) {
 					return (
 						isCurrentUserDidTheLastAction ||
-						(lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
+						(isLastActionResponseRejected && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT && canDoActionOnDynamicDocument)
 					);
 				} else {
 					return (
 						isCurrentUserDidTheLastAction ||
-						(lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
+						(isLastActionResponseRejected && userInCharge) ||
 						(this.item.input_definition?.type === DYNAMIC_DOCUMENT && canDoActionOnDynamicDocument)
 					);
 				}
