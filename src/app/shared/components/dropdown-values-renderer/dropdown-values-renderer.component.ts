@@ -96,12 +96,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 
 		// update if its affected field for other dependency field
 		if (changes.keyReference && changes.keyReference.currentValue !== changes.keyReference.previousValue) {
-			this.fieldSchema = {
-				...new Dropdown({
-					...this.inputSchema,
-					options: this.fieldSchema ? this.fieldSchema.options : [],
-				}),
-			};
+			this.updateFieldSchema();
 			if (
 				((this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) &&
 					this.selectedCountry) ||
@@ -109,7 +104,20 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 			) {
 				this.loadList();
 			}
+		} else if (
+			changes?.inputSchema?.currentValue?.config?.isDisabled !==
+			changes?.inputSchema?.previousValue?.config?.isDisabled
+		) {
+			this.updateFieldSchema();
 		}
+	}
+	updateFieldSchema(): void {
+		this.fieldSchema = {
+			...new Dropdown({
+				...this.inputSchema,
+				options: this.fieldSchema ? this.fieldSchema.options : [],
+			}),
+		};
 	}
 
 	initControl(): void {
