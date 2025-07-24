@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { AbstractControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EditorConfig } from '@shared/models/editor.model';
 
 @Component({
@@ -19,6 +21,35 @@ export class JobPostTranslationFieldsComponent {
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
 
+	jobRequirementsEditorInput: DynamicInput = {
+		key: 'jobRequirements',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		config: {
+			editorConfig: {
+				excludedButtons: ['code'],
+			},
+		},
+		validations: {
+			exists: true,
+		},
+	};
+	jobDescriptionEditorInput: DynamicInput = {
+		key: 'jobDescription',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		config: {
+			editorConfig: {
+				excludedButtons: ['code'],
+			},
+		},
+		validations: {
+			exists: true,
+		},
+	};
+
 	@Output() changeLanguage = new EventEmitter<any>();
 
 	title: InputBase<string> = new TextBox({
@@ -33,19 +64,4 @@ export class JobPostTranslationFieldsComponent {
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
-
-	get jobDescription(): AbstractControl {
-		return this.form.controls.jobDescription;
-	}
-
-	get jobRequirements(): AbstractControl {
-		return this.form.controls.jobRequirements;
-	}
-
-	jobRequirementsChanged(event: string): void {
-		this.jobRequirements.setValue(event);
-	}
-	jobDescriptionChanged(event: string): void {
-		this.jobDescription.setValue(event);
-	}
 }

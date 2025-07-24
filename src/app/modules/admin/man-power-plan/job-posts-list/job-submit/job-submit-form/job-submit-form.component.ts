@@ -1023,6 +1023,34 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		options: [],
 	};
+	jobDescriptionEditorInput: DynamicInput = {
+		key: 'jobDescription',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		config: {
+			editorConfig: {
+				excludedButtons: ['code'],
+			},
+		},
+		validations: {
+			exists: true,
+		},
+	};
+	jobRequirementsEditorInput: DynamicInput = {
+		key: 'jobRequirements',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		config: {
+			editorConfig: {
+				excludedButtons: ['code'],
+			},
+		},
+		validations: {
+			exists: true,
+		},
+	};
 
 	ageGroup: DynamicInput = {
 		key: 'age_group',
@@ -1700,8 +1728,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.similarMajors,
 			});
 			// in full details mode
-			this.addFormControlToFormGroup({ name: 'jobDescription', key: 'jobDescription' });
-			this.addFormControlToFormGroup({ name: 'jobRequirements', key: 'jobRequirements' });
 			this.addFormControlToFormGroup({
 				name: this.registrationFormsDropdown.key,
 				key: this.registrationFormsDropdown.key,

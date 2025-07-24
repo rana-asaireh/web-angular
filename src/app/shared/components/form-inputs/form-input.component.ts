@@ -50,6 +50,7 @@ export class FormInputComponent implements OnDestroy, OnInit {
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	@Input() size: formInputSize = 'lg';
+	@Input() disabled = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	document = document;
 	MAX_INPUT_CHARACTERS_LIMIT = MAX_INPUT_CHARACTERS_LIMIT;

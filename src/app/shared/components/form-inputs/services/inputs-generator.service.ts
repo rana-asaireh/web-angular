@@ -11,11 +11,16 @@ import {
 import { Injectable } from '@angular/core';
 import { EMAIL_REGEX } from '@shared/constants/regex';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { Editor } from '@shared/components/editor/editor';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
 	generateValidators(input: InputBase<any>): ValidatorFn[] {
 		const validators: ValidatorFn[] = [];
+
+		if (input instanceof Editor) {
+			return this.getEditorValidations({ input });
+		}
 
 		if (input?.validation?.required || input?.validation?.exists) {
 			validators.push(Validators.required);
@@ -90,5 +95,27 @@ export class InputsGeneratorService extends InputBase<string> {
 					noSpacesOnly: true,
 			  }
 			: null;
+	}
+
+	richTextRequired(): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			const html = control.value || '';
+
+			const cleaned = html
+				.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
+				.replace(/<head[\s\S]*?>[\s\S]*?<\/head>/gi, '')
+				.replace(/<[^>]*>/g, '') // remove remaining HTML tags
+				.replace(/&nbsp;/gi, '')
+				.trim();
+			return cleaned ? null : { required: true };
+		};
+	}
+
+	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
+		const validators: ValidatorFn[] = [];
+		if (input?.validation?.exists) {
+			validators.push(this.richTextRequired());
+		}
+		return validators;
 	}
 }
