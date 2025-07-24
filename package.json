@@ -19,7 +19,6 @@
 	},
 	"private": true,
 	"dependencies": {
-		"stylus": "https://github.com/stylus/stylus/archive/refs/tags/0.56.0.tar.gz",
 		"@almothafar/angular-signature-pad": "^4.0.1",
 		"@angular/animations": "~13.3.11",
 		"@angular/common": "~13.3.11",
