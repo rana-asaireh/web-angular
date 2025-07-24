@@ -581,6 +581,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const isLastActionResponseRejected = lastActionResponse?.status === CHECKLIST_STATUS_CODE.REJECTED;
 		const isDynamicDocument = this.item?.input_definition?.type === DYNAMIC_DOCUMENT;
 		const canUploadDocument = (isDynamicDocument && isCurrentUserIncharge) || isLastActionResponseRejected;
+		const isLastActionByCurrentUser = lastActionCreatedBy?._id?._id === this.currentUserObject?._id;
 
 		if (
 			(request_on_demand && !on_demand?.shared) ||
@@ -652,15 +653,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 				if (this.item.document || isDynamicDocument) {
 					if (this.item.can_confirm?.length) {
-						return (
-							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
-							canUploadDocument
-						);
+						return (isLastActionByCurrentUser && !isDynamicDocument) || canUploadDocument;
 					} else {
-						return (
-							(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && isDynamicDocument) ||
-							canUploadDocument
-						);
+						return (isLastActionByCurrentUser && isDynamicDocument) || canUploadDocument;
 					}
 				}
 				if (
@@ -695,7 +690,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (this.item.document || isDynamicDocument) {
 				const canDoActionOnDynamicDocument = !fileByLastAction || !!(fileByLastAction && isCurrentUserIncharge);
 				const isCurrentUserDidTheLastAction =
-					(lastActionCreatedBy?._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
+					(isLastActionByCurrentUser && !isDynamicDocument) ||
 					isDynamicDocument ||
 					(isLastActionResponseRejected && !!fileByLastAction);
 				if (this.item.can_confirm?.length) {
@@ -721,11 +716,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
-				return (
-					lastActionCreatedBy?._id?._id === this.currentUserObject?._id ||
-					isCurrentUserIncharge ||
-					this.isOfficerAndInCharge
-				);
+				return isLastActionByCurrentUser || isCurrentUserIncharge || this.isOfficerAndInCharge;
 			}
 		}
 		return this.isOfficerAndInCharge || isCurrentUserIncharge;
