@@ -373,13 +373,12 @@ export class UserModalComponent implements OnInit {
 	rolesSearch(event: any): void {
 		this.userService.getRolesList(event?.data?.term).subscribe((result: any) => {
 			if (result.docs.length) {
-				const language = upperCase(this.currentUserService.getCurrentLanguage());
 				// generate dropdown options object of the search result
 				const searchResultOptions: any[] = result.docs.map((role: any) => {
 					return {
 						id: role._id,
 						key: role._id,
-						value: role.translations?.[language]?.name || role.name,
+						value: this.getFieldTranslation.transform(role),
 					};
 				});
 
