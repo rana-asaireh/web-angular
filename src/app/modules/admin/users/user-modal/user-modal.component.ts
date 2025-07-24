@@ -375,10 +375,11 @@ export class UserModalComponent implements OnInit {
 			if (result.docs.length) {
 				// generate dropdown options object of the search result
 				const searchResultOptions: any[] = result.docs.map((role: any) => {
+					const language = upperCase(this.currentUserService.getCurrentLanguage());
 					return {
 						id: role._id,
 						key: role._id,
-						value: role.name,
+						value: role.translations?.[language]?.name || role.name,
 					};
 				});
 
