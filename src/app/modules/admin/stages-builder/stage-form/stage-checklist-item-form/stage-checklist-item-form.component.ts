@@ -53,6 +53,7 @@ import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -745,7 +746,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}: CheckListItem): void {
 		const inchargeOfficers: string[] =
 			this?.itemObject?.incharge_officers
-				?.map((officer: User) => officer?._id || officer.toString())
+				?.map((officer: Admin) => officer?._id || officer.toString())
 				?.filter(item => item) || [];
 		const levels = can_confirm.map((level: any) => {
 			const approveCustomEmail = custom_emails

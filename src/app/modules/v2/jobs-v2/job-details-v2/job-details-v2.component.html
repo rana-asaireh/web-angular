@@ -67,7 +67,7 @@
 						<span class="text-color">
 							<hyr-user-full-name
 								[user]="jobDetails?.created_by"
-								[delegatee]="jobDetails.created_by.delegatee"
+								[delegatee]="jobDetails?.created_by?.delegatee"
 							></hyr-user-full-name>
 						</span>
 					</div>
@@ -213,7 +213,7 @@
 								{{ 'others.by' | translate }}
 								<hyr-user-full-name
 									[user]="jobDetails?.created_by"
-									[delegatee]="jobDetails.created_by.delegatee"
+									[delegatee]="jobDetails?.created_by?.delegatee"
 								></hyr-user-full-name>
 							</div>
 							<span *ngIf="!jobDetails?.created_by?.full_name && !isLoadingData" class="text-color">
@@ -243,7 +243,7 @@
 								{{ 'others.by' | translate }}
 								<hyr-user-full-name
 									[user]="jobDetails?.requested_by"
-									[delegatee]="jobDetails.requested_by_delegatee"
+									[delegatee]="jobDetails?.requested_by_delegatee"
 								></hyr-user-full-name>
 							</div>
 							<span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
@@ -277,8 +277,8 @@
 								>
 									{{ 'others.by' | translate }}
 									<hyr-user-full-name
-										[user]="jobDetails.published_by"
-										[delegatee]="jobDetails.published_by_delegatee"
+										[user]="jobDetails?.published_by"
+										[delegatee]="jobDetails?.published_by_delegatee"
 									></hyr-user-full-name>
 								</div>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>

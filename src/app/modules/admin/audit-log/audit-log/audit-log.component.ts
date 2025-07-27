@@ -11,7 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { Admin } from '@shared/models/admin.model';
+import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-audit-log',
@@ -32,7 +32,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 		},
 		{
 			title: 'audit_log.user_name',
-			value: ({ user }: AuditLog) => this.getUserFullName({ user }),
+			value: ({ user }: AuditLog) => this.userService.getUserFullNameWithDelegate({ user }),
 		},
 		{
 			title: 'audit_log.email_user',
@@ -79,6 +79,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 		private location: Location,
 		private localizedDatePipe: LocalizedDatePipe,
 		private translateService: TranslateService,
+		private userService: UsersService,
 	) {}
 
 	ngOnInit(): void {
@@ -168,15 +169,6 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 			replaceUrl: false,
 			queryParamsHandling: 'merge',
 		});
-	}
-
-	getUserFullName({ user }: { user: Admin }): string {
-		const userFullName = user?.full_name;
-		const delegateeUserFullName = user?.delegatee?.full_name;
-
-		return `${delegateeUserFullName || userFullName}${
-			delegateeUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${userFullName}` : ``
-		}`;
 	}
 
 	ngOnDestroy(): void {

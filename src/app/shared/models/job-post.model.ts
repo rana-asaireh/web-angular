@@ -26,6 +26,7 @@ import { JobQuestionsGroup } from './job-questions.model';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { ExtraField } from './extra-field.model';
 import { HiringProgramModel } from './hiring-programs.model';
+import { Admin as AdminUser } from '@shared/models/admin.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -52,7 +53,7 @@ export interface Status {
 	delegatee?: Admin;
 }
 export interface FinalApprovers {
-	admins: Admin[];
+	admins: AdminUser[];
 	order: number;
 	status?: Status;
 }

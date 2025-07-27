@@ -271,7 +271,7 @@ export class JobPostListService {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 	) {
-		this.currentUserId = this.currentUserService.getUserData()?.user?._id;
+		this.currentUserId = this.currentUserService.getUserId();
 	}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
@@ -645,7 +645,10 @@ export class JobPostListService {
 		const currentApprover = jobPost.job_vacancy_approvers?.find(
 			({ status }) => !status || status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
 		);
-		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) => this.currentUserId === _id);
+		const isCurrentUserTurn = this.isUserCurrentApprover({
+			approvers: currentApprover?.admins || [],
+			currentUserId: this.currentUserId,
+		});
 
 		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
 		if (canPerformAction) {
@@ -655,12 +658,18 @@ export class JobPostListService {
 		return defaultActions;
 	}
 
+	isUserCurrentApprover({ approvers, currentUserId }: { approvers: Admin[]; currentUserId: string }): boolean {
+		return !!approvers?.some(({ _id }) => _id === currentUserId);
+	}
+
 	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {
 		return this.allJobPostActions.filter(({ key }) => keys.includes(key));
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
-		return approvers.some(approver => approver.admins.some(({ _id }) => this.currentUserId === _id));
+		return approvers.some(approver =>
+			this.isUserCurrentApprover({ approvers: approver.admins, currentUserId: this.currentUserId }),
+		);
 	}
 
 	getJobLatestStatus(jobPost: JobPostGETModel | JobPostItem): any {

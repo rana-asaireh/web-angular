@@ -29,7 +29,7 @@ export class JobsV2Service {
 		public modalService: NgbModal,
 		private translateService: TranslateService,
 	) {
-		this.currentUserId = this.currentUserService.getUserData()?.user?._id;
+		this.currentUserId = this.currentUserService.getUserId();
 	}
 
 	nominationInputs(): { sectionInputs: InputBase[]; classes?: string }[] {
