@@ -573,10 +573,10 @@ export class JobPostListService {
 		}
 	}
 
-	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
+	getReceivedJobActions(jobPost: JobPostGETModel | JobPostItem): any[] {
 		const superAdmin = this.currentUserService.isSuperAdmin();
 		const isSiteEmployer = this.currentUserService.isSiteEmployer();
-		const jobPostApproved = this.isJobPostApproved({ jobPost });
+		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
@@ -670,23 +670,23 @@ export class JobPostListService {
 		return jobPost.status_history.slice(-1).pop();
 	}
 
-	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
+	isCurrentUserActionTurn(jobPost: JobPostGETModel | JobPostItem): boolean {
 		return jobPost?.current_approvers?.some(({ _id }) =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
 		);
 	}
 
-	isJobPostApproved({ jobPost }: { jobPost: JobPostGETModel | JobPostItem }): boolean {
+	isJobPostApproved(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
-	isJobPostRejected(jobPost: JobPostGETModel): boolean {
+	isJobPostRejected(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
-	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {
+	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.by?.roles?.some((role: { name: string }) => role.name === FIXED_ROLES.super_admin.name);
 	}

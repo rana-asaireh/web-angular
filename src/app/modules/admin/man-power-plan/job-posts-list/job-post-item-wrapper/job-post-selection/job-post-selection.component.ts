@@ -100,7 +100,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			(action: { key: string }) =>
 				![JOB_POST_ITEM_ACTIONS.PUBLISH_JOB, JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS].includes(action.key),
 		);
-		this.removeApprovalActionsIfNoApprovers();
 		this.actions.push({
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_JOB,
 			label: 'man_power_plan.export_selected_jobs',
@@ -108,21 +107,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.export_job_post_confirmation',
 		});
-	}
-	removeApprovalActionsIfNoApprovers(): void {
-		const hasApprovers = this.jobPostList.some(
-			jobPost =>
-				!this.jobPostListService.isJobPostApproved({ jobPost }) &&
-				this.jobPostListService.currentApproverExistsIn(jobPost.basic_details.approvers),
-		);
-		if (!hasApprovers) {
-			this.removeApproveAndRejectActions();
-		}
-	}
-	removeApproveAndRejectActions(): void {
-		this.actions = this.actions.filter(
-			({ key }) => key !== JOB_POST_ITEM_ACTIONS.REJECT_JOB && key !== JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
-		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -137,7 +121,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				this.selectAllPage.value = false;
 			}
 			if (changes?.jobPostList?.currentValue) {
-				this.removeApprovalActionsIfNoApprovers();
 				this.checkHasSelectedPendingJobs();
 				this.form.patchValue({
 					selectFirstPage: false,
@@ -284,7 +267,24 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
+	hasApproversForAction(): boolean {
+		return this.jobPostList.some(jobPost => {
+			const actions = this.jobPostListService.getReceivedJobActions(jobPost);
+			const filteredActions =
+				actions?.filter(
+					(action: { key: string }) =>
+						![JOB_POST_ITEM_ACTIONS.PUBLISH_JOB, JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS].includes(
+							action.key,
+						),
+				) ?? [];
+			return filteredActions.length > 0;
+		});
+	}
+
 	checkboxUpdated(event: any): void {
+		if (!this.hasApproversForAction()) {
+			return;
+		}
 		const checked = event.control.value;
 		this.isAllPagesSelected = false;
 		this.selectFirstPage.value = checked;
