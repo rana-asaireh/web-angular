@@ -130,7 +130,10 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			this.removeCategory({ key: event.input.key });
+			const index = this.criteriaFormsList.categories.findIndex((element: SurveyGetModel) => {
+				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
+			});
+			this.removeCategory(index);
 		}
 	}
 
@@ -305,7 +308,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory({ key: this.criteriaFormsList.categories[index].name });
+				this.removeCategory(this.criteriaFormsList.categories[index].name);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});
@@ -313,17 +316,14 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
-	removeCategory(params: { key: string }): void {
-		const { key } = params;
-		const { categories } = this.criteriaFormsList;
-		const index = categories.findIndex(
-			({ name }: SurveyGetModel) => this.removeSpaces(name) === this.removeSpaces(key),
-		);
-		categories.splice(index, 1);
+	removeCategory(index: number) {
+		const category = this.criteriaFormsList?.categories[index];
+		const currentLanguage = this.getFieldTranslation?.currentUserLanguage;
+		const categoryName = category?.translations?.[currentLanguage]?.name || category?.name;
+		this.criteriaForms.removeControl(this.removeSpaces(categoryName));
 		this.criteriaFormsList.categories.splice(index, 1);
 		this.surveyDetails?.categories.splice(index, 1);
-		this.criteriaForms.removeControl(key);
-		// retrigger child component
+		//retrigger child component
 		this.categoriesList = [...this.categoriesList];
 	}
 }
