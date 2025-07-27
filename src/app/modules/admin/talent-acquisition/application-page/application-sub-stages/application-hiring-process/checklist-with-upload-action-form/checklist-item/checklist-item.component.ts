@@ -671,7 +671,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		if (this.isCompositeType) {
-			return !isCurrentUserIncharge || !this.lastAction || isLastActionResponseRejected;
+			return isCurrentUserIncharge && (!this.lastAction || isLastActionResponseRejected);
 		}
 
 		// if there is an action, that mean one of the incharge uploaded or checked the item
