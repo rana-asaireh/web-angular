@@ -20,6 +20,7 @@ import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
+import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -190,6 +191,21 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
+		this.validatePattern();
+	}
+	private validatePattern(): void {
+		const pattern = this.input.validation?.pattern;
+		const isPatternRegExp = pattern instanceof RegExp;
+		if (pattern && !isPatternRegExp) {
+			this.updateInputValidationPattern();
+		}
+	}
+	updateInputValidationPattern(): void {
+		const pattern = this.input.validation?.pattern;
+		this.input.validation = {
+			...this.input.validation,
+			pattern: convertPatternStringToRegExp({ pattern }),
+		};
 	}
 
 	validationChanged(changes: any): void {

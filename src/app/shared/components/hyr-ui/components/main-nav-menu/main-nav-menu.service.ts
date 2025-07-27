@@ -6,7 +6,7 @@ import { distinctUntilChanged } from 'rxjs/operators';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
-import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
+import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES, ROUTES_JOBS } from '@shared/constants/general';
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -43,6 +43,14 @@ export class MainNavMenuService {
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
 		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
+
+		const shouldShowAllJobs = !websiteSettings?.hide_jobs_from_candidate_side;
+		const shouldShowMyJobs = !websiteSettings?.hide_my_jobs_from_candidate_side;
+		const jobSeekerJobsDefaultLink = shouldShowAllJobs
+			? ROUTES_JOBS.JOBSEEKER_ALL_JOBS
+			: shouldShowMyJobs
+			? ROUTES_JOBS.JOBSEEKER_MY_JOBS
+			: ROUTES_JOBS.JOBSEEKER_SUGGESTED_JOBS;
 
 		const mainNavItems = [
 			{
@@ -256,7 +264,7 @@ export class MainNavMenuService {
 						hasPermission: websiteSettings?.show_job_suggestions,
 					},
 				],
-				link: '/job-seeker/jobs/all-jobs',
+				link: jobSeekerJobsDefaultLink,
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -724,7 +732,8 @@ export class MainNavMenuService {
 					{
 						title: 'others.banned_candidates',
 						link: '/admin/banned-candidates',
-						hasPermission: this.currentUserService.isSuperAdmin(),
+						hasPermission:
+							websiteSettings.enable_banned_candidate_screen && this.currentUserService.isSuperAdmin(),
 					},
 					{
 						title: 'settings.offer_settings.offer_settings',

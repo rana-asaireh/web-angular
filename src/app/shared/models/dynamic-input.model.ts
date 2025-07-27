@@ -1,5 +1,5 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { fileUpload } from './file-upload.model';
@@ -99,6 +99,7 @@ export interface DynamicInputConfigs {
 	accept?: string;
 	showPreviewContainer?: boolean;
 	currentOption?: {};
+	appendToRelativeWrapper?: boolean; // this for dropdowns..
 	show_filter_as?: string;
 	min?: number;
 	max?: number;
@@ -209,6 +210,9 @@ export interface Dependency {
 	affecting_field_value: any;
 	condition: any;
 	other_field_to_be_equaled: any;
+}
+export interface IFullNgbTimeStruct extends NgbTimeStruct {
+	hourIn12Format?: string;
 }
 
 export interface SelectedDate extends NgbDate {

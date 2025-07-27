@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
         "both_posting_page": "الأحكام العامة (داخلي وخارجي)",
@@ -9,6 +10,8 @@
         "external_posting_page_update": "تحديث الأحكام العامة (خارجي)",
         "internal_posting_page_update": "تحديث الأحكام العامة (داخلي)",
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
+        "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
+        "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
@@ -229,7 +232,7 @@
         "webex_secret_id": "رقم ويبيكس العميل السري",
         "webex_scope": "مجال ويبيكس",
         "enabled": "مفعل",
-        "linkedin_company_id": "رقم لينكد ان للشركة",      
+        "linkedin_company_id": "رقم لينكد ان للشركة",
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",

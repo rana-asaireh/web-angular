@@ -37,6 +37,7 @@ import { RecaptchaService } from '@modules/auth/recaptcha.service';
 import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
+import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -57,6 +58,7 @@ export class DynamicDocumentService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
+		private documentHelperVariablesService: DocumentHelperVariablesService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -142,7 +144,8 @@ export class DynamicDocumentService {
 					const comma = this.translateService.instant('others.comma_v4');
 					if (data) {
 						const { jobseeker, job_post } = application;
-						const documentContent = data.content;
+						const { basic_details, extra_details } = job_post;
+						let documentContent = data.content;
 						const { job_city, job_post_title } = this.populateJobPostData(job_post);
 						const {
 							education_information,
@@ -338,8 +341,30 @@ export class DynamicDocumentService {
 								name: '${last_incharge_e_signature}',
 								value: this.getSignature({ inputAnswer: currentAnswer }),
 							},
+							{
+								name: '${Org_Structure_Units}',
+								value: this.documentHelperVariablesService.generateOrgStructureUnitsTable({
+									orgStructureUnits: basic_details?.org_structure_units,
+								}),
+							},
+							{
+								name: '${Salary_Scale_Units}',
+								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
+									selectedSalaryScaleUnits: extra_details.salary_scale_units,
+								}),
+							},
 							...checklistVariables,
 						];
+						const orgStructureUnits = basic_details?.org_structure_units;
+						const salaryScaleUnits = extra_details?.salary_scale_units;
+						const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
+							orgStructureUnits,
+							salaryScaleUnits,
+						});
+						documentContent = this.documentHelperVariablesService.replaceHelperVariables({
+							helperVariablesToReplace,
+							content: documentContent,
+						});
 
 						if (currentStage) {
 							// Check if there is any dropdown values or visa managment to get values from backend

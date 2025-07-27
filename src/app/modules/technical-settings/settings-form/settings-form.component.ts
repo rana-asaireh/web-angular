@@ -189,6 +189,16 @@ export class SettingsFormComponent implements OnInit {
 		},
 		validation: { required: true },
 	});
+
+	jobSeekerPreferredCurrency = new Dropdown({
+		key: 'job_seeker_preferred_currency',
+		label: 'technical_settings.preferred_currency',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
+
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
 		label: 'technical_settings.add_national_id',
@@ -246,6 +256,16 @@ export class SettingsFormComponent implements OnInit {
 	enableJobseekerViewAsInternal: DynamicInput = {
 		key: 'enable_jobseeker_view_as_internal',
 		label: 'technical_settings.enable_jobseeker_view_as_internal',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	EnableInternalCandidatesAsAdminUsers: DynamicInput = {
+		key: 'internal_candidates_as_admin_users',
+		label: 'technical_settings.enable_internal_candidates_as_admin_users',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -679,6 +699,15 @@ export class SettingsFormComponent implements OnInit {
 	internalDataHubInput: DynamicInput = {
 		key: 'enable_internal_data_hub',
 		label: 'technical_settings.enable_internal_data_hub',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	bannedCandidateScreen: DynamicInput = {
+		key: 'enable_banned_candidate_screen',
+		label: 'technical_settings.enable_banned_candidate_screen',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -1497,6 +1526,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobSeekerCountryOfResidence,
 			this.jobSeekerNationality,
 			this.jobSeekerSector,
+			this.jobSeekerPreferredCurrency,
 			this.jobPostCountryOfResidence,
 			this.jobPostCity,
 			this.jobPostNationality,
@@ -1570,6 +1600,7 @@ export class SettingsFormComponent implements OnInit {
 				);
 				this.jobPostVisaStatus.options = populateDropDownItems((visaStatusJobPost as List).docs, 'job_post');
 				this.defaultCurrency.options = populateDropDownItems((currencies as List).docs, 'name');
+				this.jobSeekerPreferredCurrency.options = [...(this.defaultCurrency.options ?? [])];
 				this.assignCurrencyExchangeSettings(currencyExchangeService as ActiveService);
 				this.passwordLifeTimeExceptedUsers.options = populateDropDownItems(
 					(usersEmailsData as UsersEmailsData).docs,
@@ -1793,6 +1824,8 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_banned_candidate_screen,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -1921,6 +1954,7 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone,
 					job_post_minimum_education,
 					job_post_job_type,
+					job_seeker_preferred_currency,
 				} = websiteSettingsDefaultValues || {};
 				formValue = {
 					job_post_country_of_residence: job_post_country_of_residence?._id,
@@ -1934,6 +1968,7 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: interview_time_zone?._id,
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
+					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
 				};
 			}
 
@@ -2048,6 +2083,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = show_candidate_document;
 			formValue.internal_database = !!internal_database;
 			formValue.enable_internal_data_hub = enable_internal_data_hub;
+			formValue.enable_banned_candidate_screen = enable_banned_candidate_screen;
+			formValue.internal_candidates_as_admin_users = internal_candidates_as_admin_users;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2299,6 +2336,7 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
 				break;
 			case this.defaultCurrency.key:
+			case this.jobSeekerPreferredCurrency.key:
 				loadData = this.loadCurrencies(event.data.term);
 				break;
 			case this.passwordLifeTimeExceptedUsers.key:
@@ -2372,6 +2410,7 @@ export class SettingsFormComponent implements OnInit {
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
 				job_seeker_can_update_joining_date,
+				job_seeker_preferred_currency,
 				show_applications_by_hiring_manager,
 				can_assign_recruiter,
 				prevent_candidate_from_apply_more_than_job,
@@ -2407,6 +2446,8 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_banned_candidate_screen,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2568,6 +2609,9 @@ export class SettingsFormComponent implements OnInit {
 					...(job_post_job_type && {
 						job_post_job_type,
 					}),
+					...(job_seeker_preferred_currency && {
+						job_seeker_preferred_currency,
+					}),
 				},
 				hidden_fields: hidden_fields?.map((item: any) => {
 					return item.label || item;
@@ -2657,6 +2701,8 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_banned_candidate_screen,
+				internal_candidates_as_admin_users,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
@@ -2826,6 +2872,7 @@ export class SettingsFormComponent implements OnInit {
 			job_post_minimum_education,
 			job_post_sector,
 			job_post_job_type,
+			job_seeker_preferred_currency,
 		} = websiteSettings.default_values || {};
 		const {
 			session_excluded_users,
@@ -2885,6 +2932,17 @@ export class SettingsFormComponent implements OnInit {
 					value: default_currency_obj.name,
 				},
 				this.defaultCurrency,
+			) as Dropdown<string>;
+		}
+
+		if (job_seeker_preferred_currency?._id) {
+			this.jobSeekerPreferredCurrency = this.setupCurrentOption(
+				{
+					id: -1,
+					key: job_seeker_preferred_currency._id,
+					value: job_seeker_preferred_currency.name,
+				},
+				this.jobSeekerPreferredCurrency,
 			) as Dropdown<string>;
 		}
 
@@ -3094,5 +3152,10 @@ export class SettingsFormComponent implements OnInit {
 
 	loadJobTypes({ type, term }: { type: string; term?: string }): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, type);
+	}
+	jobseekerViewUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
+		}
 	}
 }

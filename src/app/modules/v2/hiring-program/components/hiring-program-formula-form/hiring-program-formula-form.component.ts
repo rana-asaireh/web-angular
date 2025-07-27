@@ -5,7 +5,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { HiringProgramService } from '../../services/hiring-program.service';
 import { MatchingFormula } from '@shared/models/hiring-programs.model';
-import { HAS_VALUE_KEY, SALARY_SCALE_UNITS_KEY } from '@shared/constants/hiring-program';
+import { HAS_VALUE_KEY, HAS_VALUE_OPTION, SALARY_SCALE_UNITS_KEY } from '@shared/constants/hiring-program';
 
 @Component({
 	selector: 'hyr-candidate-formula-hiring-program',
@@ -136,6 +136,14 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 			}
 			this.comparisonValues = comparisonValues;
 			this.relationDropdown = relationDropdown;
+		} else {
+			this.resetRelationDropdownOptions();
+		}
+	}
+
+	resetRelationDropdownOptions(): void {
+		if (this.relationDropdown) {
+			this.relationDropdown = { ...this.relationDropdown, options: [HAS_VALUE_OPTION] };
 		}
 	}
 
