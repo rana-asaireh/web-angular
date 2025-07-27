@@ -317,7 +317,10 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	}
 
 	removeCategory(index: number) {
-		this.criteriaForms.removeControl(this.removeSpaces(this.criteriaFormsList.categories[index].name));
+		const category = this.criteriaFormsList?.categories[index];
+		const currentLanguage = this.getFieldTranslation?.currentUserLanguage;
+		const categoryName = category?.translations?.[currentLanguage]?.name || category?.name;
+		this.criteriaForms.removeControl(this.removeSpaces(categoryName));
 		this.criteriaFormsList.categories.splice(index, 1);
 		this.surveyDetails?.categories.splice(index, 1);
 		//retrigger child component
