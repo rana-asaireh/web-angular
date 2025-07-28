@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
@@ -43,12 +43,12 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 import { Subscription } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewActions } from '@shared/models/interview.model';
 import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -139,7 +139,6 @@ export class InterviewItemComponent implements OnInit {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private router: Router,
-		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private interviewService: InterviewService,
@@ -148,6 +147,7 @@ export class InterviewItemComponent implements OnInit {
 		private toastService: ToastService,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private extraFieldsService: ExtraFieldsService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -599,7 +599,7 @@ export class InterviewItemComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			viewFile(fileKey, this.route, this.router);
+			this.filesService.openFile(fileKey);
 		}
 	}
 

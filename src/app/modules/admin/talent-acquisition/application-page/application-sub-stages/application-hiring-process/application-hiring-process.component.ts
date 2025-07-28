@@ -682,6 +682,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			}) => {
 				this.isLoading = true;
 				const { setModalLoadingFalse } = result;
+				modalReference.componentInstance.loading = true;
 				this.talentAcquisitionService
 					.moveToStage(result)
 					.subscribe(
@@ -693,9 +694,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 								},
 							);
 							this.checkIfStageHasAnyDocuments();
+							modalReference.componentInstance.loading = false;
 							this.modalService.dismissAll();
 						},
 						() => {
+							modalReference.componentInstance.loading = false;
 							this.isLoading = false;
 						},
 					)
@@ -865,8 +868,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.interviewForm.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		const formValue = this.interviewForm.value;
+		const { someOriginalTimesInvalid } = this.interviewService.prepareFilteredInterviewTimes({
+			formValue,
+			selectedDates: this.selectedDates,
+		});
+		if (this.interviewForm.valid && someOriginalTimesInvalid) {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('interview.minimum_time_should_be_one_hour_or_more'),
+				isWarning: true,
+			});
+		}
 		if (
 			this.interviewForm.valid &&
+			!someOriginalTimesInvalid &&
 			(formValue?.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED || Object.keys(this.selectedDates).length)
 		) {
 			this.inviteBtnDisabled = true;

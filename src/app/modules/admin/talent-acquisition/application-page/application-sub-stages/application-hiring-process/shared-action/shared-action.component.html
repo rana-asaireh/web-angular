@@ -109,5 +109,6 @@
 		[enableNotifyCandidate]="false"
 		(confirm)="modalConfirmed({ comment: $event })"
 		(closeModal)="closeModal()"
+		[loading]="isLoading"
 	></hyr-reason-input-modal>
 </ng-template>

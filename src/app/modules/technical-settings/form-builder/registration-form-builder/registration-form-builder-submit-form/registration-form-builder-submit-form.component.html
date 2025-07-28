@@ -8,7 +8,7 @@
 	<form class="row no-gutters flex-column flex-md-row pt-1">
 		<div class="col-md-10">
 			<div class="d-flex flex-column mt-2 mb-3 pr-2 ml-n3">
-				<div class="d-flex justify-content-between">
+				<div class="d-flex justify-content-between align-items-center">
 					<div class="col-md-6">
 						<hyr-dynamic-input-painter
 							[formGroup]="mainRegistrationFormGroup"
@@ -30,6 +30,18 @@
 						icon="ri-settings-line"
 						label="settings.form_builder.advanced_settings"
 					></hyr-button>
+				</div>
+				<div class="d-flex justify-content-between align-items-center">
+					<hyr-dynamic-input-painter
+						[formGroup]="mainRegistrationFormGroup"
+						[inputData]="descriptionEnInput"
+						class="col-md-6"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="mainRegistrationFormGroup"
+						[inputData]="descriptionArInput"
+						class="col-md-6"
+					></hyr-dynamic-input-painter>
 				</div>
 				<div class="d-flex justify-content-between flex-wrap pt-4">
 					<div class="col-12 col-xl-3">

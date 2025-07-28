@@ -15,7 +15,7 @@
 		<a
 			*ngSwitchCase="INPUT_BUILDER_TYPES.UPLOAD"
 			class="text-color"
-			[href]="apiPaths.files.getFile.replace('{file_key}', fieldValue)"
+			[href]="apiPaths.files.getFile.replace('{file_key}', fieldValue) + '&token=' + currentUserToken"
 			target="_blank"
 			>{{ 'others.view' | translate }}</a
 		>

@@ -19,7 +19,6 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
-import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_DATE_FORMAT, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -31,6 +30,8 @@ import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-c
 import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { Applicant } from '@shared/models/applicant';
+import { FilesService } from '@shared/services/files.service';
+import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 
 @Injectable({
 	providedIn: 'root',
@@ -46,6 +47,7 @@ export class DashboardV2Service {
 		private websiteSettingsService: WebsiteSettingsService,
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private filesService: FilesService,
 	) {
 		this.loadWebsiteSettings();
 	}
@@ -720,14 +722,18 @@ export class DashboardV2Service {
 						isButton: true,
 						icon: 'ri-download-fill',
 						clicked: () => {
-							downloadFile(
-								apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(offer_file)),
-								offer_file,
-							);
+							this.filesService.downloadFile({
+								fileKey: encodeURIComponent(offer_file),
+								fileName: offer_file,
+							});
 						},
 					},
 					total_salary: !isNaN(salary_to_be_offered)
-						? parseFloat(String(salary_to_be_offered)).toFixed(this.numberOfDecimalDigits)
+						? formatNumberForCurrentLanguage({
+								value: parseFloat(String(salary_to_be_offered)),
+								numberOfDecimalDigits: this.numberOfDecimalDigits,
+								targetLanguage: LANGUAGE.EN,
+						  })
 						: '',
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
@@ -735,7 +741,6 @@ export class DashboardV2Service {
 			},
 		);
 	}
-
 	getRecruitmentConversionsList(params: any): Observable<any> {
 		return this.http.get(apiPaths.dashboard.recruitmentConversions, { params }).pipe(
 			map((data: any) => {

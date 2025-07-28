@@ -71,6 +71,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validation: {
 			required: true,
@@ -351,13 +353,14 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		});
 
 		modalRef.componentInstance.formSubmitted.subscribe((checkListItemsApprovers: EditApprovalsModalResultData) => {
-			this.submitForm({ checkListItemsApprovers });
+			this.submitForm({ checkListItemsApprovers, modalRef });
 		});
 	}
 
 	submitForm({
 		rejectionReason,
 		checkListItemsApprovers,
+		modalRef,
 	}: {
 		rejectionReason?: {
 			reason?: string;
@@ -366,6 +369,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			notify_candidate?: boolean;
 		};
 		checkListItemsApprovers?: EditApprovalsModalResultData;
+		modalRef?: NgbModalRef;
 	} = {}): void {
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
@@ -378,6 +382,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
+			modalRef,
 			...rejectionReason,
 		});
 	}

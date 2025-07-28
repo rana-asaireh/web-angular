@@ -25,9 +25,7 @@ import { Applicant, JobOffer } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
-import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicDocumentModalComponent } from 'src/app/modules/admin/dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
-import { apiPaths } from '@shared/api-paths';
 import { JobTemplateService } from 'src/app/modules/admin/job-templates/services/job-template.service';
 import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -35,7 +33,6 @@ import { IntegrationsService } from '@shared/services/integrations/integrations.
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
-
 import {
 	BAYANATI_GRADE,
 	COMPOSITE,
@@ -65,6 +62,8 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SignatureData } from '@shared/models/dynamic-document.model';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { Admin } from '@shared/models/admin.model';
+import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -156,6 +155,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private joiningDateInputService: JoiningDateFieldService,
 		private profileSchemaService: ProfileSchemaService,
 		private jobPostListService: JobPostListService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -339,7 +339,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	checkOfficersCanDoActions(officers: Admin[]): boolean {
-		return !!officers.find((officer: Admin) => (officer?._id || officer) === this.currentUserObject?._id);
+		return !!officers.some((officer: Admin) => (officer?._id || officer) === this.currentUserObject?._id);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -370,6 +370,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return !!approvers?.approvers?.length;
 			});
 		}
+		this.isLoading = false;
 	}
 
 	enableDisableUploadFormControl(): void {
@@ -514,7 +515,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	showChecklistItemApprovalModal({ isAccept }: { isAccept: boolean }): void {
-		const modal = this.checklistAction.openChecklistApprovalModal({ isAccept, checklistItem: this.item });
+		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
+		modal.componentInstance.isAccept = isAccept;
+		modal.componentInstance.checklistItem = this.item;
 		modal.result.then(
 			(result: any) => {
 				this.checklistItemApproval({ accepted: isAccept, result });
@@ -545,21 +548,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		const { input_definition } = this.item || {};
 		const { is_joining_date, is_joining_date_time } = input_definition || {};
-
-		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant(
-					`talent_acquisition.${accepted ? 'approved_done_successfully' : 'rejection_done_successfully'}`,
-				),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
-			this.checklistItemUpdated.emit();
-			if (is_joining_date || is_joining_date_time) {
-				this.initializeDateInput();
-			}
-		});
+		this.isLoading = true;
+		this.ref.detectChanges();
+		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						`talent_acquisition.${accepted ? 'approved_done_successfully' : 'rejection_done_successfully'}`,
+					),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.checklistItemUpdated.emit();
+				if (is_joining_date || is_joining_date_time) {
+					this.initializeDateInput();
+				}
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	isFileUploaded(): boolean {
@@ -838,15 +847,21 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return incharge?.join(', ') || '';
 	}
 
+	hasHiringManagerInApprovers(): boolean {
+		return !!this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
+	}
+
 	isHiringManagerTurn(): boolean {
-		const currentUser = this.currentUserService.getUserData()?.user;
+		const isHiringManager = this.currentUserService.isHiringManager();
+		if (!isHiringManager || !this.hasHiringManagerInApprovers()) {
+			return false;
+		}
 		return (
-			this.currentUserService.isHiringManager() &&
-			this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER) &&
-			currentUser &&
-			!!this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
-				admins.some(({ _id }) => _id === currentUser._id),
-			)
+			this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+				admins.some(
+					({ _id }) => _id && this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+				),
+			) || false
 		);
 	}
 
@@ -945,16 +960,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	viewDefaultDocument(): void {
 		if (this.itemValue?.fixed_document) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.itemValue?.fixed_document)),
-			);
+			this.filesService.downloadFile({ fileKey: this.itemValue?.fixed_document });
 		}
 	}
 
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)));
+			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName) });
 		}
 	}
 
@@ -1141,6 +1154,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		const { hospital, referrersFormArray } = this.formGroup?.getRawValue() || {};
 		this.isLoading = true;
+		if (dynamicModal) {
+			dynamicModal.componentInstance.isLoading = true;
+		}
 		const additionalData = this.prepareAdditionalData();
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
@@ -1176,7 +1192,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
-				this.isLoading = false;
 				const inputDefinition = this.item.input_definition;
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
@@ -1186,6 +1201,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			},
 			() => {
 				this.isLoading = false;
+
+				if (dynamicModal) {
+					dynamicModal.componentInstance.isLoading = false;
+				}
 				this.ref.detectChanges();
 			},
 		);

@@ -218,7 +218,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						values: this.inputData?.options?.map((option: any) => {
 							const isShown = option?.schemaConfig?.isCheckBoxShown;
 							return {
-								key: option._id,
+								key: option._id || option.option,
 								value: option.option,
 								label: option.label,
 								secondary_label: option.count || option.secondary_label,
@@ -590,12 +590,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 		let dateValue = '';
 		if (value) {
 			if (Array.isArray(value)) {
-				dateValue = value[0];
+				dateValue = value?.[0];
 			} else {
 				dateValue = value;
 			}
 
-			if (typeof dateValue !== 'object') {
+			if (typeof dateValue !== 'object' && dateValue) {
 				dateValue = generateDateObject(dateValue);
 			}
 		}

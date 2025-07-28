@@ -6,17 +6,14 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 import { map } from 'rxjs/operators';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { Applicant } from '@shared/models/applicant';
-import { CheckListItem, Stage } from '@shared/models/stages.model';
+import { CheckListItem } from '@shared/models/stages.model';
 import { VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ChecklistModalComponent } from './checklist-item/checklist-modal/checklist-modal.component';
-import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 @Injectable({
 	providedIn: 'root',
 })
 export class ChecklistActionService {
-	constructor(private http: HttpClient, private modalService: NgbModal) {}
+	constructor(private http: HttpClient) {}
 
 	/**
 	 * get application stage checklist items values
@@ -124,44 +121,4 @@ export class ChecklistActionService {
 					!checklist.checklist.can_confirm?.length))
 		);
 	};
-
-	openChecklistApprovalModal({
-		isAccept,
-		checklistItem,
-	}: {
-		isAccept: boolean;
-		checklistItem: CheckListItem;
-	}): NgbModalRef {
-		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
-		modal.componentInstance.isAccept = isAccept;
-		modal.componentInstance.checklistItem = checklistItem;
-		return modal;
-	}
-
-	openChecklistActionModal({
-		currentStage,
-		applicantData,
-		onActionPerformed,
-	}: {
-		currentStage?: Stage;
-		applicantData: Applicant;
-		onActionPerformed?: () => void;
-	}): void {
-		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-			centered: true,
-			size: 'xl',
-		});
-		modal.componentInstance.currentStage = currentStage;
-		modal.componentInstance.application = applicantData;
-		modal.componentInstance.jobPost = applicantData.job_post;
-		modal.componentInstance.actionPerformed.subscribe(() => {
-			if (onActionPerformed) {
-				onActionPerformed();
-			}
-		});
-		modal.result.then(
-			_ => {},
-			() => {},
-		);
-	}
 }

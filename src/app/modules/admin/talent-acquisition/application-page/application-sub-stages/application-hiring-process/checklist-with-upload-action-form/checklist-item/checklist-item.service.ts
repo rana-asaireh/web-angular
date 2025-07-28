@@ -12,7 +12,7 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -581,5 +581,24 @@ export class ChecklistItemService {
 		return Object.values(IN_CHARGE).map(inCharge => {
 			return { _id: inCharge, option: this.translateService.instant(`settings.roles.${inCharge}`) };
 		});
+	}
+
+	getChecklistItemVariables({
+		jobApplicationId,
+	}: {
+		jobApplicationId: string;
+	}): Observable<{ name: string; value: string }[]> {
+		return this.http
+			.get<{ name: string; value: string }[]>(
+				apiPaths.admin.talentAcquisition.checklistVariables.replace('{application_id}', jobApplicationId),
+			)
+			.pipe(
+				map(data => {
+					return data.map(({ name, value }) => ({
+						name: '${' + name + '}',
+						value: value || '',
+					}));
+				}),
+			);
 	}
 }

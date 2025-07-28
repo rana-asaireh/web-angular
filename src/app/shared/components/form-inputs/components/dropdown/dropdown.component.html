@@ -19,6 +19,7 @@
 			(remove)="removed($event)"
 			(clear)="cleared($event)"
 			(open)="opened($event)"
+			(close)="closed()"
 			[readonly]="input?.config?.isDisabled || input?.config?.isReadOnly"
 			[placeholder]="
 				input['placeholder']
@@ -39,6 +40,7 @@
 			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
 			[isWithCancelSelectedItemConfirmation]="input?.config?.isWithCancelSelectedItemConfirmation"
 			[cancelConfirmationMessage]="input?.config?.cancelConfirmationMessage"
+			[appendTo]="input?.config?.appendToRelativeWrapper ? 'dropdown-relative-wrapper' : ''"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">

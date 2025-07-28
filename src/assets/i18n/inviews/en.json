@@ -8,6 +8,7 @@
         "and" : " and ",
         "expired" : "Expired",
         "re_invite_header" :"Re-invite Confirmation",
+        "completed_inviews": "The inviews interview has been submitted by the candidate",
         "re_invite_body" :"Are you sure you want to Re-invite Candidate?",
         "withdraw_header" : "Withdraw Invitation",
         "withdraw_body" :"Are you sure you want to Withdraw Invitation?",

@@ -11,8 +11,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { EducationInformation, Profile } from '@shared/models/profile.model';
-import { ActivatedRoute, Router } from '@angular/router';
-import { downloadFile, isImage, isVideo, viewFile } from '@shared/utilities/download-file';
+import { isImage, isVideo } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -24,8 +23,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { isNotNullable } from '@shared/utilities/object';
-import { Translation } from '@shared/models/translations.model';
-import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
+import { CompositeSchemaUtilType, ProfileTranslationPipe } from '@shared/models/profile-schema-builder.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -33,6 +31,7 @@ import { COMPOSITE } from '@shared/constants/general';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CvConfirmationModalComponent } from '../components/profile-v2/cv-confirmation-modal/cv-confirmation-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { DEFAULT_PROFILE_FIELD_VALUE } from '@shared/constants/profile';
 
 @Injectable({
 	providedIn: 'root',
@@ -45,8 +44,6 @@ export class ProfileService {
 		private translateService: TranslateService,
 		private tagsService: TagsService,
 		private currentUser: CurrentUserService,
-		private router: Router,
-		private route: ActivatedRoute,
 		private websiteSettingService: WebsiteSettingsService,
 		private modalService: NgbModal,
 		private toastService: ToastService,
@@ -107,7 +104,7 @@ export class ProfileService {
 					});
 					return text || '-';
 				},
-				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
+				text: (data: ProfileTranslationPipe | string[]) => {
 					if (Array.isArray(data) && data?.length) {
 						return data
 							.map((fieldData: any) => {
@@ -176,6 +173,15 @@ export class ProfileService {
 								}`
 						: '-';
 				},
+				dropdown_list: (fieldValue: ProfileTranslationPipe | ProfileTranslationPipe[], field: DynamicInput) => {
+					return this.dropDownListFormatValue({ fieldValue, field });
+				},
+				multiple_choices: (fieldValue: string[], field: DynamicInput) => {
+					return this.multipleChoicesFormatValue({ fieldValue, field });
+				},
+				single_choices: (fieldValue: string, field: DynamicInput) => {
+					return this.getTranslatedValue({ value: fieldValue, field });
+				},
 			},
 			dataSource: {
 				tags: (field: DynamicInput) =>
@@ -191,7 +197,7 @@ export class ProfileService {
 					}),
 			},
 			actions: {
-				downloadFile: (fileKey: string) => this.downloadORViewFile(fileKey, this.route, this.router),
+				downloadFile: (fileKey: string) => this.downloadORViewFile(fileKey),
 			},
 			changeApiValue: {
 				tags: (value: Tag[]) => {
@@ -209,6 +215,47 @@ export class ProfileService {
 			},
 		};
 	}
+
+	multipleChoicesFormatValue = ({ fieldValue, field }: { fieldValue: string[]; field: DynamicInput }): string => {
+		if (!fieldValue?.length) {
+			return DEFAULT_PROFILE_FIELD_VALUE;
+		}
+
+		return fieldValue
+			.map(value => this.getTranslatedValue({ field, value }))
+			.join(this.translateService.instant('others.comma_v4'));
+	};
+
+	dropDownListFormatValue = ({
+		fieldValue,
+		field,
+	}: {
+		fieldValue: ProfileTranslationPipe | ProfileTranslationPipe[];
+		field: DynamicInput;
+	}) => {
+		if (Array.isArray(fieldValue)) {
+			if (!fieldValue.length) {
+				return DEFAULT_PROFILE_FIELD_VALUE;
+			}
+			return fieldValue
+				.map(({ job_seeker }) => this.getTranslatedValue({ field, value: job_seeker }))
+				.join(this.translateService.instant('others.comma_v4'));
+		}
+
+		return this.getTranslatedValue({
+			field,
+			value: fieldValue.job_seeker,
+		});
+	};
+
+	getTranslatedValue = ({ field, value }: { field: DynamicInput; value: string }): string => {
+		if (!value) {
+			return DEFAULT_PROFILE_FIELD_VALUE;
+		}
+		const translationsPrefix = field?.config?.translationsPrefix || '';
+		const translationKey = `${translationsPrefix}.${value}`;
+		return this.translateService.instant(translationKey);
+	};
 
 	// submit skills modal data
 	submitSkills(data: any): Observable<any> {
@@ -293,12 +340,11 @@ export class ProfileService {
 		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 
-	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
-		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+	downloadORViewFile(fileKey: string): void {
 		if (!isVideo(fileKey) && !isImage({ fileKey })) {
-			viewFile(fileKey, route, router);
+			this.filesService.openFile(fileKey);
 		} else {
-			downloadFile(fileUrl);
+			this.filesService.downloadFile({ fileKey });
 		}
 	}
 	getUserProfilePicture(profilePictureUrl: string): Observable<{ sanitizedImg: SafeUrl; imgUrl: string }> {
@@ -364,7 +410,7 @@ export class ProfileService {
 		const fileKey = defaultCv?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
 
 		if (fileKey) {
-			viewFile(fileKey, this.route, this.router);
+			this.filesService.openFile(fileKey);
 		} else {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),

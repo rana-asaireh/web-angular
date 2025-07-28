@@ -7,9 +7,10 @@ import { Stage } from '@shared/models/stages.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
-import { ChecklistActionService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-action.service';
 import { Applicant } from '@shared/models/applicant';
 import { BREAKING_SPACE } from '@shared/constants/unicodes';
+import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -36,8 +37,8 @@ export class ApplicationCardComponent implements OnInit {
 	constructor(
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private checklistActionService: ChecklistActionService,
 		private router: Router,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -62,14 +63,19 @@ export class ApplicationCardComponent implements OnInit {
 			({ _id }: Stage) => _id === applicantData?.current_stage.stage?._id,
 		);
 	}
-
 	openOnboardingModal({ applicantData, currentStage }: { applicantData: Applicant; currentStage: Stage }): void {
-		this.checklistActionService.openChecklistActionModal({
-			currentStage,
-			applicantData,
-			onActionPerformed: () => {
-				this.actionPerformed.emit();
-			},
+		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
+			size: 'xl',
 		});
+		modal.componentInstance.currentStage = currentStage;
+		modal.componentInstance.application = applicantData;
+		modal.componentInstance.jobPost = applicantData.job_post;
+		modal.componentInstance.actionPerformed.subscribe(() => {
+			this.actionPerformed.emit();
+		});
+		modal.result.then(
+			_ => {},
+			() => {},
+		);
 	}
 }

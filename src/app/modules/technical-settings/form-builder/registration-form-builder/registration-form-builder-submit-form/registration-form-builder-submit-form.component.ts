@@ -78,6 +78,29 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	currentMoveType = this.moveTypes.EXTERNAL;
 	websiteSettings!: WebsiteSettings;
 	lang = LANGUAGE.EN;
+	descriptionEnInput: DynamicInput = {
+		key: 'description_en',
+		label: 'settings.form_builder.form_description_en_label',
+		placeholder: 'Enter',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		config: {
+			removeControllerOnDestroy: true,
+			hideTopLabel: false,
+			rows: 5,
+		},
+	};
+
+	descriptionArInput: DynamicInput = {
+		key: 'description_ar',
+		label: 'settings.form_builder.form_description_ar_label',
+		placeholder: 'Enter',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		config: {
+			removeControllerOnDestroy: true,
+			hideTopLabel: false,
+			rows: 5,
+		},
+	};
 
 	constructor(
 		public modalService: NgbModal,
@@ -147,25 +170,25 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	initFormDetailsAndAvailableInputsList(): void {
 		combineLatest([
 			this.registrationFormBuilderService.getRegistrationFormDetails(this.registrationFormId),
-			this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }),
+			this.fieldsBuilderService.getAvailableInputsList({ limit: 500, with_upload: false }),
 		]).subscribe(([registrationFormDetails, availableInputsList]) => {
 			this.registrationFormData = registrationFormDetails;
+			const { description, category, name } = registrationFormDetails;
 			this.mainRegistrationFormGroup.patchValue({
-				formName: registrationFormDetails.name,
-				category:
-					typeof registrationFormDetails.category === 'string'
-						? registrationFormDetails.category
-						: registrationFormDetails.category?._id,
+				formName: name,
+				category: typeof category === 'string' ? category : category?._id,
+				description_en: description?.translations?.EN || '',
+				description_ar: description?.translations?.AR || '',
 			});
-			if (registrationFormDetails.category && typeof registrationFormDetails.category !== 'string') {
+			if (category && typeof category !== 'string') {
 				this.categoryInput = {
 					...this.categoryInput,
 					config: {
 						...(this.categoryInput.config || {}),
 						currentOption: {
 							id: -1,
-							key: registrationFormDetails.category._id,
-							value: registrationFormDetails.category.name,
+							key: category._id,
+							value: category.name,
 						},
 					},
 				};
@@ -187,12 +210,14 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	getAvailableInputsList(removeAlreadySelectedFields = false): void {
-		this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }).subscribe((data: JobSeekerDynamicField) => {
-			this.availableInputsList = data.docs;
-			if (removeAlreadySelectedFields) {
-				this.loopAvailableFieldsToRemoveSelected();
-			}
-		});
+		this.fieldsBuilderService
+			.getAvailableInputsList({ limit: 500, with_upload: false })
+			.subscribe((data: JobSeekerDynamicField) => {
+				this.availableInputsList = data.docs;
+				if (removeAlreadySelectedFields) {
+					this.loopAvailableFieldsToRemoveSelected();
+				}
+			});
 	}
 
 	loopAvailableFieldsToRemoveSelected(): void {
@@ -418,6 +443,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		if (isSectionsFormValid && isAllStepsContainsSections && this.mainRegistrationFormGroup.value.formName) {
 			this.isCreateBtnDisabled = true;
+			const { description_en, description_ar } = this.mainRegistrationFormGroup.value;
 			const formSchema: RegistrationForm = {
 				_id: this.registrationFormId,
 				name: this.mainRegistrationFormGroup.value.formName.trim(),
@@ -445,6 +471,15 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 							};
 						}),
 					};
+				}),
+				...((description_en || description_ar) && {
+					description: {
+						description: description_en || description_ar || '',
+						translations: {
+							AR: description_ar || '',
+							EN: description_en || '',
+						},
+					},
 				}),
 			};
 			this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
