@@ -647,16 +647,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (this.item.document || isDynamicDocument) {
 					if (this.item.can_confirm?.length) {
 						return (
-							(this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-								this.item.input_definition?.type !== DYNAMIC_DOCUMENT) ||
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
 							(isDynamicDocument &&
 								this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					} else {
 						return (
-							(this.lastAction.created_by._id?._id === this.currentUserObject?._id &&
-								isDynamicDocument) ||
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
 							(isDynamicDocument &&
 								this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item })) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
@@ -699,7 +697,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				const canDoActionOnDynamicDocument =
 					!this.lastAction?.file || !!(this.lastAction.file && isCurrentUserIncharge);
 				const isCurrentUserDidTheLastAction =
-					(this.lastAction.created_by._id?._id === this.currentUserObject?._id && !isDynamicDocument) ||
+					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
 					(isDynamicDocument &&
 						this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED &&
 						!!this.lastAction?.file &&
