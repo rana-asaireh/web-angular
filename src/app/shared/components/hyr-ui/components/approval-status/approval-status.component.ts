@@ -30,14 +30,17 @@ export class ApprovalStatusComponent implements OnInit {
 	}
 
 	generateApproverName(): void {
-		this.approverName = this.joinArrayPipe.transform(
+		const approversName = this.joinArrayPipe.transform(
 			Array.isArray(this.approver) ? this.approver : [this.approver],
 			this.approverNameKey,
 			this.translateService.instant('others.comma_v4'),
 		);
+
 		if (this.delegatee) {
-			this.onBehalfName = this.approverName;
 			this.approverName = this.delegatee.full_name;
+			this.onBehalfName = approversName;
+		} else {
+			this.approverName = approversName;
 		}
 	}
 

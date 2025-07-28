@@ -11,8 +11,6 @@ export class UserFullNameComponent implements OnInit {
 	@Input() delegatee: Admin | any;
 	actor?: Admin;
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.actor = this.delegatee || this.user;
 	}
