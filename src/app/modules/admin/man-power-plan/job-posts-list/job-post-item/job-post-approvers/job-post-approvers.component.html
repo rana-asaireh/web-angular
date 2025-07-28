@@ -37,7 +37,7 @@
 			<hyr-approval-status
 				[status]="jobStatus[lastJobPostApprovalStatus?.status?.name || '']"
 				[approver]="lastJobPostApprovalStatus?.by"
-				[onBehalf]="lastJobPostApprovalStatus?.on_behalf"
+				[delegatee]="lastJobPostApprovalStatus?.delegatee"
 			></hyr-approval-status>
 		</span>
 		<span *ngIf="lastJobPostApprovalStatus?.at">
