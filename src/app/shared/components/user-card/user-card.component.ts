@@ -57,7 +57,7 @@ export class UserCardComponent implements OnInit {
 		if (userData) {
 			this.user = userData.user;
 			this.userRole = this.rolesService.getRoleNameByLanguage({ roles: this.user.roles });
-			this.getUserFullName();
+			this.setUserFullName();
 		}
 		this.currentUserService.userData$.subscribe(data => {
 			if (data && data.user) {
@@ -89,7 +89,7 @@ export class UserCardComponent implements OnInit {
 		});
 	}
 
-	getUserFullName(): void {
+	setUserFullName(): void {
 		const { full_name, type, name, delegatee } = this.user || {};
 		this.userFullName = delegatee?.full_name ?? (type === USER_TYPES.AGENCY ? name ?? full_name : full_name) ?? '';
 	}

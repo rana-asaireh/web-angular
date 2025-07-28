@@ -19,6 +19,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,6 +32,7 @@ export class ChecklistItemService {
 		private translateService: TranslateService,
 		private http: HttpClient,
 		private modalService: NgbModal,
+		private jobPostListService: JobPostListService,
 
 		private toastService: ToastService,
 	) {
@@ -156,7 +158,10 @@ export class ChecklistItemService {
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
 						!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
 					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.current_approver?.officer_approvers?.some(({ _id }) => this.userId === _id))
+						this.jobPostListService.isUserCurrentApprover({
+							approvers: item?.current_approver?.officer_approvers,
+							currentUserId: this.userId,
+						}))
 				);
 			}
 			// check for hiring manager
