@@ -221,21 +221,23 @@
 			<label
 				class="mb-0 d-flex flex-column row-gap-1 align-items-end"
 				*ngIf="
-					!isCandidate &&
 					((item.document && !isFileUploaded()) ||
 						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
 						((item.incharge.length ||
 							(item?.assign_incharge_during_hiring_process && !item?.defined_incharge?.defined)) &&
 							!item.two_way_upload)) &&
-						(!isVisaDropdown || needsVisa)
+					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>
-				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING" class="text-warning font-weight-bold">{{
-					'talent_acquisition.pending' | translate
-				}}</span>
+				<span
+					*ngIf="!isCandidate && getFieldStatus() === CHECKLIST_STATUS.PENDING"
+					class="text-warning font-weight-bold"
+					>{{ 'talent_acquisition.pending' | translate }}</span
+				>
 				<span
 					class="fs-12 font-italic text-color text-break"
 					*ngIf="
+						!isCandidate &&
 						(!item.request_on_demand || itemValue?.checklist?.on_demand?.shared) &&
 						(!item.assign_incharge_during_hiring_process || itemValue?.checklist?.defined_incharge?.defined)
 					"
@@ -243,7 +245,7 @@
 					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
 					<span
 						class="fs-12 font-italic text-color"
-						*ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()"
+						*ngIf="!isCandidate && item.two_way_upload && isCurrentUserTheFirstUploader()"
 					>
 						{{ 'talent_acquisition.first' | translate }}
 					</span>
@@ -272,11 +274,11 @@
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
 				*ngIf="
+					!isCandidate &&
 					(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 					(!isVisaDropdown || needsVisa) &&
 					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
-					lastAction?.created_by?._id !== currentUserObject?._id &&
-					!isCandidate
+					lastAction?.created_by?._id !== currentUserObject?._id
 				"
 			>
 				{{
@@ -287,16 +289,19 @@
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
 				*ngIf="
+					!isCandidate &&
 					lastAction &&
 					getFieldStatus() === CHECKLIST_STATUS.PENDING &&
 					item.can_confirm?.length &&
-					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
-					!isCandidate
+					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
 				"
 			>
 				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
 			</label>
-			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
+			<label
+				class="mb-0 fs-12 font-italic text-color align-self-end"
+				*ngIf="!isCandidate && isConfirmedStatusVisible()"
+			>
 				{{
 					'talent_acquisition.confirmed_by'
 						| translate
@@ -307,7 +312,7 @@
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
 			<label
-				*ngIf="isFieldStatusVisible() && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+				*ngIf="!isCandidate && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
 				class="d-flex align-self-end mb-0 fs-12 text-color font-italic"
 			>
 				<hyr-approval-status
