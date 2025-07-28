@@ -30,7 +30,6 @@ import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 import {
 	DEFAULT_EVALUATION_FORM_SCORE,
 	SERVICE_PROVIDER_GROUPS,
-	URL_REGEX,
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
 	HTTPS_URL_REGEX,
@@ -46,6 +45,7 @@ import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
+import { URL_REGEX } from '@shared/constants/regex';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
