@@ -174,12 +174,14 @@ export interface JobPostList {
 	totalPages: number;
 }
 
+export interface JobCloseOptions {
+	send_email?: boolean;
+	move_to_unsuccessful_stage?: boolean;
+	notify_hiring_managers?: boolean;
+}
+
 export interface CloseJobPost {
 	jobPostId: string;
-	closeJobParams: {
-		send_email?: boolean;
-		notify_hiring_managers?: boolean;
-		move_to_unsuccessful_stage?: boolean;
-	};
+	closeJobParams: JobCloseOptions;
 	moveToUnsuccessful?: boolean;
 }

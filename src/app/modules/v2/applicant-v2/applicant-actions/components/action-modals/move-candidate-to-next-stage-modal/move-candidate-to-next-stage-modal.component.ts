@@ -21,6 +21,7 @@ import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/serv
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
+import { JobCloseOptions } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -45,11 +46,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	notifyCandidateOnceMoved!: boolean;
 	canShowNotifyCcStakeHolder = false;
 	shouldCloseJob = false;
-	closeJobFormValues?: {
-		send_email?: boolean;
-		move_to_unsuccessful_stage?: boolean;
-		notify_hiring_managers?: boolean;
-	};
+	closeJobFormValues?: JobCloseOptions;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -142,6 +139,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		return true;
 	}
 
+	onResultUpdated({ formValue }: { formValue?: JobCloseOptions } = {}): void {
+		this.shouldCloseJob = !!formValue;
+		this.closeJobFormValues = formValue;
+		this.handleNextStageActions();
+	}
+
 	showVacancyFulfillmentConfirmation(): void {
 		this.jobsV2Service
 			.openCloseJobPostModal({
@@ -149,20 +152,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
 			})
 			.subscribe(
-				(formValue: {
-					send_email?: boolean;
-					move_to_unsuccessful_stage?: boolean;
-					notify_hiring_managers?: boolean;
-				}) => {
-					this.shouldCloseJob = true;
-					this.closeJobFormValues = formValue;
-					this.handleNextStageActions();
-				},
-				() => {
-					this.shouldCloseJob = false;
-					this.closeJobFormValues = undefined;
-					this.handleNextStageActions();
-				},
+				(formValue: JobCloseOptions) => this.onResultUpdated({ formValue }),
+				() => this.onResultUpdated(),
 			);
 	}
 
@@ -177,13 +168,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			jobDetails: jobDetailsForVacancy,
 			nextStage: this.nextStage,
 		});
-
-		if (willFulfillAllVacancies) {
-			this.showVacancyFulfillmentConfirmation();
-		} else {
-			this.shouldCloseJob = false;
-			this.handleNextStageActions();
-		}
+		willFulfillAllVacancies ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}
 
 	private handleNextStageActions(): void {
