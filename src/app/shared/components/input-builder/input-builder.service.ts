@@ -118,13 +118,14 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
-			...(isNotNullable(formValues.is_joining_date) && {
+			...(formValues.is_joining_date && {
 				is_joining_date: !!formValues.is_joining_date,
-				allowed_joining_days: formValues?.allowed_joining_days || [],
 			}),
-			...(isNotNullable(formValues.is_joining_date_time) && {
+			...(formValues.is_joining_date_time && {
 				is_joining_date_time: !!formValues.is_joining_date_time,
-				allowed_joining_days: formValues.allowed_joining_days,
+			}),
+			...((formValues.is_joining_date || formValues.is_joining_date_time) && {
+				allowed_joining_days: formValues?.allowed_joining_days || [],
 				selected_joining_dates: selectedJoiningDate,
 			}),
 			add_signature: !!formValues.add_signature,
