@@ -1021,6 +1021,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isFieldStatusVisible(): boolean {
+		if (this.isCandidate) {
+			return false;
+		}
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
 		const whoDidTheLastAction = this.lastAction?.created_by;
