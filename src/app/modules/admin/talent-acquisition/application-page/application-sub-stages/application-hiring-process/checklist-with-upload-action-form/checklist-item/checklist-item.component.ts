@@ -858,9 +858,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		return (
 			this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
-				admins.some(
-					({ _id }) => _id && this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-				),
+				admins.some(({ _id }) => _id && this.currentUserId === _id),
 			) || false
 		);
 	}
