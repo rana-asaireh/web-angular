@@ -141,18 +141,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		}
 		return true;
 	}
-	willFulfillAllVacancies(): boolean {
-		if (this.nextStage.order !== STAGE_ORDER.SUCCESSFUL) {
-			return false;
-		}
-
-		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } =
-			this.jobDetails || {};
-		const { applications_count: currentSuccessfulCount = 0 } =
-			stages_clone.find(({ order }) => order === STAGE_ORDER.SUCCESSFUL) || {};
-
-		return currentSuccessfulCount + 1 === totalVacancies;
-	}
 
 	showVacancyFulfillmentConfirmation(): void {
 		this.jobsV2Service
@@ -184,7 +172,13 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			return;
 		}
 
-		if (this.willFulfillAllVacancies()) {
+		const jobDetailsForVacancy = this.jobDetails as JobPostGETModel;
+		const willFulfillAllVacancies = this.jobPostListService.getCurrentSuccessfulCount({
+			jobDetails: jobDetailsForVacancy,
+			nextStage: this.nextStage,
+		});
+
+		if (willFulfillAllVacancies) {
 			this.showVacancyFulfillmentConfirmation();
 		} else {
 			this.shouldCloseJob = false;

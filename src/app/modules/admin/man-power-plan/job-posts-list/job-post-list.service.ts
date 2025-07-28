@@ -14,6 +14,8 @@ import {
 } from '@shared/models/job-post.model';
 import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem, CloseJobPost } from '@shared/models/job-post-item.model';
+import { Stage } from '@shared/models/stages.model';
+import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -1103,5 +1105,23 @@ export class JobPostListService {
 		);
 
 		return modalReference;
+	}
+
+	getCurrentSuccessfulCount({
+		jobDetails,
+		nextStage,
+	}: {
+		jobDetails: JobPost | JobPostGETModel;
+		nextStage: Stage;
+	}): boolean {
+		if (nextStage.order !== STAGE_ORDER.SUCCESSFUL) {
+			return false;
+		}
+
+		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
+		const successfulStage = (stages_clone as Stage[]).find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
+		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+
+		return currentSuccessfulCount + 1 === totalVacancies;
 	}
 }
