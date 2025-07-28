@@ -682,6 +682,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			}) => {
 				this.isLoading = true;
 				const { setModalLoadingFalse } = result;
+				modalReference.componentInstance.loading = true;
 				this.talentAcquisitionService
 					.moveToStage(result)
 					.subscribe(
@@ -693,9 +694,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 								},
 							);
 							this.checkIfStageHasAnyDocuments();
+							modalReference.componentInstance.loading = false;
 							this.modalService.dismissAll();
 						},
 						() => {
+							modalReference.componentInstance.loading = false;
 							this.isLoading = false;
 						},
 					)

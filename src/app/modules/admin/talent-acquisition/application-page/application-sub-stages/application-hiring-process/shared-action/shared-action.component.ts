@@ -62,6 +62,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	isApproveReasonRequired = false;
 	sharedProfileAction = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
+	isLoading = false;
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -196,31 +197,40 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	modalConfirmed(event: AcceptProfileModalPayload): void {
+		this.isLoading = true;
 		this.setSharedProfileActionModalLoading({ isLoading: true });
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.application) {
 			// accept
 			this.talentAcquisitionService
 				.acceptApplicant(this.application._id, event.comment, { dates: event.dates, timezone: event.timezone })
-				.subscribe(() => {
-					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
-						classname: 'bg-success text-light',
-					});
-					this.refreshApplicant.emit({});
-					this.closeModal();
-				})
-				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
+				.subscribe({
+					next: () => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
+						});
+						this.refreshApplicant.emit({});
+						this.closeModal();
+					},
+					error: () => {
+						this.isLoading = false;
+						this.setSharedProfileActionModalLoading({ isLoading: false });
+					},
+				});
 		} else if (this.application) {
 			// reject
-			this.talentAcquisitionService
-				.rejectApplicant(this.application._id, event.comment)
-				.subscribe(() => {
+			this.talentAcquisitionService.rejectApplicant(this.application._id, event.comment).subscribe({
+				next: () => {
 					this.refreshApplicant.emit({});
 					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 						classname: 'bg-success text-light',
 					});
 					this.closeModal();
-				})
-				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
+				},
+				error: () => {
+					this.isLoading = false;
+					this.setSharedProfileActionModalLoading({ isLoading: false });
+				},
+			});
 		}
 	}
 
