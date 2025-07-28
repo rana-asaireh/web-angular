@@ -310,7 +310,7 @@
 				<hyr-approval-status
 					[status]="APPROVAL_STATUS.APPROVED"
 					[approver]="lastAction?.response?.by"
-					[onBehalf]="lastAction?.response?.on_behalf"
+					[delegatee]="lastAction?.response?.delegatee"
 					approverNameKey="name"
 				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
