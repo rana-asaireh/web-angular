@@ -6,7 +6,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal, NgbModalRef, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
@@ -19,8 +19,8 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 import { EditApprovalsModalResultData } from '../edit-approvers-modal/edit-approvers-modal.model';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -60,8 +60,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private stageBuilderService: StagesBuilderService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -155,18 +155,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	showVacancyFulfillmentConfirmation(): void {
-		const modalReference = this.modalService.open(CloseJobPostModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
-
-		modalReference.componentInstance.hiringManagers = this.jobDetails?.basic_details?.hiring_managers ?? [];
-		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.close_job_confirmation_message',
-		);
-
-		modalReference.result
-			.then(
+		this.jobsV2Service
+			.openCloseJobPostModal({
+				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
+				body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
+			})
+			.subscribe(
 				(formValue: {
 					send_email?: boolean;
 					move_to_unsuccessful_stage?: boolean;
@@ -176,12 +170,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 					this.closeJobFormValues = formValue;
 					this.handleNextStageActions();
 				},
-			)
-			.catch(() => {
-				this.shouldCloseJob = false;
-				this.closeJobFormValues = undefined;
-				this.handleNextStageActions();
-			});
+				() => {
+					this.shouldCloseJob = false;
+					this.closeJobFormValues = undefined;
+					this.handleNextStageActions();
+				},
+			);
 	}
 
 	onSubmit(): void {

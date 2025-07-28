@@ -56,7 +56,7 @@ export class CloseJobPostModalComponent {
 		const { send_email, move_to_unsuccessful_stage, notify_hiring_managers } = this.formGroup.value;
 		this.modal.close({
 			send_email: !!send_email,
-			move_to_unsuccessful_stage: !!move_to_unsuccessful_stage,
+			move_to_unsuccessful_stage: !move_to_unsuccessful_stage,
 			notify_hiring_managers: !!notify_hiring_managers,
 		});
 	}

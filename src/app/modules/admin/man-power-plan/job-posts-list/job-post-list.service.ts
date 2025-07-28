@@ -13,7 +13,7 @@ import {
 	JobPostsTitlesList,
 } from '@shared/models/job-post.model';
 import { JobPostHiringManager } from '@shared/models/job-post-item.model';
-import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
+import { JobPost as JobPostItem, CloseJobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -367,19 +367,7 @@ export class JobPostListService {
 			);
 	}
 
-	closeJobPost({
-		jobPostId,
-		closeJobParams,
-		moveToUnsuccessful = true,
-	}: {
-		jobPostId: string;
-		closeJobParams: {
-			send_email?: boolean;
-			move_to_unsuccessful_stage?: boolean;
-			notify_hiring_managers?: boolean;
-		};
-		moveToUnsuccessful?: boolean;
-	}): Observable<JobPostGETModel> {
+	closeJobPost({ jobPostId, closeJobParams, moveToUnsuccessful = true }: CloseJobPost): Observable<JobPostGETModel> {
 		const finalParams = {
 			...closeJobParams,
 			move_to_unsuccessful_stage: moveToUnsuccessful,
