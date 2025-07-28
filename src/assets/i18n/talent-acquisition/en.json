@@ -878,6 +878,7 @@
         "recommendation":"Recommendation",
         "general_comments":"General Comments",
         "import_users":"Import Users",
-        "download_user_template": "Download Template"
+        "download_user_template": "Download Template",
+        "close_job_confirmation_message": "Moving this candidate to 'Successful' will fully fill the job vacancies. Do you want to close the job now?"
     }
 }

@@ -874,6 +874,7 @@
         "recommendation":"التوصية",
         "general_comments":"تعليقات عامة",
         "import_users":"استيراد المستخدمين",
-        "download_user_template": "تحميل نموذج المستخدمين"
+        "download_user_template": "تحميل نموذج المستخدمين",
+        "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟"
     }
 }

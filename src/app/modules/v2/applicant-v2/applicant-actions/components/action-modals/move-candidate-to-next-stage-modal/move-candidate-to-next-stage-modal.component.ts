@@ -6,7 +6,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModalRef, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
@@ -19,6 +19,8 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 import { EditApprovalsModalResultData } from '../edit-approvers-modal/edit-approvers-modal.model';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -42,6 +44,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
 	canShowNotifyCcStakeHolder = false;
+	shouldCloseJob = false;
+	closeJobFormValues?: {
+		send_email?: boolean;
+		move_to_unsuccessful_stage?: boolean;
+		notify_hiring_managers?: boolean;
+	};
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -52,6 +60,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private stageBuilderService: StagesBuilderService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private modalService: NgbModal,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngOnInit(): void {
@@ -131,13 +141,61 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		}
 		return true;
 	}
+	willFulfillAllVacancies(): boolean {
+		if (this.nextStage.order !== STAGE_ORDER.SUCCESSFUL) {
+			return false;
+		}
+
+		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } =
+			this.jobDetails || {};
+		const { applications_count: currentSuccessfulCount = 0 } =
+			stages_clone.find(({ order }) => order === STAGE_ORDER.SUCCESSFUL) || {};
+
+		return currentSuccessfulCount + 1 === totalVacancies;
+	}
+
+	showVacancyFulfillmentConfirmation(): void {
+		const modalReference = this.modalService.open(CloseJobPostModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+
+		modalReference.componentInstance.hiringManagers = this.jobDetails?.basic_details?.hiring_managers ?? [];
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.close_job_confirmation_message',
+		);
+
+		modalReference.result
+			.then(
+				(formValue: {
+					send_email?: boolean;
+					move_to_unsuccessful_stage?: boolean;
+					notify_hiring_managers?: boolean;
+				}) => {
+					this.shouldCloseJob = true;
+					this.closeJobFormValues = formValue;
+					this.handleNextStageActions();
+				},
+			)
+			.catch(() => {
+				this.shouldCloseJob = false;
+				this.closeJobFormValues = undefined;
+				this.handleNextStageActions();
+			});
+	}
 
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {
 			return;
 		}
-		this.handleNextStageActions();
+
+		if (this.willFulfillAllVacancies()) {
+			this.showVacancyFulfillmentConfirmation();
+		} else {
+			this.shouldCloseJob = false;
+			this.handleNextStageActions();
+		}
 	}
 
 	private handleNextStageActions(): void {
@@ -200,6 +258,17 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		};
 		this.formSubmitted.emit(result);
 		this.candidateMovedToNextStage.emit(result);
+
+		if (this.shouldCloseJob && this.closeJobFormValues) {
+			this.jobPostListService
+				.closeJobPost({
+					jobPostId: this.jobDetails._id,
+					closeJobParams: this.closeJobFormValues,
+					moveToUnsuccessful: false,
+				})
+				.subscribe(() => {});
+		}
+
 		this.closeModal.emit();
 	}
 

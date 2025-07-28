@@ -348,7 +348,7 @@ export class JobPostListService {
 		id: string,
 		action: string,
 		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
-		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean },
 	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
@@ -365,6 +365,27 @@ export class JobPostListService {
 					return data;
 				}),
 			);
+	}
+
+	closeJobPost({
+		jobPostId,
+		closeJobParams,
+		moveToUnsuccessful = true,
+	}: {
+		jobPostId: string;
+		closeJobParams: {
+			send_email?: boolean;
+			move_to_unsuccessful_stage?: boolean;
+			notify_hiring_managers?: boolean;
+		};
+		moveToUnsuccessful?: boolean;
+	}): Observable<JobPostGETModel> {
+		const finalParams = {
+			...closeJobParams,
+			move_to_unsuccessful_stage: moveToUnsuccessful,
+		};
+
+		return this.performAction(jobPostId, JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, finalParams);
 	}
 
 	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
