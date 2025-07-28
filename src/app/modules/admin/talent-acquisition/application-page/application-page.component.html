@@ -148,6 +148,7 @@
 
 
 
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -177,7 +178,15 @@
 							<p class="font-weight-bold mb-1">
 								{{ 'talent_acquisition.registration_date' | translate }}
 							</p>
-							<p class="text-color"><hyr-date [date]="application?.jobseeker?.created_at"></hyr-date></p>
+							<p class="text-color mb-1">
+								<hyr-date [date]="application?.jobseeker?.created_at"></hyr-date>
+							</p>
+						</div>
+						<div *ngIf="profile?.registration_form" class="mb-3">
+							<hyr-text
+								[isTag]="true"
+								[text]="profile?.registration_form | getFieldTranslation"
+							></hyr-text>
 						</div>
 						<div *ngIf="application?.jobseeker?.last_login_date">
 							<p class="font-weight-bold mb-1">{{ 'talent_acquisition.last_seen' | translate }}</p>
