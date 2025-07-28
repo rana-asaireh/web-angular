@@ -83,7 +83,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
-		this.onBehalfTranslation = this.translateService.instant('others.delegatee');
+		this.onBehalfTranslation = this.translateService.instant('others.on_behalf');
 		this.commaTranslation = this.translateService.instant('others.comma_v4');
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParams.subscribe((params: Params) => {

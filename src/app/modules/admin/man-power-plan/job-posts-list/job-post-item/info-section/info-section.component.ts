@@ -39,7 +39,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	JOBS_TABS = JOBS_TABS;
 	statusOfjobPostLatestStatus?: Status;
 	jobPostLatestStatusBy?: Admin;
-	jobPostLatestStatusOnBehalf?: Admin;
+	jobPostLatestStatusDelegatee?: Admin;
 	jobPostLatestStatusAt?: Date;
 	jobPostLatestStatusName!: string;
 	APPROVAL_STATUS = APPROVAL_STATUS;
@@ -124,7 +124,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	getjobPostLatestStatusData(): void {
 		const { delegatee, by, at, status } = this.jobPost?.latest_status || {};
-		this.jobPostLatestStatusOnBehalf = delegatee;
+		this.jobPostLatestStatusDelegatee = delegatee;
 		this.jobPostLatestStatusBy = by;
 		this.jobPostLatestStatusAt = at;
 		this.statusOfjobPostLatestStatus = status;

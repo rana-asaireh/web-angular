@@ -1,7 +1,7 @@
 {
     "others": {
         "hide" : "Hide",
-        "delegatee":"on Behalf of",
+        "on_behalf":"on Behalf of",
         "acting_on_behalf_of":"Acting on Behalf of",
         "row": "row",
         "confirm_leave_page":"Confirm Leave Page",

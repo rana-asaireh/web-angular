@@ -104,7 +104,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.REJECTED"
 						[approver]="jobPostLatestStatusBy"
-						[delegatee]="jobPostLatestStatusOnBehalf"
+						[delegatee]="jobPostLatestStatusDelegatee"
 					>
 					</hyr-approval-status>
 					<span class="ml-1">
@@ -191,7 +191,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.APPROVED"
 						[approver]="jobPostLatestStatusBy"
-						[delegatee]="jobPostLatestStatusOnBehalf"
+						[delegatee]="jobPostLatestStatusDelegatee"
 					></hyr-approval-status>
 					<span class="ml-1">
 						{{ 'others.on' | translate }}
