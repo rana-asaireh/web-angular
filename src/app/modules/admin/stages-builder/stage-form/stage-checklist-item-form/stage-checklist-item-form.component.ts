@@ -743,6 +743,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		additional_inputs,
 		use_as_variable,
 	}: CheckListItem): void {
+		const { is_joining_date, is_joining_date_time, selected_joining_dates, allowed_joining_days } =
+			input_definition || {};
+		if (is_joining_date || is_joining_date_time) {
+			this.joiningDates = selected_joining_dates || [];
+		}
 		const inchargeOfficers: string[] =
 			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
 		const levels = can_confirm.map((level: any) => {
@@ -803,6 +808,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			countryOfResidence: this.itemObject?.selectedCountryOfResidence?.map(
 				(countryOfResidence: any) => countryOfResidence?.key,
 			),
+			...((is_joining_date || is_joining_date_time) && {
+				allowed_joining_days: allowed_joining_days || [],
+			}),
 			exclude_countries_of_residence: this.itemObject?.exclude_countries_of_residence,
 			document,
 			two_way_upload,
@@ -968,6 +976,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.dynamicDocument,
 			this.dynamicInputLevelsCounter,
 		]);
+		const { is_joining_date, is_joining_date_time } = this.itemObject?.input_definition || {};
+		if (is_joining_date || is_joining_date_time) {
+			this.form.addControl('allowed_joining_days', new FormControl([]));
+		}
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
 		this.form.addControl('inchargeLevels', new FormArray([new FormGroup({})]));
 		this.form.addControl('additional_inputs', new FormArray([new FormGroup({})]));
