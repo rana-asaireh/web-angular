@@ -229,23 +229,25 @@
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>
-				<span
-					*ngIf="!isCandidate && getFieldStatus() === CHECKLIST_STATUS.PENDING"
-					class="text-warning font-weight-bold"
-					>{{ 'talent_acquisition.pending' | translate }}</span
-				>
+				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING" class="text-warning font-weight-bold">{{
+					'talent_acquisition.pending' | translate
+				}}</span>
 				<span
 					class="fs-12 font-italic text-color text-break"
 					*ngIf="
-						!isCandidate &&
 						(!item.request_on_demand || itemValue?.checklist?.on_demand?.shared) &&
 						(!item.assign_incharge_during_hiring_process || itemValue?.checklist?.defined_incharge?.defined)
 					"
 				>
-					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					<ng-container *ngIf="!showRecTeamMessage; else recTeam">
+						{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					</ng-container>
+					<ng-template #recTeam>
+						{{ 'talent_acquisition.should_be_handled_by_recruitment_team' | translate }}
+					</ng-template>
 					<span
 						class="fs-12 font-italic text-color"
-						*ngIf="!isCandidate && item.two_way_upload && isCurrentUserTheFirstUploader()"
+						*ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()"
 					>
 						{{ 'talent_acquisition.first' | translate }}
 					</span>
@@ -274,22 +276,26 @@
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
 				*ngIf="
-					!isCandidate &&
 					(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 					(!isVisaDropdown || needsVisa) &&
 					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
 					lastAction?.created_by?._id !== currentUserObject?._id
 				"
 			>
-				{{
-					'talent_acquisition.handled_by'
-						| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
-				}}
+				<ng-container *ngIf="!showHandledByRecTeamMessage; else handledByRecTeam">
+					{{
+						'talent_acquisition.handled_by'
+							| translate
+								: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
+					}}
+				</ng-container>
+				<ng-template #handledByRecTeam>
+					{{ 'talent_acquisition.handled_by_recruitment_team' | translate }}
+				</ng-template>
 			</label>
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
 				*ngIf="
-					!isCandidate &&
 					lastAction &&
 					getFieldStatus() === CHECKLIST_STATUS.PENDING &&
 					item.can_confirm?.length &&
@@ -298,10 +304,7 @@
 			>
 				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
 			</label>
-			<label
-				*ngIf="!isCandidate && isConfirmedStatusVisible()"
-				class="mb-0 fs-12 font-italic text-color align-self-end"
-			>
+			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
 				{{
 					'talent_acquisition.confirmed_by'
 						| translate
@@ -312,7 +315,7 @@
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
 			<label
-				*ngIf="!isCandidate && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+				*ngIf="isFieldStatusVisible() && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
 				class="d-flex align-self-end mb-0 fs-12 text-color font-italic"
 			>
 				<hyr-approval-status

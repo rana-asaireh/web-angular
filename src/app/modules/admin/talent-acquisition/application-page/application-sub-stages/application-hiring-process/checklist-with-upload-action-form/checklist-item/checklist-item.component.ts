@@ -135,6 +135,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
+	showRecTeamMessage = false;
+	showHandledByRecTeamMessage = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -160,9 +162,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.processInputDefinition();
 			this.prepareForm();
 			this.loadWaitingMessage();
+			this.setRecTeamMessageVisibility();
 			this.ref.detectChanges();
 		}, 1000);
 		this.initPermissions();
+	}
+
+	private setRecTeamMessageVisibility(): void {
+		this.showRecTeamMessage =
+			this.isCandidate && !this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
+		this.showHandledByRecTeamMessage =
+			this.isCandidate && this.lastAction?.created_by?._id?._id !== this.currentUserObject?._id;
 	}
 
 	initPermissions(): void {
@@ -361,6 +371,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
 			this.enableDisableUploadFormControl();
+			this.setRecTeamMessageVisibility();
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
@@ -1021,9 +1032,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isFieldStatusVisible(): boolean {
-		if (this.isCandidate) {
-			return false;
-		}
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
 		const whoDidTheLastAction = this.lastAction?.created_by;
@@ -1052,6 +1060,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				console.log(
+					'this.item?.incharge?.includes(IN_CHARGE.CANDIDATE)',
+					this.item?.incharge?.includes(IN_CHARGE.CANDIDATE),
+				);
+				console.log(
+					'this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE)',
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE),
+				);
 				return (
 					this.item?.incharge?.includes(IN_CHARGE.CANDIDATE) ||
 					this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE)
