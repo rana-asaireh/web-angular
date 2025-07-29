@@ -117,7 +117,7 @@
 			<p class="text-color text-wraps fs-14 mb-1" *ngIf="profile?.created_at">
 				<hyr-date [date]="profile?.created_at" formatType="date"></hyr-date>
 			</p>
-			<div *ngIf="profile?.registration_form as registrationForm" class="mb-3 mt-1">
+			<div *ngIf="profile?.registration_form as registrationForm" class="mb-3">
 				<hyr-registration-form-name [registrationForm]="registrationForm"></hyr-registration-form-name>
 			</div>
 			<p class="font-weight-bold mb-1 text-wrap" *ngIf="profile?.last_login_date">
