@@ -180,8 +180,10 @@ import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/app
 import { PhoneNumberComponent } from './components/hyr-ui/components/phone-number/phone-number.component';
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 import { TableComponent } from './components/table/table.component';
+import { ProfileRegistrationFormComponent } from './components/profile-registration-form/profile-registration-form.component';
 
 const components = [
+	ProfileRegistrationFormComponent,
 	TableComponent,
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
