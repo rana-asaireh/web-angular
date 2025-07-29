@@ -43,14 +43,14 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="d-flex col-xl-auto col-12 col-xl-auto no-gutters gap-1">
+			<div class="d-flex col-12 col-xl-auto row-gap-1 no-gutters mx-n1">
 				<hyr-dynamic-input-painter
 					*ngIf="isWithSortingInput"
 					[formGroup]="formGroup"
 					[inputData]="sortTypeInput"
 					(checkboxUpdated)="sortTypeChanged()"
 				></hyr-dynamic-input-painter>
-				<div class="d-flex col-12 col-md-auto col-xl-auto">
+				<div class="col-12 col-xl-auto px-2">
 					<hyr-dashboard-export
 						[path]="path"
 						[params]="params"
