@@ -1060,14 +1060,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				console.log(
-					'this.item?.incharge?.includes(IN_CHARGE.CANDIDATE)',
-					this.item?.incharge?.includes(IN_CHARGE.CANDIDATE),
-				);
-				console.log(
-					'this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE)',
-					this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE),
-				);
 				return (
 					this.item?.incharge?.includes(IN_CHARGE.CANDIDATE) ||
 					this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE)
