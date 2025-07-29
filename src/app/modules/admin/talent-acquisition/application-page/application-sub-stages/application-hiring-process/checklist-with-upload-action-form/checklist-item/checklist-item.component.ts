@@ -139,6 +139,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isReferenceCheckType = false;
 	isCompositeType = false;
 	currentUserId = '';
+	showRecTeamMessage = false;
+	showHandledByRecTeamMessage = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -166,9 +168,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.processInputDefinition();
 			this.prepareForm();
 			this.loadWaitingMessage();
+			this.setRecTeamMessageVisibility();
 			this.ref.detectChanges();
 		}, 1000);
 		this.initPermissions();
+	}
+
+	private setRecTeamMessageVisibility(): void {
+		this.showRecTeamMessage =
+			this.isCandidate && !this.checklistItemService.isCurrentUserIncharge({ checklistItem: this.item });
+		this.showHandledByRecTeamMessage =
+			this.isCandidate && this.lastAction?.created_by?._id?._id !== this.currentUserObject?._id;
 	}
 
 	initPermissions(): void {
@@ -366,6 +376,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
 			this.enableDisableUploadFormControl();
+			this.setRecTeamMessageVisibility();
 		}
 		if (changes.item.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
