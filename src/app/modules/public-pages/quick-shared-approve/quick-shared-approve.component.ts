@@ -121,27 +121,10 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		const {
-			acceptance_reason_required,
-			can_assign_recruiter,
-			show_last_org_unit_only_interview_easy_approval,
-			hide_org_easy_offer_approval,
-		} = this.websiteSettings || {};
+		const { acceptance_reason_required, can_assign_recruiter } = this.websiteSettings || {};
 
 		this.isApproveReasonRequired = acceptance_reason_required;
 		this.canAssignRecruiter = can_assign_recruiter;
-		this.showJustLastOrgUnit =
-			!!(
-				show_last_org_unit_only_interview_easy_approval &&
-				this.actionType === this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION
-			) ||
-			!!(
-				hide_org_easy_offer_approval &&
-				[
-					this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION,
-					this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION,
-				].includes(this.actionType)
-			);
 	}
 
 	setupPageData(id: string): void {
@@ -180,6 +163,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						this.offer = data?.offer;
 						this.approver = data?.approver;
 						this.actionType = data?.action;
+						this.setShowJustLastOrgUnit();
 						this.showPublicAction = !!!data.action_status;
 						this.currentStageName = this.getCurrentStageName();
 					}
@@ -190,6 +174,20 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	setShowJustLastOrgUnit(): void {
+		const { show_last_org_unit_only_interview_easy_approval = false, hide_org_easy_offer_approval = false } =
+			this.websiteSettings ?? {};
+
+		const { INTERVIEW_ACTION, APPROVER_OFFER_ACTION, CANDIDATE_OFFER_ACTION } = this.PUBLIC_PAGE_ACTIONS;
+
+		const isInterviewAction = this.actionType === INTERVIEW_ACTION;
+		const isOfferAction = [APPROVER_OFFER_ACTION, CANDIDATE_OFFER_ACTION].includes(this.actionType);
+
+		this.showJustLastOrgUnit =
+			(show_last_org_unit_only_interview_easy_approval && isInterviewAction) ||
+			(hide_org_easy_offer_approval && isOfferAction);
 	}
 
 	automaticallyNavigateToDefaultUserPage(): void {
