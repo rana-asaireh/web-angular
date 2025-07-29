@@ -1704,7 +1704,8 @@
             "references_will_be_included_automatically": "سيتم تضمين المراجع تلقائيًا",
             "selecting_joining_date": "اختيار تاريخ الانضمام",
             "select_joining_date": "حدد تاريخ الانضمام",
-            "use_as_variable": "استخدم كمتغير"
+            "use_as_variable": "استخدم كمتغير",
+            "reference": "المرجع"
         },
         "job_questions": {
             "name_v1": "الاسم",

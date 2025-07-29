@@ -10,6 +10,10 @@ export interface ReferenceCheckEasyApprovalDetails {
 	reference_feedback: string;
 	reference_status: string;
 	reference_submission_date: string;
+	feedback_questions: {
+		question: string;
+		answer: string;
+	}[];
 }
 
 export const REFERENCE_CHECK_STATUS = {

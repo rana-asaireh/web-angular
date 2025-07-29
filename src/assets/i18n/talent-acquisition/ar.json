@@ -877,7 +877,8 @@
         "this_admin_access_request_was_accepted_by": "تم قبول طلب الوصول الإداري هذا من قبل {{by}}",
         "this_admin_access_request_was_rejected_by": "تم رفض طلب الوصول الإداري هذا من قبل {{by}}",
         "import_users":"استيراد المستخدمين",
-        "download_user_template": "تحميل نموذج المستخدمين"
-    
+        "download_user_template": "تحميل نموذج المستخدمين",
+        "feedback_questions": "أسئلة التغذية الراجعة",
+        "question": "سؤال"
     }
 }
