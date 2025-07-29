@@ -266,6 +266,7 @@
 					label="talent_acquisition.define_incharges"
 					type="btn-secondary"
 					(clicked)="editInchargeUsers()"
+					[disabled]="!editableMode"
 				></hyr-button>
 			</label>
 			<label
