@@ -874,6 +874,8 @@
         "recommendation":"التوصية",
         "general_comments":"تعليقات عامة",
         "import_users":"استيراد المستخدمين",
-        "download_user_template": "تحميل نموذج المستخدمين"
+        "download_user_template": "تحميل نموذج المستخدمين",
+        "feedback_questions": "أسئلة التغذية الراجعة",
+        "question": "سؤال"
     }
 }
