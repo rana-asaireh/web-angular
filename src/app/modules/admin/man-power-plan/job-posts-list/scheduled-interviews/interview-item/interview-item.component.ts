@@ -544,8 +544,8 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	checkApproval(): void {
-		this.currentApprover = this.interview.approvers?.find(approver =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver?.approver?._id }),
+		this.currentApprover = this.interview.approvers?.find(
+			({ approver: { _id } = {} }) => this.currentUserId === _id,
 		);
 		const approvers = this.interview.approvers;
 		this.canApprove =
@@ -563,6 +563,7 @@ export class InterviewItemComponent implements OnInit {
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
 		const evaluatedBy = evaluation.by?._id;
+
 		return !!interviewers?.filter(interviewer =>
 			this.talentAcquisitionService.isEvaluationFormFilled({ evaluatedBy, interviewer }),
 		).length;

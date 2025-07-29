@@ -124,7 +124,7 @@ export interface CheckListItem {
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
 	can_confirm: Approver[];
-	incharge_officers?: User[];
+	incharge_officers?: Admin[];
 	hospital?: string;
 	document_upload?: { checked: boolean; file_key: string };
 	is_multi_levels_approvers: boolean;
@@ -208,14 +208,14 @@ export interface StageTemplateList {
 }
 export interface Approver {
 	order: number;
-	officer_approvers: User[];
+	officer_approvers: Admin[];
 	approvers: string[];
 	approved: number;
 	reason: string;
 	action_by?: User;
 	action_at?: Date;
 	shared_at?: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface StageDto {

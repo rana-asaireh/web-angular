@@ -123,7 +123,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 	isEvaluationFormFilled({ interviewer }: { interviewer: Interviewer }): boolean {
 		return this.evaluationResults.some(evaluationResult =>
 			this.talentAcquisitionService.isEvaluationFormFilled({
-				evaluatedBy: evaluationResult.by._id,
+				evaluatedBy: evaluationResult?.by?._id,
 				interviewer,
 			}),
 		);

@@ -247,7 +247,7 @@
 								<hyr-approval-status
 									[status]="APPROVAL_STATUS.APPROVED"
 									[approver]="approvedApprover?.action_by"
-									[onBehalf]="approvedApprover?.on_behalf"
+									[delegatee]="approvedApprover?.delegatee"
 									[isShowLast]="true"
 								>
 								</hyr-approval-status>
@@ -266,7 +266,7 @@
 								<hyr-approval-status
 									[status]="APPROVAL_STATUS.REJECTED"
 									[approver]="rejectedApprover?.action_by"
-									[onBehalf]="rejectedApprover?.on_behalf"
+									[delegatee]="rejectedApprover?.delegatee"
 								>
 								</hyr-approval-status>
 							</span>
