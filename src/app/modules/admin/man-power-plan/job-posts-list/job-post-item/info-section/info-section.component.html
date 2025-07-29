@@ -79,7 +79,12 @@
 						></hyr-job-post-pretty-status
 					></span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy"
+						><hyr-user-full-name
+							[user]="jobPostLatestStatusBy"
+							[delegatee]="jobPostLatestStatusDelegatee"
+						></hyr-user-full-name
+					></span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
 						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
@@ -134,7 +139,12 @@
 						></hyr-job-post-pretty-status
 					></span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy"
+						><hyr-user-full-name
+							[user]="jobPostLatestStatusBy"
+							[delegatee]="jobPostLatestStatusDelegatee"
+						></hyr-user-full-name
+					></span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
 						<hyr-date [date]="jobPostLatestStatusAt" formatType="date"></hyr-date>
@@ -175,7 +185,12 @@
 				>
 					<span class="text-success mr-1">{{ 'talent_acquisition.published' | translate }}</span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy"
+						><hyr-user-full-name
+							[user]="jobPostLatestStatusBy"
+							[delegatee]="jobPostLatestStatusDelegatee"
+						></hyr-user-full-name
+					></span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
 						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
