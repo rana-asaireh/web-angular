@@ -198,7 +198,7 @@ export class DynamicDocumentService {
 
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
-							{ name: '${job_title_ar}', value: job_title_ar },
+							{ name: '${Job_Title_Ar}', value: job_title_ar },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
@@ -621,7 +621,7 @@ export class DynamicDocumentService {
 		basic_details?: { title?: string };
 		translations?: Translation;
 	} = {}) {
-		const job_title_ar = translations?.AR?.title || '';
+		const job_title_ar = translations?.AR?.title || job_post_title;
 		return { job_city, job_post_title, job_title_ar };
 	}
 
