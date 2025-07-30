@@ -9,7 +9,7 @@ import {
 	Validators,
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
-import { EMAIL_REGEX } from '@shared/constants/regex';
+import { cleanHtmlTags, EMAIL_REGEX } from '@shared/constants/regex';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { Editor } from '@shared/components/editor/editor';
 
@@ -99,23 +99,16 @@ export class InputsGeneratorService extends InputBase<string> {
 
 	richTextRequired(): ValidatorFn {
 		return (control: AbstractControl): ValidationErrors | null => {
-			const html = control.value || '';
+			const htmlContent = control.value || '';
 
-			const cleaned = html
-				.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
-				.replace(/<head[\s\S]*?>[\s\S]*?<\/head>/gi, '')
-				.replace(/<[^>]*>/g, '') // remove remaining HTML tags
-				.replace(/&nbsp;/gi, '')
-				.trim();
+			const cleaned = cleanHtmlTags({ htmlContent });
 			return cleaned ? null : { required: true };
 		};
 	}
 
 	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
-		const validators: ValidatorFn[] = [];
-		if (input?.validation?.exists) {
-			validators.push(this.richTextRequired());
-		}
-		return validators;
+		// Only add the validator if input.validation.exists is true
+		console.log(input?.validation?.exists);
+		return input?.validation?.exists ? [this.richTextRequired()] : [];
 	}
 }

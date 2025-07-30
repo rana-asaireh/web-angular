@@ -452,7 +452,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					validation: { ...this.inputData?.validations },
 				});
-				console.log(this.inputSchema instanceof Editor);
 				this.addSchemaControl();
 				break;
 		}

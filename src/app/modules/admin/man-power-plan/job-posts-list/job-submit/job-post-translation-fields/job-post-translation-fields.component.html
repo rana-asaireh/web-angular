@@ -20,47 +20,13 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-primary-card-wrapper
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.jobDescription"
-		class="w-100"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_description' | translate }}</span
-				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-dynamic-input-painter
-				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
-				[inputData]="jobDescriptionEditorInput"
-				[formGroup]="form"
-			></hyr-dynamic-input-painter>
-		</ng-template>
-	</hyr-primary-card-wrapper>
-
-	<hyr-primary-card-wrapper
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.jobRequirements"
-		class="w-100"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_requirements' | translate }}</span
-				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-dynamic-input-painter
-				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
-				[inputData]="jobRequirementsEditorInput"
-				[formGroup]="form"
-			></hyr-dynamic-input-painter>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+	<hyr-job-requirement-description-fields
+		[canEditOnPublish]="canEditOnPublish"
+		[form]="form"
+		[isDisabled]="isDisabled"
+		[isFullDetails]="isFullDetails"
+		[isPublish]="isPublish"
+		[visibilityFormStatus]="visibilityFormStatus"
+		[required]="false"
+	></hyr-job-requirement-description-fields>
 </div>
