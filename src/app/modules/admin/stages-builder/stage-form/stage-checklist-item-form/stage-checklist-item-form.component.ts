@@ -1959,6 +1959,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.resetCheckboxes();
 			this.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
 		}
+		// If old item is reference check and new item is not reference check, then reset incharge levels
+		if (this.selectedInputType === REFERENCE_CHECK && $event.id !== REFERENCE_CHECK) {
+			this.resetInchargeLevelsToLevelOne();
+		}
+
 		this.selectedInputType = $event.id;
 		if (this.selectedInputType === REFERENCE_CHECK) {
 			this.prepareReferenceCheckIncharge();
