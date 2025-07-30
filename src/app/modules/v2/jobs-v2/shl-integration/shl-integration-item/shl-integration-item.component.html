@@ -1,0 +1,33 @@
+<div class="d-flex flex-column border-bottom pb-2">
+	<div class="d-md-flex align-items-center justify-content-between">
+		<hyr-text [text]="shlIntegrationItem.assessment_name"></hyr-text>
+		<div>
+			<div *ngIf="!!shlIntegrationItem.assessment_link" class="d-flex flex-column pt-2">
+				<hyr-button
+					label="technical_settings.shl.assessment_link"
+					type="btn-secondary"
+					icon="ri-links-line"
+					iconPosition="left"
+					(click)="openLink({ link: shlIntegrationItem.assessment_link })"
+				></hyr-button>
+			</div>
+			<div *ngIf="!!shlIntegrationItem.report" class="d-flex flex-column pt-2">
+				<hyr-button
+					label="technical_settings.shl.report_link"
+					type="btn-secondary"
+					icon="ri-links-line"
+					iconPosition="left"
+					(click)="openLink({ link: shlIntegrationItem.report })"
+				></hyr-button>
+			</div>
+		</div>
+	</div>
+
+	<div *ngIf="!!shlIntegrationItem?.scores?.length" class="d-flex flex-column pt-2">
+		<span class="font-weight-bold pb-2">{{ 'technical_settings.shl.scores' | translate }}:</span>
+		<hyr-shl-integration-item-score
+			*ngFor="let score of shlIntegrationItem.scores"
+			[shlScore]="score"
+		></hyr-shl-integration-item-score>
+	</div>
+</div>

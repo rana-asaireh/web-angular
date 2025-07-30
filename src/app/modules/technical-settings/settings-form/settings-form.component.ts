@@ -1916,6 +1916,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				shl_settings,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2049,6 +2050,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
+			formValue.shl_enabled = !!shl_settings?.enabled;
+			formValue.shl_api_link = shl_settings?.required_fields?.api_link;
+			formValue.shl_code = shl_settings?.required_fields?.code;
+			formValue.shl_password = shl_settings?.required_fields?.password;
+			formValue.shl_pushback_base_url = shl_settings?.required_fields?.pushback_base_url;
 			formValue.default_currency = default_currency_obj?._id;
 			formValue.company_domain = company_domain || [];
 			formValue.user_domain_restriction = user_domain_restriction || [];
@@ -2553,6 +2559,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				shl_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2572,6 +2579,10 @@ export class SettingsFormComponent implements OnInit {
 				linkedin_job_posting_company_id,
 				google_meet_client_id,
 				google_meet_client_secret,
+				shl_api_link,
+				shl_code,
+				shl_password,
+				shl_pushback_base_url,
 			} = this.formGroup.getRawValue();
 
 			this.isSubmitting = true;
@@ -2818,6 +2829,11 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
+				shl_enabled,
+				shl_api_link,
+				shl_code,
+				shl_password,
+				shl_pushback_base_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

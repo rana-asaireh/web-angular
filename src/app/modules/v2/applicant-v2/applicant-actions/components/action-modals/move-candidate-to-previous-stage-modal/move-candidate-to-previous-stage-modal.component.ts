@@ -9,6 +9,7 @@ import { Stage } from '@shared/models/stages.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ShlIntegrationService } from '@modules/v2/jobs-v2/shl-integration/shl-integration.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',
@@ -34,10 +35,15 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		private translateService: TranslateService,
 		private modal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private shlIntegrationService: ShlIntegrationService,
 	) {}
 
 	ngOnInit(): void {
 		this.getModalData();
+	}
+
+	isShlStage(): boolean {
+		return this.shlIntegrationService.isShlStage({ currentStage: this.applicantData.current_stage.stage });
 	}
 
 	canMoveCandidate(): boolean {

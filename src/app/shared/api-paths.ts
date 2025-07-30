@@ -1094,4 +1094,8 @@ export const apiPaths = {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
 	},
+	shl: {
+		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
+		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
+	},
 };

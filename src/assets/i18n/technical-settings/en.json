@@ -271,6 +271,23 @@
             "api_link_v1": "API Link",
             "secret_key": "Secret Key"
         },
+        "shl": {
+            "title": "SHL Integration",
+            "api_link": "API Link",
+            "code": "SHL Code",
+            "password": "SHL Password",
+            "pushback_base_url": "Pushback Base URL",
+            "assessment_packages": "Assessment Packages",
+            "invite": "Invite",
+            "applicant_invited_successfully": "Applicant has been Invited Successfully into Assessment",
+            "assessment_name": "Assessment Name",
+            "assessment_link": "Assessment Link",
+            "report_link": "Report Link",
+            "score_value": "Score Value",
+            "score_type": "Score Type",
+            "scale_tag": "Scale Tag",
+            "scores": "Scores"
+        },
         "hide_question_weight": "Hide question weight",
         "multi_employer_enabled": "Multi employer enabled",
         "enable_multi_employer_confirmation": "Enable Multi Employer Confirmation",
