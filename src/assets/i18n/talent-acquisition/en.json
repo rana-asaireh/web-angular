@@ -878,6 +878,8 @@
         "recommendation":"Recommendation",
         "general_comments":"General Comments",
         "import_users":"Import Users",
-        "download_user_template": "Download Template"
+        "download_user_template": "Download Template",
+        "feedback_questions": "Feedback Questions",
+        "question": "Question"
     }
 }
