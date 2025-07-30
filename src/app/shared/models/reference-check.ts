@@ -12,7 +12,6 @@ export interface ReferenceCheckEasyApprovalDetails {
 	reference_submission_date: string;
 	feedback_questions: {
 		question: string;
-		answer: string;
 	}[];
 }
 

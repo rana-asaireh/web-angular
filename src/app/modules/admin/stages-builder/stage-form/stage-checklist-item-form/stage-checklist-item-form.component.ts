@@ -41,7 +41,7 @@ import {
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
-import { IN_CHARGE } from '@shared/constants/users';
+import { IN_CHARGE, IN_CHARGE_REFERENCE } from '@shared/constants/users';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
@@ -1589,8 +1589,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 			const incharge = this.getInchargeLevels();
 			if (this.selectedInputType === REFERENCE_CHECK) {
 				const last_level = incharge[2];
-				if (last_level && !last_level.incharge.includes(IN_CHARGE.REFERENCE)) {
-					last_level.incharge.push(IN_CHARGE.REFERENCE);
+				if (last_level && !last_level.incharge.includes(IN_CHARGE_REFERENCE)) {
+					last_level.incharge.push(IN_CHARGE_REFERENCE);
 				}
 			}
 			if (this.hasInchargeCandidateOrIsTwoWayUpload({ inchargeLevels: incharge })) {
