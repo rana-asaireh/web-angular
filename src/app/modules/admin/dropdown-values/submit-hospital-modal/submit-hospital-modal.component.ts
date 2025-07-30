@@ -39,6 +39,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 		config: {
 			multiple: true,
 			addTag: this.userService.validateEmail,
+			customTagHint: 'settings.stages_builder.press_enter_to_add_email',
 		},
 	};
 	address: DynamicInput = {
