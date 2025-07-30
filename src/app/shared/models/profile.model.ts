@@ -183,4 +183,5 @@ export interface Profile {
 	is_profile_ai_parsed?: boolean;
 	from_internal_data_hub?: boolean;
 	internal_data_hub_fields?: any;
+	is_internal: boolean;
 }
