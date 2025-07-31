@@ -1124,4 +1124,16 @@ export class JobPostListService {
 
 		return currentSuccessfulCount + 1 === totalVacancies;
 	}
+
+	getVacancyFulfillmentInfo({
+		jobDetails,
+	}: {
+		jobDetails: JobPost | JobPostItem;
+	}): { currentSuccessfulCount: number; totalVacancies: number } {
+		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
+		const successfulStage = (stages_clone as Stage[]).find(({ order }) => order === STAGE_ORDER.SUCCESSFUL);
+		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+
+		return { currentSuccessfulCount, totalVacancies };
+	}
 }

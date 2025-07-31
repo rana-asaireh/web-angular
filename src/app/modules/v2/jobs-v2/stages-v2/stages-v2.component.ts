@@ -43,6 +43,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
 import { InterviewActionFormDetails } from '@shared/models/interview.model';
 import { BulkFeedbackEvent } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -168,6 +169,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		private browsingService: BrowsingService,
 		private companyService: CompanyService,
 		private socketEventsService: SocketEventsService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngOnInit(): void {
@@ -518,10 +520,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			return false;
 		}
 
-		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } =
-			this.jobDetails || {};
-		const successfulStage = stages_clone.find(({ order }) => order === STAGE_ORDER.SUCCESSFUL);
-		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+		const { currentSuccessfulCount, totalVacancies } = this.jobPostListService.getVacancyFulfillmentInfo({
+			jobDetails: this.jobDetails,
+		});
 		return currentSuccessfulCount + numberOfCandidates === totalVacancies;
 	}
 
