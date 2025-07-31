@@ -45,6 +45,7 @@ export class SideMenuComponent implements OnInit {
 				'position_title',
 				'job_title',
 				'stage_name',
+				'job_title_ar',
 				'my_jobs',
 				'arabic_my_jobs',
 				'job_code',
