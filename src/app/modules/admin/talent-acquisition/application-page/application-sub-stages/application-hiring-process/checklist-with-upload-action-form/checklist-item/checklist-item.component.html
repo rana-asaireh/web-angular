@@ -329,7 +329,7 @@
 							? { name: ('talent_acquisition.recruitment_team' | translate) }
 							: lastAction?.response?.by
 					"
-					[delegatee]="isCandidate ? undefined : lastAction?.response?.on_behalf"
+					[delegatee]="isCandidate ? undefined : lastAction?.response?.delegatee"
 					approverNameKey="name"
 				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
