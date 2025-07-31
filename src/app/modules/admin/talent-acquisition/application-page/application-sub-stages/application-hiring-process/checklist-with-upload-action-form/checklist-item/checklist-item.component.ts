@@ -329,17 +329,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getInchargePendingMessage(): string {
-		const inchargeTranslation = this.item.incharge.map(incharge =>
-			this.translateService.instant(`settings.stages_builder.${incharge.toLowerCase()}`),
-		);
+		const separator = ` ${this.translateService.instant('talent_acquisition.or')} `;
 		if (this.isCandidate && this.item?.incharge?.includes(IN_CHARGE.CANDIDATE) && this.item?.incharge?.length > 1) {
 			return `: ${this.translateService.instant(
 				`settings.stages_builder.candidate`,
-			)} ${this.translateService.instant('talent_acquisition.or')} ${this.translateService.instant(
-				'talent_acquisition.recruitment_team',
-			)}`;
+			)} ${separator} ${this.translateService.instant('talent_acquisition.recruitment_team')}`;
 		}
-		const separator = ` ${this.translateService.instant('talent_acquisition.or')} `;
+		const inchargeTranslation = this.item.incharge.map(incharge =>
+			this.translateService.instant(`settings.stages_builder.${incharge.toLowerCase()}`),
+		);
 		const inchargeOfficers =
 			this.currentCategory?.check_list?.find(list => list?._id === this.item?._id)?.incharge_officers || [];
 		let message = inchargeOfficers?.map((admin: any) => admin?.full_name)?.join(separator) || '';
