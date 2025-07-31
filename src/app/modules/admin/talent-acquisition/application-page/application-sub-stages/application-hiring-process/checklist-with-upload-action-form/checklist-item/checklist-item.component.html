@@ -311,7 +311,9 @@
 					'talent_acquisition.confirmed_by'
 						| translate
 							: {
-									confirmedBy: lastAction?.response?.by?.name
+									confirmedBy: isCandidate
+										? ('talent_acquisition.recruitment_team' | translate)
+										: lastAction?.response?.by?.name
 							  }
 				}}
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
@@ -322,8 +324,12 @@
 			>
 				<hyr-approval-status
 					[status]="APPROVAL_STATUS.APPROVED"
-					[approver]="lastAction?.response?.by"
-					[delegatee]="lastAction?.response?.delegatee"
+					[approver]="
+						isCandidate
+							? { name: ('talent_acquisition.recruitment_team' | translate) }
+							: lastAction?.response?.by
+					"
+					[delegatee]="isCandidate ? undefined : lastAction?.response?.on_behalf"
 					approverNameKey="name"
 				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
