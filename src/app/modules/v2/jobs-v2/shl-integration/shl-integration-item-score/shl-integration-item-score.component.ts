@@ -8,13 +8,13 @@ import { ShlIntegrationItemScore } from '../models/shl.interface';
 })
 export class ShlIntegrationItemScoreComponent implements OnInit {
 	@Input() shlScore!: ShlIntegrationItemScore;
-	shlScaleTag = '';
-	shlScoreType = '';
-	shlScoreValue = '';
+	shlInfo: { label: string; value: string }[] = [];
 
 	ngOnInit(): void {
-		this.shlScaleTag = this.shlScore?.scaletag?.[0];
-		this.shlScoreType = this.shlScore?.scoretype?.[0];
-		this.shlScoreValue = this.shlScore?.value?.[0];
+		this.shlInfo = [
+			{ label: 'technical_settings.shl.scale_tag', value: this.shlScore?.scaletag?.[0] || '' },
+			{ label: 'technical_settings.shl.score_type', value: this.shlScore?.scoretype?.[0] || '' },
+			{ label: 'technical_settings.shl.score_value', value: this.shlScore?.value?.[0] || '' },
+		];
 	}
 }
