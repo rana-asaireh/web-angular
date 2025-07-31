@@ -131,7 +131,7 @@
 		(downloadReport)="downloadInviewsReport()"
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
-	<hyr-primary-card-wrapper *ngIf="isShlStage()" [withH100]="true" [showHeader]="false" class="h-100">
+	<hyr-primary-card-wrapper *ngIf="isShlStage" [withH100]="true" [showHeader]="false" class="h-100">
 		<ng-template #itemTemplate>
 			<hyr-shl-stage
 				[applicantId]="application._id"

@@ -154,6 +154,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isShlStage = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -213,6 +214,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+		this.isShlStage = this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	initRoles() {
@@ -1315,10 +1317,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.weightedActionFormData = data;
 				this.ref?.detectChanges();
 			});
-	}
-
-	isShlStage(): boolean {
-		return this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	ngOnDestroy(): void {

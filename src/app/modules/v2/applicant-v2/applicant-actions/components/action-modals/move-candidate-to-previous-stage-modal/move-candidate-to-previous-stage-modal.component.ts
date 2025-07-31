@@ -30,6 +30,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		isSubmitButtonShown: false,
 	};
 	cuurentLanguage = '';
+	isStageShl = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -40,6 +41,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getModalData();
+		this.isStageShl = this.isShlStage();
 	}
 
 	isShlStage(): boolean {
