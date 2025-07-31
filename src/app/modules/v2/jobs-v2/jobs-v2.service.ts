@@ -278,9 +278,7 @@ export class JobsV2Service {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
-			if (body) {
-				modalReference.componentInstance.body = body;
-			}
+			modalReference.componentInstance.body = body ?? '';
 			modalReference.result
 				.then(
 					(formValue: {

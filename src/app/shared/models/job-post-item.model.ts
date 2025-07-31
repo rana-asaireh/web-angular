@@ -9,6 +9,8 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { User } from './user.model';
 import { CreatedBy } from './created-by.model';
 import { JobQuestionsGroup } from './job-questions.model';
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -184,4 +186,19 @@ export interface CloseJobPost {
 	jobPostId: string;
 	closeJobParams: JobCloseOptions;
 	moveToUnsuccessful?: boolean;
+}
+
+export interface BulkFeedbackEvent {
+	filter: string;
+	selectedStage: string;
+	selectionCriteria: string;
+	range: { from: number; to: number };
+	rejection_reason?: string;
+	reason?: string;
+	caused_by?: string;
+	notify_candidate?: boolean;
+	bulk_back_to_stage: boolean;
+	file_upload_selected_applicantsIds?: string[];
+	check_list_items_approvers?: EditApprovalsModalResultData;
+	modalRef?: NgbModalRef;
 }
