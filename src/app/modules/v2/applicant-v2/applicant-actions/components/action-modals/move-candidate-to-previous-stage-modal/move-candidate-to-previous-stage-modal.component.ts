@@ -43,7 +43,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	}
 
 	isShlStage(): boolean {
-		return this.shlIntegrationService.isShlStage({ currentStage: this.applicantData.current_stage.stage });
+		return this.shlIntegrationService.isShlStage({ currentStage: this.applicantData?.current_stage?.stage });
 	}
 
 	canMoveCandidate(): boolean {

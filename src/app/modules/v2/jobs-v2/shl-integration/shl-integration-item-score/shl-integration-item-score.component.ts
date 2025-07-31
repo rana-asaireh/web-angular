@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ShlIntegrationItemScore } from '../models/shl.interface';
 
 @Component({
@@ -6,7 +6,15 @@ import { ShlIntegrationItemScore } from '../models/shl.interface';
 	templateUrl: './shl-integration-item-score.component.html',
 	styleUrls: ['./shl-integration-item-score.component.scss'],
 })
-export class ShlIntegrationItemScoreComponent {
+export class ShlIntegrationItemScoreComponent implements OnInit {
 	@Input() shlScore!: ShlIntegrationItemScore;
-	constructor() {}
+	shlScaleTag = '';
+	shlScoreType = '';
+	shlScoreValue = '';
+
+	ngOnInit(): void {
+		this.shlScaleTag = this.shlScore?.scaletag?.[0];
+		this.shlScoreType = this.shlScore?.scoretype?.[0];
+		this.shlScoreValue = this.shlScore?.value?.[0];
+	}
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -9,7 +9,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './shl-settings.component.html',
 	styleUrls: ['./shl-settings.component.scss'],
 })
-export class ShlSettingsComponent implements OnChanges {
+export class ShlSettingsComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 
@@ -62,21 +62,22 @@ export class ShlSettingsComponent implements OnChanges {
 			exists: true,
 		},
 	};
+	inputFields: DynamicInput[] = [];
+
+	ngOnInit(): void {
+		this.inputFields = [this.shlApiLink, this.shlCode, this.shlPassword, this.shlPushbackBaseUrl];
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.websiteSettings?.currentValue) {
-			this.toggleInputs(!!this.websiteSettings?.shl_settings?.enabled);
+			this.toggleInputs({ value: !!this.websiteSettings?.shl_settings?.enabled });
 		}
 	}
 
-	toggleInputs(value: boolean): void {
-		[this.shlApiLink, this.shlCode, this.shlPassword, this.shlPushbackBaseUrl].forEach(input => {
-			const control = this.formGroup.controls[input.key];
-			if (value) {
-				control?.enable();
-			} else {
-				control?.disable();
-			}
+	toggleInputs({ value }: { value: boolean }): void {
+		const action = value ? 'enable' : 'disable';
+		this.inputFields.forEach(input => {
+			this.formGroup.controls[input.key]?.[action]();
 		});
 	}
 }

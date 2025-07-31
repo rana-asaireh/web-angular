@@ -6,20 +6,11 @@
 		<hyr-dynamic-input-painter
 			[inputData]="shlEnabled"
 			[formGroup]="formGroup"
-			(checkboxUpdated)="toggleInputs($event.event.control.value)"
+			(checkboxUpdated)="toggleInputs({ value: $event.event.control.value })"
 		></hyr-dynamic-input-painter>
 	</div>
 
-	<div class="col-md-6 mb-3">
-		<hyr-dynamic-input-painter [inputData]="shlApiLink" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-6 mb-3">
-		<hyr-dynamic-input-painter [inputData]="shlCode" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-6 mb-3">
-		<hyr-dynamic-input-painter [inputData]="shlPassword" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-6 mb-3">
-		<hyr-dynamic-input-painter [inputData]="shlPushbackBaseUrl" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	<div class="col-md-6 mb-3" *ngFor="let input of inputFields">
+		<hyr-dynamic-input-painter [inputData]="input" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 	</div>
 </div>

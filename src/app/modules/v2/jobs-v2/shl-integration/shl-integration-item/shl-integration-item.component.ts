@@ -9,7 +9,6 @@ import { openLinkInNewTab } from '@shared/utilities/url';
 })
 export class ShlIntegrationItemComponent {
 	@Input() shlIntegrationItem!: ShlIntegrationItem;
-	constructor() {}
 
 	openLink({ link }: { link: string }) {
 		openLinkInNewTab({ link });

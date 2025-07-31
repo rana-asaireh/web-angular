@@ -278,7 +278,7 @@
             "secret_key": "المفتاح السري"
         },
         "shl": {
-            "title": "تكامل SHL",
+            "title": "SHL",
             "api_link": "رابط واجهة البرمجة (API)",
             "code": "رمز SHL",
             "password": "كلمة مرور SHL",

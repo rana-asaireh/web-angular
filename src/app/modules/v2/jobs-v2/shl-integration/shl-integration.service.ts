@@ -21,7 +21,7 @@ export class ShlIntegrationService {
 	}: {
 		applicantId: string;
 		assessmentPackage: string;
-	}): Observable<any> {
+	}): Observable<Object> {
 		return this.http.post(apiPaths.shl.inviteApplicant.replace('{id}', applicantId), {
 			assessment_package: assessmentPackage,
 		});

@@ -23,7 +23,6 @@ export class ShlStageComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 	};
-	assessments: { _id: string; option: string }[] = [];
 	isLoading = false;
 
 	constructor(
@@ -37,15 +36,16 @@ export class ShlStageComponent implements OnInit {
 	}
 
 	getAssessmentsPackages(): void {
+		let assessments = [];
 		this.shlIntegrationService.getAssessmentsPackages().subscribe(result => {
-			this.assessments = result.map((assessment: string) => ({
+			assessments = result.map((assessment: string) => ({
 				_id: assessment,
 				option: assessment,
 			}));
 
 			this.assessmentPackages = {
 				...this.assessmentPackages,
-				options: this.assessments,
+				options: assessments,
 			};
 		});
 	}
