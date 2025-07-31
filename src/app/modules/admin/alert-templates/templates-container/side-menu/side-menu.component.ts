@@ -62,6 +62,7 @@ export class SideMenuComponent implements OnInit {
 				'item_list',
 				'organization_name',
 				'candidate_joining_date',
+				'applicant_name_ar',
 			],
 			email_enabled: true,
 			notification_enabled: false,
