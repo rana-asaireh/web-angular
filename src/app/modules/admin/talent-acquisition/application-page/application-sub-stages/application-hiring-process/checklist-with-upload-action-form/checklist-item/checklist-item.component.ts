@@ -863,13 +863,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getCandidateHandleMessage({ incharge }: { incharge: string[] }): string {
 		let message = ': ';
-		if (incharge?.includes(IN_CHARGE.CANDIDATE)) {
+		const isInchargeCandidate = incharge?.includes(IN_CHARGE.CANDIDATE);
+		const isMoreThanIncharge = incharge?.length > 1;
+		if (isInchargeCandidate) {
 			message += this.translateService.instant(`settings.stages_builder.candidate`);
 		}
-		if (incharge?.includes(IN_CHARGE.CANDIDATE) && incharge?.length > 1) {
+		if (isInchargeCandidate && isMoreThanIncharge) {
 			message += ` ${this.translateService.instant('talent_acquisition.or')} `;
 		}
-		if (incharge && (incharge?.length > 1 || !incharge?.includes(IN_CHARGE.CANDIDATE))) {
+		if (incharge && (isMoreThanIncharge || !isInchargeCandidate)) {
 			message += `${this.translateService.instant('talent_acquisition.recruitment_team')}`;
 		}
 		return message;
