@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "recruitment_team": "فريق التوظيف",
+        "handled_by_recruitment_team": "تمت المعالجة بواسطة فريق التوظيف",
+        "should_be_handled_by_recruitment_team": "يجب أن تتم معالجة هذا العنصر بواسطة فريق التوظيف",
         "download_process_logs": "تنزيل سجلات العمليات",
         "approver": "الموافق {{index}}",
         "incharge": "المسؤول {{index}}",

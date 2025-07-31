@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "recruitment_team": "Recruitment Team",
+        "handled_by_recruitment_team": "Handled by Recruitment Team",
+        "should_be_handled_by_recruitment_team": "This item should be handled by the recruitment team",
         "download_process_logs": "Download Process Logs",
         "approver":"Approver {{index}}",
         "incharge":"Incharge {{index}}",
