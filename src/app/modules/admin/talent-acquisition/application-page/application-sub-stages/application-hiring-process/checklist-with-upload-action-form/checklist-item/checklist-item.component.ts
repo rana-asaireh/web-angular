@@ -330,11 +330,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getInchargePendingMessage(): string {
 		const separator = ` ${this.translateService.instant('talent_acquisition.or')} `;
-		if (this.isCandidate && this.item?.incharge?.includes(IN_CHARGE.CANDIDATE) && this.item?.incharge?.length > 1) {
-			return `: ${this.translateService.instant(
-				`settings.stages_builder.candidate`,
-			)} ${separator} ${this.translateService.instant('talent_acquisition.recruitment_team')}`;
+		if (this.isCandidate) {
+			return this.getCandidateHandleMessage({ incharge: this.item.incharge || [] });
 		}
+
 		const inchargeTranslation = this.item.incharge.map(incharge =>
 			this.translateService.instant(`settings.stages_builder.${incharge.toLowerCase()}`),
 		);
@@ -848,7 +847,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	getTwoWayUploadCurrentIncharge(): string {
 		let incharge =
 			this.lastAction && !this.isSecondUploaderDone() ? this.item.level2_incharge : this.item.level1_incharge;
-
+		if (this.isCandidate) {
+			return this.getCandidateHandleMessage({ incharge: incharge || [] });
+		}
 		if (incharge?.includes(IN_CHARGE.OFFICER)) {
 			incharge = incharge
 				.filter(value => value !== IN_CHARGE.OFFICER)
@@ -858,6 +859,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			});
 		}
 		return incharge?.join(', ') || '';
+	}
+
+	getCandidateHandleMessage({ incharge }: { incharge: string[] }): string {
+		let message = ': ';
+		if (incharge?.includes(IN_CHARGE.CANDIDATE)) {
+			message += this.translateService.instant(`settings.stages_builder.candidate`);
+		}
+		if (incharge?.includes(IN_CHARGE.CANDIDATE) && incharge?.length > 1) {
+			message += ` ${this.translateService.instant('talent_acquisition.or')} `;
+		}
+		if (incharge && (incharge?.length > 1 || !incharge?.includes(IN_CHARGE.CANDIDATE))) {
+			message += `${this.translateService.instant('talent_acquisition.recruitment_team')}`;
+		}
+		return message;
 	}
 
 	hasHiringManagerInApprovers(): boolean {
