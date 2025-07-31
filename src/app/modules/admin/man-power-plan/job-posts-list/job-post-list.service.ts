@@ -1110,9 +1110,11 @@ export class JobPostListService {
 	getCurrentSuccessfulCount({
 		jobDetails,
 		nextStage,
+		candidatesToMove = 1,
 	}: {
 		jobDetails: JobPost | JobPostGETModel;
 		nextStage: Stage;
+		candidatesToMove?: number;
 	}): boolean {
 		if (nextStage.order !== STAGE_ORDER.SUCCESSFUL) {
 			return false;
@@ -1122,7 +1124,7 @@ export class JobPostListService {
 		const successfulStage = (stages_clone as Stage[]).find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
 		const currentSuccessfulCount = successfulStage?.applications_count || 0;
 
-		return currentSuccessfulCount + 1 === totalVacancies;
+		return currentSuccessfulCount + candidatesToMove === totalVacancies;
 	}
 
 	getVacancyFulfillmentInfo({

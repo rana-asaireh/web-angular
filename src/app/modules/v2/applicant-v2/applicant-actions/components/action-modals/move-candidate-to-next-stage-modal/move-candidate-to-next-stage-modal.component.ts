@@ -239,7 +239,14 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 					closeJobParams: this.closeJobFormValues,
 					moveToUnsuccessful: false,
 				})
-				.subscribe(() => {});
+				.subscribe({
+					next: () => {
+						console.log('Job post closed successfully.');
+					},
+					error: err => {
+						console.error('Error closing job post:', err);
+					},
+				});
 		}
 
 		this.closeModal.emit();
