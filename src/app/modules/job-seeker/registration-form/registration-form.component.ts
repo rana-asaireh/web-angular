@@ -17,6 +17,7 @@ import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -49,6 +50,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	jobseekerId = '';
 	isPopulatingCv = false;
 	isDraftRegistration = false;
+	previousSections: RegistrationFormSection[] = [];
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -60,6 +62,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		private authService: AuthService,
 		private toastService: ToastService,
 		public browsingService: BrowsingService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -199,9 +202,39 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 				this.registrationFormStep = stepData;
 				this.stepsCount = stepData.steps_count;
 				this.registrationStepFormGroup.patchValue({ id: stepData._id });
-				// this.renderStepSectionsForm(stepData.sections);
-				this.formSections = [...stepData.sections];
+				this.prepareFormSections();
 			});
+	}
+
+	prepareFormSections(): void {
+		const allSections = this.profileData.registration_form?.steps
+			.slice(0, this.profileData.complete_step)
+			.reduce<RegistrationFormSection[]>((acc, step) => {
+				return acc.concat(step.sections);
+			}, []);
+		allSections.push(...(this.registrationFormStep?.sections || []));
+		allSections.forEach((section: RegistrationFormSection) => {
+			section.fields.forEach((field: DynamicInput) => {
+				const generateCastFieldValue = this.inputsGeneratorService.generateCastFieldValue(
+					this.profileData[field.key],
+					field,
+				);
+				field.value = field.answer = generateCastFieldValue;
+				if (field.children?.length) {
+					field.children.forEach((compositeField: DynamicInput) => {
+						compositeField.value = this.inputsGeneratorService.generateCastFieldValue(
+							this.profileData[compositeField.key],
+							compositeField,
+						);
+						compositeField.answer = this.inputsGeneratorService.generateCastFieldValue(
+							this.profileData[compositeField.key],
+							compositeField,
+						);
+					});
+				}
+			});
+		});
+		this.formSections = allSections;
 	}
 
 	get sectionsFormArray(): FormArray {

@@ -144,7 +144,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
 				field.value = field.answer = jobSeekerCountryOfResidenceId;
 			} else {
-				const generateCastFieldValue = this.generateCastFieldValue(this.profileData[field.key], field);
+				const generateCastFieldValue = this.inputsGenerator.generateCastFieldValue(
+					this.profileData[field.key],
+					field,
+				);
 				field.value = field.answer = generateCastFieldValue;
 			}
 
@@ -172,11 +175,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 			if (field.children?.length) {
 				field.children.forEach((compositeField: DynamicInput) => {
-					compositeField.value = this.generateCastFieldValue(
+					compositeField.value = this.inputsGenerator.generateCastFieldValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
-					compositeField.answer = this.generateCastFieldValue(
+					compositeField.answer = this.inputsGenerator.generateCastFieldValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
@@ -520,7 +523,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					: new FormControl(
 							this.profileData[field.key as string] !== null &&
 							this.profileData[field.key as string] !== undefined
-								? this.generateCastFieldValue(this.profileData[field.key as string], field)
+								? this.inputsGenerator.generateCastFieldValue(
+										this.profileData[field.key as string],
+										field,
+								  )
 								: '',
 							this.inputsGenerator.generateValidators({
 								...field,
@@ -578,50 +584,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						? new FormArray([])
 						: new FormControl(
 								compositeValue !== null && compositeValue !== undefined
-									? this.generateCastFieldValue(
+									? this.inputsGenerator.generateCastFieldValue(
 											compositeValue[subGroupItem.key as string],
 											subGroupItem,
 									  )
-									: this.generateCastFieldValue(subGroupItem.answer, subGroupItem),
+									: this.inputsGenerator.generateCastFieldValue(subGroupItem.answer, subGroupItem),
 								generatedValidators,
 						  ),
 			});
 		});
 		return compositeFieldsGroup;
-	}
-
-	generateCastFieldValue(value: any, field: DynamicInput): any {
-		let fieldValue;
-		if (Array.isArray(value)) {
-			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && field.multiple) {
-				fieldValue = value.map((item: Item) => {
-					return item._id;
-				});
-			} else if (
-				field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
-				field.type !== INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
-				field.multiple
-			) {
-				// get item id instead of full object
-				const formattedArray = value.map((item: any) => {
-					Object.entries(item).forEach((arrayItem: any) => {
-						if (arrayItem[1]?._id) {
-							item[arrayItem[0]] = arrayItem[1]?._id;
-						}
-					});
-				});
-				fieldValue = [...formattedArray];
-			} else {
-				fieldValue = value;
-			}
-		} else if (typeof value === 'undefined' || value == null) {
-			fieldValue = value;
-		} else if (value?._id) {
-			fieldValue = value._id;
-		} else {
-			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
-		}
-		return fieldValue;
 	}
 
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
