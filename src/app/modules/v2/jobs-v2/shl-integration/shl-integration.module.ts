@@ -7,7 +7,7 @@ import { ShlIntegrationItemScoreComponent } from './shl-integration-item-score/s
 
 @NgModule({
 	declarations: [ShlStageComponent, ShlIntegrationItemComponent, ShlIntegrationItemScoreComponent],
-	exports: [ShlStageComponent],
+	exports: [ShlStageComponent, ShlIntegrationItemComponent],
 	imports: [CommonModule, SharedModule],
 })
 export class ShlIntegrationModule {}

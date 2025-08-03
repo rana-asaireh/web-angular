@@ -1,9 +1,9 @@
 export interface ShlIntegrationItem {
-	_id: string;
+	_id?: string;
 	assessment_name: string;
 	assessment_link: string;
-	receipt_id: string;
-	scores: ShlIntegrationItemScore[];
+	receipt_id?: string;
+	scores?: ShlIntegrationItemScore[];
 	report?: string;
 }
 
