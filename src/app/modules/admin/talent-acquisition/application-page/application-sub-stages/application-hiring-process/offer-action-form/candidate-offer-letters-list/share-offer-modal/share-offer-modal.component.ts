@@ -29,6 +29,7 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() approversUpdated = false;
 	@Input() isApproversFirstFromActiveOffer = false;
 	@Input() stageName = '';
+	@Input() isSubmitting = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateApprovers = false;
@@ -232,7 +233,7 @@ export class ShareOfferModalComponent implements OnInit {
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
 		if ((!this?.levels || this.levels?.valid) && (!this?.offerExpiration || this.offerExpiration?.valid)) {
-			this.activeModal.close({
+			this.formSubmitted.emit({
 				levels: this.formGroup.value.levels,
 				expiry_date: this.offerExpirationDate,
 			});
