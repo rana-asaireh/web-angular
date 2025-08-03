@@ -204,14 +204,13 @@
 				>
 				</ng-container>
 
-				<span class="mx-1" *ngIf="comment.at"
+				<span class="mx-1" *ngIf="comment.at as actionDate"
 					>{{ 'others.on' | translate }}
-					<hyr-date [date]="comment.at"></hyr-date>
+					<hyr-date [date]="actionDate"></hyr-date>
 				</span>
-
-				<span class="text-capitalize font-weight-bold" *ngIf="comment?.by">
+				<span class="text-capitalize font-weight-bold" *ngIf="comment?.by?.full_name as userFullName">
 					<span>{{ 'others.by' | translate }}</span>
-					{{ comment.by.full_name }}
+					{{ userFullName }}
 				</span>
 			</div>
 
