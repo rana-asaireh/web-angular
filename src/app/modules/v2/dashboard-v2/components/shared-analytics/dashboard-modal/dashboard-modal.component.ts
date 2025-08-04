@@ -146,7 +146,10 @@ export class DashboardModalComponent implements OnInit {
 		if (isReset && this.isWithSortingInput) {
 			this.formGroup?.controls?.[this.sortTypeInput.key]?.patchValue('desc');
 		}
-		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
+		const searchParams = {
+			...objectWithoutNullableDataV2(this.formGroup.value),
+			isRejectedOfferType: this.isRejectedOfferType,
+		};
 		this.searchButtonClicked.emit(searchParams);
 		this.generateParams(searchParams, isReset);
 	}
