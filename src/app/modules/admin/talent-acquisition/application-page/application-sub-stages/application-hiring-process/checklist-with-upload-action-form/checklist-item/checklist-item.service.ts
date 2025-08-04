@@ -139,9 +139,10 @@ export class ChecklistItemService {
 
 			if (
 				this.currentUserService.isSuperAdmin() ||
-				(!withFilteration && isRecruiter) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)
+				(!withFilteration &&
+					(isRecruiter ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)))
 			) {
 				return true;
 			}
@@ -204,7 +205,6 @@ export class ChecklistItemService {
 		checklistValues: ChecklistResponse[];
 		withFilteration?: boolean;
 	}): ActionCategory {
-		console.log('here', withFilteration);
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const {
 				incharge,
