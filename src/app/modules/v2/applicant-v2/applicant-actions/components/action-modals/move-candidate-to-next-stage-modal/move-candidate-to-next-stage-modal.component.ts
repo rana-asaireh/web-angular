@@ -19,6 +19,7 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 import { EditApprovalsModalResultData } from '../edit-approvers-modal/edit-approvers-modal.model';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { EMAIL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -76,11 +77,16 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.alertTemplatesService
-			.getItemByName(this.getStageName(this.nextStage))
-			.subscribe((data: AlertTemplatesResponse) => {
-				this.alertTemplate = data.docs?.[0];
-			});
+		const stageEmail = this.getStageName(this.nextStage);
+		const isOnboardingEmail = stageEmail === EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE;
+		this.alertTemplatesService.getItemByName(stageEmail).subscribe((data: AlertTemplatesResponse) => {
+			this.alertTemplate = data.docs?.[0];
+			if (isOnboardingEmail && !this.alertTemplate.email_enabled) {
+				this.alertTemplate.email_enabled = this.talentAcquisitionService.hasMoveToNextStageCandidateCustomEmail(
+					{ stage: this.nextStage },
+				);
+			}
+		});
 	}
 
 	// This functions is used to get email template name as stored in Database so backend can return the email template settings

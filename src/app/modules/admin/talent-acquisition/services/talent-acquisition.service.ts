@@ -18,6 +18,7 @@ import { Evaluation } from '@shared/models/evaluation.model';
 import {
 	BulkFeedbackFileUploadCandidatesEmailListCheck,
 	BulkFeedbackUploadTemplate,
+	CustomEmail,
 	Stage,
 	WeightedFormAutoCalculatedFields,
 	WeightedFormField,
@@ -1363,5 +1364,24 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	hasMoveToNextStageCandidateCustomEmail({ stage }: { stage: Stage }): boolean {
+		const matches = (emails?: CustomEmail[]): boolean =>
+			Array.isArray(emails) && emails.some(e => e.action === 'move to next stage' && e.send_to === 'Candidate');
+
+		if (matches(stage.custom_emails)) {
+			return true;
+		}
+
+		for (const category of stage.categories || []) {
+			for (const item of category.check_list || []) {
+				if (matches(item.custom_emails)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 }
