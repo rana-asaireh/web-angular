@@ -175,6 +175,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
+	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
 	JOB_APPLICATION_RANK: 'jobApplication_rank',
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
@@ -470,6 +471,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
+	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
 };
 
 export const ROLES_NAVIGATIONS = {
