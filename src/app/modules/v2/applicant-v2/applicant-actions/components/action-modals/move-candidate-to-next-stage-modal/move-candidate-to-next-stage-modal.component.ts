@@ -19,6 +19,10 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 import { EditApprovalsModalResultData } from '../edit-approvers-modal/edit-approvers-modal.model';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
+import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -43,6 +47,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	notifyCandidateOnceMoved!: boolean;
 	shouldShowNotifyCandidateCheckBoxInput = false;
 	canShowNotifyCcStakeHolder = false;
+	shouldCloseJob = false;
+	closeJobFormValues?: JobCloseOptions;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -53,6 +59,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private stageBuilderService: StagesBuilderService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private jobPostListService: JobPostListService,
+		private jobsV2Service: JobsV2Service,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -143,12 +152,36 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		return true;
 	}
 
+	onCloseJobModalResultUpdated({ formValue }: { formValue?: JobCloseOptions } = {}): void {
+		this.shouldCloseJob = !!formValue;
+		this.closeJobFormValues = formValue;
+		this.handleNextStageActions();
+	}
+
+	showVacancyFulfillmentConfirmation(): void {
+		this.jobsV2Service
+			.openCloseJobPostModal({
+				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
+				body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
+			})
+			.subscribe(
+				(formValue: JobCloseOptions) => this.onCloseJobModalResultUpdated({ formValue }),
+				() => this.onCloseJobModalResultUpdated(),
+			);
+	}
+
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {
 			return;
 		}
-		this.handleNextStageActions();
+
+		const jobDetailsForVacancy = this.jobDetails as JobPostGETModel;
+		const willFulfillAllVacancies = this.jobPostListService.getCurrentSuccessfulCount({
+			jobDetails: jobDetailsForVacancy,
+			nextStage: this.nextStage,
+		});
+		willFulfillAllVacancies ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}
 
 	private handleNextStageActions(): void {
@@ -211,6 +244,29 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		};
 		this.formSubmitted.emit(result);
 		this.candidateMovedToNextStage.emit(result);
+
+		if (this.shouldCloseJob && this.closeJobFormValues) {
+			this.jobPostListService
+				.closeJobPost({
+					job_post_id: this.jobDetails._id,
+					close_job_params: this.closeJobFormValues,
+					move_to_unsuccessful: false,
+				})
+				.subscribe({
+					next: () => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
+						});
+					},
+					error: () => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.error_closing_job_post'),
+							isWarning: true,
+						});
+					},
+				});
+		}
+
 		this.closeModal.emit();
 	}
 

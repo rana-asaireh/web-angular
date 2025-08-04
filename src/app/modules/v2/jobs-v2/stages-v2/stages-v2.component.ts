@@ -20,7 +20,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
-import { APPLICATION_STAGES, BULK_ACTIONS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { APPLICATION_STAGES, BULK_ACTIONS, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -42,7 +42,8 @@ import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
 import { InterviewActionFormDetails } from '@shared/models/interview.model';
-import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { BulkFeedbackEvent } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -168,6 +169,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		private browsingService: BrowsingService,
 		private companyService: CompanyService,
 		private socketEventsService: SocketEventsService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngOnInit(): void {
@@ -504,35 +506,44 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return !!(this.selectedApplicantsIds.length || this.selectedAll);
 	}
 
-	bulkFeedbackSubmitted($event: {
-		filter: string;
-		selectedStage: string;
-		selectionCriteria: string;
-		range: { from: number; to: number };
-		rejection_reason?: string;
-		reason?: string;
-		caused_by?: string;
-		notify_candidate?: boolean;
-		bulk_back_to_stage: boolean;
-		file_upload_selected_applicantsIds?: string[];
-		check_list_items_approvers?: EditApprovalsModalResultData;
-		modalRef?: NgbModalRef;
-	}): void {
+	willBulkMoveFulfillAllVacancies({
+		selectedStageId,
+		numberOfCandidates,
+	}: {
+		selectedStageId: string;
+		numberOfCandidates: number;
+	}): boolean {
+		const targetStage = this.findSuccessfulStageById({ selectedStageId });
+		if (!targetStage) {
+			return false;
+		}
+
+		const { currentSuccessfulCount, totalVacancies } = this.jobPostListService.getVacancyFulfillmentInfo({
+			jobDetails: this.jobDetails,
+		});
+		return currentSuccessfulCount + numberOfCandidates === totalVacancies;
+	}
+
+	findSuccessfulStageById({ selectedStageId }: { selectedStageId: string }): Stage | undefined {
+		return this.stagesList.find(({ _id, order }) => _id === selectedStageId && order === STAGE_ORDER.SUCCESSFUL);
+	}
+
+	bulkFeedbackSubmitted({ $event }: { $event: BulkFeedbackEvent }): void {
 		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
-			const modalRef = $event.modalRef;
+			const modalRef = $event.modal_ref;
 			if (modalRef) {
 				modalRef.componentInstance.loading = isLoading;
 			}
 		};
 
-		const params = {};
+		const params: { [key: string]: number } = {};
 		if ($event.filter) {
 			params[`${$event.filter}_from`] = $event.range.from;
 			params[`${$event.filter}_to`] = $event.range.to;
 		}
 
 		if (
-			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			$event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
 			!this.selectedAll &&
 			!this.selectedApplicantsIds?.length
 		) {
@@ -545,14 +556,64 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			return;
 		}
 
+		const numberOfCandidatesToMoveInBulkFeedback = this.getNumberOfSelectedCandidates({ $event });
+
+		if (
+			this.willBulkMoveFulfillAllVacancies({
+				selectedStageId: $event.selected_stage,
+				numberOfCandidates: numberOfCandidatesToMoveInBulkFeedback,
+			})
+		) {
+			this.jobsV2Service
+				.openCloseJobPostModal({
+					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
+					body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
+				})
+				.subscribe(() => {
+					this.executeBulkFeedback({
+						$event,
+						params,
+						setModalRefLoading,
+						closeJobOnNoMoreVacancies: true,
+					});
+				});
+		} else {
+			this.executeBulkFeedback({
+				$event,
+				params,
+				setModalRefLoading,
+				closeJobOnNoMoreVacancies: false,
+			});
+		}
+	}
+
+	getNumberOfSelectedCandidates({ $event }: { $event: BulkFeedbackEvent }): number {
+		return $event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+			? $event.file_upload_selected_applicants_ids?.length || 0
+			: this.selectedAll
+			? this.applicantsList?.docs?.length || 0
+			: this.selectedApplicantsIds?.length || 0;
+	}
+
+	executeBulkFeedback({
+		$event,
+		params,
+		setModalRefLoading,
+		closeJobOnNoMoreVacancies,
+	}: {
+		$event: BulkFeedbackEvent;
+		params: { [key: string]: number };
+		setModalRefLoading: (options: { isLoading: boolean }) => void;
+		closeJobOnNoMoreVacancies: boolean;
+	}): void {
 		const bulkFeedbackData = {
-			new_application_stage: $event.selectedStage,
+			new_application_stage: $event.selected_stage,
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
-			selection_criteria: $event.selectionCriteria,
+			selection_criteria: $event.selection_criteria,
 			selected_applications:
-				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
-					? $event.file_upload_selected_applicantsIds
+				$event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+					? $event.file_upload_selected_applicants_ids
 					: this.selectedApplicantsIds,
 			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
@@ -561,7 +622,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
-			check_list_items_approvers: $event?.check_list_items_approvers,
+			check_list_items_approvers: $event.check_list_items_approvers,
+			close_job_on_no_more_vacancies: closeJobOnNoMoreVacancies,
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService

@@ -273,12 +273,15 @@ export class JobsV2Service {
 
 	openCloseJobPostModal({
 		hiringManagers,
+		body,
 	}: {
 		hiringManagers: JobPostHiringManager[];
+		body?: string;
 	}): Observable<{ send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean }> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
+			modalReference.componentInstance.body = body ?? '';
 			modalReference.result
 				.then(
 					(formValue: {
