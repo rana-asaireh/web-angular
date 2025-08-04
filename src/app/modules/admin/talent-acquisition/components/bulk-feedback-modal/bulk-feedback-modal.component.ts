@@ -371,18 +371,20 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
+		const { stage, filter, selectionCriteria, notify_candidate } = this.formGroup.value;
+
 		this.formSubmitted.emit({
-			selectedStage: this.formGroup.value.stage,
-			filter: this.formGroup.value.filter,
+			selected_stage: stage,
+			filter,
 			range: this.sliderRange,
-			selectionCriteria: this.formGroup.value.selectionCriteria,
+			selection_criteria: selectionCriteria,
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
-			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
-			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
-			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
+			notify_candidate: this.showNotifyCandidateInput ? notify_candidate : false,
+			bulk_back_to_stage: stage === this.previousStage?._id,
+			file_upload_selected_applicants_ids: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
-			modalRef,
+			modal_ref: modalRef,
 			...rejectionReason,
 		});
 	}

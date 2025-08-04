@@ -183,22 +183,22 @@ export interface JobCloseOptions {
 }
 
 export interface CloseJobPost {
-	jobPostId: string;
-	closeJobParams: JobCloseOptions;
-	moveToUnsuccessful?: boolean;
+	job_post_id: string;
+	close_job_params: JobCloseOptions;
+	move_to_unsuccessful?: boolean;
 }
 
 export interface BulkFeedbackEvent {
 	filter: string;
-	selectedStage: string;
-	selectionCriteria: string;
+	selected_stage: string;
+	selection_criteria: string;
 	range: { from: number; to: number };
 	rejection_reason?: string;
 	reason?: string;
 	caused_by?: string;
 	notify_candidate?: boolean;
 	bulk_back_to_stage: boolean;
-	file_upload_selected_applicantsIds?: string[];
+	file_upload_selected_applicants_ids?: string[];
 	check_list_items_approvers?: EditApprovalsModalResultData;
-	modalRef?: NgbModalRef;
+	modal_ref?: NgbModalRef;
 }

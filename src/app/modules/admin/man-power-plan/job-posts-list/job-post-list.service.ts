@@ -369,13 +369,17 @@ export class JobPostListService {
 			);
 	}
 
-	closeJobPost({ jobPostId, closeJobParams, moveToUnsuccessful = true }: CloseJobPost): Observable<JobPostGETModel> {
+	closeJobPost({
+		job_post_id,
+		close_job_params,
+		move_to_unsuccessful = true,
+	}: CloseJobPost): Observable<JobPostGETModel> {
 		const finalParams = {
-			...closeJobParams,
-			move_to_unsuccessful_stage: moveToUnsuccessful,
+			...close_job_params,
+			move_to_unsuccessful_stage: move_to_unsuccessful,
 		};
 
-		return this.performAction(jobPostId, JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, finalParams);
+		return this.performAction(job_post_id, JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, finalParams);
 	}
 
 	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {

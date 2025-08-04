@@ -237,9 +237,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		if (this.shouldCloseJob && this.closeJobFormValues) {
 			this.jobPostListService
 				.closeJobPost({
-					jobPostId: this.jobDetails._id,
-					closeJobParams: this.closeJobFormValues,
-					moveToUnsuccessful: false,
+					job_post_id: this.jobDetails._id,
+					close_job_params: this.closeJobFormValues,
+					move_to_unsuccessful: false,
 				})
 				.subscribe({
 					next: () => {

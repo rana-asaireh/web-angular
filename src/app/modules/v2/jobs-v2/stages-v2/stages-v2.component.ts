@@ -528,7 +528,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	bulkFeedbackSubmitted({ $event }: { $event: BulkFeedbackEvent }): void {
 		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
-			const modalRef = $event.modalRef;
+			const modalRef = $event.modal_ref;
 			if (modalRef) {
 				modalRef.componentInstance.loading = isLoading;
 			}
@@ -541,7 +541,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		}
 
 		if (
-			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			$event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
 			!this.selectedAll &&
 			!this.selectedApplicantsIds?.length
 		) {
@@ -556,7 +556,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 		const numberOfCandidates = this.calculateNumberOfCandidates({ $event });
 
-		if (this.willBulkMoveFulfillAllVacancies({ selectedStageId: $event.selectedStage, numberOfCandidates })) {
+		if (this.willBulkMoveFulfillAllVacancies({ selectedStageId: $event.selected_stage, numberOfCandidates })) {
 			this.jobsV2Service
 				.openCloseJobPostModal({
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
@@ -581,8 +581,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	calculateNumberOfCandidates({ $event }: { $event: BulkFeedbackEvent }): number {
-		return $event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
-			? $event.file_upload_selected_applicantsIds?.length || 0
+		return $event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+			? $event.file_upload_selected_applicants_ids?.length || 0
 			: this.selectedAll
 			? this.applicantsList?.docs?.length || 0
 			: this.selectedApplicantsIds?.length || 0;
@@ -600,13 +600,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		closeJobOnNoMoreVacancies: boolean;
 	}): void {
 		const bulkFeedbackData = {
-			new_application_stage: $event.selectedStage,
+			new_application_stage: $event.selected_stage,
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
-			selection_criteria: $event.selectionCriteria,
+			selection_criteria: $event.selection_criteria,
 			selected_applications:
-				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
-					? $event.file_upload_selected_applicantsIds
+				$event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+					? $event.file_upload_selected_applicants_ids
 					: this.selectedApplicantsIds,
 			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
