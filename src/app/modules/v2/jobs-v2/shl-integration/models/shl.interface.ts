@@ -5,6 +5,7 @@ export interface ShlIntegrationItem {
 	receipt_id?: string;
 	scores?: ShlIntegrationItemScore[];
 	report?: string;
+	completed?: boolean;
 }
 
 export interface ShlIntegrationItemScore {

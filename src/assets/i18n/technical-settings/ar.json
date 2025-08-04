@@ -292,7 +292,9 @@
             "score_value": "قيمة الدرجة",
             "score_type": "نوع الدرجة",
             "scale_tag": "تصنيف المقياس",
-            "scores": "الدرجات"
+            "scores": "الدرجات",
+            "completed": "مكتمل",
+            "pending": "قيد الانتظار"
         },
         "hide_question_weight": "إخفاء وزن السؤال",
         "upload_cv_educational_qualification_required": " تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",

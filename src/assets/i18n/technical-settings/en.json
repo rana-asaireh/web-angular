@@ -286,7 +286,9 @@
             "score_value": "Score Value",
             "score_type": "Score Type",
             "scale_tag": "Scale Tag",
-            "scores": "Scores"
+            "scores": "Scores",
+            "completed": "Completed",
+            "pending": "Pending"
         },
         "hide_question_weight": "Hide question weight",
         "multi_employer_enabled": "Multi employer enabled",
