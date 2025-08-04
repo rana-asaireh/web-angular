@@ -513,9 +513,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		selectedStageId: string;
 		numberOfCandidates: number;
 	}): boolean {
-		const targetStage = this.stagesList.find(
-			({ _id, order }) => _id === selectedStageId && order === STAGE_ORDER.SUCCESSFUL,
-		);
+		const targetStage = this.findSuccessfulStageById({ selectedStageId });
 		if (!targetStage) {
 			return false;
 		}
@@ -524,6 +522,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			jobDetails: this.jobDetails,
 		});
 		return currentSuccessfulCount + numberOfCandidates === totalVacancies;
+	}
+
+	findSuccessfulStageById({ selectedStageId }: { selectedStageId: string }): Stage | undefined {
+		return this.stagesList.find(({ _id, order }) => _id === selectedStageId && order === STAGE_ORDER.SUCCESSFUL);
 	}
 
 	bulkFeedbackSubmitted({ $event }: { $event: BulkFeedbackEvent }): void {
@@ -554,9 +556,14 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			return;
 		}
 
-		const numberOfCandidates = this.calculateNumberOfCandidates({ $event });
+		const numberOfCandidatesToMoveInBulkFeedback = this.getNumberOfSelectedCandidates({ $event });
 
-		if (this.willBulkMoveFulfillAllVacancies({ selectedStageId: $event.selected_stage, numberOfCandidates })) {
+		if (
+			this.willBulkMoveFulfillAllVacancies({
+				selectedStageId: $event.selected_stage,
+				numberOfCandidates: numberOfCandidatesToMoveInBulkFeedback,
+			})
+		) {
 			this.jobsV2Service
 				.openCloseJobPostModal({
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
@@ -580,7 +587,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		}
 	}
 
-	calculateNumberOfCandidates({ $event }: { $event: BulkFeedbackEvent }): number {
+	getNumberOfSelectedCandidates({ $event }: { $event: BulkFeedbackEvent }): number {
 		return $event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
 			? $event.file_upload_selected_applicants_ids?.length || 0
 			: this.selectedAll

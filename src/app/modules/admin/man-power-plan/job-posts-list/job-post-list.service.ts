@@ -1111,6 +1111,18 @@ export class JobPostListService {
 		return modalReference;
 	}
 
+	getSuccessfulStageInfo({
+		jobDetails,
+	}: {
+		jobDetails: JobPost | JobPostGETModel | JobPostItem;
+	}): { currentSuccessfulCount: number; totalVacancies: number } {
+		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
+		const successfulStage = (stages_clone as Stage[]).find(({ order }) => order === STAGE_ORDER.SUCCESSFUL);
+		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+
+		return { currentSuccessfulCount, totalVacancies };
+	}
+
 	getCurrentSuccessfulCount({
 		jobDetails,
 		nextStage,
@@ -1124,9 +1136,7 @@ export class JobPostListService {
 			return false;
 		}
 
-		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
-		const successfulStage = (stages_clone as Stage[]).find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
-		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+		const { currentSuccessfulCount, totalVacancies } = this.getSuccessfulStageInfo({ jobDetails });
 
 		return currentSuccessfulCount + candidatesToMove === totalVacancies;
 	}
@@ -1136,10 +1146,6 @@ export class JobPostListService {
 	}: {
 		jobDetails: JobPost | JobPostItem;
 	}): { currentSuccessfulCount: number; totalVacancies: number } {
-		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
-		const successfulStage = (stages_clone as Stage[]).find(({ order }) => order === STAGE_ORDER.SUCCESSFUL);
-		const currentSuccessfulCount = successfulStage?.applications_count || 0;
-
-		return { currentSuccessfulCount, totalVacancies };
+		return this.getSuccessfulStageInfo({ jobDetails });
 	}
 }

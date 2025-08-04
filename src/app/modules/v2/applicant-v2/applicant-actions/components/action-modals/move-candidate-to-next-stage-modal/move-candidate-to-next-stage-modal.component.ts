@@ -141,7 +141,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		return true;
 	}
 
-	onResultUpdated({ formValue }: { formValue?: JobCloseOptions } = {}): void {
+	onCloseJobModalResultUpdated({ formValue }: { formValue?: JobCloseOptions } = {}): void {
 		this.shouldCloseJob = !!formValue;
 		this.closeJobFormValues = formValue;
 		this.handleNextStageActions();
@@ -154,8 +154,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
 			})
 			.subscribe(
-				(formValue: JobCloseOptions) => this.onResultUpdated({ formValue }),
-				() => this.onResultUpdated(),
+				(formValue: JobCloseOptions) => this.onCloseJobModalResultUpdated({ formValue }),
+				() => this.onCloseJobModalResultUpdated(),
 			);
 	}
 
