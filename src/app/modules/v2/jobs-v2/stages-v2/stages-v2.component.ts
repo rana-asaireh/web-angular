@@ -554,12 +554,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			return;
 		}
 
-		const numberOfCandidates =
-			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
-				? $event.file_upload_selected_applicantsIds?.length || 0
-				: this.selectedAll
-				? this.applicantsList?.docs?.length || 0
-				: this.selectedApplicantsIds?.length || 0;
+		const numberOfCandidates = this.calculateNumberOfCandidates({ $event });
 
 		if (this.willBulkMoveFulfillAllVacancies({ selectedStageId: $event.selectedStage, numberOfCandidates })) {
 			this.jobsV2Service
@@ -583,6 +578,14 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				closeJobOnNoMoreVacancies: false,
 			});
 		}
+	}
+
+	calculateNumberOfCandidates({ $event }: { $event: BulkFeedbackEvent }): number {
+		return $event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+			? $event.file_upload_selected_applicantsIds?.length || 0
+			: this.selectedAll
+			? this.applicantsList?.docs?.length || 0
+			: this.selectedApplicantsIds?.length || 0;
 	}
 
 	executeBulkFeedback({
