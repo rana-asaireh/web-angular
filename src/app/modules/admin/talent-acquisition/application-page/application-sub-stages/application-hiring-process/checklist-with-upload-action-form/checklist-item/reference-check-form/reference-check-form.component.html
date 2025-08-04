@@ -7,10 +7,12 @@
 		<hyr-button
 			type="btn-outline-danger"
 			icon="ri-delete-bin-fill"
-			*ngIf="this.editableMode &&
-			this.enabledChecklistItem &&
-			!this.lastAction?.reference_check?.[0]?.reference_name?.length &&
-			this.referrerFormArray?.value?.length > this.minimumNumberOfReferences"
+			*ngIf="
+				this.editableMode &&
+				this.enabledChecklistItem &&
+				currentInchargeIndex <= 1 &&
+				this.referrerFormArray?.value?.length > this.minimumNumberOfReferences
+			"
 			(clicked)="removeReferrer({index})"
 			class="d-flex justify-content-end col-12"
 		></hyr-button>
@@ -18,31 +20,31 @@
 		<hyr-dynamic-input-painter
 			[inputData]="referrerName"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex !== 0 || completedForms[index]"
+			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="referrerEmail"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex !== 0 || completedForms[index]"
+			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="companyNameInputData"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex !== 0 || completedForms[index]"
+			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="jobTitleInputData"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex !== 0 || completedForms[index]"
+			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="mobileNumberInputData"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex !== 0 || completedForms[index]"
+			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<ng-container *ngIf="(currentInchargeIndex >= 1 || currentInchargeIndex === -1) && !isJobseeker">
@@ -88,7 +90,7 @@
 	*ngIf="
 		editableMode &&
 		enabledChecklistItem &&
-		isFirstLevelInCharge &&
+		currentInchargeIndex <= 1 &&
 		referrerFormArray.controls.length < maximumNumberOfReferences
 	"
 >
