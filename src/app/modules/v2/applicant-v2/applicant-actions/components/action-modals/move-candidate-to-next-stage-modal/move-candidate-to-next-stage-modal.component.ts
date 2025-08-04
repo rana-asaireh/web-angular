@@ -22,6 +22,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
 import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -59,6 +60,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private jobPostListService: JobPostListService,
 		private jobsV2Service: JobsV2Service,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -241,10 +243,15 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				})
 				.subscribe({
 					next: () => {
-						console.log('Job post closed successfully.');
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
+						});
 					},
-					error: err => {
-						console.error('Error closing job post:', err);
+					error: () => {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('talent_acquisition.error_closing_job_post'),
+							isWarning: true,
+						});
 					},
 				});
 		}

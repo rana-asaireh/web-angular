@@ -879,6 +879,8 @@
         "general_comments":"General Comments",
         "import_users":"Import Users",
         "download_user_template": "Download Template",
-        "close_job_confirmation_message": "Moving this candidate to 'Successful' will fully fill the job vacancies. Do you want to close the job now?"
+        "close_job_confirmation_message": "Moving this candidate to 'Successful' will fully fill the job vacancies. Do you want to close the job now?",
+        "job_post_closed_successfully": "Job post closed successfully",
+        "error_closing_job_post": "Error closing job post"
     }
 }
