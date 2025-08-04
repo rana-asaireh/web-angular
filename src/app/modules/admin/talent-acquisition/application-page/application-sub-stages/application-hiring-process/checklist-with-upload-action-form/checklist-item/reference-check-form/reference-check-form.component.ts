@@ -105,6 +105,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		config: {
 			isDisabled: true,
 			hideTopLabel: true,
+			min: 1,
 		},
 	});
 
