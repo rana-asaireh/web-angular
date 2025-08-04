@@ -7,6 +7,7 @@ import { Comment } from '@shared/models/team-feeds.model';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { Stage } from '@shared/models/stages.model';
+import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -25,6 +26,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 	candidateFullName = '';
 	jobPostTitle = '';
 	STAGE_ACTIONS = STAGE_ACTIONS;
+	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
