@@ -726,6 +726,7 @@
             "job_application_skip_stage": "تخطي المراحل في طلب التوظيف",
             "jobApplication_skip_bulk_feedback_stage": "تخطي مرحلة التغذية الراجعة في طلب التوظيف",
             "jobApplication_view_documents": "عرض وثائق طلب التوظيف",
+            "jobApplication_view_my_documents": "عرض وثائق طلب التوظيف الخاصة بي",
             "jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
             "jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
             "jobOffer_update": "تحديث عرض العمل",
