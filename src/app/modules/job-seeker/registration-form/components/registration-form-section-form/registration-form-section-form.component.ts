@@ -320,11 +320,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	applyDependencies(formSections: RegistrationFormSection[], isOnFirstLoad: boolean): void {
 		formSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
+			const currentSectionIndexInStep =
+				this.registrationFormStep?.sections?.findIndex(
+					(stepSection: RegistrationFormSection) => stepSection._id === section._id,
+				) ?? -1;
 			section.fields.forEach((field: DynamicInput, fieldIndex: number) => {
 				// add empty default composite item if no item already added in composite
-				if (field.type === COMPOSITE) {
-					if (!this.subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.value?.length) {
-						this.addMoreFields(sectionIndex, fieldIndex, field.key);
+				if (currentSectionIndexInStep !== -1 && field.type === COMPOSITE) {
+					if (!this.subFieldArrayOfGroup(currentSectionIndexInStep, fieldIndex, field.key)?.value?.length) {
+						this.addMoreFields(currentSectionIndexInStep, fieldIndex, field.key);
 					}
 				}
 
@@ -600,6 +604,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		const fieldGroup: FormGroup = fieldControl?.controls?.[fieldControl.controls.length - 1] as FormGroup;
+
+		console.log('step section', sectionIndex, this.registrationFormStep?.sections);
+		console.log('fieldSchema', fieldSchema);
+		console.log('formGroup', fieldGroup);
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
