@@ -106,6 +106,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			isDisabled: true,
 			hideTopLabel: true,
 		},
+		validation: { min: 1 },
 	});
 
 	maximumNumberOfReferences = 1;
