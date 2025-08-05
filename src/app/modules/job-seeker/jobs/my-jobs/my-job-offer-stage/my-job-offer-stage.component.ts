@@ -167,6 +167,7 @@ export class MyJobOfferStageComponent implements OnInit {
 				modal.result.then(
 					result => {
 						if (result) {
+							this.isActionButtonDisabled = true;
 							this.acceptOffer(result);
 						}
 					},
