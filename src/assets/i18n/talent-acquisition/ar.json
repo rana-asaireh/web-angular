@@ -95,6 +95,7 @@
         "view_candidate_details": "عرض تفاصيل المرشح",
         "profile_approval": "طلب الموافقة على الملف الشخصي",
         "offer_approval": "طلب الموافقة على العرض",
+        "the_salary_is_out_of_the_salary_scale": "الراتب خارج نطاق سلم الرواتب",
         "offer_approval_stage": "طلب الموافقة على {{stageName}}",
         "thank_you_for_submitting_your_feedback": "شكرا لك على تقديم تعليقاتك",
         "this_job_was_accepted_by": "تم الموافقة على هذه الوظيفة من قبل {{by}}",
