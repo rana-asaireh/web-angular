@@ -599,7 +599,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
-		const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
+		const fieldGroup: FormGroup = fieldControl?.controls?.[fieldControl.controls.length - 1] as FormGroup;
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
