@@ -185,20 +185,22 @@ export class ProfileV2Component implements OnInit {
 	}
 	customFieldDependency({
 		childField,
-		registrationFormStep,
+		registrationFormSteps,
 	}: {
 		childField: DynamicInput;
-		registrationFormStep: RegistrationFormStep;
+		registrationFormSteps: RegistrationFormStep[];
 	}): void {
 		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
-			const targetFieldIndex = this.profileService.getAffectField(affected_field, registrationFormStep);
+			const targetFieldIndex = this.profileService.getAffectField({
+				targetInputId: affected_field,
+				registrationFormSteps,
+			});
 			if (!targetFieldIndex) {
 				return;
 			}
 			const affectedTargetField =
-				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
-					targetFieldIndex[0].fieldIndex
-				];
+				registrationFormSteps[targetFieldIndex[0].stepIndex]?.sections[targetFieldIndex[0]?.sectionIndex]
+					?.fields[targetFieldIndex[0].fieldIndex];
 			if (!affectedTargetField) {
 				return;
 			}
@@ -274,7 +276,7 @@ export class ProfileV2Component implements OnInit {
 										field.children?.forEach(childField => {
 											this.customFieldDependency({
 												childField,
-												registrationFormStep: step,
+												registrationFormSteps: data.steps,
 											});
 										});
 									}

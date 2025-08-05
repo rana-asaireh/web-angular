@@ -420,47 +420,40 @@ export class ProfileService {
 	}
 
 	// TODO: getAffectField its use also in hyr-registration-form-section-form We will remove it in hyr-registration-form-section-form
-	getAffectField(targetInputId: string, registrationFormStep: any): any {
-		let fieldIndex = -1;
-		let subFieldIndex = -1;
-		return registrationFormStep?.sections
-			.map((section: RegistrationFormSection, sectionIndex: number) => {
-				fieldIndex = section.fields.findIndex((field: DynamicInput) => {
-					if (field?.children?.length) {
-						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
-							//HYR-9931 added key because id could be changed from backend  , this one is applied STC Client.
-							return (subField._id || subField?.key) === targetInputId;
-						});
-					}
-					//HYR-9931 added .key because the id could be changed from backend , this one is applied to STC Client. to add dependency for composites in onboarding stage
-					return (field._id || field?.key) === targetInputId || subFieldIndex > -1;
-				});
-				return {
-					fieldIndex,
-					subFieldIndex,
-					subField: section.fields[fieldIndex]?.children?.[subFieldIndex],
-					field: section.fields[fieldIndex],
-					sectionIndex,
-				};
-			})
-			.filter(
-				(targetFields: {
-					sectionIndex: number;
-					fieldIndex: number;
-					subFieldIndex: number;
-					field: DynamicInput;
-				}) => {
-					if (targetFields.subFieldIndex) {
-						return (
-							targetFields.sectionIndex !== -1 &&
-							targetFields.fieldIndex !== -1 &&
-							targetFields.subFieldIndex &&
-							targetFields.field
-						);
-					} else {
-						return targetFields.sectionIndex !== -1 && targetFields.fieldIndex !== -1 && targetFields.field;
-					}
+	getAffectField({
+		targetInputId,
+		registrationFormSteps,
+	}: {
+		targetInputId: string;
+		registrationFormSteps: RegistrationFormStep[];
+	}): any[] {
+		return registrationFormSteps.reduce((acc, step: RegistrationFormStep, stepIndex: number) => {
+			const sectionMatches = step.sections.reduce(
+				(secAcc, section: RegistrationFormSection, sectionIndex: number) => {
+					const fieldMatches = section.fields.reduce((fieldAcc, field: DynamicInput, fieldIndex: number) => {
+						let subFieldIndex = -1;
+						if (field?.children?.length) {
+							subFieldIndex = field.children.findIndex(
+								(subField: DynamicInput) => (subField._id || subField?.key) === targetInputId,
+							);
+						}
+						if ((field._id || field?.key) === targetInputId || subFieldIndex > -1) {
+							fieldAcc.push({
+								stepIndex,
+								sectionIndex,
+								fieldIndex,
+								subFieldIndex,
+								field,
+								subField: subFieldIndex > -1 ? field.children?.[subFieldIndex] : undefined,
+							});
+						}
+						return fieldAcc;
+					}, [] as any[]);
+					return secAcc.concat(fieldMatches);
 				},
+				[] as any[],
 			);
+			return acc.concat(sectionMatches);
+		}, [] as any[]);
 	}
 }
