@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { CC_STAKEHOLDERS_DROPDOWN_KEY, CC_STAKEHOLDERS_KEY } from '@shared/constants/stages';
+import {
+	BCC_STAKEHOLDERS_DROPDOWN_KEY,
+	BCC_STAKEHOLDERS_KEY,
+	CC_STAKEHOLDERS_DROPDOWN_KEY,
+	CC_STAKEHOLDERS_KEY,
+} from '@shared/constants/stages';
 import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
@@ -53,6 +58,56 @@ export class StakeholdersService {
 	}): DynamicInput {
 		return {
 			key: CC_STAKEHOLDERS_DROPDOWN_KEY,
+			label: canAddEmail
+				? 'settings.stages_builder.select_or_type_new_mail'
+				: 'settings.stages_builder.notifying',
+			answer: this.initializeStakeholdersValue({ itemDetails, showStakeholderCheckbox }),
+			config: {
+				multiple: true,
+				addTag: canAddEmail ? this.userService.validateEmail : false,
+				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
+			},
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.cc_stakeholders_emails || [] }),
+			validations: {
+				exists: !!(itemDetails?.cc_stakeholders && showStakeholderCheckbox),
+			},
+		};
+	}
+
+	initializeBccStakeholderCheckbox({
+		bccStakeholderValue,
+		formGroup,
+		showMainHint,
+	}: {
+		bccStakeholderValue: boolean;
+		formGroup: FormGroup;
+		showMainHint: boolean;
+	}): DynamicInput {
+		formGroup?.get(BCC_STAKEHOLDERS_KEY)?.patchValue(bccStakeholderValue);
+		return {
+			key: BCC_STAKEHOLDERS_KEY,
+			value: bccStakeholderValue,
+			label: 'settings.stages_builder.bcc_stakeholders',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholders_hint' }),
+			},
+		};
+	}
+
+	initializeBccStakeholderDropdown({
+		itemDetails,
+		showStakeholderCheckbox,
+		canAddEmail,
+	}: {
+		itemDetails: Stage | CheckListItem | null;
+		showStakeholderCheckbox: boolean;
+		canAddEmail: boolean;
+	}): DynamicInput {
+		return {
+			key: BCC_STAKEHOLDERS_DROPDOWN_KEY,
 			label: canAddEmail
 				? 'settings.stages_builder.select_or_type_new_mail'
 				: 'settings.stages_builder.notifying',

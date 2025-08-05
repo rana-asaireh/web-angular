@@ -19,6 +19,7 @@ export class ChecklistModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 	canShowStakeHolders = false;
+	canShowBccStakeHolders = false;
 	bodyMessage = '';
 	rejectionReason: DynamicInput = {
 		key: 'reason',
@@ -47,6 +48,8 @@ export class ChecklistModalComponent implements OnInit {
 			)?.length === 1;
 		this.canShowStakeHolders =
 			this.checklistItem?.cc_stakeholders && (!this.isAccept || (this.isAccept && isLastApprover));
+		this.canShowBccStakeHolders =
+			this.checklistItem?.bcc_stakeholders && (!this.isAccept || (this.isAccept && isLastApprover));
 	}
 
 	initializeModalSchema(): void {

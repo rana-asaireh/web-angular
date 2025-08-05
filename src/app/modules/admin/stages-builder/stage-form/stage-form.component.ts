@@ -484,6 +484,9 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								bcc_stakeholders,
+								bcc_stakeholders_emails,
+								bcc_stakeholders_roles,
 								request_on_demand,
 								assign_incharge_during_hiring_process,
 								additional_inputs,
@@ -542,6 +545,9 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									bcc_stakeholders,
+									bcc_stakeholders_emails,
+									bcc_stakeholders_roles,
 									request_on_demand,
 									assign_incharge_during_hiring_process,
 									use_as_variable,
@@ -828,6 +834,9 @@ export class StageFormComponent implements OnInit {
 
 			cc_stakeholders: !!(
 				checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length
+			),
+			bcc_stakeholders: !!(
+				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
 			),
 		};
 	}

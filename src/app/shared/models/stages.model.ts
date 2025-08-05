@@ -32,6 +32,7 @@ export interface Stage {
 	order: number;
 	count: number;
 	cc_stakeholders?: boolean;
+	bcc_stakeholders?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
@@ -42,8 +43,10 @@ export interface Stage {
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
+	bcc_stakeholders_roles?: string[];
 	selected_joining_dates?: SelectedDate[];
 	cc_stakeholders_emails?: string[];
+	bcc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
 }
@@ -142,6 +145,9 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	bcc_stakeholders: boolean;
+	bcc_stakeholders_roles: string[];
+	bcc_stakeholders_emails: string[];
 	request_on_demand?: boolean;
 	use_as_variable?: boolean;
 	on_demand?: {
