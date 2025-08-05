@@ -648,6 +648,9 @@ export class TalentAcquisitionService {
 		cc_stakeholders = false,
 		cc_stakeholders_emails,
 		cc_stakeholders_roles,
+		bcc_stakeholders = false,
+		bcc_stakeholders_emails,
+		bcc_stakeholders_roles,
 		move_shared_applicant,
 	}: {
 		applicantDataId: string;
@@ -657,6 +660,9 @@ export class TalentAcquisitionService {
 		cc_stakeholders?: boolean;
 		cc_stakeholders_emails?: string[];
 		cc_stakeholders_roles?: string[];
+		bcc_stakeholders?: boolean;
+		bcc_stakeholders_emails?: string[];
+		bcc_stakeholders_roles?: string[];
 		move_shared_applicant?: boolean;
 		check_list_items_approvers?: EditApprovalsModalResultData;
 	}): Observable<{}> {
@@ -664,8 +670,10 @@ export class TalentAcquisitionService {
 			stage: nextStageId,
 			notifyCandidate,
 			cc_stakeholders,
+			bcc_stakeholders,
 			check_list_items_approvers,
 			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
+			...(bcc_stakeholders && { bcc_stakeholders_emails, bcc_stakeholders_roles }),
 			...(htmlProfile && { html_profile: htmlProfile }),
 			move_shared_applicant,
 		};

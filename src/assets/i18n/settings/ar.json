@@ -683,6 +683,7 @@
             "stageBuilder_delete": "حذف منشئ المراحل",
             "stageBuilder_forJobPost": "منشئ المراحل لإعلان الوظيفة",
             "stageBuilder_manage_cc_stakeholder": "منشىء المراحل - ادارة إشعار المعنيين",
+            "stageBuilder_manage_bcc_stakeholder": "منشىء المراحل - ادارة إشعار المعنيين المخفيين",
             "jobBenefits_delete": "حذف الزيادات والخصومات للوظيفة",
             "jobPost_update": "وظيفة - تحديث",
             "jobApplication": "طلبات التوظيف",

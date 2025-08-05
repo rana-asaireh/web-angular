@@ -239,6 +239,7 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders: boolean;
+	bcc_stakeholders: boolean;
 	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
@@ -251,6 +252,8 @@ export interface StageDto {
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
+	bcc_stakeholders_emails: string[];
+	bcc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
 	selected_joining_dates?: SelectedDate[];
 }
@@ -272,9 +275,13 @@ export interface UnsuccessfullStagePayload {
 	rejection_reason: string;
 	cc_stakeholders?: boolean;
 	cc_stakeholders_dropdown?: string[];
+	bcc_stakeholders?: boolean;
+	bcc_stakeholders_dropdown?: string[];
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+	bcc_stakeholders_emails?: any[];
+	bcc_stakeholders_roles?: string[];
 }
 
 export interface IApproversLevels {

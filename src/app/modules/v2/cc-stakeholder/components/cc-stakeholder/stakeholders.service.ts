@@ -118,9 +118,9 @@ export class StakeholdersService {
 				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
 			},
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.cc_stakeholders_emails || [] }),
+			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.bcc_stakeholders_emails || [] }),
 			validations: {
-				exists: !!(itemDetails?.cc_stakeholders && showStakeholderCheckbox),
+				exists: !!(itemDetails?.bcc_stakeholders && showStakeholderCheckbox),
 			},
 		};
 	}
@@ -171,6 +171,22 @@ export class StakeholdersService {
 			showStakeholderDropdown ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_MANAGE_CC_STAKEHOLDER);
+		return (hasPermission && ccStakeHolder) || !showStakeholderCheckbox;
+	}
+
+	updatePermissionForBccStakeholdersDropdown({
+		ccStakeHolder,
+		showStakeholderDropdown,
+		showStakeholderCheckbox,
+	}: {
+		ccStakeHolder: boolean;
+		showStakeholderDropdown: boolean;
+		showStakeholderCheckbox: boolean;
+	}): boolean {
+		const hasPermission =
+			showStakeholderDropdown ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_MANAGE_BCC_STAKEHOLDER);
 		return (hasPermission && ccStakeHolder) || !showStakeholderCheckbox;
 	}
 

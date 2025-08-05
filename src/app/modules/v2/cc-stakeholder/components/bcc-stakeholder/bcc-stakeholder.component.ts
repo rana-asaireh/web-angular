@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
-import { CC_STAKEHOLDERS_DROPDOWN_KEY } from '@shared/constants/stages';
+import { BCC_STAKEHOLDERS_DROPDOWN_KEY } from '@shared/constants/stages';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { StakeholdersService } from '../cc-stakeholder/stakeholders.service';
@@ -44,8 +44,8 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 	updatePermissionForStakeholdersDropdown({ firstTimeLoad }: { firstTimeLoad: boolean }): void {
 		this.isCcStakeholderDropdownVisible = this.stakeholderService.updatePermissionForStakeholdersDropdown({
 			ccStakeHolder: firstTimeLoad
-				? !!this.itemDetails?.cc_stakeholders
-				: !!this.formGroup.value?.cc_stakeholders,
+				? !!this.itemDetails?.bcc_stakeholders
+				: !!this.formGroup.value?.bcc_stakeholders,
 			showStakeholderCheckbox: this.showStakeholderCheckbox,
 			showStakeholderDropdown: this.showStakeholderDropdown,
 		});
@@ -53,7 +53,7 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 
 	initializeBccStakeholderCheckbox(): void {
 		this.ccStakeholders = this.stakeholderService.initializeBccStakeholderCheckbox({
-			bccStakeholderValue: !!this.itemDetails?.cc_stakeholders,
+			bccStakeholderValue: !!this.itemDetails?.bcc_stakeholders,
 			formGroup: this.formGroup,
 			showMainHint: this.showMainHint,
 		});
@@ -72,7 +72,7 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 		if (this.ccStakeholdersDropdown.validations) {
 			this.ccStakeholdersDropdown.validations.exists = checked;
 			this.keyReference = Math.random();
-			const stakeholderDropdownFormControl = this.formGroup.controls?.[CC_STAKEHOLDERS_DROPDOWN_KEY];
+			const stakeholderDropdownFormControl = this.formGroup.controls?.[BCC_STAKEHOLDERS_DROPDOWN_KEY];
 			stakeholderDropdownFormControl?.setValidators(checked ? Validators.required : null);
 			stakeholderDropdownFormControl?.updateValueAndValidity();
 			this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: false });

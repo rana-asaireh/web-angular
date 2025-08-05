@@ -42,6 +42,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
 	canShowNotifyCcStakeHolder = false;
+	canShowNotifyBccStakeHolder = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -64,6 +65,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			this.nextStage = this.jobDetails.stages_clone[cuurentStageIndex + 1];
 		}
 		this.canShowNotifyCcStakeHolder = !!this.nextStage.cc_stakeholders;
+		this.canShowNotifyBccStakeHolder = !!this.nextStage.bcc_stakeholders;
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();
@@ -183,15 +185,21 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		checkListItemApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		const { notify_candidate: notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
+		const {
+			notify_candidate: notifyCandidate = false,
+			cc_stakeholders = false,
+			bcc_stakeholders = false,
+		} = this.formGroup.value;
 		const result = {
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,
 			cc_stakeholders,
+			bcc_stakeholders,
 			notifyCandidate,
 			htmlProfile,
 			check_list_items_approvers: checkListItemApprovers,
 			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
+			...(bcc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
 			...(modalRef && {
 				setModalLoadingFalse: () => {
 					modalRef.componentInstance.loading = false;
