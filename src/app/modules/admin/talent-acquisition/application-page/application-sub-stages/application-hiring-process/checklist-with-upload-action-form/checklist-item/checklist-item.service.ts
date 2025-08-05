@@ -66,7 +66,17 @@ export class ChecklistItemService {
 		});
 	}
 
-	showChecklistItem(item: CheckListItem, jobPost: JobPostGETModel | null, application: Applicant): boolean {
+	showChecklistItem({
+		item,
+		jobPost,
+		application,
+		withFilteration,
+	}: {
+		item: CheckListItem;
+		jobPost: JobPostGETModel | null;
+		application: Applicant;
+		withFilteration?: boolean;
+	}): boolean {
 		const hasHiringProcessPermission = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
@@ -131,11 +141,19 @@ export class ChecklistItemService {
 
 			if (
 				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)
+				(!withFilteration &&
+					(isRecruiter ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)))
 			) {
 				return true;
+			}
+			// check for recruiter
+			if (withFilteration && isRecruiter) {
+				const recruiterKey = IN_CHARGE.RECRUITER;
+				return (
+					item?.incharge?.includes(recruiterKey) || item?.current_approver?.approvers?.includes(recruiterKey)
+				);
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
@@ -175,12 +193,19 @@ export class ChecklistItemService {
 		return false;
 	}
 
-	fillItems(
-		category: ActionCategory,
-		application: Applicant,
-		jobPost: JobPostGETModel,
-		checklistValues: ChecklistResponse[],
-	): ActionCategory {
+	fillItems({
+		category,
+		application,
+		jobPost,
+		checklistValues,
+		withFilteration,
+	}: {
+		category: ActionCategory;
+		application: Applicant;
+		jobPost: JobPostGETModel;
+		checklistValues: ChecklistResponse[];
+		withFilteration?: boolean;
+	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const {
 				incharge,
@@ -220,7 +245,7 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-					return this.showChecklistItem(item, jobPost, application);
+					return this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
 		};
 
