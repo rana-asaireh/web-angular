@@ -207,13 +207,22 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	}
 
 	prepareFormSections(): void {
-		const allSections = this.profileData.registration_form?.steps
+		const allSections = this.groupAllSections();
+		allSections.push(...(this.registrationFormStep?.sections || []));
+		this.assignValuesToFields({ sections: allSections });
+		this.formSections = allSections;
+	}
+
+	groupAllSections(): RegistrationFormSection[] {
+		return this.profileData.registration_form?.steps
 			.slice(0, this.profileData.complete_step)
 			.reduce<RegistrationFormSection[]>((acc, step) => {
 				return acc.concat(step.sections);
 			}, []);
-		allSections.push(...(this.registrationFormStep?.sections || []));
-		allSections.forEach((section: RegistrationFormSection) => {
+	}
+
+	assignValuesToFields({ sections }: { sections: RegistrationFormSection[] }): void {
+		sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: DynamicInput) => {
 				const generateCastFieldValue = this.inputsGeneratorService.generateCastFieldValue(
 					this.profileData[field.key],
@@ -222,19 +231,15 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 				field.value = field.answer = generateCastFieldValue;
 				if (field.children?.length) {
 					field.children.forEach((compositeField: DynamicInput) => {
-						compositeField.value = this.inputsGeneratorService.generateCastFieldValue(
+						const value = this.inputsGeneratorService.generateCastFieldValue(
 							this.profileData[compositeField.key],
 							compositeField,
 						);
-						compositeField.answer = this.inputsGeneratorService.generateCastFieldValue(
-							this.profileData[compositeField.key],
-							compositeField,
-						);
+						compositeField.value = compositeField.answer = value;
 					});
 				}
 			});
 		});
-		this.formSections = allSections;
 	}
 
 	get sectionsFormArray(): FormArray {
