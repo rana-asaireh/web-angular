@@ -149,21 +149,22 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			approversList,
 		});
 
-		modal.componentInstance.formSubmitted.subscribe((data: any) => {
-			modal.componentInstance.isSubmitting = true;
-			this.offerApproversUpdated.emit({
-				approvers: data,
-				applicationId: this.applicationId,
-				selectedOfferId: this.selectedOfferId,
-				approversUpdated: this.activeOffer.approvers_updated,
-				isApproversFirst,
-				updatedApproversThroughShareWithCandidateModal:
-					!isApproversFirst && data?.levels?.length && data.levels[0].approver,
-				isSiteSignature,
-				expiry_date: data.expiry_date,
-				modalRef: modal,
-			});
-		});
+		modal.result
+			.then((data: any) => {
+				this.offerApproversUpdated.emit({
+					approvers: data,
+					applicationId: this.applicationId,
+					selectedOfferId: this.selectedOfferId,
+					approversUpdated: this.activeOffer.approvers_updated,
+					isApproversFirst,
+					updatedApproversThroughShareWithCandidateModal:
+						!isApproversFirst && data?.levels?.length && data.levels[0].approver,
+					isSiteSignature,
+					expiry_date: data.expiry_date,
+				});
+			})
+			.catch(() => {})
+			.finally();
 	}
 
 	regenerateNewOffer(): void {
