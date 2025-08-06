@@ -582,7 +582,7 @@
         "applied": "Applied",
         "questionnaires": "Questionnaires",
         "handled_by": "Handled by",
-        "confirmed_by": "Confirmed by {{confirmedBy}}",
+        "confirmed_by": "Confirmed by",
         "waiting_confirmation": "Waiting confirmation",
         "notice_period.1 week": "1 Week",
         "notice_period.2 weeks": "2 Weeks",
