@@ -63,7 +63,12 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 					options: Object.entries(OFFER_APPROVAL_STATUS)
 						.filter(([_, value]: [string, number]) => {
 							if (isSharedProfile) {
-								return value !== SHARED_ITEM_STATUS.WAITING;
+								const excludedForShared = [
+									OFFER_APPROVAL_STATUS.WAITING,
+									OFFER_APPROVAL_STATUS.EXPIRED,
+									OFFER_APPROVAL_STATUS.APPROVED,
+								];
+								return !excludedForShared.includes(value);
 							}
 							return value !== SHARED_ITEM_STATUS.WAITING && value !== SHARED_ITEM_STATUS.SKIPPED;
 						})
