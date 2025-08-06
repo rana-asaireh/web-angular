@@ -11,7 +11,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_INPUTS, INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { Subscription } from 'rxjs';
@@ -121,6 +121,7 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 		inputConfigModalReference.componentInstance.showPrefix = true;
 		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 		inputConfigModalReference.componentInstance.showIsSensitiveDataCheckbox = true;
+		inputConfigModalReference.componentInstance.excludedDropdownValues = [DROPDOWN_VALUES_INPUTS.DEPARTMENTS];
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
 			.map((inputType: string) => {
 				return inputType;

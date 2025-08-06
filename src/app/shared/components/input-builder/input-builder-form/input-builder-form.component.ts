@@ -77,6 +77,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsJoiningDateTimeCheckBox = false;
 	@Input() showAddSignature = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
+	@Input() excludedDropdownValues: string[] = [];
 	@Input() showTranslatedLabels = false;
 	@Input() showVisibilityConfiguration = false;
 	availableInputTypesOption: Option[] = [];
