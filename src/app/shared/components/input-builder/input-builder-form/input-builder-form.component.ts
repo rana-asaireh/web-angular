@@ -78,6 +78,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showIsJoiningDateTimeCheckBox = false;
 	@Input() showAddSignature = false;
 	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
+	@Input() excludedDropdownOptions: string[] = [];
 	@Input() showTranslatedLabels = false;
 	@Input() showVisibilityConfiguration = false;
 	availableInputTypesOption: Option[] = [];
@@ -1190,7 +1191,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}
 
 	generateDropdownValueInputOptions({ extraOptions }: { extraOptions?: string[] }) {
-		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS);
+		const defaultDropdownOptions: string[] = this.excludedDropdownOptions?.length
+			? Object.values(DROPDOWN_VALUES_INPUTS).filter(value => !this.excludedDropdownOptions.includes(value))
+			: Object.values(DROPDOWN_VALUES_INPUTS);
 		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
 			return {
 				id: index,
