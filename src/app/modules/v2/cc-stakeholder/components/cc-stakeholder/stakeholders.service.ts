@@ -210,7 +210,7 @@ export class StakeholdersService {
 	}
 
 	prepareDataForSubmission({ formValue }: { formValue: any }): any {
-		return formValue?.cc_stakeholders
+		return formValue?.cc_stakeholders || formValue?.bcc_stakeholders
 			? { ...formValue, ...this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue) }
 			: formValue;
 	}
