@@ -24,7 +24,7 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() formFields: DynamicInput[] | undefined;
-	@Input() excludedDropdownValues: string[] = [];
+	@Input() excludedDropdownOptions: string[] = [];
 	@Input() availableInputTypes: string[] = [
 		INPUT_BUILDER_TYPES.TEXT_INPUT,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
