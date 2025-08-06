@@ -185,32 +185,27 @@ export class ProfileV2Component implements OnInit {
 	}
 	customFieldDependency({
 		childField,
-		registrationFormSteps,
+		registrationFormStep,
 	}: {
 		childField: DynamicInput;
-		registrationFormSteps: RegistrationFormStep[];
+		registrationFormStep: RegistrationFormStep;
 	}): void {
 		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
-			const targetFieldIndex = this.profileService.getAffectField({
-				targetInputId: affected_field,
-				registrationFormSteps,
-			});
+			const targetFieldIndex = this.profileService.getAffectField(affected_field, registrationFormStep);
 			if (!targetFieldIndex) {
 				return;
 			}
 			const affectedTargetField =
-				registrationFormSteps[targetFieldIndex[0].stepIndex]?.sections[targetFieldIndex[0]?.sectionIndex]
-					?.fields[targetFieldIndex[0].fieldIndex];
+				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
+					targetFieldIndex[0].fieldIndex
+				];
 			if (!affectedTargetField) {
 				return;
 			}
-
 			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
 				targetFieldIndex[0].field?.key
 			]?.[0]?.[childField.key]?.toString();
-
 			let affectingFieldTargetValue = '';
-
 			if (childField.pre_defined) {
 				// Handle pre-defined fields with two possible sources of value:
 				// 1. Use the value from this.profile if available (submitted in the model).
@@ -276,7 +271,7 @@ export class ProfileV2Component implements OnInit {
 										field.children?.forEach(childField => {
 											this.customFieldDependency({
 												childField,
-												registrationFormSteps: data.steps,
+												registrationFormStep: step,
 											});
 										});
 									}
