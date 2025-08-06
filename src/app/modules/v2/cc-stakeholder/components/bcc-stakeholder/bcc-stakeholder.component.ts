@@ -22,27 +22,27 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 	isCcStakeholderDropdownVisible = false;
 
 	keyReference = 0;
-	ccStakeholders!: DynamicInput;
-	ccStakeholdersDropdown!: DynamicInput;
+	bccStakeholders!: DynamicInput;
+	bccStakeholdersDropdown!: DynamicInput;
 
 	constructor(private stakeholderService: StakeholdersService) {}
 
 	ngOnInit(): void {
 		this.initializeBccStakeholderCheckbox();
 		this.initializeBccStakeholderDropdown();
-		this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: true });
+		this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: true });
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.itemDetails?.currentValue) {
 			this.initializeBccStakeholderCheckbox();
 			this.initializeBccStakeholderDropdown();
-			this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: true });
+			this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: true });
 		}
 	}
 
-	updatePermissionForStakeholdersDropdown({ firstTimeLoad }: { firstTimeLoad: boolean }): void {
-		this.isCcStakeholderDropdownVisible = this.stakeholderService.updatePermissionForStakeholdersDropdown({
+	updatePermissionForBccStakeholdersDropdown({ firstTimeLoad }: { firstTimeLoad: boolean }): void {
+		this.isCcStakeholderDropdownVisible = this.stakeholderService.updatePermissionForBccStakeholdersDropdown({
 			ccStakeHolder: firstTimeLoad
 				? !!this.itemDetails?.bcc_stakeholders
 				: !!this.formGroup.value?.bcc_stakeholders,
@@ -52,7 +52,7 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 	}
 
 	initializeBccStakeholderCheckbox(): void {
-		this.ccStakeholders = this.stakeholderService.initializeBccStakeholderCheckbox({
+		this.bccStakeholders = this.stakeholderService.initializeBccStakeholderCheckbox({
 			bccStakeholderValue: !!this.itemDetails?.bcc_stakeholders,
 			formGroup: this.formGroup,
 			showMainHint: this.showMainHint,
@@ -60,7 +60,7 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 	}
 
 	initializeBccStakeholderDropdown(): void {
-		this.ccStakeholdersDropdown = this.stakeholderService.initializeBccStakeholderDropdown({
+		this.bccStakeholdersDropdown = this.stakeholderService.initializeBccStakeholderDropdown({
 			itemDetails: this.itemDetails,
 			showStakeholderCheckbox: this.showStakeholderCheckbox,
 			canAddEmail: this.canAddEmail,
@@ -69,13 +69,13 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 
 	stakeholderCheckboxUpdated({ checked }: { checked: boolean }): void {
 		//update validation on stakeholder dropdown
-		if (this.ccStakeholdersDropdown.validations) {
-			this.ccStakeholdersDropdown.validations.exists = checked;
+		if (this.bccStakeholdersDropdown.validations) {
+			this.bccStakeholdersDropdown.validations.exists = checked;
 			this.keyReference = Math.random();
 			const stakeholderDropdownFormControl = this.formGroup.controls?.[BCC_STAKEHOLDERS_DROPDOWN_KEY];
 			stakeholderDropdownFormControl?.setValidators(checked ? Validators.required : null);
 			stakeholderDropdownFormControl?.updateValueAndValidity();
-			this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: false });
+			this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: false });
 		}
 	}
 }

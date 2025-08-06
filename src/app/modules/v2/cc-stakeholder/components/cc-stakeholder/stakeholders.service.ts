@@ -111,7 +111,7 @@ export class StakeholdersService {
 			label: canAddEmail
 				? 'settings.stages_builder.select_or_type_new_mail'
 				: 'settings.stages_builder.notifying',
-			answer: this.initializeStakeholdersValue({ itemDetails, showStakeholderCheckbox }),
+			answer: this.initializeBccStakeholdersValue({ itemDetails, showStakeholderCheckbox }),
 			config: {
 				multiple: true,
 				addTag: canAddEmail ? this.userService.validateEmail : false,
@@ -147,6 +147,25 @@ export class StakeholdersService {
 		showStakeholderCheckbox: boolean;
 	}): string[] {
 		const stakeholdersValue = itemDetails ? this.stageBuilderService.combineStakeholders(itemDetails) : [];
+		return stakeholdersValue.length
+			? stakeholdersValue
+			: !showStakeholderCheckbox
+			? []
+			: [
+					STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
+					STAKEHOLDERS_USERS_TYPES.RECRUITER,
+					STAKEHOLDERS_USERS_TYPES.OFFICER,
+			  ];
+	}
+
+	initializeBccStakeholdersValue({
+		showStakeholderCheckbox,
+		itemDetails,
+	}: {
+		itemDetails: Stage | CheckListItem | null;
+		showStakeholderCheckbox: boolean;
+	}): string[] {
+		const stakeholdersValue = itemDetails ? this.stageBuilderService.combineBccStakeholders(itemDetails) : [];
 		return stakeholdersValue.length
 			? stakeholdersValue
 			: !showStakeholderCheckbox

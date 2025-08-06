@@ -292,6 +292,13 @@ export class StagesBuilderService {
 		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
 	}
 
+	combineBccStakeholders({
+		bcc_stakeholders_roles = [],
+		bcc_stakeholders_emails = [],
+	}: Stage | CheckListItem): string[] {
+		return [...bcc_stakeholders_roles, ...bcc_stakeholders_emails];
+	}
+
 	enableDisableInchargeLevels({
 		inchargeLevels,
 		inchargeArray,

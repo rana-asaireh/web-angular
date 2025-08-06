@@ -3,7 +3,7 @@
 </label>
 <hyr-dynamic-input-painter
 	*ngIf="showStakeholderCheckbox"
-	[inputData]="ccStakeholders"
+	[inputData]="bccStakeholders"
 	[formGroup]="formGroup"
 	(checkboxUpdated)="stakeholderCheckboxUpdated({ checked: $event?.event?.control?.value })"
 ></hyr-dynamic-input-painter>
@@ -16,7 +16,7 @@
 	}"
 >
 	<hyr-dynamic-input-painter
-		[inputData]="ccStakeholdersDropdown"
+		[inputData]="bccStakeholdersDropdown"
 		[formGroup]="formGroup"
 		[keyReference]="keyReference"
 	></hyr-dynamic-input-painter>
