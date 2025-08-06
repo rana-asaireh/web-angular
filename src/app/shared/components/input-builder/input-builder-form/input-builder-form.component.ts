@@ -1190,9 +1190,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}
 
 	generateDropdownValueInputOptions({ extraOptions }: { extraOptions?: string[] }) {
-		const defaultDropdownOptions: string[] = Object.values(DROPDOWN_VALUES_INPUTS).filter(
-			value => value !== DROPDOWN_VALUES_INPUTS.DEPARTMENTS,
-		);
+		const defaultDropdownOptions: string[] = this.excludedDropdownValues.length
+			? Object.values(DROPDOWN_VALUES_INPUTS).filter(value => !this.excludedDropdownValues.includes(value))
+			: Object.values(DROPDOWN_VALUES_INPUTS);
 		return [...defaultDropdownOptions, ...(extraOptions || [])].map((option: string, index: number) => {
 			return {
 				id: index,
