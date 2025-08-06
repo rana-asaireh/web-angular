@@ -100,10 +100,12 @@ export class StakeholdersService {
 	initializeBccStakeholderDropdown({
 		itemDetails,
 		showStakeholderCheckbox,
+		showStakeholderDropdown,
 		canAddEmail,
 	}: {
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
+		showStakeholderDropdown?: boolean;
 		canAddEmail: boolean;
 	}): DynamicInput {
 		return {
@@ -116,6 +118,7 @@ export class StakeholdersService {
 				multiple: true,
 				addTag: canAddEmail ? this.userService.validateEmail : false,
 				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
+				isDisabled: showStakeholderDropdown,
 			},
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.bcc_stakeholders_emails || [] }),
