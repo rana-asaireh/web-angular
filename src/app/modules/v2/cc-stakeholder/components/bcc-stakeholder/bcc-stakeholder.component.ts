@@ -28,16 +28,16 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 	constructor(private stakeholderService: StakeholdersService) {}
 
 	ngOnInit(): void {
-		this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: true });
 		this.initializeBccStakeholderCheckbox();
 		this.initializeBccStakeholderDropdown();
+		this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: true });
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.itemDetails?.currentValue) {
-			this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: true });
 			this.initializeBccStakeholderCheckbox();
 			this.initializeBccStakeholderDropdown();
+			this.updatePermissionForBccStakeholdersDropdown({ firstTimeLoad: true });
 		}
 	}
 
@@ -63,7 +63,6 @@ export class BccStakeholderComponent implements OnInit, OnChanges {
 		this.bccStakeholdersDropdown = this.stakeholderService.initializeBccStakeholderDropdown({
 			itemDetails: this.itemDetails,
 			showStakeholderCheckbox: this.showStakeholderCheckbox,
-			showStakeholderDropdown: this.isCcStakeholderDropdownVisible,
 			canAddEmail: this.canAddEmail,
 		});
 	}
