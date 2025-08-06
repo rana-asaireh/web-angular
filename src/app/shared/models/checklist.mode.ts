@@ -12,6 +12,7 @@ export interface ChecklistAction {
 		type: string;
 		at: string;
 		full_name: string;
+		delegatee?: Admin;
 	};
 	response?: StatusResponse;
 	input_definition: DynamicInput;

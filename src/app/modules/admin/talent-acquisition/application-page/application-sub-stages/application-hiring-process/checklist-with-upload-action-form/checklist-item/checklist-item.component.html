@@ -277,10 +277,11 @@
 					lastAction?.created_by?._id !== currentUserObject?._id
 				"
 			>
-				{{
-					'talent_acquisition.handled_by'
-						| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
-				}}
+				{{ 'talent_acquisition.handled_by' | translate
+				}}<hyr-user-full-name
+					[user]="lastAction?.created_by"
+					[delegatee]="lastAction?.created_by?.delegatee"
+				></hyr-user-full-name>
 			</label>
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
@@ -294,13 +295,11 @@
 				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
 			</label>
 			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
-				{{
-					'talent_acquisition.confirmed_by'
-						| translate
-							: {
-									confirmedBy: lastAction?.response?.by?.name
-							  }
-				}}
+				{{ 'talent_acquisition.confirmed_by' | translate
+				}}<hyr-user-full-name
+					[user]="lastAction?.response?.by"
+					[delegatee]="lastAction?.response?.delegatee"
+				></hyr-user-full-name>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
 			<label
