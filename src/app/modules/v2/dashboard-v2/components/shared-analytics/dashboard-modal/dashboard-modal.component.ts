@@ -99,7 +99,6 @@ export class DashboardModalComponent implements OnInit {
 		const updatedParams = {
 			...this.params,
 			page: $event,
-			isRejectedOfferType: this.isRejectedOfferType,
 		};
 		this.pageChanged.emit(updatedParams);
 	}

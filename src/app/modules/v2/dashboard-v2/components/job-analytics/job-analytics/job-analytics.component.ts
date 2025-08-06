@@ -766,10 +766,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadOffers({ page: 1 }, isRejectedOfferType);
 		this.modal.componentInstance.searchButtonClicked.subscribe((data: FilterPayload) => {
-			this.prepareOfferForLoad(data);
+			this.prepareOfferForLoad({ ...data, isRejectedOfferType });
 		});
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
-			this.prepareOfferForLoad(data);
+			this.prepareOfferForLoad({ ...data, isRejectedOfferType });
 		});
 	}
 
