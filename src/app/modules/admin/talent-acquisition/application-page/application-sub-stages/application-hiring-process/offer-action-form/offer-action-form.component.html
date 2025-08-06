@@ -57,7 +57,10 @@
 							</span>
 							<span class="d-flex flex-md-nowrap fs-14 text-color">
 								{{ 'talent_acquisition.created_by' | translate }}:
-								{{ activeOffer.created_by | fullName }}
+								<hyr-user-full-name
+									[user]="activeOffer?.created_by"
+									[delegatee]="activeOffer?.created_by?.delegatee"
+								></hyr-user-full-name>
 							</span>
 						</div>
 						<div class="d-flex flex-column px-2 pb-3" *ngIf="hasOnsiteInvitationStatus">
