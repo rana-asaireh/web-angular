@@ -215,33 +215,30 @@ export class StagesBuilderService {
 		bcc_stakeholders_dropdown: string[];
 		cc_stakeholders: boolean;
 		bcc_stakeholders: boolean;
-	}): {
-		cc_stakeholders_roles: string[];
-		cc_stakeholders_emails: string[];
-		bcc_stakeholders_roles: string[];
-		bcc_stakeholders_emails: string[];
-	} {
+	}): any {
+		if (cc_stakeholders === false) {
+			return { cc_stakeholders_roles: [], cc_stakeholders_emails: [] };
+		}
+		if (bcc_stakeholders === false) {
+			return { bcc_stakeholders_roles: [], bcc_stakeholders_emails: [] };
+		}
 		const cc_stakeholders_emails: string[] = [];
 		const cc_stakeholders_roles: string[] = [];
 		const bcc_stakeholders_emails: string[] = [];
 		const bcc_stakeholders_roles: string[] = [];
 		const stakeholderRolesKeys = Object.values(STAKEHOLDERS_USERS_TYPES);
 
-		if (cc_stakeholders) {
-			cc_stakeholders_dropdown?.forEach(stakeholder => {
-				stakeholderRolesKeys.includes(stakeholder)
-					? cc_stakeholders_roles.push(stakeholder)
-					: cc_stakeholders_emails.push(stakeholder);
-			});
-		}
+		cc_stakeholders_dropdown?.forEach(stakeholder => {
+			stakeholderRolesKeys.includes(stakeholder)
+				? cc_stakeholders_roles.push(stakeholder)
+				: cc_stakeholders_emails.push(stakeholder);
+		});
 
-		if (bcc_stakeholders) {
-			bcc_stakeholders_dropdown?.forEach(stakeholder => {
-				stakeholderRolesKeys.includes(stakeholder)
-					? bcc_stakeholders_roles.push(stakeholder)
-					: bcc_stakeholders_emails.push(stakeholder);
-			});
-		}
+		bcc_stakeholders_dropdown?.forEach(stakeholder => {
+			stakeholderRolesKeys.includes(stakeholder)
+				? bcc_stakeholders_roles.push(stakeholder)
+				: bcc_stakeholders_emails.push(stakeholder);
+		});
 
 		return {
 			cc_stakeholders_emails,
