@@ -214,7 +214,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
-		this.isShlStage = this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	initRoles() {
@@ -375,6 +374,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.stageToView?.currentValue) {
 			this.viewStageChange();
+			this.setIsSHlStage();
 		}
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
@@ -1096,6 +1096,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 			() => {},
 		);
+	}
+
+	setIsSHlStage(): void {
+		this.isShlStage = this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	openMoveToUnsuccessfulModal(): void {
