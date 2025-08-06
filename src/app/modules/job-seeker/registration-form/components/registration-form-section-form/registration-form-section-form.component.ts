@@ -82,10 +82,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		fieldKey: string,
 		subFieldKey: string,
 	): FormGroup {
-		const sectionFieldsGroup: FormGroup = this.sectionField(sectionIndex, fieldIndex).controls[
+		const sectionFieldsGroup: FormGroup = this.sectionField(sectionIndex, fieldIndex)?.controls[
 			fieldKey
 		] as FormGroup;
-		const fieldsGroup: FormGroup = sectionFieldsGroup.controls[mainCompositeFieldIndex] as FormGroup;
+		const fieldsGroup: FormGroup = sectionFieldsGroup?.controls[mainCompositeFieldIndex] as FormGroup;
 		return fieldsGroup?.controls[subFieldKey] as FormGroup;
 	}
 
@@ -374,7 +374,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											mainCompositeFieldIndex,
 											field.key,
 											compositeField.key,
-										).value[compositeField.key], // value of current input,
+										)?.value?.[compositeField.key], // value of current input,
 										options: compositeField.options,
 										mainCompositeFieldIndex,
 									},
@@ -605,9 +605,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		const fieldGroup: FormGroup = fieldControl?.controls?.[fieldControl.controls.length - 1] as FormGroup;
 
-		console.log('step section', sectionIndex, this.registrationFormStep?.sections);
-		console.log('fieldSchema', fieldSchema);
-		console.log('formGroup', fieldGroup);
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
