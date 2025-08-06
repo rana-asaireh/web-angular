@@ -39,12 +39,7 @@
 			[withH100]="true"
 			[showHeader]="false"
 			[withPadding]="false"
-			*ngIf="
-				activeOffer &&
-				(isOffersListShown ||
-					activeOffer.shared_with_candidate ||
-					(activeOffer.shared_with_approvers && activeOffer?.approvers?.length))
-			"
+			*ngIf="activeOffer && isOffersListShown"
 		>
 			<ng-template #itemTemplate>
 				<div class="py-3">
