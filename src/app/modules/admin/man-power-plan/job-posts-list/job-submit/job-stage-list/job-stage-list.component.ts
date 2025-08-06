@@ -257,7 +257,9 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		if (this.stageTemplateEnabled && this.stageTemplate) {
 			this.loadStages(this.stageTemplate || '', false);
 		} else {
-			this.initializeStageListAndStagesDropdown(this.isCopy);
+			if (this.stageList?.length) {
+				this.initializeStageListAndStagesDropdown(this.isCopy);
+			}
 		}
 	}
 
