@@ -99,7 +99,6 @@ export class DashboardModalComponent implements OnInit {
 		const updatedParams = {
 			...this.params,
 			page: $event,
-			isRejectedOfferType: this.isRejectedOfferType,
 		};
 		this.pageChanged.emit(updatedParams);
 	}
@@ -146,10 +145,7 @@ export class DashboardModalComponent implements OnInit {
 		if (isReset && this.isWithSortingInput) {
 			this.formGroup?.controls?.[this.sortTypeInput.key]?.patchValue('desc');
 		}
-		const searchParams = {
-			...objectWithoutNullableDataV2(this.formGroup.value),
-			isRejectedOfferType: this.isRejectedOfferType,
-		};
+		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
 		this.searchButtonClicked.emit(searchParams);
 		this.generateParams(searchParams, isReset);
 	}
