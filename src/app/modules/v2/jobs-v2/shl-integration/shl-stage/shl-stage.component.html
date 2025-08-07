@@ -1,12 +1,12 @@
 <div class="d-flex flex-column w-100">
-	<div class="d-flex flex-wrap align-items-end py-4 px-3 gap-2">
+	<div class="d-flex flex-wrap align-items-end pb-4 border-bottom">
 		<hyr-dynamic-input-painter
 			[inputData]="assessmentPackages"
 			[formGroup]="formGroup"
-			class="col-12 col-md-10 p-0"
+			class="col-12 col-md-10 p-0 pr-2"
 		></hyr-dynamic-input-painter>
 		<hyr-button
-			class="w-100 w-md-auto"
+			class="w-100 col-12 col-md-2 p-0"
 			label="technical_settings.shl.invite"
 			size="btn-lg"
 			[block]="true"
@@ -15,9 +15,6 @@
 			(click)="inviteApplicant()"
 		></hyr-button>
 	</div>
-	<hyr-shl-integration-item
-		class="pb-3 px-3"
-		*ngFor="let shl of shlIntegration"
-		[shlIntegrationItem]="shl"
-	></hyr-shl-integration-item>
+
+	<hyr-shl-integration-item *ngFor="let shl of shlIntegration" [shlIntegrationItem]="shl"></hyr-shl-integration-item>
 </div>

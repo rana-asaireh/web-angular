@@ -1,15 +1,21 @@
-<div class="d-flex flex-column border-bottom pb-2">
+<div class="d-flex flex-column border-bottom py-3">
 	<div class="d-md-flex align-items-center justify-content-between">
-		<hyr-text [text]="shlIntegrationItem.assessment_name"></hyr-text>
-		<div class="d-flex align-items-center row-gap-2 gap-1">
+		<hyr-text [text]="shlIntegrationItem.assessment_name" class="col-12 col-md-6 p-0"></hyr-text>
+		<div class="d-sm-flex align-items-center justify-content-md-end gap-1 col-12 col-md-6 p-0">
 			<hyr-text
 				[text]="
 					shlIntegrationItem?.completed
 						? ('technical_settings.shl.completed' | translate)
 						: ('technical_settings.shl.pending' | translate)
 				"
+				[bold]="true"
+				[ngClass]="{
+					'pt-3 pt-md-0': true,
+					'text-warning': !shlIntegrationItem?.completed,
+					'text-success': shlIntegrationItem?.completed
+				}"
 			></hyr-text>
-			<div *ngIf="!!shlIntegrationItem?.assessment_link">
+			<div *ngIf="!!shlIntegrationItem?.assessment_link" class="pt-3 pt-md-0">
 				<hyr-button
 					label="technical_settings.shl.assessment_link"
 					type="btn-secondary"
@@ -18,7 +24,7 @@
 					(click)="openLink({ link: shlIntegrationItem.assessment_link })"
 				></hyr-button>
 			</div>
-			<div *ngIf="!!shlIntegrationItem.report">
+			<div *ngIf="!!shlIntegrationItem.report" class="pt-3 pt-md-0">
 				<hyr-button
 					label="technical_settings.shl.report_link"
 					type="btn-secondary"
