@@ -9,6 +9,7 @@
 ></hyr-dynamic-input-painter>
 
 <div
+	*ngIf="isBccStakeholderDropdownVisible"
 	class="col-12 mt-2 px-0"
 	[ngClass]="{
 		'col-md-6': showStakeholderCheckbox && !isDropdownWithFullWidth
@@ -18,6 +19,6 @@
 		[inputData]="bccStakeholdersDropdown"
 		[formGroup]="formGroup"
 		[keyReference]="keyReference"
-		[disabled]="!isCcStakeholderDropdownVisible"
+		[disabled]="!isBccStakeholderDropdownDisabled"
 	></hyr-dynamic-input-painter>
 </div>

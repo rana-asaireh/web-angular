@@ -65,7 +65,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			this.nextStage = this.jobDetails.stages_clone[cuurentStageIndex + 1];
 		}
 		this.canShowNotifyCcStakeHolder = !!this.nextStage.cc_stakeholders;
-		this.canShowNotifyBccStakeHolder = !!this.nextStage.bcc_stakeholders;
+		this.canShowNotifyBccStakeHolder = !!this.nextStage?.bcc_stakeholders;
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();

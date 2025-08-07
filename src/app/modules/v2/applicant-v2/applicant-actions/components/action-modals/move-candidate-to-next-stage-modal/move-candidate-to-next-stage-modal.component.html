@@ -22,9 +22,8 @@
 					[showMainHint]="false"
 				></hyr-cc-stakeholder>
 			</div>
-			<div *ngIf="nextStage.bcc_stakeholders" class="mt-2">
+			<div *ngIf="canShowNotifyBccStakeHolder && nextStage.bcc_stakeholders" class="mt-2">
 				<hyr-bcc-stakeholder
-					*ngIf="canShowNotifyBccStakeHolder"
 					[formGroup]="formGroup"
 					[itemDetails]="nextStage"
 					[isDropdownWithFullWidth]="true"

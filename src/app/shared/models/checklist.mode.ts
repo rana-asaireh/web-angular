@@ -54,7 +54,7 @@ export interface ChecklistApprovalPayloadModel {
 	cc_stakeholders_roles: string[];
 	bcc_stakeholders: boolean;
 	bcc_stakeholders_dropdown: string[];
-	bcc_stakeholders_emails: any[];
+	bcc_stakeholders_emails: string[];
 	bcc_stakeholders_roles: string[];
 	reason: string;
 }

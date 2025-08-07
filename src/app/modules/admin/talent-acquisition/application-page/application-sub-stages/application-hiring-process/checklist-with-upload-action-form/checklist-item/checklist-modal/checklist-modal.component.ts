@@ -46,10 +46,9 @@ export class ChecklistModalComponent implements OnInit {
 			this.checklistItem?.can_confirm?.filter(level =>
 				[CHECKLIST_STATUS_CODE.PENDING, CHECKLIST_STATUS_CODE.WAITING]?.includes(level.approved),
 			)?.length === 1;
-		this.canShowStakeHolders =
-			this.checklistItem?.cc_stakeholders && (!this.isAccept || (this.isAccept && isLastApprover));
-		this.canShowBccStakeHolders =
-			this.checklistItem?.bcc_stakeholders && (!this.isAccept || (this.isAccept && isLastApprover));
+		const isCanShowStakeholderCheckbox = !this.isAccept || (this.isAccept && isLastApprover);
+		this.canShowStakeHolders = this.checklistItem?.cc_stakeholders && isCanShowStakeholderCheckbox;
+		this.canShowBccStakeHolders = this.checklistItem?.bcc_stakeholders && isCanShowStakeholderCheckbox;
 	}
 
 	initializeModalSchema(): void {

@@ -280,7 +280,7 @@ export interface UnsuccessfullStagePayload {
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
-	bcc_stakeholders_emails?: any[];
+	bcc_stakeholders_emails?: string[];
 	bcc_stakeholders_roles?: string[];
 }
 
