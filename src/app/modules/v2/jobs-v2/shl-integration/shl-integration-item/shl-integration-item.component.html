@@ -9,11 +9,8 @@
 						: ('technical_settings.shl.pending' | translate)
 				"
 				[bold]="true"
-				[ngClass]="{
-					'pt-3 pt-md-0': true,
-					'text-warning': !shlIntegrationItem?.completed,
-					'text-success': shlIntegrationItem?.completed
-				}"
+				[class]="shlIntegrationItem?.completed ? 'text-success' : 'text-warning'"
+				class="pt-3 pt-md-0"
 			></hyr-text>
 			<div *ngIf="!!shlIntegrationItem?.assessment_link" class="pt-3 pt-md-0">
 				<hyr-button

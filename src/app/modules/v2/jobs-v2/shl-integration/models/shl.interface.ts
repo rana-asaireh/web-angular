@@ -1,4 +1,4 @@
-export interface ShlIntegrationItem {
+export interface ShlIntegrationItemResponse {
 	_id?: string;
 	assessment_name: string;
 	assessment_link: string;

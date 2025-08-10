@@ -1099,7 +1099,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	}
 
 	setIsSHlStage(): void {
-		this.isShlStage = this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
+		this.isShlStage =
+			this.websiteSettings?.shl_settings?.enabled &&
+			this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	openMoveToUnsuccessfulModal(): void {

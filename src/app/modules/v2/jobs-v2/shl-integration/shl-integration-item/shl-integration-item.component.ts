@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { ShlIntegrationItem } from '../models/shl.interface';
+import { ShlIntegrationItemResponse } from '../models/shl.interface';
 import { openLinkInNewTab } from '@shared/utilities/url';
 
 @Component({
@@ -8,7 +8,7 @@ import { openLinkInNewTab } from '@shared/utilities/url';
 	styleUrls: ['./shl-integration-item.component.scss'],
 })
 export class ShlIntegrationItemComponent {
-	@Input() shlIntegrationItem!: ShlIntegrationItem;
+	@Input() shlIntegrationItem!: ShlIntegrationItemResponse;
 
 	openLink({ link }: { link: string }) {
 		openLinkInNewTab({ link });

@@ -3,7 +3,7 @@ import { ShlIntegrationService } from '../shl-integration.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
-import { ShlIntegrationItem } from '../models/shl.interface';
+import { ShlIntegrationItemResponse } from '../models/shl.interface';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 
@@ -14,7 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class ShlStageComponent implements OnInit {
 	@Input() applicantId = '';
-	@Input() shlIntegration!: ShlIntegrationItem[] | undefined;
+	@Input() shlIntegration!: ShlIntegrationItemResponse[] | undefined;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	formGroup: FormGroup = new FormGroup({});
 	assessmentPackages: DynamicInput = {
