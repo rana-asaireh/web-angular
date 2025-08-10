@@ -144,11 +144,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
 				field.value = field.answer = jobSeekerCountryOfResidenceId;
 			} else {
-				const generateCastFieldValue = this.inputsGenerator.generateCastFieldValue(
+				const getDynamicInputValue = this.inputsGenerator.getDynamicInputValue(
 					this.profileData[field.key],
 					field,
 				);
-				field.value = field.answer = generateCastFieldValue;
+				field.value = field.answer = getDynamicInputValue;
 			}
 
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
@@ -175,11 +175,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 			if (field.children?.length) {
 				field.children.forEach((compositeField: DynamicInput) => {
-					compositeField.value = this.inputsGenerator.generateCastFieldValue(
+					compositeField.value = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
-					compositeField.answer = this.inputsGenerator.generateCastFieldValue(
+					compositeField.answer = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
@@ -326,10 +326,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				) ?? -1;
 			section.fields.forEach((field: DynamicInput, fieldIndex: number) => {
 				// add empty default composite item if no item already added in composite
-				if (currentSectionIndexInStep !== -1 && field.type === COMPOSITE) {
-					if (!this.subFieldArrayOfGroup(currentSectionIndexInStep, fieldIndex, field.key)?.value?.length) {
-						this.addMoreFields(currentSectionIndexInStep, fieldIndex, field.key);
-					}
+				if (
+					currentSectionIndexInStep !== -1 &&
+					field.type === COMPOSITE &&
+					!this.subFieldArrayOfGroup(currentSectionIndexInStep, fieldIndex, field.key)?.value?.length
+				) {
+					this.addMoreFields(currentSectionIndexInStep, fieldIndex, field.key);
 				}
 
 				if (field.type !== COMPOSITE && field.dependency?.length) {
@@ -527,7 +529,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					: new FormControl(
 							this.profileData[field.key as string] !== null &&
 							this.profileData[field.key as string] !== undefined
-								? this.inputsGenerator.generateCastFieldValue(
+								? this.inputsGenerator.getDynamicInputValue(
 										this.profileData[field.key as string],
 										field,
 								  )
@@ -588,11 +590,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						? new FormArray([])
 						: new FormControl(
 								compositeValue !== null && compositeValue !== undefined
-									? this.inputsGenerator.generateCastFieldValue(
+									? this.inputsGenerator.getDynamicInputValue(
 											compositeValue[subGroupItem.key as string],
 											subGroupItem,
 									  )
-									: this.inputsGenerator.generateCastFieldValue(subGroupItem.answer, subGroupItem),
+									: this.inputsGenerator.getDynamicInputValue(subGroupItem.answer, subGroupItem),
 								generatedValidators,
 						  ),
 			});

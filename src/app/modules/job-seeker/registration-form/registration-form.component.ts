@@ -224,21 +224,22 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	assignValuesToFields({ sections }: { sections: RegistrationFormSection[] }): void {
 		sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: DynamicInput) => {
-				const generateCastFieldValue = this.inputsGeneratorService.generateCastFieldValue(
+				const getDynamicInputValue = this.inputsGeneratorService.getDynamicInputValue(
 					this.profileData[field.key],
 					field,
 				);
-				field.value = field.answer = generateCastFieldValue;
+				field.value = field.answer = getDynamicInputValue;
 				if (field.children?.length) {
-					field.children.forEach((compositeField: DynamicInput) => {
-						const value = this.inputsGeneratorService.generateCastFieldValue(
-							this.profileData[compositeField.key],
-							compositeField,
-						);
-						compositeField.value = compositeField.answer = value;
-					});
+					this.assignValuesToCompositeFields({ compositeField: field });
 				}
 			});
+		});
+	}
+
+	assignValuesToCompositeFields({ compositeField }: { compositeField: DynamicInput }): void {
+		(compositeField?.children || []).forEach((field: DynamicInput) => {
+			const value = this.inputsGeneratorService.getDynamicInputValue(this.profileData[field.key], field);
+			field.value = field.answer = value;
 		});
 	}
 
