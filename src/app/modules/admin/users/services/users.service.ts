@@ -213,9 +213,9 @@ export class UsersService {
 		return this.http.post(apiPaths.admin.users.importUsers, payload);
 	}
 
-	getUserFullNameWithDelegate({ user }: { user: Admin }): string {
+	getUserFullNameWithDelegate({ user, delegatee }: { user?: Admin; delegatee?: Admin }): string {
 		const userFullName = user?.full_name;
-		const delegateeUserFullName = user?.delegatee?.full_name;
+		const delegateeUserFullName = delegatee?.full_name || user?.delegatee?.full_name;
 
 		return `${delegateeUserFullName || userFullName}${
 			delegateeUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${userFullName}` : ``
