@@ -21,10 +21,10 @@
 	</hyr-primary-card-wrapper>
 
 	<hyr-job-requirement-description-fields
+		*ngIf="isFullDetails && (visibilityFormStatus?.jobDescription || visibilityFormStatus?.jobRequirements)"
 		[canEditOnPublish]="canEditOnPublish"
 		[form]="form"
 		[isDisabled]="isDisabled"
-		[isFullDetails]="isFullDetails"
 		[isPublish]="isPublish"
 		[visibilityFormStatus]="visibilityFormStatus"
 		[required]="false"

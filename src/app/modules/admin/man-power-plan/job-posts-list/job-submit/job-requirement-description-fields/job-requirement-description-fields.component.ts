@@ -10,7 +10,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class jobRequirementDescriptionFieldsComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() isFullDetails = false;
 	@Input() isDisabled = false;
 	@Input() canEditOnPublish = true;
 	@Input() isPublish = false;

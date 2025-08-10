@@ -647,11 +647,11 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-job-requirement-description-fields
+		*ngIf="isFullDetails && (visibilityFormStatus?.jobDescription || visibilityFormStatus?.jobRequirements)"
 		class="w-100"
 		[canEditOnPublish]="canEditOnPublish"
 		[form]="form"
 		[isDisabled]="isDisabled"
-		[isFullDetails]="isFullDetails"
 		[isPublish]="isPublish"
 		[visibilityFormStatus]="visibilityFormStatus"
 	></hyr-job-requirement-description-fields>
