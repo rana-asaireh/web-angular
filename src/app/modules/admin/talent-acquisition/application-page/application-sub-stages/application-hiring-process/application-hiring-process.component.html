@@ -131,15 +131,12 @@
 		(downloadReport)="downloadInviewsReport()"
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
-	<hyr-primary-card-wrapper *ngIf="isShlStage" [withH100]="true" [showHeader]="false" class="h-100">
-		<ng-template #itemTemplate>
-			<hyr-shl-stage
-				[applicantId]="application._id"
-				[shlIntegration]="application?.shl_integration"
-				(refreshApplicant)="refreshApplicant.emit()"
-			></hyr-shl-stage>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+	<hyr-shl-stage
+		*ngIf="isShlStage"
+		[applicantId]="application._id"
+		[shlIntegration]="application?.shl_integration"
+		(refreshApplicant)="refreshApplicant.emit()"
+	></hyr-shl-stage>
 	<hyr-shared-action
 		*ngIf="isProfileApprovalActionVisible"
 		[application]="application"
