@@ -62,6 +62,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		},
 	});
 	hasSelectedItems = false;
+	private readonly allowApprovalActions = [JOB_POST_ITEM_ACTIONS.APPROVE_JOB, JOB_POST_ITEM_ACTIONS.REJECT_JOB];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -271,23 +272,19 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		return this.jobPostList.some(jobPost => {
 			const actions = this.jobPostListService.getReceivedJobActions(jobPost);
 			const filteredActions =
-				actions?.filter(
-					(action: { key: string }) =>
-						![JOB_POST_ITEM_ACTIONS.PUBLISH_JOB, JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS].includes(
-							action.key,
-						),
-				) ?? [];
+				actions?.filter((action: { key: string }) => this.allowApprovalActions.includes(action.key)) ?? [];
 			return filteredActions.length > 0;
 		});
 	}
 
 	checkboxUpdated(event: any): void {
+		this.isAllPagesSelected = false;
+		const checked = event.control.value;
+		this.selectFirstPage.value = checked;
 		if (!this.hasApproversForAction()) {
+			this.checkHasSelectedPendingJobs();
 			return;
 		}
-		const checked = event.control.value;
-		this.isAllPagesSelected = false;
-		this.selectFirstPage.value = checked;
 		this.form.controls.selectFirstPage.setValue(checked);
 		this.getNumberOfSelectedPendingJobs();
 		this.selectCurrentPage.emit(checked);
