@@ -23,6 +23,7 @@ import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list
 import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
 import { JobCloseOptions } from '@shared/models/job-post-item.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { EMAIL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -94,12 +95,17 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.alertTemplatesService
-			.getItemByName(this.getStageName(this.nextStage))
-			.subscribe((data: AlertTemplatesResponse) => {
-				this.alertTemplate = data.docs?.[0];
-				this.checkShowNotifyCandidateCheckBox();
-			});
+		const stageEmail = this.getStageName(this.nextStage);
+		const isOnboardingEmail = stageEmail === EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE;
+		this.alertTemplatesService.getItemByName(stageEmail).subscribe((data: AlertTemplatesResponse) => {
+			this.alertTemplate = data.docs?.[0];
+			if (isOnboardingEmail && !this.alertTemplate.email_enabled) {
+				this.alertTemplate.email_enabled = this.talentAcquisitionService.hasMoveToNextStageCandidateCustomEmail(
+					{ stage: this.nextStage },
+				);
+			}
+			this.checkShowNotifyCandidateCheckBox();
+		});
 	}
 
 	// This functions is used to get email template name as stored in Database so backend can return the email template settings

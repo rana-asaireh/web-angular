@@ -18,6 +18,7 @@ import { Evaluation } from '@shared/models/evaluation.model';
 import {
 	BulkFeedbackFileUploadCandidatesEmailListCheck,
 	BulkFeedbackUploadTemplate,
+	CustomEmail,
 	Stage,
 	WeightedFormAutoCalculatedFields,
 	WeightedFormField,
@@ -75,6 +76,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
+import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -1363,5 +1365,28 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	hasMoveToNextStageCandidateCustomEmail({ stage }: { stage: Stage }): boolean {
+		const hasMoveToNextStageCandidateCustomEmail = (emails?: CustomEmail[]): boolean =>
+			Array.isArray(emails) &&
+			emails.some(
+				({ action, send_to }) =>
+					action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE && send_to === USER_ACTION.CANDIDATE,
+			);
+
+		if (hasMoveToNextStageCandidateCustomEmail(stage.custom_emails)) {
+			return true;
+		}
+
+		for (const category of stage.categories || []) {
+			for (const item of category.check_list || []) {
+				if (hasMoveToNextStageCandidateCustomEmail(item.custom_emails)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 }
