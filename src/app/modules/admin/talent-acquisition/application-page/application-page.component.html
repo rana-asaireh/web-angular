@@ -70,7 +70,7 @@
 		<div class="user-info-container w-xl-100">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-wrap gap-1 p-3">
+					<div class="d-flex flex-column flex-md-row gap-1 p-3">
 						<div>
 							<hyr-profile-image
 								[profileLink]="application?.jobseeker?.profile_picture"
@@ -112,6 +112,7 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
 
 
 
