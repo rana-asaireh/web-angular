@@ -76,6 +76,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
+import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -1369,7 +1370,10 @@ export class TalentAcquisitionService {
 	hasMoveToNextStageCandidateCustomEmail({ stage }: { stage: Stage }): boolean {
 		const hasMoveToNextStageCandidateCustomEmail = (emails?: CustomEmail[]): boolean =>
 			Array.isArray(emails) &&
-			emails.some(({ action, send_to }) => action === 'move to next stage' && send_to === 'Candidate');
+			emails.some(
+				({ action, send_to }) =>
+					action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE && send_to === USER_ACTION.CANDIDATE,
+			);
 
 		if (hasMoveToNextStageCandidateCustomEmail(stage.custom_emails)) {
 			return true;
