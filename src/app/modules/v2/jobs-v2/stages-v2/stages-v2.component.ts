@@ -542,6 +542,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					classname: 'bg-danger text-light',
 				},
 			);
+			this.closeModal();
 			return;
 		}
 

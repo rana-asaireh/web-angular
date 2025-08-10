@@ -137,10 +137,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
+		this.loading = true;
 		this.handleNextStageActions();
 	}
 
 	private handleNextStageActions(): void {
+		this.loading = false;
 		const nextStageActions = this.nextStage?.actions || [];
 
 		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
