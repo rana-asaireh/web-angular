@@ -108,7 +108,6 @@ export class InputsGeneratorService extends InputBase<string> {
 
 	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
 		// Only add the validator if input.validation.exists is true
-		console.log(input?.validation?.exists);
 		return input?.validation?.exists ? [this.richTextRequired()] : [];
 	}
 }
