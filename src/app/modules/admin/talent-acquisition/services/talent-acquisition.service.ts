@@ -1367,16 +1367,17 @@ export class TalentAcquisitionService {
 	}
 
 	hasMoveToNextStageCandidateCustomEmail({ stage }: { stage: Stage }): boolean {
-		const matches = (emails?: CustomEmail[]): boolean =>
-			Array.isArray(emails) && emails.some(e => e.action === 'move to next stage' && e.send_to === 'Candidate');
+		const hasMoveToNextStageCandidateCustomEmail = (emails?: CustomEmail[]): boolean =>
+			Array.isArray(emails) &&
+			emails.some(({ action, send_to }) => action === 'move to next stage' && send_to === 'Candidate');
 
-		if (matches(stage.custom_emails)) {
+		if (hasMoveToNextStageCandidateCustomEmail(stage.custom_emails)) {
 			return true;
 		}
 
 		for (const category of stage.categories || []) {
 			for (const item of category.check_list || []) {
-				if (matches(item.custom_emails)) {
+				if (hasMoveToNextStageCandidateCustomEmail(item.custom_emails)) {
 					return true;
 				}
 			}
