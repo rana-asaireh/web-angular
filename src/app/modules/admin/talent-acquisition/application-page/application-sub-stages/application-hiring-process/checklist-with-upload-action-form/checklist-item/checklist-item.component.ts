@@ -554,6 +554,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			cc_stakeholders: boolean;
 			cc_stakeholders_emails: string[];
 			cc_stakeholders_roles: string[];
+			bcc_stakeholders: boolean;
+			bcc_stakeholders_emails: string[];
+			bcc_stakeholders_roles: string[];
 		};
 	}): void {
 		const checklistApprovalPayload = {
