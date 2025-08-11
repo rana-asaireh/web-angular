@@ -1403,7 +1403,7 @@
         "number_of_levels":"Number of Levels",
         "add_units":"Add Units",
         "list_of_levels":"List Of Levels",
-        "name_units":"{{index}} Units",
+        "list_of_level":"List of Level {{index}} Units",
         "approvers_list":"Approvers List",
         "add_variable":"Add {{variable}} ",
         "approvers": "Approvers",
