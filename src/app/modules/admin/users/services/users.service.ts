@@ -37,7 +37,7 @@ export class UsersService {
 		private fullNamePipe: FullNamePipe,
 		private translateService: TranslateService,
 	) {
-		this.onBehalfTranslation = this.translateService.instant('others.delegatee');
+		this.onBehalfTranslation = this.translateService.instant('others.on_behalf');
 		this.commaTranslation = this.translateService.instant('others.comma_v4');
 	}
 
