@@ -118,7 +118,7 @@ export class EvaluationFormService {
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
 				options: [],
 				validations: {
-					min: 1,
+					min: 10,
 					exists: true,
 				},
 				config: {
