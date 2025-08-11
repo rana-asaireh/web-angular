@@ -317,7 +317,7 @@
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
 			<label
-				*ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+				*ngIf="isFieldStatusVisible() && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
 				class="d-flex align-self-end mb-0 fs-12 text-color font-italic"
 			>
 				<hyr-approval-status
