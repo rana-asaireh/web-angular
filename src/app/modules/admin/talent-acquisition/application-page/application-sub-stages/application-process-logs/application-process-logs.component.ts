@@ -21,6 +21,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ApplicationDetailService } from '../../application-detail.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
+import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -48,6 +49,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private applicationDetailService: ApplicationDetailService,
 		private inviewsService: InviewsService,
+		private usersService: UsersService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -170,7 +172,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
 				fullStageComment,
 				stage?.created_at ? { at: stage.created_at } : stage?.created_by,
-				stage?.created_by?.full_name,
+				this.usersService.getUserFullNameWithDelegate({ user: stage.created_by }),
 			);
 
 			processLogs.push({
@@ -208,7 +210,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(
 					fullComment,
 					comment,
-					comment?.by?.full_name,
+					this.usersService.getUserFullNameWithDelegate({ user: comment.by, delegatee: comment?.delegatee }),
 				);
 
 				processLogs.push({
@@ -248,7 +250,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(
 					sharedReason,
 					shared,
-					shared?.by?.full_name,
+					this.usersService.getUserFullNameWithDelegate({ user: shared.by, delegatee: shared?.delegatee }),
 				);
 				processLogs.push({
 					is_stage: false,
