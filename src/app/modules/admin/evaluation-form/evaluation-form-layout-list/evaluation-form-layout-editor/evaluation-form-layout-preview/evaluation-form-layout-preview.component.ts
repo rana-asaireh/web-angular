@@ -111,8 +111,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		this.hideQuestionWeight =
 			!this.isApproverView &&
 			hide_evaluation_question_weight &&
-			!!this.interviewers.find(
-				interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
+			!!this.interviewers.find(interviewer =>
+				this.talentAcquisitionService.isUserCurrentInterviewer({ interviewer }),
 			);
 		this.contentToBeViewed = {
 			content: this.content,
