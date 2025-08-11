@@ -195,6 +195,7 @@ export interface WebsiteSettings {
 	enable_cv_confirmation_on_apply: boolean;
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
+	shl_settings: ActiveService;
 }
 
 export type WebsiteSettingsTranslationsFields = {

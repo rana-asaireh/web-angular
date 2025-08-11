@@ -1,0 +1,8 @@
+<div class="d-flex flex-column gap-1 pb-2">
+	<ng-container *ngFor="let item of shlInfo">
+		<div class="d-flex">
+			<span class="fw-bold px-2">{{ item.label | translate }}:</span>
+			<hyr-text [text]="item.value"></hyr-text>
+		</div>
+	</ng-container>
+</div>

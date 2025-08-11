@@ -69,6 +69,7 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { ShlIntegrationService } from '@modules/v2/jobs-v2/shl-integration/shl-integration.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -153,6 +154,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isShlStage = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -173,6 +175,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private inviewsService: InviewsService,
 		private router: Router,
 		private extraFieldsService: ExtraFieldsService,
+		private shlIntegrationService: ShlIntegrationService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -375,6 +378,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.stageToView?.currentValue) {
 			this.viewStageChange();
+			this.setIsSHlStage();
 		}
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
@@ -1096,6 +1100,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 			() => {},
 		);
+	}
+
+	setIsSHlStage(): void {
+		this.isShlStage =
+			this.websiteSettings?.shl_settings?.enabled &&
+			this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	openMoveToUnsuccessfulModal(): void {

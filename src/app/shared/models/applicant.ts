@@ -23,6 +23,7 @@ import { ApproversData } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
+import { ShlIntegrationItemResponse } from '@modules/v2/jobs-v2/shl-integration/models/shl.interface';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -256,6 +257,7 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	shl_integration?: ShlIntegrationItemResponse[];
 }
 
 export interface UploadedBy {

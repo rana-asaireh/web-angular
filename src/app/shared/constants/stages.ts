@@ -45,6 +45,7 @@ export const STAGE_ACTIONS = {
 	BOARDING_LIST: 'boarding_list',
 	ASSESSMENT: 'assessment',
 	WEIGHTED_FORM: 'weighted_form',
+	SHL: 'Shl',
 };
 
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';

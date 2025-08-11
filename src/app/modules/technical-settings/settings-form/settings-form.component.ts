@@ -1927,6 +1927,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				shl_settings,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2209,6 +2210,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
+			this.setShlSettingsFormValues({ formValue, shlSettings: shl_settings });
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2566,6 +2568,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				shl_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2585,6 +2588,10 @@ export class SettingsFormComponent implements OnInit {
 				linkedin_job_posting_company_id,
 				google_meet_client_id,
 				google_meet_client_secret,
+				shl_api_link,
+				shl_code,
+				shl_password,
+				shl_pushback_base_url,
 			} = this.formGroup.getRawValue();
 
 			this.isSubmitting = true;
@@ -2833,6 +2840,11 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
+				shl_enabled,
+				shl_api_link,
+				shl_code,
+				shl_password,
+				shl_pushback_base_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3172,5 +3184,12 @@ export class SettingsFormComponent implements OnInit {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
 		}
+	}
+	setShlSettingsFormValues({ formValue, shlSettings }: { formValue: any; shlSettings?: ActiveService }): void {
+		formValue.shl_enabled = !!shlSettings?.enabled;
+		formValue.shl_api_link = shlSettings?.required_fields?.api_link;
+		formValue.shl_code = shlSettings?.required_fields?.code;
+		formValue.shl_password = shlSettings?.required_fields?.password;
+		formValue.shl_pushback_base_url = shlSettings?.required_fields?.pushback_base_url;
 	}
 }

@@ -1,0 +1,27 @@
+<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false" class="h-100">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column w-100">
+			<div class="d-flex flex-wrap align-items-end pb-4 border-bottom">
+				<hyr-dynamic-input-painter
+					[inputData]="assessmentPackages"
+					[formGroup]="formGroup"
+					class="col-12 col-md-10 p-0 pr-2"
+				></hyr-dynamic-input-painter>
+				<hyr-button
+					class="w-100 col-12 col-md-2 p-0"
+					label="technical_settings.shl.invite"
+					size="btn-lg"
+					[block]="true"
+					[loading]="isLoading"
+					[disabled]="!getSelectedAssessment()"
+					(click)="inviteApplicant()"
+				></hyr-button>
+			</div>
+
+			<hyr-shl-integration-item
+				*ngFor="let shl of shlIntegration"
+				[shlIntegrationItem]="shl"
+			></hyr-shl-integration-item>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
