@@ -144,11 +144,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
 				field.value = field.answer = jobSeekerCountryOfResidenceId;
 			} else {
-				const getDynamicInputValue = this.inputsGenerator.getDynamicInputValue(
-					this.profileData[field.key],
-					field,
-				);
-				field.value = field.answer = getDynamicInputValue;
+				const dynamicInputValue = this.inputsGenerator.getDynamicInputValue(this.profileData[field.key], field);
+				field.value = field.answer = dynamicInputValue;
 			}
 
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {

@@ -207,28 +207,27 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	}
 
 	prepareFormSections(): void {
-		const allSections = this.groupAllSections();
-		allSections.push(...(this.registrationFormStep?.sections || []));
+		const allSections = this.combinePreviousAndCurrentStepSections();
 		this.assignValuesToFields({ sections: allSections });
 		this.formSections = allSections;
 	}
 
-	groupAllSections(): RegistrationFormSection[] {
+	combinePreviousAndCurrentStepSections(): RegistrationFormSection[] {
 		return this.profileData.registration_form?.steps
-			.slice(0, this.profileData.complete_step)
-			.reduce<RegistrationFormSection[]>((acc, step) => {
-				return acc.concat(step.sections);
+			.slice(0, this.activeStepNumber + 1)
+			.reduce<RegistrationFormSection[]>((steps, step) => {
+				return steps.concat(step.sections);
 			}, []);
 	}
 
 	assignValuesToFields({ sections }: { sections: RegistrationFormSection[] }): void {
 		sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: DynamicInput) => {
-				const getDynamicInputValue = this.inputsGeneratorService.getDynamicInputValue(
+				const dynamicInputValue = this.inputsGeneratorService.getDynamicInputValue(
 					this.profileData[field.key],
 					field,
 				);
-				field.value = field.answer = getDynamicInputValue;
+				field.value = field.answer = dynamicInputValue;
 				if (field.children?.length) {
 					this.assignValuesToCompositeFields({ compositeField: field });
 				}
