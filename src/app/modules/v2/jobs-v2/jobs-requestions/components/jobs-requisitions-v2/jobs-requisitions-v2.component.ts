@@ -419,13 +419,14 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	pendingJobCheckboxUpdated({ isChecked, jobPost }: { isChecked: boolean; jobPost: JobPost }): void {
-		const hasApprovers = this.jobPostListService.getReceivedJobActions(jobPost);
-		if (!hasApprovers.length) {
+		const receivedJobActions = this.jobPostListService.getReceivedJobActions(jobPost);
+		if (!receivedJobActions.length) {
 			return;
 		}
 		jobPost.jobSelected = isChecked;
-		this.form.get(jobPost._id)?.setValue(isChecked);
-		this.jobPostSelectionUpdated({ id: jobPost._id });
+		const id = jobPost._id;
+		this.form.get(id)?.setValue(isChecked);
+		this.jobPostSelectionUpdated({ id });
 	}
 
 	ngOnDestroy(): void {
