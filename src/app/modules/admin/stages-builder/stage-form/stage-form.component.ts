@@ -302,7 +302,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.patchValue({
 			name: stageDetails?.translations?.EN.name || stageDetails.name,
 			translationName: stageDetails?.translations?.AR.name || stageDetails.name,
-			action: stageDetails?.actions && stageDetails?.actions[0] ? stageDetails?.actions[0]?._id : null,
+			action: stageDetails?.actions?.[0]?._id ?? null,
 			skippable: stageDetails.skippable,
 			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
 			final_stage: stageDetails.fixed ? stageDetails.final_stage : false,
