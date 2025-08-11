@@ -10,7 +10,9 @@ import {
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import { EMAIL_REGEX } from '@shared/constants/regex';
-import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Item } from '@shared/models/dropdown-values.model';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
@@ -91,5 +93,39 @@ export class InputsGeneratorService extends InputBase<string> {
 					noSpacesOnly: true,
 			  }
 			: null;
+	}
+
+	getDynamicInputValue(value: any, field: DynamicInput): any {
+		let fieldValue;
+		if (Array.isArray(value)) {
+			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && field.multiple) {
+				fieldValue = value.map((item: Item) => {
+					return item._id;
+				});
+			} else if (
+				field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
+				field.type !== INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
+				field.multiple
+			) {
+				// get item id instead of full object
+				const formattedArray = value.map((item: any) => {
+					Object.entries(item).forEach((arrayItem: any) => {
+						if (arrayItem[1]?._id) {
+							item[arrayItem[0]] = arrayItem[1]?._id;
+						}
+					});
+				});
+				fieldValue = [...formattedArray];
+			} else {
+				fieldValue = value;
+			}
+		} else if (typeof value === 'undefined' || value == null) {
+			fieldValue = value;
+		} else if (value?._id) {
+			fieldValue = value._id;
+		} else {
+			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
+		}
+		return fieldValue;
 	}
 }

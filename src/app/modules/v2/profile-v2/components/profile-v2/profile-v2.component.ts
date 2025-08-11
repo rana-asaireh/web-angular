@@ -202,13 +202,10 @@ export class ProfileV2Component implements OnInit {
 			if (!affectedTargetField) {
 				return;
 			}
-
 			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
 				targetFieldIndex[0].field?.key
 			]?.[0]?.[childField.key]?.toString();
-
 			let affectingFieldTargetValue = '';
-
 			if (childField.pre_defined) {
 				// Handle pre-defined fields with two possible sources of value:
 				// 1. Use the value from this.profile if available (submitted in the model).
