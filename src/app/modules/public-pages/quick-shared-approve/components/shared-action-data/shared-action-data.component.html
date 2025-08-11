@@ -25,7 +25,7 @@
 		</hyr-shared-approve-interview>
 	</div>
 	<div *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION">
-		<div class="d-flex flex-wrap flex-lg-nowrap mx-n3 px-0">
+		<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2 mx-n3 px-0">
 			<hyr-shared-approve-offer-info
 				[offer]="offer"
 				[currentStageName]="currentStageName"
