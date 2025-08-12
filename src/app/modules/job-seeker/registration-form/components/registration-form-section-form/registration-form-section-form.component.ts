@@ -355,7 +355,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 							options: field.options,
 							mainCompositeFieldIndex: -1,
 						},
-						isOnFirstLoad,
+						isOnFirstLoad && currentSectionIndexInStep !== -1,
 					);
 				}
 				if (field.type === COMPOSITE) {
@@ -386,7 +386,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										options: compositeField.options,
 										mainCompositeFieldIndex,
 									},
-									isOnFirstLoad,
+									isOnFirstLoad && currentSectionIndexInStep !== -1,
 								);
 							}
 						});
