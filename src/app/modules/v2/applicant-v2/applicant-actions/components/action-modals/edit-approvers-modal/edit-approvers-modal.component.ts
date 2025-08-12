@@ -3,7 +3,7 @@ import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { Option } from '@shared/models/dynamic-input.model';
-import { Approver, CheckListItem, Stage } from '@shared/models/stages.model';
+import { Approver, CheckListItem, Stage, ActionCategory } from '@shared/models/stages.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { UsersList } from '@shared/models/user.model';
 import {
@@ -29,6 +29,7 @@ export class EditApproversModalComponent implements OnInit {
 	form!: FormGroup;
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
+	categoriesWithItems: ActionCategory[] = [];
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.update_approvers',
 		withPadding: false,
@@ -36,12 +37,16 @@ export class EditApproversModalComponent implements OnInit {
 	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {
+		this.filterCategoriesWithItems();
 		this.loadOfficers();
+	}
+	filterCategoriesWithItems(): void {
+		this.categoriesWithItems = this.stage?.categories?.filter(category => category.check_list?.length) || [];
 	}
 
 	initForm(): void {
 		this.form = this.fb.group({
-			categories: this.fb.array(this.stage?.categories?.map(() => this.fb.group({})) || []),
+			categories: this.fb.array(this.categoriesWithItems.map(() => this.fb.group({})) || []),
 		});
 	}
 
@@ -85,7 +90,7 @@ export class EditApproversModalComponent implements OnInit {
 		formCategories: EditApprovalsModalFormCategory[];
 	}): EditApprovalsModalPayloadCategory[] {
 		return formCategories.map(({ checkLists }, categoryIndex) => {
-			const originalCategory = this.stage?.categories?.[categoryIndex];
+			const originalCategory = this.categoriesWithItems[categoryIndex];
 			const items = this.mapCategoryItems({ checkLists, originalCheckListItem: originalCategory?.check_list });
 
 			return {
