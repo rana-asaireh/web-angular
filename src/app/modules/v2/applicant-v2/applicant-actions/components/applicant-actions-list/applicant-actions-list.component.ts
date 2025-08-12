@@ -949,11 +949,12 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					applicationData: this.applicantData,
 					websiteSettings: this.websiteSettings,
 				}),
+			// If the user has VIEW_DOCUMENTS permission, then VIEW_MY_DOCUMENTS should be excluded to prevent duplicate permissions , this by handling back end
 			[APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS]: () =>
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 
 			[APPLICANT_ACTIONS_KEYS.VIEW_MY_DOCUMENTS]: () =>
-				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATIONS_VIEW_MY_DOCUMENTS),
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
 				this.permissionsService.isAllowedAction(
