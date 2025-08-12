@@ -151,7 +151,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.jobsV2Service
 			.openCloseJobPostModal({
 				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
-				body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
+				confirmationMessage: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
 			})
 			.subscribe(
 				(formValue: JobCloseOptions) => this.onCloseJobModalResultUpdated({ formValue }),
