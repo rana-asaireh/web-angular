@@ -260,6 +260,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	offerApproversUpdated($event: any): void {
+		const { modalRef } = $event;
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		if (canUpdateApprovers && !$event.approversUpdated) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
@@ -279,6 +280,9 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 					});
 				} else {
 					this.getApplicationOffers();
+				}
+				if ($event.modalRef) {
+					modalRef.close();
 				}
 			});
 		} else {
