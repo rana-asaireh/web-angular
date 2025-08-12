@@ -9,10 +9,10 @@ import { CustomCarouselService } from '@shared/services/custom-carousel.service'
 })
 export class JobPostsSliderComponent implements OnInit, OnDestroy {
 	@Input() spacing: '1' | '2' | '3' | '4' | '5' = '3';
-	@Input() slidesToShow = 3;
+	@Input() slidestoshow = 3;
 	@Input() autoplay = true;
-	@Input() autoplaySpeed = '3000';
-	@Input() transitionSpeed = '500';
+	@Input() autoplayspeed = '3000';
+	@Input() transitionspeed = '500';
 	@Input() limit = '5';
 	currentUserLanguage = '';
 	isLoading = true;
@@ -33,10 +33,10 @@ export class JobPostsSliderComponent implements OnInit, OnDestroy {
 			.subscribe(data => {
 				this.customCarouselService.initCustomCarousel({
 					items: data.docs,
-					slidesToShow: this.slidesToShow,
+					slidesToShow: +this.slidestoshow,
 					autoplay: this.autoplay === true,
-					autoplaySpeed: +this.autoplaySpeed,
-					transitionSpeed: +this.transitionSpeed,
+					autoplaySpeed: +this.autoplayspeed,
+					transitionSpeed: +this.transitionspeed,
 				});
 				this.isLoading = false;
 				this.getIsCanSlides();
