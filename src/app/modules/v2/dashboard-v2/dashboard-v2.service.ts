@@ -581,6 +581,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.rejected_by_v2',
 							key: 'rejected_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -599,6 +600,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.accepted_by',
 							key: 'accepted_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',

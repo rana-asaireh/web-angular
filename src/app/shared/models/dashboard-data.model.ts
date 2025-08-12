@@ -192,6 +192,7 @@ export interface DashboardTableColumn {
 	header: string;
 	key: string;
 	isMainCol?: boolean;
+	fitContent?: boolean;
 }
 
 export interface MonthlyDashboard {
