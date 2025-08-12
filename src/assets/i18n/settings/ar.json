@@ -1708,7 +1708,8 @@
             "selecting_joining_date": "اختيار تاريخ الانضمام",
             "select_joining_date": "حدد تاريخ الانضمام",
             "use_as_variable": "استخدم كمتغير",
-            "reference": "المرجع"
+            "reference": "المرجع",
+            "cc_email": "نسخة إلى"
         },
         "job_questions": {
             "name_v1": "الاسم",
