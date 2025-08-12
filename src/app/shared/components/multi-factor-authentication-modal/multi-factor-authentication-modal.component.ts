@@ -7,7 +7,6 @@ import { User } from '@shared/models/user.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
-import { decrypt } from '@shared/utilities/crypto.util';
 export enum actions {
 	disableMultiFactorAuthentication,
 	verifyMultiFactorAuthentication,
@@ -61,7 +60,7 @@ export class MultiFactorAuthenticationModalComponent {
 						.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id, token })
 						.subscribe(
 							({ code }: { code: string }) => {
-								const userCode = decrypt({ text: code });
+								const userCode = this.authService.decrypt(code);
 								if (userCode === this.formGroup.value.multi_factor_authentication_code) {
 									this.isLoading = false;
 									this.modal.close({ action: 'enabled' });
