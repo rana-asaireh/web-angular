@@ -11,7 +11,6 @@ import { ProcessLog } from '@shared/models/process-logs.model';
 export class CandidateHistoryInfoComponent implements OnInit {
 	@Input() processLog!: ProcessLog;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() last = false;
 	@Input() isProcessLogCollapsed = true;
 	currentAction?: string;
 

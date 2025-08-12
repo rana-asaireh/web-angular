@@ -174,7 +174,7 @@
 						*ngIf="hasStageInfo(stage)"
 						class="d-flex justify-content-end mt-2"
 						label="talent_acquisition.view_stage_details"
-						[icon]="!isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
+						[icon]="isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
 						type="btn-secondary"
 						blockOn="sm"
 						(clicked)="processLogCollapsedChange(index)"
@@ -185,7 +185,7 @@
 				<hyr-candidate-history-info
 					[jobPost]="historyItem.job_post"
 					[processLog]="stage"
-					[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
+					[isProcessLogCollapsed]="!isProcessLogCollapsed[index]"
 				>
 				</hyr-candidate-history-info>
 			</div>
