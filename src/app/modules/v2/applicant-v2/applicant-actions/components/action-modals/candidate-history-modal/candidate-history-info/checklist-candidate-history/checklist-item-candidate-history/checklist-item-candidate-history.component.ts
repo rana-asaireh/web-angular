@@ -22,6 +22,7 @@ import { combineLatest } from 'rxjs';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
+import { ChecklistItemCandidateHistory } from '@shared/constants/checklist-item-candidate-history';
 
 @Component({
 	selector: 'hyr-checklist-item-candidate-history',
@@ -35,10 +36,10 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 	checklistResponse?: ChecklistResponse;
 	lastAction?: ChecklistAction;
 	beforeLastAction?: ChecklistAction;
-	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	VISA_MANAGEMENT = VISA_MANAGEMENT;
 	visa?: VisaManagementItemGetModel;
+	statusItems: ChecklistItemCandidateHistory[] = [];
 
 	constructor(
 		private datePipe: DatePipe,
@@ -50,8 +51,38 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadChecklistValue();
+		this.prepareStatusItems();
 	}
 
+	private prepareStatusItems() {
+		const response = this.lastAction?.response;
+
+		if (!response) {
+			this.statusItems = [];
+			return;
+		}
+
+		this.statusItems = [
+			{
+				show: response.status === CHECKLIST_STATUS_CODE.ACCEPTED,
+				cssClass: 'text-success',
+				iconClass: 'text-success',
+				translationKey: 'talent_acquisition.accepted',
+			},
+			{
+				show: response.status === CHECKLIST_STATUS_CODE.REJECTED,
+				cssClass: 'text-danger',
+				iconClass: 'text-danger',
+				translationKey: 'talent_acquisition.rejected',
+			},
+			{
+				show: response.status === CHECKLIST_STATUS_CODE.CONFIRMED,
+				cssClass: 'text-success',
+				iconClass: 'text-success',
+				translationKey: 'talent_acquisition.confirmed',
+			},
+		];
+	}
 	loadChecklistValue(): void {
 		this.checklistResponse = this.processLog.checklist?.find(
 			(checklist: ChecklistResponse) => checklist.checklist._id === this.checklist._id,
@@ -143,13 +174,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 	openVisaDetailsModal(): void {
 		const modal = this.modalService.open(VisaDetailsComponent);
 		modal.componentInstance.visa = this.visa;
-		modal.result
-			.then(
-				() => {},
-				() => {},
-			)
-			.catch(() => {})
-			.finally();
+		modal.result.then(() => {}).catch(() => {});
 	}
 
 	openReasonModal(): void {
@@ -159,6 +184,9 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 		modalReference.componentInstance.body = this.lastAction?.response?.reason;
 	}
 	get hasValidStatus(): boolean {
-		return !!this.lastAction?.response?.status && this.lastAction.response.status !== CHECKLIST_STATUS_CODE.PENDING;
+		return (
+			this.lastAction?.response?.status !== undefined &&
+			this.lastAction.response.status !== CHECKLIST_STATUS_CODE.PENDING
+		);
 	}
 }

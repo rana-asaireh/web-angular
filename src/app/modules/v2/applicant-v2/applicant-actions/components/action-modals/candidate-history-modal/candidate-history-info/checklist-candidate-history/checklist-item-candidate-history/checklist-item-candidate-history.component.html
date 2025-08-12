@@ -51,18 +51,12 @@
 	</div>
 
 	<div *ngIf="checklist.can_confirm?.length" class="d-flex flex-column align-items-end">
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED" class="mb-2 text-success">
-			<i class="fs-18 text-success pr-1"></i>
-			{{ 'talent_acquisition.accepted' | translate }}
-		</p>
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED" class="mb-2 text-danger">
-			<i class="fs-18 text-danger pr-1"></i>
-			{{ 'talent_acquisition.rejected' | translate }}
-		</p>
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.CONFIRMED" class="mb-2 text-success">
-			<i class="fs-18 text-success pr-1"></i>
-			{{ 'talent_acquisition.confirmed' | translate }}
-		</p>
+		<ng-container *ngFor="let status of statusItems">
+			<p *ngIf="status.show" class="mb-2" [ngClass]="status.cssClass">
+				<i class="fs-18 pr-1" [ngClass]="status.iconClass"></i>
+				{{ status.translationKey | translate }}
+			</p>
+		</ng-container>
 		<p *ngIf="lastAction?.response?.reason" class="text-underlined cursor-pointer mb-0" (click)="openReasonModal()">
 			{{ 'talent_acquisition.reason_v2' | translate }}
 		</p>

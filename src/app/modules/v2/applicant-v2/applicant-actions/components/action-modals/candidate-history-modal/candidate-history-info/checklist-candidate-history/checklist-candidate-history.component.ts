@@ -28,6 +28,9 @@ export class ChecklistCandidateHistoryComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		this.assignChecklistValues();
+		this.filterCategoriesWithHighlight();
+	}
+	private filterCategoriesWithHighlight(): void {
 		this.filteredCategories = (this.processLog.stage?.categories || []).filter(category =>
 			this.hasHighlightedChecklist(category),
 		);
