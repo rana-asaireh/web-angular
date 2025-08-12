@@ -1005,7 +1005,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	saveSelectedInterviewersDataOnCahnge({
+	saveSelectedInterviewersDataOnChange({
 		applicationId,
 		interviewers,
 	}: {
