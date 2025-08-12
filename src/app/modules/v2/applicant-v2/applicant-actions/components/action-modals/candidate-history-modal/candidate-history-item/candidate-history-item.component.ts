@@ -8,6 +8,8 @@ import { ApplicantHistory } from '@shared/models/applicant-history';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { Stage } from '@shared/models/stages.model';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
+import { transformDate } from '@shared/utilities/dates';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -81,16 +83,22 @@ export class CandidateHistoryItemComponent implements OnInit {
 					return commentValue;
 				})
 				.map((item: string) => {
-					return this.translateService.instant(item, {
-						stageName: this.translateField(stageName),
-						job_title: this.jobPostTitle,
-						candidate_name: this.candidateFullName,
-					});
+					return this.transformDate(
+						this.translateService.instant(item, {
+							stageName: this.translateField(stageName),
+							job_title: this.jobPostTitle,
+							candidate_name: this.candidateFullName,
+						}),
+						'd MMM, y',
+					);
 				});
 			return arrayOfComments.join(' ');
 		}
 	}
-
+	transformDate(data: string, format: string) {
+		const localizedDatePipe = new LocalizedDatePipe(this.translateService);
+		return transformDate(data, format, localizedDatePipe);
+	}
 	customCandidateSentToStage(...args: string[]): string {
 		return args.join(' ');
 	}

@@ -1,0 +1,16 @@
+<div *ngIf="shouldHighlightContainer" class="mt-3 mb-0 bg-gold-100 p-3 rounded">
+	<div
+		*ngFor="let category of processLog.stage?.categories || []; let last = last"
+		[ngClass]="{ 'border-bottom pb-3': !last }"
+	>
+		<h6 class="my-3">
+			{{ category.name }}
+		</h6>
+		<hyr-checklist-item-candidate-history
+			*ngFor="let checklist of category.check_list; let isLast = last"
+			[ngClass]="{ 'border-bottom pb-3': !isLast }"
+			[checklist]="checklist"
+			[processLog]="processLog"
+		></hyr-checklist-item-candidate-history>
+	</div>
+</div>

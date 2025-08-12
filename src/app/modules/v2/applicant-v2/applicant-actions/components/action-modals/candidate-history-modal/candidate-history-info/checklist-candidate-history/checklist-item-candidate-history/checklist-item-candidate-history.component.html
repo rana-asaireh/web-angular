@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-between my-2" *ngIf="lastAction?.response?.status">
+	<div class="d-flex flex-column">
+		<p class="font-weight-bold mb-0">{{ checklist.name }}</p>
+		<span *ngIf="checklistValue" class="fs-14">
+			<span *ngIf="checklist.document && checklist.two_way_upload">
+				<span class="d-flex flex-column text-color">
+					<a class="cursor-pointer" (click)="downloadDocument(checklistValue)">
+						{{ checklistValue }}
+					</a>
+				</span>
+				<span class="d-flex flex-column text-color" *ngIf="beforeLastAction">
+					<a class="cursor-pointer" (click)="downloadDocument(beforeLastAction.file)">
+						{{ beforeLastAction.file }}
+					</a>
+				</span>
+			</span>
+
+			<span class="d-flex flex-column" *ngIf="!checklist.two_way_upload">
+				<span *ngIf="checklistResponse?.hospital">
+					{{ checklistResponse?.hospital }}
+				</span>
+				<a
+					*ngIf="
+						(checklist.document || checklist.input_definition?.type === DYNAMIC_DOCUMENT) &&
+						!checklist.two_way_upload
+					"
+					class="cursor-pointer"
+					(click)="downloadDocument(checklistValue)"
+				>
+					{{ checklistValue }}
+				</a>
+				<p
+					class="mb-0"
+					*ngIf="
+						!checklist.document &&
+						checklist.input_definition?.type !== DYNAMIC_DOCUMENT &&
+						checklist.input_definition?.type !== VISA_MANAGEMENT
+					"
+				>
+					{{ checklistValue }}
+				</p>
+				<a
+					*ngIf="checklist.input_definition?.type === VISA_MANAGEMENT"
+					class="cursor-pointer"
+					(click)="openVisaDetailsModal()"
+				>
+					{{ checklistValue }}
+				</a>
+			</span>
+		</span>
+	</div>
+
+	<div *ngIf="checklist.can_confirm?.length" class="d-flex flex-column align-items-end">
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.PENDING" class="mb-2 text-warning">
+			<i class="fs-18 text-black pr-1"></i>
+			{{ 'talent_acquisition.pending' | translate }}
+		</p>
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED" class="mb-2 text-success">
+			<i class="fs-18 text-success pr-1"></i>
+			{{ 'talent_acquisition.accepted' | translate }}
+		</p>
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED" class="mb-2 text-danger">
+			<i class="fs-18 text-danger pr-1"></i>
+			{{ 'talent_acquisition.rejected' | translate }}
+		</p>
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.CONFIRMED" class="mb-2 text-success">
+			<i class="fs-18 text-success pr-1"></i>
+			{{ 'talent_acquisition.confirmed' | translate }}
+		</p>
+		<p *ngIf="lastAction?.response?.reason" class="text-underlined cursor-pointer mb-0" (click)="openReasonModal()">
+			{{ 'talent_acquisition.reason_v2' | translate }}
+		</p>
+		<span
+			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING && lastAction?.response?.by"
+			class="fs-14 mb-1"
+		>
+			{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.response?.by?.name }}
+		</span>
+		<hyr-date
+			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING"
+			class="font-italic fs-14"
+			[date]="lastAction?.response?.at"
+		></hyr-date>
+	</div>
+</div>
