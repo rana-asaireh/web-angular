@@ -169,19 +169,20 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				);
 			}
 
-			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
-				fullStageComment,
-				stage?.created_at ? { at: stage.created_at } : stage?.created_by,
-				this.usersService.getUserFullNameWithDelegate({ user: stage.created_by }),
-			);
+			const { action, time, date, actionBy } =
+				this.getActionTimeWithNameOfAction(
+					fullStageComment,
+					{ at: stage?.created_at ?? stage?.created_by?.at },
+					this.usersService.getUserFullNameWithDelegate({ user: stage.created_by }),
+				) || {};
 
 			processLogs.push({
 				is_stage: true,
-				action: actionTimeWithNameOfStageAction?.action,
-				time: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.time : '',
-				date: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.date : '',
+				action,
+				time: isNotNullable(stage?.created_by?.at) ? time : '',
+				date: isNotNullable(stage?.created_by?.at) ? date : '',
 				file: '',
-				action_by: actionTimeWithNameOfStageAction.actionBy,
+				action_by: actionBy,
 			});
 			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
@@ -250,7 +251,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(
 					sharedReason,
 					shared,
-					this.usersService.getUserFullNameWithDelegate({ user: shared.by, delegatee: shared?.delegatee }),
+					this.usersService.getUserFullNameWithDelegate({ user: shared?.by, delegatee: shared?.delegatee }),
 				);
 				processLogs.push({
 					is_stage: false,

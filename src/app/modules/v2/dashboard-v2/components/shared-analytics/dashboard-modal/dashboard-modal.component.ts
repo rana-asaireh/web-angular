@@ -10,6 +10,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { TranslateService } from '@ngx-translate/core';
+import { MOBILE_NUMBER } from '@shared/constants/dashboard';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -43,6 +44,7 @@ export class DashboardModalComponent implements OnInit {
 	jobTitle: DynamicInput | undefined;
 	params!: any;
 	modalSchema!: ModalWrapper;
+	MOBILE_NUMBER = MOBILE_NUMBER;
 	sortTypeInput: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'order',
