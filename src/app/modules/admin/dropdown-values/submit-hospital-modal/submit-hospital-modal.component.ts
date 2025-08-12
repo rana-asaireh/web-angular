@@ -35,7 +35,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 	ccStakeholders: DynamicInput = {
 		key: 'cc_stakeholders',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		label: 'settings.stages_builder.cc_stakeholders',
+		label: 'settings.stages_builder.cc_email',
 		config: {
 			multiple: true,
 			addTag: this.userService.validateEmail,
