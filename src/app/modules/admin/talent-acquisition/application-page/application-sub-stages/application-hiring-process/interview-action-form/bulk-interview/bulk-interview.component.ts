@@ -356,6 +356,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
+	get isCustomDuration(): boolean {
+		return this.interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM;
+	}
+
 	loadExtraFieldValues(): void {
 		this.extraFieldsService
 			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW)
