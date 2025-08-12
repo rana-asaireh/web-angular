@@ -70,7 +70,7 @@ const declarations = [
 		NgbButtonsModule,
 		CcStakeholderModule,
 		SalaryScaleModule,
-		CandidateHistoryInfoModule, // Import the new module here
+		CandidateHistoryInfoModule,
 	],
 	exports: [declarations],
 })
