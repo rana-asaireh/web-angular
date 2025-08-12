@@ -1,4 +1,4 @@
-<div #collapse="ngbCollapse" [(ngbCollapse)]="isProcessLogCollapsed" class="py-3">
+<div #collapse="ngbCollapse" [(ngbCollapse)]="isProcessLogCollapsed">
 	<hyr-checklist-candidate-history
 		*ngIf="currentAction === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD"
 		[processLog]="processLog"

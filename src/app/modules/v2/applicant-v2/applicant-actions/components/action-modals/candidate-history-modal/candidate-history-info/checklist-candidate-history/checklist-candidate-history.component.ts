@@ -5,6 +5,7 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ProcessLog } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ActionCategory } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-checklist-candidate-history',
@@ -16,18 +17,20 @@ export class ChecklistCandidateHistoryComponent implements OnInit {
 	checklistMap: { [param: string]: ChecklistResponse } = {};
 	currentLanguage!: string;
 	private readonly HIGHLIGHTED_STATUSES = [
-		CHECKLIST_STATUS_CODE.PENDING,
 		CHECKLIST_STATUS_CODE.ACCEPTED,
 		CHECKLIST_STATUS_CODE.REJECTED,
 		CHECKLIST_STATUS_CODE.CONFIRMED,
 	];
-	shouldHighlightContainer = false;
+	filteredCategories: ActionCategory[] = [];
+
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		this.assignChecklistValues();
-		this.determineHighlightStatus();
+		this.filteredCategories = (this.processLog.stage?.categories || []).filter(category =>
+			this.hasHighlightedChecklist(category),
+		);
 	}
 
 	assignChecklistValues(): void {
@@ -42,14 +45,13 @@ export class ChecklistCandidateHistoryComponent implements OnInit {
 		});
 	}
 
-	private determineHighlightStatus(): void {
-		this.shouldHighlightContainer =
-			this.processLog.stage?.categories?.some(category =>
-				category.check_list?.some(checklist => {
-					const checklistResponse = this.checklistMap[checklist._id];
-					const lastActionStatus = checklistResponse?.actions?.[0]?.response?.status;
-					return lastActionStatus && this.HIGHLIGHTED_STATUSES.includes(lastActionStatus);
-				}),
-			) ?? false;
+	hasHighlightedChecklist(category: ActionCategory): boolean {
+		return (
+			category?.check_list?.some(checklist => {
+				const checklistResponse = this.checklistMap[checklist._id];
+				const lastActionStatus = checklistResponse?.actions?.[0]?.response?.status;
+				return lastActionStatus && this.HIGHLIGHTED_STATUSES.includes(lastActionStatus);
+			}) ?? false
+		);
 	}
 }

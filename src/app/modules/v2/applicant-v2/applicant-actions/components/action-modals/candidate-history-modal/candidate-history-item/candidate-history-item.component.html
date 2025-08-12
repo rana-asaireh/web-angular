@@ -47,7 +47,7 @@
 			<div
 				class="text-capitalize fs-15 pb-2"
 				[ngClass]="{ 'border-bottom  my-2': !last }"
-				*ngFor="let stage of historyItem?.process_logs; let last = last"
+				*ngFor="let stage of historyItem?.process_logs; let index = index; let last = last"
 			>
 				<div *ngIf="stage?.at"><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
 				<div [ngSwitch]="stage.stage?.name">
@@ -170,7 +170,24 @@
 						}}"
 						></ng-container>
 					</div>
+					<hyr-button
+						*ngIf="hasStageInfo(stage)"
+						class="d-flex justify-content-end mt-2"
+						label="talent_acquisition.view_stage_details"
+						[icon]="!isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
+						type="btn-secondary"
+						blockOn="sm"
+						(clicked)="processLogCollapsedChange(index)"
+					>
+					</hyr-button>
 				</div>
+
+				<hyr-candidate-history-info
+					[jobPost]="historyItem.job_post"
+					[processLog]="stage"
+					[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
+				>
+				</hyr-candidate-history-info>
 			</div>
 		</div>
 	</div>
@@ -210,8 +227,6 @@
 			</p>
 		</div>
 	</ng-container>
-	<hyr-candidate-history-info [jobPost]="historyItem.job_post" [processLog]="stage?.stage">
-	</hyr-candidate-history-info>
 </ng-template>
 
 <ng-template #customComment let-comment>

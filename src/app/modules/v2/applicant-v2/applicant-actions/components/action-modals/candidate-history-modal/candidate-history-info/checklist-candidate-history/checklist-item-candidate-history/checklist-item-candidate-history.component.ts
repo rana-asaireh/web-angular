@@ -158,4 +158,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.lastAction?.response?.reason;
 	}
+	get hasValidStatus(): boolean {
+		return !!this.lastAction?.response?.status && this.lastAction.response.status !== CHECKLIST_STATUS_CODE.PENDING;
+	}
 }
