@@ -247,7 +247,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				label: 'talent_acquisition.view_documents',
-				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS](),
+				isAllowed:
+					this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS]() ||
+					this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_MY_DOCUMENTS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
@@ -954,7 +956,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 
 			[APPLICANT_ACTIONS_KEYS.VIEW_MY_DOCUMENTS]: () =>
-				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATIONS_VIEW_MY_DOCUMENTS),
 
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
 				this.permissionsService.isAllowedAction(
