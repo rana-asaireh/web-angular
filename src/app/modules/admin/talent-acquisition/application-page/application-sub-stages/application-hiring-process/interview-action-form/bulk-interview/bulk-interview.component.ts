@@ -1000,9 +1000,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			`evaluationForm${currentInterviewers[index]}`,
 			new FormControl(event.event.id),
 		);
-		if (this.isInterviewersSuggestedDatesEnabled) {
-			this.saveSelectedInterviewersDataOnChange();
-		}
+		this.saveSelectedInterviewersDataOnChange();
 	}
 
 	generateEvaluationFormInput({
@@ -1056,9 +1054,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewService.openInterviewersGroupsModal({
 			interviewersGroup: this.selectedInterviewersObject[index],
 			isSubmitted: () => {
-				if (this.isInterviewersSuggestedDatesEnabled) {
-					this.saveSelectedInterviewersDataOnChange();
-				}
+				this.saveSelectedInterviewersDataOnChange();
 			},
 		});
 	}
@@ -1095,9 +1091,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.interviewersLabels.push(interviewerObject.value);
 			}
 		});
-		if (this.isInterviewersSuggestedDatesEnabled) {
-			this.saveSelectedInterviewersDataOnChange();
-		}
+		this.saveSelectedInterviewersDataOnChange();
 	}
 
 	generateInterviewers(): InterviewerPayload[] {
@@ -1150,6 +1144,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	saveSelectedInterviewersDataOnChange({
 		clearSelectedInterviewers = false,
 	}: { clearSelectedInterviewers?: boolean } = {}): void {
+		if (!this.isInterviewersSuggestedDatesEnabled) {
+			return;
+		}
 		this.talentAcquisitionService
 			.saveSelectedInterviewersDataOnChange({
 				interviewers: clearSelectedInterviewers ? [] : this.generateInterviewers(),
@@ -1166,9 +1163,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		$event.event?.control?.value
 			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
 			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
-		if (this.isInterviewersSuggestedDatesEnabled) {
-			this.saveSelectedInterviewersDataOnChange();
-		}
+		this.saveSelectedInterviewersDataOnChange();
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {
