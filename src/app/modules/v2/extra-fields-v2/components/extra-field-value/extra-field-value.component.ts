@@ -12,12 +12,25 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ExtraFieldValueComponent implements OnInit {
 	@Input() extraFieldValue!: ExtraFieldValue;
 	@Input() classes?: string;
+	@Input() publicActionId?: string;
 	currentUserToken = '';
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	apiPaths = apiPaths;
-
+	pathLink = '';
 	constructor(private currentUserService: CurrentUserService) {}
 	ngOnInit(): void {
 		this.currentUserToken = this.currentUserService?.getUserData()?.token;
+		if (this.extraFieldValue.input.type === INPUT_BUILDER_TYPES.UPLOAD) {
+			this.pathLink = this.getPathLink();
+		}
+	}
+
+	getPathLink(): string {
+		const fileUrl = this.apiPaths.files.getFile.replace('{file_key}', this.extraFieldValue.input.value);
+		if (this.publicActionId) {
+			return `${fileUrl}&public_action_id=${this.publicActionId}`;
+		} else {
+			return `${fileUrl}&token=${this.currentUserToken}`;
+		}
 	}
 }
