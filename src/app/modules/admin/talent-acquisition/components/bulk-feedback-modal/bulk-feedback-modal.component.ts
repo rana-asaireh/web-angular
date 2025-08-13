@@ -262,14 +262,14 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 
 	stageChanged(event: { id: string; input: InputBase<string> }): void {
 		//hide or show Notify Candidate checkbox depending of the chosen stage
-		this.initCcStakeholdersIfOfferStage(event);
+		this.initCcStakeholdersForOfferStage({ id: event.id });
 		this.showNotifyCandidateInput = !!(
 			(this.nextStage && event.id === this.nextStage?._id && !this.hideNotifyCandidate()) ||
 			(event.id !== this.nextStage?._id && event.id !== this.previousStage._id)
 		);
 	}
 
-	initCcStakeholdersIfOfferStage(event: any): void {
+	initCcStakeholdersForOfferStage(event: { id: string }): void {
 		const selectedStage = this.stagesList.find(stage => stage._id === event.id);
 		const isOfferStage = selectedStage?.name?.toLowerCase() === 'offer';
 		this.canShowNotifyCcStakeHolder = isOfferStage && !!selectedStage?.cc_stakeholders;
