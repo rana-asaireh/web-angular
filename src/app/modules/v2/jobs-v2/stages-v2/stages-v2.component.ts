@@ -513,6 +513,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		reason?: string;
 		caused_by?: string;
 		notify_candidate?: boolean;
+		cc_stakeholders?: boolean;
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
 		check_list_items_approvers?: EditApprovalsModalResultData;
@@ -561,6 +562,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
+			cc_stakeholders: $event.cc_stakeholders,
 			check_list_items_approvers: $event?.check_list_items_approvers,
 		};
 		setModalRefLoading({ isLoading: true });

@@ -70,6 +70,13 @@
 					[inputData]="notifyCandidate"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
+				<hyr-cc-stakeholder
+					*ngIf="canShowNotifyCcStakeHolder"
+					[formGroup]="formGroup"
+					[itemDetails]="nextStage"
+					[isDropdownWithFullWidth]="true"
+					[showMainHint]="false"
+				></hyr-cc-stakeholder>
 			</div>
 			<div
 				*ngIf="
