@@ -275,14 +275,18 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		const { level1_incharge, document, two_way_upload } = this.form?.value;
 		const firstLevelInchargeTwoWayUpload = level1_incharge;
 		return (
-			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
+			((this.hasInchargeRecruiter ||
+				this.hasInchargeHiringManager ||
+				this.hasInchargeOfficer ||
+				this.hasInchargeCandidate) &&
 				(!document || !two_way_upload)) ||
 			(document &&
 				two_way_upload &&
 				(firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.RECRUITER) ||
 					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.HIRING_MANAGER) ||
 					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.OFFICER) ||
-					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.AGENCY)))
+					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.AGENCY))) ||
+			firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.CANDIDATE)
 		);
 	}
 
