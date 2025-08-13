@@ -39,8 +39,8 @@
 							<span>{{ 'others.by' | translate }}</span>
 							<span>
 								<hyr-user-full-name
-									[user]="item.comments.by"
-									[delegatee]="item.comments.delegatee"
+									[user]="item?.comments?.by"
+									[delegatee]="item?.comments?.delegatee"
 								></hyr-user-full-name>
 							</span>
 						</div>
