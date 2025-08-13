@@ -9,7 +9,7 @@ import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { generateDateObject, yearMonthDay, formatTimeShort } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { combineLatest, Observable, Subscriber } from 'rxjs';
 import { ListService } from '../dropdown-values/list/list.service';
@@ -38,6 +38,9 @@ import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
+import { DEFAULT_TIME_FORMAT } from '@shared/constants/general';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { TIMEZONE_UTC } from '@shared/constants/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -59,6 +62,7 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private localizedDatePipe: LocalizedDatePipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -354,8 +358,12 @@ export class DynamicDocumentService {
 								}),
 							},
 							{
-								name: '${short_candidate_joining_time}',
-								value: formatTimeShort({ date: joining_date }),
+								name: '${Short_Candidate_Joining_Time}',
+								value: this.localizedDatePipe.transform(
+									joining_date,
+									DEFAULT_TIME_FORMAT,
+									TIMEZONE_UTC,
+								),
 							},
 							...checklistVariables,
 						];
