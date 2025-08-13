@@ -69,6 +69,8 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -173,6 +175,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private inviewsService: InviewsService,
 		private router: Router,
 		private extraFieldsService: ExtraFieldsService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -677,6 +680,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				nextStageId: string;
 				notifyCandidate: boolean;
 				htmlProfile: string;
+				closeJobFormValues?: JobCloseOptions;
 				check_list_items_approvers: EditApprovalsModalResultData;
 				setModalLoadingFalse?: () => void;
 			}) => {
@@ -694,8 +698,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 								},
 							);
 							this.checkIfStageHasAnyDocuments();
-							modalReference.componentInstance.loading = false;
-							this.modalService.dismissAll();
+							if (
+								result?.closeJobFormValues &&
+								'move_to_unsuccessful_stage' in result.closeJobFormValues
+							) {
+								this.handleCloseJobRequest({ closeJobFormValues: result.closeJobFormValues });
+							} else {
+								this.modalService.dismissAll();
+							}
 						},
 						() => {
 							modalReference.componentInstance.loading = false;
@@ -709,6 +719,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 					});
 			},
 		);
+	}
+
+	handleCloseJobRequest({ closeJobFormValues }: { closeJobFormValues: JobCloseOptions }) {
+		const { move_to_unsuccessful_stage, ...closeParams } = closeJobFormValues;
+
+		this.jobPostListService
+			.closeJobPost({
+				job_post_id: this.jobPost?._id,
+				close_job_params: closeParams,
+				move_to_unsuccessful: move_to_unsuccessful_stage,
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
+					});
+					this.modalService.dismissAll();
+				},
+			});
 	}
 
 	checkIfStageHasAnyDocuments(): void {

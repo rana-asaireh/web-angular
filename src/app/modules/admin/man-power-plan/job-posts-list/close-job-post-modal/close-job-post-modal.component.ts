@@ -1,18 +1,20 @@
-import { Component, Input } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
 	selector: 'hyr-close-job-post-modal',
 	templateUrl: './close-job-post-modal.component.html',
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
-export class CloseJobPostModalComponent {
+export class CloseJobPostModalComponent implements OnInit, OnDestroy {
 	@Input() hiringManagers!: string[];
 	@Input() confirmationMessage?: string;
+	private destroy$ = new Subject<void>();
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -24,9 +26,9 @@ export class CloseJobPostModalComponent {
 			isSwitch: true,
 		},
 	};
-	preventMoveToUnsuccessfulStageCheckbox: DynamicInput = {
-		key: 'move_to_unsuccessful_stage',
-		label: 'man_power_plan.move_to_unsuccessful_stage',
+	sendToUnsuccessfulToggle: DynamicInput = {
+		key: 'send_to_unsuccessful',
+		label: 'man_power_plan.send_to_unsuccessful',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -53,20 +55,36 @@ export class CloseJobPostModalComponent {
 
 	constructor(public modal: NgbActiveModal) {}
 
+	ngOnInit(): void {
+		this.setupSendToUnsuccessfulListener();
+	}
+
+	private setupSendToUnsuccessfulListener(): void {
+		const sendToUnsuccessful = this.formGroup.get('send_to_unsuccessful');
+		const sendEmail = this.formGroup.get('send_email');
+
+		sendToUnsuccessful?.valueChanges.pipe(takeUntil(this.destroy$)).subscribe((value: boolean) => {
+			if (!value) {
+				sendEmail?.setValue(false);
+			}
+		});
+	}
+
 	closeJobPost(): void {
-		const { send_email, move_to_unsuccessful_stage, notify_hiring_managers } = this.formGroup.value;
+		const { send_email, send_to_unsuccessful, notify_hiring_managers } = this.formGroup.value;
 		this.modal.close({
 			send_email: !!send_email,
-			move_to_unsuccessful_stage: !move_to_unsuccessful_stage,
+			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
 		});
 	}
 
-	updateCheckboxValue(event: { event: { control: FormControl }; input: DynamicInput }): void {
-		if (event?.event?.control?.value) {
-			this.formGroup.controls?.[
-				event.input.key === this.sendEmail.key ? 'move_to_unsuccessful_stage' : 'send_email'
-			].patchValue(false);
-		}
+	closeModal() {
+		this.modal.close({});
+	}
+
+	ngOnDestroy(): void {
+		this.destroy$.next();
+		this.destroy$.complete();
 	}
 }
