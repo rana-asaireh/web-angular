@@ -25,7 +25,6 @@ export class EditApproversModalComponent implements OnInit {
 	@Input() applicantIds: string[] = [];
 	@Input() loading = false;
 	@Output() formSubmitted = new EventEmitter<EditApprovalsModalResultData>();
-
 	form!: FormGroup;
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
