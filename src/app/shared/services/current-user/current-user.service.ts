@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { User, UserData } from '@shared/models/user.model';
+import { Role, User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -230,7 +230,6 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-
 			this.setUserDataCookie({ userData, noOfDays: 30 });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
@@ -241,14 +240,32 @@ export class CurrentUserService {
 	}
 
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
-		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+		const { user, token, ...rest } = userData;
+		const { roles, ...userWithoutRoles } = user;
+		const userPermissions = this.getAllUserPermissionNames({ roles });
+		this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
+		const cookieValue = {
+			...rest,
+			...userWithoutRoles,
+			accessToken: token,
+		};
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
 
 	clearUserDataCookie = () => {
 		removeCookie({ cookieName: 'CURRENT_USER' });
 	};
+
+	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
+		const allPermissions = roles.reduce((item: string[], role) => {
+			role.permissions.forEach((permission: { _id: string; name: string }) => {
+				item.push(permission.name);
+			});
+			return item;
+		}, []);
+
+		return Array.from(new Set<string>(allPermissions));
+	}
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
