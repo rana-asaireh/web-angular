@@ -9,7 +9,7 @@ import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay, formatTimeShort } from '@shared/utilities/dates';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { combineLatest, Observable, Subscriber } from 'rxjs';
 import { ListService } from '../dropdown-values/list/list.service';
@@ -143,7 +143,7 @@ export class DynamicDocumentService {
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					const comma = this.translateService.instant('others.comma_v4');
 					if (data) {
-						const { jobseeker, job_post } = application;
+						const { jobseeker, job_post, joining_date } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
 						const { job_city, job_post_title } = this.populateJobPostData(job_post);
@@ -352,6 +352,10 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${short_candidate_joining_time}',
+								value: formatTimeShort(joining_date),
 							},
 							...checklistVariables,
 						];
