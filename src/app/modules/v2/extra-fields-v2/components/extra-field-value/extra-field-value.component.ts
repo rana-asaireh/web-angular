@@ -16,5 +16,6 @@ export class ExtraFieldValueComponent {
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	apiPaths = apiPaths;
 	pathLink = '';
+
 	constructor(public filesService: FilesService) {}
 }
