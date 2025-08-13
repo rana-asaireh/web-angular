@@ -393,6 +393,7 @@ export class CurrentUserService {
 
 	removeUserDataFromLocalStorage() {
 		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeLocalStorageItem('permissions');
 		this.localStorageService.removeSessionStorageItem('user');
 		localStorage.removeItem('lastActivityTime');
 	}
