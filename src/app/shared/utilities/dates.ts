@@ -3,6 +3,7 @@ import { DATE_REGEX } from '@shared/constants/general';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
+import { TIME_DIGIT_FORMAT, TIMEZONE_UTC } from '@shared/constants/dates';
 
 /**
  * format date y-m-d
@@ -28,14 +29,14 @@ export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
  * @param date date string or object
  * @returns formatted time string
  */
-export function formatTimeShort(date?: string | Date): string {
+export function formatTimeShort({ date }: { date?: string | Date }): string {
 	if (!date) {
 		return '';
 	}
 	return new Date(date).toLocaleTimeString(NUMBER_TO_WORD_LOCALE_CODE.EN, {
-		hour: '2-digit',
-		minute: '2-digit',
-		timeZone: 'UTC',
+		hour: TIME_DIGIT_FORMAT.TWO_DIGIT,
+		minute: TIME_DIGIT_FORMAT.TWO_DIGIT,
+		timeZone: TIMEZONE_UTC,
 	});
 }
 

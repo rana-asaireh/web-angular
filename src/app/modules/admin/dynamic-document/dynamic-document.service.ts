@@ -355,7 +355,7 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${short_candidate_joining_time}',
-								value: formatTimeShort(joining_date),
+								value: formatTimeShort({ date: joining_date }),
 							},
 							...checklistVariables,
 						];
