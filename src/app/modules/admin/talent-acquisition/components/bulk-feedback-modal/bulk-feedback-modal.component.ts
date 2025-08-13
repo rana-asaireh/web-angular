@@ -12,17 +12,13 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage } from '@shared/models/stages.model';
+import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import {
-	BULK_FEEDBACK_SELECTION_CRITERIA,
-	BULK_FEEDBACK_UPLOAD_SHEET_NAME,
-	OFFER_STAGE_NAME,
-} from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
@@ -160,7 +156,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	uploadedCandidatesEmailsList: string[] = [];
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
-	canShowNotifyCcStakeHolder = false;
+	canShowNotifyCcStakeHolder: undefined | false | boolean = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -275,14 +271,14 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 
 	initCcStakeholdersForOfferStage(event: { id: string }): void {
 		const selectedStage = this.stagesList.find(stage => stage._id === event.id);
-		const isOfferStage = selectedStage?.name?.toLowerCase() === OFFER_STAGE_NAME;
+		const isOfferStage = selectedStage?.actions?.some(
+			(action: StageAction) => action.name === STAGE_ACTIONS.OFFER_CYCLE,
+		);
 		this.canShowNotifyCcStakeHolder = isOfferStage && !!selectedStage?.cc_stakeholders;
-
 		if (this.canShowNotifyCcStakeHolder) {
 			this.initCcStakeholdersInput(false);
 		}
 	}
-
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];

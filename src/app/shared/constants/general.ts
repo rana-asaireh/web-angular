@@ -19,7 +19,6 @@ export const DEBOUNCE_TIME = 400;
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
 export const PX_TO_CM = 0.026458;
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
-export const OFFER_STAGE_NAME = 'offer';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
 export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 export const CUSTOM_EMAIL_KEY = 'custom_email';
