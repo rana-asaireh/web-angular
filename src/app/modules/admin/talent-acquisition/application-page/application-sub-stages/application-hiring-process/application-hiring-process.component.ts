@@ -1332,4 +1332,71 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	ngOnDestroy(): void {
 		this.getWeightedFormSubscription.unsubscribe();
 	}
+
+	get canMoveToPreviousStage(): boolean {
+		return !!(
+			this.isCurrentUseAJobPostRecruiter() &&
+			this.previousStage &&
+			this.canShowMoveToPreviousStageButton(this.application.current_stage) &&
+			this.editableMode &&
+			this.canDoActionOnJobApplication &&
+			!this.application.jobseeker.account_deleted
+		);
+	}
+
+	get canMoveToNextStage(): boolean {
+		return !!(
+			this.isCurrentUseAJobPostRecruiter() &&
+			this.nextStage &&
+			this.canShowMoveToNextStageButton(this.application.current_stage) &&
+			this.editableMode &&
+			this.canDoActionOnJobApplication &&
+			!this.application.jobseeker.account_deleted
+		);
+	}
+
+	get canInviteOrRescheduleInterview(): boolean {
+		return !!(this.isInterviewActionVisible && this.editableMode && this.canDoActionOnJobApplication);
+	}
+
+	get canCancelInterview(): boolean {
+		return !!(
+			((this.activeInterview && !this.interviewActionFromEditMode && this.canDoActionOnJobApplication) ||
+				this.hasActiveInterview) &&
+			this.isInterviewActionVisible &&
+			this.canDoActionOnJobApplication &&
+			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
+		);
+	}
+
+	get canInviteToAssessment(): boolean {
+		return !!(this.canViewInviteAssessmentButton() && this.editableMode && this.canDoActionOnJobApplication);
+	}
+
+	get canMoveToUnsuccessful(): boolean {
+		return !!(
+			this.unsuccessfulStage &&
+			this.isCurrentUseAJobPostRecruiter() &&
+			!this.application.current_stage.stage.final_stage &&
+			this.editableMode &&
+			this.canDoActionOnJobApplication
+		);
+	}
+
+	get canAddSurveys(): boolean {
+		return this.editableMode && this.canDoActionOnJobApplication && this.isCanShowAddSurveysButton;
+	}
+
+	get isActionFooterVisible(): boolean {
+		return !!(
+			this.canMoveToPreviousStage ||
+			this.canShareWithApprovers ||
+			this.canMoveToNextStage ||
+			this.canInviteOrRescheduleInterview ||
+			this.canCancelInterview ||
+			this.canInviteToAssessment ||
+			this.canMoveToUnsuccessful ||
+			this.canAddSurveys
+		);
+	}
 }

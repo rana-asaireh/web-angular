@@ -42,6 +42,7 @@ export interface ApproversData extends WithFullName {
 	order: number;
 	approver: Admin;
 	action_by?: Admin;
+	delegatee?: Admin;
 	action_at?: Date;
 }
 

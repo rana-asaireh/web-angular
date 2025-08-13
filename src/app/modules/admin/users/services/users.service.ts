@@ -37,7 +37,7 @@ export class UsersService {
 		private fullNamePipe: FullNamePipe,
 		private translateService: TranslateService,
 	) {
-		this.onBehalfTranslation = this.translateService.instant('others.delegatee');
+		this.onBehalfTranslation = this.translateService.instant('others.on_behalf');
 		this.commaTranslation = this.translateService.instant('others.comma_v4');
 	}
 
@@ -213,11 +213,11 @@ export class UsersService {
 		return this.http.post(apiPaths.admin.users.importUsers, payload);
 	}
 
-	getUserFullNameWithDelegate({ user }: { user: Admin }): string {
+	getUserFullNameWithDelegate({ user, delegatee }: { user?: Admin | any; delegatee?: Admin }): string {
 		const userFullName = user?.full_name;
-		const delegateeUserFullName = user?.delegatee?.full_name;
+		const delegateeUserFullName = delegatee?.full_name || user?.delegatee?.full_name;
 
-		return `${delegateeUserFullName || userFullName}${
+		return `${delegateeUserFullName || userFullName || ''}${
 			delegateeUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${userFullName}` : ``
 		}`;
 	}
