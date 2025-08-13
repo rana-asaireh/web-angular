@@ -21,6 +21,6 @@ export class CandidateHistoryInfoComponent implements OnInit {
 	}
 
 	assignCurrentAction(): void {
-		this.currentAction = this.processLog.stage.actions?.[0]?.name;
+		this.currentAction = this.processLog?.stage?.actions?.[0]?.name;
 	}
 }

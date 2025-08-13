@@ -2,13 +2,11 @@
 	<div class="d-flex flex-column">
 		<p class="font-weight-bold mb-0">{{ checklist.name }}</p>
 		<span *ngIf="checklistValue" class="fs-14">
-			<span *ngIf="checklist.document && checklist.two_way_upload">
-				<span class="d-flex flex-column text-color">
-					<a class="cursor-pointer" (click)="downloadDocument(checklistValue)">
-						{{ checklistValue }}
-					</a>
-				</span>
-				<span class="d-flex flex-column text-color" *ngIf="beforeLastAction">
+			<span *ngIf="isDocument && checklist.two_way_upload">
+				<a class="cursor-pointer" (click)="downloadDocument(checklistValue)">
+					{{ checklistValue }}
+				</a>
+				<span *ngIf="beforeLastAction">
 					<a class="cursor-pointer" (click)="downloadDocument(beforeLastAction.file)">
 						{{ beforeLastAction.file }}
 					</a>
@@ -20,30 +18,16 @@
 					{{ checklistResponse?.hospital }}
 				</span>
 				<a
-					*ngIf="
-						(checklist.document || checklist.input_definition?.type === DYNAMIC_DOCUMENT) &&
-						!checklist.two_way_upload
-					"
+					*ngIf="(isDocument || isDynamicDocument) && !checklist.two_way_upload"
 					class="cursor-pointer"
 					(click)="downloadDocument(checklistValue)"
 				>
 					{{ checklistValue }}
 				</a>
-				<p
-					class="mb-0"
-					*ngIf="
-						!checklist.document &&
-						checklist.input_definition?.type !== DYNAMIC_DOCUMENT &&
-						checklist.input_definition?.type !== VISA_MANAGEMENT
-					"
-				>
+				<p class="mb-0" *ngIf="!isDocument && !inputDefinitionType && !isTypeVisaManagement">
 					{{ checklistValue }}
 				</p>
-				<a
-					*ngIf="checklist.input_definition?.type === VISA_MANAGEMENT"
-					class="cursor-pointer"
-					(click)="openVisaDetailsModal()"
-				>
+				<a *ngIf="isTypeVisaManagement" class="cursor-pointer" (click)="openVisaDetailsModal()">
 					{{ checklistValue }}
 				</a>
 			</span>
@@ -57,12 +41,12 @@
 				{{ status.translationKey | translate }}
 			</p>
 		</ng-container>
-		<p *ngIf="lastAction?.response?.reason" class="text-underlined cursor-pointer mb-0" (click)="openReasonModal()">
+		<p *ngIf="lastActionResponse?.reason" class="text-underlined cursor-pointer mb-0" (click)="openReasonModal()">
 			{{ 'talent_acquisition.reason_v2' | translate }}
 		</p>
-		<span *ngIf="lastAction?.response?.by" class="fs-14 mb-1">
-			{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.response?.by?.name }}
+		<span *ngIf="lastActionResponse?.by" class="fs-14 mb-1">
+			{{ 'talent_acquisition.by' | translate }}: {{ lastActionResponse?.by?.name }}
 		</span>
-		<hyr-date class="font-italic fs-14" [date]="lastAction?.response?.at"></hyr-date>
+		<hyr-date class="font-italic fs-14" [date]="lastActionResponse?.at"></hyr-date>
 	</div>
 </div>

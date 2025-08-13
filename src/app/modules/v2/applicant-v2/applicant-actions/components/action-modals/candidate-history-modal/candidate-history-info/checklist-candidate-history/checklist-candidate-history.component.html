@@ -1,11 +1,11 @@
 <div *ngIf="filteredCategories?.length" class="mt-2 mb-0 bg-gold-100 px-3 pb-3 rounded">
-	<ng-container *ngFor="let category of filteredCategories; let last = last">
-		<div [ngClass]="{ 'border-bottom pb-3': !last }">
+	<ng-container *ngFor="let category of filteredCategories; let lastCategory = last">
+		<div [ngClass]="{ 'border-bottom pb-3': !lastCategory }">
 			<h6 class="py-3">{{ category.name }}</h6>
 
 			<hyr-checklist-item-candidate-history
-				*ngFor="let checklist of category.check_list; let isLast = last"
-				[ngClass]="{ 'border-bottom pb-3': !isLast }"
+				*ngFor="let checklist of category.check_list; let lastCheckList = last"
+				[ngClass]="{ 'border-bottom pb-3': !lastCheckList }"
 				[checklist]="checklist"
 				[processLog]="processLog"
 			></hyr-checklist-item-candidate-history>

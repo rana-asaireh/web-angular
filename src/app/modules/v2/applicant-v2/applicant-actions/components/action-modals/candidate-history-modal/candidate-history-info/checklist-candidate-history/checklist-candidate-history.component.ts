@@ -52,8 +52,8 @@ export class ChecklistCandidateHistoryComponent implements OnInit {
 		return (
 			category?.check_list?.some(checklist => {
 				const checklistResponse = this.checklistMap[checklist._id];
-				const lastActionStatus = checklistResponse?.actions?.[0]?.response?.status;
-				return lastActionStatus && this.HIGHLIGHTED_STATUSES.includes(lastActionStatus);
+				const firstActionStatus = checklistResponse?.actions?.[0]?.response?.status;
+				return firstActionStatus && this.HIGHLIGHTED_STATUSES.includes(firstActionStatus);
 			}) ?? false
 		);
 	}

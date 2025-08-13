@@ -8,19 +8,15 @@ import { ChecklistCandidateHistoryComponent } from './checklist-candidate-histor
 import { ChecklistItemCandidateHistoryComponent } from './checklist-candidate-history/checklist-item-candidate-history/checklist-item-candidate-history.component';
 import { SharedModule } from '@shared/shared.module';
 
+const exportedComponents = [
+	CandidateHistoryInfoComponent,
+	ProfileApprovalCandidateHistoryComponent,
+	ChecklistCandidateHistoryComponent,
+	ChecklistItemCandidateHistoryComponent,
+];
 @NgModule({
-	declarations: [
-		CandidateHistoryInfoComponent,
-		ProfileApprovalCandidateHistoryComponent,
-		ChecklistCandidateHistoryComponent,
-		ChecklistItemCandidateHistoryComponent,
-	],
+	declarations: [...exportedComponents],
 	imports: [CommonModule, SharedModule, NgbModule, NgbCollapseModule, NgbTooltipModule, TranslateModule],
-	exports: [
-		CandidateHistoryInfoComponent,
-		ProfileApprovalCandidateHistoryComponent,
-		ChecklistCandidateHistoryComponent,
-		ChecklistItemCandidateHistoryComponent,
-	],
+	exports: [...exportedComponents],
 })
 export class CandidateHistoryInfoModule {}
