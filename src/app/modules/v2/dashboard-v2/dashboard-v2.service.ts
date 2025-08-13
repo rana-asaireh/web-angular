@@ -32,6 +32,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -48,6 +49,7 @@ export class DashboardV2Service {
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private filesService: FilesService,
+		private usersService: UsersService,
 	) {
 		this.loadWebsiteSettings();
 	}
@@ -579,6 +581,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.rejected_by_v2',
 							key: 'rejected_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -597,6 +600,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.accepted_by',
 							key: 'accepted_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -679,7 +683,10 @@ export class DashboardV2Service {
 					: approvers?.action_at;
 				const approverReason = approvers?.reason;
 				const jobseekerReason = approved_by_jobseeker?.reason;
-				const approverFullName = approvers?.action_by?.full_name;
+				const approverFullName = this.usersService.getUserFullNameWithDelegate({
+					user: approvers.action_by,
+					delegatee: approvers?.delegatee,
+				});
 				const joiningDate = approved_by_jobseeker?.joining_date;
 
 				return {
