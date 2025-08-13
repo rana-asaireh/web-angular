@@ -919,8 +919,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			jobDescriptionFormControl?.setValidators([]);
 		} else {
 			titleFormControl?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
-			jobRequirementsFormControl?.setValidators([this.inputsGeneratorService.richTextRequired()]);
-			jobDescriptionFormControl?.setValidators([this.inputsGeneratorService.richTextRequired()]);
+			jobRequirementsFormControl?.setValidators([this.inputsGeneratorService.richTextRequiredValidator()]);
+			jobDescriptionFormControl?.setValidators([this.inputsGeneratorService.richTextRequiredValidator()]);
 		}
 		titleFormControl?.updateValueAndValidity();
 		jobRequirementsFormControl?.updateValueAndValidity();

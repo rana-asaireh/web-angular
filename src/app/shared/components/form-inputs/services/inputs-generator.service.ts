@@ -97,17 +97,16 @@ export class InputsGeneratorService extends InputBase<string> {
 			: null;
 	}
 
-	richTextRequired(): ValidatorFn {
+	richTextRequiredValidator(): ValidatorFn {
 		return (control: AbstractControl): ValidationErrors | null => {
-			const htmlContent = control.value || '';
-
-			const cleaned = cleanHtmlTags({ htmlContent });
-			return cleaned ? null : { required: true };
+			const rawHtml = control.value || '';
+			const plainText = cleanHtmlTags({ htmlContent: rawHtml });
+			return plainText ? null : { required: true };
 		};
 	}
 
 	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
 		// Only add the validator if input.validation.exists is true
-		return input?.validation?.exists ? [this.richTextRequired()] : [];
+		return input?.validation?.exists ? [this.richTextRequiredValidator()] : [];
 	}
 }
