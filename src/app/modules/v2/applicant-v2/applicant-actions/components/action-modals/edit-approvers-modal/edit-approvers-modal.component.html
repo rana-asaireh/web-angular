@@ -2,7 +2,7 @@
 	<ng-template #itemTemplate>
 		<div *ngIf="isFormInitalized" class="pb-3">
 			<div
-				*ngFor="let category of categoriesWithItems; let i = index; let isLast = last"
+				*ngFor="let category of stage?.categories; let i = index; let isLast = last"
 				class="px-3"
 				[ngClass]="{ 'border-bottom pb-3 mb-3': !isLast }"
 			>
