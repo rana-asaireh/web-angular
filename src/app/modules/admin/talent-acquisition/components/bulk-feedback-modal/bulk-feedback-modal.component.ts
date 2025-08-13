@@ -18,7 +18,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
+import {
+	BULK_FEEDBACK_SELECTION_CRITERIA,
+	BULK_FEEDBACK_UPLOAD_SHEET_NAME,
+	OFFER_STAGE_NAME,
+} from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
@@ -271,7 +275,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 
 	initCcStakeholdersForOfferStage(event: { id: string }): void {
 		const selectedStage = this.stagesList.find(stage => stage._id === event.id);
-		const isOfferStage = selectedStage?.name?.toLowerCase() === 'offer';
+		const isOfferStage = selectedStage?.name?.toLowerCase() === OFFER_STAGE_NAME;
 		this.canShowNotifyCcStakeHolder = isOfferStage && !!selectedStage?.cc_stakeholders;
 
 		if (this.canShowNotifyCcStakeHolder) {
