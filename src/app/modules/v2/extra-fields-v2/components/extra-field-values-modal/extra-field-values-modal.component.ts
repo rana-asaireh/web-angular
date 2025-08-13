@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -15,12 +14,10 @@ export class ExtraFieldValuesModalComponent implements OnInit {
 	@Input() title!: string;
 	modalSchema!: ModalWrapper;
 	language = LANGUAGE.EN;
-	publicActionId = '';
 
-	constructor(private currentUserService: CurrentUserService, private activatedRoute: ActivatedRoute) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.publicActionId = this.activatedRoute.snapshot.queryParams?.action;
 		this.setLanguage();
 		this.initModal();
 	}

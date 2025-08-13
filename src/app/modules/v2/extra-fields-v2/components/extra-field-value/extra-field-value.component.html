@@ -3,16 +3,17 @@
 		{{ extraFieldValue.input | getFieldTranslation: 'label' }}
 	</p>
 	<div class="d-flex justify-content-start w-100 px-4">
-		<a
-			[href]="pathLink"
-			target="_blank"
+		<div
 			*ngIf="
 				extraFieldValue.input.type === INPUT_BUILDER_TYPES.UPLOAD && extraFieldValue.input.value;
 				else otherFields
 			"
+			class="text-primary cursor-pointer text-underlined"
+			target="_blank"
+			(click)="filesService.downloadFile({ fileKey: extraFieldValue.input.value })"
 		>
 			{{ 'others.view' | translate }}
-		</a>
+		</div>
 		<ng-template #otherFields>
 			<span
 				class="fs-14 text-color"
