@@ -1684,11 +1684,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) && hasIncharge) ||
 					(this.form?.value?.document &&
 						this.form?.value?.two_way_upload &&
-						(this.form.value?.level1_incharge?.includes(IN_CHARGE.RECRUITER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.AGENCY) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.CANDIDATE))))
+						this.stagesBuilderService.isInchargeHasValidUsers({
+							incharges: this.form?.value?.level1_incharge,
+						})))
 			) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_custom_email, level: 1 });
 			}
