@@ -21,7 +21,7 @@ import { StakeholdersService } from '@modules/v2/cc-stakeholder/components/cc-st
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage: Stage | null = null;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
-	loading = false;
+	isLoading = false;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
 	modalSchema!: ModalWrapper;
@@ -134,7 +134,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.loading = true;
+			this.isLoading = true;
 			this.modal.close(this.stakeholderService.prepareDataForSubmission({ formValue: this.formGroup.value }));
 		}
 	}

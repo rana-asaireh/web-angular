@@ -34,7 +34,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<EditApprovalsModalResultData>();
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
-	@Input() loading = false;
+	@Input() isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
 	modalSchema!: ModalWrapper;
@@ -137,12 +137,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
-		this.loading = true;
+		this.isLoading = true;
 		this.handleNextStageActions();
 	}
 
 	private handleNextStageActions(): void {
-		this.loading = false;
+		this.isLoading = false;
 		const nextStageActions = this.nextStage?.actions || [];
 
 		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
@@ -171,7 +171,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		});
 
 		modalRef.componentInstance.formSubmitted.subscribe((checkListItemApprovers: EditApprovalsModalResultData) => {
-			modalRef.componentInstance.loading = true;
+			modalRef.componentInstance.isLoading = true;
 			this.closeConfirmationModal({ checkListItemApprovers, modalRef });
 		});
 	}
@@ -195,8 +195,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			check_list_items_approvers: checkListItemApprovers,
 			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
 			...(modalRef && {
-				setModalLoadingFalse: () => {
-					modalRef.componentInstance.loading = false;
+				setModalisLoadingFalse: () => {
+					modalRef.componentInstance.isLoading = false;
 				},
 			}),
 		};
