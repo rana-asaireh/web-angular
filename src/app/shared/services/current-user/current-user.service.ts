@@ -259,8 +259,8 @@ export class CurrentUserService {
 
 	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
 		const allPermissions = roles.reduce((item: string[], role) => {
-			role.permissions.forEach((permission: { _id: string; name: string }) => {
-				item.push(permission.name);
+			role.permissions.forEach(({ name }: { name: string }) => {
+				item.push(name);
 			});
 			return item;
 		}, []);
