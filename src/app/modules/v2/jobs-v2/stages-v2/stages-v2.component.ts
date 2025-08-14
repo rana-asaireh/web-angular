@@ -506,6 +506,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return !!(this.selectedApplicantsIds.length || this.selectedAll);
 	}
 
+	getVacancyFulfillmentInfo(): { currentSuccessfulCount: number; totalVacancies: number } {
+		return this.jobPostListService.getVacancyFulfillmentInfo({
+			jobDetails: this.jobDetails,
+		});
+	}
+
 	willBulkMoveFulfillAllVacancies({
 		selectedStageId,
 		numberOfCandidates,
@@ -518,9 +524,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			return false;
 		}
 
-		const { currentSuccessfulCount, totalVacancies } = this.jobPostListService.getVacancyFulfillmentInfo({
-			jobDetails: this.jobDetails,
-		});
+		const { currentSuccessfulCount, totalVacancies } = this.getVacancyFulfillmentInfo();
 		return currentSuccessfulCount + numberOfCandidates >= totalVacancies;
 	}
 
@@ -557,6 +561,21 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		}
 
 		const numberOfCandidatesToMoveInBulkFeedback = this.getNumberOfSelectedCandidates({ $event });
+		const { currentSuccessfulCount, totalVacancies } = this.getVacancyFulfillmentInfo();
+		const remaningVacancies = Math.abs(currentSuccessfulCount - totalVacancies);
+		const isSuccessfulStage = !!this.findSuccessfulStageById({ selectedStageId: $event.selected_stage });
+		if (
+			isSuccessfulStage &&
+			this.websiteSettings.vacancy_based_success_stage_restriction_enabled &&
+			numberOfCandidatesToMoveInBulkFeedback > remaningVacancies
+		) {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('talent_acquisition.vacancy_limit'),
+				isWarning: true,
+			});
+			return;
+		}
+
 		const showCloseJobModal =
 			this.willBulkMoveFulfillAllVacancies({
 				selectedStageId: $event.selected_stage,

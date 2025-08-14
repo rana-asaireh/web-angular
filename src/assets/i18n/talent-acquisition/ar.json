@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "vacancy_limit":"تم الوصول إلى حد الشواغر.",
         "download_process_logs": "تنزيل سجلات العمليات",
         "approver": "الموافق {{index}}",
         "incharge": "المسؤول {{index}}",
