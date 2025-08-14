@@ -242,10 +242,9 @@ export class CurrentUserService {
 	}
 
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { user, token, refresh_token, ...rest } = userData;
+		const { user, token, refresh_token } = userData;
 		const { roles, ...userWithoutRoles } = user;
 		const cookieValue = {
-			...rest,
 			...userWithoutRoles,
 			accessToken: token,
 			refreshToken: refresh_token,
