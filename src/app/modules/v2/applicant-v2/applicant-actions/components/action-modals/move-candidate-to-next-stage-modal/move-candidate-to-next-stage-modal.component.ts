@@ -137,20 +137,20 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
-		this.isLoading = true;
 		this.handleNextStageActions();
 	}
 
 	private handleNextStageActions(): void {
-		this.isLoading = false;
+		this.isLoading = true;
 		const nextStageActions = this.nextStage?.actions || [];
-
 		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
 			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
 				(data: any) => {
+					this.isLoading = false;
 					this.closeConfirmationModal({ htmlProfile: data });
 				},
 				() => {
+					this.isLoading = false;
 					this.closeConfirmationModal();
 				},
 			);

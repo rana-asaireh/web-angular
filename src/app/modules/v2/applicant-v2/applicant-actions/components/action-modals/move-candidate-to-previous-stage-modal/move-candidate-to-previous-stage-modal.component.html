@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" [isLoading]="isLoading">
+<hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div *ngIf="canMoveCandidate()">
 			<div class="mb-2 break-word">{{ modalBody }}</div>
@@ -16,14 +16,8 @@
 					type="btn-secondary"
 					[label]="canMoveCandidate() ? 'others.no' : 'others.cancel'"
 					(clicked)="closeModalFunction()"
-					[disabled]="isLoading"
 				></hyr-button>
-				<hyr-button
-					*ngIf="canMoveCandidate()"
-					label="others.yes"
-					(clicked)="onSubmit()"
-					[disabled]="isLoading"
-				></hyr-button>
+				<hyr-button *ngIf="canMoveCandidate()" label="others.yes" (clicked)="onSubmit()"></hyr-button>
 			</div>
 		</ng-template>
 	</ng-template>

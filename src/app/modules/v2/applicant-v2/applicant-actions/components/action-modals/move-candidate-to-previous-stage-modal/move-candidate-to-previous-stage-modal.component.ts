@@ -23,7 +23,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	modalHeader = '';
 	modalBody = '';
 	warningMessage = '';
-	isLoading = false;
 	modalSchema: ModalWrapper = {
 		submitLabel: 'others.yes',
 		isCloseButtonShown: false,
@@ -69,7 +68,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.isLoading = true;
 		this.closeModal.emit();
 		this.modal.close(true);
 	}
