@@ -258,13 +258,13 @@ export class CurrentUserService {
 	};
 
 	setUserPermissionsStorage({ roles }: { roles: Role[] }): void {
-		const userPermissions = this.getAllUserPermissionNames({ roles });
+		const userPermissions = this.getAllUserPermissionNames({ roles }) || [];
 		this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
 	}
 
 	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
-		const allPermissions = roles.reduce((item: string[], role) => {
-			role.permissions.forEach(({ name }: { name: string }) => {
+		const allPermissions = roles?.reduce((item: string[], role) => {
+			role?.permissions?.forEach(({ name }: { name: string }) => {
 				item.push(name);
 			});
 			return item;
