@@ -729,13 +729,11 @@ export class DashboardV2Service {
 						},
 					},
 					total_salary:
-						salary_to_be_offered != null
-							? formatNumberForCurrentLanguage({
-									value: +salary_to_be_offered,
-									numberOfDecimalDigits: this.numberOfDecimalDigits,
-									targetLanguage: LANGUAGE.EN,
-							  })
-							: '-',
+						formatNumberForCurrentLanguage({
+							value: salary_to_be_offered,
+							numberOfDecimalDigits: this.numberOfDecimalDigits,
+							targetLanguage: LANGUAGE.EN,
+						}) || '-',
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};
