@@ -182,9 +182,11 @@ import { TextComponent } from '@shared/components/hyr-ui/components/text/text.co
 import { TableComponent } from './components/table/table.component';
 import { UserFullNameComponent } from './components/hyr-ui/components/user-full-name/user-full-name.component';
 import { RegistrationFormNameComponent } from './components/registration-form-name/registration-form-name.component';
+import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 
 const components = [
 	RegistrationFormNameComponent,
+	DecodeHtmlEntitiesPipe,
 	TableComponent,
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
