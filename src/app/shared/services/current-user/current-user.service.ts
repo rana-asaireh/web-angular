@@ -240,7 +240,7 @@ export class CurrentUserService {
 	}
 
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { user, token, ...rest } = userData;
+		const { user, token, refresh_token, ...rest } = userData;
 		const { roles, ...userWithoutRoles } = user;
 		const userPermissions = this.getAllUserPermissionNames({ roles });
 		this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
@@ -248,6 +248,7 @@ export class CurrentUserService {
 			...rest,
 			...userWithoutRoles,
 			accessToken: token,
+			refreshToken: refresh_token,
 		};
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
