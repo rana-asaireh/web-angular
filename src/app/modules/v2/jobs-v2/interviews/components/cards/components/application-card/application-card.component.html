@@ -108,7 +108,9 @@
 						</p>
 						<p *ngIf="applicantData?.jobseeker?.expected_monthly_salary; else empty" class="text-color">
 							{{ applicantData?.jobseeker?.expected_monthly_salary }}
-							<span>{{ applicantData?.jobseeker?.preferred_currency?.abbreviation }}</span>
+							<span>{{
+								applicantData?.jobseeker?.preferred_currency?.abbreviation || '' | decodeHtmlEntities
+							}}</span>
 						</p>
 					</div>
 					<div class="mb-3">
