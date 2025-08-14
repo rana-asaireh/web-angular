@@ -544,7 +544,10 @@ export class JobDetailsV2Component implements OnInit {
 			data => {
 				this.jobDetails = data;
 				this.isLoadingData = false;
-				this.getGeneralProvisionContent({ internalHiringType: this.jobDetails?.extra_details.internal_hiring });
+				const internalHiringType = this.jobDetails?.extra_details?.internal_hiring;
+				if (internalHiringType) {
+					this.getGeneralProvisionContent({ internalHiringType });
+				}
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
