@@ -5,10 +5,7 @@ import { decodeHtmlEntities } from '@shared/utilities/string';
 	name: 'decodeHtmlEntities',
 })
 export class DecodeHtmlEntitiesPipe implements PipeTransform {
-	transform(value: string): string {
-		if (!value) {
-			return '';
-		}
-		return decodeHtmlEntities({ str: value });
+	transform(value?: string): string {
+		return value ? decodeHtmlEntities({ str: value }) : '';
 	}
 }
