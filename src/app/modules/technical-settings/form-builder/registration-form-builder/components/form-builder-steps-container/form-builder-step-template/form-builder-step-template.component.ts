@@ -11,6 +11,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { COMPOSITE } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -210,7 +211,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
-		inputConfigModalReference.componentInstance.inputData = field;
+		inputConfigModalReference.componentInstance.inputData = objectDeepCopy(field);
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;
 		inputConfigModalReference.componentInstance.showFilterConfig = this.inputBuilderService.canAddCustomValues({
