@@ -66,7 +66,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	setInitialFormSections(): void {
-		this.initialFormSections = objectDeepCopy(this.formSections);
+		this.initialFormSections = objectDeepCopy(this.registrationFormStep?.sections || []);
 	}
 
 	section(sectionIndex: number): FormGroup {
