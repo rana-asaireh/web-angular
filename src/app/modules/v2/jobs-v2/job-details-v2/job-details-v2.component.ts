@@ -189,7 +189,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.jobSeekerJobsService.generateMainInfoData(
 					value,
 					this.jobDetails.extra_details,
-					this.jobDetails.preferable,
+					this.jobDetails.preferable || {},
 				);
 			});
 			this.getMainInfoList();
