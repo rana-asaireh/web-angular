@@ -2,7 +2,7 @@
 	[modalSchema]="modalSchema"
 	(submitClicked)="onSubmit()"
 	(closeButtonClicked)="closeModal.emit()"
-	[isLoading]="loading"
+	[isLoading]="isLoading"
 >
 	<ng-template #itemTemplate>
 		<div class="break-word">
@@ -32,7 +32,12 @@
 			</div>
 		</div>
 		<ng-template #buttonsTemplate>
-			<hyr-button type="btn-secondary" label="others.no" (clicked)="closeModalFunction()"></hyr-button>
+			<hyr-button
+				type="btn-secondary"
+				label="others.no"
+				(clicked)="closeModalFunction()"
+				[disabled]="isLoading"
+			></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>
