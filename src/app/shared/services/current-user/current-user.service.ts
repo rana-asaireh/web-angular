@@ -242,9 +242,10 @@ export class CurrentUserService {
 	}
 
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { user, token, refresh_token } = userData;
+		const { user, token, refresh_token, ...rest } = userData;
 		const { roles, ...userWithoutRoles } = user;
 		const cookieValue = {
+			...rest,
 			...userWithoutRoles,
 			accessToken: token,
 			refreshToken: refresh_token,
@@ -257,13 +258,13 @@ export class CurrentUserService {
 	};
 
 	setUserPermissionsStorage({ roles }: { roles: Role[] }): void {
-		const userPermissions = this.getAllUserPermissionNames({ roles });
+		const userPermissions = this.getAllUserPermissionNames({ roles }) || [];
 		this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
 	}
 
 	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
-		const allPermissions = roles.reduce((item: string[], role) => {
-			role.permissions.forEach(({ name }: { name: string }) => {
+		const allPermissions = roles?.reduce((item: string[], role) => {
+			role?.permissions?.forEach(({ name }: { name: string }) => {
 				item.push(name);
 			});
 			return item;
