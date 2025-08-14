@@ -312,6 +312,8 @@ export const FORM_STATUS = {
 	VALID: 'VALID',
 };
 
+export const EMPTY_DASH_LABEL = '-';
+
 export const FIELD_CUSTOMIZATION_TYPES: {
 	'add-job': string;
 	'suggest-job': string;
