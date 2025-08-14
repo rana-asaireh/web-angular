@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { User, UserData } from '@shared/models/user.model';
+import { Role, User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -227,28 +227,51 @@ export class CurrentUserService {
 		if (isWithHandlingUserDataSetId) {
 			this.handleUserDataSetId(userData);
 		}
+		const { roles } = userData.user;
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-
 			this.setUserDataCookie({ userData, noOfDays: 30 });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 			this.setUserDataCookie({ userData });
 		}
+		this.setUserPermissionsStorage({ roles });
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
-		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+		const { user, token, refresh_token, ...rest } = userData;
+		const { roles, ...userWithoutRoles } = user;
+		const cookieValue = {
+			...rest,
+			...userWithoutRoles,
+			accessToken: token,
+			refreshToken: refresh_token,
+		};
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
 
 	clearUserDataCookie = () => {
 		removeCookie({ cookieName: 'CURRENT_USER' });
 	};
+
+	setUserPermissionsStorage({ roles }: { roles: Role[] }): void {
+		const userPermissions = this.getAllUserPermissionNames({ roles });
+		this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
+	}
+
+	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
+		const allPermissions = roles.reduce((item: string[], role) => {
+			role.permissions.forEach(({ name }: { name: string }) => {
+				item.push(name);
+			});
+			return item;
+		}, []);
+
+		return Array.from(new Set<string>(allPermissions));
+	}
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
@@ -380,6 +403,7 @@ export class CurrentUserService {
 
 	removeUserDataFromLocalStorage() {
 		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeLocalStorageItem('permissions');
 		this.localStorageService.removeSessionStorageItem('user');
 		localStorage.removeItem('lastActivityTime');
 	}
