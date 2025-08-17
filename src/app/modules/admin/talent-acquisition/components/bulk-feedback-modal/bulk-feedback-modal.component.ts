@@ -156,7 +156,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	uploadedCandidatesEmailsList: string[] = [];
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
-	canShowNotifyCcStakeHolder: undefined | false | boolean = false;
+	canShowNotifyCcStakeHolder: undefined | boolean = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -240,7 +240,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		};
 	}
 
-	initCcStakeholdersInput(ccStakeholderValue: boolean): void {
+	initCcStakeholdersInput({ ccStakeholderValue }: { ccStakeholderValue: boolean }): void {
 		this.ccStakeholders = {
 			key: CC_STAKEHOLDERS_KEY,
 			value: ccStakeholderValue,
@@ -276,7 +276,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		);
 		this.canShowNotifyCcStakeHolder = isOfferStage && !!selectedStage?.cc_stakeholders;
 		if (this.canShowNotifyCcStakeHolder) {
-			this.initCcStakeholdersInput(false);
+			this.initCcStakeholdersInput({ ccStakeholderValue: false });
 		}
 	}
 	// get destination stages to move to
