@@ -12,7 +12,12 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import {
+	BCC_STAKEHOLDERS_DROPDOWN_KEY,
+	BCC_STAKEHOLDERS_KEY,
+	STAGE_ACTIONS,
+	STAGE_ORDER,
+} from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -146,6 +151,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	uploadedCandidatesEmailsList: string[] = [];
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
+	bccStakeholders: DynamicInput | undefined;
+	canShowNotifyBccStakeholders = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -163,6 +170,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
+		this.canShowBccStakeholders();
 	}
 
 	ngAfterViewInit(): void {
@@ -213,6 +221,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			},
 		});
 	}
+
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
 		this.notifyCandidate = {
 			key: 'notify_candidate',
@@ -371,7 +380,12 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
+		console.log('Bulk feedback form submitted with values:', this.formGroup.value?.[BCC_STAKEHOLDERS_DROPDOWN_KEY]);
+
 		this.formSubmitted.emit({
+			...(!!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY] && {
+				bcc_stakeholders: this.formGroup.value?.[BCC_STAKEHOLDERS_DROPDOWN_KEY],
+			}),
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
 			range: this.sliderRange,
@@ -497,5 +511,20 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.toastService.show(this.translateService.instant('talent_acquisition.wrong_bulk_feedback_template'), {
 			classname: 'bg-danger text-light',
 		});
+	}
+
+	initBccStakeholdersInput(ccStakeholderValue: boolean): void {
+		this.bccStakeholders = {
+			key: BCC_STAKEHOLDERS_KEY,
+			value: ccStakeholderValue,
+			label: 'settings.stages_builder.bcc_stakeholders',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
+	canShowBccStakeholders(): void {
+		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
 	}
 }
