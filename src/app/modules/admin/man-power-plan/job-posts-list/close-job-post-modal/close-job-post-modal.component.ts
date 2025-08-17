@@ -13,6 +13,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class CloseJobPostModalComponent {
 	@Input() hiringManagers!: string[];
 	@Input() confirmationMessage?: string;
+	@Input() moveCandidateAction = false;
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -64,6 +65,6 @@ export class CloseJobPostModalComponent {
 	}
 
 	closeModal() {
-		this.modal.close({});
+		this.moveCandidateAction && this.modal.close({});
 	}
 }

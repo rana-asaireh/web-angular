@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closeJobPost()" (closeButtonClicked)="closeModal()">
 	<ng-template #itemTemplate>
-		<div [class.mb-4]="confirmationMessage" [innerHTML]="confirmationMessage || '' | translate | safeHtml"></div>
+		<div *ngIf="confirmationMessage" class="mb-4" [innerHTML]="confirmationMessage | translate | safeHtml"></div>
 		<hyr-dynamic-input-painter
 			[inputData]="sendToUnsuccessfulToggle"
 			[formGroup]="formGroup"
