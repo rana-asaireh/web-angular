@@ -173,7 +173,7 @@ export class JobPostImportService {
 				}),
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
-				joining_date: new Date(joiningDate).toISOString(),
+				...(joiningDate && { joining_date: new Date(joiningDate).toISOString() }),
 				immediately,
 			},
 			preferable: {
