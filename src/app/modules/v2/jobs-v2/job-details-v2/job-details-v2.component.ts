@@ -120,14 +120,15 @@ export class JobDetailsV2Component implements OnInit {
 			show_applications_by_hiring_manager,
 		} = this.websiteSettingsData || {};
 
+		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteManager() ||
-			this.currentUserService.isSiteEmployer();
+			this.currentUserService.isSiteEmployer() ||
+			this.isRecruiter;
 
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 		this.isOrgStructureUnitsVisible = show_org_structure_unit;
 		this.canShowJobStatus =
