@@ -3,11 +3,19 @@
 		<p class="font-weight-bold mb-0">{{ checklist.name }}</p>
 		<span *ngIf="checklistValue" class="fs-14">
 			<span *ngIf="isDocument && checklist.two_way_upload">
-				<a class="cursor-pointer" (click)="downloadDocument(checklistValue)">
+				<a
+					class="cursor-pointer"
+					(click)="downloadDocument({ fileKey: checklistValue })"
+					*ngIf="checklistValue"
+				>
 					{{ checklistValue }}
 				</a>
 				<span *ngIf="beforeLastAction">
-					<a class="cursor-pointer" (click)="downloadDocument(beforeLastAction.file)">
+					<a
+						class="cursor-pointer"
+						(click)="downloadDocument({ fileKey: beforeLastAction.file })"
+						*ngIf="beforeLastAction.file"
+					>
 						{{ beforeLastAction.file }}
 					</a>
 				</span>
@@ -18,9 +26,9 @@
 					{{ checklistResponse?.hospital }}
 				</span>
 				<a
-					*ngIf="(isDocument || isDynamicDocument) && !checklist.two_way_upload"
+					*ngIf="(isDocument || isDynamicDocument) && !checklist.two_way_upload && checklistValue"
 					class="cursor-pointer"
-					(click)="downloadDocument(checklistValue)"
+					(click)="downloadDocument({ fileKey: checklistValue })"
 				>
 					{{ checklistValue }}
 				</a>

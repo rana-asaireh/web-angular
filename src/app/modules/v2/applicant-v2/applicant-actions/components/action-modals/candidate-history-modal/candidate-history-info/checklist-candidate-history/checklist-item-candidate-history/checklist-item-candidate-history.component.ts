@@ -23,6 +23,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 import { ChecklistItemCandidateHistory } from '@shared/constants/checklist-item-candidate-history';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-checklist-item-candidate-history',
@@ -52,6 +53,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 		private modalService: NgbModal,
 		private visaManagementService: VisaManagementService,
 		private filesService: FilesService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -110,7 +112,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 			this.checklistValue = this.checklist.input_definition.options
 				?.filter(option => inputDefinitionAnswers?.includes(option._id))
 				?.map(option => option.option)
-				.join(', ');
+				.join(this.translateService.instant('others.comma_v4'));
 		} else if (this.inputDefinitionType === INPUT_BUILDER_TYPES.DATE) {
 			this.checklistValue =
 				this.datePipe.transform(fromNgbDateToDate((inputDefinitionAnswers[0] as any) as NgbDate)) || '';
@@ -118,7 +120,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 			const dropdownId = inputDefinitionAnswers[0];
 			if (dropdownId) {
 				if (this.checklist?.input_definition?.dropdown_values_key === DROPDOWN_VALUES.CITIES) {
-					const countryCityId = dropdownId.split(',');
+					const countryCityId = dropdownId.split(this.translateService.instant('others.comma_v4'));
 					if (countryCityId.length === 2) {
 						combineLatest([
 							this.listService.getItem(
@@ -132,7 +134,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 								DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 							),
 						]).subscribe((data: DropdownListItem[]) => {
-							this.checklistValue = data[0]?.job_seeker + ' - ' + data[1]?.job_seeker;
+							this.checklistValue = `${data[0]?.job_seeker} - ${data[1]?.job_seeker}`;
 						});
 					}
 				} else {
@@ -147,7 +149,9 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 						.subscribe((data: DropdownListItem) => {
 							this.checklistValue = data.job_seeker || data.job_post;
 							if (lastAction.input_definition.comment) {
-								this.checklistValue += ' , ' + lastAction.input_definition.comment;
+								this.checklistValue +=
+									this.translateService.instant('others.comma_v4') +
+									lastAction.input_definition.comment;
 							}
 						});
 				}
@@ -161,7 +165,9 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 				});
 			}
 		} else {
-			this.checklistValue = lastAction.input_definition.answer.join(', ');
+			this.checklistValue = lastAction.input_definition.answer.join(
+				this.translateService.instant('others.comma_v4'),
+			);
 		}
 	}
 	processChecklistActions(): void {
@@ -173,7 +179,8 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 				this.loadInputDefinitionAnswers({ lastAction });
 			}
 			if (lastAction.input_definition.comment) {
-				this.checklistValue += ' , ' + lastAction.input_definition.comment;
+				this.checklistValue +=
+					this.translateService.instant('others.comma_v4') + lastAction.input_definition.comment;
 			}
 			this.lastAction = lastAction;
 			if (this.checklistResponse.actions.length >= 2) {
@@ -183,10 +190,8 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 		}
 	}
 
-	downloadDocument(fileKey?: string): void {
-		if (fileKey) {
-			this.filesService.downloadFile({ fileKey });
-		}
+	downloadDocument({ fileKey }: { fileKey: string }): void {
+		this.filesService.downloadFile({ fileKey });
 	}
 
 	openVisaDetailsModal(): void {
