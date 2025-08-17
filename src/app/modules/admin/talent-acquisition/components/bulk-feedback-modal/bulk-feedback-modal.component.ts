@@ -380,8 +380,6 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		console.log('Bulk feedback form submitted with values:', this.formGroup.value?.[BCC_STAKEHOLDERS_DROPDOWN_KEY]);
-
 		this.formSubmitted.emit({
 			...(!!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY] && {
 				bcc_stakeholders: this.formGroup.value?.[BCC_STAKEHOLDERS_DROPDOWN_KEY],
