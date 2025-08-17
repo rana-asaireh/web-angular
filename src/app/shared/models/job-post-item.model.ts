@@ -200,5 +200,6 @@ export interface BulkFeedbackEvent {
 	bulk_back_to_stage: boolean;
 	file_upload_selected_applicants_ids?: string[];
 	check_list_items_approvers?: EditApprovalsModalResultData;
+	bcc_stakeholders?: string[];
 	modal_ref?: NgbModalRef;
 }
