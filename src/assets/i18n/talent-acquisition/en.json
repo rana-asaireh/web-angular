@@ -1,6 +1,5 @@
 {
     "talent_acquisition": {
-        "vacancy_limit":"Vacancy limit reached",
         "download_process_logs": "Download Process Logs",
         "approver":"Approver {{index}}",
         "incharge":"Incharge {{index}}",
