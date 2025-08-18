@@ -105,7 +105,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.export_selected_jobs',
 			labelAll: 'man_power_plan.export_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
-			isVisible: true,
 			confirmationLabel: 'man_power_plan.export_job_post_confirmation',
 		});
 	}
@@ -120,9 +119,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		return receivedActionKeys;
 	}
 
-	reupdateJobActions(): void {
+	reupdateJobActions({ allVisible }: { allVisible?: boolean }): void {
+		if (allVisible) {
+			this.actions.forEach(action => (action.isVisible = true));
+			return;
+		}
+
 		const receivedActionKeys = this.getReceivedActionKeys();
-		//
 		this.actions.forEach(action => {
 			if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB) {
 				action.isVisible = true;
@@ -137,7 +140,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.getNumberOfSelectedPendingJobs();
 			if (!this.isAllPagesSelected) {
 				this.getSelectedJobsList();
-				this.reupdateJobActions();
+				this.reupdateJobActions({});
+			} else {
+				this.reupdateJobActions({ allVisible: true });
 			}
 			this.checkHasSelectedPendingJobs();
 			if (this.numberOfSelectedPendingJobs === 0) {
