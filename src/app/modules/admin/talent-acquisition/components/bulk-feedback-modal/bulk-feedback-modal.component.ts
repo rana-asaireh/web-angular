@@ -229,6 +229,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		return !!(
 			!!this.nextStage?.actions?.length &&
 			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
+				this.nextStage?.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE ||
 				this.nextStage?.name === STAGE_ACTIONS.JUNK)
 		);
 	}
