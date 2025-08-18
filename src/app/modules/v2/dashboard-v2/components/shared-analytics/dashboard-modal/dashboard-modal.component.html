@@ -49,14 +49,14 @@
 					[formGroup]="formGroup"
 					[inputData]="sortTypeInput"
 					(checkboxUpdated)="sortTypeChanged()"
+					class="pr-2"
 				></hyr-dynamic-input-painter>
-				<div class="col-12 col-xl-auto px-2">
+				<div class="col-lg-12 col-xl-auto">
 					<hyr-dashboard-export
 						[path]="path"
 						[params]="params"
 						[dashboardFilterQueryString]="dashboardFilterQueryString"
 						[toastMessage]="toastMessage"
-						[isBlock]="true"
 					></hyr-dashboard-export>
 				</div>
 			</div>
