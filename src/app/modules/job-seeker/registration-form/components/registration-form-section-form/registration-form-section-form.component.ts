@@ -316,7 +316,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	applyDependencies(formSections: RegistrationFormSection[], isOnFirstLoad: boolean): void {
-		formSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
+		formSections.forEach((section: RegistrationFormSection) => {
 			const currentSectionIndexInStep =
 				this.registrationFormStep?.sections?.findIndex(
 					(stepSection: RegistrationFormSection) => stepSection._id === section._id,
@@ -368,7 +368,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												: undefined,
 										inputType: compositeField.type,
 										value: this.subFieldGroup(
-											sectionIndex,
+											currentSectionIndexInStep,
 											fieldIndex,
 											mainCompositeFieldIndex,
 											field.key,
