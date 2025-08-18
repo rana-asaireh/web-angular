@@ -36,14 +36,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
 	@Input() adminsList: AdminsList | null = null;
+	@Input() availableLanguages: Language[] = [];
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@Output() levelChanged = new EventEmitter<any>();
 	@ViewChild('f') formReference: NgForm | null = null;
+	enableMultiLevelApprovals = false;
 	enableAssignRecruiter = false;
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
-	@Input() availableLanguages: Language[] = [];
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
@@ -59,6 +60,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			isSearchable: true,
 		},
 	});
+
+	multiApproval: DynamicInput = {
+		key: 'multiApproval',
+		label: 'man_power_plan.multi-approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
@@ -121,14 +132,28 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.loadWebsiteSettings();
+		this.initializeForm();
+	}
+
+	initializeForm(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.level,
 			this.parent,
 			this.hiringManagers,
-			this.approvers,
 			this.canAssignRecruiter,
 		]);
+		this.form.addControl('approvers', new FormGroup({}));
+		if (this.isApproverCycleForOfferRequisitionEnabled) {
+			this.form.addControl('offer_requisition_approvers', new FormGroup({}));
+		}
+		if (this.isJobVacancyApproverCycleEnabled) {
+			this.form.addControl('job_vacancy_approvers', new FormGroup({}));
+		}
+		this.addTranslationsControl();
+	}
 
+	addTranslationsControl(): void {
 		this.form.addControl(
 			'translations',
 			this.fb.array(
@@ -146,7 +171,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				}),
 			),
 		);
-		this.loadWebsiteSettings();
 	}
 
 	loadWebsiteSettings(): void {
@@ -154,10 +178,12 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			approver_cycle_for_offer_requisition,
 			can_assign_recruiter,
 			job_vacancy_approver_cycle_enabled,
+			enable_multi_level_approvals,
 		} = this.websiteSettingsService.getWebsiteSettings();
 		this.isApproverCycleForOfferRequisitionEnabled = approver_cycle_for_offer_requisition;
 		this.enableAssignRecruiter = can_assign_recruiter;
 		this.isJobVacancyApproverCycleEnabled = job_vacancy_approver_cycle_enabled;
+		this.enableMultiLevelApprovals = enable_multi_level_approvals;
 	}
 
 	nameGroup(index: number): FormGroup {

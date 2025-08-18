@@ -1709,6 +1709,17 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	enableMultiLevelApprovals: DynamicInput = {
+		key: 'enable_multi_level_approvals',
+		label: 'technical_settings.enable_multi_level_approvals',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	preventAddingJobWithoutRecruiter: DynamicInput = {
 		key: 'prevent_adding_job_without_recruiter',
 		label: 'technical_settings.prevent_adding_job_without_recruiter',
@@ -1916,6 +1927,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2197,6 +2209,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
+			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2553,6 +2566,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
 			} = this.formGroup.value;
 
 			const {
@@ -2818,6 +2832,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
