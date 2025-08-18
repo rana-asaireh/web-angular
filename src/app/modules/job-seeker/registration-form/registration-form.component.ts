@@ -208,13 +208,14 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 
 	prepareFormSections(): void {
 		const allSections = this.combinePreviousAndCurrentStepSections();
+		allSections.push(...(this.registrationFormStep?.sections || []));
 		this.assignValuesToFields({ sections: allSections });
 		this.formSections = allSections;
 	}
 
 	combinePreviousAndCurrentStepSections(): RegistrationFormSection[] {
 		return this.profileData.registration_form?.steps
-			.slice(0, this.activeStepNumber + 1)
+			.slice(0, this.profileData.complete_step)
 			.reduce<RegistrationFormSection[]>((steps, step) => {
 				return steps.concat(step.sections);
 			}, []);
