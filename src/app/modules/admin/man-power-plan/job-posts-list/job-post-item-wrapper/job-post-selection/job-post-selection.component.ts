@@ -297,8 +297,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	checkboxUpdated(event: any): void {
-		this.isAllPagesSelected = false;
 		const checked = event.control.value;
+		this.isAllPagesSelected = false;
 		this.selectFirstPage.value = checked;
 		this.form.controls.selectFirstPage.setValue(checked);
 		this.getNumberOfSelectedPendingJobs();
