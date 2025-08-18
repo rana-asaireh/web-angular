@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Admin } from '@shared/models/admin.model';
 import { Stage } from '@shared/models/stages.model';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobCloseOptions, JobPost } from '@shared/models/job-post-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
@@ -506,6 +506,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return !!(this.selectedApplicantsIds.length || this.selectedAll);
 	}
 
+	getVacancyFulfillmentInfo(): { currentSuccessfulCount: number; totalVacancies: number } {
+		return this.jobPostListService.getVacancyFulfillmentInfo({
+			jobDetails: this.jobDetails,
+		});
+	}
+
 	willBulkMoveFulfillAllVacancies({
 		selectedStageId,
 		numberOfCandidates,
@@ -518,10 +524,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			return false;
 		}
 
-		const { currentSuccessfulCount, totalVacancies } = this.jobPostListService.getVacancyFulfillmentInfo({
-			jobDetails: this.jobDetails,
-		});
-		return currentSuccessfulCount + numberOfCandidates === totalVacancies;
+		const { currentSuccessfulCount, totalVacancies } = this.getVacancyFulfillmentInfo();
+		return currentSuccessfulCount + numberOfCandidates >= totalVacancies;
 	}
 
 	findSuccessfulStageById({ selectedStageId }: { selectedStageId: string }): Stage | undefined {
@@ -558,31 +562,35 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 		const numberOfCandidatesToMoveInBulkFeedback = this.getNumberOfSelectedCandidates({ $event });
 
-		if (
+		const showCloseJobModal =
 			this.willBulkMoveFulfillAllVacancies({
 				selectedStageId: $event.selected_stage,
 				numberOfCandidates: numberOfCandidatesToMoveInBulkFeedback,
-			})
-		) {
+			}) &&
+			!this.jobDetails?.closed_by &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE);
+		if (showCloseJobModal) {
 			this.jobsV2Service
 				.openCloseJobPostModal({
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
-					body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
+					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
+					moveCandidateAction: true,
 				})
-				.subscribe(() => {
+				.subscribe((closeJobFormValues: JobCloseOptions) => {
 					this.executeBulkFeedback({
 						$event,
 						params,
+						closeJobOnNoMoreVacancies: 'move_to_unsuccessful_stage' in closeJobFormValues,
+						closeJobFormValues,
 						setModalRefLoading,
-						closeJobOnNoMoreVacancies: true,
 					});
 				});
 		} else {
 			this.executeBulkFeedback({
 				$event,
 				params,
-				setModalRefLoading,
 				closeJobOnNoMoreVacancies: false,
+				setModalRefLoading,
 			});
 		}
 	}
@@ -598,13 +606,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	executeBulkFeedback({
 		$event,
 		params,
-		setModalRefLoading,
 		closeJobOnNoMoreVacancies,
+		closeJobFormValues,
+		setModalRefLoading,
 	}: {
 		$event: BulkFeedbackEvent;
+		closeJobFormValues?: JobCloseOptions;
 		params: { [key: string]: number };
-		setModalRefLoading: (options: { isLoading: boolean }) => void;
 		closeJobOnNoMoreVacancies: boolean;
+		setModalRefLoading: (options: { isLoading: boolean }) => void;
 	}): void {
 		const bulkFeedbackData = {
 			new_application_stage: $event.selected_stage,
@@ -626,6 +636,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			check_list_items_approvers: $event.check_list_items_approvers,
 			close_job_on_no_more_vacancies: closeJobOnNoMoreVacancies,
 			bcc_stakeholders: $event?.bcc_stakeholders,
+			...(closeJobFormValues && { ...closeJobFormValues }),
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService

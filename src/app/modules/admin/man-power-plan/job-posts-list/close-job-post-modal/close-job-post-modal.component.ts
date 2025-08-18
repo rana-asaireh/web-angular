@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -13,6 +13,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class CloseJobPostModalComponent {
 	@Input() hiringManagers!: string[];
 	@Input() confirmationMessage?: string;
+	@Input() moveCandidateAction = false;
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -22,11 +23,12 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
+			removeControllerOnDestroy: true,
 		},
 	};
-	preventMoveToUnsuccessfulStageCheckbox: DynamicInput = {
-		key: 'move_to_unsuccessful_stage',
-		label: 'man_power_plan.move_to_unsuccessful_stage',
+	sendToUnsuccessfulToggle: DynamicInput = {
+		key: 'send_to_unsuccessful',
+		label: 'man_power_plan.send_to_unsuccessful',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -54,19 +56,15 @@ export class CloseJobPostModalComponent {
 	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost(): void {
-		const { send_email, move_to_unsuccessful_stage, notify_hiring_managers } = this.formGroup.value;
+		const { send_email, send_to_unsuccessful, notify_hiring_managers } = this.formGroup.value;
 		this.modal.close({
 			send_email: !!send_email,
-			move_to_unsuccessful_stage: !move_to_unsuccessful_stage,
+			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
 		});
 	}
 
-	updateCheckboxValue(event: { event: { control: FormControl }; input: DynamicInput }): void {
-		if (event?.event?.control?.value) {
-			this.formGroup.controls?.[
-				event.input.key === this.sendEmail.key ? 'move_to_unsuccessful_stage' : 'send_email'
-			].patchValue(false);
-		}
+	closeModal() {
+		this.moveCandidateAction && this.modal.close({});
 	}
 }

@@ -22,7 +22,6 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
 import { JobCloseOptions } from '@shared/models/job-post-item.model';
-import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -61,7 +60,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private jobPostListService: JobPostListService,
 		private jobsV2Service: JobsV2Service,
-		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -153,7 +151,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.jobsV2Service
 			.openCloseJobPostModal({
 				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
-				body: this.translateService.instant('talent_acquisition.close_job_confirmation_message'),
+				confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
+				moveCandidateAction: true,
 			})
 			.subscribe(
 				(formValue: JobCloseOptions) => this.onCloseJobModalResultUpdated({ formValue }),
@@ -172,7 +171,13 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			jobDetails: jobDetailsForVacancy,
 			nextStage: this.nextStage,
 		});
-		willFulfillAllVacancies ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
+
+		const showCloseJobModal =
+			!jobDetailsForVacancy?.closed_by &&
+			willFulfillAllVacancies &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE);
+
+		showCloseJobModal ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}
 	private getCategoriesWithChecklist(): ActionCategory[] {
 		return this.nextStage?.categories?.filter(category => category.check_list?.length) || [];
@@ -234,6 +239,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			bcc_stakeholders = false,
 		} = this.formGroup.value;
 		const result = {
+			closeJobFormValues: this.closeJobFormValues,
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,
 			cc_stakeholders,
@@ -251,29 +257,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		};
 		this.formSubmitted.emit(result);
 		this.candidateMovedToNextStage.emit(result);
-
-		if (this.shouldCloseJob && this.closeJobFormValues) {
-			this.jobPostListService
-				.closeJobPost({
-					job_post_id: this.jobDetails._id,
-					close_job_params: this.closeJobFormValues,
-					move_to_unsuccessful: false,
-				})
-				.subscribe({
-					next: () => {
-						this.toastService.showToastMessage({
-							message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
-						});
-					},
-					error: () => {
-						this.toastService.showToastMessage({
-							message: this.translateService.instant('talent_acquisition.error_closing_job_post'),
-							isWarning: true,
-						});
-					},
-				});
-		}
-
 		this.closeModal.emit();
 	}
 

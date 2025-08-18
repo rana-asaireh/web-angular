@@ -23,7 +23,7 @@ import { Rating, RatingPayload } from '@shared/models/ratings.model';
 import { CandidateSearchService } from '../../../../../admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobCloseOptions, JobPost } from '@shared/models/job-post-item.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
@@ -46,6 +46,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
 import { FilesService } from '@shared/services/files.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -72,6 +73,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		private route: ActivatedRoute,
 		private currentUserService: CurrentUserService,
 		private filesService: FilesService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	@Input() actions: string[] = [];
@@ -927,14 +929,38 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		notifyCandidate: boolean;
 		htmlProfile: string;
 		move_shared_applicant?: boolean;
+		closeJobFormValues?: JobCloseOptions;
 	}): void {
 		result.move_shared_applicant = this.isMoveSharedApplicant;
 		this.talentAcquisitionService.moveToStage(result).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+			if (result?.closeJobFormValues && 'move_to_unsuccessful_stage' in result.closeJobFormValues) {
+				this.handleCloseJobRequest({ closeJobFormValues: result.closeJobFormValues });
+			} else {
+				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+			}
 		});
+	}
+
+	handleCloseJobRequest({ closeJobFormValues }: { closeJobFormValues: JobCloseOptions }) {
+		const { move_to_unsuccessful_stage, ...closeParams } = closeJobFormValues;
+
+		this.jobPostListService
+			.closeJobPost({
+				job_post_id: this.jobDetails?._id,
+				close_job_params: closeParams,
+				move_to_unsuccessful: move_to_unsuccessful_stage,
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
+					});
+					this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
+				},
+			});
 	}
 
 	generateIsAllowedCheck() {
