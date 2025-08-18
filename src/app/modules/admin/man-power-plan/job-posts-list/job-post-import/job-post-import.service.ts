@@ -47,7 +47,6 @@ export class JobPostImportService {
 		const salaryScale = values
 			.splice(benefitColIndex, salaryScaleColCount > 0 ? salaryScaleColCount : 0)
 			.filter(item => item);
-		console.log(salaryScale);
 		const [
 			title,
 			jobCode,
