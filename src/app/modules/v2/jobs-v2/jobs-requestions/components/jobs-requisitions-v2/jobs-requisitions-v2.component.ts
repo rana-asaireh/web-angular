@@ -419,10 +419,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	pendingJobCheckboxUpdated({ isChecked, jobPost }: { isChecked: boolean; jobPost: JobPost }): void {
-		const receivedJobActions = this.jobPostListService.getReceivedJobActions(jobPost);
-		if (!receivedJobActions.length) {
-			return;
-		}
 		jobPost.jobSelected = isChecked;
 		const id = jobPost._id;
 		this.form.get(id)?.setValue(isChecked);

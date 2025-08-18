@@ -80,6 +80,7 @@ export interface JobAction {
 	labelAll: string;
 	roles: string[];
 	confirmationLabel: string;
+	isVisible?: boolean;
 }
 export interface JobPost {
 	views: number;
