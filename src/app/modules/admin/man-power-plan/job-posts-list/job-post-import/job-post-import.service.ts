@@ -46,7 +46,8 @@ export class JobPostImportService {
 		headers.splice(benefitColIndex + 1, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
 		const salaryScale = values
 			.splice(benefitColIndex, salaryScaleColCount > 0 ? salaryScaleColCount : 0)
-			.filter(item => item && item !== '');
+			.filter(item => item);
+		console.log(salaryScale);
 		const [
 			title,
 			jobCode,
@@ -188,13 +189,13 @@ export class JobPostImportService {
 					skills: preferableSkills
 						.split(',')
 						.map((skill: string) => skill.trim())
-						.filter(Boolean),
+						.filter(item => item),
 				}),
 				...(preferableLanguages && {
 					languages: preferableLanguages
 						.split(',')
 						.map((language: string) => language.trim())
-						.filter(Boolean),
+						.filter(item => item),
 				}),
 				...(preferableVisaStatus && { visa_status: preferableVisaStatus }),
 				...(preferableGender && { gender: preferableGender?.trim() }),
