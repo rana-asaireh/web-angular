@@ -622,6 +622,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
+			cc_stakeholders: $event.cc_stakeholders,
 			check_list_items_approvers: $event.check_list_items_approvers,
 			close_job_on_no_more_vacancies: closeJobOnNoMoreVacancies,
 			bcc_stakeholders: $event?.bcc_stakeholders,
