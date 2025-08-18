@@ -38,8 +38,6 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
-import { JOB_DETAILS_ROUTE } from '@shared/constants/web-routes';
-import { removeHtmlTags } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-details-v2',
@@ -320,53 +318,36 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	updateMeta(data: JobPostGETModel): void {
-		const { extra_details, basic_details, _id: id } = data || {};
-		const { default_social_sharing_image, site_keywords, main_site_title, company_name } =
-			this.websiteSettingsData || {};
-
-		const description = removeHtmlTags({ data: extra_details?.job_description });
-		const title = basic_details?.title;
-		const url = `${window.location.origin}${JOB_DETAILS_ROUTE.replace(':id', id)}`;
-		const imageUrl = default_social_sharing_image
-			? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(default_social_sharing_image))
-			: '';
-		const keywords = site_keywords?.toString();
-		const siteName = main_site_title || company_name;
-
 		this.metaService.updateMeta([
 			{
 				name: META_TAGS_NAMES.DESCRIPTION,
-				content: description,
+				content: data?.extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
-			// Open Graph Tags
-			{ property: 'og:' + META_TAGS_NAMES.TITLE, content: title },
+			{ property: 'og:' + META_TAGS_NAMES.TITLE, content: data?.basic_details?.title },
 			{
 				property: 'og:' + META_TAGS_NAMES.DESCRIPTION,
-				content: description,
+				content: data?.extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
 				property: 'og:' + META_TAGS_NAMES.URL,
-				content: url,
+				content: `${window.location.origin}/jobs/details/${data?._id}`,
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
-				content: keywords,
+				content: this.websiteSettingsData?.site_keywords?.toString(),
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.IMAGE,
-				content: imageUrl,
+				content: this.websiteSettingsData?.default_social_sharing_image
+					? apiPaths.files.getFile.replace(
+							'{file_key}',
+							this.websiteSettingsData?.default_social_sharing_image,
+					  )
+					: '',
 			},
-			{ property: 'og:site_name', content: siteName },
-
-			// Twitter Card Tags
-			{ name: 'twitter:card', content: 'summary_large_image' },
-			{ name: 'twitter:title', content: title },
-			{ name: 'twitter:description', content: description },
-			{ name: 'twitter:image', content: imageUrl },
-			{ name: 'twitter:url', content: url },
 		]);
-		this.titleService.setTitle(title);
+		this.titleService.setTitle(data?.basic_details?.title);
 	}
 
 	getMainInfoList(): void {
