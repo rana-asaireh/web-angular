@@ -345,6 +345,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		this.reinitializeDocuments(changes);
 		this.isOfferWithRoutingDoc();
 		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
 			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
@@ -355,6 +356,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	reinitializeDocuments(changes: SimpleChanges): void {
+		const { currentValue, previousValue } = changes.application;
+		const currentStageId = currentValue?.current_stage?.stage?._id;
+		const previousStageId = previousValue?.current_stage?.stage?._id;
+		if (currentStageId !== previousStageId) {
+			this.formGroup.reset();
+			this.getOfferLetters();
+			if (this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
+		}
+	}
 	get offerLetters(): FormArray {
 		return this.formGroup.get('offerLetters') as FormArray;
 	}
