@@ -263,10 +263,10 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	}
 
 	hideNotifyCandidate(): boolean {
-		return !!(
-			!!this.nextStage?.actions?.length &&
-			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
-				this.nextStage?.name === STAGE_ACTIONS.JUNK)
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		const unAllowedActionNames = [STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE];
+		return (
+			unAllowedActionNames?.some(action => action === actionName) || this.nextStage?.name === STAGE_ACTIONS.JUNK
 		);
 	}
 
