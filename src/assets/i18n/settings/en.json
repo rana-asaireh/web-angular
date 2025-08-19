@@ -1470,6 +1470,7 @@
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
         "multi_employers_emails":"Multi Employers Emails",
+        "candidate_dashboard_emails": "Candidate Dashboard Emails",
         "enable_automated_email": "Enable Automated Email",
         "email_timing": "Email Timing",
         "date_time": "Date Time",
