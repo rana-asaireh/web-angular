@@ -378,11 +378,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		modalRef?: NgbModalRef;
 	} = {}): void {
 		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
-		let bccStakeholdersData = null;
-		if (bccStakeholdersEnabled) {
-			bccStakeholdersData = this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
-		}
-
+		const bccStakeholdersData = bccStakeholdersEnabled
+			? this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)
+			: null;
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
