@@ -32,9 +32,6 @@ export const suggestionDateRequestListSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				schemaConfig: {
-					checkMissingFilterOptions: true,
-				},
 			},
 			{
 				config: { hideTopLabel: true },
