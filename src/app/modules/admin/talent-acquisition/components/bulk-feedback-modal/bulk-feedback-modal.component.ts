@@ -235,6 +235,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		return !!(
 			!!this.nextStage?.actions?.length &&
 			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
+				this.nextStage?.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE ||
 				this.nextStage?.name === STAGE_ACTIONS.JUNK)
 		);
 	}
@@ -378,9 +379,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		modalRef?: NgbModalRef;
 	} = {}): void {
 		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
-		const bccStakeholdersData = bccStakeholdersEnabled
-			? this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)
-			: null;
+		const bccStakeholdersData =
+			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
@@ -390,8 +390,10 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
 			bcc_stakeholders: bccStakeholdersEnabled,
-			bcc_stakeholders_emails: bccStakeholdersData?.bcc_stakeholders_emails || [],
-			bcc_stakeholders_roles: bccStakeholdersData?.bcc_stakeholders_roles || [],
+			...(bccStakeholdersEnabled && {
+				bcc_stakeholders_emails: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_emails : [],
+				bcc_stakeholders_roles: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_roles : [],
+			}),
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
