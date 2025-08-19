@@ -82,10 +82,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		fieldKey: string,
 		subFieldKey: string,
 	): FormGroup {
-		const sectionFieldsGroup: FormGroup = this.sectionField(sectionIndex, fieldIndex).controls[
+		const sectionFieldsGroup: FormGroup = this.sectionField(sectionIndex, fieldIndex)?.controls[
 			fieldKey
 		] as FormGroup;
-		const fieldsGroup: FormGroup = sectionFieldsGroup.controls[mainCompositeFieldIndex] as FormGroup;
+		const fieldsGroup: FormGroup = sectionFieldsGroup?.controls[mainCompositeFieldIndex] as FormGroup;
 		return fieldsGroup?.controls[subFieldKey] as FormGroup;
 	}
 
@@ -144,8 +144,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				const jobSeekerCountryOfResidenceId = jobseeker_country_of_residence?._id;
 				field.value = field.answer = jobSeekerCountryOfResidenceId;
 			} else {
-				const generateCastFieldValue = this.generateCastFieldValue(this.profileData[field.key], field);
-				field.value = field.answer = generateCastFieldValue;
+				const dynamicInputValue = this.inputsGenerator.getDynamicInputValue(this.profileData[field.key], field);
+				field.value = field.answer = dynamicInputValue;
 			}
 
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
@@ -172,11 +172,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 			if (field.children?.length) {
 				field.children.forEach((compositeField: DynamicInput) => {
-					compositeField.value = this.generateCastFieldValue(
+					compositeField.value = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
-					compositeField.answer = this.generateCastFieldValue(
+					compositeField.answer = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
@@ -316,13 +316,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	applyDependencies(formSections: RegistrationFormSection[], isOnFirstLoad: boolean): void {
-		formSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
+		formSections.forEach((section: RegistrationFormSection) => {
+			const currentSectionIndexInStep =
+				this.registrationFormStep?.sections?.findIndex(
+					(stepSection: RegistrationFormSection) => stepSection._id === section._id,
+				) ?? -1;
 			section.fields.forEach((field: DynamicInput, fieldIndex: number) => {
 				// add empty default composite item if no item already added in composite
-				if (field.type === COMPOSITE) {
-					if (!this.subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.value?.length) {
-						this.addMoreFields(sectionIndex, fieldIndex, field.key);
-					}
+				if (
+					currentSectionIndexInStep !== -1 &&
+					field.type === COMPOSITE &&
+					!this.subFieldArrayOfGroup(currentSectionIndexInStep, fieldIndex, field.key)?.value?.length
+				) {
+					this.addMoreFields(currentSectionIndexInStep, fieldIndex, field.key);
 				}
 
 				if (field.type !== COMPOSITE && field.dependency?.length) {
@@ -340,7 +346,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 							options: field.options,
 							mainCompositeFieldIndex: -1,
 						},
-						isOnFirstLoad,
+						isOnFirstLoad && currentSectionIndexInStep !== -1,
 					);
 				}
 				if (field.type === COMPOSITE) {
@@ -362,16 +368,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												: undefined,
 										inputType: compositeField.type,
 										value: this.subFieldGroup(
-											sectionIndex,
+											currentSectionIndexInStep,
 											fieldIndex,
 											mainCompositeFieldIndex,
 											field.key,
 											compositeField.key,
-										).value[compositeField.key], // value of current input,
+										)?.value?.[compositeField.key], // value of current input,
 										options: compositeField.options,
 										mainCompositeFieldIndex,
 									},
-									isOnFirstLoad,
+									isOnFirstLoad && currentSectionIndexInStep !== -1,
 								);
 							}
 						});
@@ -520,7 +526,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					: new FormControl(
 							this.profileData[field.key as string] !== null &&
 							this.profileData[field.key as string] !== undefined
-								? this.generateCastFieldValue(this.profileData[field.key as string], field)
+								? this.inputsGenerator.getDynamicInputValue(
+										this.profileData[field.key as string],
+										field,
+								  )
 								: '',
 							this.inputsGenerator.generateValidators({
 								...field,
@@ -578,11 +587,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						? new FormArray([])
 						: new FormControl(
 								compositeValue !== null && compositeValue !== undefined
-									? this.generateCastFieldValue(
+									? this.inputsGenerator.getDynamicInputValue(
 											compositeValue[subGroupItem.key as string],
 											subGroupItem,
 									  )
-									: this.generateCastFieldValue(subGroupItem.answer, subGroupItem),
+									: this.inputsGenerator.getDynamicInputValue(subGroupItem.answer, subGroupItem),
 								generatedValidators,
 						  ),
 			});
@@ -590,44 +599,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		return compositeFieldsGroup;
 	}
 
-	generateCastFieldValue(value: any, field: DynamicInput): any {
-		let fieldValue;
-		if (Array.isArray(value)) {
-			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && field.multiple) {
-				fieldValue = value.map((item: Item) => {
-					return item._id;
-				});
-			} else if (
-				field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
-				field.type !== INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
-				field.multiple
-			) {
-				// get item id instead of full object
-				const formattedArray = value.map((item: any) => {
-					Object.entries(item).forEach((arrayItem: any) => {
-						if (arrayItem[1]?._id) {
-							item[arrayItem[0]] = arrayItem[1]?._id;
-						}
-					});
-				});
-				fieldValue = [...formattedArray];
-			} else {
-				fieldValue = value;
-			}
-		} else if (typeof value === 'undefined' || value == null) {
-			fieldValue = value;
-		} else if (value?._id) {
-			fieldValue = value._id;
-		} else {
-			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
-		}
-		return fieldValue;
-	}
-
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
-		const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
+		const fieldGroup: FormGroup = fieldControl?.controls?.[fieldControl.controls.length - 1] as FormGroup;
+
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
