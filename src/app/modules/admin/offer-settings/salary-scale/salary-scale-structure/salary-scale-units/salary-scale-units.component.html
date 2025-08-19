@@ -1,6 +1,6 @@
 <div class="h-100 dark-shadow">
 	<div class="mb-3">
-		<hyr-page-header-wrapper [canShowSearch]="true">
+		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="resetOrgStructureLevels()">
 			<ng-template #item>
 				<hyr-shared-filters
 					(formSubmitted)="searchSubmitted()"
@@ -47,8 +47,7 @@
 	</div>
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
 		<h6 class="text-color text-left">
-			{{ 'settings.offer_settings.list_of_levels' | translate }}
-			{{ 'settings.offer_settings.name_units' | translate: { index: selectedLevelIndex + 1 } }}
+			{{ 'settings.offer_settings.list_of_level' | translate: { index: selectedLevelIndex + 1 } }}
 		</h6>
 		<hyr-button
 			size="btn-lg"

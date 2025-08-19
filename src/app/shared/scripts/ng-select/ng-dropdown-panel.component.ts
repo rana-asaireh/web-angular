@@ -132,6 +132,7 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 		this._appendDropdown();
 		this._setupMousedownListener();
 		if (this.appendTo) {
+			this.position = 'auto';
 			this.handleResize();
 		}
 	}

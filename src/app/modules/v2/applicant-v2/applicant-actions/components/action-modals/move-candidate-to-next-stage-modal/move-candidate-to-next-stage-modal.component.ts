@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stages.model';
+import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -139,9 +139,13 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		}
 		this.handleNextStageActions();
 	}
+	private getCategoriesWithChecklist(): ActionCategory[] {
+		return this.nextStage?.categories?.filter(category => category.check_list?.length) || [];
+	}
 
 	private handleNextStageActions(): void {
 		const nextStageActions = this.nextStage?.actions || [];
+		const categoriesWithChecklist = this.getCategoriesWithChecklist();
 
 		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
 			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
@@ -153,18 +157,22 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				},
 			);
 		} else if (
+			categoriesWithChecklist?.length &&
 			nextStageActions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD &&
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
 		) {
-			this.openEditApprovalModal();
+			this.openEditApprovalModal({ categoriesWithChecklist });
 		} else {
 			this.closeConfirmationModal();
 		}
 	}
 
-	openEditApprovalModal(): void {
+	openEditApprovalModal({ categoriesWithChecklist }: { categoriesWithChecklist: ActionCategory[] }): void {
 		const modalRef = this.talentAcquisitionService.openEditApproversModal({
-			stage: this.nextStage,
+			stage: {
+				...this.nextStage,
+				categories: categoriesWithChecklist,
+			},
 			applicantIds: [this.applicantData._id],
 		});
 

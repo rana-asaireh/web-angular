@@ -108,8 +108,11 @@ export class JobDetailsV2Component implements OnInit {
 	orgStructureUnitsName = '';
 	jobSector?: string;
 	generalProvisionContent = '';
+	jobDescription = '';
+	jobRequirements = '';
 
 	init(): void {
+		this.setFormattedJobDetails();
 		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
 		const {
 			show_org_structure_unit,
@@ -117,14 +120,15 @@ export class JobDetailsV2Component implements OnInit {
 			show_applications_by_hiring_manager,
 		} = this.websiteSettingsData || {};
 
+		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteManager() ||
-			this.currentUserService.isSiteEmployer();
+			this.currentUserService.isSiteEmployer() ||
+			this.isRecruiter;
 
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		this.isRecruiter = this.currentUserService.isRecruiter();
 		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 		this.isOrgStructureUnitsVisible = show_org_structure_unit;
 		this.canShowJobStatus =
@@ -186,7 +190,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.jobSeekerJobsService.generateMainInfoData(
 					value,
 					this.jobDetails.extra_details,
-					this.jobDetails.preferable,
+					this.jobDetails.preferable || {},
 				);
 			});
 			this.getMainInfoList();
@@ -541,7 +545,10 @@ export class JobDetailsV2Component implements OnInit {
 			data => {
 				this.jobDetails = data;
 				this.isLoadingData = false;
-				this.getGeneralProvisionContent({ internalHiringType: this.jobDetails?.extra_details.internal_hiring });
+				const internalHiringType = this.jobDetails?.extra_details?.internal_hiring;
+				if (internalHiringType) {
+					this.getGeneralProvisionContent({ internalHiringType });
+				}
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
@@ -610,5 +617,17 @@ export class JobDetailsV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	getFormattedJobDetail({ key }: { key: 'job_description' | 'job_requirements' }): string {
+		const jobDetailHtmlContent =
+			this.jobDetails?.translations?.[this.currentUserLanguage]?.[key] || this.jobDetails?.extra_details?.[key];
+
+		return this.jobsV2Service.getFormattedJobDetail({ jobDetailHtmlContent: jobDetailHtmlContent ?? '' });
+	}
+
+	setFormattedJobDetails(): void {
+		this.jobDescription = this.getFormattedJobDetail({ key: 'job_description' });
+		this.jobRequirements = this.getFormattedJobDetail({ key: 'job_requirements' });
 	}
 }

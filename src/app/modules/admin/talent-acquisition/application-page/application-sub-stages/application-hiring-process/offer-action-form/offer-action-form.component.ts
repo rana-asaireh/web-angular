@@ -238,6 +238,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE) {
 				this.toastMessage('talent_acquisition.stage_name_shared_with_candidate');
 			}
+			this.ngbModalService.dismissAll();
 		});
 	}
 
@@ -280,6 +281,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				} else {
 					this.getApplicationOffers();
 				}
+				this.ngbModalService.dismissAll();
 			});
 		} else {
 			this.offerShared({

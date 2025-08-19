@@ -20,7 +20,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
 import { COMPOSITE, FORM_STATUS, NOW } from '@shared/constants/general';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectDeepCopy } from '@shared/utilities/object';
 import { Item } from '@shared/models/dropdown-values.model';
 
 @Component({
@@ -50,6 +50,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	FORM_STATUS = FORM_STATUS;
+	initialFormSections: RegistrationFormSection[] = [];
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -60,7 +61,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.setInitialFormSections();
 		this.renderStepSectionsForm();
+	}
+
+	setInitialFormSections(): void {
+		this.initialFormSections = objectDeepCopy(this.registrationFormStep?.sections || []);
 	}
 
 	section(sectionIndex: number): FormGroup {
@@ -299,11 +305,14 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any, sectionIndex: number, fieldIndex: number, mainCompositeFieldIndex: number = -1): void {
+		let value = $event.event.id;
+		value = Array.isArray(value) && !value?.length ? undefined : value;
+
 		if ($event.input?.dependency?.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				inputType: $event.input.type,
-				value: $event.event.id, // value of current input
+				value, // value of current input
 				options: $event.input.options,
 				mainCompositeFieldIndex,
 			};
@@ -584,7 +593,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				validatorsList: new FormControl(generatedValidators),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
-						? new FormArray([])
+						? new FormArray([], generatedValidators)
 						: new FormControl(
 								compositeValue !== null && compositeValue !== undefined
 									? this.inputsGenerator.getDynamicInputValue(
@@ -601,9 +610,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
-		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
+		const fieldSchema = this.initialFormSections?.[sectionIndex]?.fields?.[fieldIndex];
 		const fieldGroup: FormGroup = fieldControl?.controls?.[fieldControl.controls.length - 1] as FormGroup;
-
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;

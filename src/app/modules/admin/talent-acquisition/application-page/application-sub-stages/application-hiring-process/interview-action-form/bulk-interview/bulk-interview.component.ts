@@ -51,7 +51,7 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, URL_REGEX } from '@shared/constants/general';
+import { SVG_PATH } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -73,6 +73,7 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { print } from '@shared/utilities/print';
+import { URL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -355,6 +356,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
+	get isCustomDuration(): boolean {
+		return this.interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM;
+	}
+
 	loadExtraFieldValues(): void {
 		this.extraFieldsService
 			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW)
@@ -369,9 +374,18 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			return dates.stage === currentStageId;
 		});
 	}
+	private clearInterviewersState(): void {
+		this.evaluationFormInputs = [];
+		this.interviewersLabels = [];
+		this.interviewListenersFormInputs = [];
+		this.selectedInterviewersIds = [];
+	}
 
 	resetInterviewForm(): void {
+		this.saveSelectedInterviewersDataOnChange({ clearSelectedInterviewers: true });
+		this.clearInterviewersState();
 		this.interviewForm.reset();
+		this.evaluationFormsFormGroup = this.interviewForm.get('evaluationForms') as FormGroup;
 		// if the interview form is visible & the form is already created reload all interviewers
 		this.loadInterviewers().subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
@@ -991,9 +1005,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			`evaluationForm${currentInterviewers[index]}`,
 			new FormControl(event.event.id),
 		);
-		if (this.isInterviewersSuggestedDatesEnabled) {
-			this.saveSelectedInterviewersDataOnCahnge();
-		}
+		this.saveSelectedInterviewersDataOnChange();
 	}
 
 	generateEvaluationFormInput({
@@ -1047,9 +1059,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewService.openInterviewersGroupsModal({
 			interviewersGroup: this.selectedInterviewersObject[index],
 			isSubmitted: () => {
-				if (this.isInterviewersSuggestedDatesEnabled) {
-					this.saveSelectedInterviewersDataOnCahnge();
-				}
+				this.saveSelectedInterviewersDataOnChange();
 			},
 		});
 	}
@@ -1086,9 +1096,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.interviewersLabels.push(interviewerObject.value);
 			}
 		});
-		if (this.isInterviewersSuggestedDatesEnabled) {
-			this.saveSelectedInterviewersDataOnCahnge();
-		}
+		this.saveSelectedInterviewersDataOnChange();
 	}
 
 	generateInterviewers(): InterviewerPayload[] {
@@ -1138,14 +1146,20 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		return this.adminsList.docs?.find(interviewer => interviewer._id === interviewerId);
 	}
 
-	saveSelectedInterviewersDataOnCahnge(): void {
+	saveSelectedInterviewersDataOnChange({
+		clearSelectedInterviewers = false,
+	}: { clearSelectedInterviewers?: boolean } = {}): void {
+		if (!this.isInterviewersSuggestedDatesEnabled) {
+			return;
+		}
 		this.talentAcquisitionService
-			.saveSelectedInterviewersDataOnCahnge({
-				interviewers: this.generateInterviewers(),
+			.saveSelectedInterviewersDataOnChange({
+				interviewers: clearSelectedInterviewers ? [] : this.generateInterviewers(),
 				applicationId: this.applicationId,
 			})
 			.subscribe(data => {
 				this.interviewersSuggestedDatesList = data;
+				this.assignSelectedInterviewersObject({ data });
 			});
 	}
 
@@ -1154,9 +1168,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		$event.event?.control?.value
 			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
 			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
-		if (this.isInterviewersSuggestedDatesEnabled) {
-			this.saveSelectedInterviewersDataOnCahnge();
-		}
+		this.saveSelectedInterviewersDataOnChange();
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {

@@ -38,6 +38,7 @@ import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
+import { Translation } from '@shared/models/translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -146,7 +147,7 @@ export class DynamicDocumentService {
 						const { jobseeker, job_post } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
-						const { job_city, job_post_title } = this.populateJobPostData(job_post);
+						const { job_city, job_post_title, job_title_ar } = this.populateJobPostData(job_post);
 						const {
 							education_information,
 							custom_fields,
@@ -197,6 +198,7 @@ export class DynamicDocumentService {
 
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
+							{ name: '${Job_Title_Ar}', value: job_title_ar },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
@@ -613,11 +615,14 @@ export class DynamicDocumentService {
 	private populateJobPostData({
 		extra_details: { job_city = [] } = {},
 		basic_details: { title: job_post_title = '' } = {},
+		translations,
 	}: {
 		extra_details?: { job_city?: City[] };
 		basic_details?: { title?: string };
+		translations?: Translation;
 	} = {}) {
-		return { job_city, job_post_title };
+		const job_title_ar = translations?.AR?.title || job_post_title;
+		return { job_city, job_post_title, job_title_ar };
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {

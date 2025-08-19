@@ -48,18 +48,21 @@ export class OnSiteCandidateSignatureComponent {
 			'talent_acquisition.on_site_candidate_disclaimer',
 		);
 		confirmRef.componentInstance.confirmationType = 'submit';
-		confirmRef.result
-			.then(() => {
+		confirmRef.componentInstance.closeModalOnSubmit = false;
+		confirmRef.componentInstance.formSubmitted
+			.subscribe(() => {
+				confirmRef.componentInstance.isLoading = true;
 				this.applicationDetailService
 					.onSiteCandidateSign(this.jobOffer?._id || '', this.formGroup.value)
 					.subscribe(() => {
+						confirmRef.componentInstance.isLoading = true;
 						this.toastService.show(
 							this.translateService.instant('talent_acquisition.offer_signed_successfully'),
 							{
 								classname: 'bg-success text-light',
 							},
 						);
-						this.activeModal.close();
+						this.modalService.dismissAll();
 					});
 			})
 			.catch(() => {});

@@ -181,9 +181,11 @@ import { PhoneNumberComponent } from './components/hyr-ui/components/phone-numbe
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 import { TableComponent } from './components/table/table.component';
 import { RegistrationFormNameComponent } from './components/registration-form-name/registration-form-name.component';
+import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 
 const components = [
 	RegistrationFormNameComponent,
+	DecodeHtmlEntitiesPipe,
 	TableComponent,
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,

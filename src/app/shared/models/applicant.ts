@@ -110,6 +110,7 @@ export interface JobSeeker {
 	blacklisted: boolean;
 	account_deleted: boolean;
 	joining_date: Date;
+	is_internal?: boolean;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -263,7 +264,6 @@ export interface UploadedBy {
 	name: string;
 	from: string;
 	source: string;
-	is_internal: boolean;
 }
 
 export interface Applicants {

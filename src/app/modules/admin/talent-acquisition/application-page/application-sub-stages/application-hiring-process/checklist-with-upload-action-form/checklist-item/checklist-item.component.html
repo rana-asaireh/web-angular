@@ -196,7 +196,7 @@
 	<!-- STATUS -->
 	<ng-container *ngIf="!isBayanatiGrade">
 		<div class="d-flex flex-column row-gap-1 ml-lg-3 text-right w-100">
-			<div *ngIf="isFieldStatusVisible()" class="mb-0">
+			<div class="mb-0">
 				<div
 					*ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
 					class="d-flex flex-column justify-content-end"
@@ -239,7 +239,12 @@
 						(!item.assign_incharge_during_hiring_process || itemValue?.checklist?.defined_incharge?.defined)
 					"
 				>
-					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					<ng-container *ngIf="!showRecTeamMessage; else recTeam">
+						{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					</ng-container>
+					<ng-template #recTeam>
+						{{ 'talent_acquisition.should_be_handled_by_recruitment_team' | translate }}
+					</ng-template>
 					<span
 						class="fs-12 font-italic text-color"
 						*ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()"
@@ -256,6 +261,7 @@
 					label="talent_acquisition.share_with_in_charge"
 					type="btn-secondary"
 					(clicked)="openShareChecklistItemModal()"
+					[disabled]="!editableMode"
 				></hyr-button>
 				<hyr-button
 					*ngIf="
@@ -266,6 +272,7 @@
 					label="talent_acquisition.define_incharges"
 					type="btn-secondary"
 					(clicked)="editInchargeUsers()"
+					[disabled]="!editableMode"
 				></hyr-button>
 			</label>
 			<label
@@ -277,10 +284,16 @@
 					lastAction?.created_by?._id !== currentUserObject?._id
 				"
 			>
-				{{
-					'talent_acquisition.handled_by'
-						| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
-				}}
+				<ng-container *ngIf="!showHandledByRecTeamMessage; else handledByRecTeam">
+					{{
+						'talent_acquisition.handled_by'
+							| translate
+								: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
+					}}
+				</ng-container>
+				<ng-template #handledByRecTeam>
+					{{ 'talent_acquisition.handled_by_recruitment_team' | translate }}
+				</ng-template>
 			</label>
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
@@ -298,7 +311,9 @@
 					'talent_acquisition.confirmed_by'
 						| translate
 							: {
-									confirmedBy: lastAction?.response?.by?.name
+									confirmedBy: isCandidate
+										? ('talent_acquisition.recruitment_team' | translate)
+										: lastAction?.response?.by?.name
 							  }
 				}}
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
@@ -309,8 +324,12 @@
 			>
 				<hyr-approval-status
 					[status]="APPROVAL_STATUS.APPROVED"
-					[approver]="lastAction?.response?.by"
-					[onBehalf]="lastAction?.response?.on_behalf"
+					[approver]="
+						isCandidate
+							? { name: ('talent_acquisition.recruitment_team' | translate) }
+							: lastAction?.response?.by
+					"
+					[onBehalf]="isCandidate ? undefined : lastAction?.response?.on_behalf"
 					approverNameKey="name"
 				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)

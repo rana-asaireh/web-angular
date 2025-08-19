@@ -744,6 +744,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		additional_inputs,
 		use_as_variable,
 	}: CheckListItem): void {
+		const { is_joining_date, is_joining_date_time, selected_joining_dates, allowed_joining_days } =
+			input_definition || {};
+		if (is_joining_date || is_joining_date_time) {
+			this.joiningDates = selected_joining_dates || [];
+		}
 		const inchargeOfficers: string[] =
 			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
 		const levels = can_confirm.map((level: any) => {
@@ -804,6 +809,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			countryOfResidence: this.itemObject?.selectedCountryOfResidence?.map(
 				(countryOfResidence: any) => countryOfResidence?.key,
 			),
+			...((is_joining_date || is_joining_date_time) && {
+				allowed_joining_days: allowed_joining_days || [],
+			}),
 			exclude_countries_of_residence: this.itemObject?.exclude_countries_of_residence,
 			document,
 			two_way_upload,
@@ -969,6 +977,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.dynamicDocument,
 			this.dynamicInputLevelsCounter,
 		]);
+		const { is_joining_date, is_joining_date_time } = this.itemObject?.input_definition || {};
+		if (is_joining_date || is_joining_date_time) {
+			this.form.addControl('allowed_joining_days', new FormControl([]));
+		}
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
 		this.form.addControl('inchargeLevels', new FormArray([new FormGroup({})]));
 		this.form.addControl('additional_inputs', new FormArray([new FormGroup({})]));
@@ -1655,9 +1667,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	prepareCustomEmails(): CustomEmail[] {
 		const customEmail: CustomEmail[] = [];
+		const hasIncharge =
+			this.hasInchargeRecruiter ||
+			this.hasInchargeHiringManager ||
+			this.hasInchargeOfficer ||
+			this.hasInchargeCandidate;
 		if (
-			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
-				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
+			(hasIncharge && (!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
 			(this.form?.value?.document && this.form?.value?.two_way_upload) ||
 			this.selectedInputType === REFERENCE_CHECK
 		) {
@@ -1665,14 +1681,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if (
 				this.form?.value?.move_next_stage_incharge_custom_email &&
 				this.form?.value?.incharge_custom_email_enabled &&
-				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) &&
-					(this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer)) ||
+				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) && hasIncharge) ||
 					(this.form?.value?.document &&
 						this.form?.value?.two_way_upload &&
-						(this.form.value?.level1_incharge?.includes(IN_CHARGE.RECRUITER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.AGENCY))))
+						this.stagesBuilderService.isInchargeHasValidUsers({
+							incharges: this.form?.value?.level1_incharge,
+						})))
 			) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_custom_email, level: 1 });
 			}

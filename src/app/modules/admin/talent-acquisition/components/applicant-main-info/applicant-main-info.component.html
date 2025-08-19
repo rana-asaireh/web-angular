@@ -48,10 +48,7 @@
 		</span>
 		<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">
 			<span>
-				{{
-					'talent_acquisition.' + (jobSeekerData.uploaded_by?.is_internal ? 'internal' : 'external')
-						| translate
-				}}
+				{{ 'talent_acquisition.' + (jobSeekerData.is_internal ? 'internal' : 'external') | translate }}
 				-
 				{{
 					'talent_acquisition.' +
