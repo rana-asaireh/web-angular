@@ -74,6 +74,7 @@
 							type="btn-secondary"
 							class="col-12 col-sm-auto p-0 ml-sm-auto"
 							blockOn="lg"
+							*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
 						></hyr-button>
 						<hyr-button
 							*ngIf="interviewsHistory.length >= 1"
@@ -507,7 +508,6 @@
 						*ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.FIXED"
 						class="d-flex flex-wrap no-gutters mt-3 pb-3 col-12 col-md-8"
 					>
-						ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !edi
 						<div class="col-12 col-md-6 mt-1 px-2" *ngIf="isCustomDuration">
 							<hyr-form-input
 								[input]="customDuration"
