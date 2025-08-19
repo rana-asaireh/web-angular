@@ -46,15 +46,17 @@
 					<div class="col-12 col-lg-6">
 						<p class="bg-primary-100 px-3 py-2 rounded mb-1">
 							<span class="d-inline d-xl-none"
-								>{{ 'settings.offer_settings.benefit_name' | translate }}: </span
-							>{{ benefit.name }}
+								>{{ 'settings.offer_settings.benefit_name' | translate }}:
+							</span>
+							<hyr-text [text]="benefit.name"></hyr-text>
 						</p>
 					</div>
 					<div class="col-12 col-lg-6">
 						<p class="bg-primary-100 px-3 py-2 rounded mb-1">
 							<span class="d-inline d-xl-none"
-								>{{ 'settings.offer_settings.variable_name_v1' | translate }}: </span
-							>{{ benefit.variable }}
+								>{{ 'settings.offer_settings.variable_name_v1' | translate }}:
+							</span>
+							<hyr-text [text]="benefit.variable"></hyr-text>
 						</p>
 					</div>
 				</div>
