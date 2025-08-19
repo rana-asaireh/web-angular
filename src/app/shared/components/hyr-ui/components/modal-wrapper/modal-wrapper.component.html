@@ -28,6 +28,7 @@
 	<hyr-button
 		[curve]="true"
 		(clicked)="oncloseButtonClicked()"
+		[disabled]="isLoading"
 		type="btn-light"
 		icon="ri-close-line"
 		class="align-self-baseline"
@@ -58,6 +59,7 @@
 		*ngIf="!!modalSchema.isCloseButtonShown"
 		[label]="modalSchema?.closeLabel || 'others.close'"
 		type="btn-secondary"
+		[disabled]="isLoading"
 		(clicked)="oncloseButtonClicked()"
 	></hyr-button>
 	<hyr-button

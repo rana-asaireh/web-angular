@@ -131,13 +131,15 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			approversList: approvers,
 			approvers_updated,
 		});
-		modal.result.then(({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
-			this.shareOfferWithCandidate({
-				selectedOfferId,
-				isApproversFirst,
-				expiry_date,
-			});
-		});
+		modal.componentInstance.formSubmitted.subscribe(
+			({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
+				this.shareOfferWithCandidate({
+					selectedOfferId,
+					isApproversFirst,
+					expiry_date,
+				});
+			},
+		);
 	}
 
 	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
@@ -389,6 +391,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			() => {
 				this.offerUpdated.emit();
 				this.showToastMessage('talent_acquisition.stage_name_shared_with_candidate');
+				this.modalService.dismissAll();
 			},
 			() => {
 				this.isLoading = false;
