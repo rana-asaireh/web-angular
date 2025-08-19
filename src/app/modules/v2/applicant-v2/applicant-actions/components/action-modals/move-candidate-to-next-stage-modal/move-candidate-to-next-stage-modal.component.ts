@@ -217,9 +217,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			},
 			applicantIds: [this.applicantData._id],
 		});
-
+		this.isLoading = false;
 		modalRef.componentInstance.formSubmitted.subscribe((checkListItemApprovers: EditApprovalsModalResultData) => {
-			modalRef.componentInstance.isLoading = true;
 			this.closeConfirmationModal({ checkListItemApprovers, modalRef });
 		});
 	}
