@@ -299,11 +299,14 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any, sectionIndex: number, fieldIndex: number, mainCompositeFieldIndex: number = -1): void {
+		let value = $event.event.id;
+		value = Array.isArray(value) && !value?.length ? undefined : value;
+
 		if ($event.input?.dependency?.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				inputType: $event.input.type,
-				value: $event.event.id, // value of current input
+				value, // value of current input
 				options: $event.input.options,
 				mainCompositeFieldIndex,
 			};
