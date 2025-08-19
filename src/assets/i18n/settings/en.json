@@ -695,6 +695,7 @@
         "jobApplication_hiring_process": "Job Application - Hiring Process",
         "jobApplication_skip_bulk_feedback_stage": "Job Applications - Skip Bulk Feedback Stage",
         "jobApplication_view_documents": "Job Applications - View Documents",
+        "jobApplication_view_my_documents": "Job Applications - View My Documents",
         "jobApplication_move_candidate_to_next_stage": "Job Applications - Move Candidate to Next Stage",
         "jobApplication_move_shared_applicant_to_next_stage": "Shared Applicants - Move Candidate to Next Stage",
         "jobOffer_update": "Job Offer - Update",
