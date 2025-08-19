@@ -142,20 +142,18 @@
 	>
 	</hyr-shared-action>
 
-	<hyr-primary-card-wrapper [showHeader]="false" [withOuterBorder]="true" class="pt-4 mt-auto sticky">
+	<hyr-primary-card-wrapper
+		*ngIf="isActionFooterVisible"
+		[showHeader]="false"
+		[withOuterBorder]="true"
+		class="pt-4 mt-auto sticky"
+	>
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">
 				<div class="col-12">
 					<div class="d-flex flex-wrap justify-content-md-end gap-1">
 						<hyr-button
-							*ngIf="
-								isCurrentUseAJobPostRecruiter() &&
-								previousStage &&
-								canShowMoveToPreviousStageButton(application.current_stage) &&
-								editableMode &&
-								canDoActionOnJobApplication &&
-								!application.jobseeker.account_deleted
-							"
+							*ngIf="canMoveToPreviousStage"
 							type="btn-secondary"
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
@@ -164,22 +162,15 @@
 						>
 						</hyr-button>
 						<hyr-button
+							*ngIf="canShareWithApprovers"
 							(clicked)="shareWithApprovers()"
 							label="talent_acquisition.share_with_approvers"
 							[disabled]="isLoading"
-							*ngIf="canShareWithApprovers"
 							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
-							*ngIf="
-								isCurrentUseAJobPostRecruiter() &&
-								nextStage &&
-								canShowMoveToNextStageButton(application.current_stage) &&
-								editableMode &&
-								canDoActionOnJobApplication &&
-								!application.jobseeker.account_deleted
-							"
+							*ngIf="canMoveToNextStage"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
@@ -187,7 +178,7 @@
 						>
 						</hyr-button>
 						<hyr-button
-							*ngIf="isInterviewActionVisible && editableMode && canDoActionOnJobApplication"
+							*ngIf="canInviteOrRescheduleInterview"
 							(clicked)="
 								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview
@@ -205,13 +196,7 @@
 						>
 						</hyr-button>
 						<hyr-button
-							*ngIf="
-								((activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
-									hasActiveInterview) &&
-								isInterviewActionVisible &&
-								canDoActionOnJobApplication &&
-								activeInterview?.status !== RESCHEDULE_INTERVIEW_STATUS.CANCELLED
-							"
+							*ngIf="canCancelInterview"
 							(clicked)="openCancelInterviewModal()"
 							[disabled]="isLoading"
 							[label]="'talent_acquisition.cancel_interview'"
@@ -219,7 +204,7 @@
 						>
 						</hyr-button>
 						<hyr-button
-							*ngIf="canViewInviteAssessmentButton() && editableMode && canDoActionOnJobApplication"
+							*ngIf="canInviteToAssessment"
 							(clicked)="
 								hasActiveAssessment && !assessmentEditMode
 									? enableAssessmentEditMode()
@@ -235,25 +220,19 @@
 						>
 						</hyr-button>
 						<hyr-button
+							*ngIf="canMoveToUnsuccessful"
 							type="btn-secondary"
 							size="btn-lg"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
 							(clicked)="openMoveToUnsuccessfulModal()"
-							*ngIf="
-								unsuccessfulStage &&
-								isCurrentUseAJobPostRecruiter() &&
-								!application.current_stage.stage.final_stage &&
-								editableMode &&
-								canDoActionOnJobApplication
-							"
 							[disabled]="isLoading"
 						>
 						</hyr-button>
 						<hyr-button
+							*ngIf="canAddSurveys"
 							[label]="'talent_acquisition.add_surveys' | translate"
 							(clicked)="openAddSurveyModal()"
 							size="btn-lg"
-							*ngIf="editableMode && canDoActionOnJobApplication && isCanShowAddSurveysButton"
 							[disabled]="isLoading"
 						>
 						</hyr-button>
