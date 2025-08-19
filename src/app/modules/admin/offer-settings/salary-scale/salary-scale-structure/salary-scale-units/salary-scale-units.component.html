@@ -1,6 +1,6 @@
 <div class="h-100 dark-shadow">
 	<div class="mb-3">
-		<hyr-page-header-wrapper [canShowSearch]="true">
+		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="resetOrgStructureLevels()">
 			<ng-template #item>
 				<hyr-shared-filters
 					(formSubmitted)="searchSubmitted()"
