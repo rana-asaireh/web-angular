@@ -1023,35 +1023,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		options: [],
 	};
-	jobDescriptionEditorInput: DynamicInput = {
-		key: 'jobDescription',
-		placeholder: '',
-		label: '',
-		type: INPUT_BUILDER_TYPES.EDITOR,
-		config: {
-			editorConfig: {
-				excludedButtons: ['code'],
-			},
-		},
-		validations: {
-			exists: true,
-		},
-	};
-	jobRequirementsEditorInput: DynamicInput = {
-		key: 'jobRequirements',
-		placeholder: '',
-		label: '',
-		type: INPUT_BUILDER_TYPES.EDITOR,
-		config: {
-			editorConfig: {
-				excludedButtons: ['code'],
-			},
-		},
-		validations: {
-			exists: true,
-		},
-	};
-
 	ageGroup: DynamicInput = {
 		key: 'age_group',
 		placeholder: '',
