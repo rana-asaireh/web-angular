@@ -239,7 +239,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			category?.check_list?.forEach(checklist => {
 				if (
 					checklist.required_field &&
-					this.checklistItemService.showChecklistItem(checklist, this.jobPost, this.application)
+					this.checklistItemService.showChecklistItem({
+						item: checklist,
+						jobPost: this.jobPost,
+						application: this.application,
+					})
 				) {
 					this.requiredItems.push(checklist);
 				}
