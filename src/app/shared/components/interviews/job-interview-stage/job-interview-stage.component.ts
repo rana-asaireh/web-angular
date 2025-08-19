@@ -404,6 +404,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					}),
 			});
 		};
+		this.interviewActionModal.result.finally(() => {
+			this.resetAndCloseInterviewLoading();
+		});
 	}
 
 	reasonFormSubmitted(modal: NgbActiveModal): void {
@@ -643,13 +646,17 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.loadInterview(this.jobItem._id);
 			},
 			() => {
-				this.setInterviewActionModalLoading(false);
-				this.isLoading = false;
-				this.interviewModalClosed.emit();
+				this.resetAndCloseInterviewLoading();
 			},
 			() => {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	resetAndCloseInterviewLoading(): void {
+		this.setInterviewActionModalLoading(false);
+		this.isLoading = false;
+		this.interviewModalClosed.emit();
 	}
 }
