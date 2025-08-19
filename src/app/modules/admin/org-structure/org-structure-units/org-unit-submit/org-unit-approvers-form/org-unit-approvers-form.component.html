@@ -1,11 +1,21 @@
-<div class="d-flex align-items-center justify-content-between mb-2">
-	<label class="form-label mb-0">
-		{{ title | translate }} ({{ 'settings.org_structure.unit.you_can_select_multiple' | translate }})
-	</label>
-	<div *ngIf="enableMultiLevelApprovals">
-		<hyr-dynamic-input-painter [inputData]="multiApproval" [formGroup]="form"></hyr-dynamic-input-painter>
+<ng-container *ngIf="formControl">
+	<div class="d-flex align-items-center justify-content-between mb-2">
+		<label class="form-label mb-0">
+			{{ title | translate }} ({{ 'settings.org_structure.unit.you_can_select_multiple' | translate }})
+		</label>
+		<div *ngIf="enableMultiLevelApprovals">
+			<hyr-dynamic-input-painter
+				[inputData]="multiApproval"
+				[formGroup]="formControl"
+			></hyr-dynamic-input-painter>
+		</div>
 	</div>
-</div>
-<div class="mb-3">
-	<hyr-org-structure-approvers [formGroup]="form"></hyr-org-structure-approvers>
-</div>
+	<div class="mb-3">
+		<hyr-org-structure-approvers
+			[formGroup]="formControl"
+			[isMultiLevel]="formControl?.value?.multi_level"
+			[adminsOptionsList]="adminsOptionsList"
+			[approversObject]="approversObject"
+		></hyr-org-structure-approvers>
+	</div>
+</ng-container>

@@ -23,6 +23,7 @@ import { objectDeepCopy } from '@shared/utilities/object';
 })
 export class OrgUnitSubmitComponent implements OnInit {
 	@Input() availableLanguages: Language[] = [];
+	@Input() currentUnit: Unit | null = null;
 	modal: NgbActiveModal;
 	form: NgForm | null = null;
 	hiringManagersList: any;
@@ -31,7 +32,6 @@ export class OrgUnitSubmitComponent implements OnInit {
 	// should be passed from caller
 	unitId = '';
 	organization: OrgStructure | null = null;
-	currentUnit: any;
 	adminsList: AdminsList | null = null;
 	websiteSettings!: WebsiteSettings;
 	modalSchema: ModalWrapper = {};
@@ -47,6 +47,8 @@ export class OrgUnitSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		console.log(this.currentUnit);
+		this.unitId = this.currentUnit?._id || '';
 		const params: { [param: string]: string | string[] } = {
 			status: 'active',
 			limit: '4000',
@@ -64,11 +66,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 			},
 			() => {},
 		);
-		if (this.unitId) {
-			this.orgStructureUnitsService.getUnit(this.unitId).subscribe(result => {
-				this.currentUnit = result;
-			});
-		}
+
 		this.modalSchema = {
 			title: !this.unitId ? 'settings.org_structure.unit.create_new_unit' : 'settings.update',
 			submitLabel: !this.unitId ? 'others.submit' : 'settings.update',
@@ -103,6 +101,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	closeModal(): void {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
+			console.log(this.form);
 			if (!this.form.invalid) {
 				const formValue = objectDeepCopy(this.form.value);
 				const orgUnitTranslation = {};

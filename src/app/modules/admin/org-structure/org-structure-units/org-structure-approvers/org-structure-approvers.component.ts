@@ -1,31 +1,30 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { FinalApprovers } from '@shared/models/offer-requisition.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { FinalApprovers } from '@shared/models/job-post.model';
+import { MultiLevelApprovers } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-org-structure-approvers',
 	templateUrl: './org-structure-approvers.component.html',
 	styleUrls: ['./org-structure-approvers.component.scss'],
 })
-export class OrgStructureApproversComponent implements OnInit, OnChanges {
+export class OrgStructureApproversComponent implements OnChanges {
 	@Input() formGroup!: FormGroup;
-	@Input() approvers?: FinalApprovers[];
+	@Input() approversObject?: MultiLevelApprovers;
 	@Input() isMultiLevel = false;
 	@Input() formKey = 'approvers';
+	@Input() adminsOptionsList!: Option[];
 	approversKey = this.formKey;
-	fullWidth = false;
+	fullWidth = true;
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
-		value: 0,
+		value: 1,
 		label: 'settings.offer_settings.number_of_approvers',
-		validation: {
-			required: true,
-		},
 		config: {
 			isDisabled: true,
 		},
@@ -46,13 +45,14 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private usersService: UsersService) {}
 
-	ngOnInit(): void {
-		this.initForm();
-	}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!changes?.isMultiLevel?.currentValue && this.formGroup?.get(this.approversKey)) {
 			this.resetLevels();
+		}
+
+		if (changes?.adminsOptionsList?.currentValue) {
+			this.defaultApproverInput.options = this.adminsOptionsList;
+			this.initForm();
 		}
 	}
 
@@ -62,6 +62,7 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
 		this.formGroup.addControl(this.approversKey, new FormArray([]));
+		this.approversObject?.approvers?.length ? this.populateApprovers() : this.addLevel();
 	}
 
 	get levels(): FormArray {
@@ -73,23 +74,24 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 	}
 
 	populateApprovers(): void {
+		let selectedApprovers: FinalApprovers[] = this.approversLevels;
 		if (!this.isMultiLevel) {
-			this.approvers = this.approvers?.slice(0, 1);
+			selectedApprovers = this.approversLevels?.slice(0, 1);
 		}
-		this.approvers?.forEach(({ approvers }: FinalApprovers) => {
+		selectedApprovers?.forEach(({ admins }: FinalApprovers) => {
 			this.addNewLevelGroup();
 			const input = {
 				...this.defaultApproverInput,
 			};
-			input.answer = approvers?.map(({ _id }) => _id) || [];
+			input.answer = admins?.map(({ _id }) => _id) || [];
 			input.config = {
 				...(input.config || {}),
-				currentOption: this.usersService.mapUsersToCurrentOptions(approvers),
+				currentOption: this.usersService.mapUsersToCurrentOptions(admins as any[]),
 			};
 			this.approverInputs.push(input);
 		});
 		this.formGroup.patchValue({
-			[this.approversLevelsCounter.key]: this.approvers?.length,
+			[this.approversLevelsCounter.key]: selectedApprovers?.length,
 		});
 	}
 
@@ -121,5 +123,9 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 		this.approverInputs.pop();
 		this.levels.controls[this.levels.length - 1].reset();
 		this.levels.removeAt(this.levels.length - 1);
+	}
+
+	get approversLevels(): FinalApprovers[] {
+		return this.approversObject?.approvers || [];
 	}
 }

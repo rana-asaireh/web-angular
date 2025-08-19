@@ -20,7 +20,7 @@ import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AdminsList } from '@shared/models/admin.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
@@ -44,6 +44,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	enableMultiLevelApprovals = false;
 	enableAssignRecruiter = false;
 	inputNames: string[] = [];
+	adminsOptionsList!: Option[];
 	form: FormGroup = new FormGroup({});
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
@@ -61,15 +62,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		},
 	});
 
-	multiApproval: DynamicInput = {
-		key: 'multiApproval',
-		label: 'man_power_plan.multi-approval',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			isSwitch: true,
-			hideTopLabel: true,
-		},
-	};
 	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
@@ -137,6 +129,11 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 
 	initializeForm(): void {
+		const { level, parent, can_assign_recruiter, hiring_managers } = this.unit || {};
+		this.level.value = (level as any) || '';
+		this.parent.value = (parent as any) || '';
+		this.canAssignRecruiter.value = can_assign_recruiter || false;
+		this.hiringManagers.value = hiring_managers?.map(({ _id }) => _id) || [];
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.level,
 			this.parent,
@@ -151,6 +148,10 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.form.addControl('job_vacancy_approvers', new FormGroup({}));
 		}
 		this.addTranslationsControl();
+
+		if (this.unit) {
+			this.patchFormValues();
+		}
 	}
 
 	addTranslationsControl(): void {
@@ -245,27 +246,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				};
 			});
 		}
-		if (changes.unit?.currentValue) {
-			this.form.patchValue({
-				name: this.unit?.name,
-				translations: this.availableLanguages?.map((lang: Language) => {
-					return {
-						[lang.abbreviation]: this.unit?.translations?.[lang.abbreviation],
-					};
-				}),
-				level: this.unit?.level,
-				parent: this.unit?.parent,
-				hiringManagers: this.unit?.hiring_managers,
-				approvers: this.unit?.approvers,
-				job_vacancy_approvers: this.unit?.job_vacancy_approvers,
-				can_assign_recruiter: this.unit?.can_assign_recruiter,
-				offer_requisition_approvers: this.unit?.offer_requisition_approvers,
-			});
-			if (this.level?.config) {
-				this.level.config.isDisabled = true;
-			}
-			this.onLevelChanged({ id: this.unit?.level });
-		}
+
 		if (changes.parentUintList && this.parentUintList?.length) {
 			this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
 			const selectedParent = this.parent.options.find(parent => parent.key === this.form.controls.parent.value);
@@ -279,16 +260,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		const admins = this.adminsList?.docs;
 		if (changes.adminsList && admins?.length) {
 			this.approvers.options = this.mapHiringMangersToDropOptions([...admins]);
-			const approverOptions = this.usersService.mapUsersToOptions(admins);
-			this.offerRequisitionApprovers = {
-				...this.offerRequisitionApprovers,
-				options: approverOptions,
-			};
-			this.jobVacancyApprovers = {
-				...this.jobVacancyApprovers,
-				options: approverOptions,
-			};
+			this.adminsOptionsList = this.usersService.mapUsersToOptions(admins);
 		}
+	}
+
+	patchFormValues(): void {
+		if (this.level?.config) {
+			this.level.config.isDisabled = true;
+		}
+		this.onLevelChanged({ id: this.unit?.level });
 	}
 
 	ngAfterViewInit(): void {

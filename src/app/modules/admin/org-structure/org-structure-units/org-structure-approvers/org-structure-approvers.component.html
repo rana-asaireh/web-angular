@@ -1,17 +1,15 @@
-<hyr-fade-card-wrapper *ngIf="isMultiLevel" class="my-4 no-gutters" [withPadding]="true">
-	<ng-template #bodyTemplate>
-		<div [ngClass]="[fullWidth ? 'col-12' : 'col-md-5']">
-			<hyr-form-input
-				[input]="approversLevelsCounter"
-				(decrement)="removeLastLevel()"
-				(increment)="addLevel()"
-				[form]="formGroup"
-			>
-			</hyr-form-input></div
-	></ng-template>
-</hyr-fade-card-wrapper>
+<div class="my-3">
+	<hyr-form-input
+		*ngIf="isMultiLevel"
+		[input]="approversLevelsCounter"
+		(decrement)="removeLastLevel()"
+		(increment)="addLevel()"
+		[form]="formGroup"
+	>
+	</hyr-form-input>
+</div>
 
-<div *ngIf="levels.controls.length" class="text-color font-weight-bold mt-4 mb-3">
+<div *ngIf="levels?.controls?.length && isMultiLevel" class="text-color font-weight-bold mt-4 mb-3">
 	{{ 'settings.offer_settings.approvers_list' | translate }}
 </div>
 <div
@@ -27,11 +25,9 @@
 		}"
 		*ngFor="let input of approverInputs; let index = index"
 	>
-		<div class="light-bg p-4 rounded-lg h-100">
-			<label class="text-heading text-capitalize">
-				{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
-			</label>
-			<hyr-dynamic-input-painter [inputData]="input" [formGroup]="levelGroup(index)"></hyr-dynamic-input-painter>
-		</div>
+		<label *ngIf="isMultiLevel" class="text-heading text-capitalize">
+			{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
+		</label>
+		<hyr-dynamic-input-painter [inputData]="input" [formGroup]="levelGroup(index)"></hyr-dynamic-input-painter>
 	</div>
 </div>

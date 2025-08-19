@@ -105,7 +105,7 @@ export class OrgUnitsListComponent implements OnInit {
 
 	openEditUnit(unit: any): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { centered: true });
-		modalReference.componentInstance.unitId = unit._id;
+		modalReference.componentInstance.currentUnit = unit;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.result.then(
