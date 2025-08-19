@@ -33,6 +33,7 @@ import { BenefitTypeModalComponent } from './salary-scale/salary-benefits/submit
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/main-benefit-item-form/main-benefit-item-form.component';
 import { OfferLettersItemComponent } from './offer-letters-list/offer-letters-item/offer-letters-item.component';
+import { OfferLetterPreviewModalComponent } from './offer-letters-list/offer-letter-preview-modal/offer-letter-preview-modal.component';
 import { offerRequisitionCardComponent } from './offer-requisition/offer-requisition/offer-requisition-card/offer-requisition-card.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
@@ -44,6 +45,7 @@ import { SalaryPositionModalComponent } from './salary-scale/salary-range/salary
 	declarations: [
 		OfferLettersListComponent,
 		OfferLettersItemComponent,
+		OfferLetterPreviewModalComponent,
 		SubmitOfferLetterComponent,
 		SubmitOfferLetterFormComponent,
 		SalaryScaleStructureComponent,

@@ -13,6 +13,8 @@ import { SalaryRangeService } from '../../salary-scale/salary-range/salary-range
 import { OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { OfferLetterPreviewModalComponent } from '../offer-letter-preview-modal/offer-letter-preview-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -52,6 +54,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		private routingDocService: RoutingDocService,
 		private location: Location,
 		public salaryRangeService: SalaryRangeService,
+		private modalService: NgbModal,
 		private stagesBuilderService: StagesBuilderService,
 	) {}
 	ngOnInit(): void {
@@ -132,13 +135,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
-		this.offerLetterItemDetails.name = this.formGroup.value.name;
-
-		// format preview before to fix bullets directions
-		const editorContent = document.createElement('div');
-		editorContent.innerHTML = this.editorContent;
-		this.offerLetterItemDetails.content = editorContent.innerHTML;
-		this.previewClicked.emit();
+		const modalRef = this.modalService.open(OfferLetterPreviewModalComponent, {
+			size: 'xl',
+			centered: true,
+			scrollable: true,
+		});
+		modalRef.componentInstance.offerLetterItem = this.offerLetterItemDetails;
 	}
 
 	onSubmit(): void {
