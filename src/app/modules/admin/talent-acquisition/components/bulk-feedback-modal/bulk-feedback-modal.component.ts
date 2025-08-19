@@ -391,6 +391,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
+			bcc_stakeholders: this.formGroup.value[BCC_STAKEHOLDERS_KEY] ?? false,
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
