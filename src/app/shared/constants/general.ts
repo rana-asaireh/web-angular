@@ -190,6 +190,11 @@ export const SHARED_ITEM_STATUS = {
 	EXPIRED: 6,
 };
 
+export const OFFER_APPROVAL_STATUS = {
+	...SHARED_ITEM_STATUS,
+	APPROVED: 4,
+};
+
 export const STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
