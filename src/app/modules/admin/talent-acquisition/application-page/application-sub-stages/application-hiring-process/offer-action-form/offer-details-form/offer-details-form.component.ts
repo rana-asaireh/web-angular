@@ -940,19 +940,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const fixedValue = +parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 		//  converted fixedValue to number using + , because we need the decimal value
 		if (language === LANGUAGE.EN) {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-				' ' +
-				this.generatedCurrencyInWords?.EN?.name +
-				this.translateService.instant('settings.offer_settings.only_en')
-			);
+			return `${convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN)} ${
+				this.generatedCurrencyInWords?.EN?.name
+			} ${this.translateService.instant('settings.offer_settings.only_en')}`;
 		} else {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-				' ' +
-				this.generatedCurrencyInWords?.AR?.name +
-				this.translateService.instant('settings.offer_settings.only_ar')
-			);
+			return `${convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR)} ${
+				this.generatedCurrencyInWords?.AR?.name
+			} ${this.translateService.instant('settings.offer_settings.only_ar')}`;
 		}
 	}
 
