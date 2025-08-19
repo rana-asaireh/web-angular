@@ -612,7 +612,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.initialFormSections?.[sectionIndex]?.fields?.[fieldIndex];
 		const fieldGroup: FormGroup = fieldControl?.controls?.[fieldControl.controls.length - 1] as FormGroup;
-
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
