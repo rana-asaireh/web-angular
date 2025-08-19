@@ -12,12 +12,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import {
-	BCC_STAKEHOLDERS_DROPDOWN_KEY,
-	BCC_STAKEHOLDERS_KEY,
-	STAGE_ACTIONS,
-	STAGE_ORDER,
-} from '@shared/constants/stages';
+import { BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -31,6 +26,7 @@ import { BulkFeedbackFileUploadCheckModalComponent } from '../bulk-feedback-file
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -163,6 +159,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		private webSiteSettingsServise: WebsiteSettingsService,
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private stageBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -380,10 +377,13 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
+		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
+		let bccStakeholdersData = null;
+		if (bccStakeholdersEnabled) {
+			bccStakeholdersData = this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
+		}
+
 		this.formSubmitted.emit({
-			...(!!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY] && {
-				bcc_stakeholders: this.formGroup.value?.[BCC_STAKEHOLDERS_DROPDOWN_KEY],
-			}),
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
 			range: this.sliderRange,
@@ -391,7 +391,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
-			bcc_stakeholders: this.formGroup.value[BCC_STAKEHOLDERS_KEY] ?? false,
+			bcc_stakeholders: bccStakeholdersEnabled,
+			bcc_stakeholders_emails: bccStakeholdersData?.bcc_stakeholders_emails || [],
+			bcc_stakeholders_roles: bccStakeholdersData?.bcc_stakeholders_roles || [],
 			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
