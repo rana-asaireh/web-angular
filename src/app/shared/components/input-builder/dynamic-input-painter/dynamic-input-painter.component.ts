@@ -128,6 +128,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 		if (this.inputData?.config?.resetOnDisable && changes?.disabled?.currentValue) {
 			this.resetFormControl();
 		}
+		if (changes?.disabled?.currentValue !== changes?.disabled?.previousValue) {
+			this.keyReference = Math.random();
+		}
 	}
 
 	resetFormControl(): void {
