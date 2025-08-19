@@ -1626,7 +1626,7 @@
             "category_item_deleted_successfully": "تم حذف عنصر الفئة بنجاح",
             "in_charge_required": "اسم المسؤول مطلوب",
             "all_approvers_must_be_selected": "الرجاء تحديد جميع المعتمدين",
-            "all_in_charges_must_be_selected": "الرجاء تحديد جميع المسؤولين",
+            "at_least_one_in_charge_must_be_selected": "يجب اختيار مسؤول واحد على الأقل",
             "can_confirmed_required_v1": "اسم الموافق مطلوب",
             "update": "تحديث",
             "is_two_way_upload": "هل هو تحميل باتجاهين؟",
