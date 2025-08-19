@@ -404,6 +404,11 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					}),
 			});
 		};
+		this.interviewActionModal.result.finally(() => {
+			this.setInterviewActionModalLoading(false);
+			this.isLoading = false;
+			this.interviewModalClosed.emit();
+		});
 	}
 
 	reasonFormSubmitted(modal: NgbActiveModal): void {
