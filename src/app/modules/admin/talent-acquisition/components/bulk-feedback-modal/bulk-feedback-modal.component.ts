@@ -226,12 +226,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	}
 
 	hideNotifyCandidate(): boolean {
-		return !!(
-			!!this.nextStage?.actions?.length &&
-			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
-				this.nextStage?.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE ||
-				this.nextStage?.name === STAGE_ACTIONS.JUNK)
-		);
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		const allowedActionNames = [STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE];
+		return allowedActionNames.some(action => action === actionName) || this.nextStage?.name === STAGE_ACTIONS.JUNK;
 	}
 
 	stageChanged(event: { id: string; input: InputBase<string> }): void {
