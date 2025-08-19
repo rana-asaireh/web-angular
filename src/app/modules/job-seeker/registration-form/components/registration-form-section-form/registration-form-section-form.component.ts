@@ -584,7 +584,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				validatorsList: new FormControl(generatedValidators),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
-						? new FormArray([])
+						? new FormArray([], generatedValidators)
 						: new FormControl(
 								compositeValue !== null && compositeValue !== undefined
 									? this.generateCastFieldValue(
