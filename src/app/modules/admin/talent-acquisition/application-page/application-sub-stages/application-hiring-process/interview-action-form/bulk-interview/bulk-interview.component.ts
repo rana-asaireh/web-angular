@@ -51,7 +51,7 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, URL_REGEX } from '@shared/constants/general';
+import { SVG_PATH } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -73,6 +73,7 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { print } from '@shared/utilities/print';
+import { URL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-bulk-interview',
