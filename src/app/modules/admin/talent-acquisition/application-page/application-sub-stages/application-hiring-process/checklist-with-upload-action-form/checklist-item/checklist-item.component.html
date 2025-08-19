@@ -261,6 +261,7 @@
 					label="talent_acquisition.share_with_in_charge"
 					type="btn-secondary"
 					(clicked)="openShareChecklistItemModal()"
+					[disabled]="!editableMode"
 				></hyr-button>
 				<hyr-button
 					*ngIf="
@@ -271,6 +272,7 @@
 					label="talent_acquisition.define_incharges"
 					type="btn-secondary"
 					(clicked)="editInchargeUsers()"
+					[disabled]="!editableMode"
 				></hyr-button>
 			</label>
 			<label
