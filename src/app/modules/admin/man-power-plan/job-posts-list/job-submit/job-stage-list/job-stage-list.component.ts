@@ -226,7 +226,7 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 				if (clearClone) {
 					this.stageClone = [];
 				}
-				this.initializeStageListAndStagesDropdown(false);
+				this.initializeStageListAndStagesDropdown(this.isCopy);
 			});
 	}
 

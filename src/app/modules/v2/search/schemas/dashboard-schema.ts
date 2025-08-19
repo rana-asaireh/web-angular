@@ -43,7 +43,6 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,
-						checkMissingFilterOptions: true,
 					},
 				},
 			] as DynamicInput[],
@@ -132,7 +131,6 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,
-						checkMissingFilterOptions: true,
 					},
 				},
 			] as DynamicInput[],
@@ -185,7 +183,6 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 						affectedFiltersToReset: [],
 						affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
 						checkAffectedFiltersToResetOnSubmit: true,
-						checkMissingFilterOptions: true,
 					},
 				},
 			] as DynamicInput[],

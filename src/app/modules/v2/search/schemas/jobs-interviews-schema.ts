@@ -53,9 +53,6 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				schemaConfig: {
-					checkMissingFilterOptions: true,
-				},
 			},
 			{
 				config: { hideTopLabel: true },
