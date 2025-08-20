@@ -163,7 +163,6 @@ export class ChecklistItemService {
 						))
 				);
 			}
-
 			// check for hiring manager
 			if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
 				return (
