@@ -64,7 +64,27 @@ export class ChecklistItemService {
 		});
 	}
 
-	showChecklistItem(item: CheckListItem, jobPost: JobPostGETModel | null, application: Applicant): boolean {
+	isApproverHasInChargeRole(approvers: any[] | undefined, inChargeRole: string): boolean {
+		return approvers?.some(approver => approver === inChargeRole) || false;
+	}
+
+	isCurrentUserInOfficerApprovers(officerApprovers: any[] | undefined): boolean {
+		return !!officerApprovers?.some(({ _id }) =>
+			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+		);
+	}
+
+	showChecklistItem({
+		item,
+		jobPost,
+		application,
+		withFilteration,
+	}: {
+		item: CheckListItem;
+		jobPost: JobPostGETModel | null;
+		application: Applicant;
+		withFilteration?: boolean;
+	}): boolean {
 		const hasHiringProcessPermission = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
@@ -129,11 +149,29 @@ export class ChecklistItemService {
 
 			if (
 				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)
+				(!withFilteration &&
+					(isRecruiter ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)))
 			) {
 				return true;
+			}
+			// check for recruiter
+			if (withFilteration && isRecruiter) {
+				const recruiterKey = IN_CHARGE.RECRUITER;
+				const isCurrentUserIn = (officers?: { _id: string }[]) =>
+					officers?.some(({ _id }) =>
+						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+					) ?? false;
+
+				const isInchargeRecruiter =
+					item?.incharge?.includes(recruiterKey) && isCurrentUserIn(item?.incharge_officers);
+
+				const isApproverRecruiter =
+					item?.current_approver?.approvers?.includes(recruiterKey) &&
+					isCurrentUserIn(item?.current_approver?.officer_approvers);
+
+				return isInchargeRecruiter || isApproverRecruiter;
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
@@ -152,34 +190,56 @@ export class ChecklistItemService {
 			}
 			// check for officer
 			if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
-				return (
-					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.incharge_officers?.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						)) ||
-					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.current_approver?.officer_approvers?.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						))
+				const hasOfficerInCharge = this.isApproverHasInChargeRole(item?.incharge, IN_CHARGE.OFFICER);
+				const hasOfficerApprover = this.isApproverHasInChargeRole(
+					item?.current_approver?.approvers,
+					IN_CHARGE.OFFICER,
 				);
+
+				const isUserInInchargeOfficers =
+					hasOfficerInCharge && this.isCurrentUserInOfficerApprovers(item?.incharge_officers);
+
+				const isUserInApproverOfficers =
+					hasOfficerApprover &&
+					this.isCurrentUserInOfficerApprovers(item?.current_approver?.officer_approvers);
+
+				if (isUserInInchargeOfficers || isUserInApproverOfficers) {
+					return true;
+				}
 			}
+
 			// check for hiring manager
 			if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
-				return (
-					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
-					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER)
+				const hasHiringManagerInCharge = this.isApproverHasInChargeRole(
+					item?.incharge,
+					IN_CHARGE.HIRING_MANAGER,
 				);
+				const hasHiringManagerApprover = this.isApproverHasInChargeRole(
+					item?.current_approver?.approvers,
+					IN_CHARGE.HIRING_MANAGER,
+				);
+
+				if (hasHiringManagerInCharge || hasHiringManagerApprover) {
+					return true;
+				}
 			}
 		}
 		return false;
 	}
 
-	fillItems(
-		category: ActionCategory,
-		application: Applicant,
-		jobPost: JobPostGETModel,
-		checklistValues: ChecklistResponse[],
-	): ActionCategory {
+	fillItems({
+		category,
+		application,
+		jobPost,
+		checklistValues,
+		withFilteration,
+	}: {
+		category: ActionCategory;
+		application: Applicant;
+		jobPost: JobPostGETModel;
+		checklistValues: ChecklistResponse[];
+		withFilteration?: boolean;
+	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const {
 				incharge,
@@ -219,7 +279,7 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-					return this.showChecklistItem(item, jobPost, application);
+					return this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
 		};
 
