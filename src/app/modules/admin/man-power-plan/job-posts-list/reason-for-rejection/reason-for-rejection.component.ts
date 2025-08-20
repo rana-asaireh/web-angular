@@ -23,6 +23,7 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() jobPostList: JobPost[] = [];
 	@Input() title?: string;
 	@Input() submitLabel?: string;
+	@Input() hint?: string;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.reason_for_rejection_title',
 		submitLabel: 'others.reject',

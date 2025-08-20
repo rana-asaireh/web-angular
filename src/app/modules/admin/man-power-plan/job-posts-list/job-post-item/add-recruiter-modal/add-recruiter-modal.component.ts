@@ -27,6 +27,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	@Input() bulkApprove = false;
 	@Input() selectAllJobs = false;
 	@Input() selectedJobs!: string[];
+	@Input() hint?: string;
 	form: FormGroup = new FormGroup({});
 	orgStructureList: {
 		orgStructure: OrgStructure;

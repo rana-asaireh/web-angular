@@ -62,6 +62,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		},
 	});
 	hasSelectedItems = false;
+	private readonly APPROVE_REJECT_ACTION_KEYS = new Set<string>([
+		JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
+		JOB_POST_ITEM_ACTIONS.REJECT_JOB,
+	]);
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -199,6 +203,15 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		});
 	}
 
+	private buildApproveRejectActionHint(actionKey: string): string {
+		const action =
+			actionKey === JOB_POST_ITEM_ACTIONS.APPROVE_JOB
+				? this.translate.instant('man_power_plan.approve_action')
+				: this.translate.instant('man_power_plan.reject_action');
+
+		return this.translate.instant('man_power_plan.perform_action_on_jobs_message_hint', { action });
+	}
+
 	openAddRecruiterModal(action: JobAction): void {
 		if (this.numberOfSelectedPendingJobs && !this.selectedJobPostList.length && !this.isAllPagesSelected) {
 			this.getSelectedJobsList();
@@ -216,6 +229,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
 		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.isAllPagesSelected;
 		this.addRecruiterModalRef.componentInstance.selectedJobs = this.selectedJobs;
+		this.addRecruiterModalRef.componentInstance.hint = this.buildApproveRejectActionHint(
+			JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
+		);
 		this.addRecruiterModalRef.result.then(
 			(data: any) => {
 				if (data?.isSubmitted) {
@@ -226,11 +242,26 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		);
 	}
 
+	private getApproveRejectJobIds(): string[] {
+		return this.selectedJobs.filter((jobId: string) => {
+			const job = this.selectedJobPostList.find(({ _id }) => _id === jobId);
+			if (!job) {
+				return;
+			}
+			const actionsForJob = this.jobPostListService.getReceivedJobActions(job);
+			return actionsForJob.some(({ key }) => this.APPROVE_REJECT_ACTION_KEYS.has(key));
+		});
+	}
+
 	// preform an action on job post like: approve, reject
 	actionOnJob(action: string, reason?: string): void {
+		let ids = [...this.selectedJobs];
+		if (this.APPROVE_REJECT_ACTION_KEYS.has(action)) {
+			ids = this.getApproveRejectJobIds();
+		}
 		this.jobPostListService
 			.performBulkAction(action, {
-				ids: this.selectedJobs,
+				ids,
 				lang: this.currentUserService.getCurrentLanguage(),
 				...(reason && { reason }),
 			})
@@ -268,6 +299,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			centered: true,
 		});
 		modalReference.componentInstance.confirmationType = 'submit';
+		const isApproveReject = this.APPROVE_REJECT_ACTION_KEYS.has(action.key);
+		if (isApproveReject) {
+			modalReference.componentInstance.hint = this.buildApproveRejectActionHint(action.key);
+		}
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
 		modalReference.result
 			.then(() => {
@@ -288,6 +323,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		modal.componentInstance.form = form;
 		modal.componentInstance.selectAllJobs = this.isAllPagesSelected;
 		modal.componentInstance.jobPostList = this.selectedJobPostList;
+
+		// Hint for reject flow
+		modal.componentInstance.hint = this.buildApproveRejectActionHint(JOB_POST_ITEM_ACTIONS.REJECT_JOB);
+
 		modal.result
 			.then(() => {
 				// confirm button clicked
