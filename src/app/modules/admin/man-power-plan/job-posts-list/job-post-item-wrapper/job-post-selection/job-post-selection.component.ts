@@ -323,8 +323,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		modal.componentInstance.form = form;
 		modal.componentInstance.selectAllJobs = this.isAllPagesSelected;
 		modal.componentInstance.jobPostList = this.selectedJobPostList;
-
-		// Hint for reject flow
 		modal.componentInstance.hint = this.buildApproveRejectActionHint(JOB_POST_ITEM_ACTIONS.REJECT_JOB);
 
 		modal.result
