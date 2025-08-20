@@ -78,7 +78,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() application!: Applicant;
 	@Input() fullWidth = false;
-	@Input() withFilteration = false;
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();

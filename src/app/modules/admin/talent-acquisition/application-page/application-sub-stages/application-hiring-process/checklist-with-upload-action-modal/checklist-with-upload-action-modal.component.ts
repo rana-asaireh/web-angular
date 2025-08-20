@@ -20,7 +20,6 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStage!: Stage;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() withFilteration = false;
 	@Output() actionPerformed = new EventEmitter();
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
@@ -51,13 +50,12 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	loadCategories() {
 		if (this.currentStage && this.currentStage?.categories && this.checklistValues) {
 			this.categories = this.currentStage?.categories.map(category =>
-				this.checklistItemService.fillItems({
+				this.checklistItemService.fillItems(
 					category,
-					application: this.application,
-					jobPost: this.jobPost,
-					checklistValues: this.checklistValues[category._id],
-					withFilteration: this.withFilteration,
-				}),
+					this.application,
+					this.jobPost,
+					this.checklistValues[category._id],
+				),
 			);
 		}
 		this.showEmptyMessage =
