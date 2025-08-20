@@ -232,12 +232,13 @@ export class CurrentUserService {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
 			this.setUserDataCookie({ userData, noOfDays: 30 });
+			this.setUserPermissionsStorage({ roles, rememberUser: true });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 			this.setUserDataCookie({ userData });
+			this.setUserPermissionsStorage({ roles, rememberUser: false });
 		}
-		this.setUserPermissionsStorage({ roles });
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
@@ -257,9 +258,13 @@ export class CurrentUserService {
 		removeCookie({ cookieName: 'CURRENT_USER' });
 	};
 
-	setUserPermissionsStorage({ roles }: { roles: Role[] }): void {
+	setUserPermissionsStorage({ roles, rememberUser }: { roles: Role[]; rememberUser: boolean }): void {
 		const userPermissions = this.getAllUserPermissionNames({ roles }) || [];
-		this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
+		if (rememberUser) {
+			this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
+		} else {
+			this.localStorageService.setSessionStorageItem('permissions', JSON.stringify(userPermissions));
+		}
 	}
 
 	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
@@ -399,8 +404,9 @@ export class CurrentUserService {
 
 	removeUserDataFromLocalStorage() {
 		this.localStorageService.removeLocalStorageItem('user');
-		this.localStorageService.removeLocalStorageItem('permissions');
 		this.localStorageService.removeSessionStorageItem('user');
+		this.localStorageService.removeLocalStorageItem('permissions');
+		this.localStorageService.removeSessionStorageItem('permissions');
 		localStorage.removeItem('lastActivityTime');
 	}
 
