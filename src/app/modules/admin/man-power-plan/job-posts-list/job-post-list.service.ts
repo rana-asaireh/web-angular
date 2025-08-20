@@ -577,7 +577,7 @@ export class JobPostListService {
 		const superAdmin = this.currentUserService.isSuperAdmin();
 		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const jobPostApproved = this.isJobPostApproved(jobPost);
-		const jobPostOnHeld = this.isJobPostOnHold(jobPost);
+		const isJobPostOnHeld = this.isJobPostOnHold(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
@@ -597,11 +597,11 @@ export class JobPostListService {
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
+			const approvalActions = [JOB_POST_ITEM_ACTIONS.APPROVE_JOB, JOB_POST_ITEM_ACTIONS.REJECT_JOB];
+
 			return this.receivedJobActionsArr.filter(action => {
 				return (
-					(!jobPostOnHeld &&
-						(action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
-							action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB))) ||
+					(!isJobPostOnHeld && approvalActions.some(key => action.key.includes(key))) ||
 					action.key.includes(JOB_POST_ITEM_ACTIONS.DETAILS)
 				);
 			});
