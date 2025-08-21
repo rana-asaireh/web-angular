@@ -1,4 +1,13 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	AfterViewInit,
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -33,7 +42,7 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 	templateUrl: './bulk-feedback-modal.component.html',
 	styleUrls: ['./bulk-feedback-modal.component.scss'],
 })
-export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
+export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
 		_id: '',
@@ -167,6 +176,10 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
+		this.canShowBccStakeholders();
+	}
+
+	ngOnChanges(): void {
 		this.canShowBccStakeholders();
 	}
 
