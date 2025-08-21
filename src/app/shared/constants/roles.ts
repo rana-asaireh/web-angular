@@ -200,6 +200,7 @@ export const ADMIN_ROLES = {
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
 	STAGE_BUILDER_LIST: 'stageBuilder_forJobPost',
 	STAGE_BUILDER_MANAGE_CC_STAKEHOLDER: 'stageBuilder_manage_cc_stakeholder',
+	STAGE_BUILDER_MANAGE_BCC_STAKEHOLDER: 'stageBuilder_manage_bcc_stakeholder',
 	DICTIONARY_SYNC: 'dictionary_sync',
 	DICTIONARY_LIST: 'dictionary_list',
 	DICTIONARY_CREATE: 'dictionary_create',

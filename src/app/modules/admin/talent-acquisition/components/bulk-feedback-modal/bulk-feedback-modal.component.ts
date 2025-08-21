@@ -12,7 +12,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -26,6 +26,7 @@ import { BulkFeedbackFileUploadCheckModalComponent } from '../bulk-feedback-file
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -146,6 +147,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	uploadedCandidatesEmailsList: string[] = [];
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
+	bccStakeholders: DynamicInput | undefined;
+	canShowNotifyBccStakeholders = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -156,6 +159,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		private webSiteSettingsServise: WebsiteSettingsService,
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private stageBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -163,6 +167,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
+		this.canShowBccStakeholders();
 	}
 
 	ngAfterViewInit(): void {
@@ -213,6 +218,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			},
 		});
 	}
+
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
 		this.notifyCandidate = {
 			key: 'notify_candidate',
@@ -373,6 +379,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	} = {}): void {
 		const { stage, filter, selectionCriteria, notify_candidate } = this.formGroup.value;
 
+		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
+		const bccStakeholdersData =
+			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
 		this.formSubmitted.emit({
 			selected_stage: stage,
 			filter,
@@ -381,6 +390,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? notify_candidate : false,
 			bulk_back_to_stage: stage === this.previousStage?._id,
+			bcc_stakeholders: bccStakeholdersEnabled,
+			...(bccStakeholdersEnabled && {
+				bcc_stakeholders_emails: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_emails : [],
+				bcc_stakeholders_roles: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_roles : [],
+			}),
 			file_upload_selected_applicants_ids: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
@@ -499,5 +513,20 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.toastService.show(this.translateService.instant('talent_acquisition.wrong_bulk_feedback_template'), {
 			classname: 'bg-danger text-light',
 		});
+	}
+
+	initBccStakeholdersInput(ccStakeholderValue: boolean): void {
+		this.bccStakeholders = {
+			key: BCC_STAKEHOLDERS_KEY,
+			value: ccStakeholderValue,
+			label: 'settings.stages_builder.bcc_stakeholders',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
+	canShowBccStakeholders(): void {
+		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
 	}
 }
