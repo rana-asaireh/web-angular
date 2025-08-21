@@ -123,7 +123,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		return receivedActionKeys;
 	}
 
-	reupdateJobActions({ allVisible }: { allVisible?: boolean }): void {
+	reUpdateJobActions({ allVisible }: { allVisible?: boolean }): void {
 		if (allVisible) {
 			this.actions.forEach(action => (action.isVisible = true));
 			return;
@@ -144,9 +144,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.getNumberOfSelectedPendingJobs();
 			if (!this.isAllPagesSelected) {
 				this.getSelectedJobsList();
-				this.reupdateJobActions({});
+				this.reUpdateJobActions({});
 			} else {
-				this.reupdateJobActions({ allVisible: true });
+				this.reUpdateJobActions({ allVisible: true });
 			}
 			this.checkHasSelectedPendingJobs();
 			if (this.numberOfSelectedPendingJobs === 0) {
@@ -204,12 +204,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	private buildApproveRejectActionHint(actionKey: string): string {
-		const action =
-			actionKey === JOB_POST_ITEM_ACTIONS.APPROVE_JOB
-				? this.translate.instant('man_power_plan.approve_action')
-				: this.translate.instant('man_power_plan.reject_action');
-
-		return this.translate.instant('man_power_plan.perform_action_on_jobs_message_hint', { action });
+		const actionLabel = actionKey === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ? 'approve_action' : 'reject_action';
+		return this.translate.instant('man_power_plan.perform_action_on_jobs_message_hint', {
+			action: this.translate.instant(`man_power_plan.${actionLabel}`),
+		});
 	}
 
 	openAddRecruiterModal(action: JobAction): void {
@@ -255,13 +253,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	// preform an action on job post like: approve, reject
 	actionOnJob(action: string, reason?: string): void {
-		let ids = [...this.selectedJobs];
+		let selectedJobIds = [...this.selectedJobs];
 		if (this.APPROVE_REJECT_ACTION_KEYS.has(action)) {
-			ids = this.getApproveRejectJobIds();
+			selectedJobIds = this.getApproveRejectJobIds();
 		}
 		this.jobPostListService
 			.performBulkAction(action, {
-				ids,
+				ids: selectedJobIds,
 				lang: this.currentUserService.getCurrentLanguage(),
 				...(reason && { reason }),
 			})
