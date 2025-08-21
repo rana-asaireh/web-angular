@@ -837,9 +837,6 @@ export class StageFormComponent implements OnInit {
 			cc_stakeholders: !!(
 				checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length
 			),
-			bcc_stakeholders: !!(
-				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
-			),
 			custom_emails: checkListItem.custom_emails?.map((customEmail: CustomEmail) => ({
 				...customEmail,
 				email_list: customEmail.email_list?.map((emailItem: any) => ({
@@ -847,6 +844,9 @@ export class StageFormComponent implements OnInit {
 					email: emailItem.email?._id || emailItem.email,
 				})),
 			})),
+			bcc_stakeholders: !!(
+				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
+			),
 		};
 	}
 

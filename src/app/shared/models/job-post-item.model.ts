@@ -202,5 +202,7 @@ export interface BulkFeedbackEvent {
 	check_list_items_approvers?: EditApprovalsModalResultData;
 	cc_stakeholders?: boolean;
 	bcc_stakeholders?: string[];
+	bcc_stakeholders_emails?: string[];
+	bcc_stakeholders_roles?: string[];
 	modal_ref?: NgbModalRef;
 }

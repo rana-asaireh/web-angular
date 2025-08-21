@@ -635,8 +635,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			cc_stakeholders: $event.cc_stakeholders,
 			check_list_items_approvers: $event.check_list_items_approvers,
 			close_job_on_no_more_vacancies: closeJobOnNoMoreVacancies,
-			bcc_stakeholders: $event?.bcc_stakeholders,
 			...(closeJobFormValues && { ...closeJobFormValues }),
+			bcc_stakeholders: $event?.bcc_stakeholders ?? false,
+			...($event?.bcc_stakeholders && {
+				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
+				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
+			}),
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService

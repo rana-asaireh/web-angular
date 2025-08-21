@@ -45,9 +45,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
 	canShowNotifyCcStakeHolder = false;
+	canShowNotifyBccStakeHolder = false;
 	shouldCloseJob = false;
 	closeJobFormValues?: JobCloseOptions;
-	canShowNotifyBccStakeHolder = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -246,8 +246,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			notifyCandidate,
 			htmlProfile,
 			check_list_items_approvers: checkListItemApprovers,
-			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
-			...(bcc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
+			...((cc_stakeholders || bcc_stakeholders) &&
+				this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
 			...(modalRef && {
 				setModalisLoadingFalse: () => {
 					modalRef.componentInstance.isLoading = false;
