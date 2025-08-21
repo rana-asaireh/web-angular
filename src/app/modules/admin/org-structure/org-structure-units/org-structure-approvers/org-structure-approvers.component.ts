@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
@@ -13,13 +13,12 @@ import { MultiLevelApprovers } from '@shared/models/org-structure';
 	templateUrl: './org-structure-approvers.component.html',
 	styleUrls: ['./org-structure-approvers.component.scss'],
 })
-export class OrgStructureApproversComponent implements OnChanges {
+export class OrgStructureApproversComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() approversObject?: MultiLevelApprovers;
 	@Input() isMultiLevel = false;
-	@Input() formKey = 'approvers';
 	@Input() adminsOptionsList!: Option[];
-	approversKey = this.formKey;
+	approversKey = 'approvers';
 	fullWidth = true;
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
@@ -37,6 +36,8 @@ export class OrgStructureApproversComponent implements OnChanges {
 		config: {
 			multiple: true,
 			hideTopLabel: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validations: {
 			exists: true,
@@ -45,8 +46,15 @@ export class OrgStructureApproversComponent implements OnChanges {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private usersService: UsersService) {}
 
+	ngOnInit(): void {
+		this.formGroup.addControl(
+			this.approversLevelsCounter.key,
+			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
+		);
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
-		if (!changes?.isMultiLevel?.currentValue && this.formGroup?.get(this.approversKey)) {
+		if (changes?.isMultiLevel && this.formGroup?.get(this.approversKey)) {
 			this.resetLevels();
 		}
 
@@ -57,10 +65,6 @@ export class OrgStructureApproversComponent implements OnChanges {
 	}
 
 	initForm(): void {
-		this.formGroup.addControl(
-			this.approversLevelsCounter.key,
-			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
-		);
 		this.formGroup.addControl(this.approversKey, new FormArray([]));
 		this.approversObject?.approvers?.length ? this.populateApprovers() : this.addLevel();
 	}
@@ -82,11 +86,14 @@ export class OrgStructureApproversComponent implements OnChanges {
 			this.addNewLevelGroup();
 			const input = {
 				...this.defaultApproverInput,
+				validations: { exists: this.isMultiLevel },
 			};
 			input.answer = admins?.map(({ _id }) => _id) || [];
 			input.config = {
 				...(input.config || {}),
 				currentOption: this.usersService.mapUsersToCurrentOptions(admins as any[]),
+				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			};
 			this.approverInputs.push(input);
 		});
@@ -99,6 +106,7 @@ export class OrgStructureApproversComponent implements OnChanges {
 		this.addNewLevelGroup();
 		this.approverInputs.push({
 			...this.defaultApproverInput,
+			validations: { exists: this.isMultiLevel },
 		});
 	}
 
@@ -107,15 +115,20 @@ export class OrgStructureApproversComponent implements OnChanges {
 	}
 
 	resetLevels(): void {
-		this.approverInputs = [
-			{
-				...this.defaultApproverInput,
-			},
-		];
+		this.approverInputs = [];
 		this.levels.clear();
-		this.levels.push(new FormGroup({ order: new FormControl(1) }));
+		if (!this.isMultiLevel) {
+			this.approverInputs = [
+				{
+					...this.defaultApproverInput,
+					validations: { exists: this.isMultiLevel },
+				},
+			];
+			this.levels.push(new FormGroup({ order: new FormControl(1) }));
+		}
+		this.approversLevelsCounter.value = 0;
 		this.formGroup.patchValue({
-			[this.approversLevelsCounter.key]: 1,
+			[this.approversLevelsCounter.key]: this.isMultiLevel ? 0 : 1,
 		});
 	}
 

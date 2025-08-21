@@ -306,15 +306,45 @@
 								class="w-100 px-2 col-lg-4 col-xxl-3 d-block"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
-								<label class="mb-2">
-									{{ level.name }}
-								</label>
-								<div>
+								<div class="d-flex justify-content-between align-items-center pb-2">
+									<span>
+										{{ level.name }}
+									</span>
+									<i
+										*ngIf="isMultiLevelApproval && !checkIfCantEditBeforePublish()"
+										class="ri-information-line info-icon fs-27 cursor-pointer text-secondary"
+										(click)="openApproversModal({ orgStructureLevel: level })"
+									></i>
+								</div>
+								<div *ngIf="!isMultiLevelApproval">
 									<hyr-form-input
 										[input]="orgStructureLevelApproverSchemas[i]"
 										[form]="orgStructureLevelControlLevelApprover"
 										(dropDownSearch)="approversDropdownSearch($event)"
 									></hyr-form-input>
+								</div>
+								<div *ngIf="isMultiLevelApproval">
+									<div
+										class="w-100 py-2"
+										*ngFor="let level of approversLevels?.[level._id]; index as i"
+									>
+										<div
+											class="d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 p-2"
+										>
+											<span
+												>{{ 'settings.offer_settings.approver' | translate }} {{ i + 1 }}</span
+											>
+											<span *ngIf="level?.admins?.length" class="text-black">
+												<span class="mx-1">:</span>
+												<span *ngFor="let item of level?.admins; let last = last">
+													{{ item.full_name }}
+													<ng-container *ngIf="!last">{{
+														'others.comma_v4' | translate
+													}}</ng-container>
+												</span>
+											</span>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>

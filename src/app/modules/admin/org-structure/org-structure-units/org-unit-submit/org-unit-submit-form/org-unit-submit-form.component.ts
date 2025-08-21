@@ -35,7 +35,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
-	@Input() adminsList: AdminsList | null = null;
+	@Input() adminsList!: AdminsList;
 	@Input() availableLanguages: Language[] = [];
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
@@ -140,13 +140,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.hiringManagers,
 			this.canAssignRecruiter,
 		]);
-		this.form.addControl('approvers', new FormGroup({}));
-		if (this.isApproverCycleForOfferRequisitionEnabled) {
-			this.form.addControl('offer_requisition_approvers', new FormGroup({}));
-		}
-		if (this.isJobVacancyApproverCycleEnabled) {
-			this.form.addControl('job_vacancy_approvers', new FormGroup({}));
-		}
+
 		this.addTranslationsControl();
 
 		if (this.unit) {
@@ -258,7 +252,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
 		}
 		const admins = this.adminsList?.docs;
-		if (changes.adminsList && admins?.length) {
+		if (changes.adminsList) {
 			this.approvers.options = this.mapHiringMangersToDropOptions([...admins]);
 			this.adminsOptionsList = this.usersService.mapUsersToOptions(admins);
 		}

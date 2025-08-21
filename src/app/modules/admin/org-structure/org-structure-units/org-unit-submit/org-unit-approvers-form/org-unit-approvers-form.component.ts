@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { MultiLevelApprovers } from '@shared/models/org-structure';
@@ -17,23 +17,26 @@ export class OrgUnitApproversFormComponent implements OnInit {
 	@Input() title = '';
 	@Input() formKey = '';
 
-	multiApproval: DynamicInput = {
-		key: 'multi_level',
-		label: 'man_power_plan.multi_approval',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			isSwitch: true,
-			hideTopLabel: true,
-		},
-	};
+	multiApproval?: DynamicInput;
 
 	constructor() {}
 
 	ngOnInit(): void {
-		this.form.addControl(
-			this.formKey,
-			new FormGroup({ mutli_level: new FormControl(!!this.approversObject?.multi_level) }),
-		);
+		this.form.addControl(this.formKey, new FormGroup({}));
+		this.initializeMultiLevelCheckbox({ value: this.approversObject?.multi_level });
+	}
+
+	initializeMultiLevelCheckbox({ value }: { value?: boolean }): void {
+		this.multiApproval = {
+			value,
+			key: 'multi_level',
+			label: 'man_power_plan.multi_approval',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				isSwitch: true,
+				hideTopLabel: true,
+			},
+		};
 	}
 
 	get formControl(): FormGroup {

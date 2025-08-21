@@ -10,7 +10,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 import { Language } from '@shared/models/language';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -32,9 +31,12 @@ export class OrgUnitSubmitComponent implements OnInit {
 	// should be passed from caller
 	unitId = '';
 	organization: OrgStructure | null = null;
-	adminsList: AdminsList | null = null;
-	websiteSettings!: WebsiteSettings;
+	adminsList!: AdminsList;
 	modalSchema: ModalWrapper = {};
+	isJobVacancyApproverCycleEnabled = false;
+	isApproverCycleForOfferRequisitionEnabled = false;
+	canFilterByOrgStructure = false;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private orgStructureUnitsService: OrgStructureUnitsService,
@@ -43,17 +45,16 @@ export class OrgUnitSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.modal = activeModal;
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	ngOnInit(): void {
-		console.log(this.currentUnit);
+		this.loadWebsiteSettings();
 		this.unitId = this.currentUnit?._id || '';
 		const params: { [param: string]: string | string[] } = {
 			status: 'active',
 			limit: '4000',
 		};
-		if (this.websiteSettings?.filter_by_org) {
+		if (this.canFilterByOrgStructure) {
 			params.org_structures = this.organization?._id ? [this.organization._id] : [];
 		}
 		this.orgStructureUnitsService.getAdmins(params).subscribe(
@@ -72,6 +73,17 @@ export class OrgUnitSubmitComponent implements OnInit {
 			submitLabel: !this.unitId ? 'others.submit' : 'settings.update',
 			scrollable: false,
 		};
+	}
+
+	loadWebsiteSettings(): void {
+		const {
+			approver_cycle_for_offer_requisition,
+			job_vacancy_approver_cycle_enabled,
+			filter_by_org,
+		} = this.websiteSettingsService.getWebsiteSettings();
+		this.canFilterByOrgStructure = filter_by_org;
+		this.isApproverCycleForOfferRequisitionEnabled = approver_cycle_for_offer_requisition;
+		this.isJobVacancyApproverCycleEnabled = job_vacancy_approver_cycle_enabled;
 	}
 
 	formCreated(from: NgForm | null): void {
@@ -101,7 +113,6 @@ export class OrgUnitSubmitComponent implements OnInit {
 	closeModal(): void {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
-			console.log(this.form);
 			if (!this.form.invalid) {
 				const formValue = objectDeepCopy(this.form.value);
 				const orgUnitTranslation = {};
@@ -114,7 +125,14 @@ export class OrgUnitSubmitComponent implements OnInit {
 					? orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
 					: orgUnitTranslation[LANGUAGE.EN.toUpperCase()]?.name;
 				formData.hiring_managers = formData.hiringManagers || [];
-				formData.approvers = formData.approvers || [];
+				formData.approvers.multi_level = !!formData.approvers.multi_level;
+				if (this.isJobVacancyApproverCycleEnabled) {
+					formData.job_vacancy_approvers.multi_level = !!formData.job_vacancy_approvers.multi_level;
+				}
+				if (this.isApproverCycleForOfferRequisitionEnabled) {
+					formData.offer_requisition_approvers.multi_level = !!formData.offer_requisition_approvers
+						.multi_level;
+				}
 				formData.translations = orgUnitTranslation;
 				formData.can_assign_recruiter = !!formData.can_assign_recruiter;
 				this.loading = true;

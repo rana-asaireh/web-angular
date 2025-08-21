@@ -18,7 +18,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
 
-import { HiringManager, JobPostField } from '@shared/models/job-post.model';
+import { FinalApprovers, HiringManager, JobPostField, UnitApprover } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -70,7 +70,7 @@ import {
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { JOB_VISABILITY, LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectDeepCopy } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
@@ -83,6 +83,8 @@ import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { EditorConfig } from '@shared/models/editor.model';
 import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring-program.service';
 import { HiringProgramModel } from '@shared/models/hiring-programs.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -116,6 +118,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
+	@Input() approversLevels!: { [key: string]: UnitApprover[] };
+	@Output() approversLevelsChange = new EventEmitter();
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -129,6 +133,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	stageTemplateRetrigger = 0;
 	hiringProgramsList: HiringProgramModel[] = [];
 	isHiringProgramEnabled = false;
+	isMultiLevelApproval = false;
 	hiringProgramDropdown!: DynamicInput;
 	stageTemplateId = '';
 	keyReference = 0;
@@ -1179,6 +1184,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		public salaryRangeService: SalaryRangeService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private hiringProgramsService: HiringProgramService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -1226,6 +1232,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			inviews_settings,
 			prevent_adding_job_without_recruiter,
 			hiring_program_enabled,
+			enable_multi_level_approvals,
 		} = this.websiteSettings;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
@@ -1235,6 +1242,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.isHiringProgramEnabled = hiring_program_enabled;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
 		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
+		this.isMultiLevelApproval = enable_multi_level_approvals;
 	}
 
 	addContractTypeInput(): void {
@@ -2550,14 +2558,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						schema.key ===
 						this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
 					) {
-						selectedUnit?.approvers?.forEach((approver: Admin) => {
-							if (!schema.options?.some((option: Option) => option.key === approver._id)) {
-								schema.options?.push({
-									id: -1,
-									key: approver._id,
-									value: approver.full_name,
-								});
-							}
+						if (this.isMultiLevelApproval) {
+							this.approversLevels[level._id] = selectedUnit?.approvers?.approvers?.map(
+								({ admins }: FinalApprovers) => {
+									return { unit_id: selectedUnit._id, admins };
+								},
+							);
+						}
+						selectedUnit?.approvers?.approvers?.forEach((approverLevel: FinalApprovers) => {
+							approverLevel.admins.forEach(({ _id, full_name }) => {
+								if (!schema.options?.some((option: Option) => option.key === _id)) {
+									schema.options?.push({
+										id: -1,
+										key: _id,
+										value: full_name,
+									});
+								}
+							});
 						});
 					}
 				});
@@ -2579,7 +2596,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 				this.orgStructureLevelControlLevelApprover
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
-					?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
+					?.setValue(
+						(selectedUnit?.approvers?.approvers as Array<User>)?.reduce(
+							(acc: any[], approver: any) => [...acc, ...approver.admins.map(({ _id }: Admin) => _id)],
+							[],
+						),
+					);
 
 				this.orgStructureLevelHiringManagers
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
@@ -3585,6 +3607,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					value: 'active',
 				},
 				{ name: 'name', value: event.data?.term || '' },
+				{ name: 'limit', value: '4000' },
 			];
 			if (
 				this.filteredHiringManagers[level._id] !== 'ALL' &&
@@ -3731,5 +3754,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		});
+	}
+
+	openApproversModal({ orgStructureLevel }: { orgStructureLevel: Level }): void {
+		const values = objectDeepCopy(this.approversLevels);
+		const currentUnitId = this.form.value?.orgStructureLevels?.[
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', orgStructureLevel)
+		];
+		const modalReference = this.modalService.open(OrgStructureApproversModalComponent);
+		modalReference.componentInstance.approversLevels = values;
+		modalReference.componentInstance.selectedLevelId = orgStructureLevel._id;
+		modalReference.componentInstance.currentUnitId = currentUnitId;
+		modalReference.componentInstance.canFilterByOrgStructure = this.filterByOrg;
+		modalReference.componentInstance.orgStructure = this.selectedOrgStructure;
+		modalReference.result
+			.then(approvers => {
+				this.approversLevels = approvers;
+				this.approversLevelsChange.emit(approvers);
+			})
+			.catch(() => {});
 	}
 }
