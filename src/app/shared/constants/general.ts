@@ -383,3 +383,12 @@ export const ROUTES_JOBS = {
 	JOBSEEKER_MY_JOBS: '/job-seeker/jobs/my-jobs',
 	JOBSEEKER_SUGGESTED_JOBS: '/job-seeker/jobs/suggested-jobs',
 };
+
+export const TEXT_DIRECTIONS = {
+	RTL: 'rtl',
+	LTR: 'ltr',
+};
+
+export const MIME_TYPES = {
+	html: 'text/html',
+};

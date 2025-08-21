@@ -1,9 +1,18 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	AfterViewInit,
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage } from '@shared/models/stages.model';
+import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -12,7 +21,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { CC_STAKEHOLDERS_KEY, BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -33,7 +42,7 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 	templateUrl: './bulk-feedback-modal.component.html',
 	styleUrls: ['./bulk-feedback-modal.component.scss'],
 })
-export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
+export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
 		_id: '',
@@ -139,6 +148,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	};
 
 	notifyCandidate: DynamicInput | undefined;
+	ccStakeholders: DynamicInput | undefined;
 	language = '';
 	BULK_FEEDBACK_SELECTION_CRITERIA = BULK_FEEDBACK_SELECTION_CRITERIA;
 	bulkFileUpload!: FileUpload;
@@ -147,6 +157,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	uploadedCandidatesEmailsList: string[] = [];
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
+	canShowNotifyCcStakeHolder: undefined | boolean = false;
 	bccStakeholders: DynamicInput | undefined;
 	canShowNotifyBccStakeholders = false;
 
@@ -167,6 +178,10 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
+	}
+
+	ngOnChanges(): void {
+		this.canShowNotifyCcStakeHolder = !!this.nextStage?.cc_stakeholders;
 		this.canShowBccStakeholders();
 	}
 
@@ -231,6 +246,18 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		};
 	}
 
+	initCcStakeholdersInput({ ccStakeholderValue }: { ccStakeholderValue: boolean }): void {
+		this.ccStakeholders = {
+			key: CC_STAKEHOLDERS_KEY,
+			value: ccStakeholderValue,
+			label: 'settings.stages_builder.cc_stakeholders',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
+
 	hideNotifyCandidate(): boolean {
 		return !!(
 			!!this.nextStage?.actions?.length &&
@@ -241,12 +268,23 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 
 	stageChanged(event: { id: string; input: InputBase<string> }): void {
 		//hide or show Notify Candidate checkbox depending of the chosen stage
+		this.initCcStakeholdersForOfferStage({ id: event.id });
 		this.showNotifyCandidateInput = !!(
 			(this.nextStage && event.id === this.nextStage?._id && !this.hideNotifyCandidate()) ||
 			(event.id !== this.nextStage?._id && event.id !== this.previousStage._id)
 		);
 	}
 
+	initCcStakeholdersForOfferStage(event: { id: string }): void {
+		const selectedStage = this.stagesList.find(stage => stage._id === event.id);
+		const isOfferStage = selectedStage?.actions?.some(
+			(action: StageAction) => action.name === STAGE_ACTIONS.OFFER_CYCLE,
+		);
+		this.canShowNotifyCcStakeHolder = isOfferStage && !!selectedStage?.cc_stakeholders;
+		if (this.canShowNotifyCcStakeHolder) {
+			this.initCcStakeholdersInput({ ccStakeholderValue: false });
+		}
+	}
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];
@@ -395,6 +433,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				bcc_stakeholders_emails: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_emails : [],
 				bcc_stakeholders_roles: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_roles : [],
 			}),
+			cc_stakeholders: this.formGroup.value[CC_STAKEHOLDERS_KEY] ?? false,
 			file_upload_selected_applicants_ids: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),

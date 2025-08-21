@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "recruitment_team": "فريق التوظيف",
+        "handled_by_recruitment_team": "تمت المعالجة بواسطة فريق التوظيف",
+        "should_be_handled_by_recruitment_team": "يجب أن تتم معالجة هذا العنصر بواسطة فريق التوظيف",
         "download_process_logs": "تنزيل سجلات العمليات",
         "approver": "الموافق {{index}}",
         "incharge": "المسؤول {{index}}",
@@ -875,6 +878,8 @@
         "general_comments":"تعليقات عامة",
         "import_users":"استيراد المستخدمين",
         "download_user_template": "تحميل نموذج المستخدمين",
+        "feedback_questions": "أسئلة التغذية الراجعة",
+        "question": "سؤال",
         "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟",
         "job_post_closed_successfully": "تم إغلاق الوظيفة بنجاح",
         "error_closing_job_post": "خطأ في إغلاق الوظيفة"

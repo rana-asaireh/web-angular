@@ -67,7 +67,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
 			label: 'man_power_plan.generate_report',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [],
 			permission: [ADMIN_ROLES.JOB_POST_REPORT],
 			confirmationLabel: 'man_power_plan.generate_report',
 			icon: 'ri-file-list-line',
@@ -128,7 +128,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
 			label: 'man_power_plan.put_on_hold',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
 			icon: 'ri-cloud-off-fill',
 			permission: ADMIN_ROLES.JOB_POST_ON_HOLD,
