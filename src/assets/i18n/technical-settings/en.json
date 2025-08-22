@@ -337,6 +337,15 @@
             "restored_successfully" : "Currency exchange restored successfully",
             "created_successfully" : "Currency exchange created successfully"
         },
-        "show_referred_candidates_from_candidate_side": "Show Referred Candidates from Candidate Side"
+        "show_referred_candidates_from_candidate_side": "Show Referred Candidates from Candidate Side",
+        "hr_avatar_integration": {
+            "list_of_catalog": "List of Catalog",
+            "assessment_packages": "Assessment Packages",
+            "submit": "Submit",
+            "error": "Error",
+            "scored": "Scored",
+            "assessment_link": "Assessment Link",
+            "assessment_submitted_successfully": "Assessment submitted successfully"
+        }
     }
 }
