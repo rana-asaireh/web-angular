@@ -180,6 +180,7 @@ import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/app
 import { PhoneNumberComponent } from './components/hyr-ui/components/phone-number/phone-number.component';
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 import { TableComponent } from './components/table/table.component';
+import { ApproversNamesComponent } from './components/approvers-names/approvers-names.component';
 
 const components = [
 	TableComponent,
@@ -351,7 +352,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, ApproversNamesComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

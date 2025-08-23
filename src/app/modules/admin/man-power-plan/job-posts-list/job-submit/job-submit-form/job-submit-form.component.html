@@ -310,11 +310,12 @@
 									<span>
 										{{ level.name }}
 									</span>
-									<i
+									<hyr-button
 										*ngIf="isMultiLevelApproval && !checkIfCantEditBeforePublish()"
-										class="ri-information-line info-icon fs-27 cursor-pointer text-secondary"
-										(click)="openApproversModal({ orgStructureLevel: level })"
-									></i>
+										type="btn-outline-dark"
+										icon="ri-pencil-fill"
+										(clicked)="openApproversModal({ orgStructureLevel: level })"
+									></hyr-button>
 								</div>
 								<div *ngIf="!isMultiLevelApproval">
 									<hyr-form-input
@@ -324,27 +325,42 @@
 									></hyr-form-input>
 								</div>
 								<div *ngIf="isMultiLevelApproval">
-									<div
-										class="w-100 py-2"
-										*ngFor="let level of approversLevels?.[level._id]; index as i"
-									>
+									<ng-container *ngIf="approversLevels?.[level._id]?.length; else noApprovers">
 										<div
-											class="d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 p-2"
+											class="w-100 py-2"
+											*ngFor="let level of approversLevels?.[level._id]; index as i"
 										>
-											<span
-												>{{ 'settings.offer_settings.approver' | translate }} {{ i + 1 }}</span
+											<div
+												class="d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 p-2"
 											>
-											<span *ngIf="level?.admins?.length" class="text-black">
-												<span class="mx-1">:</span>
-												<span *ngFor="let item of level?.admins; let last = last">
-													{{ item.full_name }}
-													<ng-container *ngIf="!last">{{
-														'others.comma_v4' | translate
-													}}</ng-container>
+												<span class="text-nowrap"
+													>{{ 'settings.offer_settings.approver' | translate }} {{ i + 1
+													}}<span class="mx-1">:</span></span
+												>
+
+												<span *ngIf="level?.admins?.length" class="text-black">
+													<span *ngFor="let item of level?.admins; let last = last">
+														{{ item.full_name }}
+														<ng-container *ngIf="!last">{{
+															'others.comma_v4' | translate
+														}}</ng-container>
+													</span>
 												</span>
-											</span>
+											</div>
 										</div>
-									</div>
+									</ng-container>
+
+									<ng-template #noApprovers>
+										<div class="w-100 py-2">
+											<div
+												class="d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 p-2"
+											>
+												<span class="text-muted">{{
+													'settings.org_structure.no_approvers' | translate
+												}}</span>
+											</div>
+										</div>
+									</ng-template>
 								</div>
 							</div>
 						</div>

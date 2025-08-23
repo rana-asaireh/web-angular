@@ -70,9 +70,18 @@ export class OrgStructureApproversModalComponent implements OnInit {
 		);
 		// Combine the main list with existing approvers without removing duplicates.
 		const allPossibleAdmins = this.adminsList.concat(existingApproverAdmins);
+		// Remove duplicate admins by _id
+		const uniqueAdminsMap = new Map<string, Admin>();
+		allPossibleAdmins.forEach(admin => {
+			if (admin?._id) {
+				uniqueAdminsMap.set(admin._id, admin);
+			}
+		});
+		const uniqueAdmins = Array.from(uniqueAdminsMap.values());
+
 		this.formGroup.value?.approvers?.forEach((level: any, index: number) => {
-			// Find Admins by selected IDs
-			const selectedAdmins = allPossibleAdmins.filter(admin => level?.admins?.includes(admin._id)) as any;
+			// Find Admins by selected IDs from uniqueAdmins
+			const selectedAdmins = uniqueAdmins.filter(admin => level?.admins?.includes(admin._id)) as any;
 			selectedApprovers.push({ order: index, unit_id: this.currentUnitId, admins: selectedAdmins });
 		});
 		// Map Admins to FinalApprovers (assuming minimal mapping, adjust as needed)
