@@ -842,8 +842,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					? {
 							...(jobPostAnswer && {
 								answer: jobPostAnswer,
-								comment: jobPostComment,
 							}),
+							...(jobPostAnswer &&
+								jobPostComment &&
+								sourceField.options?.some(({ option }) =>
+									Array.isArray(jobPostAnswer)
+										? jobPostAnswer.includes(option)
+										: option === jobPostAnswer,
+								) && { comment: jobPostComment }),
 					  }
 					: {}),
 			};
