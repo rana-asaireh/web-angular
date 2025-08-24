@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { ToastService } from './toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { HTTP_STATUS, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model';
 import * as Excel from 'exceljs';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -150,6 +150,13 @@ export class FilesService {
 			: (params.token = this.currentUserService?.getUserData()?.token);
 		const queryParams = new URLSearchParams(params).toString();
 		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
-		downloadFile(pathWithParams, fileName);
+		this.http.get(pathWithParams, { observe: 'response', responseType: 'blob' }).subscribe({
+			next: response => {
+				if (response.status === HTTP_STATUS.OK) {
+					downloadFile(pathWithParams, fileName);
+				}
+			},
+			error: () => {},
+		});
 	}
 }
