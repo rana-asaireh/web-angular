@@ -27,7 +27,7 @@
 
 	<hyr-button
 		[curve]="true"
-		(clicked)="oncloseButtonClicked()"
+		(clicked)="onCloseButtonClicked({ dismissModal: true })"
 		type="btn-light"
 		icon="ri-close-line"
 		class="align-self-baseline"
@@ -58,7 +58,7 @@
 		*ngIf="!!modalSchema.isCloseButtonShown"
 		[label]="modalSchema?.closeLabel || 'others.close'"
 		type="btn-secondary"
-		(clicked)="oncloseButtonClicked()"
+		(clicked)="onCloseButtonClicked({})"
 	></hyr-button>
 	<hyr-button
 		*ngIf="!!modalSchema.isSubmitButtonShown && modalSchema.type !== MODAL_TYPE.INFO"

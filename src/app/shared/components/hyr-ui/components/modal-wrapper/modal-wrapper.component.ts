@@ -39,8 +39,18 @@ export class ModalWrapperComponent implements OnInit {
 		this.submitClicked.emit();
 	}
 
-	oncloseButtonClicked(): void {
-		this.closeButtonClicked.emit();
+	onCloseButtonClicked({ dismissModal }: { dismissModal?: boolean }): void {
+		if (!this.isActiveModal() || !dismissModal) {
+			this.closeButtonClicked.emit();
+		}
 		this.activeModal.dismiss(false);
+	}
+
+	// We check for `activeModal` because this component can be used in multiple contexts:
+	// 1. Opened via `NgbModal.open()` → `activeModal` is provided by ng-bootstrap and can be dismissed/closed.
+	// 2. Rendered inline or via a template without `NgbModal` → `activeModal` is undefined, so we must fallback to emitting an event to the parent.
+	// This ensures the close/dismiss logic works safely in both cases.
+	private isActiveModal(): boolean {
+		return this.activeModal instanceof NgbActiveModal && !!Object.keys(this.activeModal).length;
 	}
 }

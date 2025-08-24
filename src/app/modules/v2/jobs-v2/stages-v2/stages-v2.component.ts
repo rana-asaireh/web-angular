@@ -568,7 +568,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				numberOfCandidates: numberOfCandidatesToMoveInBulkFeedback,
 			}) &&
 			!this.jobDetails?.closed_by &&
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE);
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE) ||
+				this.currentUserService.isRecruiter());
 		if (showCloseJobModal) {
 			this.jobsV2Service
 				.openCloseJobPostModal({

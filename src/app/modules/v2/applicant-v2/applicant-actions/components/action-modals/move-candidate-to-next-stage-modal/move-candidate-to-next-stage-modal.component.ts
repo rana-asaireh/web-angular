@@ -175,7 +175,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		const showCloseJobModal =
 			!jobDetailsForVacancy?.closed_by &&
 			willFulfillAllVacancies &&
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE);
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE) ||
+				this.currentUserService.isRecruiter());
 
 		showCloseJobModal ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}
