@@ -836,6 +836,16 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.jobExtraFields = (jobExtraFieldsSource ?? []).map(sourceField => {
 			const jobPostField = jobPostFieldsMap?.get(sourceField.key);
 			const { answer: jobPostAnswer, comment: jobPostComment, type: jobPostType } = jobPostField ?? {};
+			if (jobPostType !== sourceField.type) {
+				return sourceField;
+			}
+			const hasJobPostComment =
+				jobPostAnswer &&
+				jobPostComment &&
+				sourceField.options?.some(({ option }) =>
+					Array.isArray(jobPostAnswer) ? jobPostAnswer.includes(option) : option === jobPostAnswer,
+				);
+
 			return {
 				...sourceField,
 				...(jobPostField && jobPostType === sourceField.type
@@ -843,13 +853,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							...(jobPostAnswer && {
 								answer: jobPostAnswer,
 							}),
-							...(jobPostAnswer &&
-								jobPostComment &&
-								sourceField.options?.some(({ option }) =>
-									Array.isArray(jobPostAnswer)
-										? jobPostAnswer.includes(option)
-										: option === jobPostAnswer,
-								) && { comment: jobPostComment }),
+							...(hasJobPostComment && { comment: jobPostComment }),
 					  }
 					: {}),
 			};
