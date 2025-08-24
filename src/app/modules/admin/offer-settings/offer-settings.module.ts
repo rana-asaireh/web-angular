@@ -16,7 +16,6 @@ import { SubmitSalaryRangeComponent } from './salary-scale/salary-range/submit-s
 import { SubmitSalaryRangeFormComponent } from './salary-scale/salary-range/submit-salary-range-form/submit-salary-range-form.component';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit.component';
 import { SalaryScaleUnitsSubmitFormComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit-form/salary-scale-units-submit-form.component';
-import { OfferLetterPreviewComponent } from './offer-letters-list/offer-letter-preview/offer-letter-preview.component';
 import { OfferRequisitionComponent } from './offer-requisition/offer-requisition/offer-requisition.component';
 import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-requisition/offer-requisition-org-modal/offer-requisition-org-modal.component';
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
@@ -59,7 +58,6 @@ import { SalaryPositionModalComponent } from './salary-scale/salary-range/salary
 		SalaryScaleUnitsComponent,
 		SalaryScaleUnitsSubmitComponent,
 		SalaryScaleUnitsSubmitFormComponent,
-		OfferLetterPreviewComponent,
 		OfferRequisitionComponent,
 		OfferRequisitionOrgModalComponent,
 		OfferRequisitionSubmitComponent,
