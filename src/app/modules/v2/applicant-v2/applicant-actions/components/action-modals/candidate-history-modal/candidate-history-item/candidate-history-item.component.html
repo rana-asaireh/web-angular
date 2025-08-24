@@ -199,12 +199,34 @@
 			<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS">
 				{{ 'talent_acquisition.team_feeds' | translate }} :
 			</span>
-
-			<ng-container
-				[ngTemplateOutlet]="customComment"
-				[ngTemplateOutletContext]="{ $implicit: customComments(comment, stage.stage.stage) }"
+			<span
+				class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+				[ngbTooltip]="customComments({comment, stage:stage.stage.stage})"
 			>
-			</ng-container>
+				<ng-container
+					*ngFor="
+						let item of getCommentAsArray({ comment: comment.comment });
+						first as firstComment;
+						last as lastComment
+					"
+				>
+					<ng-container
+						*ngIf="getTranslatedAndFormattedComment({item,stage:stage.stage.stage}) as translatedComment"
+					>
+						<span
+							[ngClass]="{
+								'mr-1': !lastComment,
+								'text-primary':
+									firstComment &&
+									(comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER ||
+										comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER ||
+										comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER)
+							}"
+							>{{ translatedComment }}</span
+						>
+					</ng-container>
+				</ng-container>
+			</span>
 
 			<span class="mx-1" *ngIf="comment.at as actionDate"
 				>{{ 'others.on' | translate }}
