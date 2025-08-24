@@ -25,7 +25,7 @@ import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
@@ -62,10 +62,7 @@ export class JobPostSubmitService {
 		this.canEditApprovers =
 			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_APPROVERS);
-		this.canEditRecruiters =
-			isSuperAdminOrIsSiteEmployer ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
+		this.canEditRecruiters = false;
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
 	}
 

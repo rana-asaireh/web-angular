@@ -1,6 +1,6 @@
 <ng-container *ngIf="approversLevels?.length; else noApprovers">
-	<div class="d-flex py-2 text-capitalize" *ngFor="let approvers of approversLevels; let i = index">
-		<span class="text-nowrap align-self-center"
+	<div class="d-flex py-1 text-capitalize" *ngFor="let approvers of approversLevels; let i = index">
+		<span *ngIf="approversLevels.length > 1" class="text-nowrap align-self-center"
 			>{{ 'settings.offer_settings.approver' | translate }} {{ i + 1 }}<span class="mx-1">:</span></span
 		>
 		<span

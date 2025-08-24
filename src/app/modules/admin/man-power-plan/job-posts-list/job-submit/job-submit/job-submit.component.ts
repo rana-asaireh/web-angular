@@ -939,7 +939,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.selectedInviewsData,
 				this.approversLevels,
 			);
-			console.log(this.approversLevels);
 		}
 	}
 

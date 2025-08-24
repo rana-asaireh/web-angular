@@ -118,7 +118,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
-	@Input() approversLevels!: { [key: string]: UnitApprover[] };
+	@Input() approversLevels!: { [key: string]: UnitApprover[] | undefined };
 	@Output() approversLevelsChange = new EventEmitter();
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
@@ -2729,6 +2729,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const levelHiringManagers = this.orgStructureLevelHiringManagers?.get(
 			this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
 		);
+		this.approversLevels[level._id] = undefined;
 		levelApprovers?.reset();
 		levelApprovers?.disable();
 		levelHiringManagers?.reset();
