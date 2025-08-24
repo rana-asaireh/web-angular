@@ -178,6 +178,8 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
+		this.canShowBccStakeholders();
+		this.canShowNotifyCcStakeHolder = !!this.nextStage?.cc_stakeholders;
 	}
 
 	ngOnChanges(): void {
