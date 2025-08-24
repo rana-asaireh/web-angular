@@ -848,14 +848,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 			return {
 				...sourceField,
-				...(jobPostField && jobPostType === sourceField.type
-					? {
-							...(jobPostAnswer && {
-								answer: jobPostAnswer,
-							}),
-							...(hasJobPostComment && { comment: jobPostComment }),
-					  }
-					: {}),
+				...(jobPostAnswer && {
+					answer: jobPostAnswer,
+				}),
+				...(hasJobPostComment && { comment: jobPostComment }),
 			};
 		});
 	}
