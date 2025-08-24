@@ -230,7 +230,6 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	hideNotifyCandidate(): boolean {
 		const actionName = this.nextStage?.actions?.[0]?.name || '';
 		const unAllowedActionNames = [STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE];
-		console.log(this.notifyCandidateOnceMoved);
 		return (
 			unAllowedActionNames?.some(action => action === actionName && !this.notifyCandidateOnceMoved) ||
 			this.nextStage?.name === STAGE_ACTIONS.JUNK
