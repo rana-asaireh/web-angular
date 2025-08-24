@@ -11,7 +11,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class OfferLetterPreviewModalComponent {
 	@Input() offerLetterItem!: OfferLetter;
 	modalSchema: ModalWrapper = {
-		title: ' ',
+		title: 'talent_acquisition.preview',
 		isSubmitButtonShown: false,
 	};
 	constructor(public activeModal: NgbActiveModal) {}
