@@ -65,6 +65,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
+	notifyCandidateOnceMoved!: boolean;
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
 		label: 'talent_acquisition.move_to',
@@ -172,6 +173,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	loadWebsiteSettings(): void {
 		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
+		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
 		if (websiteSettings.matching_score_enabled) {
 			this.filter = {
@@ -228,8 +230,10 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	hideNotifyCandidate(): boolean {
 		const actionName = this.nextStage?.actions?.[0]?.name || '';
 		const unAllowedActionNames = [STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE];
+		console.log(this.notifyCandidateOnceMoved);
 		return (
-			unAllowedActionNames?.some(action => action === actionName) || this.nextStage?.name === STAGE_ACTIONS.JUNK
+			unAllowedActionNames?.some(action => action === actionName && !this.notifyCandidateOnceMoved) ||
+			this.nextStage?.name === STAGE_ACTIONS.JUNK
 		);
 	}
 
