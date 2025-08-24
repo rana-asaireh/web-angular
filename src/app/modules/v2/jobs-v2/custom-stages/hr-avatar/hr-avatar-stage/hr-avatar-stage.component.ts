@@ -32,7 +32,6 @@ export class HrAvatarStageComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getAssessments();
 		this.getAssessmentStatus();
 	}
 
@@ -51,18 +50,22 @@ export class HrAvatarStageComponent implements OnInit {
 			};
 		});
 	}
+
 	getAssessmentStatus(): void {
 		this.hrAvatarIntegrationService.getAssessmentsStatus({ applicantId: this.applicantId }).subscribe(result => {
 			this.assessmentStatusResult = result;
+			if (!this.assessmentStatusResult) {
+				this.getAssessments();
+			}
 		});
 	}
 
-	getSelectedAssessment(): string {
+	getSelectedAssessmentValue(): string {
 		return this.formGroup.get('assessment_package')?.value;
 	}
 
 	submitAssessment(): void {
-		const assessmentPackage = this.getSelectedAssessment();
+		const assessmentPackage = this.getSelectedAssessmentValue();
 
 		if (assessmentPackage) {
 			this.isLoading = true;

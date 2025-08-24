@@ -16,15 +16,15 @@
 					size="btn-lg"
 					[block]="true"
 					[loading]="isLoading"
-					[disabled]="!getSelectedAssessment()"
-					(click)="submitAssessment()"
+					[disabled]="!getSelectedAssessmentValue()"
+					(clicked)="submitAssessment()"
 				></hyr-button>
 			</div>
 
 			<div *ngIf="!!assessmentStatusResult" class="pb-4 px-3 mt-3">
-				<hyr-hr-avatar-integration-item
-					[hrAvatarIntegrationItem]="assessmentStatusResult.AssessmentResult"
-				></hyr-hr-avatar-integration-item>
+				<hyr-hr-avatar-status-item
+					[hrAvatarStatusItem]="assessmentStatusResult.AssessmentResult"
+				></hyr-hr-avatar-status-item>
 			</div>
 		</div>
 	</ng-template>
