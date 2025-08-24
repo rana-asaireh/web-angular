@@ -282,7 +282,7 @@ export class JobDetailsV2Component implements OnInit {
 			field =>
 				this.checkExtraFieldIfExists(field) &&
 				!this.websiteSettingsService.isHiddenField(field.label) &&
-				field.visible_to_jobseeker,
+				(this.canShowDetails || field.visible_to_jobseeker),
 		);
 	}
 
