@@ -2,10 +2,10 @@
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 no-gutters">
 			<div
-				class="d-flex flex-wrap align-items-center row-gap-1 flex-grow-1 px-0 mx-n1"
+				class="d-flex flex-wrap align-items-center row-gap-1 flex-grow-1 px-0"
 				[ngClass]="inputsFilterSchema.length ? 'col-xl-10' : 'col-lg-7'"
 			>
-				<div *ngIf="isShowSearchInput" class="col-12 col-xl-auto flex-grow-1 px-1">
+				<div *ngIf="isShowSearchInput" class="col-12 col-xl-auto flex-grow-1 px-0">
 					<hyr-dynamic-input-painter
 						*ngIf="searchInput"
 						[formGroup]="formGroup"
@@ -27,7 +27,7 @@
 				>
 					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
 				</div>
-				<div class="d-flex px-md-2">
+				<div class="d-flex px-xl-2">
 					<hyr-button
 						type="btn-primary"
 						size="btn-lg"
@@ -43,20 +43,19 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="d-flex col-12 col-xl-auto row-gap-1 no-gutters">
+			<div class="d-flex col-12 col-xl-auto no-gutters gap-1">
 				<hyr-dynamic-input-painter
 					*ngIf="isWithSortingInput"
 					[formGroup]="formGroup"
 					[inputData]="sortTypeInput"
 					(checkboxUpdated)="sortTypeChanged()"
 				></hyr-dynamic-input-painter>
-				<div class="col-12 col-xl-auto">
+				<div class="col-lg-12 col-xl-auto">
 					<hyr-dashboard-export
 						[path]="path"
 						[params]="params"
 						[dashboardFilterQueryString]="dashboardFilterQueryString"
 						[toastMessage]="toastMessage"
-						[isBlock]="true"
 					></hyr-dashboard-export>
 				</div>
 			</div>
