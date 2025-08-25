@@ -65,7 +65,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
-	notifyCandidateOnceMoved!: boolean;
+	notifyCandidateOnceMoved = false;
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
 		label: 'talent_acquisition.move_to',
@@ -231,7 +231,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		const actionName = this.nextStage?.actions?.[0]?.name || '';
 		const unAllowedActionNames = [STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE];
 		return (
-			unAllowedActionNames?.some(action => action === actionName && !this.notifyCandidateOnceMoved) ||
+			(!this.notifyCandidateOnceMoved && unAllowedActionNames?.some(action => action === actionName)) ||
 			this.nextStage?.name === STAGE_ACTIONS.JUNK
 		);
 	}
