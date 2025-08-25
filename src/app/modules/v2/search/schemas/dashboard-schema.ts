@@ -198,13 +198,9 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					label: 'job_post',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
-					// dataSource: 'jobPost',
 					searchable: true,
 					options: [],
 					answer: [],
-					schemaConfig: {
-						scrollToEndEnabled: true,
-					},
 				},
 			] as DynamicInput[],
 		},
