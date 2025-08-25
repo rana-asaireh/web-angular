@@ -81,6 +81,7 @@ export class HrAvatarStageComponent implements OnInit {
 								'technical_settings.hr_avatar_integration.assessment_submitted_successfully',
 							),
 						});
+						this.getAssessmentStatus();
 						this.refreshApplicant.emit();
 						this.isLoading = false;
 					},
