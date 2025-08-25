@@ -200,6 +200,9 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					searchable: true,
 					options: [],
 					answer: [],
+					schemaConfig: {
+						scrollToEndEnabled: true,
+					},
 				},
 			] as DynamicInput[],
 		},

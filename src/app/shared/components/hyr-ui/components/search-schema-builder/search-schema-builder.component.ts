@@ -537,15 +537,24 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			},
 			jobPost: () => {
 				const param = {
-					search: name,
-					page: this.getPageForScroll(filterInput, loadMoreContent),
+					term: name,
+					page: this.getPageForScroll(filterInput, true),
 				};
+
 				return this.jobSeekerJobsService.getPublicJobsList(param).subscribe(data => {
+					const filterOptions = filterInput.options;
 					filterInput.options = data?.hits?.hits?.map(job => {
 						return {
 							_id: job._id,
 							option: job._source.basic_details?.title + ' - ' + job._source.job_post_number,
 						};
+					});
+					this.loadDataOnScroll({
+						filterInput,
+						page: param.page,
+						loadMoreContent,
+						nextPage: param.page + 1,
+						filterOptions,
 					});
 					filterInput.keyReference = Math.random();
 				});
