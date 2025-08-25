@@ -85,6 +85,18 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.sharedApplicantsSchema = sharedApplicantsSchema.map(section => {
+			return {
+				...section,
+				filter_inputs: section.filter_inputs.filter(input => {
+					if (input.key === 'expected_monthly_salary') {
+						return !this.websiteSettings.hide_salary_expectations_in_shared_applicants;
+					}
+					return true;
+				}),
+			};
+			return section;
+		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
