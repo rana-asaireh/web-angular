@@ -339,7 +339,7 @@
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
         },
         "hr_avatar_integration": {
-            "list_of_catalog": "قائمة الكتالوج",
+            "list_of_catalog": "قائمة العناصر",
             "assessment_packages": "حزم التقييم",
             "submit": "إرسال",
             "error": "خطأ",
