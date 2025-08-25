@@ -833,10 +833,27 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			return;
 		}
 		const jobPostFieldsMap = new Map((jobExtraFieldsFromJobPost || []).map(field => [field.key, field]));
-		this.jobExtraFields = (jobExtraFieldsSource ?? []).map(sourceField => ({
-			...sourceField,
-			...(jobPostFieldsMap.has(sourceField.key) ? jobPostFieldsMap.get(sourceField.key) : {}),
-		}));
+		this.jobExtraFields = (jobExtraFieldsSource ?? []).map(sourceField => {
+			const jobPostField = jobPostFieldsMap?.get(sourceField.key);
+			const { answer: jobPostAnswer, comment: jobPostComment, type: jobPostType } = jobPostField ?? {};
+			if (jobPostType !== sourceField.type) {
+				return sourceField;
+			}
+			const hasJobPostComment =
+				jobPostAnswer &&
+				jobPostComment &&
+				sourceField.options?.some(({ option }) =>
+					Array.isArray(jobPostAnswer) ? jobPostAnswer.includes(option) : option === jobPostAnswer,
+				);
+
+			return {
+				...sourceField,
+				...(jobPostAnswer && {
+					answer: jobPostAnswer,
+				}),
+				...(hasJobPostComment && { comment: jobPostComment }),
+			};
+		});
 	}
 
 	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
