@@ -187,5 +187,21 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 				},
 			] as DynamicInput[],
 		},
+		{
+			key: 'job_post',
+			label: 'job_post',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, multiple: true },
+					key: 'job_post',
+					label: 'job_post',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					dataSource: 'jobPost',
+					searchable: true,
+					options: [],
+					answer: [],
+				},
+			] as DynamicInput[],
+		},
 	];
 };
