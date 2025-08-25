@@ -24,7 +24,6 @@ import { Subscription } from 'rxjs';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
-import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -81,7 +80,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private jobPostListService: JobPostListService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private auditLogService: AuditLogService,
-		private jobSeekerJobsService: JobSeekerJobsService,
 	) {}
 
 	ngOnChanges(): void {
@@ -531,30 +529,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							_id: module,
 							option: module,
 						};
-					});
-					filterInput.keyReference = Math.random();
-				});
-			},
-			jobPost: () => {
-				const param = {
-					term: name,
-					page: this.getPageForScroll(filterInput, true),
-				};
-
-				return this.jobSeekerJobsService.getPublicJobsList(param).subscribe(data => {
-					const filterOptions = filterInput.options;
-					filterInput.options = data?.hits?.hits?.map(job => {
-						return {
-							_id: job._id,
-							option: job._source.basic_details?.title + ' - ' + job._source.job_post_number,
-						};
-					});
-					this.loadDataOnScroll({
-						filterInput,
-						page: param.page,
-						loadMoreContent,
-						nextPage: param.page + 1,
-						filterOptions,
 					});
 					filterInput.keyReference = Math.random();
 				});
