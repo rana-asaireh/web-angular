@@ -161,6 +161,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 								dropdown_values_key: formField.dropdown_values_key,
 								config: formField.config,
 								validations: formField.validations,
+								hint: formField?.hint,
 							});
 						}
 
@@ -184,6 +185,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 										dropdown_values_key: compositeField.dropdown_values_key,
 										config: compositeField.config,
 										validations: compositeField.validations,
+										hint: formField?.hint,
 									});
 								}
 							});
@@ -211,6 +213,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
+		inputConfigModalReference.componentInstance.showHint = true;
 		inputConfigModalReference.componentInstance.inputData = objectDeepCopy(field);
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;

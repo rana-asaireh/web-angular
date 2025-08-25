@@ -42,6 +42,7 @@ export interface DynamicInput {
 	deleted?: boolean;
 	dependency?: Dependency[];
 	translations?: Translation;
+	hint?: FieldHint;
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;
@@ -272,4 +273,8 @@ export interface DateObjectFormat {
 
 export interface DynamicDocumentInputAnswer {
 	[key: string]: string;
+}
+export interface FieldHint {
+	name: string;
+	translations: Translation;
 }

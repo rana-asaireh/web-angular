@@ -9,7 +9,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -51,6 +51,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
 	@Input() showWithComment = true;
+	@Input() showHint = false;
 	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
@@ -169,6 +170,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	});
 	inputLabelAr: DynamicInput | undefined;
 	inputLabelEn: DynamicInput | undefined;
+	inputHintEn: DynamicInput | undefined;
+	inputHintAr: DynamicInput | undefined;
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -510,6 +513,21 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		};
 	}
 
+	generateHintInputs(): void {
+		this.inputHintEn = {
+			key: 'inputHintEN',
+			label: 'settings.form_builder.hint_en',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			placeholder: 'others.enter_v2',
+		};
+		this.inputHintAr = {
+			key: 'inputHintAR',
+			label: 'settings.form_builder.hint_ar',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			placeholder: 'others.enter_v2',
+		};
+	}
+
 	get isJoiningDate(): boolean {
 		return this.formGroup?.value?.is_joining_date;
 	}
@@ -624,7 +642,28 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
+	addHintValidators(): void {
+		const hintENControl = this.formGroup.get('inputHintEN');
+		const hintARControl = this.formGroup.get('inputHintAR');
 
+		hintENControl?.valueChanges.subscribe(value => {
+			if (value) {
+				hintARControl?.setValidators(Validators.required);
+			} else {
+				hintARControl?.clearValidators();
+			}
+			hintARControl?.updateValueAndValidity({ emitEvent: false });
+		});
+
+		hintARControl?.valueChanges.subscribe(value => {
+			if (value) {
+				hintENControl?.setValidators(Validators.required);
+			} else {
+				hintENControl?.clearValidators();
+			}
+			hintENControl?.updateValueAndValidity({ emitEvent: false });
+		});
+	}
 	initializeForm(): void {
 		this.choice = new TextArea({
 			key: 'choice',
@@ -639,6 +678,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
+
+		if (this.showHint) {
+			this.generateHintInputs();
+		}
 
 		this.initializeJoiningDateCheckBox({
 			value: !!this.inputData?.is_joining_date,
@@ -699,6 +742,17 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		if (!this.showTranslatedLabels && this.showLabel) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		}
+		if (this.showHint && this.inputHintEn && this.inputHintAr) {
+			this.formGroup.addControl(
+				'inputHintEN',
+				this.fb.control(this.inputData?.hint?.translations?.EN?.name || ''),
+			);
+			this.formGroup.addControl(
+				'inputHintAR',
+				this.fb.control(this.inputData?.hint?.translations?.AR?.name || ''),
+			);
+			this.addHintValidators();
 		}
 		if (this.inputData?.type === REFERENCE_CHECK) {
 			this.addReferenceLimitsControlsToFormGroup();
@@ -823,6 +877,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'is_joining_date',
 			'is_joining_date_time',
 			'add_signature',
+			'inputHintEN',
+			'inputHintAR',
 		].forEach(control => this.formGroup.removeControl(control));
 	}
 

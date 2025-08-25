@@ -17,7 +17,7 @@ import {
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
 import { combineLatest } from 'rxjs';
-import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { COMPOSITE, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -89,7 +89,13 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			rows: 5,
 		},
 	};
-
+	DEFAULT_HINT = {
+		name: '',
+		translations: {
+			AR: { name: '' },
+			EN: { name: '' },
+		},
+	};
 	descriptionArInput: DynamicInput = {
 		key: 'description_ar',
 		label: 'settings.form_builder.form_description_ar_label',
@@ -425,6 +431,23 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.formSteps[this.activeStepNumber].sections[event.sectionIndex] = { ...event.section };
 		this.getAvailableInputsList(true);
 	}
+	prepareFields({ fields }: { fields: DynamicInput[] }): any[] {
+		return fields.map(field => {
+			if (field.type === COMPOSITE && Array.isArray(field.children)) {
+				return {
+					...field,
+					children: field.children.map(child => ({
+						...child,
+						hint: child.hint ?? this.DEFAULT_HINT,
+					})),
+				};
+			}
+			return {
+				...field,
+				hint: field.hint ?? this.DEFAULT_HINT,
+			};
+		});
+	}
 
 	submitRegistrationForm(): void {
 		this.mainRegistrationFormGroup?.get('formName')?.markAllAsTouched();
@@ -467,7 +490,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 						sections: step.sections.map((section: RegistrationFormSection, index: number) => {
 							return {
 								title: this.formStepsArray.value[stepIndex]?.sections?.[index]?.sectionTitle,
-								fields: section.fields,
+								fields: this.prepareFields({ fields: section.fields }),
 							};
 						}),
 					};

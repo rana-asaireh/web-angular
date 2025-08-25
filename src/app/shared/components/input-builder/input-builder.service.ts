@@ -20,6 +20,7 @@ export class InputBuilderService {
 		isWithTranslations = false,
 		removeControllerOnDestroy = false,
 		selectedJoiningDate?: SelectedDate[],
+		isWithHint = false,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		return {
@@ -48,6 +49,19 @@ export class InputBuilderService {
 					},
 					EN: {
 						label: formValues.inputLabelEN,
+					},
+				},
+			}),
+			...(isWithHint && {
+				hint: {
+					name: formValues?.inputHintEN || formValues?.inputHintAR || '',
+					translations: {
+						AR: {
+							name: formValues?.inputHintAR || '',
+						},
+						EN: {
+							name: formValues?.inputHintEN || '',
+						},
 					},
 				},
 			}),
