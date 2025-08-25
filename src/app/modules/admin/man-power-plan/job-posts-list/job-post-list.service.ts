@@ -701,7 +701,7 @@ export class JobPostListService {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
-	isJobPostOnHold(jobPost: JobPostGETModel): boolean {
+	isJobPostOnHold(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.PUBLISHED_ON_HOLD;
 	}
