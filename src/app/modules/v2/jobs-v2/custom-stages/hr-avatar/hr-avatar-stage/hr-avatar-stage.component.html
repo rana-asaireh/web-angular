@@ -4,7 +4,10 @@
 			<div class="border-bottom px-3 py-2 mt-2">
 				<h6>{{ 'technical_settings.hr_avatar_integration.list_of_catalog' | translate }}</h6>
 			</div>
-			<div *ngIf="!assessmentStatusResult" class="d-flex flex-wrap align-items-end pb-4 px-3 mt-3">
+			<div
+				*ngIf="!assessmentStatusResult?.AssessmentResult"
+				class="d-flex flex-wrap align-items-end pb-4 px-3 mt-3"
+			>
 				<hyr-dynamic-input-painter
 					[inputData]="assessmentPackages"
 					[formGroup]="formGroup"
@@ -21,7 +24,7 @@
 				></hyr-button>
 			</div>
 
-			<div *ngIf="!!assessmentStatusResult" class="pb-4 px-3 mt-3">
+			<div *ngIf="!!assessmentStatusResult?.AssessmentResult" class="pb-4 px-3 mt-3">
 				<hyr-hr-avatar-status-item
 					[hrAvatarStatusItem]="assessmentStatusResult.AssessmentResult"
 				></hyr-hr-avatar-status-item>

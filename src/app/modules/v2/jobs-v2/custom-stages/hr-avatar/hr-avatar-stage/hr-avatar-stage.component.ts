@@ -54,7 +54,7 @@ export class HrAvatarStageComponent implements OnInit {
 	getAssessmentStatus(): void {
 		this.hrAvatarIntegrationService.getAssessmentsStatus({ applicantId: this.applicantId }).subscribe(result => {
 			this.assessmentStatusResult = result;
-			if (!this.assessmentStatusResult) {
+			if (!this.assessmentStatusResult?.AssessmentResult) {
 				this.getAssessments();
 			}
 		});
