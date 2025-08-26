@@ -1,0 +1,18 @@
+<ng-container *ngIf="approversLevels?.length; else noApprovers">
+	<div class="d-flex py-1 text-capitalize" *ngFor="let approvers of approversLevels; let i = index">
+		<span *ngIf="approversLevels.length > 1" class="text-nowrap align-self-center"
+			>{{ 'settings.offer_settings.approver' | translate }} {{ i + 1 }}<span class="mx-1">:</span></span
+		>
+		<span
+			class="name-container rounded bg-gray-700-light text-color text-center fs-14 py-1 px-2 mr-2"
+			*ngFor="let item of approvers?.admins; let last = last"
+		>
+			{{ item.full_name }}
+		</span>
+	</div>
+</ng-container>
+<ng-template #noApprovers>
+	<div class="py-1">
+		<span class="text-muted">{{ 'settings.org_structure.no_approvers' | translate }}</span>
+	</div>
+</ng-template>

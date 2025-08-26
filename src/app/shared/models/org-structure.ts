@@ -63,8 +63,8 @@ export interface HiringManager {
 }
 
 export interface Unit {
-	approvers?: any[];
-	hiring_managers?: any[];
+	approvers?: any;
+	hiring_managers?: Admin[];
 	level?: UnitLevel | string;
 	parent?: string;
 	name?: string;
@@ -78,8 +78,8 @@ export interface Unit {
 	number_of_children?: number;
 	translations: Translation;
 	can_assign_recruiter?: boolean;
-	offer_requisition_approvers?: Admin[];
-	job_vacancy_approvers?: string[];
+	offer_requisition_approvers?: any;
+	job_vacancy_approvers?: any;
 }
 
 export interface UnitLevel {
@@ -90,6 +90,10 @@ export interface UnitModel extends Omit<Unit, 'level'> {
 	level?: string;
 }
 
+export interface MultiLevelApprovers {
+	multi_level: boolean;
+	approvers: FinalApprovers[];
+}
 export interface OrgStructureUnitModel extends PaginatedResponse {
 	docs: Unit[];
 }

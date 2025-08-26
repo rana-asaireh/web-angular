@@ -4,6 +4,7 @@
         "approve_action": "الموافقة عليها",
         "reject_action": "رفضها",
         "send_to_unsuccessful":"ارسال الى الطلبات غير الناجحة",
+        "multi_approval": "الموافقة المتعددة",
         "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
         "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",

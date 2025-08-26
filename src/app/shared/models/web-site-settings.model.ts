@@ -140,6 +140,7 @@ export interface WebsiteSettings {
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
 	show_referred_candidates_from_candidate_side: boolean;
+	enable_multi_level_approvals: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;

@@ -4,6 +4,7 @@
         "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
         "approve_action": "approve",
         "reject_action": "reject",
+        "multi_approval": "Multi Approval",
         "generating_report" : "Generating report, it will be sent to your email.",
         "select_client" : "Select Client",
         "move_to_unsuccessful_stage" : "Close the job without changing the status of candidates",

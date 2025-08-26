@@ -30,7 +30,7 @@ import { Admin as AdminUser } from '@shared/models/admin.model';
 
 export interface UnitApprover {
 	unit_id: string;
-	admins: string[];
+	admins: any[];
 	status?: Status;
 }
 export interface JobRequestLimited {
@@ -56,6 +56,7 @@ export interface FinalApprovers {
 	admins: AdminUser[];
 	order: number;
 	status?: Status;
+	unit_id?: string;
 }
 export interface BasicDetails {
 	title: string;
