@@ -150,6 +150,11 @@ export class FilesService {
 			: (params.token = this.currentUserService?.getUserData()?.token);
 		const queryParams = new URLSearchParams(params).toString();
 		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
-		downloadFile(pathWithParams, fileName);
+		this.http.get(pathWithParams).subscribe({
+			next: () => {
+				downloadFile(pathWithParams, fileName);
+			},
+			error: () => {},
+		});
 	}
 }
