@@ -137,8 +137,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	preview(): void {
 		const modalRef = this.modalService.open(OfferLetterPreviewModalComponent, {
 			size: 'xl',
-			centered: true,
-			scrollable: true,
 		});
 		modalRef.componentInstance.offerLetterItem = this.offerLetterItemDetails;
 	}

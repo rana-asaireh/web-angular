@@ -24,12 +24,11 @@ export class OfferLettersItemComponent {
 	openPreviewOfferModal(): void {
 		const modalRef = this.modalService.open(OfferLetterPreviewModalComponent, {
 			size: 'xl',
-			centered: true,
 		});
 		modalRef.componentInstance.offerLetterItem = this.offerLetterItem;
 	}
 
-	navigateToUpdatePage(isPreview: boolean): void {
+	navigateToUpdatePage(): void {
 		let pageRoute =
 			this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER
 				? OFFER_SETTINGS_ROUTES.ADMIN_OFFER_SETTINGS_OFFER_LETTERS_UPDATE
@@ -37,16 +36,6 @@ export class OfferLettersItemComponent {
 
 		pageRoute = pageRoute.replace('$ID', this.offerLetterItem._id);
 
-		this.router.navigate([pageRoute], {
-			queryParams: { NavigateToList: isPreview, isPreview },
-		});
-	}
-
-	onUpdate(isPreview = false): void {
-		if (isPreview) {
-			this.openPreviewOfferModal();
-		} else {
-			this.navigateToUpdatePage(isPreview);
-		}
+		this.router.navigate([pageRoute]);
 	}
 }
