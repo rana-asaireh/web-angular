@@ -275,7 +275,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	enableAttachInviewsReportToRegretEmail: DynamicInput = {
 		key: 'attach_inviews_report_to_regret_email',
-		label: 'technical_settings.enable_attach_inviews_report_to_regret_email',
+		label: 'technical_settings.attach_inviews_report_to_regret_email',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
