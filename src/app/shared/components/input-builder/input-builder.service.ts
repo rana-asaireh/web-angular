@@ -52,19 +52,7 @@ export class InputBuilderService {
 					},
 				},
 			}),
-			...(isWithHint && {
-				hint: {
-					name: formValues?.inputHintEN || formValues?.inputHintAR || '',
-					translations: {
-						AR: {
-							name: formValues?.inputHintAR || '',
-						},
-						EN: {
-							name: formValues?.inputHintEN || '',
-						},
-					},
-				},
-			}),
+
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			...(isNotNullable(formValues.multiple ?? inputData?.multiple) && {
 				multiple: formValues.multiple ?? inputData?.multiple,
@@ -117,6 +105,19 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
 				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
+				...(isWithHint && {
+					hint: {
+						name: formValues?.inputHintEN || formValues?.inputHintAR || '',
+						translations: {
+							AR: {
+								name: formValues?.inputHintAR || '',
+							},
+							EN: {
+								name: formValues?.inputHintEN || '',
+							},
+						},
+					},
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

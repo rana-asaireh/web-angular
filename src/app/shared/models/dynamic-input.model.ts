@@ -42,7 +42,6 @@ export interface DynamicInput {
 	deleted?: boolean;
 	dependency?: Dependency[];
 	translations?: Translation;
-	hint?: FieldHint;
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;
@@ -70,6 +69,7 @@ export interface DynamicInput {
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
 	prefix?: string;
+	hint?: FieldHint;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;

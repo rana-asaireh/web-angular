@@ -61,9 +61,11 @@
 					*ngIf="inputHintEn"
 					[inputData]="inputHintEn"
 					[formGroup]="formGroup"
+					(textBoxChanged)="hintEnValidatorsChange($event)"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					*ngIf="inputHintAr"
+					(textBoxChanged)="hintArValidatorsChange($event)"
 					[inputData]="inputHintAr"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>

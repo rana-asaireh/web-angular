@@ -642,27 +642,37 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
-	addHintValidators(): void {
+	updateHintValidators({
+		currentControl,
+		hintLanguage,
+	}: {
+		hintLanguage: typeof LANGUAGE[keyof typeof LANGUAGE];
+		currentControl: FormControl;
+	}): void {
 		const hintENControl = this.formGroup.get('inputHintEN');
 		const hintARControl = this.formGroup.get('inputHintAR');
+		if (!hintENControl || !hintARControl) {
+			return;
+		}
+		const otherControl = hintLanguage === LANGUAGE.EN ? hintARControl : hintENControl;
+		if (currentControl.value) {
+			otherControl.setValidators(Validators.required);
+		} else if (otherControl.value) {
+			currentControl.setValidators(Validators.required);
+		} else {
+			hintENControl.clearValidators();
+			hintARControl.clearValidators();
+		}
+		hintENControl.updateValueAndValidity();
+		hintARControl.updateValueAndValidity();
+	}
 
-		hintENControl?.valueChanges.subscribe(value => {
-			if (value) {
-				hintARControl?.setValidators(Validators.required);
-			} else {
-				hintARControl?.clearValidators();
-			}
-			hintARControl?.updateValueAndValidity({ emitEvent: false });
-		});
+	hintEnValidatorsChange(event: { event: { control: FormControl } }): void {
+		this.updateHintValidators({ hintLanguage: LANGUAGE.EN, currentControl: event.event.control });
+	}
 
-		hintARControl?.valueChanges.subscribe(value => {
-			if (value) {
-				hintENControl?.setValidators(Validators.required);
-			} else {
-				hintENControl?.clearValidators();
-			}
-			hintENControl?.updateValueAndValidity({ emitEvent: false });
-		});
+	hintArValidatorsChange(event: { event: { control: FormControl } }): void {
+		this.updateHintValidators({ hintLanguage: LANGUAGE.AR, currentControl: event.event.control });
 	}
 	initializeForm(): void {
 		this.choice = new TextArea({
@@ -715,6 +725,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
 			}
+			if (this.showHint && this.inputHintEn && this.inputHintAr) {
+				this.inputHintAr.answer = [this.inputData?.config?.hint?.translations?.AR?.name || ''];
+				this.inputHintEn.answer = [this.inputData?.config?.hint?.translations?.EN?.name || ''];
+			}
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;
@@ -742,17 +756,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		if (!this.showTranslatedLabels && this.showLabel) {
 			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
-		}
-		if (this.showHint && this.inputHintEn && this.inputHintAr) {
-			this.formGroup.addControl(
-				'inputHintEN',
-				this.fb.control(this.inputData?.hint?.translations?.EN?.name || ''),
-			);
-			this.formGroup.addControl(
-				'inputHintAR',
-				this.fb.control(this.inputData?.hint?.translations?.AR?.name || ''),
-			);
-			this.addHintValidators();
 		}
 		if (this.inputData?.type === REFERENCE_CHECK) {
 			this.addReferenceLimitsControlsToFormGroup();
