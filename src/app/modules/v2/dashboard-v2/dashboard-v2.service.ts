@@ -29,7 +29,6 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-columns-schema';
 import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
-import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 
@@ -172,7 +171,7 @@ export class DashboardV2Service {
 				creation_date: this.localizedDatePipe.transform(applicantData?.created_at, DEFAULT_DATE_FORMAT) ?? '',
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
-				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
+				joining_date: this.localizedDatePipe.transform(applicantData?.joining_date, DEFAULT_DATE_FORMAT) ?? '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
@@ -193,15 +192,6 @@ export class DashboardV2Service {
 				},
 			};
 		});
-	}
-
-	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
-		const filteredOffersThatHasJoiningDate = applicant.job_offers?.filter(
-			({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date,
-		);
-		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.pop()?.approved_by_jobseeker?.joining_date;
-
-		return this.localizedDatePipe.transform(lastOfferJoiningDate, DEFAULT_DATE_FORMAT);
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
