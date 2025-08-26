@@ -237,7 +237,7 @@
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
-        "hide_salary_expectations": "إخفاء توقعات الراتب في صفحة المتقدمين المُشاركين",
+        "hide_salary_expectations_in_shared_applicants": "إخفاء توقعات الراتب في صفحة المتقدمين المُشاركين",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
         "hide_comment_section_in_evaluation_form": "إخفاء قسم التعليق في نموذج التقييم",

@@ -235,7 +235,7 @@
         "google_meet_secret_id": "Google Meet Secret Id",
         "google_meet_enabled": "Enabled",
         "hide_salary_scale": "Hide salary scale for hiring manager",
-        "hide_salary_expectations": "Hide Salary Expectations in Shared Applicants",
+        "hide_salary_expectations_in_shared_applicants": "Hide Salary Expectations in Shared Applicants",
         "hiring_manager_settings": "Hiring Manager Settings",
         "edit_job_on_request": "Enable Edit Job Request",
         "comment_on_request_job": "Enable Comment On Job Request",

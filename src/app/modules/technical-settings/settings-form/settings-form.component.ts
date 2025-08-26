@@ -511,7 +511,7 @@ export class SettingsFormComponent implements OnInit {
 
 	hideSalaryExpectationsInSharedApplicants: DynamicInput = {
 		key: 'hide_salary_expectations_in_shared_applicants',
-		label: 'technical_settings.hide_salary_expectations',
+		label: 'technical_settings.hide_salary_expectations_in_shared_applicants',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {

@@ -21,6 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Stage } from '@shared/models/stages.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -43,7 +44,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
-	sharedApplicantsSchema = [...sharedApplicantsSchema];
+	sharedApplicantsSchema: FiltersSchema[] = [];
 	websiteSettings!: WebsiteSettings;
 	numberOfSharedOffer = 0;
 	sortInput: DynamicInput = {
@@ -85,17 +86,9 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.sharedApplicantsSchema = sharedApplicantsSchema.map(section => {
-			return {
-				...section,
-				filter_inputs: section.filter_inputs.filter(input => {
-					if (input.key === 'expected_monthly_salary') {
-						return !this.websiteSettings.hide_salary_expectations_in_shared_applicants;
-					}
-					return true;
-				}),
-			};
-			return section;
+		this.sharedApplicantsSchema = sharedApplicantsSchema({
+			hide_salary_expectations_in_shared_applicants: !this.websiteSettings
+				.hide_salary_expectations_in_shared_applicants,
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
