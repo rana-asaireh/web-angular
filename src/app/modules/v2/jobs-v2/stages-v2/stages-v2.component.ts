@@ -569,11 +569,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			bulk_back_to_stage: $event.bulk_back_to_stage,
 			check_list_items_approvers: $event?.check_list_items_approvers,
 			cc_stakeholders: $event.cc_stakeholders ?? false,
-			cc_stakeholders_emails: $event.cc_stakeholders_emails ?? [],
-			cc_stakeholders_roles: $event.cc_stakeholders_roles ?? [],
+			...($event?.cc_stakeholders && {
+				cc_stakeholders_emails: $event.cc_stakeholders_emails ?? [],
+				cc_stakeholders_roles: $event.cc_stakeholders_roles ?? [],
+			}),
 			bcc_stakeholders: $event?.bcc_stakeholders ?? false,
-			bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
-			bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
+			...($event?.bcc_stakeholders && {
+				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
+				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
+			}),
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService
