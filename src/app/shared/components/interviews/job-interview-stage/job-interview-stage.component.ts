@@ -345,6 +345,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
 			const modalReference = this.modalService.open(ModalComponent);
+			this.interviewActionModal = modalReference;
 
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.inputs = fields;
@@ -372,6 +373,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					extraFieldValues: formValue,
 					modalRef: modalReference,
 				});
+			});
+
+			modalReference.result.finally(() => {
+				this.resetAndCloseInterviewLoading();
 			});
 		});
 	}
