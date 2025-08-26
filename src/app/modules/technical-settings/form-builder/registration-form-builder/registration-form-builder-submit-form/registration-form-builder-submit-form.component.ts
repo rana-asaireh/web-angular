@@ -89,6 +89,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			rows: 5,
 		},
 	};
+
 	descriptionArInput: DynamicInput = {
 		key: 'description_ar',
 		label: 'settings.form_builder.form_description_ar_label',

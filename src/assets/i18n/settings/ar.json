@@ -1734,6 +1734,8 @@
             "number_of_questions": "عدد الأسئلة"
         },
         "form_builder": {
+            "hint_ar":"تلميح الحقل بالعربية",
+            "hint_en":"تلميح الحقل بالإنجليزية",
             "internal_data_hub":"مركز البيانات الداخلي",
             "visibility" : "الرؤية",
             "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",
