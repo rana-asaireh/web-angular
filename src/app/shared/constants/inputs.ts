@@ -12,6 +12,7 @@ export const CONTROLLER_TYPES = {
 	EMAIL: 'email',
 	WILD_SLIDER: 'wild-slider',
 	COLOR_PICKER: 'color-picker',
+	EDITOR: 'editor',
 };
 
 export const WILD_SLIDER = 'wild_slider';
@@ -52,6 +53,7 @@ export const FORM_INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 	TIME_PICKER: 'timePicker',
+	EDITOR: 'editor',
 };
 
 export const INPUT_BUILDER_TYPES = {

@@ -1023,7 +1023,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		options: [],
 	};
-
 	ageGroup: DynamicInput = {
 		key: 'age_group',
 		placeholder: '',
@@ -1705,8 +1704,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.similarMajors,
 			});
 			// in full details mode
-			this.addFormControlToFormGroup({ name: 'jobDescription', key: 'jobDescription' });
-			this.addFormControlToFormGroup({ name: 'jobRequirements', key: 'jobRequirements' });
 			this.addFormControlToFormGroup({
 				name: this.registrationFormsDropdown.key,
 				key: this.registrationFormsDropdown.key,

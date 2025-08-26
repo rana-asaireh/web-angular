@@ -158,6 +158,15 @@
 			[form]="form"
 			(valueChanged)="valueChanged.emit($event)"
 		></hyr-wild-slider>
+
+		<hyr-editor
+			*ngSwitchCase="CONTROLLER_TYPES.EDITOR"
+			[isDisabled]="disabled"
+			[inputSchema]="input"
+			[formGroup]="form"
+			[customConfigurations]="input.config?.editorConfig"
+		>
+		</hyr-editor>
 	</div>
 
 	<!-- Hint message -->

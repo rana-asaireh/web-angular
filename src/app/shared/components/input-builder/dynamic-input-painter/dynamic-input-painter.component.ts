@@ -28,6 +28,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { Editor } from '@shared/components/editor/editor';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -453,6 +454,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						hideTopLabel: true,
 					},
+				});
+				this.addSchemaControl();
+				break;
+			case CONTROLLER_TYPES.EDITOR:
+				this.inputSchema = new Editor({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '',
+					config: {
+						...this.inputData.config,
+					},
+					validation: { ...this.inputData?.validations },
 				});
 				this.addSchemaControl();
 				break;
