@@ -52,7 +52,6 @@ export class InputBuilderService {
 					},
 				},
 			}),
-
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			...(isNotNullable(formValues.multiple ?? inputData?.multiple) && {
 				multiple: formValues.multiple ?? inputData?.multiple,
