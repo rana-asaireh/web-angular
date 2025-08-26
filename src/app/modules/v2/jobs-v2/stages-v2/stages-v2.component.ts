@@ -516,7 +516,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
 		check_list_items_approvers?: EditApprovalsModalResultData;
-		bcc_stakeholders?: string[];
+		cc_stakeholders?: boolean;
+		cc_stakeholders_emails?: string[];
+		cc_stakeholders_roles?: string[];
+		bcc_stakeholders?: boolean;
 		bcc_stakeholders_emails?: string[];
 		bcc_stakeholders_roles?: string[];
 		modalRef?: NgbModalRef;
@@ -565,11 +568,16 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
 			check_list_items_approvers: $event?.check_list_items_approvers,
+
+			// CC Stakeholders - تأكد من إرسال القيم بشكل صحيح
+			cc_stakeholders: $event.cc_stakeholders ?? false,
+			cc_stakeholders_emails: $event.cc_stakeholders_emails ?? [],
+			cc_stakeholders_roles: $event.cc_stakeholders_roles ?? [],
+
+			// BCC Stakeholders
 			bcc_stakeholders: $event?.bcc_stakeholders ?? false,
-			...($event?.bcc_stakeholders && {
-				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
-				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
-			}),
+			bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
+			bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService

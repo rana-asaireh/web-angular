@@ -228,4 +228,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.initNotifyCandidateInput(!websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
 	}
+
+	shouldShowStakeholders(): boolean {
+		return this.hideNotifyCandidate() && !!this.formGroup.value?.notify_candidate;
+	}
 }

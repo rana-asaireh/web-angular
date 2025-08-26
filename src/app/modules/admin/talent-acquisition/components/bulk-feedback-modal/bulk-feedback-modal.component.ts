@@ -21,7 +21,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { BCC_STAKEHOLDERS_KEY, CC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -158,6 +158,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
 	bccStakeholders: DynamicInput | undefined;
 	canShowNotifyBccStakeholders = false;
+	canShowNotifyCcStakeHolder? = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -177,10 +178,12 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
 		this.canShowBccStakeholders();
+		this.canShowCcStakeholders();
 	}
 
 	ngOnChanges(): void {
 		this.canShowBccStakeholders();
+		this.canShowCcStakeholders();
 	}
 
 	ngAfterViewInit(): void {
@@ -248,6 +251,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		return !!(
 			!!this.nextStage?.actions?.length &&
 			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
+				this.nextStage?.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE ||
 				this.nextStage?.name === STAGE_ACTIONS.JUNK)
 		);
 	}
@@ -390,9 +394,18 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
+		const notifyCandidate = this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false;
+		const isNotifyCandidateAvailable = this.showNotifyCandidateInput;
+
+		const ccStakeholdersEnabled =
+			isNotifyCandidateAvailable && notifyCandidate && !!this.formGroup.value?.[CC_STAKEHOLDERS_KEY];
+		const ccStakeholdersData =
+			ccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
+		const bccStakeholdersEnabled =
+			isNotifyCandidateAvailable && notifyCandidate && !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
 		const bccStakeholdersData =
 			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
+
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
@@ -401,6 +414,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
+			cc_stakeholders: ccStakeholdersEnabled,
+			...(ccStakeholdersEnabled && {
+				cc_stakeholders_emails: ccStakeholdersData ? ccStakeholdersData?.cc_stakeholders_emails : [],
+				cc_stakeholders_roles: ccStakeholdersData ? ccStakeholdersData?.cc_stakeholders_roles : [],
+			}),
 			bcc_stakeholders: bccStakeholdersEnabled,
 			...(bccStakeholdersEnabled && {
 				bcc_stakeholders_emails: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_emails : [],
@@ -539,5 +557,13 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	}
 	canShowBccStakeholders(): void {
 		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
+	}
+
+	shouldShowStakeholders(): boolean {
+		return this.showNotifyCandidateInput && !!this.formGroup.value?.notify_candidate;
+	}
+
+	canShowCcStakeholders(): void {
+		this.canShowNotifyCcStakeHolder = !!this.nextStage?.cc_stakeholders;
 	}
 }

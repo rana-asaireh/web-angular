@@ -33,6 +33,9 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		email_enabled: false,
 	};
 	enableNotifyCandidate = false;
+	canShowNotifyCcStakeHolder = false;
+	canShowNotifyBccStakeHolder = false;
+
 	reason: DynamicInput = {
 		key: 'reason',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
@@ -102,6 +105,10 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			closeLabel: 'others.cancel',
 			scrollable: false,
 		};
+
+		this.canShowNotifyCcStakeHolder = !!this.stage?.cc_stakeholders;
+		this.canShowNotifyBccStakeHolder = !!this.stage?.bcc_stakeholders;
+
 		this.ref.detectChanges();
 		this.formGroup.patchValue({
 			[this.rejectedBy.key]: CAUSED_BY.APPLICANT,

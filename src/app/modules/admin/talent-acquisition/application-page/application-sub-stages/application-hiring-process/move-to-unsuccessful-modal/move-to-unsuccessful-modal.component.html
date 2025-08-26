@@ -14,28 +14,31 @@
 				[formGroup]="formGroup"
 				*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
 			></hyr-dynamic-input-painter>
-			<div class="d-flex w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
-				<hyr-dynamic-input-painter
-					[inputData]="notifyCandidate"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="mt-2" *ngIf="stage?.cc_stakeholders">
-				<hyr-cc-stakeholder
-					[formGroup]="formGroup"
-					[isDropdownWithFullWidth]="true"
-					[itemDetails]="stage"
-					[showMainHint]="false"
-				></hyr-cc-stakeholder>
-			</div>
-			<div class="mt-2" *ngIf="stage?.bcc_stakeholders">
-				<hyr-bcc-stakeholder
-					[formGroup]="formGroup"
-					[isDropdownWithFullWidth]="true"
-					[itemDetails]="stage"
-					[showMainHint]="false"
-				></hyr-bcc-stakeholder>
-			</div>
+		</div>
+		<div class="d-flex mt-2 w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
+			<hyr-dynamic-input-painter
+				[inputData]="notifyCandidate"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+		<!-- CC Stakeholders -->
+		<div class="mt-2" *ngIf="canShowNotifyCcStakeHolder && stage?.cc_stakeholders">
+			">
+			<hyr-cc-stakeholder
+				[formGroup]="formGroup"
+				[isDropdownWithFullWidth]="true"
+				[itemDetails]="stage"
+				[showMainHint]="false"
+			></hyr-cc-stakeholder>
+		</div>
+		<!-- BCC Stakeholders -->
+		<div class="mt-2" *ngIf="canShowNotifyBccStakeHolder && stage?.bcc_stakeholders">
+			<hyr-bcc-stakeholder
+				[formGroup]="formGroup"
+				[isDropdownWithFullWidth]="true"
+				[itemDetails]="stage"
+				[showMainHint]="false"
+			></hyr-bcc-stakeholder>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
