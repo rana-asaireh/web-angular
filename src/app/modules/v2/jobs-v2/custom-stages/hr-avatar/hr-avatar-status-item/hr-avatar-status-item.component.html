@@ -1,0 +1,28 @@
+<div class="d-md-flex justify-content-between">
+	<div class="d-flex flex-column gap-1 col-12 col-md-6 p-0">
+		<hyr-text
+			[text]="hrAvatarStatusItem.AssessmentStatus.StatusName"
+			[bold]="true"
+			class="col-12 col-md-6 p-0"
+		></hyr-text>
+		<div *ngIf="!!hrAvatarStatusItem?.AssessmentStatus?.BatteryResultsViewUrl" class="pt-3 pt-md-0">
+			<hyr-button
+				label="technical_settings.hr_avatar_integration.assessment_link"
+				type="btn-secondary"
+				icon="ri-links-line"
+				iconPosition="left"
+				(clicked)="openLink({ link: hrAvatarStatusItem.AssessmentStatus.BatteryResultsViewUrl })"
+			></hyr-button>
+		</div>
+	</div>
+	<hyr-text
+		[text]="
+			hrAvatarStatusItem.AssessmentStatus.Status === 'Error'
+				? ('technical_settings.hr_avatar_integration.error' | translate)
+				: ('technical_settings.hr_avatar_integration.scored' | translate)
+		"
+		[bold]="true"
+		[class]="hrAvatarStatusItem.AssessmentStatus.Status === 'Error' ? 'text-danger' : 'text-success'"
+		class="pt-3 pt-md-0"
+	></hyr-text>
+</div>

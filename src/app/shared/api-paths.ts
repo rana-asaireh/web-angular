@@ -1103,4 +1103,9 @@ export const apiPaths = {
 		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
 		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
 	},
+	hrAvatar: {
+		getAssessmentList: environment.apiPath + '/hr-avatar-integration/catalog',
+		submitAssessment: environment.apiPath + '/hr-avatar-integration/{id}/order',
+		getStatus: environment.apiPath + '/hr-avatar-integration/{id}/status',
+	},
 };

@@ -356,6 +356,15 @@
             "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
         },
+        "hr_avatar_integration": {
+            "list_of_catalog": "قائمة العناصر",
+            "assessment_packages": "حزم التقييم",
+            "submit": "إرسال",
+            "error": "خطأ",
+            "scored": "تم التقييم",
+            "assessment_link": "رابط التقييم",
+            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح"
+        },
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح"
     }
 }

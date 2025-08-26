@@ -105,6 +105,7 @@ import { ReferenceCheckFormComponent } from './application-page/application-sub-
 import { AdditionalInputsItemFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/additional-inputs-item-form/additional-inputs-item-form.component';
 import { EditInchargeModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/edit-incharge-modal/edit-incharge-modal.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
+import { HrAvatarIntegrationModule } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.module';
 
 const declarations = [
 	StagesListComponent,
@@ -223,6 +224,7 @@ const declarations = [
 		CcStakeholderModule,
 		InternalDataHubModule,
 		ShlIntegrationModule,
+		HrAvatarIntegrationModule,
 	],
 	exports: [declarations, InterviewSuggestedDatesComponent],
 	providers: [DatePipe],
