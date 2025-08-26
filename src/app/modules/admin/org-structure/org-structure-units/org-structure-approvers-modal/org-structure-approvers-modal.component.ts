@@ -80,11 +80,9 @@ export class OrgStructureApproversModalComponent implements OnInit {
 		const uniqueAdmins = Array.from(uniqueAdminsMap.values());
 
 		this.formGroup.value?.approvers?.forEach((level: any, index: number) => {
-			// Find Admins by selected IDs from uniqueAdmins
 			const selectedAdmins = uniqueAdmins.filter(admin => level?.admins?.includes(admin._id)) as any;
 			selectedApprovers.push({ order: index, unit_id: this.currentUnitId, admins: selectedAdmins });
 		});
-		// Map Admins to FinalApprovers (assuming minimal mapping, adjust as needed)
 		return selectedApprovers;
 	}
 

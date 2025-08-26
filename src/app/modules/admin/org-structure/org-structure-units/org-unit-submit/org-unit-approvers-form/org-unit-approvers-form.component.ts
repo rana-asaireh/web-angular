@@ -16,10 +16,7 @@ export class OrgUnitApproversFormComponent implements OnInit {
 	@Input() approversObject?: MultiLevelApprovers;
 	@Input() title = '';
 	@Input() formKey = '';
-
 	multiApproval?: DynamicInput;
-
-	constructor() {}
 
 	ngOnInit(): void {
 		this.form.addControl(this.formKey, new FormGroup({}));

@@ -237,9 +237,12 @@
 								>
 									<div class="py-1">
 										<span>{{ level.name }}</span>
-										<span *ngIf="orgStructureLevelsObj[level._id].hiringManager" class="text-black">
+										<span
+											*ngIf="orgStructureLevelsObj[level._id].hiringManager as hiringManager"
+											class="text-black"
+										>
 											<span class="mx-1">:</span>
-											{{ orgStructureLevelsObj[level._id].hiringManager }}
+											{{ hiringManager }}
 										</span>
 									</div>
 								</div>
@@ -293,9 +296,12 @@
 									<div class="py-1">
 										<span> {{ level.name }}</span>
 
-										<span *ngIf="orgStructureLevelsObj[level._id].approver" class="text-black">
+										<span
+											*ngIf="orgStructureLevelsObj[level._id].approver as approver"
+											class="text-black"
+										>
 											<span class="mx-1">:</span>
-											{{ orgStructureLevelsObj[level._id].approver }}
+											{{ approver }}
 										</span>
 									</div>
 								</label>
@@ -304,7 +310,25 @@
 
 						<div
 							class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2"
-							*ngIf="jobPostSubmitService.canEditApprovers || isMultiLevelApproval"
+							*ngIf="jobPostSubmitService.canEditApprovers && !isMultiLevelApproval"
+						>
+							<div
+								class="w-100 px-2 col-lg-4 col-xxl-3 d-block"
+								*ngFor="let level of selectedOrgStructure.levels; index as i"
+							>
+								<label class="mb-2">
+									{{ level.name }}
+								</label>
+								<hyr-form-input
+									[input]="orgStructureLevelApproverSchemas[i]"
+									[form]="orgStructureLevelControlLevelApprover"
+									(dropDownSearch)="approversDropdownSearch($event)"
+								></hyr-form-input>
+							</div>
+						</div>
+						<div
+							class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2"
+							*ngIf="isMultiLevelApproval"
 						>
 							<div
 								class="w-100 px-2 col-lg-4 col-xxl-3 d-block"
@@ -315,25 +339,14 @@
 										{{ level.name }}
 									</span>
 									<hyr-button
-										*ngIf="
-											jobPostSubmitService.canEditApprovers &&
-											isMultiLevelApproval &&
-											!checkIfCantEditBeforePublish()
-										"
+										*ngIf="jobPostSubmitService.canEditApprovers && !checkIfCantEditBeforePublish()"
 										type="btn-outline-dark"
 										icon="ri-pencil-fill"
 										[disabled]="!form.value?.orgStructureLevels?.[this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level)]"
 										(clicked)="openApproversModal({ orgStructureLevel: level })"
 									></hyr-button>
 								</div>
-								<div *ngIf="!isMultiLevelApproval">
-									<hyr-form-input
-										[input]="orgStructureLevelApproverSchemas[i]"
-										[form]="orgStructureLevelControlLevelApprover"
-										(dropDownSearch)="approversDropdownSearch($event)"
-									></hyr-form-input>
-								</div>
-								<div *ngIf="isMultiLevelApproval">
+								<div>
 									<ng-container *ngIf="approversLevels?.[level._id]?.length; else noApprovers">
 										<div
 											class="w-100 py-2"
