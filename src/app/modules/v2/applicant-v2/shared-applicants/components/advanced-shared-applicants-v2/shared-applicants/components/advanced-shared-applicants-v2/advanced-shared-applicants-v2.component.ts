@@ -8,7 +8,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
+import { getSharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
@@ -86,9 +86,8 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.sharedApplicantsSchema = sharedApplicantsSchema({
-			hide_salary_expectations_in_shared_applicants: !this.websiteSettings
-				.hide_salary_expectations_in_shared_applicants,
+		this.sharedApplicantsSchema = getSharedApplicantsSchema({
+			canShowExpectedMonthlySalaryFilter: this.websiteSettings.hide_salary_expectations_in_shared_applicants,
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');

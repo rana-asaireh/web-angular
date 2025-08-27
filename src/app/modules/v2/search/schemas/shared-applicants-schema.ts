@@ -3,10 +3,10 @@ import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/const
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
-export const sharedApplicantsSchema = ({
-	hide_salary_expectations_in_shared_applicants,
+export const getSharedApplicantsSchema = ({
+	canShowExpectedMonthlySalaryFilter,
 }: {
-	hide_salary_expectations_in_shared_applicants: boolean;
+	canShowExpectedMonthlySalaryFilter: boolean;
 }): FiltersSchema[] => [
 	{
 		key: 'registration_form',
@@ -156,7 +156,7 @@ export const sharedApplicantsSchema = ({
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
-			...(!hide_salary_expectations_in_shared_applicants
+			...(!canShowExpectedMonthlySalaryFilter
 				? [
 						{
 							config: { min: 0, max: 50000, hideTopLabel: true },
