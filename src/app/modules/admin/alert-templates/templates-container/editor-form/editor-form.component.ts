@@ -361,7 +361,12 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					this.templateData.notification_title = res.notification_title;
 					this.templateData.notification_content = res.notification_content;
 					this.templateData.translations = res.translations;
-					this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
+					this.templateData.notification_translations = res.notification_translations;
+					this.editorContent =
+						this.alertType === ALERT_TYPE.NOTIFICATION
+							? this.templateData?.notification_translations?.[this.selectedLanguage]
+									?.notification_content || ''
+							: this.templateData?.translations?.[this.selectedLanguage]?.content || '';
 					this.formGroup.controls.subject?.patchValue(
 						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
 					);
