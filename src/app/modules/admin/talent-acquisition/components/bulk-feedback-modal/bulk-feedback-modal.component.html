@@ -65,27 +65,28 @@
 			</div>
 			<div class="col-12">
 				<hr class="mt-0" />
-				<hyr-dynamic-input-painter
-					*ngIf="showNotifyCandidateInput"
-					[inputData]="notifyCandidate"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-				<div *ngIf="canShowNotifyCcStakeHolder && shouldShowStakeholders()" class="mt-2">
-					<hyr-cc-stakeholder
-						*ngIf="canShowNotifyCcStakeHolder"
+				<div class="d-flex flex-column row-gap-1">
+					<hyr-dynamic-input-painter
+						*ngIf="showNotifyCandidateInput"
+						[inputData]="notifyCandidate"
 						[formGroup]="formGroup"
-						[itemDetails]="nextStage"
-						[isDropdownWithFullWidth]="true"
-						[showMainHint]="false"
-					></hyr-cc-stakeholder>
-				</div>
-				<div *ngIf="canShowNotifyBccStakeholders && shouldShowStakeholders()" class="mt-2">
-					<hyr-bcc-stakeholder
-						[formGroup]="formGroup"
-						[itemDetails]="nextStage"
-						[isDropdownWithFullWidth]="true"
-						[showMainHint]="false"
-					></hyr-bcc-stakeholder>
+					></hyr-dynamic-input-painter>
+					<div *ngIf="canShowNotifyCcStakeHolder && shouldShowStakeholders()">
+						<hyr-cc-stakeholder
+							[formGroup]="formGroup"
+							[itemDetails]="nextStage"
+							[isDropdownWithFullWidth]="true"
+							[showMainHint]="false"
+						></hyr-cc-stakeholder>
+					</div>
+					<div *ngIf="canShowNotifyBccStakeholders && shouldShowStakeholders()">
+						<hyr-bcc-stakeholder
+							[formGroup]="formGroup"
+							[itemDetails]="nextStage"
+							[isDropdownWithFullWidth]="true"
+							[showMainHint]="false"
+						></hyr-bcc-stakeholder>
+					</div>
 				</div>
 			</div>
 			<div

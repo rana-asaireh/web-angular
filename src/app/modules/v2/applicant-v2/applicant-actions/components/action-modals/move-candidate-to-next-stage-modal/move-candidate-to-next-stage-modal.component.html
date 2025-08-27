@@ -13,10 +13,7 @@
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div
-				*ngIf="canShowNotifyCcStakeHolder && nextStage.cc_stakeholders && shouldShowStakeholders()"
-				class="mt-2"
-			>
+			<div *ngIf="canShowNotifyCcStakeHolder && shouldShowStakeholders()" class="mt-2">
 				<hyr-cc-stakeholder
 					*ngIf="canShowNotifyCcStakeHolder"
 					[formGroup]="formGroup"
@@ -25,10 +22,7 @@
 					[showMainHint]="false"
 				></hyr-cc-stakeholder>
 			</div>
-			<div
-				*ngIf="canShowNotifyBccStakeHolder && nextStage.bcc_stakeholders && shouldShowStakeholders()"
-				class="mt-2"
-			>
+			<div *ngIf="canShowNotifyBccStakeHolder && shouldShowStakeholders()" class="mt-2">
 				<hyr-bcc-stakeholder
 					[formGroup]="formGroup"
 					[itemDetails]="nextStage"

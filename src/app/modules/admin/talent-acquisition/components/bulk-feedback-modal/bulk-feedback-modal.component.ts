@@ -157,8 +157,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
 	bccStakeholders: DynamicInput | undefined;
-	canShowNotifyBccStakeholders = false;
 	canShowNotifyCcStakeHolder? = false;
+	canShowNotifyBccStakeholders = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -182,10 +182,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	}
 
 	ngOnChanges(): void {
-		this.canShowBccStakeholders();
 		this.canShowCcStakeholders();
+		this.canShowBccStakeholders();
 	}
-
 	ngAfterViewInit(): void {
 		this.selectionCriteriaChanged();
 	}
@@ -394,17 +393,14 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		const notifyCandidate = this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false;
-		const isNotifyCandidateAvailable = this.showNotifyCandidateInput;
-
-		const ccStakeholdersEnabled =
-			isNotifyCandidateAvailable && notifyCandidate && !!this.formGroup.value?.[CC_STAKEHOLDERS_KEY];
+		const formValue = this.formGroup.value;
+		const notifyCandidate = this.showNotifyCandidateInput ? this.shouldShowStakeholders() : false;
+		const ccStakeholdersEnabled = notifyCandidate && !!formValue?.[CC_STAKEHOLDERS_KEY];
 		const ccStakeholdersData =
-			ccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
-		const bccStakeholdersEnabled =
-			isNotifyCandidateAvailable && notifyCandidate && !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
+			ccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue);
+		const bccStakeholdersEnabled = notifyCandidate && !!formValue?.[BCC_STAKEHOLDERS_KEY];
 		const bccStakeholdersData =
-			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
+			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue);
 
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
@@ -555,10 +551,10 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			},
 		};
 	}
+
 	canShowBccStakeholders(): void {
 		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
 	}
-
 	shouldShowStakeholders(): boolean {
 		return this.showNotifyCandidateInput && !!this.formGroup.value?.notify_candidate;
 	}
