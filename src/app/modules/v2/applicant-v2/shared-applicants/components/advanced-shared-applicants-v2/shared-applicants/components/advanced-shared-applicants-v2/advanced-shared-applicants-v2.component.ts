@@ -87,7 +87,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.sharedApplicantsSchema = getSharedApplicantsSchema({
-			canShowExpectedMonthlySalaryFilter: this.websiteSettings.hide_salary_expectations_in_shared_applicants,
+			canShowExpectedMonthlySalaryFilter: !this.websiteSettings.hide_salary_expectations_in_shared_applicants,
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');

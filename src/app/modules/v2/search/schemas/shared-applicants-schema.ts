@@ -156,7 +156,7 @@ export const getSharedApplicantsSchema = ({
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
-			...(!canShowExpectedMonthlySalaryFilter
+			...(canShowExpectedMonthlySalaryFilter
 				? [
 						{
 							config: { min: 0, max: 50000, hideTopLabel: true },
