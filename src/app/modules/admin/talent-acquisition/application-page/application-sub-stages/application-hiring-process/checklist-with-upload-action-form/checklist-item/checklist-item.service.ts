@@ -19,7 +19,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,12 +31,10 @@ export class ChecklistItemService {
 		private translateService: TranslateService,
 		private http: HttpClient,
 		private modalService: NgbModal,
-
 		private toastService: ToastService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
 	}
-
 	getItemInput(item: CheckListItem): InputBase {
 		if (item.document) {
 			return new FileUpload({
@@ -54,7 +51,6 @@ export class ChecklistItemService {
 				},
 			});
 		}
-
 		return new Checkbox({
 			key: item.name,
 			value: false,
@@ -63,15 +59,6 @@ export class ChecklistItemService {
 				hideTopLabel: true,
 			},
 		});
-	}
-
-	isApproverHasInChargeRole({ approvers, inChargeRole }: { approvers: string[]; inChargeRole: string }): boolean {
-		return approvers?.some(approver => approver === inChargeRole) || false;
-	}
-	isCurrentUserInOfficerApprovers({ officerApprovers }: { officerApprovers: User[] | undefined }): boolean {
-		return !!officerApprovers?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
 	}
 
 	showChecklistItem({
@@ -89,7 +76,14 @@ export class ChecklistItemService {
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
 		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+		const isOfficer = this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key);
+		const isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+		const isAgency = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
+		const isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+
 		const { request_on_demand, on_demand, assign_incharge_during_hiring_process, defined_incharge } = item || {};
+
 		if (
 			(request_on_demand && !on_demand?.shared) ||
 			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
@@ -146,89 +140,67 @@ export class ChecklistItemService {
 			}
 			// return true if the current user role is listed in the "incharge" roles
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject
-
 			if (
-				this.currentUserService.isSuperAdmin() ||
+				isSuperAdmin ||
 				(!withFilteration &&
 					(isRecruiter ||
-						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+						hasHiringProcessPermission ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)))
 			) {
 				return true;
 			}
+
+			let hasAccess = false;
+
 			// check for recruiter
 			if (withFilteration && isRecruiter) {
 				const recruiterKey = IN_CHARGE.RECRUITER;
-				const isCurrentUserIn = (officers?: { _id: string }[]) =>
-					officers?.some(({ _id }) =>
-						this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-					) ?? false;
-
-				const isInchargeRecruiter =
-					item?.incharge?.includes(recruiterKey) && isCurrentUserIn(item?.incharge_officers);
-
-				const isApproverRecruiter =
-					item?.current_approver?.approvers?.includes(recruiterKey) &&
-					isCurrentUserIn(item?.current_approver?.officer_approvers);
-
-				return isInchargeRecruiter || isApproverRecruiter;
+				hasAccess =
+					hasAccess ||
+					item?.incharge?.includes(recruiterKey) ||
+					item?.current_approver?.approvers?.includes(recruiterKey);
 			}
+
 			// check for agency
-			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return (
+			if (isAgency) {
+				hasAccess =
+					hasAccess ||
 					item?.incharge?.includes(USER_TYPES.AGENCY) ||
-					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY)
-				);
+					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 			}
+
 			// check for jobseeker
-			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				return (
+			if (isJobSeeker) {
+				hasAccess =
+					hasAccess ||
 					item.available_for_job_seeker ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
-					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE)
-				);
+					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
 			}
 			// check for officer
-			if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
-				const hasOfficerInCharge = this.isApproverHasInChargeRole({
-					approvers: item?.incharge,
-					inChargeRole: IN_CHARGE.OFFICER,
-				});
-				const hasOfficerApprover = this.isApproverHasInChargeRole({
-					approvers: item?.current_approver?.approvers,
-					inChargeRole: IN_CHARGE.OFFICER,
-				});
-
-				const isUserInInchargeOfficers =
-					hasOfficerInCharge &&
-					this.isCurrentUserInOfficerApprovers({ officerApprovers: item?.incharge_officers });
-
-				const isUserInApproverOfficers =
-					hasOfficerApprover &&
-					this.isCurrentUserInOfficerApprovers({
-						officerApprovers: item?.current_approver?.officer_approvers,
-					});
-				if (isUserInInchargeOfficers || isUserInApproverOfficers) {
-					return true;
-				}
+			if (isOfficer) {
+				hasAccess =
+					hasAccess ||
+					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
+						!!item?.incharge_officers?.some(({ _id }) =>
+							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+						)) ||
+					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
+						!!item?.current_approver?.officer_approvers?.some(({ _id }) =>
+							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
+						));
 			}
 			// check for hiring manager
-			if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
-				const hasHiringManagerInCharge = this.isApproverHasInChargeRole({
-					approvers: item?.incharge,
-					inChargeRole: IN_CHARGE.HIRING_MANAGER,
-				});
-
-				const hasHiringManagerApprover = this.isApproverHasInChargeRole({
-					approvers: item?.current_approver?.approvers,
-					inChargeRole: IN_CHARGE.HIRING_MANAGER,
-				});
-
-				if (hasHiringManagerInCharge || hasHiringManagerApprover) {
-					return true;
-				}
+			if (isHiringManager) {
+				hasAccess =
+					hasAccess ||
+					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
+					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
+
+			return hasAccess;
 		}
+
 		return false;
 	}
 
@@ -261,7 +233,6 @@ export class ChecklistItemService {
 			} =
 				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
 					?.checklist || {};
-
 			return {
 				...checkListItem,
 				incharge: incharge || checkListItem?.incharge,
@@ -287,10 +258,8 @@ export class ChecklistItemService {
 					return this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
 		};
-
 		return category;
 	}
-
 	// return true if the current user role is listed in the "incharge" roles
 	isCurrentUserIncharge(data: { checklistItem: CheckListItem; isCompletedHisAction?: boolean }): boolean {
 		const allowedUsers: string[] = [];
@@ -306,7 +275,6 @@ export class ChecklistItemService {
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			allowedUsers.push(IN_CHARGE.AGENCY);
 		}
-
 		// check if hiring manager
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
 			allowedUsers.push(IN_CHARGE.HIRING_MANAGER);
@@ -319,13 +287,11 @@ export class ChecklistItemService {
 			this.isCurrentUserInchargeOfficer({ checklistItem: data.checklistItem })
 		);
 	}
-
 	isCurrentUserInchargeOfficer({ checklistItem }: { checklistItem: CheckListItem }): boolean {
 		return !!checklistItem?.incharge_officers?.some(officer =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officer?._id }),
 		);
 	}
-
 	isCurrentUserDidActionOrIncharge({
 		checklistItem,
 		allowedUsers,
@@ -345,7 +311,6 @@ export class ChecklistItemService {
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
 		);
 	}
-
 	getShareInchargeOptions({ checklistItem }: { checklistItem: CheckListItem }): Option[] {
 		const { document, two_way_upload, level1_incharge, incharge, incharge_officers } = checklistItem;
 		let inchargeRoles: string[] = [];
@@ -354,7 +319,6 @@ export class ChecklistItemService {
 		} else {
 			inchargeRoles = incharge;
 		}
-
 		return [
 			...inchargeRoles
 				.filter(inchargeItem => inchargeItem !== IN_CHARGE.OFFICER)
@@ -367,7 +331,6 @@ export class ChecklistItemService {
 			...this.usersService.mapUsersToOptions(incharge_officers || []),
 		];
 	}
-
 	shareChecklistItem({
 		id,
 		incharge,
@@ -404,7 +367,6 @@ export class ChecklistItemService {
 			payload,
 		);
 	}
-
 	openEditInchargeModal({
 		checklistItem,
 		stage_id,
@@ -420,20 +382,15 @@ export class ChecklistItemService {
 	}): void {
 		const modalRef = this.modalService.open(EditInchargeModalComponent);
 		const componentInstance = modalRef.componentInstance;
-
 		componentInstance.checklistItem = checklistItem;
 		componentInstance.isTwoWayUpload = checklistItem.two_way_upload;
-
 		componentInstance.formSubmitted.subscribe((inchargeLevels: InchargeLevels[]) => {
 			componentInstance.isLoading = true;
-
 			const formattedData = this.getFormattedInchargeData({
 				isTwoWayUpload: checklistItem.two_way_upload,
 				levels: inchargeLevels,
 			});
-
 			const { _id: checklist_id } = checklistItem;
-
 			this.defineInchargeUsers({
 				incharge_levels: inchargeLevels,
 				stage_id,
@@ -454,7 +411,6 @@ export class ChecklistItemService {
 				});
 		});
 	}
-
 	private getFormattedInchargeData({
 		isTwoWayUpload,
 		levels,
@@ -465,14 +421,12 @@ export class ChecklistItemService {
 		const [level1, level2] = levels;
 		const { incharge: level1Incharge = [], incharge_officers: level1Officers = [] } = level1 || {};
 		const { incharge: level2Incharge = [], incharge_officers: level2Officers = [] } = level2 || {};
-
 		if (!isTwoWayUpload) {
 			return {
 				incharge: level1Incharge,
 				incharge_officers: level1Officers,
 			};
 		}
-
 		return {
 			incharge_officers: level1Officers?.concat(level2Officers),
 			level1_incharge: level1Incharge,
@@ -480,7 +434,6 @@ export class ChecklistItemService {
 			incharge: level1Incharge?.concat(level2Incharge),
 		};
 	}
-
 	createInchargesListFormArray({
 		checklistItem,
 		twoWayUpload,
@@ -504,7 +457,6 @@ export class ChecklistItemService {
 					},
 			  ]
 			: checklistItem.incharge_levels || [];
-
 		return new FormArray(
 			levels.map(
 				({ incharge, incharge_officers }) =>
@@ -518,7 +470,6 @@ export class ChecklistItemService {
 			),
 		);
 	}
-
 	filterOutInchargeOptions({
 		formArray,
 		isTwoWayUpload,
@@ -539,11 +490,9 @@ export class ChecklistItemService {
 		const inchargeDropdownInputs: DynamicInput[] = [];
 		const inchargeOfficerInputs: (DynamicInput | undefined)[] = [];
 		const controls = formArray.controls;
-
 		controls.forEach((control, i) => {
 			const inchargeValues: string[] = control?.get('incharge')?.value || [];
 			const officerValues: string[] = control?.get('incharge_officers')?.value || [];
-
 			inchargeDropdownInputs[i] = this.getFilteredInchargeDropdownInput({
 				index: i,
 				controls,
@@ -553,7 +502,6 @@ export class ChecklistItemService {
 				canConfirm,
 				inchargeDropdown,
 			});
-
 			inchargeOfficerInputs[i] = this.getFilteredOfficerDropdownInput({
 				index: i,
 				controls,
@@ -564,10 +512,8 @@ export class ChecklistItemService {
 				currentInchargeValues: inchargeValues,
 			});
 		});
-
 		return { inchargeDropdownInputs, inchargeOfficerInputs };
 	}
-
 	getFilteredInchargeDropdownInput({
 		index,
 		controls,
@@ -596,7 +542,6 @@ export class ChecklistItemService {
 				canConfirm?.[0]?.approvers?.filter((value: string) => value !== IN_CHARGE.OFFICER) || [],
 			);
 		}
-
 		const filteredInchargeOptions = inChargesOptions.filter(option => !valuesToFilter.includes(option._id));
 		return {
 			...inchargeDropdown,
@@ -605,7 +550,6 @@ export class ChecklistItemService {
 			options: filteredInchargeOptions,
 		};
 	}
-
 	getFilteredOfficerDropdownInput({
 		index,
 		controls,
@@ -630,12 +574,10 @@ export class ChecklistItemService {
 		const previousInchargeOfficers: string[] = controls?.[index - 1]?.get('incharge_officers')?.value || [];
 		const nextInchargeOfficers: string[] = controls?.[index + 1]?.get('incharge_officers')?.value || [];
 		let officervaluesToFilter = previousInchargeOfficers.concat(nextInchargeOfficers);
-
 		const islastLevel = index === controls.length - 1;
 		if (islastLevel) {
 			officervaluesToFilter = officervaluesToFilter.concat((canConfirm?.[0]?.officer_approvers as any) || []);
 		}
-
 		const filteredOfficersOptions = officersOptions.filter(option => !officervaluesToFilter.includes(option._id));
 		return {
 			...inchargeOfficersDropdown,
@@ -644,13 +586,11 @@ export class ChecklistItemService {
 			options: filteredOfficersOptions,
 		};
 	}
-
 	getRolesOptions(): Option[] {
 		return Object.values(IN_CHARGE).map(inCharge => {
 			return { _id: inCharge, option: this.translateService.instant(`settings.roles.${inCharge}`) };
 		});
 	}
-
 	getChecklistItemVariables({
 		jobApplicationId,
 	}: {
