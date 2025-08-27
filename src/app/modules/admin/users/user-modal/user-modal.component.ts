@@ -73,6 +73,12 @@ export class UserModalComponent implements OnInit {
 			isDisabled: false,
 		},
 	});
+	employeeNumber: InputBase<string> = new TextBox({
+		key: 'employee_number',
+		type: 'text',
+		label: 'settings.admin.users.employee_number',
+		placeholder: 'others.enter_v2',
+	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
@@ -221,6 +227,7 @@ export class UserModalComponent implements OnInit {
 			this.firstName,
 			this.lastName,
 			this.email,
+			this.employeeNumber,
 			this.mobileNumber,
 			this.roles,
 		]);
