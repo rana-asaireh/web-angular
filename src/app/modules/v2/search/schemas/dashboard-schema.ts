@@ -1,3 +1,4 @@
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -184,6 +185,22 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 						affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
 						checkAffectedFiltersToResetOnSubmit: true,
 					},
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'job_post',
+			label: 'job_post',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, multiple: true },
+					key: 'job_post',
+					label: 'job_title',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
+					searchable: true,
+					options: [],
+					answer: [],
 				},
 			] as DynamicInput[],
 		},

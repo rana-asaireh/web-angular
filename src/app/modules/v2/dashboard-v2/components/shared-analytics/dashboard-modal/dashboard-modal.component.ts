@@ -11,6 +11,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { TranslateService } from '@ngx-translate/core';
 import { MOBILE_NUMBER } from '@shared/constants/dashboard';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -66,6 +67,7 @@ export class DashboardModalComponent implements OnInit {
 		public modal: NgbActiveModal,
 		private jobListService: JobPostListService,
 		private translateService: TranslateService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -161,7 +163,11 @@ export class DashboardModalComponent implements OnInit {
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
 		this.jobListService
-			.getOfferJobTitles({ term: event?.data?.term || '', rejected: this.isRejectedOfferType })
+			.getOfferJobTitles({
+				term: event?.data?.term || '',
+				rejected: this.isRejectedOfferType,
+				...this.activatedRoute.snapshot.queryParams,
+			})
 			.subscribe((data: { docs: { title: string }[] }) => {
 				this.jobTitle = {
 					key: 'job_title',
