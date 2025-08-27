@@ -356,7 +356,6 @@
         "country_of_issue": "بلد الاصدار",
         "action_type": "نوع اﻹجراء",
         "module": "الوحدة",
-        "budget_vacancy_approval": "الموافقة على الوظائف الشاغرة",
-        "job_post": "الوظيفة"
+        "budget_vacancy_approval": "الموافقة على الوظائف الشاغرة"
     }
 }

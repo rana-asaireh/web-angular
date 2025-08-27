@@ -5,7 +5,7 @@ import { CurrentUserService } from '../current-user/current-user.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
-import { JobPost, JobPostsResponse } from '@shared/models/dynamic-input-options.model';
+import { DropdownValueOptionsList } from '@shared/models/dynamic-input-options.model';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 
 @Injectable({
@@ -36,19 +36,21 @@ export class DynamicInputOptionsService {
 		);
 	}
 
-	loadJobPostById({ id }: { id: string }): Observable<JobPost> {
+	loadJobPostById({ id }: { id: string }): Observable<{ _id: string; name: string }> {
 		return this.jobSeekerJobsService.getJobDetails(id).pipe(
-			map(job => {
-				const defaultTitle = job.basic_details?.title;
-				job.name = `(#${job.job_post_number}) ${
-					job?.translations?.[this.currentLanguage]?.title || defaultTitle
-				}`;
-				return job;
+			map(({ _id, basic_details }) => {
+				const defaultTitle = basic_details?.title;
+				return {
+					_id,
+					name: `(#${basic_details?.job_post_number}) ${
+						basic_details?.translations?.[this.currentLanguage]?.title || defaultTitle
+					}`,
+				};
 			}),
 		);
 	}
 
-	loadJobPosts({ term }: { term: string }): Observable<JobPostsResponse> {
+	loadJobPosts({ term }: { term: string }): Observable<DropdownValueOptionsList> {
 		return this.jobSeekerJobsService.getPublicJobsList({ term }).pipe(
 			map((data: ElasticResponse) => {
 				const options = data?.hits?.hits?.map((job: Hit) => {
@@ -60,7 +62,7 @@ export class DynamicInputOptionsService {
 						}`,
 					};
 				});
-				return { ...data, docs: options };
+				return { docs: options };
 			}),
 		);
 	}
