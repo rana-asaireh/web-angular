@@ -339,6 +339,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						) {
 							levelsApprovers.push(...this.approversLevels[level._id]);
 						} else if (
+							!this.websiteSettings.enable_multi_level_approvals &&
 							formData.orgStructureLevelApprovers &&
 							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
 						) {

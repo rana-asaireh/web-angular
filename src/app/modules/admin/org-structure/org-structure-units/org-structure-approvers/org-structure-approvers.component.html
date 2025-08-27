@@ -11,7 +11,8 @@
 
 <div class="py-2" *ngFor="let input of approverInputs; let index = index">
 	<label *ngIf="isMultiLevel" class="text-heading text-capitalize">
-		{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
+		{{ 'settings.offer_settings.approver' | translate }} {{ index + 1
+		}}<hyr-required-field-indicator></hyr-required-field-indicator>
 	</label>
 	<hyr-dynamic-input-painter [inputData]="input" [formGroup]="levelGroup(index)"></hyr-dynamic-input-painter>
 </div>

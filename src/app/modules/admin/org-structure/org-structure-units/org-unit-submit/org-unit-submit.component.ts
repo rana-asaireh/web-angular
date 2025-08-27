@@ -109,6 +109,13 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.closeModal();
 	}
 
+	handleMultiLevelApprovers({ formData }: { formData: any }): void {
+		formData.multi_level = !!formData.multi_level;
+		if (!formData.multi_level && !formData?.approvers?.admins?.length) {
+			formData.approvers = [];
+		}
+	}
+
 	closeModal(): void {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
@@ -124,11 +131,13 @@ export class OrgUnitSubmitComponent implements OnInit {
 					? orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
 					: orgUnitTranslation[LANGUAGE.EN.toUpperCase()]?.name;
 				formData.hiring_managers = formData.hiringManagers || [];
-				formData.approvers.multi_level = !!formData.approvers.multi_level;
+				this.handleMultiLevelApprovers({ formData: formData.approvers });
 				if (this.isJobVacancyApproverCycleEnabled) {
+					this.handleMultiLevelApprovers({ formData: formData.job_vacancy_approvers });
 					formData.job_vacancy_approvers.multi_level = !!formData.job_vacancy_approvers.multi_level;
 				}
 				if (this.isApproverCycleForOfferRequisitionEnabled) {
+					this.handleMultiLevelApprovers({ formData: formData.offer_requisition_approvers });
 					formData.offer_requisition_approvers.multi_level = !!formData.offer_requisition_approvers
 						.multi_level;
 				}
