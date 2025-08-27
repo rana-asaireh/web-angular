@@ -195,7 +195,7 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 				{
 					config: { hideTopLabel: true, multiple: true },
 					key: 'job_post',
-					label: 'job_post',
+					label: 'job_title',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
 					searchable: true,

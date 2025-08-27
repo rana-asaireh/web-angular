@@ -39,7 +39,7 @@ export class DynamicInputOptionsService {
 	loadJobPostById({ id }: { id: string }): Observable<JobPost> {
 		return this.jobSeekerJobsService.getJobDetails(id).pipe(
 			map(job => {
-				job.name = `${job.basic_details?.title} - ${job.job_post_number}`;
+				job.name = `(#${job.job_post_number}) ${job.basic_details?.title}`;
 				return job;
 			}),
 		);
@@ -50,7 +50,7 @@ export class DynamicInputOptionsService {
 			map((data: ElasticResponse) => {
 				const options = data?.hits?.hits?.map((job: Hit) => ({
 					_id: job._id,
-					name: `${job._source.basic_details?.title} - ${job._source.job_post_number}`,
+					name: `(#${job._source.job_post_number}) ${job._source.basic_details?.title}`,
 				}));
 				return { ...data, docs: options };
 			}),
