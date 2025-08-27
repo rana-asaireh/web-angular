@@ -158,19 +158,17 @@ export class ChecklistItemService {
 			if (withFilteration && isRecruiter) {
 				const recruiterKey = IN_CHARGE.RECRUITER;
 				hasAccess =
-					hasAccess ||
-					item?.incharge?.includes(recruiterKey) ||
-					item?.current_approver?.approvers?.includes(recruiterKey);
+					item?.incharge?.includes(recruiterKey) || item?.current_approver?.approvers?.includes(recruiterKey);
 			}
 			// check for agency
-			if (isAgency) {
+			if (isAgency && !hasAccess) {
 				hasAccess =
 					hasAccess ||
 					item?.incharge?.includes(USER_TYPES.AGENCY) ||
 					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 			}
 			// check for jobseeker
-			if (isJobSeeker) {
+			if (isJobSeeker && !hasAccess) {
 				hasAccess =
 					hasAccess ||
 					item.available_for_job_seeker ||
@@ -178,7 +176,7 @@ export class ChecklistItemService {
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
 			}
 			// check for officer
-			if (isOfficer) {
+			if (isOfficer && !hasAccess) {
 				hasAccess =
 					hasAccess ||
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
@@ -191,7 +189,7 @@ export class ChecklistItemService {
 						));
 			}
 			// check for hiring manager
-			if (isHiringManager) {
+			if (isHiringManager && !hasAccess) {
 				hasAccess =
 					hasAccess ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
