@@ -39,7 +39,10 @@ export class DynamicInputOptionsService {
 	loadJobPostById({ id }: { id: string }): Observable<JobPost> {
 		return this.jobSeekerJobsService.getJobDetails(id).pipe(
 			map(job => {
-				job.name = `(#${job.job_post_number}) ${job.basic_details?.title}`;
+				const defaultTitle = job.basic_details?.title;
+				job.name = `(#${job.job_post_number}) ${
+					job?.translations?.[this.currentLanguage]?.title || defaultTitle
+				}`;
 				return job;
 			}),
 		);
@@ -48,10 +51,15 @@ export class DynamicInputOptionsService {
 	loadJobPosts({ term }: { term: string }): Observable<JobPostsResponse> {
 		return this.jobSeekerJobsService.getPublicJobsList({ term }).pipe(
 			map((data: ElasticResponse) => {
-				const options = data?.hits?.hits?.map((job: Hit) => ({
-					_id: job._id,
-					name: `(#${job._source.job_post_number}) ${job._source.basic_details?.title}`,
-				}));
+				const options = data?.hits?.hits?.map((job: Hit) => {
+					const defaultTitle = job?._source?.basic_details?.title;
+					return {
+						_id: job._id,
+						name: `(#${job._source.job_post_number}) ${
+							job?._source?.translations?.[this.currentLanguage]?.title || defaultTitle
+						}`,
+					};
+				});
 				return { ...data, docs: options };
 			}),
 		);
