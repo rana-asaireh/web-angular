@@ -35,6 +35,7 @@ export class ChecklistItemService {
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
 	}
+
 	getItemInput(item: CheckListItem): InputBase {
 		if (item.document) {
 			return new FileUpload({
@@ -51,6 +52,7 @@ export class ChecklistItemService {
 				},
 			});
 		}
+
 		return new Checkbox({
 			key: item.name,
 			value: false,
@@ -160,7 +162,6 @@ export class ChecklistItemService {
 					item?.incharge?.includes(recruiterKey) ||
 					item?.current_approver?.approvers?.includes(recruiterKey);
 			}
-
 			// check for agency
 			if (isAgency) {
 				hasAccess =
@@ -168,7 +169,6 @@ export class ChecklistItemService {
 					item?.incharge?.includes(USER_TYPES.AGENCY) ||
 					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 			}
-
 			// check for jobseeker
 			if (isJobSeeker) {
 				hasAccess =
@@ -197,7 +197,6 @@ export class ChecklistItemService {
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
-
 			return hasAccess;
 		}
 
@@ -260,6 +259,7 @@ export class ChecklistItemService {
 		};
 		return category;
 	}
+
 	// return true if the current user role is listed in the "incharge" roles
 	isCurrentUserIncharge(data: { checklistItem: CheckListItem; isCompletedHisAction?: boolean }): boolean {
 		const allowedUsers: string[] = [];
@@ -287,11 +287,13 @@ export class ChecklistItemService {
 			this.isCurrentUserInchargeOfficer({ checklistItem: data.checklistItem })
 		);
 	}
+
 	isCurrentUserInchargeOfficer({ checklistItem }: { checklistItem: CheckListItem }): boolean {
 		return !!checklistItem?.incharge_officers?.some(officer =>
 			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officer?._id }),
 		);
 	}
+
 	isCurrentUserDidActionOrIncharge({
 		checklistItem,
 		allowedUsers,
@@ -311,6 +313,7 @@ export class ChecklistItemService {
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
 		);
 	}
+
 	getShareInchargeOptions({ checklistItem }: { checklistItem: CheckListItem }): Option[] {
 		const { document, two_way_upload, level1_incharge, incharge, incharge_officers } = checklistItem;
 		let inchargeRoles: string[] = [];
@@ -319,6 +322,7 @@ export class ChecklistItemService {
 		} else {
 			inchargeRoles = incharge;
 		}
+
 		return [
 			...inchargeRoles
 				.filter(inchargeItem => inchargeItem !== IN_CHARGE.OFFICER)
@@ -331,6 +335,7 @@ export class ChecklistItemService {
 			...this.usersService.mapUsersToOptions(incharge_officers || []),
 		];
 	}
+
 	shareChecklistItem({
 		id,
 		incharge,
@@ -351,6 +356,7 @@ export class ChecklistItemService {
 			checklist_id,
 		});
 	}
+
 	defineInchargeUsers(payload: {
 		jobApplicationId: string;
 		incharge_levels: InchargeLevels[];
@@ -367,6 +373,7 @@ export class ChecklistItemService {
 			payload,
 		);
 	}
+
 	openEditInchargeModal({
 		checklistItem,
 		stage_id,
@@ -390,6 +397,7 @@ export class ChecklistItemService {
 				isTwoWayUpload: checklistItem.two_way_upload,
 				levels: inchargeLevels,
 			});
+
 			const { _id: checklist_id } = checklistItem;
 			this.defineInchargeUsers({
 				incharge_levels: inchargeLevels,
@@ -411,6 +419,7 @@ export class ChecklistItemService {
 				});
 		});
 	}
+
 	private getFormattedInchargeData({
 		isTwoWayUpload,
 		levels,
@@ -434,6 +443,7 @@ export class ChecklistItemService {
 			incharge: level1Incharge?.concat(level2Incharge),
 		};
 	}
+
 	createInchargesListFormArray({
 		checklistItem,
 		twoWayUpload,
@@ -470,6 +480,7 @@ export class ChecklistItemService {
 			),
 		);
 	}
+
 	filterOutInchargeOptions({
 		formArray,
 		isTwoWayUpload,
@@ -514,6 +525,7 @@ export class ChecklistItemService {
 		});
 		return { inchargeDropdownInputs, inchargeOfficerInputs };
 	}
+
 	getFilteredInchargeDropdownInput({
 		index,
 		controls,
@@ -550,6 +562,7 @@ export class ChecklistItemService {
 			options: filteredInchargeOptions,
 		};
 	}
+
 	getFilteredOfficerDropdownInput({
 		index,
 		controls,
@@ -586,11 +599,13 @@ export class ChecklistItemService {
 			options: filteredOfficersOptions,
 		};
 	}
+
 	getRolesOptions(): Option[] {
 		return Object.values(IN_CHARGE).map(inCharge => {
 			return { _id: inCharge, option: this.translateService.instant(`settings.roles.${inCharge}`) };
 		});
 	}
+
 	getChecklistItemVariables({
 		jobApplicationId,
 	}: {
