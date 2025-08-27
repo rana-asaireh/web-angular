@@ -1,7 +1,7 @@
 <ng-container *ngIf="formControl">
 	<div class="d-flex align-items-center justify-content-between mb-2">
 		<label class="form-label mb-0">
-			{{ title | translate }} ({{ 'settings.org_structure.unit.you_can_select_multiple' | translate }})
+			{{ dropdownTitle | translate }} ({{ 'settings.org_structure.unit.you_can_select_multiple' | translate }})
 		</label>
 		<div *ngIf="enableMultiLevelApprovals">
 			<hyr-dynamic-input-painter

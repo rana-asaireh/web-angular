@@ -14,7 +14,7 @@ export class OrgUnitApproversFormComponent implements OnInit {
 	@Input() enableMultiLevelApprovals = false;
 	@Input() adminsOptionsList!: Option[];
 	@Input() approversObject?: MultiLevelApprovers;
-	@Input() title = '';
+	@Input() dropdownTitle = '';
 	@Input() formKey = '';
 	multiApproval?: DynamicInput;
 
