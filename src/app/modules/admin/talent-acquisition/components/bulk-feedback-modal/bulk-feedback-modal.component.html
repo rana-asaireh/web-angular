@@ -71,22 +71,24 @@
 						[inputData]="notifyCandidate"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
-					<div *ngIf="canShowNotifyCcStakeHolder && shouldShowStakeholders()">
-						<hyr-cc-stakeholder
-							[formGroup]="formGroup"
-							[itemDetails]="nextStage"
-							[isDropdownWithFullWidth]="true"
-							[showMainHint]="false"
-						></hyr-cc-stakeholder>
-					</div>
-					<div *ngIf="canShowNotifyBccStakeholders && shouldShowStakeholders()">
-						<hyr-bcc-stakeholder
-							[formGroup]="formGroup"
-							[itemDetails]="nextStage"
-							[isDropdownWithFullWidth]="true"
-							[showMainHint]="false"
-						></hyr-bcc-stakeholder>
-					</div>
+					<ng-container *ngIf="shouldShowStakeholders()">
+						<div *ngIf="canShowNotifyCcStakeHolder">
+							<hyr-cc-stakeholder
+								[formGroup]="formGroup"
+								[itemDetails]="nextStage"
+								[isDropdownWithFullWidth]="true"
+								[showMainHint]="false"
+							></hyr-cc-stakeholder>
+						</div>
+						<div *ngIf="canShowNotifyBccStakeholders">
+							<hyr-bcc-stakeholder
+								[formGroup]="formGroup"
+								[itemDetails]="nextStage"
+								[isDropdownWithFullWidth]="true"
+								[showMainHint]="false"
+							></hyr-bcc-stakeholder>
+						</div>
+					</ng-container>
 				</div>
 			</div>
 			<div

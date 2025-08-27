@@ -394,13 +394,22 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		modalRef?: NgbModalRef;
 	} = {}): void {
 		const formValue = this.formGroup.value;
-		const notifyCandidate = this.showNotifyCandidateInput ? this.shouldShowStakeholders() : false;
-		const ccStakeholdersEnabled = notifyCandidate && !!formValue?.[CC_STAKEHOLDERS_KEY];
-		const ccStakeholdersData =
-			ccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue);
-		const bccStakeholdersEnabled = notifyCandidate && !!formValue?.[BCC_STAKEHOLDERS_KEY];
-		const bccStakeholdersData =
-			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue);
+		const notifyCandidate = formValue.notify_candidate;
+		const getStakeholderData = (key: string) => {
+			const isStakeholderActive = notifyCandidate && !!formValue?.[key];
+			const stakeholderDetails = isStakeholderActive
+				? this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)
+				: null;
+			return { isStakeholderActive, stakeholderDetails };
+		};
+		const {
+			isStakeholderActive: ccStakeholdersEnabled,
+			stakeholderDetails: ccStakeholdersData,
+		} = getStakeholderData(CC_STAKEHOLDERS_KEY);
+		const {
+			isStakeholderActive: bccStakeholdersEnabled,
+			stakeholderDetails: bccStakeholdersData,
+		} = getStakeholderData(BCC_STAKEHOLDERS_KEY);
 
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
