@@ -117,7 +117,7 @@ export class JobPostSubmitService {
 			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
-			return ((unit?.approvers as Array<User>) || [])
+			return ((unit?.approvers?.approvers?.[0]?.admins as Array<User>) || [])
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})

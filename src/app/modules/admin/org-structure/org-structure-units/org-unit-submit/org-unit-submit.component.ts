@@ -1,4 +1,4 @@
-import { Unit } from '@shared/models/org-structure';
+import { ApproversForm, Unit } from '@shared/models/org-structure';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -109,6 +109,24 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.closeModal();
 	}
 
+	/**
+	 * Handles the logic for multi-level approvers in the approvers form.
+	 *
+	 * - Determines if multi-level approval is enabled based on the `multi_level` property.
+	 * - Updates the `multi_level` property to reflect its boolean state.
+	 * - If multi-level approval is disabled and there are no admins in the first approver,
+	 *   clears the `approvers` array.
+	 *
+	 * @param params - An object containing the `approvers` form data.
+	 */
+	handleMultiLevelApprovers({ approvers }: { approvers: ApproversForm }): void {
+		const isMultiLevel = !!approvers?.multi_level;
+		approvers.multi_level = isMultiLevel;
+		if (!isMultiLevel && !approvers?.approvers?.[0]?.admins?.length) {
+			approvers.approvers = [];
+		}
+	}
+
 	closeModal(): void {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
@@ -124,11 +142,13 @@ export class OrgUnitSubmitComponent implements OnInit {
 					? orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
 					: orgUnitTranslation[LANGUAGE.EN.toUpperCase()]?.name;
 				formData.hiring_managers = formData.hiringManagers || [];
-				formData.approvers.multi_level = !!formData.approvers.multi_level;
+				this.handleMultiLevelApprovers({ approvers: formData.approvers });
 				if (this.isJobVacancyApproverCycleEnabled) {
+					this.handleMultiLevelApprovers({ approvers: formData.job_vacancy_approvers });
 					formData.job_vacancy_approvers.multi_level = !!formData.job_vacancy_approvers.multi_level;
 				}
 				if (this.isApproverCycleForOfferRequisitionEnabled) {
+					this.handleMultiLevelApprovers({ approvers: formData.offer_requisition_approvers });
 					formData.offer_requisition_approvers.multi_level = !!formData.offer_requisition_approvers
 						.multi_level;
 				}

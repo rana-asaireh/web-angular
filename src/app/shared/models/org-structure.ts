@@ -101,3 +101,8 @@ export interface OrgStructureUnitModel extends PaginatedResponse {
 export interface CanAssignRecruitersResponse {
 	can_assign_recruiter: boolean;
 }
+
+export interface ApproversForm {
+	multi_level: boolean;
+	approvers: { admins: string[] }[];
+}
