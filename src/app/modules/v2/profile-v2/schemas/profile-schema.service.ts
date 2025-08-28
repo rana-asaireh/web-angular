@@ -58,22 +58,22 @@ export class ProfileSchemaService {
 			return fieldsMap;
 		}
 
-		const extractFields = (fields: DynamicInput[], parentKey?: string) => {
+		const extractFields = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
 			fields.forEach(field => {
 				const mapKey = parentKey ? `${parentKey}.${field.key}` : field.key;
 				if (field.key) {
 					fieldsMap.set(mapKey, field);
 				}
 				if (field.children?.length) {
-					extractFields(field.children, field.key);
+					extractFields({ fields: field.children, parentKey: field.key });
 				}
 			});
 		};
 
-		registrationForm?.forEach(step => {
-			step.sections?.forEach(section => {
-				if (section.fields?.length) {
-					extractFields(section.fields);
+		registrationForm?.forEach(({ sections }) => {
+			sections?.forEach(({ fields }) => {
+				if (fields) {
+					extractFields({ fields });
 				}
 			});
 		});
