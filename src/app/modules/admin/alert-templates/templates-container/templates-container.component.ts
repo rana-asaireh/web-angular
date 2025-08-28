@@ -184,7 +184,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 		this.selectedAlertTemplate = alertTemplate;
 		this.formGroup.get('name')?.patchValue(alertTemplate?.name || undefined);
 
-		this.formGroup.get('action')?.patchValue(alertTemplate?.action || null);
+		this.formGroup.get('action')?.patchValue(alertTemplate?.action || undefined);
 	}
 
 	submitAlertTemplate(alertTemplateData: AlertTemplate, alertType = ALERT_TYPE.EMAIL): void {
