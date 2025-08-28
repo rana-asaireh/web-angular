@@ -517,14 +517,24 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.inputHintEn = {
 			key: 'inputHintEN',
 			label: 'settings.form_builder.hint_en',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			placeholder: 'others.enter_v2',
+			config: {
+				rows: 4,
+				autoResize: true,
+				maxRows: 5,
+			},
 		};
 		this.inputHintAr = {
 			key: 'inputHintAR',
 			label: 'settings.form_builder.hint_ar',
-			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			placeholder: 'others.enter_v2',
+			config: {
+				rows: 4,
+				autoResize: true,
+				maxRows: 5,
+			},
 		};
 	}
 

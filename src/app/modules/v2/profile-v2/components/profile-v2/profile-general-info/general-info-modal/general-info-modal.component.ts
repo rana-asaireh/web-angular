@@ -18,6 +18,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { NAME_REGEX } from '@shared/constants/regex';
+import { Schema } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-general-info-modal',
@@ -28,6 +29,7 @@ export class GeneralInfoModalComponent implements OnInit {
 	profile!: Profile;
 	isLoading = false;
 	isSubmitButtonDisabled = false;
+	schema!: Schema[];
 
 	constructor(
 		private profileService: ProfileService,
@@ -209,8 +211,38 @@ export class GeneralInfoModalComponent implements OnInit {
 		this.email.answer = [this.profile?.email || ''];
 		this.mobile_number.answer = [this.profile?.mobile_number || ''];
 		this.employee_id.answer = [this.profile?.employee_id || ''];
+		this.applySchemaConfigToDynamicInputs();
 	}
-
+	private personalInfoFields: Record<string, DynamicInput> = {
+		email: this.email,
+		profile_picture: this.profile_picture,
+		profile_video: this.profile_video,
+		cv: this.cv,
+		first_name: this.first_name,
+		middle_name: this.middle_name,
+		last_name: this.last_name,
+		grandfather_name: this.grandfatherName,
+		mobile_number: this.mobile_number,
+		employee_id: this.employee_id,
+		current_country_of_residence: this.current_country_of_residence,
+		current_city_of_residence: this.current_city_of_residence,
+	};
+	private applySchemaConfigToDynamicInputs(): void {
+		const personalInfoSchema = this.schema?.find(section => section.apiCallKey === 'personalInformation');
+		if (!personalInfoSchema?.fields) {
+			return;
+		}
+		const schemaFieldMap = new Map(personalInfoSchema.fields.map(field => [field.key, field]));
+		for (const [key, field] of Object.entries(this.personalInfoFields)) {
+			const schemaField = schemaFieldMap.get(key);
+			if (schemaField?.config?.hint) {
+				field.config = {
+					...field.config,
+					hint: schemaField.config.hint,
+				};
+			}
+		}
+	}
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {

@@ -22,6 +22,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { Schema } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -32,6 +33,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	@Input() canEdit = false;
 	@Input() canShowInternalDatabaseSection = false;
 	@Input() profile?: Profile;
+	@Input() schema?: Schema[];
 	@Input() applicantObject!: Applicant;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isJobSeeker = false;
@@ -140,6 +142,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	openGeneralModal(): void {
 		const generalModal = this.modalService.open(GeneralInfoModalComponent, { size: 'lg' });
 		generalModal.componentInstance.profile = this.profile;
+		generalModal.componentInstance.schema = this.schema;
 		generalModal.result.then(() => this.profileUpdated.emit());
 	}
 

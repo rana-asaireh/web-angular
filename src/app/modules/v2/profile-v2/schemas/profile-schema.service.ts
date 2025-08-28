@@ -9,7 +9,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
-import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
+import { RegistrationFormExtendedFields, RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -48,7 +48,38 @@ export class ProfileSchemaService {
 		});
 		return customViewItems || [];
 	}
+	private getRegistrationFormFields({
+		registrationForm,
+	}: {
+		registrationForm: RegistrationFormStep[];
+	}): Map<string, DynamicInput> {
+		const fieldsMap = new Map<string, DynamicInput>();
+		if (!registrationForm) {
+			return fieldsMap;
+		}
 
+		const extractFields = (fields: DynamicInput[], parentKey?: string) => {
+			fields.forEach(field => {
+				const mapKey = parentKey ? `${parentKey}.${field.key}` : field.key;
+				if (field.key) {
+					fieldsMap.set(mapKey, field);
+				}
+				if (field.children?.length) {
+					extractFields(field.children, field.key);
+				}
+			});
+		};
+
+		registrationForm?.forEach(step => {
+			step.sections?.forEach(section => {
+				if (section.fields?.length) {
+					extractFields(section.fields);
+				}
+			});
+		});
+
+		return fieldsMap;
+	}
 	getProfileSchema(
 		{
 			isHiringProcessProfile,
@@ -67,11 +98,31 @@ export class ProfileSchemaService {
 		const workExperienceEndDateInputGeneratedId = 'end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
-		const { expected_monthly_salary_to_sys_currency, preferred_currency } = profileData || {};
+		const { expected_monthly_salary_to_sys_currency, preferred_currency, registration_form } = profileData || {};
 		const canSeeConvertedCurrency =
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER &&
 			expected_monthly_salary_to_sys_currency &&
 			preferred_currency?.abbreviation !== default_currency_obj?.abbreviation;
+		const registrationFormFields = this.getRegistrationFormFields({
+			registrationForm: registration_form?.steps || [],
+		});
+
+		const addHintToSchema = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
+			fields?.forEach(field => {
+				const mapKey = parentKey ? `${parentKey}.${field.key}` : field.key;
+				const regField = registrationFormFields.get(mapKey);
+				if (regField?.config?.hint?.name) {
+					field.config = {
+						...field.config,
+						hint: regField.config.hint,
+					};
+				}
+				if (field.children?.length) {
+					addHintToSchema({ fields: field.children, parentKey: field.key });
+				}
+			});
+		};
+
 		const summaryFields: DynamicInput[] = [
 			{
 				key: 'summary',
@@ -99,7 +150,7 @@ export class ProfileSchemaService {
 				},
 			});
 		}
-		return [
+		const schema: Schema[] = [
 			{
 				title: 'job_seeker.professional_experience',
 				editModalButtonType: 'section',
@@ -415,6 +466,73 @@ export class ProfileSchemaService {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
 							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
+					},
+					{
+						key: 'first_name',
+						label: 'job_seeker.first_name',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						formatterKey: 'text',
+					},
+					{
+						key: 'last_name',
+						label: 'job_seeker.last_name',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						formatterKey: 'text',
+					},
+					{
+						key: 'email',
+						label: 'job_seeker.email',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						formatterKey: 'text',
+					},
+					{
+						key: 'profile_picture',
+						label: 'job_seeker.profile_picture',
+						type: INPUT_BUILDER_TYPES.UPLOAD,
+						formatterKey: 'text',
+					},
+					{
+						key: 'profile_video',
+						label: 'job_seeker.thirty_second_upload_video',
+						type: INPUT_BUILDER_TYPES.UPLOAD,
+						formatterKey: 'text',
+					},
+					{
+						key: 'cv',
+						label: 'job_seeker.cv_new',
+						type: INPUT_BUILDER_TYPES.UPLOAD,
+						formatterKey: 'text',
+					},
+					{
+						key: 'mobile_number',
+						label: 'job_seeker.mobile_number',
+						type: INPUT_BUILDER_TYPES.PHONE,
+						formatterKey: 'text',
+					},
+					{
+						key: 'grandfather_name',
+						label: 'job_seeker.grandfather_name',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						formatterKey: 'text',
+					},
+					{
+						key: 'employee_id',
+						label: 'job_seeker.employee_id',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						formatterKey: 'text',
+					},
+
+					{
+						key: 'current_country_of_residence',
+						label: 'job_seeker.country',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+						formatterKey: 'text',
+					},
+					{
+						key: 'current_city_of_residence',
+						label: 'job_seeker.city',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+						formatterKey: 'text',
 					},
 					{
 						key: 'second_nationality',
@@ -946,6 +1064,8 @@ export class ProfileSchemaService {
 				modalTitle: 'job_seeker.create_tags',
 			},
 		];
+		schema.forEach(section => addHintToSchema({ fields: section.fields }));
+		return schema;
 	}
 
 	getEducationInformationSchema(): Schema {
