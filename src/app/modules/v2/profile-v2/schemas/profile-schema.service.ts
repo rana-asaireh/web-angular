@@ -1064,7 +1064,7 @@ export class ProfileSchemaService {
 				modalTitle: 'job_seeker.create_tags',
 			},
 		];
-		schema.forEach(section => addHintToSchema({ fields: section.fields }));
+		schema.forEach(({ fields }) => addHintToSchema({ fields }));
 		return schema;
 	}
 
