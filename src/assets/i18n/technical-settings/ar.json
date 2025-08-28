@@ -14,6 +14,7 @@
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
+        "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",

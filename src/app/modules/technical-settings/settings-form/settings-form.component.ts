@@ -273,6 +273,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableAttachInviewsReportToRegretEmail: DynamicInput = {
+		key: 'attach_inviews_report_to_regret_email',
+		label: 'technical_settings.attach_inviews_report_to_regret_email',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	canRescheduleInterview: DynamicInput = {
 		key: 'job_seeker_can_reschedule_interview',
 		label: 'technical_settings.can_reschedule_interview',
@@ -1859,6 +1869,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
+				attach_inviews_report_to_regret_email,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -2122,6 +2133,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_internal_data_hub = enable_internal_data_hub;
 			formValue.enable_banned_candidate_screen = enable_banned_candidate_screen;
 			formValue.internal_candidates_as_admin_users = internal_candidates_as_admin_users;
+			formValue.attach_inviews_report_to_regret_email = attach_inviews_report_to_regret_email;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2488,6 +2500,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
+				attach_inviews_report_to_regret_email,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2751,6 +2764,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
+				attach_inviews_report_to_regret_email,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,

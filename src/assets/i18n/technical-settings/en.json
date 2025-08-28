@@ -8,6 +8,7 @@
         "hiring_program_enabled":"Enable Hiring Programs",
         "enable_banned_candidate_screen": "Enable Banned Candidates screen",
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
+        "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
