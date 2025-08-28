@@ -110,8 +110,9 @@ export class OrgUnitSubmitComponent implements OnInit {
 	}
 
 	handleMultiLevelApprovers({ formData }: { formData: any }): void {
-		formData.multi_level = !!formData.multi_level;
-		if (!formData.multi_level && !formData?.approvers?.admins?.length) {
+		const isMultiLevel = !!formData?.multi_level;
+		formData.multi_level = isMultiLevel;
+		if (!isMultiLevel && !formData?.approvers?.admins?.length) {
 			formData.approvers = [];
 		}
 	}
