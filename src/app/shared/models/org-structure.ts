@@ -93,3 +93,8 @@ export interface MultiLevelApprovers {
 export interface OrgStructureUnitModel extends PaginatedResponse {
 	docs: Unit[];
 }
+
+export interface ApproversForm {
+	multi_level: boolean;
+	approvers: { admins: string[] }[];
+}

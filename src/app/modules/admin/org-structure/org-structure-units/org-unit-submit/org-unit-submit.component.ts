@@ -1,4 +1,4 @@
-import { Unit } from '@shared/models/org-structure';
+import { ApproversForm, Unit } from '@shared/models/org-structure';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -109,11 +109,11 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.closeModal();
 	}
 
-	handleMultiLevelApprovers({ formData }: { formData: any }): void {
-		const isMultiLevel = !!formData?.multi_level;
-		formData.multi_level = isMultiLevel;
-		if (!isMultiLevel && !formData?.approvers?.admins?.length) {
-			formData.approvers = [];
+	handleMultiLevelApprovers({ approvers }: { approvers: ApproversForm }): void {
+		const isMultiLevel = !!approvers?.multi_level;
+		approvers.multi_level = isMultiLevel;
+		if (!isMultiLevel && !approvers?.approvers?.[0]?.admins?.length) {
+			approvers.approvers = [];
 		}
 	}
 
@@ -132,13 +132,13 @@ export class OrgUnitSubmitComponent implements OnInit {
 					? orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
 					: orgUnitTranslation[LANGUAGE.EN.toUpperCase()]?.name;
 				formData.hiring_managers = formData.hiringManagers || [];
-				this.handleMultiLevelApprovers({ formData: formData.approvers });
+				this.handleMultiLevelApprovers({ approvers: formData.approvers });
 				if (this.isJobVacancyApproverCycleEnabled) {
-					this.handleMultiLevelApprovers({ formData: formData.job_vacancy_approvers });
+					this.handleMultiLevelApprovers({ approvers: formData.job_vacancy_approvers });
 					formData.job_vacancy_approvers.multi_level = !!formData.job_vacancy_approvers.multi_level;
 				}
 				if (this.isApproverCycleForOfferRequisitionEnabled) {
-					this.handleMultiLevelApprovers({ formData: formData.offer_requisition_approvers });
+					this.handleMultiLevelApprovers({ approvers: formData.offer_requisition_approvers });
 					formData.offer_requisition_approvers.multi_level = !!formData.offer_requisition_approvers
 						.multi_level;
 				}
