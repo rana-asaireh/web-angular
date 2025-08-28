@@ -1,8 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { MultiLevelApprovers } from '@shared/models/org-structure';
+import { OrgStructureApproversComponent } from '../../org-structure-approvers/org-structure-approvers.component';
 
 @Component({
 	selector: 'hyr-org-unit-approvers-form',
@@ -16,6 +17,7 @@ export class OrgUnitApproversFormComponent implements OnInit {
 	@Input() approversObject?: MultiLevelApprovers;
 	@Input() dropdownTitle = '';
 	@Input() formKey = '';
+	@ViewChild(OrgStructureApproversComponent) orgStructureApproversComponent!: OrgStructureApproversComponent;
 	multiApproval?: DynamicInput;
 
 	ngOnInit(): void {
