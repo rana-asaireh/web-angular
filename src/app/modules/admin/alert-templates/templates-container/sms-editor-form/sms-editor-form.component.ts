@@ -71,7 +71,6 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.smsData?.currentValue || changes.selectedLanguage?.currentValue) {
-			this.cloneSmsTemplateData();
 			this.fillFormData();
 		}
 	}
