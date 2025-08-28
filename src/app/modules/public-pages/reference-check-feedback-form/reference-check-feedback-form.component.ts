@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms'; // Import FormBuilder and Validators
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -21,7 +21,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 		validations: {
 			exists: true,
 			min: 10,
-			max: 256,
+			max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
 		},
 	};
 	applicationId = '';
@@ -48,7 +48,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 		this.formGroup = this.fb.group({
 			[this.referrerFeedback.key]: [
 				'',
-				[Validators.required, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
+				[Validators.required, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LONG_LIMIT)],
 			],
 		});
 	}
