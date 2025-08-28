@@ -109,6 +109,16 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.closeModal();
 	}
 
+	/**
+	 * Handles the logic for multi-level approvers in the approvers form.
+	 *
+	 * - Determines if multi-level approval is enabled based on the `multi_level` property.
+	 * - Updates the `multi_level` property to reflect its boolean state.
+	 * - If multi-level approval is disabled and there are no admins in the first approver,
+	 *   clears the `approvers` array.
+	 *
+	 * @param params - An object containing the `approvers` form data.
+	 */
 	handleMultiLevelApprovers({ approvers }: { approvers: ApproversForm }): void {
 		const isMultiLevel = !!approvers?.multi_level;
 		approvers.multi_level = isMultiLevel;
