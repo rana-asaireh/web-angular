@@ -56,7 +56,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		config: {
 			removeControllerOnDestroy: true,
 			autoResize: true,
-			maxRows: 100, // TODO: to be removed, this config added , to allow copy paste for long texts
+			maxRows: 100, // TODO: to be removed, this config added , to allow copy paste for long texts (HYR-5885 )
 		},
 	};
 	companyNameInputData: DynamicInput = {
