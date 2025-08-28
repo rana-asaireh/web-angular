@@ -55,6 +55,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			removeControllerOnDestroy: true,
+			autoResize: true,
 		},
 	};
 	companyNameInputData: DynamicInput = {
