@@ -676,14 +676,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		hintENControl.updateValueAndValidity();
 		hintARControl.updateValueAndValidity();
 	}
-
-	hintEnValidatorsChange(event: { event: { control: FormControl } }): void {
-		this.updateHintValidators({ hintLanguage: LANGUAGE.EN, currentControl: event.event.control });
-	}
-
-	hintArValidatorsChange(event: { event: { control: FormControl } }): void {
-		this.updateHintValidators({ hintLanguage: LANGUAGE.AR, currentControl: event.event.control });
-	}
 	initializeForm(): void {
 		this.choice = new TextArea({
 			key: 'choice',
@@ -736,8 +728,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				this.inputLabel.value = this.inputData.label;
 			}
 			if (this.showHint && this.inputHintEn && this.inputHintAr) {
-				this.inputHintAr.answer = [this.inputData?.config?.hint?.translations?.AR?.name || ''];
-				this.inputHintEn.answer = [this.inputData?.config?.hint?.translations?.EN?.name || ''];
+				const hintTranslations = this.inputData?.config?.hint?.translations;
+				this.inputHintAr.answer = [hintTranslations?.AR?.name || ''];
+				this.inputHintEn.answer = [hintTranslations?.EN?.name || ''];
 			}
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;

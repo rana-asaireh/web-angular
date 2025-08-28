@@ -23,6 +23,7 @@ export class InputBuilderService {
 		isWithHint = false,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
+		const { inputHintEN, inputHintAR } = formValues;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key
@@ -106,13 +107,13 @@ export class InputBuilderService {
 				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
 				...(isWithHint && {
 					hint: {
-						name: formValues?.inputHintEN || formValues?.inputHintAR || '',
+						name: inputHintEN || inputHintAR || '',
 						translations: {
 							AR: {
-								name: formValues?.inputHintAR || '',
+								name: inputHintAR || '',
 							},
 							EN: {
-								name: formValues?.inputHintEN || '',
+								name: inputHintEN || '',
 							},
 						},
 					},

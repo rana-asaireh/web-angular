@@ -61,11 +61,15 @@
 					*ngIf="inputHintEn"
 					[inputData]="inputHintEn"
 					[formGroup]="formGroup"
-					(textBoxChanged)="hintEnValidatorsChange($event)"
+					(textBoxChanged)="
+						updateHintValidators({ currentControl: $event.event.control, hintLanguage: LANGUAGE.EN })
+					"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					*ngIf="inputHintAr"
-					(textBoxChanged)="hintArValidatorsChange($event)"
+					(textBoxChanged)="
+						updateHintValidators({ currentControl: $event.event.control, hintLanguage: LANGUAGE.AR })
+					"
 					[inputData]="inputHintAr"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
