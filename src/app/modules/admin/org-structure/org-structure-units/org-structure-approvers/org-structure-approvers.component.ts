@@ -72,7 +72,7 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 			? this.populateApprovers()
 			: !this.approversObject?.multi_level
 			? this.addLevel()
-			: '';
+			: null;
 	}
 
 	levelGroup(index: number): FormGroup {
@@ -120,8 +120,9 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 	resetLevels({ isMultiLevel }: { isMultiLevel: boolean }): void {
 		this.approverInputs = [];
 		const firstControlApproverUsers = this.levels?.at(0)?.value?.admins || [];
+		const hasApproverUsers = !!firstControlApproverUsers?.length;
 		this.levels.clear();
-		if (!isMultiLevel || firstControlApproverUsers?.length) {
+		if (!isMultiLevel || hasApproverUsers) {
 			this.approverInputs = [
 				{
 					...this.defaultApproverInput,
@@ -131,7 +132,7 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 			];
 			this.levels.push(new FormGroup({ order: new FormControl(1) }));
 		}
-		const levelsCount = firstControlApproverUsers.length ? 1 : 0;
+		const levelsCount = hasApproverUsers ? 1 : 0;
 		this.approversLevelsCounter.value = levelsCount;
 		this.formGroup.patchValue({
 			[this.approversLevelsCounter.key]: levelsCount,
