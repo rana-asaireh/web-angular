@@ -73,12 +73,12 @@ export class UserModalComponent implements OnInit {
 			isDisabled: false,
 		},
 	});
-	employeeNumber: InputBase<string> = new TextBox({
+	employeeNumber: DynamicInput = {
 		key: 'employee_number',
-		type: 'text',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: 'settings.admin.users.employee_number',
 		placeholder: 'others.enter_v2',
-	});
+	};
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
@@ -227,10 +227,10 @@ export class UserModalComponent implements OnInit {
 			this.firstName,
 			this.lastName,
 			this.email,
-			this.employeeNumber,
 			this.mobileNumber,
 			this.roles,
 		]);
+		this.form.addControl(this.employeeNumber.key, new FormControl(this.employeeNumber.value));
 		if (!this.isSiteManager) {
 			this.form.addControl(this.orgStructures.key, this.inputsGenerator.generateFormControl(this.orgStructures));
 		}

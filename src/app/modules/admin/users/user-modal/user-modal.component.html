@@ -38,7 +38,11 @@
 				</div>
 
 				<div class="mb-3">
-					<hyr-form-input class="w-100" [input]="employeeNumber" [form]="form"></hyr-form-input>
+					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="employeeNumber"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
 				</div>
 
 				<div class="mb-3">
