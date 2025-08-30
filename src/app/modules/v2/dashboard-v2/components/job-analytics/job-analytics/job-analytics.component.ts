@@ -661,7 +661,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		}
 
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
-			this.modal = this.dashboardV2Service.openJobApplicationsModal('dashboard.' + status + '_applications');
+			this.modal = this.dashboardV2Service.openJobApplicationsModal({
+				title: 'dashboard.' + status + '_applications',
+			});
 			this.initApplications();
 			return;
 		}
@@ -1093,7 +1095,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		};
 	}
 	openApplicationsModal(stage: any): void {
-		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
+		console.log(stage);
+		this.modal = this.dashboardV2Service.openJobApplicationsModal({
+			title: stage?.value?.buckets[0]?.key as string,
+			order: stage?.order as number,
+		});
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };

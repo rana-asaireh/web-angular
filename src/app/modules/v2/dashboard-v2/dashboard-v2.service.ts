@@ -32,6 +32,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -65,7 +66,7 @@ export class DashboardV2Service {
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	numberOfDecimalDigits = 0;
-	openJobApplicationsModal(title: string): NgbModalRef {
+	openJobApplicationsModal({ title, order = -1 }: { title: string; order?: number }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
@@ -121,6 +122,22 @@ export class DashboardV2Service {
 				header: 'dashboard.job_expiration_date',
 				key: 'expiration_date',
 			},
+			...(order === STAGE_ORDER.SUCCESSFUL
+				? [
+						{
+							header: 'dashboard.sign_offer_date',
+							key: 'sign_offer_date',
+						},
+						{
+							header: 'dashboard.interview_date',
+							key: 'interview_date',
+						},
+						{
+							header: 'dashboard.job_code',
+							key: 'job_code',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.job_id',
 				key: 'job_number',
@@ -173,6 +190,8 @@ export class DashboardV2Service {
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
+				sign_offer_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
+				job_code: jobPost.job_code || '',
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
@@ -202,6 +221,14 @@ export class DashboardV2Service {
 		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.pop()?.approved_by_jobseeker?.joining_date;
 
 		return this.localizedDatePipe.transform(lastOfferJoiningDate, DEFAULT_DATE_FORMAT);
+	}
+	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
+		const signedOffers = applicant.job_offers?.filter(
+			({ approved_by_jobseeker }) => approved_by_jobseeker.action_at,
+		);
+		const lastSignedOfferDate = signedOffers?.pop()?.approved_by_jobseeker?.action_at;
+
+		return this.localizedDatePipe.transform(lastSignedOfferDate, DEFAULT_DATE_FORMAT);
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
