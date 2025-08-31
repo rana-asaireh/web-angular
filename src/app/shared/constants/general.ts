@@ -135,7 +135,6 @@ export const SOCIAL_MEDIA_REGEX = {
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
-export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const HTTPS_URL_REGEX = /^(https?:\/\/)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
@@ -188,6 +187,11 @@ export const SHARED_ITEM_STATUS = {
 	WAITING: 3,
 	SKIPPED: 5,
 	EXPIRED: 6,
+};
+
+export const OFFER_APPROVAL_STATUS = {
+	...SHARED_ITEM_STATUS,
+	APPROVED: 4,
 };
 
 export const STATUS = {
@@ -312,6 +316,8 @@ export const FORM_STATUS = {
 	VALID: 'VALID',
 };
 
+export const EMPTY_DASH_LABEL = '-';
+
 export const FIELD_CUSTOMIZATION_TYPES: {
 	'add-job': string;
 	'suggest-job': string;
@@ -382,4 +388,13 @@ export const ROUTES_JOBS = {
 	JOBSEEKER_ALL_JOBS: '/job-seeker/jobs/all-jobs',
 	JOBSEEKER_MY_JOBS: '/job-seeker/jobs/my-jobs',
 	JOBSEEKER_SUGGESTED_JOBS: '/job-seeker/jobs/suggested-jobs',
+};
+
+export const TEXT_DIRECTIONS = {
+	RTL: 'rtl',
+	LTR: 'ltr',
+};
+
+export const MIME_TYPES = {
+	html: 'text/html',
 };

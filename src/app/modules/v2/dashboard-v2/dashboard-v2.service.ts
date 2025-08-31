@@ -19,7 +19,7 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
-import { DEFAULT_DATE_FORMAT, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, EMPTY_DASH_LABEL, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -728,13 +728,12 @@ export class DashboardV2Service {
 							});
 						},
 					},
-					total_salary: !isNaN(salary_to_be_offered)
-						? formatNumberForCurrentLanguage({
-								value: parseFloat(String(salary_to_be_offered)),
-								numberOfDecimalDigits: this.numberOfDecimalDigits,
-								targetLanguage: LANGUAGE.EN,
-						  })
-						: '',
+					total_salary:
+						formatNumberForCurrentLanguage({
+							value: salary_to_be_offered,
+							numberOfDecimalDigits: this.numberOfDecimalDigits,
+							targetLanguage: LANGUAGE.EN,
+						}) || EMPTY_DASH_LABEL,
 					job_post_units: job_units,
 					joining_date: this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_FORMAT),
 				};

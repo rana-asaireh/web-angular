@@ -302,7 +302,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.patchValue({
 			name: stageDetails?.translations?.EN.name || stageDetails.name,
 			translationName: stageDetails?.translations?.AR.name || stageDetails.name,
-			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
+			action: stageDetails?.actions?.[0]?._id ?? null,
 			skippable: stageDetails.skippable,
 			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
 			final_stage: stageDetails.fixed ? stageDetails.final_stage : false,
@@ -491,6 +491,7 @@ export class StageFormComponent implements OnInit {
 								assign_incharge_during_hiring_process,
 								additional_inputs,
 								use_as_variable,
+								allowed_first_level_approvers,
 							}) => {
 								return {
 									_id,
@@ -551,6 +552,7 @@ export class StageFormComponent implements OnInit {
 									request_on_demand,
 									assign_incharge_during_hiring_process,
 									use_as_variable,
+									allowed_first_level_approvers,
 								};
 							},
 						)
@@ -835,6 +837,13 @@ export class StageFormComponent implements OnInit {
 			cc_stakeholders: !!(
 				checkListItem.cc_stakeholders_roles?.length || checkListItem.cc_stakeholders_emails?.length
 			),
+			custom_emails: checkListItem.custom_emails?.map((customEmail: CustomEmail) => ({
+				...customEmail,
+				email_list: customEmail.email_list?.map((emailItem: any) => ({
+					...emailItem,
+					email: emailItem.email?._id || emailItem.email,
+				})),
+			})),
 			bcc_stakeholders: !!(
 				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
 			),

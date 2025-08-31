@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "recruitment_team": "Recruitment Team",
+        "handled_by_recruitment_team": "Handled by Recruitment Team",
+        "should_be_handled_by_recruitment_team": "This item should be handled by the recruitment team",
         "download_process_logs": "Download Process Logs",
         "approver":"Approver {{index}}",
         "incharge":"Incharge {{index}}",
@@ -403,6 +406,8 @@
         "new_job_seeker_has_been_created": "New job seeker has been created",
         "approve": "Approve",
         "view": "View",
+        "approved_status": "Approved by candidate and approvers",
+        "accepted_status": "Approved by approvers",
         "approved": "Approved",
         "rejected": "Rejected",
         "passport_copy": "Passport Copy",
@@ -878,6 +883,8 @@
         "recommendation":"Recommendation",
         "general_comments":"General Comments",
         "import_users":"Import Users",
-        "download_user_template": "Download Template"
+        "download_user_template": "Download Template",
+        "feedback_questions": "Feedback Questions",
+        "question": "Question"
     }
 }

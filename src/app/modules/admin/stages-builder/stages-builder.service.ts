@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
-import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
+import { IN_CHARGE, STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
@@ -465,5 +465,10 @@ export class StagesBuilderService {
 				return data.map(variable => '${' + variable + '}');
 			}),
 		);
+	}
+
+	isInchargeHasValidUsers({ incharges }: { incharges: string[] }): boolean {
+		const inchargeRoles = Object.values(IN_CHARGE);
+		return incharges?.some((incharge: string) => inchargeRoles.includes(incharge));
 	}
 }

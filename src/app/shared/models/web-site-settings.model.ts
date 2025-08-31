@@ -194,6 +194,7 @@ export interface WebsiteSettings {
 	sso_enabled: boolean;
 	enable_cv_confirmation_on_apply: boolean;
 	enable_banned_candidate_screen: boolean;
+	enable_cv_lookup_auto_population: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

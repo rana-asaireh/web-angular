@@ -108,6 +108,9 @@
 							formatType="date"
 						></hyr-date>
 					</div>
+					<div *ngIf="profile?.registration_form as registrationForm" class="my-2">
+						<hyr-registration-form-name [registrationForm]="registrationForm"></hyr-registration-form-name>
+					</div>
 					<div class="mt-2">
 						<hyr-user-tag
 							[profile]="profile"

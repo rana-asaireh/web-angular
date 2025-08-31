@@ -382,6 +382,7 @@ export const ADMIN_ROLES = {
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
+	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
 };
 
 export const FIXED_ROLES = {
@@ -471,6 +472,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
+	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
 };
 
 export const ROLES_NAVIGATIONS = {

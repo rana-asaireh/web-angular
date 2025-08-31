@@ -15,6 +15,10 @@
 			text-align: left !important;
 		}
 
+		&.font-weight-bold {
+			font-weight: bold !important;
+		}
+
 		@for $index from 0 to 6 {
 			&.pr-#{$index} {
 				padding-left: map-get($spacers, $index) !important;

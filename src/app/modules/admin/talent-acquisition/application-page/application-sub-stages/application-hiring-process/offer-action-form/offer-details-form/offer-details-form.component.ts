@@ -345,6 +345,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		this.reinitializeDocuments(changes);
 		this.isOfferWithRoutingDoc();
 		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
 			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
@@ -355,6 +356,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	reinitializeDocuments(changes: SimpleChanges): void {
+		const { currentValue, previousValue } = changes.application;
+		const currentStageId = currentValue?.current_stage?.stage?._id;
+		const previousStageId = previousValue?.current_stage?.stage?._id;
+		if (currentStageId !== previousStageId) {
+			this.formGroup.reset();
+			this.getOfferLetters();
+			if (this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
+		}
+	}
 	get offerLetters(): FormArray {
 		return this.formGroup.get('offerLetters') as FormArray;
 	}
@@ -927,19 +940,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const fixedValue = +parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 		//  converted fixedValue to number using + , because we need the decimal value
 		if (language === LANGUAGE.EN) {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-				' ' +
-				this.generatedCurrencyInWords?.EN?.name +
-				this.translateService.instant('settings.offer_settings.only_en')
-			);
+			return `${convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN)} ${
+				this.generatedCurrencyInWords?.EN?.name
+			} ${this.translateService.instant('settings.offer_settings.only_en')}`;
 		} else {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-				' ' +
-				this.generatedCurrencyInWords?.AR?.name +
-				this.translateService.instant('settings.offer_settings.only_ar')
-			);
+			return `${convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR)} ${
+				this.generatedCurrencyInWords?.AR?.name
+			} ${this.translateService.instant('settings.offer_settings.only_ar')}`;
 		}
 	}
 
