@@ -163,14 +163,12 @@ export class ChecklistItemService {
 			// check for agency
 			if (isAgency && !hasAccess) {
 				hasAccess =
-					hasAccess ||
 					item?.incharge?.includes(USER_TYPES.AGENCY) ||
 					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 			}
 			// check for jobseeker
 			if (isJobSeeker && !hasAccess) {
 				hasAccess =
-					hasAccess ||
 					item.available_for_job_seeker ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
@@ -178,7 +176,6 @@ export class ChecklistItemService {
 			// check for officer
 			if (isOfficer && !hasAccess) {
 				hasAccess =
-					hasAccess ||
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
 						!!item?.incharge_officers?.some(({ _id }) =>
 							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
@@ -191,7 +188,6 @@ export class ChecklistItemService {
 			// check for hiring manager
 			if (isHiringManager && !hasAccess) {
 				hasAccess =
-					hasAccess ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
