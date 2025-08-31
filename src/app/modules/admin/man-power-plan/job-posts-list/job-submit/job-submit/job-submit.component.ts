@@ -288,6 +288,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	getApproverAdminsById({ levelId }: { levelId: string }): UnitApprover[] {
+		return (
+			this.approversLevels?.[levelId].map(({ unit_id, admins }) => {
+				return {
+					unit_id,
+					admins: admins.map(({ _id }) => _id),
+				};
+			}) || []
+		);
+	}
+
 	submitJobForm(extraData?: { comment: string }): void {
 		if (this.registrationFormIncludesMissingValues && this.isCopy) {
 			this.toastService.showToastMessage({
@@ -337,7 +348,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							this.websiteSettings.enable_multi_level_approvals &&
 							this.approversLevels?.[level._id]?.length
 						) {
-							levelsApprovers.push(...this.approversLevels[level._id]);
+							levelsApprovers.push(...this.getApproverAdminsById({ levelId: level._id }));
 						} else if (
 							!this.websiteSettings.enable_multi_level_approvals &&
 							formData.orgStructureLevelApprovers &&
