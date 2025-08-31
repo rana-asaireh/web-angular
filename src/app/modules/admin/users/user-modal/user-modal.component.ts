@@ -230,7 +230,6 @@ export class UserModalComponent implements OnInit {
 			this.mobileNumber,
 			this.roles,
 		]);
-		this.form.addControl(this.employeeNumber.key, new FormControl(this.employeeNumber.value));
 		if (!this.isSiteManager) {
 			this.form.addControl(this.orgStructures.key, this.inputsGenerator.generateFormControl(this.orgStructures));
 		}
