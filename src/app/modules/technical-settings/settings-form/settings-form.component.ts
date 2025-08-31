@@ -1749,6 +1749,7 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+			mainHint: 'technical_settings.enable_multi_level_approvals_hint',
 		},
 	};
 	preventAddingJobWithoutRecruiter: DynamicInput = {

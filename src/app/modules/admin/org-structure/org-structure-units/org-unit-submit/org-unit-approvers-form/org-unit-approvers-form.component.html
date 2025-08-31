@@ -7,6 +7,9 @@
 			<hyr-dynamic-input-painter
 				[inputData]="multiApproval"
 				[formGroup]="formControl"
+				(checkboxUpdated)="
+					orgStructureApproversComponent.resetLevels({ isMultiLevel: $event?.event?.control?.value })
+				"
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
