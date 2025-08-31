@@ -115,6 +115,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+	@Input() disabledFormStatus: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
@@ -1204,6 +1205,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.websiteSettings.enable_contract_type) {
 			this.addContractTypeInput();
 		}
+		this.applyDisabledFieldsStatus();
 		this.initializeInviewsJobs();
 	}
 
@@ -1994,7 +1996,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				},
 			};
 		}
-
+		this.applyDisabledFieldsStatus();
 		this.formatConvertToPublicDate();
 	}
 
@@ -3730,6 +3732,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isSwitch: true,
 				switchSize: 'sm',
 			},
+		});
+	}
+
+	applyDisabledFieldsStatus(): void {
+		Object.keys(this.disabledFormStatus).forEach(fieldKey => {
+			const ctrl = this.form.get(fieldKey);
+
+			if (!ctrl) {
+				return;
+			}
+
+			const shouldDisable =
+				this.disabledFormStatus[fieldKey] &&
+				ctrl.value !== null &&
+				ctrl.value !== undefined &&
+				ctrl.value !== '';
+
+			if (shouldDisable) {
+				ctrl.disable({ emitEvent: false });
+			} else {
+				ctrl.enable({ emitEvent: false });
+			}
 		});
 	}
 }

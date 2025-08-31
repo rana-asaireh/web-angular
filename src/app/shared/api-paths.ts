@@ -1009,6 +1009,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/field-customization`,
 			getListOfIncludedAndExcludedFields: `${environment.apiPath}/field-customization/fields-visibility`,
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
+			getListOfDisabledFields: `${environment.apiPath}/field-customization/fields-disabled`,
 		},
 	},
 	technicalSupport: {
