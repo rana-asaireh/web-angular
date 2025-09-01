@@ -40,11 +40,11 @@ export class DynamicInputOptionsService {
 
 	loadJobPostById({ id }: { id: string }): Observable<{ _id: string; name: string }> {
 		return this.jobSeekerJobsService.getJobDetails(id).pipe(
-			map(({ _id, basic_details }) => {
+			map(({ _id, basic_details, job_post_number }) => {
 				const defaultTitle = basic_details?.title;
 				return {
 					_id,
-					name: `(#${basic_details?.job_post_number}) ${
+					name: `(#${job_post_number}) ${
 						basic_details?.translations?.[this.currentLanguage]?.title || defaultTitle
 					}`,
 				};
