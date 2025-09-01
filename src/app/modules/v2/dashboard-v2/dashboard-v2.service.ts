@@ -19,7 +19,13 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
-import { DEFAULT_DATE_FORMAT, EMPTY_DASH_LABEL, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_DATE_FORMAT,
+	EMPTY_DASH_LABEL,
+	SHARED_ITEM_STATUS,
+	STATUS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -228,7 +234,7 @@ export class DashboardV2Service {
 	}
 	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
 		const signedOffers = applicant.job_offers?.filter(
-			({ approved_by_jobseeker }) => approved_by_jobseeker.action_at,
+			({ approved_by_jobseeker }) => approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED,
 		);
 		const lastSignedOfferDate = signedOffers?.pop()?.approved_by_jobseeker?.action_at;
 
