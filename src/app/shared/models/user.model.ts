@@ -306,6 +306,7 @@ export interface BulkUserPayload {
 	not_specified?: boolean;
 	delegate_period_from?: string;
 	delegate_period_to?: string;
+	employee_number?: string;
 }
 
 export interface ImportUserError {
