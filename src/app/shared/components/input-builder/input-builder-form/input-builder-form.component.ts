@@ -170,8 +170,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	});
 	inputLabelAr: DynamicInput | undefined;
 	inputLabelEn: DynamicInput | undefined;
-	inputHintEn: DynamicInput | undefined;
-	inputHintAr: DynamicInput | undefined;
+	inputHintEn?: DynamicInput;
+	inputHintAr?: DynamicInput;
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -512,30 +512,38 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
+	private createHintInput({ answer = '', key, label }: { key: string; label: string; answer: string }): DynamicInput {
+		return {
+			key,
+			label,
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
+			placeholder: 'others.enter_v2',
+			answer: [answer],
+			config: {
+				rows: 4,
+				autoResize: true,
+				maxRows: 5,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
+	test($event: any): void {
+		console.log('test', $event);
+	}
 
 	generateHintInputs(): void {
-		this.inputHintEn = {
+		const { EN = {}, AR = {} } = this.inputData?.config?.hint?.translations ?? {};
+		this.inputHintEn = this.createHintInput({
 			key: 'inputHintEN',
 			label: 'settings.form_builder.hint_en',
-			type: INPUT_BUILDER_TYPES.FREE_TEXT,
-			placeholder: 'others.enter_v2',
-			config: {
-				rows: 4,
-				autoResize: true,
-				maxRows: 5,
-			},
-		};
-		this.inputHintAr = {
+			answer: EN.name || '',
+		});
+		this.inputHintAr = this.createHintInput({
 			key: 'inputHintAR',
 			label: 'settings.form_builder.hint_ar',
-			type: INPUT_BUILDER_TYPES.FREE_TEXT,
-			placeholder: 'others.enter_v2',
-			config: {
-				rows: 4,
-				autoResize: true,
-				maxRows: 5,
-			},
-		};
+			answer: AR.name || '',
+		});
 	}
 
 	get isJoiningDate(): boolean {
@@ -661,6 +669,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}): void {
 		const hintENControl = this.formGroup.get('inputHintEN');
 		const hintARControl = this.formGroup.get('inputHintAR');
+		console.log({ hintENControl, hintARControl, currentControl, hintLanguage });
 		if (!hintENControl || !hintARControl) {
 			return;
 		}
@@ -727,11 +736,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
 			}
-			if (this.showHint && this.inputHintEn && this.inputHintAr) {
-				const hintTranslations = this.inputData?.config?.hint?.translations;
-				this.inputHintAr.answer = [hintTranslations?.AR?.name || ''];
-				this.inputHintEn.answer = [hintTranslations?.EN?.name || ''];
-			}
+
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;

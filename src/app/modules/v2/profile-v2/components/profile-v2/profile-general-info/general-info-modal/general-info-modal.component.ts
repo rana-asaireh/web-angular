@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
@@ -26,10 +26,10 @@ import { Schema } from '@shared/models/registration-form.model';
 	styleUrls: ['./general-info-modal.component.scss'],
 })
 export class GeneralInfoModalComponent implements OnInit {
-	profile!: Profile;
+	@Input() profile!: Profile;
 	isLoading = false;
 	isSubmitButtonDisabled = false;
-	schema!: Schema[];
+	@Input() schema?: Schema[];
 
 	constructor(
 		private profileService: ProfileService,
