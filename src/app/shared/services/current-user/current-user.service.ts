@@ -247,13 +247,27 @@ export class CurrentUserService {
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
 		const { user, token, refresh_token, ...rest } = userData;
 		const { roles, ...userWithoutRoles } = user;
+		const sanitizedRoles = this.sanitizedRoles({ roles });
+
 		const cookieValue = {
 			...rest,
 			...userWithoutRoles,
+			roles: sanitizedRoles,
 			accessToken: token,
 			refreshToken: refresh_token,
 		};
+
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
+	};
+
+	sanitizedRoles = ({ roles }: { roles: Role[] }) => {
+		return (
+			roles?.map(({ fixed, name, translations }: Role) => ({
+				fixed,
+				name,
+				translations,
+			})) ?? []
+		);
 	};
 
 	clearUserDataCookie = () => {
