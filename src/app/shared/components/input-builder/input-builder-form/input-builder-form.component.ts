@@ -528,10 +528,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		};
 	}
 
-	test($event: any): void {
-		console.log('test', $event);
-	}
-
 	generateHintInputs(): void {
 		const { EN = {}, AR = {} } = this.inputData?.config?.hint?.translations ?? {};
 		this.inputHintEn = this.createHintInput({
@@ -669,7 +665,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}): void {
 		const hintENControl = this.formGroup.get('inputHintEN');
 		const hintARControl = this.formGroup.get('inputHintAR');
-		console.log({ hintENControl, hintARControl, currentControl, hintLanguage });
 		if (!hintENControl || !hintARControl) {
 			return;
 		}
