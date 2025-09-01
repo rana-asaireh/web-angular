@@ -362,11 +362,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					this.templateData.notification_content = res.notification_content;
 					this.templateData.translations = res.translations;
 					this.templateData.notification_translations = res.notification_translations;
-					this.editorContent = this.getEditorContent(
-						this.templateData,
-						this.alertType,
-						this.selectedLanguage,
-					);
+					this.editorContent = this.getEditorContent({
+						templateData: this.templateData,
+						alertType: this.alertType,
+						lang: this.selectedLanguage,
+					});
 					this.formGroup.controls.subject?.patchValue(
 						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
 					);
@@ -376,7 +376,15 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			.catch(() => {});
 	}
 
-	getEditorContent(templateData: AlertTemplate, alertType: string, lang: string): string {
+	getEditorContent({
+		templateData,
+		alertType,
+		lang,
+	}: {
+		templateData: AlertTemplate;
+		alertType: string;
+		lang: string;
+	}): string {
 		if (alertType === ALERT_TYPE.NOTIFICATION) {
 			return templateData.notification_translations?.[lang]?.notification_content || '';
 		}
