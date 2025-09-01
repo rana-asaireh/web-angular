@@ -1095,7 +1095,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		};
 	}
 	openApplicationsModal(stage: any): void {
-		console.log(stage);
 		this.modal = this.dashboardV2Service.openJobApplicationsModal({
 			title: stage?.value?.buckets[0]?.key as string,
 			order: stage?.order as number,
