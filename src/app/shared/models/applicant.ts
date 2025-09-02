@@ -256,8 +256,13 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	on_hold?: OnHold;
 }
 
+export interface OnHold {
+	status: boolean;
+	reason?: string;
+}
 export interface UploadedBy {
 	user: string;
 	at: Date;

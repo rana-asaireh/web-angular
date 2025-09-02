@@ -203,6 +203,21 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	onHoldCandidateAction({
+		applicationId,
+		isOnHold,
+		reason,
+	}: {
+		applicationId: string;
+		isOnHold: boolean;
+		reason?: string;
+	}): Observable<{}> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.onHoldAction.replace('{id}', applicationId)}`, {
+			status: isOnHold,
+			reason,
+		});
+	}
+
 	/**
 	 * blacklist Candidate Action candidate
 	 * @return Observable

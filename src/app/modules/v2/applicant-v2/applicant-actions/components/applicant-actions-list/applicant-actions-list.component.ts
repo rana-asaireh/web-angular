@@ -46,6 +46,8 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
 import { FilesService } from '@shared/services/files.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -110,6 +112,8 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATA_HUB]: () => this.moveToInternalDataHub(),
 		[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST]: () => this.moveToBlacklist(),
 		[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST]: () => this.removeFromBlacklist(),
+		[APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD]: ({ reason }: { reason: string }) => this.putCandidateOnHold({ reason }),
+		[APPLICANT_ACTIONS_KEYS.RELEASE_HOLD]: () => this.releaseCandidateFromOnHold(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -208,6 +212,32 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				isAllowed: this.currentUserService.hasPermission(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
 				),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+				icon: 'ri-pause-circle-fill',
+				label: 'talent_acquisition.put_on_hold',
+				type: 'confirmation',
+				message: 'sure_to_put_this_candidate_on_hold',
+				actionName: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD](),
+				inputs: [
+					{
+						key: 'reason',
+						label: 'talent_acquisition.reason',
+						type: INPUT_BUILDER_TYPES.FREE_TEXT,
+						validations: { exists: true, min: 10 },
+					},
+				],
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
+				icon: 'ri-play-circle-fill',
+				label: 'talent_acquisition.release_hold',
+				type: 'confirmation',
+				message: 'sure_to_release_this_candidate_on_hold',
+				actionName: APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.RELEASE_HOLD](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
@@ -536,6 +566,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					actionName: action.actionName,
 					message: action.message,
 					modalHeader: action.label,
+					inputs: action?.inputs || [],
 				});
 				break;
 			case 'link':
@@ -566,16 +597,23 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			.catch(() => {});
 	}
 
-	showConfirmModal(data: { actionName: string; message: string; modalHeader: string }): void {
+	showConfirmModal(data: {
+		actionName: string;
+		message: string;
+		modalHeader: string;
+		inputs?: DynamicInput[];
+	}): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.header = this.translateService.instant(data.modalHeader);
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${data.message}`);
+		modal.componentInstance.type = MODAL_TYPES.FORM;
+		modal.componentInstance.inputs = data.inputs || [];
 		modal.componentInstance.confirmationType = 'submit';
 
 		modal.result
 			.then(result => {
 				if (result) {
-					this.actionsMethods[data.actionName]();
+					this.actionsMethods[data.actionName](result);
 				}
 			})
 			.catch(() => {})
@@ -598,7 +636,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		modal.result
 			.then(result => {
 				if (result) {
-					this.actionsMethods[action.actionName]();
+					this.actionsMethods[action.actionName](result);
 				}
 			})
 			.catch(() => {})
@@ -873,6 +911,31 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		this.blacklistAction({ isBlacklist: false });
 	}
 
+	putCandidateOnHold({ reason }: { reason: string }): void {
+		this.onHoldAction({ isOnHold: true, reason });
+	}
+
+	releaseCandidateFromOnHold(): void {
+		this.onHoldAction({ isOnHold: false });
+	}
+
+	onHoldAction({ isOnHold, reason }: { isOnHold: boolean; reason?: string }): void {
+		this.talentAcquisitionService
+			.onHoldCandidateAction({ applicationId: this.applicantData._id, isOnHold, reason })
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant(
+						isOnHold
+							? 'talent_acquisition.candidate_put_on_hold_successfully'
+							: 'talent_acquisition.candidate_released_from_on_hold_successfully',
+					),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.actionPerformed.emit();
+			});
+	}
 	blacklistAction({ isBlacklist }: { isBlacklist: boolean }): void {
 		this.talentAcquisitionService
 			.blacklistCandidateAction({ jobSeekerId: this.applicantData.jobseeker._id, isBlacklist })
@@ -941,6 +1004,16 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		this.isAllowedCheck = {
 			[APPLICANT_ACTIONS_KEYS.TEAM_FEEDS]: () =>
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
+			[APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.RELEASE_HOLD]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.RELEASE_HOLD, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST]: () =>
 				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
 					applicationData: this.applicantData,
@@ -961,7 +1034,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
 				this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
-					this.applicantData.current_stage,
+					this.applicantData,
 				),
 
 			[APPLICANT_ACTIONS_KEYS.RANK_APPLICATION]: () =>

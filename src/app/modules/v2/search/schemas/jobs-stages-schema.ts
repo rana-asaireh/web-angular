@@ -438,6 +438,11 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						label: 'fields_list.active_incomplete',
 					},
 					{
+						_id: '2',
+						option: 'on_hold',
+						label: 'talent_acquisition.on_hold',
+					},
+					{
 						_id: '3',
 						option: 'inactive',
 						label: 'fields_list.inactive',

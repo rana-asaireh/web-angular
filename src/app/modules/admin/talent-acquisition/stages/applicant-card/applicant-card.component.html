@@ -52,6 +52,7 @@
 						[currentLanguage]="currentLanguage"
 						[showJobTitle]="showJobTitle"
 						[uploadedByAgency]="applicantData.uploaded_by_agency"
+						[isOnHold]="applicantData?.on_hold?.status || false"
 						*ngIf="applicantData.jobseeker"
 						(click)="openApplication()"
 					>

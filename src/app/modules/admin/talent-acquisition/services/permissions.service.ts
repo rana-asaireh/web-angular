@@ -187,11 +187,12 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL, STAGE_ORDER.JUNK].includes(
-					(additionalData as CurrentStage).stage?.order,
+					(additionalData.current_stage as CurrentStage).stage?.order,
 				) &&
 				(this.currentUserService.isSuperAdmin() ||
 					this.userService.isSiteEmployer() ||
-					this.currentUserService.hasPermission(action))
+					this.currentUserService.hasPermission(action)) &&
+				!additionalData?.on_hold?.status
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (
@@ -221,6 +222,16 @@ export class PermissionsService {
 					this.userService.isSiteEmployer() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
 				additionalData?.applicationData?.jobseeker?.blacklisted
+			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD) {
+			return (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_CAN_MANAGE_ON_HOLD) &&
+				!additionalData?.applicationData?.on_hold?.status
+			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.RELEASE_HOLD) {
+			return (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_CAN_MANAGE_ON_HOLD) &&
+				additionalData?.applicationData?.on_hold?.status
 			);
 		} else if (action === APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS) {
 			return !!additionalData?.applicationData?.scoring_criteria?.length;
