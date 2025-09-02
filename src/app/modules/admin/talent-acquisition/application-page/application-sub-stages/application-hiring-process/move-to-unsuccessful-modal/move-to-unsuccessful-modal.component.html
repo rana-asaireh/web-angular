@@ -15,14 +15,11 @@
 				*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="d-flex flex-column row-gap-1 mt-2">
-			<!-- Notify Candidate -->
+		<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="alertTemplate?.email_enabled">
 			<hyr-dynamic-input-painter
-				*ngIf="alertTemplate?.email_enabled"
 				[inputData]="notifyCandidate"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
-			<!-- CC Stakeholders -->
 			<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
 				<hyr-cc-stakeholder
 					*ngIf="stage?.cc_stakeholders"

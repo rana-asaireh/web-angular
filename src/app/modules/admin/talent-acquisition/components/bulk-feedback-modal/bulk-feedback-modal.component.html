@@ -63,16 +63,15 @@
 					(changed)="sliderRangeChanged($event)"
 				></hyr-slider-range>
 			</div>
-			<div class="col-12">
+			<div class="col-12" *ngIf="showNotifyCandidateInput">
 				<hr class="mt-0" />
 				<div class="d-flex flex-column row-gap-1">
 					<hyr-dynamic-input-painter
-						*ngIf="showNotifyCandidateInput"
 						[inputData]="notifyCandidate"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
-					<ng-container *ngIf="shouldShowStakeholders()">
-						<div *ngIf="canShowNotifyCcStakeHolder">
+					<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
+						<div *ngIf="nextStage?.cc_stakeholders">
 							<hyr-cc-stakeholder
 								[formGroup]="formGroup"
 								[itemDetails]="nextStage"

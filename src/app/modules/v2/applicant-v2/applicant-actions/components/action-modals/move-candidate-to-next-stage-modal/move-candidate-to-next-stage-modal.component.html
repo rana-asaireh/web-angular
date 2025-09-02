@@ -14,7 +14,7 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
-				<ng-container *ngIf="shouldShowStakeholders()">
+				<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
 					<div *ngIf="canShowNotifyCcStakeHolder" class="mt-2">
 						<hyr-cc-stakeholder
 							*ngIf="canShowNotifyCcStakeHolder"
