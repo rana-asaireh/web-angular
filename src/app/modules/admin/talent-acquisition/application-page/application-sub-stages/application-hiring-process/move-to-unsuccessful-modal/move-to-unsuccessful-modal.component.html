@@ -14,28 +14,28 @@
 				[formGroup]="formGroup"
 				*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
 			></hyr-dynamic-input-painter>
-			<div class="d-flex w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
-				<hyr-dynamic-input-painter
-					[inputData]="notifyCandidate"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="mt-2" *ngIf="stage?.cc_stakeholders">
+		</div>
+		<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="alertTemplate?.email_enabled">
+			<hyr-dynamic-input-painter
+				[inputData]="notifyCandidate"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
 				<hyr-cc-stakeholder
+					*ngIf="stage?.cc_stakeholders"
 					[formGroup]="formGroup"
 					[isDropdownWithFullWidth]="true"
 					[itemDetails]="stage"
 					[showMainHint]="false"
 				></hyr-cc-stakeholder>
-			</div>
-			<div class="mt-2" *ngIf="stage?.bcc_stakeholders">
 				<hyr-bcc-stakeholder
+					*ngIf="stage?.bcc_stakeholders"
 					[formGroup]="formGroup"
 					[isDropdownWithFullWidth]="true"
 					[itemDetails]="stage"
 					[showMainHint]="false"
 				></hyr-bcc-stakeholder>
-			</div>
+			</ng-container>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
