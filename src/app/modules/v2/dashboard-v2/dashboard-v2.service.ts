@@ -96,6 +96,18 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
+			...(order === STAGE_ORDER.SUCCESSFUL
+				? [
+						{
+							header: 'dashboard.sign_offer_date',
+							key: 'sign_offer_date',
+						},
+						{
+							header: 'dashboard.interview_date',
+							key: 'interview_date',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.years_of_experience',
 				key: 'years_of_experience',
@@ -128,26 +140,18 @@ export class DashboardV2Service {
 				header: 'dashboard.job_expiration_date',
 				key: 'expiration_date',
 			},
+			{
+				header: 'dashboard.job_id',
+				key: 'job_number',
+			},
 			...(order === STAGE_ORDER.SUCCESSFUL
 				? [
-						{
-							header: 'dashboard.sign_offer_date',
-							key: 'sign_offer_date',
-						},
-						{
-							header: 'dashboard.interview_date',
-							key: 'interview_date',
-						},
 						{
 							header: 'dashboard.job_code',
 							key: 'job_code',
 						},
 				  ]
 				: []),
-			{
-				header: 'dashboard.job_id',
-				key: 'job_number',
-			},
 			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
