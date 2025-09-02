@@ -441,7 +441,6 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 				bcc_stakeholders_emails: stakeholderData ? stakeholderData?.bcc_stakeholders_emails : [],
 				bcc_stakeholders_roles: stakeholderData ? stakeholderData?.bcc_stakeholders_roles : [],
 			}),
-			cc_stakeholders: this.formGroup.value[CC_STAKEHOLDERS_KEY] ?? false,
 			file_upload_selected_applicants_ids: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
