@@ -77,6 +77,7 @@ export class DashboardV2Service {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
+		const isSuccessfulStage = order === STAGE_ORDER.SUCCESSFUL;
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
@@ -96,7 +97,7 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
-			...(order === STAGE_ORDER.SUCCESSFUL
+			...(isSuccessfulStage
 				? [
 						{
 							header: 'dashboard.sign_offer_date',
@@ -144,7 +145,7 @@ export class DashboardV2Service {
 				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
-			...(order === STAGE_ORDER.SUCCESSFUL
+			...(isSuccessfulStage
 				? [
 						{
 							header: 'dashboard.job_code',

@@ -662,7 +662,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
 			this.modal = this.dashboardV2Service.openJobApplicationsModal({
-				title: 'dashboard.' + status + '_applications',
+				title: `dashboard.${status}_applications`,
 			});
 			this.initApplications();
 			return;
