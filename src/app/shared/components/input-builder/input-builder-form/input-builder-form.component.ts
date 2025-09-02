@@ -883,8 +883,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			'is_joining_date',
 			'is_joining_date_time',
 			'add_signature',
-			'inputHintEN',
-			'inputHintAR',
 		].forEach(control => this.formGroup.removeControl(control));
 	}
 
