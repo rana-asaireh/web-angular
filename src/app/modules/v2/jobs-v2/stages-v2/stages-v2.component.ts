@@ -578,6 +578,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					isMoveCandidateAction: true,
 				})
 				.subscribe((closeJobFormValues: JobCloseOptions) => {
+					if (closeJobFormValues.isDismissed) {
+						return;
+					}
 					this.executeBulkFeedback({
 						$event,
 						params,
