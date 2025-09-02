@@ -168,27 +168,6 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 			] as DynamicInput[],
 		},
 		{
-			key: 'org_structure',
-			label: 'org_structure',
-			filter_inputs: [
-				{
-					config: { hideTopLabel: true },
-					key: 'org_structure',
-					label: 'org_structure',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					answer: [],
-					dataSource: 'orgStructure',
-					schemaConfig: {
-						scrollToEndEnabled: true,
-						isSearchable: true,
-						affectedFiltersToReset: [],
-						affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
-						checkAffectedFiltersToResetOnSubmit: true,
-					},
-				},
-			] as DynamicInput[],
-		},
-		{
 			key: 'job_post',
 			label: 'job_post',
 			filter_inputs: [
@@ -201,6 +180,27 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					searchable: true,
 					options: [],
 					answer: [],
+				},
+				{
+					key: 'org_structure',
+					label: 'org_structure',
+					filter_inputs: [
+						{
+							config: { hideTopLabel: true },
+							key: 'org_structure',
+							label: 'org_structure',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							answer: [],
+							dataSource: 'orgStructure',
+							schemaConfig: {
+								scrollToEndEnabled: true,
+								isSearchable: true,
+								affectedFiltersToReset: [],
+								affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
+								checkAffectedFiltersToResetOnSubmit: true,
+							},
+						},
+					] as DynamicInput[],
 				},
 			] as DynamicInput[],
 		},
