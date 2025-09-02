@@ -152,30 +152,30 @@ export class ChecklistItemService {
 				return true;
 			}
 
-			let hasAccess = false;
+			let isCurrentUserInchargeOrApprover = false;
 
 			// check for recruiter
 			if (withFilteration && isRecruiter) {
 				const recruiterKey = IN_CHARGE.RECRUITER;
-				hasAccess ||=
+				isCurrentUserInchargeOrApprover ||=
 					item?.incharge?.includes(recruiterKey) || item?.current_approver?.approvers?.includes(recruiterKey);
 			}
 			// check for agency
 			if (isAgency) {
-				hasAccess ||=
+				isCurrentUserInchargeOrApprover ||=
 					item?.incharge?.includes(USER_TYPES.AGENCY) ||
 					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 			}
 			// check for jobseeker
 			if (isJobSeeker) {
-				hasAccess ||=
+				isCurrentUserInchargeOrApprover ||=
 					item.available_for_job_seeker ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
 			}
 			// check for officer
 			if (isOfficer) {
-				hasAccess ||=
+				isCurrentUserInchargeOrApprover ||=
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
 						!!item?.incharge_officers?.some(({ _id }) =>
 							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
@@ -187,11 +187,11 @@ export class ChecklistItemService {
 			}
 			// check for hiring manager
 			if (isHiringManager) {
-				hasAccess ||=
+				isCurrentUserInchargeOrApprover ||=
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
-			return hasAccess;
+			return isCurrentUserInchargeOrApprover;
 		}
 
 		return false;
