@@ -77,9 +77,9 @@ export class ChecklistItemService {
 		const hasHiringProcessPermission = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
-		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
-		const isOfficer = this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key);
-		const isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+		const isRecruiter = this.currentUserService.isRecruiter();
+		const isOfficer = this.currentUserService.isOnBoarding();
+		const isHiringManager = this.currentUserService.isHiringManager();
 		const isAgency = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
 		const isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		const isSuperAdmin = this.currentUserService.isSuperAdmin();
@@ -157,25 +157,25 @@ export class ChecklistItemService {
 			// check for recruiter
 			if (withFilteration && isRecruiter) {
 				const recruiterKey = IN_CHARGE.RECRUITER;
-				hasAccess =
+				hasAccess ||=
 					item?.incharge?.includes(recruiterKey) || item?.current_approver?.approvers?.includes(recruiterKey);
 			}
 			// check for agency
-			if (isAgency && !hasAccess) {
-				hasAccess =
+			if (isAgency) {
+				hasAccess ||=
 					item?.incharge?.includes(USER_TYPES.AGENCY) ||
 					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 			}
 			// check for jobseeker
-			if (isJobSeeker && !hasAccess) {
-				hasAccess =
+			if (isJobSeeker) {
+				hasAccess ||=
 					item.available_for_job_seeker ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
 			}
 			// check for officer
-			if (isOfficer && !hasAccess) {
-				hasAccess =
+			if (isOfficer) {
+				hasAccess ||=
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
 						!!item?.incharge_officers?.some(({ _id }) =>
 							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
@@ -186,8 +186,8 @@ export class ChecklistItemService {
 						));
 			}
 			// check for hiring manager
-			if (isHiringManager && !hasAccess) {
-				hasAccess =
+			if (isHiringManager) {
+				hasAccess ||=
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
