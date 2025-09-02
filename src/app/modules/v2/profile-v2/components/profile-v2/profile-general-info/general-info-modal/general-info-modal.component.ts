@@ -27,9 +27,9 @@ import { Schema } from '@shared/models/registration-form.model';
 })
 export class GeneralInfoModalComponent implements OnInit {
 	@Input() profile!: Profile;
+	@Input() schema?: Schema[];
 	isLoading = false;
 	isSubmitButtonDisabled = false;
-	@Input() schema?: Schema[];
 
 	constructor(
 		private profileService: ProfileService,
