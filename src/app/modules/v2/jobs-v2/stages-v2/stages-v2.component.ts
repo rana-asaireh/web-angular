@@ -575,7 +575,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				.openCloseJobPostModal({
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
 					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
-					moveCandidateAction: true,
+					isMoveCandidateAction: true,
 				})
 				.subscribe((closeJobFormValues: JobCloseOptions) => {
 					this.executeBulkFeedback({
