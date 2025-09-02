@@ -309,12 +309,12 @@
 			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
 				{{ 'talent_acquisition.confirmed_by' | translate
 				}}<hyr-user-full-name
-					*ngIf="isCandidate"
+					*ngIf="!isCandidate"
 					[user]="lastAction?.response?.by"
 					[delegatee]="lastAction?.response?.delegatee"
 				></hyr-user-full-name>
 				<hyr-user-full-name
-					*ngIf="!isCandidate"
+					*ngIf="isCandidate"
 					[user]="{ full_name: ('talent_acquisition.recruitment_team' | translate) }"
 				></hyr-user-full-name>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
