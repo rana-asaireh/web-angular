@@ -37,13 +37,12 @@
 				* {{ 'settings.exportable_fields.custom' | translate }}
 			</div>
 		</div>
-		<div>
-			<hyr-dynamic-input-painter
-				[inputData]="jobFieldEnabled"
-				[formGroup]="form"
-				(checkboxUpdated)="onFieldDisabledToggled($event.event)"
-			></hyr-dynamic-input-painter>
-		</div>
+		<hyr-dynamic-input-painter
+			*ngIf="withFieldsDisabled"
+			[inputData]="jobFieldEnabled"
+			[formGroup]="form"
+			(checkboxUpdated)="onFieldDisabledToggled($event.event)"
+		></hyr-dynamic-input-painter>
 	</div>
 	<div
 		*ngIf="canReorder"

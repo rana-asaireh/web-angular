@@ -295,6 +295,7 @@
         "suggest_job_post": "اقتراح وظيفة",
         "updated_successfully": "تم التحديث بنجاح",
         "included_fields": "الحقول المدرجة",
+        "disabled": "معطل",
         "all_jobs": "جميع الوظائف",
         "my_jobs": "وظائفي",
         "filter_customization": "مخصص الفلتر",

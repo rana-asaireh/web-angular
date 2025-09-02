@@ -83,6 +83,7 @@ import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { EditorConfig } from '@shared/models/editor.model';
 import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring-program.service';
 import { HiringProgramModel } from '@shared/models/hiring-programs.model';
+import { isEmpty, isTwoValuesEqual } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -148,6 +149,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
+	settingsDefaults: Record<string, any> = {};
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -2193,6 +2195,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			job_post_job_type,
 		} = websiteSettingsDefaultValues || {};
 
+		this.settingsDefaults = {
+			sector: job_post_sector?._id ?? null,
+			nationalities: job_post_nationality?._id ? [job_post_nationality._id] : [],
+			country: job_post_country_of_residence?._id ?? null,
+			countryOfTheJob: job_post_country_of_residence?._id ?? null,
+			cityOfTheJob: job_post_city?._id ? [job_post_city._id] : [],
+			visaStatus: job_post_visa_status?._id ?? null,
+			minimumEducation: job_post_minimum_education?._id ?? null,
+			jobType: job_post_job_type?._id ?? null,
+			salaryCurrency: websiteSettingsDefaultValues?.job_seeker_preferred_currency?._id ?? null,
+		};
+
 		if (websiteSettingsDefaultValues) {
 			this.ref.detectChanges();
 			this.form.patchValue({
@@ -3736,6 +3750,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	applyDisabledFieldsStatus(): void {
+		const jobPostFromIntegration = this.jobPost?.extra_details?.from_integration;
+		if (this.isCopy || !jobPostFromIntegration) {
+			return;
+		}
 		Object.keys(this.disabledFormStatus).forEach(fieldKey => {
 			const ctrl = this.form.get(fieldKey);
 
@@ -3743,11 +3761,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				return;
 			}
 
+			const defaultFieldValue = this.settingsDefaults?.[fieldKey];
 			const shouldDisable =
+				jobPostFromIntegration &&
 				this.disabledFormStatus[fieldKey] &&
-				ctrl.value !== null &&
-				ctrl.value !== undefined &&
-				ctrl.value !== '';
+				!isEmpty({ value: ctrl.value }) &&
+				!isTwoValuesEqual({ firstValue: ctrl.value, secondValue: defaultFieldValue });
 
 			if (shouldDisable) {
 				ctrl.disable({ emitEvent: false });

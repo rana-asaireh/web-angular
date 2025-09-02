@@ -30,3 +30,29 @@ export function handleBackspaceFocusNavigation({ elements, index }: { elements: 
 		prevInput?.nativeElement?.querySelector('input')?.focus();
 	}
 }
+
+export function isEmpty({ value }: { value: any }): boolean {
+	return (
+		value === null ||
+		value === undefined ||
+		(typeof value === 'string' && value.trim() === '') ||
+		(Array.isArray(value) && value.length === 0)
+	);
+}
+
+export function isTwoArraysEqual({ firstValue, secondValue }: { firstValue: any[]; secondValue: any[] }): boolean {
+	if (!Array.isArray(firstValue) || !Array.isArray(secondValue)) {
+		return false;
+	}
+	if (firstValue.length !== secondValue.length) {
+		return false;
+	}
+	return firstValue.every((val, i) => val === secondValue[i]);
+}
+
+export function isTwoValuesEqual({ firstValue, secondValue }: { firstValue: any; secondValue: any }): boolean {
+	if (Array.isArray(firstValue) || Array.isArray(secondValue)) {
+		return isTwoArraysEqual({ firstValue, secondValue });
+	}
+	return firstValue === secondValue;
+}
