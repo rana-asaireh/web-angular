@@ -48,21 +48,21 @@ export class ProfileSchemaService {
 		});
 		return customViewItems || [];
 	}
-	getRegistrationFormFields({
+	generateRegistrationFormFieldsMap({
 		registrationForm,
 	}: {
 		registrationForm: RegistrationFormStep[];
 	}): Map<string, DynamicInput> {
-		const fieldsMap = new Map<string, DynamicInput>();
+		const registrationFormFieldsMap = new Map<string, DynamicInput>();
 		if (!registrationForm) {
-			return fieldsMap;
+			return registrationFormFieldsMap;
 		}
 
 		const extractFields = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
 			fields.forEach(field => {
-				const mapKey = parentKey ? `${parentKey}.${field.key}` : field.key;
-				if (field.key) {
-					fieldsMap.set(mapKey, field);
+				const mapKey = this.generateMapKey({ parentKey, key: field.key });
+				if (mapKey) {
+					registrationFormFieldsMap.set(mapKey, field);
 				}
 				if (field.children?.length) {
 					extractFields({ fields: field.children, parentKey: field.key });
@@ -78,7 +78,10 @@ export class ProfileSchemaService {
 			});
 		});
 
-		return fieldsMap;
+		return registrationFormFieldsMap;
+	}
+	private generateMapKey({ parentKey, key }: { parentKey?: string; key: string }): string {
+		return parentKey ? `${parentKey}.${key}` : key;
 	}
 	getProfileSchema(
 		{
@@ -86,13 +89,13 @@ export class ProfileSchemaService {
 			profileData,
 			extendedFields,
 			pipeUtils,
-			registrationFormFields,
+			registrationFormFieldsMap,
 		}: {
 			isHiringProcessProfile: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
-			registrationFormFields?: Map<string, DynamicInput>;
+			registrationFormFieldsMap?: Map<string, DynamicInput>;
 		} = {
 			isHiringProcessProfile: false,
 		},
@@ -107,12 +110,12 @@ export class ProfileSchemaService {
 			preferred_currency?.abbreviation !== default_currency_obj?.abbreviation;
 
 		const addHintToSchema = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
-			if (!registrationFormFields) {
+			if (!registrationFormFieldsMap) {
 				return;
 			}
 			fields?.forEach(field => {
-				const mapKey = parentKey ? `${parentKey}.${field.key}` : field.key;
-				const regField = registrationFormFields.get(mapKey);
+				const mapKey = this.generateMapKey({ parentKey, key: field.key });
+				const regField = registrationFormFieldsMap.get(mapKey);
 				if (regField?.config?.hint?.name) {
 					field.config = {
 						...field.config,

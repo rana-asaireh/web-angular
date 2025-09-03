@@ -33,7 +33,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	@Input() canEdit = false;
 	@Input() canShowInternalDatabaseSection = false;
 	@Input() profile?: Profile;
-	@Input() registrationFormFields?: Map<string, DynamicInput>;
+	@Input() registrationFormFieldsMap?: Map<string, DynamicInput>;
 	@Input() applicantObject!: Applicant;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isJobSeeker = false;
@@ -142,7 +142,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	openGeneralModal(): void {
 		const generalModal = this.modalService.open(GeneralInfoModalComponent, { size: 'lg' });
 		generalModal.componentInstance.profile = this.profile;
-		generalModal.componentInstance.registrationFormFields = this.registrationFormFields;
+		generalModal.componentInstance.registrationFormFieldsMap = this.registrationFormFieldsMap;
 		generalModal.result.then(() => this.profileUpdated.emit());
 	}
 

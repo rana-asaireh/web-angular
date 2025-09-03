@@ -26,7 +26,7 @@ import { NAME_REGEX } from '@shared/constants/regex';
 })
 export class GeneralInfoModalComponent implements OnInit {
 	@Input() profile!: Profile;
-	@Input() registrationFormFields?: Map<string, DynamicInput>;
+	@Input() registrationFormFieldsMap?: Map<string, DynamicInput>;
 	isLoading = false;
 	isSubmitButtonDisabled = false;
 
@@ -212,30 +212,30 @@ export class GeneralInfoModalComponent implements OnInit {
 		this.employee_id.answer = [this.profile?.employee_id || ''];
 		this.applySchemaConfigToDynamicInputs();
 	}
-	private personalInfoFields: Record<string, DynamicInput> = {
-		email: this.email,
-		profile_picture: this.profile_picture,
-		profile_video: this.profile_video,
-		cv: this.cv,
-		first_name: this.first_name,
-		middle_name: this.middle_name,
-		last_name: this.last_name,
-		grandfather_name: this.grandfatherName,
-		mobile_number: this.mobile_number,
-		employee_id: this.employee_id,
-		current_country_of_residence: this.current_country_of_residence,
-		current_city_of_residence: this.current_city_of_residence,
-	};
+	private personalInfoFields: DynamicInput[] = [
+		this.email,
+		this.profile_picture,
+		this.profile_video,
+		this.cv,
+		this.first_name,
+		this.middle_name,
+		this.last_name,
+		this.grandfatherName,
+		this.mobile_number,
+		this.employee_id,
+		this.current_country_of_residence,
+		this.current_city_of_residence,
+	];
 	private applySchemaConfigToDynamicInputs(): void {
-		if (!this.registrationFormFields) {
+		if (!this.registrationFormFieldsMap) {
 			return;
 		}
-		for (const [key, field] of Object.entries(this.personalInfoFields)) {
-			const schemaField = this.registrationFormFields.get(key);
-			if (schemaField?.config?.hint) {
-				field.config = {
-					...field.config,
-					hint: schemaField.config.hint,
+		for (const personalInfoField of this.personalInfoFields) {
+			const registrationFormField = this.registrationFormFieldsMap.get(personalInfoField.key);
+			if (registrationFormField?.config?.hint) {
+				personalInfoField.config = {
+					...personalInfoField.config,
+					hint: registrationFormField.config.hint,
 				};
 			}
 		}

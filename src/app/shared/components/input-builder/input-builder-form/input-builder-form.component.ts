@@ -9,7 +9,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -657,30 +657,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				hideTopLabel: true,
 			},
 		};
-	}
-	updateHintValidators({
-		currentControl,
-		hintLanguage,
-	}: {
-		hintLanguage: typeof LANGUAGE[keyof typeof LANGUAGE];
-		currentControl: FormControl;
-	}): void {
-		const hintENControl = this.formGroup.get('inputHintEN');
-		const hintARControl = this.formGroup.get('inputHintAR');
-		if (!hintENControl || !hintARControl) {
-			return;
-		}
-		const otherControl = hintLanguage === LANGUAGE.EN ? hintARControl : hintENControl;
-		if (currentControl.value) {
-			otherControl.setValidators(Validators.required);
-		} else if (otherControl.value) {
-			currentControl.setValidators(Validators.required);
-		} else {
-			hintENControl.clearValidators();
-			hintARControl.clearValidators();
-		}
-		hintENControl.updateValueAndValidity();
-		hintARControl.updateValueAndValidity();
 	}
 	initializeForm(): void {
 		this.choice = new TextArea({
