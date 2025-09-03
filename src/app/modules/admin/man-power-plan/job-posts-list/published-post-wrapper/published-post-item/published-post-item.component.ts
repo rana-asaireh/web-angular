@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { INPUT_ACTION } from '@shared/constants/general';
+import { INPUT_ACTION, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -38,7 +38,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	type = JOBS_TABS.PUBLISHED_JOBS;
 	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
-	applicationRatio = '0';
+	applicationRatio = 0;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -80,9 +81,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({
 			showApplicationsByHiringManager: this.websiteSettings.show_applications_by_hiring_manager,
 		});
-		this.applicationRatio = this.jobPost?.views
-			? (this.jobPost?.applicants_count / this.jobPost?.views).toFixed(2)
-			: '0';
+		this.applicationRatio = this.jobPost?.views ? this.jobPost?.applicants_count / this.jobPost?.views : 0;
 	}
 
 	loadJobPost(): void {
