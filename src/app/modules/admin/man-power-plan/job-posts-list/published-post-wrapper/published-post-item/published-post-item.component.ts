@@ -38,7 +38,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	type = JOBS_TABS.PUBLISHED_JOBS;
 	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
-	applicationRatio = 0;
+	applicationRatio = '0';
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -80,7 +80,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({
 			showApplicationsByHiringManager: this.websiteSettings.show_applications_by_hiring_manager,
 		});
-		this.applicationRatio = this.jobPost?.views ? this.jobPost?.applicants_count / this.jobPost?.views : 0;
+		this.applicationRatio = this.jobPost?.views
+			? (this.jobPost?.applicants_count / this.jobPost?.views).toFixed(2)
+			: '0';
 	}
 
 	loadJobPost(): void {
