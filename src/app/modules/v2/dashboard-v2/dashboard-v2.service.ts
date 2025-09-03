@@ -187,7 +187,7 @@ export class DashboardV2Service {
 			const { current_stage } = applicantData || {};
 			const { stage } = current_stage || {};
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
-
+			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
@@ -202,11 +202,13 @@ export class DashboardV2Service {
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
 				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
-				sign_offer_date: this.getLatestSignedOffer({ applicant: applicantData }) || '',
-				interview_date: interview?.details?.time
-					? this.localizedDatePipe.transform(interview?.details?.time, DEFAULT_DATE_FORMAT) ?? ''
-					: '',
-				job_code: jobPost.job_code || '',
+				...(isSuccessfulStage && {
+					sign_offer_date: this.getLatestSignedOffer({ applicant: applicantData }) || '',
+					interview_date: interview?.details?.time
+						? this.localizedDatePipe.transform(interview?.details?.time, DEFAULT_DATE_FORMAT) ?? ''
+						: '',
+					job_code: jobPost.job_code || '',
+				}),
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
