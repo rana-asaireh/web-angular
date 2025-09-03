@@ -181,26 +181,26 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					options: [],
 					answer: [],
 				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'org_structure',
+			label: 'org_structure',
+			filter_inputs: [
 				{
+					config: { hideTopLabel: true },
 					key: 'org_structure',
 					label: 'org_structure',
-					filter_inputs: [
-						{
-							config: { hideTopLabel: true },
-							key: 'org_structure',
-							label: 'org_structure',
-							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-							answer: [],
-							dataSource: 'orgStructure',
-							schemaConfig: {
-								scrollToEndEnabled: true,
-								isSearchable: true,
-								affectedFiltersToReset: [],
-								affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
-								checkAffectedFiltersToResetOnSubmit: true,
-							},
-						},
-					] as DynamicInput[],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					answer: [],
+					dataSource: 'orgStructure',
+					schemaConfig: {
+						scrollToEndEnabled: true,
+						isSearchable: true,
+						affectedFiltersToReset: [],
+						affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
+						checkAffectedFiltersToResetOnSubmit: true,
+					},
 				},
 			] as DynamicInput[],
 		},
