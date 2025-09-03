@@ -13,7 +13,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class CloseJobPostModalComponent {
 	@Input() hiringManagers!: string[];
 	@Input() confirmationMessage?: string;
-	@Input() moveCandidateAction = false;
+	@Input() isMoveCandidateAction = false;
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -51,13 +51,20 @@ export class CloseJobPostModalComponent {
 		submitLabel: 'man_power_plan.yes',
 		closeLabel: 'man_power_plan.no',
 		scrollable: false,
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
 	};
 
 	constructor(public modal: NgbActiveModal) {}
 
-	closeJobPost(): void {
+	closeJobPost({ closeJob }: { closeJob: boolean }): void {
+		if (!closeJob) {
+			this.modal.close({ closeJob });
+			return;
+		}
 		const { send_email, send_to_unsuccessful, notify_hiring_managers } = this.formGroup.value;
 		this.modal.close({
+			closeJob,
 			send_email: !!send_email,
 			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
@@ -65,6 +72,6 @@ export class CloseJobPostModalComponent {
 	}
 
 	closeModal() {
-		this.moveCandidateAction && this.modal.close({});
+		this.modal.close({ isDismissed: true });
 	}
 }

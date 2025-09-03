@@ -152,10 +152,15 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			.openCloseJobPostModal({
 				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
 				confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
-				moveCandidateAction: true,
+				isMoveCandidateAction: true,
 			})
 			.subscribe(
-				(formValue: JobCloseOptions) => this.onCloseJobModalResultUpdated({ formValue }),
+				(formValue: JobCloseOptions) => {
+					if (formValue?.isDismissed) {
+						return;
+					}
+					this.onCloseJobModalResultUpdated({ formValue });
+				},
 				() => this.onCloseJobModalResultUpdated(),
 			);
 	}
@@ -175,7 +180,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		const showCloseJobModal =
 			!jobDetailsForVacancy?.closed_by &&
 			willFulfillAllVacancies &&
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE);
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE) ||
+				this.currentUserService.isRecruiter());
 
 		showCloseJobModal ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}

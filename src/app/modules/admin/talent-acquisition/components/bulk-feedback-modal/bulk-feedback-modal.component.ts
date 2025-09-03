@@ -187,7 +187,6 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		this.canShowNotifyCcStakeHolder = !!this.nextStage?.cc_stakeholders;
 		this.canShowBccStakeholders();
 	}
-
 	ngAfterViewInit(): void {
 		this.selectionCriteriaChanged();
 	}
@@ -420,11 +419,12 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		const { stage, filter, selectionCriteria, notify_candidate } = this.formGroup.value;
+		const formValue = this.formGroup.value;
+		const { notify_candidate, bcc_stakeholders, cc_stakeholders, stage, filter, selectionCriteria } = formValue;
+		const stakeholderData = notify_candidate
+			? this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)
+			: null;
 
-		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
-		const bccStakeholdersData =
-			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
 		this.formSubmitted.emit({
 			selected_stage: stage,
 			filter,
@@ -433,12 +433,16 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? notify_candidate : false,
 			bulk_back_to_stage: stage === this.previousStage?._id,
-			bcc_stakeholders: bccStakeholdersEnabled,
-			...(bccStakeholdersEnabled && {
-				bcc_stakeholders_emails: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_emails : [],
-				bcc_stakeholders_roles: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_roles : [],
+			cc_stakeholders: cc_stakeholders ?? false,
+			...(cc_stakeholders && {
+				cc_stakeholders_emails: stakeholderData ? stakeholderData?.cc_stakeholders_emails : [],
+				cc_stakeholders_roles: stakeholderData ? stakeholderData?.cc_stakeholders_roles : [],
 			}),
-			cc_stakeholders: this.formGroup.value[CC_STAKEHOLDERS_KEY] ?? false,
+			bcc_stakeholders: bcc_stakeholders ?? false,
+			...(bcc_stakeholders && {
+				bcc_stakeholders_emails: stakeholderData ? stakeholderData?.bcc_stakeholders_emails : [],
+				bcc_stakeholders_roles: stakeholderData ? stakeholderData?.bcc_stakeholders_roles : [],
+			}),
 			file_upload_selected_applicants_ids: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
@@ -570,6 +574,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			},
 		};
 	}
+
 	canShowBccStakeholders(): void {
 		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
 	}

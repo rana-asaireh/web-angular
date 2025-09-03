@@ -936,7 +936,8 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			if (result?.closeJobFormValues && 'move_to_unsuccessful_stage' in result.closeJobFormValues) {
+			if (result?.closeJobFormValues?.closeJob) {
+				delete result.closeJobFormValues.closeJob;
 				this.handleCloseJobRequest({ closeJobFormValues: result.closeJobFormValues });
 			} else {
 				this.actionPerformed.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });

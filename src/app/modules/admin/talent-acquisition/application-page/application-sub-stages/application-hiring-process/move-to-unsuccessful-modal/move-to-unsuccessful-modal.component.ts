@@ -33,7 +33,6 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		email_variables: [],
 		email_enabled: false,
 	};
-	enableNotifyCandidate = false;
 	reason: DynamicInput = {
 		key: 'reason',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
