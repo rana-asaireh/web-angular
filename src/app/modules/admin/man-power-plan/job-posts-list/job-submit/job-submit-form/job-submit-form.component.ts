@@ -17,7 +17,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
-
 import { HiringManager, JobPostField } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
@@ -83,7 +82,7 @@ import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { EditorConfig } from '@shared/models/editor.model';
 import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring-program.service';
 import { HiringProgramModel } from '@shared/models/hiring-programs.model';
-import { isEmpty, isTwoValuesEqual } from '@shared/utilities/helpers';
+import { isEmpty } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -149,7 +148,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
-	settingsDefaults: Record<string, any> = {};
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -2195,18 +2193,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			job_post_job_type,
 		} = websiteSettingsDefaultValues || {};
 
-		this.settingsDefaults = {
-			sector: job_post_sector?._id ?? null,
-			nationalities: job_post_nationality?._id ? [job_post_nationality._id] : [],
-			country: job_post_country_of_residence?._id ?? null,
-			countryOfTheJob: job_post_country_of_residence?._id ?? null,
-			cityOfTheJob: job_post_city?._id ? [job_post_city._id] : [],
-			visaStatus: job_post_visa_status?._id ?? null,
-			minimumEducation: job_post_minimum_education?._id ?? null,
-			jobType: job_post_job_type?._id ?? null,
-			salaryCurrency: websiteSettingsDefaultValues?.job_seeker_preferred_currency?._id ?? null,
-		};
-
 		if (websiteSettingsDefaultValues) {
 			this.ref.detectChanges();
 			this.form.patchValue({
@@ -3761,12 +3747,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				return;
 			}
 
-			const defaultFieldValue = this.settingsDefaults?.[fieldKey];
 			const shouldDisable =
-				jobPostFromIntegration &&
-				this.disabledFormStatus[fieldKey] &&
-				!isEmpty({ value: ctrl.value }) &&
-				!isTwoValuesEqual({ firstValue: ctrl.value, secondValue: defaultFieldValue });
+				jobPostFromIntegration && this.disabledFormStatus[fieldKey] && !isEmpty({ value: ctrl.value });
 
 			if (shouldDisable) {
 				ctrl.disable({ emitEvent: false });

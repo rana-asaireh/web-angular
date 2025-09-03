@@ -39,20 +39,3 @@ export function isEmpty({ value }: { value: any }): boolean {
 		(Array.isArray(value) && value.length === 0)
 	);
 }
-
-export function isTwoArraysEqual({ firstValue, secondValue }: { firstValue: any[]; secondValue: any[] }): boolean {
-	if (!Array.isArray(firstValue) || !Array.isArray(secondValue)) {
-		return false;
-	}
-	if (firstValue.length !== secondValue.length) {
-		return false;
-	}
-	return firstValue.every((val, i) => val === secondValue[i]);
-}
-
-export function isTwoValuesEqual({ firstValue, secondValue }: { firstValue: any; secondValue: any }): boolean {
-	if (Array.isArray(firstValue) || Array.isArray(secondValue)) {
-		return isTwoArraysEqual({ firstValue, secondValue });
-	}
-	return firstValue === secondValue;
-}
