@@ -18,7 +18,6 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { NAME_REGEX } from '@shared/constants/regex';
-import { Schema } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-general-info-modal',
@@ -27,7 +26,7 @@ import { Schema } from '@shared/models/registration-form.model';
 })
 export class GeneralInfoModalComponent implements OnInit {
 	@Input() profile!: Profile;
-	@Input() schema?: Schema[];
+	@Input() registrationFormFields?: Map<string, DynamicInput>;
 	isLoading = false;
 	isSubmitButtonDisabled = false;
 
@@ -228,13 +227,11 @@ export class GeneralInfoModalComponent implements OnInit {
 		current_city_of_residence: this.current_city_of_residence,
 	};
 	private applySchemaConfigToDynamicInputs(): void {
-		const personalInfoSchema = this.schema?.find(section => section.apiCallKey === 'personalInformation');
-		if (!personalInfoSchema?.fields) {
+		if (!this.registrationFormFields) {
 			return;
 		}
-		const schemaFieldMap = new Map(personalInfoSchema.fields.map(field => [field.key, field]));
 		for (const [key, field] of Object.entries(this.personalInfoFields)) {
-			const schemaField = schemaFieldMap.get(key);
+			const schemaField = this.registrationFormFields.get(key);
 			if (schemaField?.config?.hint) {
 				field.config = {
 					...field.config,

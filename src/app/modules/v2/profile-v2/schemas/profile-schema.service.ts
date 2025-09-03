@@ -48,7 +48,7 @@ export class ProfileSchemaService {
 		});
 		return customViewItems || [];
 	}
-	private getRegistrationFormFields({
+	getRegistrationFormFields({
 		registrationForm,
 	}: {
 		registrationForm: RegistrationFormStep[];
@@ -86,11 +86,13 @@ export class ProfileSchemaService {
 			profileData,
 			extendedFields,
 			pipeUtils,
+			registrationFormFields,
 		}: {
 			isHiringProcessProfile: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
+			registrationFormFields?: Map<string, DynamicInput>;
 		} = {
 			isHiringProcessProfile: false,
 		},
@@ -98,16 +100,16 @@ export class ProfileSchemaService {
 		const workExperienceEndDateInputGeneratedId = 'end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
-		const { expected_monthly_salary_to_sys_currency, preferred_currency, registration_form } = profileData || {};
+		const { expected_monthly_salary_to_sys_currency, preferred_currency } = profileData || {};
 		const canSeeConvertedCurrency =
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER &&
 			expected_monthly_salary_to_sys_currency &&
 			preferred_currency?.abbreviation !== default_currency_obj?.abbreviation;
-		const registrationFormFields = this.getRegistrationFormFields({
-			registrationForm: registration_form?.steps || [],
-		});
 
 		const addHintToSchema = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
+			if (!registrationFormFields) {
+				return;
+			}
 			fields?.forEach(field => {
 				const mapKey = parentKey ? `${parentKey}.${field.key}` : field.key;
 				const regField = registrationFormFields.get(mapKey);
@@ -466,73 +468,6 @@ export class ProfileSchemaService {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
 							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
-					},
-					{
-						key: 'first_name',
-						label: 'job_seeker.first_name',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						formatterKey: 'text',
-					},
-					{
-						key: 'last_name',
-						label: 'job_seeker.last_name',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						formatterKey: 'text',
-					},
-					{
-						key: 'email',
-						label: 'job_seeker.email',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						formatterKey: 'text',
-					},
-					{
-						key: 'profile_picture',
-						label: 'job_seeker.profile_picture',
-						type: INPUT_BUILDER_TYPES.UPLOAD,
-						formatterKey: 'text',
-					},
-					{
-						key: 'profile_video',
-						label: 'job_seeker.thirty_second_upload_video',
-						type: INPUT_BUILDER_TYPES.UPLOAD,
-						formatterKey: 'text',
-					},
-					{
-						key: 'cv',
-						label: 'job_seeker.cv_new',
-						type: INPUT_BUILDER_TYPES.UPLOAD,
-						formatterKey: 'text',
-					},
-					{
-						key: 'mobile_number',
-						label: 'job_seeker.mobile_number',
-						type: INPUT_BUILDER_TYPES.PHONE,
-						formatterKey: 'text',
-					},
-					{
-						key: 'grandfather_name',
-						label: 'job_seeker.grandfather_name',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						formatterKey: 'text',
-					},
-					{
-						key: 'employee_id',
-						label: 'job_seeker.employee_id',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						formatterKey: 'text',
-					},
-
-					{
-						key: 'current_country_of_residence',
-						label: 'job_seeker.country',
-						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-						formatterKey: 'text',
-					},
-					{
-						key: 'current_city_of_residence',
-						label: 'job_seeker.city',
-						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-						formatterKey: 'text',
 					},
 					{
 						key: 'second_nationality',

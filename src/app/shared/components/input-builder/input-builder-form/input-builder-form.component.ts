@@ -518,7 +518,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			label,
 			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			placeholder: 'others.enter_v2',
-			answer: [answer],
+			...(answer && {
+				answer: [answer],
+			}),
 			config: {
 				rows: 4,
 				autoResize: true,
