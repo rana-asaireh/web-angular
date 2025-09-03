@@ -1,5 +1,8 @@
 {
     "dashboard": {
+        "sign_offer_date":"Sign Offer Date",
+        "interview_date" :"Interview Date",
+         "job_code" : "Job Code",
         "export_referred_candidates_to_excel": "Generating referred candidates report, it will be sent to your email.",
         "candidate_joining_date":"Candidate Joining Date",
         "job_id": "Job Id",
