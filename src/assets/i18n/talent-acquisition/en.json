@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "candidate_put_on_hold":"Candidate has been put On Hold",
+        "candidate_release_from_on_hold":"Candidate has been released from On Hold",
         "on_hold_status" : "On Hold",
         "put_on_hold" : "Put on Hold",
         "release_hold" : "Release Hold",

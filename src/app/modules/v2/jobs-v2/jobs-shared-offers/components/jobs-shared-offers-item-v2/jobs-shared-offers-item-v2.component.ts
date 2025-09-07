@@ -409,4 +409,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			},
 		);
 	}
+	get isOnHoldApplication(): boolean {
+		return !!this.sharedOffersItem?.job_application?.on_hold?.status;
+	}
 }

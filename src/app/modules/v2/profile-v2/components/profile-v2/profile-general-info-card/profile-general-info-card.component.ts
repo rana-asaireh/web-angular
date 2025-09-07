@@ -12,7 +12,6 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 	@Input() currentLanguage!: string;
 	@Input() showJobTitle = true;
 	@Input() uploadedByAgency: UploadedByAgency | undefined;
-	@Input() isOnHold = false;
 	currentCompany!: WorkExperience;
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {

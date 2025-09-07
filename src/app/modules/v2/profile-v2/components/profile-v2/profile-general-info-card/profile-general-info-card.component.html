@@ -23,6 +23,7 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
+
 			}}<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
 				>{{ 'others.comma_v4' | translate }} </span
 			>{{ applicantData.current_country_of_residence?.translations?.[currentLanguage]?.job_post
@@ -30,9 +31,6 @@
 		</span>
 		<span *ngIf="applicantData.blacklisted" class="text-danger">
 			{{ 'talent_acquisition.blacklisted' | translate }}
-		</span>
-		<span *ngIf="isOnHold" class="text-warning">
-			{{ 'talent_acquisition.on_hold' | translate }}
 		</span>
 		<div *ngIf="applicantData?.registration_form as registrationForm" class="mt-2">
 			<hyr-registration-form-name [registrationForm]="registrationForm"></hyr-registration-form-name>

@@ -225,6 +225,7 @@
 		<div class="d-flex gap-1 mb-3" *ngIf="currentStage?.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD">
 			<hyr-button
 				label="talent_acquisition.onboarding_form"
+				[disabled]="isOnHoldApplication"
 				(clicked)="openOnboardingModal({applicantData, currentStage})"
 			></hyr-button>
 			<hyr-applicant-actions-list
@@ -244,6 +245,7 @@
 					? 'talent_acquisition.reschedule_interview'
 					: 'talent_acquisition.schedule_interview'
 			"
+			[disabled]="isOnHoldApplication"
 			(clicked)="openScheduleInterviewModal({applicantData})"
 		></hyr-button>
 
@@ -253,6 +255,7 @@
 				{{
                     currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span
 			>
+			<hyr-on-hold-status [onHold]="applicantData?.on_hold"></hyr-on-hold-status>
 		</div>
 	</div>
 </ng-template>

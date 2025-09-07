@@ -79,4 +79,8 @@ export class ApplicationCardComponent implements OnInit {
 			() => {},
 		);
 	}
+
+	get isOnHoldApplication(): boolean {
+		return !!this.applicantData.on_hold?.status;
+	}
 }

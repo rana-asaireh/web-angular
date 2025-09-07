@@ -201,6 +201,10 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		this.isFirstLoad = false;
 	}
 
+	get isOnHoldApplication(): boolean {
+		return !!this.applicantData.on_hold?.status;
+	}
+
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
@@ -209,13 +213,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-line' : 'ri-arrow-right-line',
 				modal: this.moveCandidateToNextStageModal,
 				label: 'talent_acquisition.move_candidate_to_next_stage',
+				disabled: !!this.isOnHoldApplication,
 				isAllowed: this.currentUserService.hasPermission(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
 				),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
-				icon: 'ri-pause-circle-fill',
+				icon: 'ri-hand',
 				label: 'talent_acquisition.put_on_hold',
 				type: 'confirmation',
 				message: 'sure_to_put_this_candidate_on_hold',
@@ -232,7 +237,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
-				icon: 'ri-play-circle-fill',
+				icon: 'ri-rocket-2-line',
 				label: 'talent_acquisition.release_hold',
 				type: 'confirmation',
 				message: 'sure_to_release_this_candidate_on_hold',
@@ -286,6 +291,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-line' : 'ri-arrow-right-line',
 				modal: this.moveCandidateToNextStageModal,
 				label: 'talent_acquisition.move_candidate_to_next_stage',
+				disabled: !!this.isOnHoldApplication,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE](),
 			},
 			{
@@ -293,6 +299,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: 'ri-arrow-right-up-line',
 				modal: this.rankApplicationModal,
 				label: 'talent_acquisition.rank_application',
+				disabled: !!this.isOnHoldApplication,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.RANK_APPLICATION](),
 			},
 			{
@@ -1034,7 +1041,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
 				this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
-					this.applicantData,
+					this.applicantData.current_stage,
 				),
 
 			[APPLICANT_ACTIONS_KEYS.RANK_APPLICATION]: () =>

@@ -187,12 +187,11 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL, STAGE_ORDER.JUNK].includes(
-					(additionalData.current_stage as CurrentStage).stage?.order,
+					(additionalData as CurrentStage).stage?.order,
 				) &&
 				(this.currentUserService.isSuperAdmin() ||
 					this.userService.isSiteEmployer() ||
-					this.currentUserService.hasPermission(action)) &&
-				!additionalData?.on_hold?.status
+					this.currentUserService.hasPermission(action))
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (

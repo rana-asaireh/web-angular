@@ -644,7 +644,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				this.selectedApplicantsIds.push(application._id);
+				if (!application?.on_hold?.status) {
+					this.selectedApplicantsIds.push(application._id);
+				}
 				if (
 					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
 					!application.interview_slot_object

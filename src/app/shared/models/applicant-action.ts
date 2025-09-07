@@ -13,4 +13,5 @@ export interface ApplicantAction {
 	size?: string;
 	title?: string;
 	inputs?: DynamicInput[];
+	disabled?: boolean;
 }

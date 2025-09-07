@@ -80,6 +80,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() onHold!: boolean;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
@@ -374,7 +375,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.stageToView?.currentValue) {
+		if (simpleChanges.stageToView?.currentValue || simpleChanges.onHold) {
+			console.log('here');
 			this.viewStageChange();
 		}
 		if (simpleChanges.application?.currentValue) {
@@ -1356,6 +1358,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.hasActiveInterview) &&
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
+			this.editableMode &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}
