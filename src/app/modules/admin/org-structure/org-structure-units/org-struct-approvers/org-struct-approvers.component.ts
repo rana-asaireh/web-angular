@@ -23,6 +23,7 @@ export class OrgUnitExtraApproversComponent {
 		submitLabel: 'others.add_now',
 		scrollable: false,
 	};
+	formValid = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -42,7 +43,17 @@ export class OrgUnitExtraApproversComponent {
 		this.currentFinalApprovers = approvers;
 	}
 
+	updateFormStatus(isValid: boolean): void {
+		this.formValid = isValid;
+	}
+
 	submitExtraApprovers(): void {
+		if (!this.formValid) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.fill_required_fields'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		this.orgStructureService
 			.patch({ final_approvers: this.currentFinalApprovers }, this.orgStructureId)
 			.subscribe((orgStruct: OrgStructure) => {

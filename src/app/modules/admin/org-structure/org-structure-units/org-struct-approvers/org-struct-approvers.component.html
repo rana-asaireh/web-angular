@@ -2,6 +2,7 @@
 	<ng-template #itemTemplate>
 		<hyr-org-struct-approvers-submit-form
 			(approversUpdated)="updateApprovers($event)"
+			(formStatus)="updateFormStatus($event)"
 			[currentFinalApprovers]="currentFinalApprovers"
 		></hyr-org-struct-approvers-submit-form>
 	</ng-template>

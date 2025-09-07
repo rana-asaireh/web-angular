@@ -20,6 +20,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 export class OrgUnitExtraApproversFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() approversUpdated = new EventEmitter<any>();
+	@Output() formStatus = new EventEmitter<boolean>();
 	@Input() currentFinalApprovers: FinalApprovers[] = [];
 	adminOptions: DropDownValue[] = [];
 	selectedUsers: string[] = [];
@@ -72,6 +73,9 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		this.formGroup = this.fb.group({
 			approverLevelsCounter: this.inputsGenerator.generateFormControl(this.approverLevelsCounter),
 			currentFinalApprovers: this.fb.array(adminDropdownControls),
+		});
+		this.formGroup.statusChanges.subscribe(() => {
+			this.formStatus.emit(this.formGroup.valid);
 		});
 		this.getUsersList().then(() => {
 			if (this.currentFinalApprovers?.length) {
