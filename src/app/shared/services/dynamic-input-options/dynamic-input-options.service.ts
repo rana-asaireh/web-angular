@@ -7,8 +7,6 @@ import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
 import { DropdownValueOptionsList } from '@shared/models/dynamic-input-options.model';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
-import { ActivatedRoute } from '@angular/router';
-
 @Injectable({
 	providedIn: 'root',
 })
@@ -20,7 +18,6 @@ export class DynamicInputOptionsService {
 		private currentUserService: CurrentUserService,
 		private getFieldTranslationsPipe: getFieldTranslationPipe,
 		private jobSeekerJobsService: JobSeekerJobsService,
-		private activatedRoute: ActivatedRoute,
 	) {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -53,7 +50,7 @@ export class DynamicInputOptionsService {
 	}
 
 	loadJobPosts({ term }: { term: string }): Observable<DropdownValueOptionsList> {
-		return this.jobSeekerJobsService.getPublicJobsList({ term, ...this.activatedRoute.snapshot.queryParams }).pipe(
+		return this.jobSeekerJobsService.getPublicJobsList({ term }).pipe(
 			map((data: ElasticResponse) => {
 				const options = data?.hits?.hits?.map((job: Hit) => {
 					const defaultTitle = job?._source?.basic_details?.title;
