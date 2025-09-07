@@ -47,7 +47,10 @@
 						></hyr-jobs-shared-offers-actions-modal-v2>
 					</div>
 				</div>
-
+				<hyr-on-hold-status
+					[onHold]="sharedOffersItem?.job_application?.on_hold"
+					[withBorder]="false"
+				></hyr-on-hold-status>
 				<div class="d-flex justify-content-lg-end pt-2 pt-md-0">
 					<div
 						class="d-flex align-items-center align-self-start justify-content-center font-weight-bold cursor-pointer"

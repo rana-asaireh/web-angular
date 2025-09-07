@@ -220,7 +220,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
-				icon: 'ri-hand',
+				icon: 'ri-lock-fill',
 				label: 'talent_acquisition.put_on_hold',
 				type: 'confirmation',
 				message: 'sure_to_put_this_candidate_on_hold',
@@ -237,7 +237,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
-				icon: 'ri-rocket-2-line',
+				icon: 'ri-lock-unlock-fill',
 				label: 'talent_acquisition.release_hold',
 				type: 'confirmation',
 				message: 'sure_to_release_this_candidate_on_hold',
