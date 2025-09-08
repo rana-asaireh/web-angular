@@ -1059,7 +1059,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									registrationFormField.answer = dependency.affected_field_value;
 								}
 								sectionFieldControl.forEach((fieldControl: any, index: number) => {
-									if (fieldData.mainCompositeFieldIndex === index) {
+									if (
+										fieldData.mainCompositeFieldIndex === index ||
+										fieldData.mainCompositeFieldIndex === -1
+									) {
 										const affectedFieldValue =
 											registrationFormField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
 												? registrationFormField?.options?.find(
