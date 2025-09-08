@@ -24,7 +24,8 @@ export class OrgUnitApproversFormComponent implements OnInit {
 		this.form.addControl(
 			this.formKey,
 			new FormGroup({
-				multi_level: new FormControl(
+				multi_level: new FormControl( // need always to create multi_level control,
+					// because need to store it in backend even when the Multi Level Approval feature is disabled
 					this.enableMultiLevelApprovals ? !!this.approversObject?.multi_level : false,
 				),
 			}),
