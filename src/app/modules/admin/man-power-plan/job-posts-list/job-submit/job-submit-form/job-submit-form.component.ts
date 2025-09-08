@@ -17,7 +17,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
-
 import { FinalApprovers, HiringManager, JobPostField, UnitApprover } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
@@ -85,6 +84,7 @@ import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring
 import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
+import { isEmptyValue } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -117,6 +117,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+	@Input() jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Input() approversLevels!: { [key: string]: UnitApprover[] | undefined };
 	@Output() approversLevelsChange = new EventEmitter();
@@ -1209,6 +1210,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.websiteSettings.enable_contract_type) {
 			this.addContractTypeInput();
 		}
+		this.applyDisabledFieldsStatus();
 		this.initializeInviewsJobs();
 	}
 
@@ -2004,7 +2006,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				},
 			};
 		}
-
+		this.applyDisabledFieldsStatus();
 		this.formatConvertToPublicDate();
 	}
 
@@ -3776,5 +3778,30 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.approversLevelsChange.emit(approvers);
 			})
 			.catch(() => {});
+	}
+
+	applyDisabledFieldsStatus(): void {
+		const jobPostFromIntegration = this.jobPost?.extra_details?.from_integration;
+		if (this.isCopy || !jobPostFromIntegration) {
+			return;
+		}
+		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
+			const control = this.form.get(fieldKey);
+
+			if (!control) {
+				return;
+			}
+
+			const shouldDisable =
+				jobPostFromIntegration &&
+				this.jobPostTechnicalSettingsDisabledFields[fieldKey] &&
+				!isEmptyValue({ value: control.value });
+
+			if (shouldDisable) {
+				control.disable({ emitEvent: false });
+			} else {
+				control.enable({ emitEvent: false });
+			}
+		});
 	}
 }

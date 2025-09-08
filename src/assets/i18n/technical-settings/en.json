@@ -317,6 +317,7 @@
         "suggest_job_post": "Suggest Job Post",
         "updated_successfully": "Updated Successfully",
         "included_fields": "Included Fields",
+        "disabled": "Disabled",
         "all_jobs": "All Job",
         "my_jobs": "My Job",
         "filter_customization": "Filter Customization",
