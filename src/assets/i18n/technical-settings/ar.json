@@ -236,6 +236,7 @@
         "webex_scope": "مجال ويبيكس",
         "enabled": "مفعل",
         "linkedin_company_id": "رقم لينكد ان للشركة",
+        "linkedin_company_url": "رابط لينكد ان للشركة",
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",

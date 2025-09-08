@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { URL_REGEX } from '@shared/constants/regex';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
@@ -21,6 +22,16 @@ export class LinkedinSettingsComponent implements OnChanges {
 		},
 	};
 
+	linkedinCompanyUrl: DynamicInput = {
+		key: 'linkedin_job_posting_url',
+		label: 'technical_settings.linkedin_company_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+			pattern: URL_REGEX,
+		},
+	};
+
 	linkedinEnabled: DynamicInput = {
 		key: 'linkedin_job_posting_enabled',
 		label: 'technical_settings.enabled',
@@ -37,8 +48,10 @@ export class LinkedinSettingsComponent implements OnChanges {
 	linkedinCheckboxChanged({ isLinkedinEnabled }: { isLinkedinEnabled: boolean }): void {
 		if (isLinkedinEnabled) {
 			this.formGroup.get(this.linkedinCompanyId.key)?.enable();
+			this.formGroup.get(this.linkedinCompanyUrl.key)?.enable();
 		} else {
 			this.formGroup.get(this.linkedinCompanyId.key)?.disable();
+			this.formGroup.get(this.linkedinCompanyUrl.key)?.disable();
 		}
 	}
 
