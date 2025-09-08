@@ -211,6 +211,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
+		inputConfigModalReference.componentInstance.showHint = true;
 		inputConfigModalReference.componentInstance.inputData = objectDeepCopy(field);
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;

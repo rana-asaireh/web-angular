@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
@@ -25,7 +25,8 @@ import { NAME_REGEX } from '@shared/constants/regex';
 	styleUrls: ['./general-info-modal.component.scss'],
 })
 export class GeneralInfoModalComponent implements OnInit {
-	profile!: Profile;
+	@Input() profile!: Profile;
+	@Input() registrationFormFieldsMap?: Map<string, DynamicInput>;
 	isLoading = false;
 	isSubmitButtonDisabled = false;
 
@@ -209,8 +210,36 @@ export class GeneralInfoModalComponent implements OnInit {
 		this.email.answer = [this.profile?.email || ''];
 		this.mobile_number.answer = [this.profile?.mobile_number || ''];
 		this.employee_id.answer = [this.profile?.employee_id || ''];
+		this.applySchemaConfigToDynamicInputs();
 	}
-
+	private personalInfoFields: DynamicInput[] = [
+		this.email,
+		this.profile_picture,
+		this.profile_video,
+		this.cv,
+		this.first_name,
+		this.middle_name,
+		this.last_name,
+		this.grandfatherName,
+		this.mobile_number,
+		this.employee_id,
+		this.current_country_of_residence,
+		this.current_city_of_residence,
+	];
+	private applySchemaConfigToDynamicInputs(): void {
+		if (!this.registrationFormFieldsMap) {
+			return;
+		}
+		for (const personalInfoField of this.personalInfoFields) {
+			const registrationFormField = this.registrationFormFieldsMap.get(personalInfoField.key);
+			if (registrationFormField?.config?.hint) {
+				personalInfoField.config = {
+					...personalInfoField.config,
+					hint: registrationFormField.config.hint,
+				};
+			}
+		}
+	}
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {

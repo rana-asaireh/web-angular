@@ -52,6 +52,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
 	@Input() showWithComment = true;
+	@Input() showHint = false;
 	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
@@ -170,6 +171,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	});
 	inputLabelAr: DynamicInput | undefined;
 	inputLabelEn: DynamicInput | undefined;
+	inputHintEn?: DynamicInput;
+	inputHintAr?: DynamicInput;
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -510,6 +513,37 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
+	private createHintInput({ answer = '', key, label }: { key: string; label: string; answer: string }): DynamicInput {
+		return {
+			key,
+			label,
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
+			placeholder: 'others.enter_v2',
+			...(answer && {
+				answer: [answer],
+			}),
+			config: {
+				rows: 4,
+				autoResize: true,
+				maxRows: 5,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
+	generateHintInputs(): void {
+		const { EN = {}, AR = {} } = this.inputData?.config?.hint?.translations ?? {};
+		this.inputHintEn = this.createHintInput({
+			key: 'inputHintEN',
+			label: 'settings.form_builder.hint_en',
+			answer: EN.name || '',
+		});
+		this.inputHintAr = this.createHintInput({
+			key: 'inputHintAR',
+			label: 'settings.form_builder.hint_ar',
+			answer: AR.name || '',
+		});
+	}
 
 	get isJoiningDate(): boolean {
 		return this.formGroup?.value?.is_joining_date;
@@ -625,7 +659,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
-
 	initializeForm(): void {
 		this.choice = new TextArea({
 			key: 'choice',
@@ -640,6 +673,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
+
+		if (this.showHint) {
+			this.generateHintInputs();
+		}
 
 		this.initializeJoiningDateCheckBox({
 			value: !!this.inputData?.is_joining_date,
@@ -673,6 +710,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
 			}
+
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;

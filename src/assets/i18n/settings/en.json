@@ -1739,6 +1739,8 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "hint_ar":"Field Hint in Arabic",
+        "hint_en":"Field Hint in English",
         "internal_data_hub":"Internal Data Hub",
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
