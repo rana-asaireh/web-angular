@@ -103,7 +103,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	extraFieldsLimit = 100;
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
-	disabledFormStatus: { [key: string]: boolean } = {};
+	jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
 	redirectRequestPagePath = 'budget-vacancies';
@@ -992,7 +992,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.technicalSettingsService
 			.getListOfDisabledFields({ type: FIELD_CUSTOMIZATION_TYPES['add-job'] })
 			.subscribe(data => {
-				this.disabledFormStatus = data;
+				this.jobPostTechnicalSettingsDisabledFields = data;
 			});
 	}
 

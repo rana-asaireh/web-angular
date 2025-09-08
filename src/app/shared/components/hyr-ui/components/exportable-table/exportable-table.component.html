@@ -6,7 +6,7 @@
 		<div class="col-12 col-md-6 px-3 px-md-2 text-left">
 			<div class="d-flex justify-content-between bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ includedListLabel | translate }}
-				<div *ngIf="withFieldsDisabled">{{ 'technical_settings.disabled' | translate }}</div>
+				<div *ngIf="showDisableFieldsToggle">{{ 'technical_settings.disabled' | translate }}</div>
 			</div>
 			<hyr-scrollable-container-wrapper *ngIf="includedList?.length">
 				<ng-template #itemTemplate>
@@ -31,7 +31,7 @@
 								[type]="type"
 								class="d-flex col-12"
 								[canReorder]="canReOrder"
-								[withFieldsDisabled]="withFieldsDisabled"
+								[showDisableFieldsToggle]="showDisableFieldsToggle"
 								(moveUp)="onMoveUp(item)"
 								(moveDown)="onMoveDown(item)"
 								(moveFirst)="onMoveFirst(item)"
@@ -97,7 +97,7 @@
 								[type]="type"
 								class="d-flex w-100 px-2"
 								[canReorder]="false"
-								[withFieldsDisabled]="false"
+								[showDisableFieldsToggle]="false"
 							></hyr-exportable-field-card>
 						</div>
 					</div>

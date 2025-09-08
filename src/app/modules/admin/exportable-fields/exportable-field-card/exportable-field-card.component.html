@@ -38,10 +38,10 @@
 			</div>
 		</div>
 		<hyr-dynamic-input-painter
-			*ngIf="withFieldsDisabled"
+			*ngIf="showDisableFieldsToggle"
 			[inputData]="jobFieldEnabled"
 			[formGroup]="form"
-			(checkboxUpdated)="onFieldDisabledToggled($event.event)"
+			(checkboxUpdated)="onFieldDisabledToggled($event.event.control.value)"
 		></hyr-dynamic-input-painter>
 	</div>
 	<div

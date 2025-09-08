@@ -17,7 +17,7 @@ export class ExportableFieldCardComponent implements OnInit {
 	@Input() canReorder = false;
 	@Input() type!: string;
 	@Input() index = 0;
-	@Input() withFieldsDisabled = false;
+	@Input() showDisableFieldsToggle = false;
 	@Output() moveUp = new EventEmitter();
 	@Output() moveDown = new EventEmitter();
 	@Output() moveFirst = new EventEmitter();
@@ -59,7 +59,7 @@ export class ExportableFieldCardComponent implements OnInit {
 		this.field.select = event.control.value;
 	}
 
-	onFieldDisabledToggled(event: any): void {
-		this.field.disabled = event.control.value;
+	onFieldDisabledToggled(value: boolean): void {
+		this.field.disabled = value;
 	}
 }

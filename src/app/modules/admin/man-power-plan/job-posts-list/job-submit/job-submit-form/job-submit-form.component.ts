@@ -82,7 +82,7 @@ import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { EditorConfig } from '@shared/models/editor.model';
 import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring-program.service';
 import { HiringProgramModel } from '@shared/models/hiring-programs.model';
-import { isEmpty } from '@shared/utilities/helpers';
+import { isEmptyValue } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -115,7 +115,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
-	@Input() disabledFormStatus: { [key: string]: boolean } = {};
+	@Input() jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
@@ -3740,20 +3740,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.isCopy || !jobPostFromIntegration) {
 			return;
 		}
-		Object.keys(this.disabledFormStatus).forEach(fieldKey => {
-			const ctrl = this.form.get(fieldKey);
+		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
+			const control = this.form.get(fieldKey);
 
-			if (!ctrl) {
+			if (!control) {
 				return;
 			}
 
 			const shouldDisable =
-				jobPostFromIntegration && this.disabledFormStatus[fieldKey] && !isEmpty({ value: ctrl.value });
+				jobPostFromIntegration &&
+				this.jobPostTechnicalSettingsDisabledFields[fieldKey] &&
+				!isEmptyValue({ value: control.value });
 
 			if (shouldDisable) {
-				ctrl.disable({ emitEvent: false });
+				control.disable({ emitEvent: false });
 			} else {
-				ctrl.enable({ emitEvent: false });
+				control.enable({ emitEvent: false });
 			}
 		});
 	}

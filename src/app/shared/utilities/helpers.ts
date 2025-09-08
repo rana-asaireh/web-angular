@@ -31,7 +31,7 @@ export function handleBackspaceFocusNavigation({ elements, index }: { elements: 
 	}
 }
 
-export function isEmpty({ value }: { value: any }): boolean {
+export function isEmptyValue({ value }: { value: any }): boolean {
 	return (
 		value === null ||
 		value === undefined ||
