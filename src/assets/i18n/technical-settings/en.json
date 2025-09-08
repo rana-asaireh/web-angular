@@ -343,10 +343,11 @@
             "list_of_catalog": "List of Catalogs",
             "assessment_packages": "Assessment Packages",
             "submit": "Submit",
-            "error": "Error",
-            "scored": "Scored",
             "assessment_link": "Assessment Link",
-            "assessment_submitted_successfully": "Assessment submitted successfully"
+            "assessment_submitted_successfully": "Assessment submitted successfully",
+            "score": "Score",
+            "complete_percent": "Complete Percent",
+            "download_report": "Download Report"
         }
     }
 }

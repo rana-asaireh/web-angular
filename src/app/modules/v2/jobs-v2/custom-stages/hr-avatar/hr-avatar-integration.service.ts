@@ -16,8 +16,16 @@ export class HrAvatarIntegrationService {
 		return this.http.get<HrAvatarIntegrationItemResponse[]>(apiPaths.hrAvatar.getAssessmentList);
 	}
 
-	getAssessmentsStatus({ applicantId }: { applicantId: string }): Observable<HrAvatarIntegrationStatusResult> {
-		return this.http.get<HrAvatarIntegrationStatusResult>(apiPaths.hrAvatar.getStatus.replace('{id}', applicantId));
+	getAssessmentsStatus({
+		applicantId,
+		stageId,
+	}: {
+		applicantId: string;
+		stageId: string;
+	}): Observable<HrAvatarIntegrationStatusResult> {
+		return this.http.get<HrAvatarIntegrationStatusResult>(
+			apiPaths.hrAvatar.getStatus.replace('{application_id}', applicantId).replace('{stage_id}', stageId),
+		);
 	}
 
 	submitAssessment({
