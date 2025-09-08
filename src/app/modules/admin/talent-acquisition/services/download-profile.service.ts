@@ -290,7 +290,7 @@ export class DownloadProfileService {
 	generatePdfTemplate(jobSeeker: JobSeeker): Observable<string> {
 		return new Observable(subscribe => {
 			let logo = '';
-			const registrationFormId = (jobSeeker.registration_form as any) as string;
+			const registrationFormId = jobSeeker.registration_form?._id;
 			combineLatest([this.themeService.themeObservable$, this.getRegistrationForm(registrationFormId)]).subscribe(
 				([theme, registrationForm]) => {
 					const translate = this.translate;
