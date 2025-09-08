@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { MultiLevelApprovers } from '@shared/models/org-structure';
@@ -21,7 +21,15 @@ export class OrgUnitApproversFormComponent implements OnInit {
 	multiApproval?: DynamicInput;
 
 	ngOnInit(): void {
-		this.form.addControl(this.formKey, new FormGroup({}));
+		this.form.addControl(
+			this.formKey,
+			new FormGroup({
+				multi_level: new FormControl( // need always to create multi_level control,
+					// because need to store it in backend even when the Multi Level Approval feature is disabled
+					this.enableMultiLevelApprovals ? !!this.approversObject?.multi_level : false,
+				),
+			}),
+		);
 		this.initializeMultiLevelCheckbox({ value: this.approversObject?.multi_level });
 	}
 
