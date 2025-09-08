@@ -32,7 +32,6 @@
 		type="btn-light"
 		icon="ri-close-line"
 		class="align-self-baseline"
-		[disabled]="isLoading"
 	></hyr-button>
 </div>
 <div
@@ -62,7 +61,6 @@
 		type="btn-secondary"
 		[disabled]="isLoading"
 		(clicked)="oncloseButtonClicked()"
-		[disabled]="isLoading"
 	></hyr-button>
 	<hyr-button
 		*ngIf="!!modalSchema.isSubmitButtonShown && modalSchema.type !== MODAL_TYPE.INFO"
