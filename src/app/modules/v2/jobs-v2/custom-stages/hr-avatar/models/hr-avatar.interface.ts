@@ -28,11 +28,21 @@ export interface Activities {
 
 export interface HrAvatarIntegrationStatusResult {
 	AssessmentResult: AssessmentResult;
+	Summary: Summary;
 }
 
 export interface IdValue {
 	name: string;
 	$t: string;
+}
+
+export interface Summary {
+	assessment_name?: string;
+	results_url?: string;
+	report_pdf_file?: string;
+	feedback_pdf_file?: string;
+	battery_overall_score?: number;
+	completed_at?: string;
 }
 
 export interface AssessmentResult {

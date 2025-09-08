@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
@@ -12,8 +12,9 @@ import { HrAvatarIntegrationService } from '../hr-avatar-integration.service';
 	templateUrl: './hr-avatar-stage.component.html',
 	styleUrls: ['./hr-avatar-stage.component.scss'],
 })
-export class HrAvatarStageComponent implements OnInit {
+export class HrAvatarStageComponent implements OnChanges {
 	@Input() applicantId = '';
+	@Input() stageId = '';
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	formGroup: FormGroup = new FormGroup({});
 	assessmentPackages: DynamicInput = {
@@ -31,7 +32,7 @@ export class HrAvatarStageComponent implements OnInit {
 		private translateService: TranslateService,
 	) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		this.getAssessmentStatus();
 	}
 
@@ -52,12 +53,14 @@ export class HrAvatarStageComponent implements OnInit {
 	}
 
 	getAssessmentStatus(): void {
-		this.hrAvatarIntegrationService.getAssessmentsStatus({ applicantId: this.applicantId }).subscribe(result => {
-			this.assessmentStatusResult = result;
-			if (!this.assessmentStatusResult?.AssessmentResult) {
-				this.getAssessments();
-			}
-		});
+		this.hrAvatarIntegrationService
+			.getAssessmentsStatus({ applicantId: this.applicantId, stageId: this.stageId })
+			.subscribe(result => {
+				this.assessmentStatusResult = result;
+				if (!this.assessmentStatusResult?.AssessmentResult) {
+					this.getAssessments();
+				}
+			});
 	}
 
 	getSelectedAssessmentValue(): string {

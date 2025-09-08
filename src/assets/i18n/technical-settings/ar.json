@@ -365,10 +365,11 @@
             "list_of_catalog": "قائمة العناصر",
             "assessment_packages": "حزم التقييم",
             "submit": "إرسال",
-            "error": "خطأ",
-            "scored": "تم التقييم",
             "assessment_link": "رابط التقييم",
-            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح"
+            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح",
+            "score": "الدرجة",
+            "complete_percent":"نسبة الاكتمال",
+            "download_report": "تنزيل التقرير"
         },
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح"
     }
