@@ -36,7 +36,11 @@
 			"
 		></hyr-text>
 		<hyr-text
-			[text]="!!hrAvatarStatusItem?.results_url ? scoreString : completionPercentString"
+			[text]="
+				!!hrAvatarStatusItem?.results_url
+					? (scoreString | number: NUMBER_ROUND_2_DIGITS) || ''
+					: completionPercentString
+			"
 			[bold]="true"
 			class="text-primary"
 		></hyr-text>
