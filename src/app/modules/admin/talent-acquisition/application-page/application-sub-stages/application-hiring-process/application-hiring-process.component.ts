@@ -376,7 +376,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.stageToView?.currentValue || simpleChanges.onHold) {
-			console.log('here');
 			this.viewStageChange();
 		}
 		if (simpleChanges.application?.currentValue) {
