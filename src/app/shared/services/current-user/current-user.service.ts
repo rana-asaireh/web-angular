@@ -230,7 +230,6 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-
 			this.setUserDataCookie({ userData, noOfDays: 30 });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
@@ -241,8 +240,23 @@ export class CurrentUserService {
 	}
 
 	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
-		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+		const {
+			user: { email, first_name, last_name, full_name, profile_picture, type },
+			token,
+			refresh_token,
+		} = userData;
+
+		const cookieValue = {
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
+			accessToken: token,
+			refreshToken: refresh_token,
+		};
+
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
 

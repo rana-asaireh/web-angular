@@ -28,6 +28,14 @@
 					[showMainHint]="false"
 				></hyr-cc-stakeholder>
 			</div>
+			<div class="mt-2" *ngIf="stage?.bcc_stakeholders">
+				<hyr-bcc-stakeholder
+					[formGroup]="formGroup"
+					[isDropdownWithFullWidth]="true"
+					[itemDetails]="stage"
+					[showMainHint]="false"
+				></hyr-bcc-stakeholder>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
