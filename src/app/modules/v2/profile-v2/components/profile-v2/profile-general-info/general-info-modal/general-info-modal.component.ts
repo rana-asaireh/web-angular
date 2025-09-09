@@ -88,7 +88,7 @@ export class GeneralInfoModalComponent implements OnInit {
 	};
 	cv: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
-		key: 'cv',
+		key: 'cvs.file',
 		label: 'job_seeker.cv_new',
 		config: {
 			hideTopLabel: true,
@@ -248,7 +248,7 @@ export class GeneralInfoModalComponent implements OnInit {
 				...this.formGroup.value,
 				mobile_number: this.formGroup.value.mobile_number,
 				cv: {
-					file: this.formGroup.value.cv,
+					file: this.formGroup.value?.['cvs.file'],
 					default: true,
 				},
 			};
