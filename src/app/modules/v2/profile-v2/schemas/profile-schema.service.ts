@@ -9,7 +9,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 	INPUT_DEPENDENCY_ACTIONS,
 } from '@shared/constants/inputs';
-import { RegistrationFormExtendedFields, RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
+import { RegistrationFormExtendedFields, Schema } from '@shared/models/registration-form.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -48,54 +48,18 @@ export class ProfileSchemaService {
 		});
 		return customViewItems || [];
 	}
-	generateRegistrationFormFieldsMap({
-		registrationForm,
-	}: {
-		registrationForm: RegistrationFormStep[];
-	}): Map<string, DynamicInput> {
-		const registrationFormFieldsMap = new Map<string, DynamicInput>();
-		if (!registrationForm) {
-			return registrationFormFieldsMap;
-		}
 
-		const extractFields = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
-			fields.forEach(field => {
-				const mapKey = this.generateMapKey({ parentKey, key: field.key });
-				if (mapKey) {
-					registrationFormFieldsMap.set(mapKey, field);
-				}
-				if (field.children?.length) {
-					extractFields({ fields: field.children, parentKey: field.key });
-				}
-			});
-		};
-
-		registrationForm?.forEach(({ sections }) => {
-			sections?.forEach(({ fields }) => {
-				if (fields) {
-					extractFields({ fields });
-				}
-			});
-		});
-
-		return registrationFormFieldsMap;
-	}
-	private generateMapKey({ parentKey, key }: { parentKey?: string; key: string }): string {
-		return parentKey ? `${parentKey}.${key}` : key;
-	}
 	getProfileSchema(
 		{
 			isHiringProcessProfile,
 			profileData,
 			extendedFields,
 			pipeUtils,
-			registrationFormFieldsMap,
 		}: {
 			isHiringProcessProfile: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
-			registrationFormFieldsMap?: Map<string, DynamicInput>;
 		} = {
 			isHiringProcessProfile: false,
 		},
@@ -108,26 +72,6 @@ export class ProfileSchemaService {
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER &&
 			expected_monthly_salary_to_sys_currency &&
 			preferred_currency?.abbreviation !== default_currency_obj?.abbreviation;
-
-		const addHintToSchema = ({ fields, parentKey }: { fields: DynamicInput[]; parentKey?: string }) => {
-			if (!registrationFormFieldsMap) {
-				return;
-			}
-			fields?.forEach(field => {
-				const mapKey = this.generateMapKey({ parentKey, key: field.key });
-				const regField = registrationFormFieldsMap.get(mapKey);
-				if (regField?.config?.hint?.name) {
-					field.config = {
-						...field.config,
-						hint: regField.config.hint,
-					};
-				}
-				if (field.children?.length) {
-					addHintToSchema({ fields: field.children, parentKey: field.key });
-				}
-			});
-		};
-
 		const summaryFields: DynamicInput[] = [
 			{
 				key: 'summary',
@@ -155,7 +99,7 @@ export class ProfileSchemaService {
 				},
 			});
 		}
-		const schema: Schema[] = [
+		return [
 			{
 				title: 'job_seeker.professional_experience',
 				editModalButtonType: 'section',
@@ -1002,8 +946,6 @@ export class ProfileSchemaService {
 				modalTitle: 'job_seeker.create_tags',
 			},
 		];
-		schema.forEach(({ fields }) => addHintToSchema({ fields }));
-		return schema;
 	}
 
 	getEducationInformationSchema(): Schema {
