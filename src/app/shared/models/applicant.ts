@@ -256,6 +256,7 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	joining_date: Date;
 }
 
 export interface UploadedBy {

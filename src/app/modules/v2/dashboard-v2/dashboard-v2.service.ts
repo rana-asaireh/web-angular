@@ -32,6 +32,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -163,6 +164,9 @@ export class DashboardV2Service {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
+				unit: this.getLastOrganizationUnit(jobPost),
+				grade: this.getLastSalaryScaleUnit(jobPost),
+				induction: this.getInductionDate(applicantData),
 				years_of_experience: jobseeker?.years_of_experience,
 				nationality: jobseeker?.nationality?.translations?.[this.currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[this.currentLang]?.job_post,
@@ -193,6 +197,31 @@ export class DashboardV2Service {
 				},
 			};
 		});
+	}
+
+	getLastOrganizationUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastOrganizationUnit = jobPost?.basic_details?.org_structure_units?.slice(-1)?.[0];
+		const { translations, name } = lastOrganizationUnit || {};
+		return translations?.[this.currentLang]?.name || name || '';
+	}
+	getLastSalaryScaleUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastSalaryScaleUnit = jobPost?.extra_details?.salary_scale_units?.slice(-1)?.[0];
+		const { translations, name } = lastSalaryScaleUnit || {};
+		return translations?.[this.currentLang]?.name || name || '';
+	}
+
+	getInductionDate({ jobApplication }: { jobApplication: Applicant }): string {
+		const applicationJoiningDate = jobApplication?.joining_date;
+		if (applicationJoiningDate) {
+			const joiningDate = new Date(applicationJoiningDate);
+			const inductionDate = new Date(joiningDate.setDate(joiningDate.getDate() + 1));
+			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT) ?? '';
+		}
+		return '';
+	}
+
+	getRemainingDaysFromJoiningDate({ jobApplication }: { jobApplication: Applicant }): string {
+		return jobApplication?.joining_date?.toISOString();
 	}
 
 	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
