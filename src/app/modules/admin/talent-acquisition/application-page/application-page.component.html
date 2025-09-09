@@ -54,7 +54,7 @@
 						(tagsAdded)="addTags($event)"
 						(navigateToAnotherApplication)="loadAnotherApplication($event)"
 					></hyr-applicant-actions-list>
-					<div class="d-flex justify-content-end mt-2">
+					<div *ngIf="application?.on_hold?.active" class="d-flex justify-content-end mt-2">
 						<hyr-on-hold-status [onHold]="application?.on_hold" [withBorder]="false"></hyr-on-hold-status>
 					</div>
 				</div>
@@ -116,6 +116,7 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
 
 
 

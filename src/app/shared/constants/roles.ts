@@ -446,7 +446,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
 	MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'move_shared_applicant_to_next_stage',
 	PUT_ON_HOLD: 'put_on_hold',
-	RELEASE_HOLD: 'RELEASE_HOLD',
+	RELEASE_HOLD: 'release_hold',
 	RANK_APPLICATION: 'rank_application',
 	PICTURE_AS_PDF: 'picture_as_pdf',
 	SHOW_PROFILE: 'show_profile',

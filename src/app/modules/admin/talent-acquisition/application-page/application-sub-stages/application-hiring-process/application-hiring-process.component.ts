@@ -80,7 +80,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() onHold!: boolean;
+	@Input() isOnHoldApplication!: boolean;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();

@@ -204,7 +204,7 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	onHoldCandidateAction({
+	onHoldApplicationAction({
 		applicationId,
 		isOnHold,
 		reason,

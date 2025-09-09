@@ -928,7 +928,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	onHoldAction({ isOnHold, reason }: { isOnHold: boolean; reason?: string }): void {
 		this.talentAcquisitionService
-			.onHoldCandidateAction({ applicationId: this.applicantData._id, isOnHold, reason })
+			.onHoldApplicationAction({ applicationId: this.applicantData._id, isOnHold, reason })
 			.subscribe(() => {
 				this.toastService.show(
 					this.translateService.instant(
