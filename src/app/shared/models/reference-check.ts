@@ -7,15 +7,22 @@ export interface ReferenceCheckEasyApprovalDetails {
 	reference_company_name: string;
 	reference_job_title: string;
 	reference_phone_number: string;
-	reference_feedback: string;
+	reference_feedback: Feedback[];
 	reference_status: string;
 	reference_submission_date: string;
-	feedback_questions: {
-		question: string;
-	}[];
+	feedback_questions: FeedbackQuestions[];
 }
 
 export const REFERENCE_CHECK_STATUS = {
 	ACTIVE: 'Active',
 	EXPIRED: 'Expired',
 } as const;
+
+export interface Feedback {
+	feedback: string;
+	order: number;
+}
+export interface FeedbackQuestions {
+	question: string;
+	order: number;
+}
