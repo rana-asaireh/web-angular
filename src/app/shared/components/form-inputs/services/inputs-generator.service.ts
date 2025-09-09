@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import { EMAIL_REGEX } from '@shared/constants/regex';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { EXTENSIONS_MAP, INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Item } from '@shared/models/dropdown-values.model';
 
@@ -126,5 +126,23 @@ export class InputsGeneratorService extends InputBase<string> {
 			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
 		}
 		return fieldValue;
+	}
+
+	generateFileExtensions({ acceptTypes }: { acceptTypes?: string[] }): string[] {
+		const extensions: string[] = [];
+		if (acceptTypes?.length) {
+			acceptTypes.forEach((type: string) => {
+				type.split(',').forEach((subType: string) => {
+					if (EXTENSIONS_MAP[subType]) {
+						extensions.push(...EXTENSIONS_MAP[subType]);
+					}
+				});
+			});
+		} else {
+			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
+				extensions.push(...extension);
+			});
+		}
+		return extensions;
 	}
 }

@@ -10,7 +10,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TechnicalSettingsService } from '../../../technical-settings/services/technical-settings.service';
-import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { FIELD_CUSTOMIZATION_TYPES, JOB_POST_GENERAL } from '@shared/constants/general';
 import { FormControl, FormGroup } from '@angular/forms';
 import { isMobileView } from '@shared/utilities/mobile-utils';
 
@@ -64,6 +64,7 @@ export class AllJobsV2Component implements OnInit {
 			page,
 			lang: this.currentUserService.getCurrentLanguage(),
 			public_jobs: true,
+			activity_status: JOB_POST_GENERAL.PUBLISHED,
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe(
 			data => {

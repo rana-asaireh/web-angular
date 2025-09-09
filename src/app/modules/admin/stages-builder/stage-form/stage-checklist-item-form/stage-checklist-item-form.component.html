@@ -297,6 +297,11 @@
 						[formGroup]="form"
 						(checkboxUpdated)="documentFileCheckboxUpdated($event)"
 					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="form.value.document"
+						[inputData]="allowedUploadTypesInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-dynamic-input-painter
 					*ngIf="form.value.document && !form.value.two_way_upload && form.value.document_upload_checked"

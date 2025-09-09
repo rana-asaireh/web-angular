@@ -34,6 +34,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
+	FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	PDF_EXTENSIONS,
@@ -53,6 +54,7 @@ import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -491,6 +493,20 @@ export class StageChecklistItemFormComponent implements OnInit {
 			removeControllerOnDestroy: true,
 		},
 	};
+	allowedUploadTypesInput: DynamicInput = {
+		key: 'accepted_upload_types',
+		label: 'settings.form_builder.accepted_types',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+		},
+		options: Object.keys(FILE_TYPES).map(label => {
+			return {
+				_id: FILE_TYPES[label],
+				option: this.translateService.instant(`fields_list.${label}`),
+			};
+		}),
+	};
 
 	inChargeRequiredError = false;
 	showReferenceErrorMessageLimits = false;
@@ -574,6 +590,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		public salaryRangeService: SalaryRangeService,
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -743,6 +760,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		assign_incharge_during_hiring_process,
 		additional_inputs,
 		use_as_variable,
+		accepted_upload_types,
 	}: CheckListItem): void {
 		const { is_joining_date, is_joining_date_time, selected_joining_dates, allowed_joining_days } =
 			input_definition || {};
@@ -878,6 +896,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			request_on_demand,
 			assign_incharge_during_hiring_process,
 			use_as_variable,
+			accepted_upload_types,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -1645,6 +1664,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						? this.getAdditionalInputDefinitions()
 						: [],
 				use_as_variable: !!formValue.use_as_variable,
+				accepted_upload_types: formValue.accepted_upload_types,
 			};
 			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
 		}

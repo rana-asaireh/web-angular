@@ -155,6 +155,7 @@ export interface CheckListItem {
 	defined_incharge?: DefinedIncharges;
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
+	accepted_upload_types?: string[];
 }
 
 export interface DefinedIncharges {

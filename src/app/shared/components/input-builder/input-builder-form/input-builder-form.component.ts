@@ -26,6 +26,7 @@ import {
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
 	EXTENDED_INPUT_BUILDER_TYPES,
+	FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	MAX_FLOAT_LENGTH,
 	REFERENCE_CHECK,
@@ -144,13 +145,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
 		value: '',
-		options: [
-			{ id: 1, key: 'image/*', value: 'Image' },
-			{ id: 2, key: 'video/*', value: 'Video' },
-			{ id: 3, key: 'application/pdf', value: 'PDF' },
-			{ id: 4, key: 'application/msword', value: 'Doc' },
-			{ id: 5, key: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', value: 'Docx' },
-		],
+		options: Object.keys(FILE_TYPES).map((label: string, index) => {
+			return {
+				id: index,
+				key: FILE_TYPES[label],
+				value: this.translateService.instant(`fields_list.${label}`),
+			};
+		}),
 		config: {
 			multiple: true,
 			isSearchable: true,
