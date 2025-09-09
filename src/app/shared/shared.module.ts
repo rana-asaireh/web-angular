@@ -182,6 +182,7 @@ import { TextComponent } from '@shared/components/hyr-ui/components/text/text.co
 import { TableComponent } from './components/table/table.component';
 import { RegistrationFormNameComponent } from './components/registration-form-name/registration-form-name.component';
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
+import { ApproversNamesComponent } from './components/approvers-names/approvers-names.component';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -355,7 +356,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, ApproversNamesComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

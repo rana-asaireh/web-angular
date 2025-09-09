@@ -5,7 +5,13 @@ import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Admin } from '@shared/models/admin.model';
 import { Approver } from '@shared/models/approver.model';
-import { FieldsTranslations, HiringManager, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import {
+	FieldsTranslations,
+	HiringManager,
+	JobPost,
+	JobPostGETModel,
+	UnitApprover,
+} from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -91,7 +97,7 @@ export class JobPostSubmitService {
 			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
-			return ((unit?.hiring_managers as Array<User>) || [])
+			return ((unit?.hiring_managers as Array<Admin>) || [])
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})
@@ -111,7 +117,7 @@ export class JobPostSubmitService {
 			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
-			return ((unit?.approvers as Array<User>) || [])
+			return ((unit?.approvers?.approvers?.[0]?.admins as Array<User>) || [])
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})
@@ -400,6 +406,7 @@ export class JobPostSubmitService {
 		queryParams: Params,
 		defaultLanguage: string,
 		selectedInviewsData: SelectedInviewsData,
+		approversLevels: { [key: string]: UnitApprover[] },
 	): any {
 		// create level units from group
 		const orgStructureLevels = {};
@@ -412,13 +419,19 @@ export class JobPostSubmitService {
 		});
 		// create approvers form groups values
 		const approversFormGroup = {};
-		jobPost?.basic_details?.approvers?.forEach(approver => {
+		jobPost?.basic_details?.approvers?.forEach((approver: any) => {
 			const approverUnit = jobPost.basic_details.org_structure_units?.find(unit => unit._id === approver.unit_id);
+			const levelId = approverUnit?.level?._id || '';
 			const unitApprovers =
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 				] || [];
-			approver.admins.forEach(admin => {
+			if (!approversLevels[levelId]) {
+				approversLevels[levelId] = [approver];
+			} else {
+				approversLevels[levelId].push(approver);
+			}
+			approver.admins.forEach((admin: Admin) => {
 				unitApprovers.push(admin._id);
 			});
 			approversFormGroup[
