@@ -63,7 +63,6 @@ export class ProfileV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	showBack = true;
 	tagsNames: string[] = [];
-	registrationFormFieldsMap?: Map<string, DynamicInput>;
 	constructor(
 		private route: ActivatedRoute,
 		private candidateSearchService: CandidateSearchService,
@@ -318,15 +317,11 @@ export class ProfileV2Component implements OnInit {
 			this.customSections = [].concat.apply([], customSteps as any);
 			this.clonedApiResponse = { ...this.profile };
 			this.generateTagsName();
-			this.registrationFormFieldsMap = this.profileSchemaService.generateRegistrationFormFieldsMap({
-				registrationForm: this.profile.registration_form?.steps || [],
-			});
 			this.schema = this.profileSchemaService.getProfileSchema({
 				isHiringProcessProfile: false,
 				profileData: this.profile,
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
-				registrationFormFieldsMap: this.registrationFormFieldsMap,
 			});
 		});
 	}
