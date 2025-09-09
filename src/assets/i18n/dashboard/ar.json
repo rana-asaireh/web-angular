@@ -327,6 +327,7 @@
         "grade" : "الدرجة",
         "company":"الشركة",
         "induction" :"الانضمام",
+        "direct_manager":"المدير المباشر",
         "application": "الطلبات",
         "education": "مجال الدراسة",
         "social_media": "وسائل التواصل الاجتماعي",

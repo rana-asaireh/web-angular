@@ -121,6 +121,10 @@ export class DashboardV2Service {
 				header: 'dashboard.company',
 				key: 'company_name',
 			},
+			{
+				header: 'dashboard.direct_manager',
+				key: 'hiring_manager',
+			},
 
 			{
 				header: 'dashboard.years_of_experience',

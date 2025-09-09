@@ -327,6 +327,7 @@
         "grade" : "Grade",
         "company":"Company",
         "induction":"Induction",
+        "direct_manager":"Direct Manager",
         "application": "Application",
         "education": "Education",
         "social_media": "Social Media",
