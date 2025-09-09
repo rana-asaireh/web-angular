@@ -1128,7 +1128,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[label || ''], this.application._id);
+				this.useVisa(this.formGroup?.value[label || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
