@@ -63,6 +63,7 @@ export class ProfileV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	showBack = true;
 	tagsNames: string[] = [];
+
 	constructor(
 		private route: ActivatedRoute,
 		private candidateSearchService: CandidateSearchService,

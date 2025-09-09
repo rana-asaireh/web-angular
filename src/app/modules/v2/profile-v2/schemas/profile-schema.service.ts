@@ -72,7 +72,6 @@ export class ProfileSchemaService {
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER &&
 			expected_monthly_salary_to_sys_currency &&
 			preferred_currency?.abbreviation !== default_currency_obj?.abbreviation;
-
 		const summaryFields: DynamicInput[] = [
 			{
 				key: 'summary',
