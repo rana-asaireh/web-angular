@@ -19,7 +19,13 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
-import { DEFAULT_DATE_FORMAT, EMPTY_DASH_LABEL, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_DATE_FORMAT,
+	DEFAULT_DATE_TIME_FORMAT,
+	EMPTY_DASH_LABEL,
+	STATUS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -32,7 +38,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -87,9 +93,35 @@ export class DashboardV2Service {
 				key: 'candidate_email',
 			},
 			{
+				header: 'dashboard.personal_email',
+				key: 'personal_email',
+			},
+			{
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
+			{
+				header: 'dashboard.remaining_days',
+				key: 'remaining_days',
+			},
+
+			{
+				header: 'dashboard.induction',
+				key: 'induction',
+			},
+			{
+				header: 'dashboard.unit',
+				key: 'unit',
+			},
+			{
+				header: 'dashboard.grade',
+				key: 'grade',
+			},
+			{
+				header: 'dashboard.company',
+				key: 'company_name',
+			},
+
 			{
 				header: 'dashboard.years_of_experience',
 				key: 'years_of_experience',
@@ -152,6 +184,7 @@ export class DashboardV2Service {
 	}
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
+		const { company_name } = this.websiteSettingsService.getWebsiteSettings() || {};
 		return applications.hits.hits.map((applicant: Hit) => {
 			const applicantData = applicant?._source;
 			const jobseeker = applicantData?.jobseeker;
@@ -159,14 +192,20 @@ export class DashboardV2Service {
 			const { current_stage } = applicantData || {};
 			const { stage } = current_stage || {};
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
-
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
-				unit: this.getLastOrganizationUnit(jobPost),
-				grade: this.getLastSalaryScaleUnit(jobPost),
-				induction: this.getInductionDate(applicantData),
+				unit:
+					applicantData?.last_level?.last_unit?.translation?.[this.currentLang].name ||
+					applicantData?.last_level?.last_unit?.name ||
+					'',
+				grade: this.getLastSalaryScaleUnit({ jobPost }),
+				induction: this.getInductionDate({ jobApplication: applicantData }),
+				remaining_days: this.getRemainingDaysFromJoiningDate({ jobApplication: applicantData }),
+				personal_email: jobseeker?.internal_database_fields?.employee_email,
+				hiring_manager: this.getLastHiringManagersUnit({ jobPost }),
+				company_name,
 				years_of_experience: jobseeker?.years_of_experience,
 				nationality: jobseeker?.nationality?.translations?.[this.currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[this.currentLang]?.job_post,
@@ -199,15 +238,20 @@ export class DashboardV2Service {
 		});
 	}
 
-	getLastOrganizationUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
-		const lastOrganizationUnit = jobPost?.basic_details?.org_structure_units?.slice(-1)?.[0];
-		const { translations, name } = lastOrganizationUnit || {};
-		return translations?.[this.currentLang]?.name || name || '';
-	}
 	getLastSalaryScaleUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
 		const lastSalaryScaleUnit = jobPost?.extra_details?.salary_scale_units?.slice(-1)?.[0];
+		console.log('job ', jobPost);
+		console.log(lastSalaryScaleUnit);
 		const { translations, name } = lastSalaryScaleUnit || {};
 		return translations?.[this.currentLang]?.name || name || '';
+	}
+
+	getLastHiringManagersUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastHiringManagersUnit = jobPost?.basic_details?.hiring_managers?.slice(-1)?.[0];
+		const { admins } = lastHiringManagersUnit || {};
+		return (
+			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('other.comma_v4')) || ''
+		);
 	}
 
 	getInductionDate({ jobApplication }: { jobApplication: Applicant }): string {
@@ -221,16 +265,26 @@ export class DashboardV2Service {
 	}
 
 	getRemainingDaysFromJoiningDate({ jobApplication }: { jobApplication: Applicant }): string {
-		return jobApplication?.joining_date?.toISOString();
+		const joiningDateStr = jobApplication?.joining_date;
+		if (!joiningDateStr) {
+			return '';
+		}
+		const joiningDate = new Date(joiningDateStr);
+		const today = new Date();
+		// Reset time for accurate day difference
+		joiningDate.setHours(0, 0, 0, 0);
+		today.setHours(0, 0, 0, 0);
+		const diffTime = joiningDate.getTime() - today.getTime();
+		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+		return diffDays > 0 ? this.translateService.instant('dashboard.days_left', { days: diffDays }) : '';
 	}
 
 	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
-		const filteredOffersThatHasJoiningDate = applicant.job_offers?.filter(
-			({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date,
-		);
-		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.pop()?.approved_by_jobseeker?.joining_date;
-
-		return this.localizedDatePipe.transform(lastOfferJoiningDate, DEFAULT_DATE_FORMAT);
+		const joiningDate = applicant?.joining_date;
+		if (joiningDate) {
+			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT);
+		}
+		return '';
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
