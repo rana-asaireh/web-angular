@@ -252,7 +252,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			...((cc_stakeholders || bcc_stakeholders) &&
 				this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
 			...(modalRef && {
-				setModalisLoadingFalse: () => {
+				setModalLoadingFalse: () => {
 					modalRef.componentInstance.loading = false;
 				},
 			}),
