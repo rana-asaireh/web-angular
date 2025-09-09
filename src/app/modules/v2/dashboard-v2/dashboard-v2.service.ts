@@ -207,7 +207,8 @@ export class DashboardV2Service {
 				grade: this.getLastSalaryScaleUnit({ jobPost }),
 				induction: this.getInductionDate({ jobApplication: applicantData }),
 				remaining_days: this.getRemainingDaysFromJoiningDate({ jobApplication: applicantData }),
-				personal_email: jobseeker?.internal_database_fields?.employee_email,
+				personal_email:
+					jobseeker?.internal_database_fields?.additional_info?.employee_email || jobseeker.email || '',
 				hiring_manager: this.getLastHiringManagersUnit({ jobPost }),
 				company_name,
 				years_of_experience: jobseeker?.years_of_experience,
@@ -244,8 +245,6 @@ export class DashboardV2Service {
 
 	getLastSalaryScaleUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
 		const lastSalaryScaleUnit = jobPost?.extra_details?.salary_scale_units?.slice(-1)?.[0];
-		console.log('job ', jobPost);
-		console.log(lastSalaryScaleUnit);
 		const { translations, name } = lastSalaryScaleUnit || {};
 		return translations?.[this.currentLang]?.name || name || '';
 	}
