@@ -283,7 +283,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			totalCount += stage.applications_count;
 		});
 		const applicationsTranslate = this.translateService.instant('man_power_plan.all_applications');
-		stages = stages?.filter((stage: Stage) => stage.name !== APPLICATION_STAGES.APPLICATION) || [];
 		if (stages[0] && stages[0].name !== APPLICATION_STAGES.APPLICATION) {
 			stages?.unshift({
 				name: APPLICATION_STAGES.APPLICATION,
