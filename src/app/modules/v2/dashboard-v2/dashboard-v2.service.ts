@@ -279,7 +279,7 @@ export class DashboardV2Service {
 		today.setHours(0, 0, 0, 0);
 		const diffTime = joiningDate.getTime() - today.getTime();
 		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-		return diffDays > 0 ? this.translateService.instant('dashboard.days_left', { days: diffDays }) : '';
+		return diffDays > 0 ? diffDays + '' : '';
 	}
 
 	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
