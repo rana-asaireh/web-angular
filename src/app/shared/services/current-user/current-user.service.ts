@@ -255,7 +255,7 @@ export class CurrentUserService {
 		} = userData;
 
 		const cookieValue = {
-			id,
+			_id: id,
 			email,
 			first_name,
 			last_name,
