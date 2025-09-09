@@ -9,6 +9,7 @@ import {
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	sharedApplicant,
 	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
@@ -213,7 +214,7 @@ export class TalentAcquisitionService {
 		reason?: string;
 	}): Observable<{}> {
 		return this.http.put(`${apiPaths.admin.talentAcquisition.onHoldAction.replace('{id}', applicationId)}`, {
-			status: isOnHold,
+			active: isOnHold,
 			reason,
 		});
 	}
@@ -1378,5 +1379,9 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
+		return !!application?.on_hold?.active;
 	}
 }

@@ -205,6 +205,6 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	}
 
 	get isOnHoldApplication(): boolean {
-		return !!this.sharedApplication?.on_hold?.status;
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.sharedApplication });
 	}
 }

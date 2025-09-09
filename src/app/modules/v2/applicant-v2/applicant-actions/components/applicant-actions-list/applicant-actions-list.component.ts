@@ -202,7 +202,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	}
 
 	get isOnHoldApplication(): boolean {
-		return !!this.applicantData.on_hold?.status;
+		return !!this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
 	}
 
 	generateActionsList(): void {

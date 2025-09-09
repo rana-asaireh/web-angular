@@ -690,6 +690,6 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	get isOnHoldApplication(): boolean {
-		return !!this.interview?.job_application?.on_hold?.status;
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.interview.job_application });
 	}
 }

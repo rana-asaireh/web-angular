@@ -9,6 +9,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { TalentAcquisitionService } from './talent-acquisition.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,6 +20,7 @@ export class PermissionsService {
 		private userService: CurrentUserService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {
 		this.actionsListForRecruiter = [
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
@@ -225,12 +227,12 @@ export class PermissionsService {
 		} else if (action === APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD) {
 			return (
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_CAN_MANAGE_ON_HOLD) &&
-				!additionalData?.applicationData?.on_hold?.status
+				!this.talentAcquisitionService.isOnHoldApplication({ application: additionalData?.applicationData })
 			);
 		} else if (action === APPLICANT_ACTIONS_KEYS.RELEASE_HOLD) {
 			return (
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_CAN_MANAGE_ON_HOLD) &&
-				additionalData?.applicationData?.on_hold?.status
+				this.talentAcquisitionService.isOnHoldApplication({ application: additionalData?.applicationData })
 			);
 		} else if (action === APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS) {
 			return !!additionalData?.applicationData?.scoring_criteria?.length;

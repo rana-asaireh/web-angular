@@ -260,7 +260,7 @@ export interface Applicant {
 }
 
 export interface OnHold {
-	status: boolean;
+	active: boolean;
 	reason?: string;
 }
 export interface UploadedBy {

@@ -159,7 +159,7 @@
 					<hyr-button
 						type="btn-outline-dark-primary"
 						label="talent_acquisition.add_suggested_dates"
-						[disabled]="!!interview?.job_application?.on_hold?.status"
+						[disabled]="!!isOnHoldApplication"
 						(clicked)="suggestDates()"
 					>
 					</hyr-button>

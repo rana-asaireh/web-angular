@@ -269,7 +269,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				(this.stageToView.order <
 					(this.jobPost.stages_clone.find(stage => stage._id === currentStage._id)?.order || 0) &&
 					this.stageToView._id !== currentStage._id) ||
-				this.application?.on_hold?.status
+				this.talentAcquisitionService.isOnHoldApplication({ application: this.application })
 			) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
@@ -1373,7 +1373,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			!this.application.current_stage.stage.final_stage &&
 			(this.editableMode ||
 				(this.stageToView?._id === this.application.current_stage.stage._id &&
-					this.application?.on_hold?.status)) &&
+					this.talentAcquisitionService.isOnHoldApplication({ application: this.application }))) &&
 			this.canDoActionOnJobApplication
 		);
 	}
