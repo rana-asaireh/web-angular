@@ -84,6 +84,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() isOnHoldApplication!: boolean;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
@@ -275,9 +276,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
 			if (
-				this.stageToView.order <
+				(this.stageToView.order <
 					(this.jobPost.stages_clone.find(stage => stage._id === currentStage._id)?.order || 0) &&
-				this.stageToView._id !== currentStage._id
+					this.stageToView._id !== currentStage._id) ||
+				this.talentAcquisitionService.isOnHoldApplication({ application: this.application })
 			) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
@@ -383,7 +385,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.stageToView?.currentValue) {
+		if (simpleChanges.stageToView?.currentValue || simpleChanges.onHold) {
 			this.viewStageChange();
 			this.setIsSHlStage();
 		}
@@ -1403,6 +1405,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.hasActiveInterview) &&
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
+			this.editableMode &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}
@@ -1416,7 +1419,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.unsuccessfulStage &&
 			this.isCurrentUseAJobPostRecruiter() &&
 			!this.application.current_stage.stage.final_stage &&
-			this.editableMode &&
+			(this.editableMode ||
+				(this.stageToView?._id === this.application.current_stage.stage._id &&
+					this.talentAcquisitionService.isOnHoldApplication({ application: this.application }))) &&
 			this.canDoActionOnJobApplication
 		);
 	}

@@ -4,7 +4,7 @@
 			<div class="d-flex flex-wrap justify-content-end align-items-center gap-2 w-100">
 				<div class="d-flex flex-wrap flex-fill">
 					<hyr-form-input
-						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
+						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION && !isOnHoldApplication"
 						[input]="selectApplicant"
 						[form]="formGroup"
 						(checkboxUpdated)="checkboxUpdated($event)"
@@ -38,6 +38,7 @@
 						{{ 'settings.stages_builder.calculated_score' | translate }}:
 						<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
 					</span>
+					<hyr-on-hold-status [onHold]="applicantData?.on_hold"></hyr-on-hold-status>
 				</div>
 			</div>
 		</ng-template>

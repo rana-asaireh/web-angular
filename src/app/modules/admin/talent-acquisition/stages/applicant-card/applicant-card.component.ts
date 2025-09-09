@@ -202,4 +202,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			);
 		}
 	}
+
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
+	}
 }

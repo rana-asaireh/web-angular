@@ -1,5 +1,14 @@
 {
     "talent_acquisition": {
+        "candidate_put_on_hold":"تم وضع المرشح في قائمة التعليق",
+        "candidate_release_from_on_hold":"تم إزالة المرشح من قائمة التعليق",
+        "on_hold_status" : "قائمة التعليق",
+        "put_on_hold" : "ضع في قائمة التعليق",
+        "release_hold" : "أزل من قائمة التعليق",
+        "sure_to_put_this_candidate_on_hold":"هل أنت متأكد أنك تريد وضع هذا المرشح في قائمة التعليق؟",
+        "sure_to_release_this_candidate_on_hold":"هل تريد إزالة هذا المرشح من قائمة التعليق؟",
+        "candidate_put_on_hold_successfully" :"تم وضع المرشح في قائمة التعليق بنجاح",
+        "candidate_released_from_on_hold_successfully":"تم إزالة المرشح من قائمة التعليق بنجاح",
         "recruitment_team": "فريق التوظيف",
         "handled_by_recruitment_team": "تمت المعالجة بواسطة فريق التوظيف",
         "should_be_handled_by_recruitment_team": "يجب أن تتم معالجة هذا العنصر بواسطة فريق التوظيف",

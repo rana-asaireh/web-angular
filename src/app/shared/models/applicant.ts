@@ -259,8 +259,13 @@ export interface Applicant {
 	application_reference_id?: string;
 	total_score?: number;
 	shl_integration?: ShlIntegrationItemResponse[];
+	on_hold?: OnHold;
 }
 
+export interface OnHold {
+	active: boolean;
+	reason?: string;
+}
 export interface UploadedBy {
 	user: string;
 	at: Date;

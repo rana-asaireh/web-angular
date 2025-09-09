@@ -12,7 +12,7 @@
 									label="talent_acquisition.reject"
 									(clicked)="openRejectModal(sharedOffersItem)"
 									type="btn-secondary"
-									[disabled]="isLoading"
+									[disabled]="isLoading || isOnHoldApplication"
 								>
 								</hyr-button>
 							</div>
@@ -20,7 +20,7 @@
 								<hyr-button
 									label="talent_acquisition.accept"
 									(clicked)="openAcceptOfferModal(sharedOffersItem)"
-									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
+									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading || isOnHoldApplication"
 								>
 								</hyr-button>
 							</div>
@@ -31,7 +31,7 @@
 						class="mr-2"
 						label="talent_acquisition.share_with_candidate"
 						(clicked)="openShareOfferWithCandidateModal()"
-						[disabled]="isLoading"
+						[disabled]="isLoading || isOnHoldApplication"
 					></hyr-button>
 					<div>
 						<hyr-jobs-shared-offers-actions-modal-v2
@@ -41,12 +41,16 @@
 							[isCanAcceptRejectOffer]="isCanAcceptRejectOffer"
 							[isSharedWithCandidate]="isSharedWithCandidate"
 							[canViewEvaluationForms]="canViewEvaluationForms"
+							[isOnHoldApplication]="isOnHoldApplication"
 							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem)"
 							(openRejectModal)="openRejectModal(sharedOffersItem)"
 						></hyr-jobs-shared-offers-actions-modal-v2>
 					</div>
 				</div>
-
+				<hyr-on-hold-status
+					[onHold]="sharedOffersItem?.job_application?.on_hold"
+					[withBorder]="false"
+				></hyr-on-hold-status>
 				<div class="d-flex justify-content-lg-end pt-2 pt-md-0">
 					<div
 						class="d-flex align-items-center align-self-start justify-content-center font-weight-bold cursor-pointer"
