@@ -20,8 +20,10 @@ export class InputBuilderService {
 		isWithTranslations = false,
 		removeControllerOnDestroy = false,
 		selectedJoiningDate?: SelectedDate[],
+		isWithHint = false,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
+		const { inputHintEN, inputHintAR } = formValues;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key
@@ -103,6 +105,19 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
 				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
+				...(isWithHint && {
+					hint: {
+						name: inputHintEN || inputHintAR || '',
+						translations: {
+							AR: {
+								name: inputHintAR || '',
+							},
+							EN: {
+								name: inputHintEN || '',
+							},
+						},
+					},
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
