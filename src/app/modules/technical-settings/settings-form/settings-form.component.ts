@@ -2079,6 +2079,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
 			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
 			formValue.linkedin_job_posting_company_id = linkedin_job_posting_settings?.required_fields?.company_id;
+			formValue.linkedin_job_posting_url = linkedin_job_posting_settings?.required_fields?.url;
 			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
 			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
@@ -2612,6 +2613,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
 				linkedin_job_posting_company_id,
+				linkedin_job_posting_url,
 				google_meet_client_id,
 				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
@@ -2863,6 +2865,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				linkedin_job_posting_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

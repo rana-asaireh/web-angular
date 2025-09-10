@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
@@ -51,11 +51,12 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		validations: {
 			exists: true,
 			min: 10,
-			max: 256,
+			max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
 		},
 		config: {
 			removeControllerOnDestroy: true,
 			autoResize: true,
+			maxRows: 100, // TODO: to be removed, this config added , to allow copy paste for long texts (HYR-5885 )
 		},
 	};
 	companyNameInputData: DynamicInput = {
@@ -191,7 +192,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 						[
 							requiredValidation,
 							Validators.minLength(10),
-							Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT),
+							Validators.maxLength(MAX_INPUT_CHARACTERS_LONG_LIMIT),
 						],
 					],
 					[this.submissionDate.key]: [

@@ -67,6 +67,7 @@ export class ImportUsersModalComponent implements OnInit {
 	}
 
 	importUsers(): void {
+		this.isLoading = true;
 		this.usersService.importUsers(this.usersList).subscribe({
 			next: (response: { errors?: ImportUserError[] }) => {
 				if (response.errors?.length) {
@@ -80,6 +81,10 @@ export class ImportUsersModalComponent implements OnInit {
 			},
 			error: (err: HttpErrorResponse) => {
 				this.errorsList = err?.error?.errors || [];
+				this.isLoading = false;
+			},
+			complete: () => {
+				this.isLoading = false;
 			},
 		});
 	}

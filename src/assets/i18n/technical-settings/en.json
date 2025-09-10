@@ -232,6 +232,7 @@
         "webex_secret_id": "Webex Client Secret Id",
         "webex_scope": "Webex Scope",
         "linkedin_company_id": "LinkedIn Company Id",
+        "linkedin_company_url": "LinkedIn Company Url",
         "enabled": "Enabled",
         "google_meet_client_id": "Google Meet Client Id",
         "google_meet_secret_id": "Google Meet Secret Id",

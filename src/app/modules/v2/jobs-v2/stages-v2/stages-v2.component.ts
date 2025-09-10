@@ -516,6 +516,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		bulk_back_to_stage: boolean;
 		file_upload_selected_applicantsIds?: string[];
 		check_list_items_approvers?: EditApprovalsModalResultData;
+		bcc_stakeholders?: string[];
+		bcc_stakeholders_emails?: string[];
+		bcc_stakeholders_roles?: string[];
 		modalRef?: NgbModalRef;
 	}): void {
 		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
@@ -562,6 +565,11 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
 			check_list_items_approvers: $event?.check_list_items_approvers,
+			bcc_stakeholders: $event?.bcc_stakeholders ?? false,
+			...($event?.bcc_stakeholders && {
+				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
+				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
+			}),
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService
