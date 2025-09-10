@@ -37,10 +37,16 @@
 	>
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
-				<p class="font-weight-bold">
-					{{ 'talent_acquisition.reference_check' | translate
-					}}<span class="font-weight-bold px-1">{{ referenceCheckEasyApprovalDetails?.candidate_name }}</span>
-				</p>
+				<h6 class="font-weight-bold mb-4 pb-2 border-bottom">
+					{{
+						'talent_acquisition.reference_check_candidate_name_at_job_title'
+							| translate
+								: {
+										candidateName: referenceCheckEasyApprovalDetails?.candidate_name,
+										jobTitle: referenceCheckEasyApprovalDetails?.job_title
+								  }
+					}}
+				</h6>
 				<div class="row">
 					<div class="col-md-4">
 						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.name' | translate }}</p>

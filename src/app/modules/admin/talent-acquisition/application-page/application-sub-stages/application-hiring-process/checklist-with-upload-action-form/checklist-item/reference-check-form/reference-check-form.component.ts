@@ -13,6 +13,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { deepEqual } from '@shared/utilities/object';
 import { CHECKLIST_INCHARGE_STATUS } from '@shared/constants/stages';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { IN_CHARGE } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -281,7 +282,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		feedbackQuestions.removeAt(feedbackQuestions.length - 1);
 	}
 	get canCandidateViewFeedback(): boolean {
-		return !this.isJobseeker || this.currentIncharges.includes('Candidate');
+		return !this.isJobseeker || this.currentIncharges.includes(IN_CHARGE.CANDIDATE);
 	}
 
 	get canShowFeedbackSection(): boolean {
