@@ -21,7 +21,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 		validations: {
 			exists: true,
 			min: 10,
-			max: 256,
+			max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
 		},
 	};
 	applicationId = '';
