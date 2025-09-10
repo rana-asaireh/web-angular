@@ -455,6 +455,10 @@ export class DashboardV2Service {
 	};
 
 	templateApi(url: string, params?: { [key: string]: string | string[] }, wantedKey?: string, subKey?: string): void {
+		if (apiPaths.admin.stagesBuilder.templates.list === url) {
+			params = { ...params, limit: '1000' };
+		}
+
 		this.http
 			.get(url, { params })
 			.pipe(takeUntil(this.isDestroyed))
