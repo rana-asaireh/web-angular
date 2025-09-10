@@ -22,6 +22,14 @@
 					[showMainHint]="false"
 				></hyr-cc-stakeholder>
 			</div>
+			<div *ngIf="canShowNotifyBccStakeHolder && nextStage.bcc_stakeholders" class="mt-2">
+				<hyr-bcc-stakeholder
+					[formGroup]="formGroup"
+					[itemDetails]="nextStage"
+					[isDropdownWithFullWidth]="true"
+					[showMainHint]="false"
+				></hyr-bcc-stakeholder>
+			</div>
 		</div>
 		<ng-template #buttonsTemplate>
 			<hyr-button type="btn-secondary" label="others.no" (clicked)="closeModalFunction()"></hyr-button>

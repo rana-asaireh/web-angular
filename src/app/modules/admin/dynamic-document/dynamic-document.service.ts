@@ -39,6 +39,9 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
+import { DEFAULT_TIME_FORMAT } from '@shared/constants/general';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { TIMEZONE_UTC } from '@shared/constants/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -60,6 +63,7 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private localizedDatePipe: LocalizedDatePipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -144,7 +148,7 @@ export class DynamicDocumentService {
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					const comma = this.translateService.instant('others.comma_v4');
 					if (data) {
-						const { jobseeker, job_post } = application;
+						const { jobseeker, job_post, joining_date } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
 						const { job_city, job_post_title, job_title_ar } = this.populateJobPostData(job_post);
@@ -354,6 +358,14 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${Short_Candidate_Joining_Time}',
+								value: this.localizedDatePipe.transform(
+									joining_date,
+									DEFAULT_TIME_FORMAT,
+									TIMEZONE_UTC,
+								),
 							},
 							...checklistVariables,
 						];

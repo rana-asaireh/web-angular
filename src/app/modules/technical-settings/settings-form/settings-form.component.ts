@@ -273,6 +273,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableAttachInviewsReportToRegretEmail: DynamicInput = {
+		key: 'attach_inviews_report_to_regret_email',
+		label: 'technical_settings.attach_inviews_report_to_regret_email',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	canRescheduleInterview: DynamicInput = {
 		key: 'job_seeker_can_reschedule_interview',
 		label: 'technical_settings.can_reschedule_interview',
@@ -504,6 +514,17 @@ export class SettingsFormComponent implements OnInit {
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	hideSalaryExpectationsInSharedApplicants: DynamicInput = {
+		key: 'hide_salary_expectations_in_shared_applicants',
+		label: 'technical_settings.hide_salary_expectations_in_shared_applicants',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
 			hideTopLabel: true,
 			isSwitch: true,
 		},
@@ -1719,6 +1740,18 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	enableMultiLevelApprovals: DynamicInput = {
+		key: 'enable_multi_level_approvals',
+		label: 'technical_settings.enable_multi_level_approvals',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			mainHint: 'technical_settings.enable_multi_level_approvals_hint',
+		},
+	};
 	preventAddingJobWithoutRecruiter: DynamicInput = {
 		key: 'prevent_adding_job_without_recruiter',
 		label: 'technical_settings.prevent_adding_job_without_recruiter',
@@ -1825,6 +1858,7 @@ export class SettingsFormComponent implements OnInit {
 				show_nominee_section,
 				show_full_job_details,
 				hide_salary_scale,
+				hide_salary_expectations_in_shared_applicants,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
@@ -1836,6 +1870,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
+				attach_inviews_report_to_regret_email,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				hide_jobs_from_candidate_side,
@@ -1927,6 +1962,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2054,6 +2090,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
 			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
 			formValue.linkedin_job_posting_company_id = linkedin_job_posting_settings?.required_fields?.company_id;
+			formValue.linkedin_job_posting_url = linkedin_job_posting_settings?.required_fields?.url;
 			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
 			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
@@ -2083,6 +2120,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_nominee_section = show_nominee_section;
 			formValue.show_full_job_details = show_full_job_details;
 			formValue.hide_salary_scale = hide_salary_scale;
+			formValue.hide_salary_expectations_in_shared_applicants = !!hide_salary_expectations_in_shared_applicants;
 			formValue.multi_factor_authentication = multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
@@ -2096,6 +2134,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_internal_data_hub = enable_internal_data_hub;
 			formValue.enable_banned_candidate_screen = enable_banned_candidate_screen;
 			formValue.internal_candidates_as_admin_users = internal_candidates_as_admin_users;
+			formValue.attach_inviews_report_to_regret_email = attach_inviews_report_to_regret_email;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: performance_measurement_enabled,
@@ -2209,6 +2248,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
+			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2460,6 +2500,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
+				attach_inviews_report_to_regret_email,
 				performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
@@ -2486,6 +2527,7 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				hide_salary_scale,
+				hide_salary_expectations_in_shared_applicants,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -2566,6 +2608,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
 			} = this.formGroup.value;
 
 			const {
@@ -2583,6 +2626,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
 				linkedin_job_posting_company_id,
+				linkedin_job_posting_url,
 				google_meet_client_id,
 				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
@@ -2716,6 +2760,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_internal_data_hub,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
+				attach_inviews_report_to_regret_email,
 				performance_measurement_enabled: !!performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
@@ -2743,6 +2788,7 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				hide_salary_scale,
+				hide_salary_expectations_in_shared_applicants,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -2832,6 +2878,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
+				linkedin_job_posting_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

@@ -184,6 +184,7 @@
             "users.create_new": "انشاء جديد",
             "users.user_details.create": "انشاء مستخدم جديد",
             "users.user_details.edit": "تعديل بيانات المستخدم",
+            "users.employee_number": "الرقم الوظيفي",
             "roles.super_admin": "المشرف العام",
             "roles.restore_text": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
             "roles.restore_text_confirm": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
@@ -683,6 +684,7 @@
             "stageBuilder_delete": "حذف منشئ المراحل",
             "stageBuilder_forJobPost": "منشئ المراحل لإعلان الوظيفة",
             "stageBuilder_manage_cc_stakeholder": "منشىء المراحل - ادارة إشعار المعنيين",
+            "stageBuilder_manage_bcc_stakeholder": "منشىء المراحل - ادارة إشعار المعنيين المخفيين",
             "jobBenefits_delete": "حذف الزيادات والخصومات للوظيفة",
             "jobPost_update": "وظيفة - تحديث",
             "jobApplication": "طلبات التوظيف",
@@ -1644,6 +1646,7 @@
             "approved_by": "تمت الموافقة من",
             "variable_name_v1": "اسم المتغير",
             "cc_stakeholders": "إشعار المعنيين",
+            "bcc_stakeholders": "إشعار المعنيين بشكل منفصل",
             "cc_stakeholders_on_reject_v1": "إشعار المعنيين عند الرفض",
             "cc_stakeholders_hint": "السماح باختيار الأدوار المحددة مسبقًا (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) أو إضافة عناوين بريد إلكتروني مخصصة لتلقي إشعارات المراحل.",
             "notifying" :"إشعار",
@@ -1734,6 +1737,8 @@
             "number_of_questions": "عدد الأسئلة"
         },
         "form_builder": {
+            "hint_ar":"تلميح الحقل بالعربية",
+            "hint_en":"تلميح الحقل بالإنجليزية",
             "internal_data_hub":"مركز البيانات الداخلي",
             "visibility" : "الرؤية",
             "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",
