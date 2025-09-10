@@ -141,6 +141,7 @@ export interface WebsiteSettings {
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
 	show_referred_candidates_from_candidate_side: boolean;
+	enable_multi_level_approvals: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
@@ -196,6 +197,7 @@ export interface WebsiteSettings {
 	enable_cv_confirmation_on_apply: boolean;
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
+	hide_salary_expectations_in_shared_applicants: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

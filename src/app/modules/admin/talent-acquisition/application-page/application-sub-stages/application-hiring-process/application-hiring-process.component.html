@@ -142,6 +142,9 @@
 	>
 	</hyr-shared-action>
 
+	<hyr-hr-avatar-stage *ngIf="isHrAvatarStage" [applicantId]="application._id" [stageId]="stageToView?._id || ''">
+	</hyr-hr-avatar-stage>
+
 	<hyr-primary-card-wrapper
 		*ngIf="isActionFooterVisible"
 		[showHeader]="false"

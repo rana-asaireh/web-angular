@@ -184,6 +184,7 @@
             "users.create_new": "انشاء جديد",
             "users.user_details.create": "انشاء مستخدم جديد",
             "users.user_details.edit": "تعديل بيانات المستخدم",
+            "users.employee_number": "الرقم الوظيفي",
             "roles.super_admin": "المشرف العام",
             "roles.restore_text": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
             "roles.restore_text_confirm": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
@@ -1736,6 +1737,8 @@
             "number_of_questions": "عدد الأسئلة"
         },
         "form_builder": {
+            "hint_ar":"تلميح الحقل بالعربية",
+            "hint_en":"تلميح الحقل بالإنجليزية",
             "internal_data_hub":"مركز البيانات الداخلي",
             "visibility" : "الرؤية",
             "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",

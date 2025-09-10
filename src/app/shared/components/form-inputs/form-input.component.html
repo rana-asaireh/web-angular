@@ -172,6 +172,10 @@
 	<div *ngIf="this.input.config?.custom_hint" class="text-secondary fs-11 mt-1">
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
+	<!-- Hint translations message -->
+	<div *ngIf="this.input.config?.hint as inputHint" class="text-secondary fs-11 mt-1 text-pre-line">
+		{{ inputHint | getFieldTranslation }}
+	</div>
 	<!--Validation messages-->
 	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div

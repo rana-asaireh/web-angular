@@ -8,7 +8,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
+import { getSharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
@@ -21,6 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Stage } from '@shared/models/stages.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -43,7 +44,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
-	sharedApplicantsSchema = [...sharedApplicantsSchema];
+	sharedApplicantsSchema: FiltersSchema[] = [];
 	websiteSettings!: WebsiteSettings;
 	numberOfSharedOffer = 0;
 	sortInput: DynamicInput = {
@@ -85,6 +86,9 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.sharedApplicantsSchema = getSharedApplicantsSchema({
+			canShowExpectedMonthlySalaryFilter: !this.websiteSettings.hide_salary_expectations_in_shared_applicants,
+		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;

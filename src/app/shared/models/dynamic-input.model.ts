@@ -70,6 +70,7 @@ export interface DynamicInput {
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
 	prefix?: string;
+	hint?: FieldHint;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;
@@ -274,4 +275,8 @@ export interface DateObjectFormat {
 
 export interface DynamicDocumentInputAnswer {
 	[key: string]: string;
+}
+export interface FieldHint {
+	name: string;
+	translations: Translation;
 }
