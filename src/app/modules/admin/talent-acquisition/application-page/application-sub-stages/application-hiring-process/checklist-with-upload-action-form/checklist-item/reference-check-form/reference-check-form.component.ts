@@ -177,13 +177,11 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	}
 
 	addFormArrayToFormGroup(referenceCheck?: ReferenceCheckEasyApprovalDetails) {
-		const questions = referenceCheck?.feedback_questions?.length
-			? referenceCheck.feedback_questions
-			: [{ question: '', order: 0 }];
+		const { feedback_questions, reference_feedback } = referenceCheck || {};
+		const questions = feedback_questions?.length ? feedback_questions : [{ question: '', order: 0 }];
 		const referenceFeedbackArray = this.fb.array(
 			questions.map(({ order: orderQuestion }) => {
-				const feedback =
-					referenceCheck?.reference_feedback?.find(({ order }) => order === orderQuestion)?.feedback ?? '';
+				const feedback = reference_feedback?.find(({ order }) => order === orderQuestion)?.feedback ?? '';
 				return this.fb.group({
 					order: orderQuestion,
 					[this.referrerFeedback.key]: [
