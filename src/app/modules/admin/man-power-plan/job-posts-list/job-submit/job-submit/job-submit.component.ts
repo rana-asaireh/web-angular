@@ -107,7 +107,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	languagesKnownData: LanguageWithLevel[] | undefined;
 	redirectRequestPagePath = 'budget-vacancies';
 	registrationFormIncludesMissingValues = false;
-
+	approversLevels: { [key: string]: UnitApprover[] } = {};
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -288,6 +288,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	getApproverAdminsById({ levelId }: { levelId: string }): UnitApprover[] {
+		return (
+			this.approversLevels?.[levelId].map(({ unit_id, admins }) => {
+				return {
+					unit_id,
+					admins: admins.map(({ _id }) => _id),
+				};
+			}) || []
+		);
+	}
+
 	submitJobForm(extraData?: { comment: string }): void {
 		if (this.registrationFormIncludesMissingValues && this.isCopy) {
 			this.toastService.showToastMessage({
@@ -318,7 +329,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
-			const levelsApprovers: UnitApprover[] = [];
+			const levelsApprovers: any = [];
 			const hiringManagers: any[] = [];
 			if (orgStructure) {
 				orgStructure.levels.forEach(level => {
@@ -334,6 +345,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 					if (levelSelectedUnitId) {
 						if (
+							this.websiteSettings.enable_multi_level_approvals &&
+							this.approversLevels?.[level._id]?.length
+						) {
+							levelsApprovers.push(...this.getApproverAdminsById({ levelId: level._id }));
+						} else if (
+							!this.websiteSettings.enable_multi_level_approvals &&
 							formData.orgStructureLevelApprovers &&
 							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
 						) {
@@ -925,12 +942,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	loadFormInitialValue(): void {
 		if (this.jobPost) {
+			this.approversLevels = {};
 			this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 				this.jobPost,
 				this.websiteSettings,
 				this.activatedRoute?.snapshot?.queryParams,
 				this.defaultLanguage,
 				this.selectedInviewsData,
+				this.approversLevels,
 			);
 		}
 	}

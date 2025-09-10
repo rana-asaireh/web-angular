@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "multi_approval": "الموافقة المتعددة",
         "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
         "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",
