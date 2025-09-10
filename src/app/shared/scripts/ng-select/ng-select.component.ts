@@ -136,6 +136,11 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 		this._itemsAreUsed = true;
 		this._items = value as any;
+
+		// Keep backup of original items
+		if (value.length > 0) {
+			this._allItems = [...value];
+		}
 	}
 
 	@Input()
@@ -225,6 +230,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	private _compareWith: any;
 	private _clearSearchOnAdd: any;
 	private _isComposing = false;
+	private _allItems: any[] = [];
 
 	private get _editableSearchTerm(): boolean {
 		return this.editableSearchTerm && !this.multiple;
@@ -482,6 +488,11 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (!this._editableSearchTerm) {
 			this._clearSearch();
 		} else {
+			this.itemsList.resetFilteredItems();
+		}
+		// Restore items if filtered list is empty
+		if (!this.itemsList?.filteredItems?.length && this._allItems?.length) {
+			this._setItems(this._allItems);
 			this.itemsList.resetFilteredItems();
 		}
 		this.itemsList.unmarkItem();
