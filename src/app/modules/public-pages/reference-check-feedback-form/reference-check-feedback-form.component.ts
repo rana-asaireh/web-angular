@@ -127,7 +127,16 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 				() => {
 					const referenceDetails = this.referenceCheckEasyApprovalDetails;
 					if (referenceDetails) {
-						const { feedback } = this.formGroup.value;
+						const {
+							reference_company_name,
+							reference_job_title,
+							reference_phone_number,
+							feedback,
+						} = this.formGroup.value;
+
+						referenceDetails.reference_company_name = reference_company_name;
+						referenceDetails.job_title = reference_job_title;
+						referenceDetails.reference_phone_number = reference_phone_number;
 						referenceDetails.reference_feedback = feedback;
 						referenceDetails.status = REFERENCE_CHECK_STATUS.ACTIVE;
 					}
