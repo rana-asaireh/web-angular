@@ -394,6 +394,7 @@ export class ProfileV2Component implements OnInit {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',
 					});
+					this.closeModal();
 					this.location.back();
 				})
 				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
@@ -405,6 +406,7 @@ export class ProfileV2Component implements OnInit {
 					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 						classname: 'bg-success text-light',
 					});
+					this.closeModal();
 					this.location.back();
 				})
 				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
