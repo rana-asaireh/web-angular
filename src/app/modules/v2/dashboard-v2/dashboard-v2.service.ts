@@ -276,7 +276,6 @@ export class DashboardV2Service {
 			};
 		});
 	}
-
 	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
 		const signedOffers = applicant.job_offers?.filter(
 			({ approved_by_jobseeker }) => approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED,

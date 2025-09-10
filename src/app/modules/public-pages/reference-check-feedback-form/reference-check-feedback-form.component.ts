@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { REFERENCE_CHECK_STATUS, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Component({
