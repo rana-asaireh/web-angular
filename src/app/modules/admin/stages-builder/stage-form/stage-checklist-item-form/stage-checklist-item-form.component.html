@@ -84,13 +84,13 @@
 				</div>
 			</div>
 
-			<div class="row border-bottom p-4" *ngIf="isMultiInchargeShown">
+			<div class="row border-bottom p-4" *ngIf="isMultiInchargeShown && selectedInputType !== REFERENCE_CHECK">
 				<div>
 					<label class="font-weight-bolder">
 						{{ 'settings.stages_builder.in_charge' | translate
 						}}<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 					</label>
-					<div class="d-flex align-items-center" *ngIf="selectedInputType !== REFERENCE_CHECK">
+					<div class="d-flex align-items-center">
 						<span> {{ 'settings.stages_builder.static_incharge' | translate }} </span>
 						<div class="mx-3">
 							<hyr-dynamic-input-painter
@@ -103,10 +103,7 @@
 							></hyr-dynamic-input-painter>
 						</div>
 					</div>
-					<div
-						class="mt-4 pr-3"
-						*ngIf="form.value.is_multi_levels_incharge && selectedInputType !== REFERENCE_CHECK"
-					>
+					<div class="mt-4 pr-3" *ngIf="form.value.is_multi_levels_incharge">
 						<hyr-form-input
 							[input]="inchargeLevelsCounter"
 							(decrement)="removeLastInchargeLevel()"
@@ -238,7 +235,7 @@
 				</div>
 				<div class="text-danger fs-11">
 					<div *ngIf="inChargeLevelsError" class="my-1">
-						{{ 'settings.stages_builder.all_in_charges_must_be_selected' | translate }}
+						{{ 'settings.stages_builder.at_least_one_in_charge_must_be_selected' | translate }}
 					</div>
 				</div>
 			</div>

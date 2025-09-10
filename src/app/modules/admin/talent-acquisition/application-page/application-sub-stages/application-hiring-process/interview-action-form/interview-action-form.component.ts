@@ -41,7 +41,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TIME_ZONES, SVG_PATH, URL_REGEX } from '@shared/constants/general';
+import { TIME_ZONES, SVG_PATH } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { objectDeepCopy } from '@shared/utilities/object';
 import {
@@ -58,6 +58,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewService } from '../../../../services/interview.service';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UserGroup } from '@shared/models/user.model';
+import { URL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-interview-action-form',

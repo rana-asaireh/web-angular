@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { RegistrationFormSection } from '@shared/models/registration-form.model';
+import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +11,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { COMPOSITE } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { objectDeepCopy } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -19,6 +20,7 @@ import { InputBuilderService } from '@shared/components/input-builder/input-buil
 })
 export class FormBuilderStepTemplateComponent implements OnInit {
 	@Input() formStepSections!: RegistrationFormSection[];
+	@Input() registrationFormSteps!: RegistrationFormStep[];
 	@Input() mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	@Input() formSectionArray!: FormArray;
 	@Input() activeStepNumber = 0;
@@ -139,53 +141,55 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 
 		// generate list of step fields
 		const fieldsList: any = [];
-		this.formStepSections.forEach((sections: RegistrationFormSection) => {
-			sections.fields.forEach((formField: DynamicInput) => {
-				// get form fields expect the selected one
-				if (field._id !== formField._id) {
-					// if current field to be edited not in composite then add the external field outside composite
-					if (subFieldIndex === -1) {
-						fieldsList.push({
-							_id: formField._id,
-							label: formField.label,
-							option: formField.label,
-							options: formField.options,
-							type: formField.validations?.isFloat
-								? 'number'
-								: formField.validations?.isEmail
-								? 'email'
-								: formField.type,
-							dropdown_values_key: formField.dropdown_values_key,
-							config: formField.config,
-							validations: formField.validations,
-						});
-					}
+		this.registrationFormSteps.slice(this.activeStepNumber).forEach((step: RegistrationFormStep) => {
+			step?.sections?.forEach((sections: RegistrationFormSection) => {
+				sections.fields.forEach((formField: DynamicInput) => {
+					// get form fields expect the selected one
+					if (field._id !== formField._id) {
+						// if current field to be edited not in composite then add the external field outside composite
+						if (subFieldIndex === -1) {
+							fieldsList.push({
+								_id: formField._id,
+								label: formField.label,
+								option: formField.label,
+								options: formField.options,
+								type: formField.validations?.isFloat
+									? 'number'
+									: formField.validations?.isEmail
+									? 'email'
+									: formField.type,
+								dropdown_values_key: formField.dropdown_values_key,
+								config: formField.config,
+								validations: formField.validations,
+							});
+						}
 
-					// for composite case will list the fields in same composite
-					if (
-						(formField.type === COMPOSITE && mainParentComposite?._id === formField._id) ||
-						!mainParentComposite
-					) {
-						formField.children?.forEach((compositeField: DynamicInput) => {
-							if (compositeField.key !== field.key) {
-								fieldsList.push({
-									_id: compositeField._id,
-									label: compositeField.label,
-									option: compositeField.label,
-									options: compositeField.options,
-									type: compositeField.validations?.isFloat
-										? 'number'
-										: compositeField.validations?.isEmail
-										? 'email'
-										: compositeField.type,
-									dropdown_values_key: compositeField.dropdown_values_key,
-									config: compositeField.config,
-									validations: compositeField.validations,
-								});
-							}
-						});
+						// for composite case will list the fields in same composite
+						if (
+							(formField.type === COMPOSITE && mainParentComposite?._id === formField._id) ||
+							!mainParentComposite
+						) {
+							formField.children?.forEach((compositeField: DynamicInput) => {
+								if (compositeField.key !== field.key) {
+									fieldsList.push({
+										_id: compositeField._id,
+										label: compositeField.label,
+										option: compositeField.label,
+										options: compositeField.options,
+										type: compositeField.validations?.isFloat
+											? 'number'
+											: compositeField.validations?.isEmail
+											? 'email'
+											: compositeField.type,
+										dropdown_values_key: compositeField.dropdown_values_key,
+										config: compositeField.config,
+										validations: compositeField.validations,
+									});
+								}
+							});
+						}
 					}
-				}
+				});
 			});
 		});
 
@@ -207,7 +211,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
-		inputConfigModalReference.componentInstance.inputData = field;
+		inputConfigModalReference.componentInstance.inputData = objectDeepCopy(field);
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;
 		inputConfigModalReference.componentInstance.showFilterConfig = this.inputBuilderService.canAddCustomValues({

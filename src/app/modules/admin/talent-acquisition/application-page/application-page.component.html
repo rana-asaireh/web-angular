@@ -70,7 +70,7 @@
 		<div class="user-info-container w-xl-100">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-wrap gap-1 p-3">
+					<div class="d-flex flex-column flex-md-row gap-1 p-3">
 						<div>
 							<hyr-profile-image
 								[profileLink]="application?.jobseeker?.profile_picture"
@@ -149,6 +149,13 @@
 
 
 
+
+
+
+
+
+
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -178,7 +185,14 @@
 							<p class="font-weight-bold mb-1">
 								{{ 'talent_acquisition.registration_date' | translate }}
 							</p>
-							<p class="text-color"><hyr-date [date]="application?.jobseeker?.created_at"></hyr-date></p>
+							<p class="text-color mb-1">
+								<hyr-date [date]="application?.jobseeker?.created_at"></hyr-date>
+							</p>
+						</div>
+						<div *ngIf="profile?.registration_form as registrationForm" class="mb-3">
+							<hyr-registration-form-name
+								[registrationForm]="registrationForm"
+							></hyr-registration-form-name>
 						</div>
 						<div *ngIf="application?.jobseeker?.last_login_date">
 							<p class="font-weight-bold mb-1">{{ 'talent_acquisition.last_seen' | translate }}</p>

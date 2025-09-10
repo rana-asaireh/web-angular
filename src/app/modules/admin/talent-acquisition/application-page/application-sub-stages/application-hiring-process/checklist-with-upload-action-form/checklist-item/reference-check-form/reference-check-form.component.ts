@@ -105,6 +105,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		config: {
 			isDisabled: true,
 			hideTopLabel: true,
+			min: 1,
 		},
 		validation: { min: 1 },
 	});
@@ -180,9 +181,9 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
-			[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
-			[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
+			[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', Validators.required],
+			[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', Validators.required],
+			[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', Validators.required],
 			...(!this.isJobseeker &&
 				(this.currentInchargeIndex === 2 || this.currentInchargeIndex === -1) && {
 					[this.referrerFeedback.key]: [

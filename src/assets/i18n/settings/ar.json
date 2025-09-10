@@ -726,6 +726,7 @@
             "job_application_skip_stage": "تخطي المراحل في طلب التوظيف",
             "jobApplication_skip_bulk_feedback_stage": "تخطي مرحلة التغذية الراجعة في طلب التوظيف",
             "jobApplication_view_documents": "عرض وثائق طلب التوظيف",
+            "jobApplication_view_my_documents": "عرض وثائق طلب التوظيف الخاصة بي",
             "jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
             "jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
             "jobOffer_update": "تحديث عرض العمل",
@@ -1407,7 +1408,7 @@
             "number_of_levels": "عدد المستويات",
             "add_units": "إضافة وحدات",
             "list_of_levels": "قائمة المستويات",
-            "name_units": "وحدات {{index}}",
+            "list_of_level": "قائمة الوحدات للمستوى {{index}}",
             "approvers_list": "قائمة المعتمدين",
             "add_variable": "أضف {{variable}}",
             "approvers": "الموافقون",
@@ -1473,6 +1474,7 @@
             "inviews": "انفيوز",
             "job_post_offer_emails": "البريد الإلكتروني لطلب الوظيفة",
             "multi_employers_emails": "البريد الإلكتروني لمتعدد اصحاب العمل",
+            "candidate_dashboard_emails": "رسائل لوحة تحكم المرشحين",
             "enable_automated_email": "تفعيل البريد الإلكتروني التلقائي",
             "email_timing": "توقيت البريد الإلكتروني",
             "date_time": "التاريخ والوقت",
@@ -1626,7 +1628,7 @@
             "category_item_deleted_successfully": "تم حذف عنصر الفئة بنجاح",
             "in_charge_required": "اسم المسؤول مطلوب",
             "all_approvers_must_be_selected": "الرجاء تحديد جميع المعتمدين",
-            "all_in_charges_must_be_selected": "الرجاء تحديد جميع المسؤولين",
+            "at_least_one_in_charge_must_be_selected": "يجب اختيار مسؤول واحد على الأقل",
             "can_confirmed_required_v1": "اسم الموافق مطلوب",
             "update": "تحديث",
             "is_two_way_upload": "هل هو تحميل باتجاهين؟",
@@ -1704,7 +1706,8 @@
              "selecting_joining_date": "اختيار تاريخ الانضمام",
             "select_joining_date": "حدد تاريخ الانضمام",
             "use_as_variable": "استخدم كمتغير",
-            "reference": "المرجع"
+            "reference": "المرجع",
+            "cc_email": "نسخة إلى"
         },
         "job_questions": {
             "name_v1": "الاسم",

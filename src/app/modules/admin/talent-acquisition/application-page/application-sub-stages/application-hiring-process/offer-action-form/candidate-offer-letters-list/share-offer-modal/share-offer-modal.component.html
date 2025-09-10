@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()" [submitButtonIsDisabled]="loading">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()" [isLoading]="loading || isSubmitting">
 	<ng-template #itemTemplate>
 		<div *ngIf="loading" class="d-flex justify-content-center m-5">
 			<hyr-loader-spinner size="md"></hyr-loader-spinner>

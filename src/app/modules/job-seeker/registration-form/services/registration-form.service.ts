@@ -99,6 +99,15 @@ export class RegistrationFormService {
 											subField[subFieldKey][subFieldKey],
 										);
 									} else if (
+										[
+											INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+											INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+										].includes(subField[subFieldKey].type) &&
+										Array.isArray(subField[subFieldKey][subFieldKey]) &&
+										!subField[subFieldKey][subFieldKey].length
+									) {
+										delete subField[subFieldKey][subFieldKey];
+									} else if (
 										subField[subFieldKey].type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
 										Array.isArray(subField[subFieldKey][subFieldKey])
 									) {

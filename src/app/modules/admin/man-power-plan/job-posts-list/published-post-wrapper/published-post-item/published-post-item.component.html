@@ -184,7 +184,7 @@
 						class="col-6 col-lg-12 col-xxl-6 px-2"
 						[ngClass]="{ 'cursor-pointer': canSeeApplications }"
 						[routerLink]="
-							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []
+							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : null
 						"
 					>
 						<div class="py-4 px-3 bg-links rounded-lg">
