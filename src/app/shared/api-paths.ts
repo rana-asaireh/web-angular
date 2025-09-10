@@ -52,6 +52,7 @@ export const apiPaths = {
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		sendWebexCodeAuth: environment.apiPath + '/integrations/webex/generate-access-token',
 		sendGoogleMeetAuthCode: environment.apiPath + '/integrations/google/generate-access-token',
+		verifyToken: environment.apiPath + '/auth/verify',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		me: environment.apiPath + '/me',
