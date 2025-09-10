@@ -72,9 +72,8 @@
 							{{ 'man_power_plan.posted_by' | translate }}
 						</span>
 						<span class="text-color">{{
-							!!jobDetails?.created_by?.full_name
-								? jobDetails?.created_by?.full_name
-								: ('others.not_found' | translate)
+							jobDetails?.created_by?.full_name
+								?? ('others.not_found' | translate)
 						}}</span>
 					</div>
 
