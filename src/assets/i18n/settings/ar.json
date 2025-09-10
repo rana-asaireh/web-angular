@@ -184,6 +184,7 @@
             "users.create_new": "انشاء جديد",
             "users.user_details.create": "انشاء مستخدم جديد",
             "users.user_details.edit": "تعديل بيانات المستخدم",
+            "users.employee_number": "الرقم الوظيفي",
             "roles.super_admin": "المشرف العام",
             "roles.restore_text": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
             "roles.restore_text_confirm": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
