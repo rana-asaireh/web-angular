@@ -254,7 +254,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 
 	addFeedbackQuestion({ index }: { index: number }): void {
 		const feedbackQuestionsArray = this.getFeedbackQuestionsFormArray(index);
-		const newOrder = feedbackQuestionsArray.length;
+		const newOrder = feedbackQuestionsArray?.length;
 		feedbackQuestionsArray.push(
 			this.fb.group({
 				order: newOrder,

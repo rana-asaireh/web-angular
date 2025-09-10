@@ -55,6 +55,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	}
 
 	private buildFeedbackControls(): void {
+		this.feedbacksArray.clear();
 		const questions = this.referenceCheckEasyApprovalDetails?.feedback_questions || [];
 		const existingFeedback = this.referenceCheckEasyApprovalDetails?.reference_feedback || [];
 
@@ -68,7 +69,6 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 				],
 			});
 		});
-		this.feedbacksArray.clear();
 		controls.forEach(control => this.feedbacksArray.push(control));
 
 		if (existingFeedback?.length > 0) {
