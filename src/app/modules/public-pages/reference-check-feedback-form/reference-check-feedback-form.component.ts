@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { REFERENCE_CHECK_STATUS, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
@@ -65,7 +65,11 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 				order: [orderQuestion],
 				feedback: [
 					matchedQuestions?.feedback || '',
-					[Validators.required, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
+					[
+						Validators.required,
+						Validators.minLength(10),
+						Validators.maxLength(MAX_INPUT_CHARACTERS_LONG_LIMIT),
+					],
 				],
 			});
 		});
