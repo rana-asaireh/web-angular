@@ -1094,4 +1094,11 @@ export const apiPaths = {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
 	},
+	hrAvatar: {
+		getAssessmentList: environment.apiPath + '/hr-avatar-integration/catalog',
+		submitAssessment: environment.apiPath + '/hr-avatar-integration/{id}/order',
+		getStatus:
+			environment.apiPath +
+			'/hr-avatar-integration/status?job_application_id={application_id}&stage_id={stage_id}',
+	},
 };

@@ -8,6 +8,7 @@
         "enable_internal_data_hub" :"Enable Internal Data Hub",
         "enable_banned_candidate_screen": "Enable Banned Candidates screen",
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
+        "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
@@ -341,6 +342,16 @@
             "restored_successfully" : "Currency exchange restored successfully",
             "created_successfully" : "Currency exchange created successfully"
         },
-        "show_referred_candidates_from_candidate_side": "Show Referred Candidates from Candidate Side"
+        "show_referred_candidates_from_candidate_side": "Show Referred Candidates from Candidate Side",
+        "hr_avatar_integration": {
+            "list_of_catalog": "List of Catalogs",
+            "assessment_packages": "Assessment Packages",
+            "submit": "Submit",
+            "assessment_link": "Assessment Link",
+            "assessment_submitted_successfully": "Assessment submitted successfully",
+            "score": "Score",
+            "complete_percent": "Complete Percent",
+            "download_report": "Download Report"
+        }
     }
 }

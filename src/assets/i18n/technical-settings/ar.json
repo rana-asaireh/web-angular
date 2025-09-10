@@ -14,6 +14,7 @@
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
+        "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
@@ -341,6 +342,16 @@
             "deleted_successfully" : "تم حذف سعر صرف العملة بنجاح",
             "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
+        },
+        "hr_avatar_integration": {
+            "list_of_catalog": "قائمة العناصر",
+            "assessment_packages": "حزم التقييم",
+            "submit": "إرسال",
+            "assessment_link": "رابط التقييم",
+            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح",
+            "score": "الدرجة",
+            "complete_percent":"نسبة الاكتمال",
+            "download_report": "تنزيل التقرير"
         }
     }
 }
