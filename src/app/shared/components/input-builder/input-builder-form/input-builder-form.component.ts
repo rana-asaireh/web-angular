@@ -155,6 +155,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		config: {
 			multiple: true,
 			isSearchable: true,
+			appendToRelativeWrapper: true,
 		},
 	});
 	inputLabel: InputBase<string> = new TextArea({

@@ -30,14 +30,12 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import {
 	BAYANATI_GRADE,
 	COMPOSITE,
-	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
 	FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
-	PDF_EXTENSIONS,
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
@@ -359,8 +357,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		validations: { exists: true },
 		config: {
 			hideTopLabel: true,
-			accept: '.pdf,.doc,.docx',
-			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			showPreviewContainer: true,
 		},
 	};
@@ -500,12 +496,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			multiple: true,
 		},
+		validations: {
+			exists: true,
+		},
 		options: Object.keys(FILE_TYPES).map(label => {
 			return {
 				_id: FILE_TYPES[label],
 				option: this.translateService.instant(`fields_list.${label}`),
 			};
 		}),
+		answer: Object.values(FILE_TYPES),
 	};
 
 	inChargeRequiredError = false;
@@ -917,6 +917,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			level1_incharge,
 			level2_incharge,
 		});
+		this.allowedUploadTypesChanged();
 	}
 
 	updateFieldsBasedOnMultiInchargeValue({ checked }: { checked: boolean }): void {
@@ -1017,6 +1018,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 		this.prepareAdditionalInputsFormArray();
 		this.loadDynamicDocuments();
+		this.assignDefaultTemplateAllowedFiles({
+			allowedUploadTypes: this.itemObject?.accepted_upload_types,
+		});
 	}
 
 	prepareAdditionalInputsFormArray(): void {
@@ -1527,6 +1531,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			ducumentUploadControl?.removeValidators(Validators.required);
 		}
 		ducumentUploadControl?.updateValueAndValidity();
+		this.allowedUploadTypesChanged();
 	}
 
 	getInchargeLevels(): InchargeLevels[] {
@@ -2281,5 +2286,24 @@ export class StageChecklistItemFormComponent implements OnInit {
 				return !!(formControl && !formControl.disabled);
 			})
 			.map(([role]) => role);
+	}
+
+	allowedUploadTypesChanged(): void {
+		const formValue = this.form?.value;
+		if (formValue?.[this.documentFileCheckbox.key]) {
+			this.assignDefaultTemplateAllowedFiles({
+				allowedUploadTypes: formValue?.[this.allowedUploadTypesInput.key],
+			});
+		}
+	}
+
+	assignDefaultTemplateAllowedFiles({ allowedUploadTypes }: { allowedUploadTypes?: string[] }): void {
+		this.documentFileUpload = {
+			...this.documentFileUpload,
+			validations: {
+				...this.documentFileUpload.config,
+				isIn: allowedUploadTypes || [],
+			},
+		};
 	}
 }

@@ -268,7 +268,6 @@ export const FILE_TYPES: { [key: string]: string } = {
 	DOCX: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 	DOC: 'application/msword',
 	IMAGE: 'image/*',
-	VIDEO: 'video/*',
 };
 
 export const REJECTION_REASON = 'rejection_reason';

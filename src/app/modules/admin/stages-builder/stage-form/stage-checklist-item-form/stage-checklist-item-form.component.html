@@ -301,6 +301,7 @@
 						*ngIf="form.value.document"
 						[inputData]="allowedUploadTypesInput"
 						[formGroup]="form"
+						(dropDownChanged)="allowedUploadTypesChanged()"
 					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-dynamic-input-painter
