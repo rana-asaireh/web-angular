@@ -148,6 +148,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
+	nominatedCandidateDisabling = false;
+	languagesKnownDisabling = false;
+	benefitsFormGroupDisabling = false;
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -3735,28 +3738,88 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	fieldKeyMap: Record<string, string | string[]> = {
+		joining_date: 'joiningDate',
+		yearsOfExperience: ['yearsOfExperienceFrom', 'yearsOfExperienceTo'],
+		monthly_salary_range: ['expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'],
+		number_of_vacancies: 'numberOfVacancies',
+		org_structure: 'orgStructure',
+		benefits_section: 'benefitsFormGroup',
+		languages_known: 'languagesKnown',
+		application_stages: 'stages',
+		internal_hiring: 'internalHiring',
+		salary_scale_units: 'salaryScaleLevels',
+	};
+
 	applyDisabledFieldsStatus(): void {
 		const jobPostFromIntegration = this.jobPost?.extra_details?.from_integration;
 		if (this.isCopy || !jobPostFromIntegration) {
 			return;
 		}
-		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
-			const control = this.form.get(fieldKey);
 
-			if (!control) {
+		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
+			// special handling for inviews
+			if (fieldKey === 'inviews' && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
+				Object.keys(this.form.controls)
+					.filter(controlName => controlName.startsWith('inviews'))
+					.forEach(controlName => {
+						const control = this.form.get(controlName);
+						if (control) {
+							control.disable({ emitEvent: false });
+						}
+					});
 				return;
 			}
 
-			const shouldDisable =
-				jobPostFromIntegration &&
-				this.jobPostTechnicalSettingsDisabledFields[fieldKey] &&
-				!isEmptyValue({ value: control.value });
-
-			if (shouldDisable) {
-				control.disable({ emitEvent: false });
-			} else {
-				control.enable({ emitEvent: false });
+			// special handling for selection criteria
+			if (fieldKey === 'selection_criteria' && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
+				Object.keys(this.form.controls)
+					.filter(controlName => controlName.startsWith('criteria'))
+					.forEach(controlName => {
+						const control = this.form.get(controlName);
+						if (control && !isEmptyValue({ value: control.value })) {
+							control.disable({ emitEvent: false });
+						}
+					});
+				return;
 			}
+
+			const mappedKeys = this.fieldKeyMap[fieldKey];
+
+			// if fieldKey not in map, fallback to original key
+			const controlKeys = Array.isArray(mappedKeys) ? mappedKeys : mappedKeys ? [mappedKeys] : [fieldKey];
+
+			controlKeys.forEach(key => {
+				const control = this.form.get(key);
+
+				if (!control) {
+					return;
+				}
+
+				const shouldDisable =
+					jobPostFromIntegration &&
+					this.jobPostTechnicalSettingsDisabledFields[fieldKey] &&
+					!isEmptyValue({ value: control.value });
+
+				if (key === 'nominated_candidates' && shouldDisable) {
+					this.nominatedCandidateDisabling = true;
+				}
+				if (key === 'languagesKnown' && shouldDisable) {
+					this.languagesKnownDisabling = true;
+				}
+				if (key === 'benefitsFormGroup' && shouldDisable) {
+					this.benefitsFormGroupDisabling = true;
+				}
+				if (key === 'internalHiring' && shouldDisable) {
+					this.isHiringProgramEnabled = false;
+				}
+
+				if (shouldDisable) {
+					control.disable({ emitEvent: false });
+				} else {
+					control.enable({ emitEvent: false });
+				}
+			});
 		});
 	}
 }

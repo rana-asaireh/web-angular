@@ -412,7 +412,7 @@
 			visibilityFormStatus?.languagesKnown
 		"
 		[languagesKnownData]="languagesKnownData"
-		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish) || languagesKnownDisabling"
 		[formGroup]="form"
 	>
 	</hyr-job-post-languages-known-form>
@@ -719,7 +719,11 @@
 						[ngClass]="[
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
-						(click)="benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })"
+						(click)="
+							!benefitsFormGroupDisabling
+								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
+								: null
+						"
 					>
 						<i
 							*ngIf="benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key]"
@@ -815,7 +819,7 @@
 		[formInitialValue]="formInitialValue"
 		[cvsUploaded]="nominatedCandidatesCVsUploaded"
 		[emailsUnique]="nominatedCandidatesEmailsUnique"
-		[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[disabled]="isDisabled || (isPublish && !canEditOnPublish) || nominatedCandidateDisabling"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		class="w-100"
 	></hyr-job-post-nomination-form>
