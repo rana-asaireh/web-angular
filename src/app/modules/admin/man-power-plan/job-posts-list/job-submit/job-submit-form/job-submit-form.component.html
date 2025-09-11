@@ -415,7 +415,7 @@
 		[isDisabled]="
 			isDisabled ||
 			(isPublish && !canEditOnPublish) ||
-			disabledSectionFromIntegrationAndTechnicalSettings.languagesKnownDisabling
+			disabledSectionFromIntegrationAndTechnicalSettings.languagesKnown
 		"
 		[formGroup]="form"
 	>
@@ -475,6 +475,7 @@
 				<div class="col-12 mt-3 pl-0 pr-3">
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
+						[disabled]="disabledSectionFromIntegrationAndTechnicalSettings.internalHiring"
 						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
 						[formGroup]="form"
 						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
@@ -724,7 +725,7 @@
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
 						(click)="
-							!disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroupDisabling
+							!disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroup
 								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
 								: null
 						"
@@ -826,7 +827,7 @@
 		[disabled]="
 			isDisabled ||
 			(isPublish && !canEditOnPublish) ||
-			disabledSectionFromIntegrationAndTechnicalSettings.nominatedCandidateDisabling
+			disabledSectionFromIntegrationAndTechnicalSettings.nominated_candidates
 		"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		class="w-100"

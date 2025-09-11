@@ -148,10 +148,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
-	disabledSectionFromIntegrationAndTechnicalSettings = {
-		nominatedCandidateDisabling: false,
-		languagesKnownDisabling: false,
-		benefitsFormGroupDisabling: false,
+	disabledSectionFromIntegrationAndTechnicalSettings: { [key: string]: boolean } = {
+		nominated_candidates: false,
+		languagesKnown: false,
+		benefitsFormGroup: false,
+		internalHiring: false,
 	};
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
@@ -3760,19 +3761,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
-			// special handling for inviews
-			// special handling for selection criteria
-			this.disableFormControlsByPrefix({ fieldKey, prefix: 'inviews' });
-			this.disableFormControlsByPrefix({ fieldKey, prefix: 'criteria' });
+			// handle dynamic prefixes in one place
+			this.disableFormControlsByPrefix({
+				fieldKey,
+				prefixes: ['inviews', 'criteria'],
+			});
 
-			const mappedKeys = this.integrationDisableSettingsFieldsKeyMap[fieldKey];
+			const settingsDisableMappedKeys = this.integrationDisableSettingsFieldsKeyMap[fieldKey];
 
 			// if fieldKey not in map, fallback to original key
-			const controlKeys = Array.isArray(mappedKeys) ? mappedKeys : mappedKeys ? [mappedKeys] : [fieldKey];
+			const controlKeys = Array.isArray(settingsDisableMappedKeys)
+				? settingsDisableMappedKeys
+				: settingsDisableMappedKeys
+				? [settingsDisableMappedKeys]
+				: [fieldKey];
 
 			controlKeys.forEach(key => {
 				const control = this.form.get(key);
-
 				if (!control) {
 					return;
 				}
@@ -3780,38 +3785,30 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const shouldDisable =
 					this.jobPostTechnicalSettingsDisabledFields[fieldKey] && !isEmptyValue({ value: control.value });
 
-				if (key === 'nominated_candidates' && shouldDisable) {
-					this.disabledSectionFromIntegrationAndTechnicalSettings.nominatedCandidateDisabling = true;
-				}
-				if (key === 'languagesKnown' && shouldDisable) {
-					this.disabledSectionFromIntegrationAndTechnicalSettings.languagesKnownDisabling = true;
-				}
-				if (key === 'benefitsFormGroup' && shouldDisable) {
-					this.disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroupDisabling = true;
-				}
-				if (key === 'internalHiring' && shouldDisable) {
-					this.isHiringProgramEnabled = false;
+				if (!shouldDisable) {
+					return;
 				}
 
-				if (shouldDisable) {
-					control.disable({ emitEvent: false });
-				} else {
-					control.enable({ emitEvent: false });
+				if (this.disabledSectionFromIntegrationAndTechnicalSettings.hasOwnProperty(fieldKey)) {
+					this.disabledSectionFromIntegrationAndTechnicalSettings[fieldKey] = true;
 				}
+
+				control.disable({ emitEvent: false });
 			});
 		});
 	}
 
-	disableFormControlsByPrefix({ fieldKey, prefix }: { fieldKey: string; prefix: string }): void {
-		// check if the disabled field is active for this fieldKey
-		if (this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
-			// loop through all controls in the form
-			Object.keys(this.form.controls)
-				// keep only those starting with the given prefix
-				.filter(controlName => controlName.startsWith(prefix))
-				.forEach(controlName => {
-					this.form.get(controlName)?.disable({ emitEvent: false });
-				});
+	disableFormControlsByPrefix({ fieldKey, prefixes }: { fieldKey: string; prefixes: string[] }): void {
+		// only process if the field is disabled
+		if (!this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
+			return;
 		}
+
+		Object.keys(this.form.controls).forEach(controlName => {
+			// check against all given prefixes
+			if (prefixes.some(prefix => controlName.startsWith(prefix))) {
+				this.form.get(controlName)?.disable({ emitEvent: false });
+			}
+		});
 	}
 }
