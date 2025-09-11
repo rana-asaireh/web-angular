@@ -340,7 +340,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			const selectedStage = this.formGroup.value.stage;
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 			const checklistWithUploadStage = this.getChecklistWithUploadStage({ selectedStage });
-			const categoriesWithChecklistWithUploadStage = this.getCategoriesWithChecklist({
+			const categoriesWithChecklist = this.getCategoriesWithChecklist({
 				checklistWithUploadStage,
 			});
 
@@ -369,13 +369,13 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 				});
 			} else if (
 				checklistWithUploadStage &&
-				categoriesWithChecklistWithUploadStage?.length &&
+				categoriesWithChecklist?.length &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
 			) {
 				this.openEditApprovalModal({
 					stage: {
 						...checklistWithUploadStage,
-						categories: categoriesWithChecklistWithUploadStage,
+						categories: categoriesWithChecklist,
 					},
 				});
 			} else {
