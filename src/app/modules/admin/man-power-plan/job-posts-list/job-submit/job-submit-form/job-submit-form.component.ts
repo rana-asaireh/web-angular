@@ -3761,11 +3761,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
-			// handle dynamic prefixes in one place
-			this.disableFormControlsByPrefix({
-				fieldKey,
-				prefixes: ['inviews', 'criteria'],
-			});
+			// special handling for inviews
+			// special handling for selection criteria
+			const specificSectionsFieldsKeys = { inviews: 'inviews', selection_criteria: 'criteria' };
+			if (specificSectionsFieldsKeys[fieldKey] && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
+				this.disableFormControlsByPrefix({ prefix: specificSectionsFieldsKeys[fieldKey] });
+			}
 
 			const settingsDisableMappedKeys = this.integrationDisableSettingsFieldsKeyMap[fieldKey];
 
@@ -3778,6 +3779,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 			controlKeys.forEach(key => {
 				const control = this.form.get(key);
+
 				if (!control) {
 					return;
 				}
@@ -3793,22 +3795,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.disabledSectionFromIntegrationAndTechnicalSettings[fieldKey] = true;
 				}
 
-				control.disable({ emitEvent: false });
+				if (shouldDisable) {
+					control.disable({ emitEvent: false });
+				}
 			});
 		});
 	}
 
-	disableFormControlsByPrefix({ fieldKey, prefixes }: { fieldKey: string; prefixes: string[] }): void {
-		// only process if the field is disabled
-		if (!this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
-			return;
-		}
-
-		Object.keys(this.form.controls).forEach(controlName => {
-			// check against all given prefixes
-			if (prefixes.some(prefix => controlName.startsWith(prefix))) {
+	disableFormControlsByPrefix({ prefix }: { prefix: string }): void {
+		// check if the disabled field is active for this fieldKey
+		// loop through all controls in the form
+		Object.keys(this.form.controls)
+			// keep only those starting with the given prefix
+			.filter(controlName => controlName.startsWith(prefix))
+			.forEach(controlName => {
 				this.form.get(controlName)?.disable({ emitEvent: false });
-			}
-		});
+			});
 	}
 }
