@@ -148,9 +148,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
-	nominatedCandidateDisabling = false;
-	languagesKnownDisabling = false;
-	benefitsFormGroupDisabling = false;
+	disabledSectionFromIntegrationAndTechnicalSettings = {
+		nominatedCandidateDisabling: false,
+		languagesKnownDisabling: false,
+		benefitsFormGroupDisabling: false,
+	};
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -3738,7 +3740,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	fieldKeyMap: Record<string, string | string[]> = {
+	integrationDisableSettingsFieldsKeyMap: Record<string, string | string[]> = {
 		joining_date: 'joiningDate',
 		yearsOfExperience: ['yearsOfExperienceFrom', 'yearsOfExperienceTo'],
 		monthly_salary_range: ['expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'],
@@ -3759,32 +3761,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
 			// special handling for inviews
-			if (fieldKey === 'inviews' && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
-				Object.keys(this.form.controls)
-					.filter(controlName => controlName.startsWith('inviews'))
-					.forEach(controlName => {
-						const control = this.form.get(controlName);
-						if (control) {
-							control.disable({ emitEvent: false });
-						}
-					});
-				return;
-			}
-
 			// special handling for selection criteria
-			if (fieldKey === 'selection_criteria' && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
-				Object.keys(this.form.controls)
-					.filter(controlName => controlName.startsWith('criteria'))
-					.forEach(controlName => {
-						const control = this.form.get(controlName);
-						if (control && !isEmptyValue({ value: control.value })) {
-							control.disable({ emitEvent: false });
-						}
-					});
-				return;
-			}
+			this.disableFormControlsByPrefix({ fieldKey, prefix: 'inviews' });
+			this.disableFormControlsByPrefix({ fieldKey, prefix: 'criteria' });
 
-			const mappedKeys = this.fieldKeyMap[fieldKey];
+			const mappedKeys = this.integrationDisableSettingsFieldsKeyMap[fieldKey];
 
 			// if fieldKey not in map, fallback to original key
 			const controlKeys = Array.isArray(mappedKeys) ? mappedKeys : mappedKeys ? [mappedKeys] : [fieldKey];
@@ -3797,18 +3778,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 
 				const shouldDisable =
-					jobPostFromIntegration &&
-					this.jobPostTechnicalSettingsDisabledFields[fieldKey] &&
-					!isEmptyValue({ value: control.value });
+					this.jobPostTechnicalSettingsDisabledFields[fieldKey] && !isEmptyValue({ value: control.value });
 
 				if (key === 'nominated_candidates' && shouldDisable) {
-					this.nominatedCandidateDisabling = true;
+					this.disabledSectionFromIntegrationAndTechnicalSettings.nominatedCandidateDisabling = true;
 				}
 				if (key === 'languagesKnown' && shouldDisable) {
-					this.languagesKnownDisabling = true;
+					this.disabledSectionFromIntegrationAndTechnicalSettings.languagesKnownDisabling = true;
 				}
 				if (key === 'benefitsFormGroup' && shouldDisable) {
-					this.benefitsFormGroupDisabling = true;
+					this.disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroupDisabling = true;
 				}
 				if (key === 'internalHiring' && shouldDisable) {
 					this.isHiringProgramEnabled = false;
@@ -3821,5 +3800,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 			});
 		});
+	}
+
+	disableFormControlsByPrefix({ fieldKey, prefix }: { fieldKey: string; prefix: string }): void {
+		// check if the disabled field is active for this fieldKey
+		if (this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
+			// loop through all controls in the form
+			Object.keys(this.form.controls)
+				// keep only those starting with the given prefix
+				.filter(controlName => controlName.startsWith(prefix))
+				.forEach(controlName => {
+					this.form.get(controlName)?.disable({ emitEvent: false });
+				});
+		}
 	}
 }

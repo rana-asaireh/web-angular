@@ -412,7 +412,11 @@
 			visibilityFormStatus?.languagesKnown
 		"
 		[languagesKnownData]="languagesKnownData"
-		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish) || languagesKnownDisabling"
+		[isDisabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.languagesKnownDisabling
+		"
 		[formGroup]="form"
 	>
 	</hyr-job-post-languages-known-form>
@@ -720,7 +724,7 @@
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
 						(click)="
-							!benefitsFormGroupDisabling
+							!disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroupDisabling
 								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
 								: null
 						"
@@ -819,7 +823,11 @@
 		[formInitialValue]="formInitialValue"
 		[cvsUploaded]="nominatedCandidatesCVsUploaded"
 		[emailsUnique]="nominatedCandidatesEmailsUnique"
-		[disabled]="isDisabled || (isPublish && !canEditOnPublish) || nominatedCandidateDisabling"
+		[disabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.nominatedCandidateDisabling
+		"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		class="w-100"
 	></hyr-job-post-nomination-form>
