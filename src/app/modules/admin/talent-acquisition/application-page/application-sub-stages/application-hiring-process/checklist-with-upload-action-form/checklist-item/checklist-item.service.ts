@@ -91,8 +91,8 @@ export class ChecklistItemService {
 		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
 		const isHiringManager = this.currentUserService?.hasFixedRole(FIXED_ROLES.hiring_manager.key);
 		const hasJobPostHiringManagers = !!jobPost?.basic_details?.hiring_managers?.length;
-		const isHiringManagerInJobPost = jobPost?.basic_details?.hiring_managers?.some(
-			({ _id }) => _id === currentUserId,
+		const isHiringManagerInJobPost = jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+			admins?.some(admin => admin?._id === currentUserId),
 		);
 		const isHiringManagerInOrgStructureAssignedToJobPost =
 			!hasJobPostHiringManagers &&
