@@ -28,6 +28,7 @@ export class WeightedActionFormComponent implements OnInit, OnChanges {
 	@Input() currentStageId = '';
 	@Input() applicationId = '';
 	@Input() editableMode = false;
+	@Input() hideSaveButton = false;
 	@Output() refreshApplicant = new EventEmitter();
 	actionFormSchemas: WeightedFormField[] = [];
 	formGroup: FormGroup = new FormGroup({});

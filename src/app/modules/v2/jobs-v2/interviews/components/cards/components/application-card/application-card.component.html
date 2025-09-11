@@ -247,12 +247,25 @@
 			(clicked)="openScheduleInterviewModal({applicantData})"
 		></hyr-button>
 
-		<div class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap">
-			{{ 'talent_acquisition.current_stage' | translate }}:{{ BREAKING_SPACE }}
-			<span class="text-primary">
-				{{
-                    currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span
+		<div class="d-flex justify-content-center align-items-baseline no-gutters fs-14 flex-grow-1 flex-sm-grow-0">
+			<div
+				class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap"
+				[ngClass]="{ 'mr-2': !!weightedFormTotalScore }"
 			>
+				{{ 'talent_acquisition.current_stage' | translate }}:{{ BREAKING_SPACE }}
+				<span class="text-primary">
+					{{
+                    currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span
+				>
+			</div>
+			<span
+				*ngIf="weightedFormTotalScore"
+				class="pl-2 border-left col-auto cursor-pointer"
+				(click)="openWeightedFormDetails()"
+			>
+				{{ 'settings.stages_builder.calculated_score' | translate }}:
+				<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
+			</span>
 		</div>
 	</div>
 </ng-template>

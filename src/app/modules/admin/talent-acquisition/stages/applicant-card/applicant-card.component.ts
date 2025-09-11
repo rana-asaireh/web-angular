@@ -19,6 +19,7 @@ import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { decodeHtmlEntities } from '@shared/utilities/string';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { WeightedActionFormService } from '../../application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -73,6 +74,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private tagsService: TagsService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
 	get currentStageDisplayName(): string {
@@ -201,5 +203,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 				() => {},
 			);
 		}
+	}
+
+	openWeightedFormDetails(): void {
+		this.weightedActionFormService.openWeightedActionFormDetails({
+			application: this.applicantData,
+		});
 	}
 }

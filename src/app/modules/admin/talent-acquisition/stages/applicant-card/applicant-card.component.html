@@ -34,7 +34,11 @@
 					>
 						{{ currentStageDisplayName }}
 					</span>
-					<span *ngIf="weightedFormTotalScore" class="font-weight-bold pl-2 border-left col-auto">
+					<span
+						*ngIf="weightedFormTotalScore"
+						class="font-weight-bold pl-2 border-left col-auto cursor-pointer"
+						(click)="openWeightedFormDetails()"
+					>
 						{{ 'settings.stages_builder.calculated_score' | translate }}:
 						<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
 					</span>
