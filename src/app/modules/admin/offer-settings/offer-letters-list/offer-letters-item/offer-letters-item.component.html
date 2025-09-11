@@ -30,7 +30,7 @@
 						type="btn-outline-dark"
 						icon="ri-eye-line"
 						class="mr-2"
-						(clicked)="onUpdate(true)"
+						(clicked)="openPreviewOfferModal()"
 						*ngIf="canUpdate && !offerLetterItem.deleted"
 					>
 					</hyr-button>
@@ -38,7 +38,7 @@
 						[canUpdate]="canUpdate && !offerLetterItem.deleted"
 						[canDelete]="canDelete && !offerLetterItem.deleted"
 						[canRestore]="canRestore && offerLetterItem.deleted"
-						(updateButtonClicked)="onUpdate()"
+						(updateButtonClicked)="navigateToUpdatePage()"
 						(deleteButtonClicked)="deleteRestoreClicked.emit()"
 						(restoreButtonClicked)="deleteRestoreClicked.emit()"
 					>

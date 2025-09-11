@@ -34,7 +34,6 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	@ViewChild(EditorFormComponent) itemTemplateRef!: EditorFormComponent;
 	@ViewChild(SmsEditorFormComponent) smsTemplateRef!: SmsEditorFormComponent;
 	mode = 'edit';
-	smsFormGroup: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;

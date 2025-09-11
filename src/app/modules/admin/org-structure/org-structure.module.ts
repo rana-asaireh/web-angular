@@ -13,6 +13,9 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { OrgUnitExtraApproversFormComponent } from './org-structure-units/org-struct-approvers/org-struct-approvers-submit-form/org-struct-approvers-submit-form.component';
 import { OrgUnitExtraApproversComponent } from './org-structure-units/org-struct-approvers/org-struct-approvers.component';
 import { OrgProfileInfoComponent } from './org-profile-info/org-profile-info.component';
+import { OrgStructureApproversComponent } from './org-structure-units/org-structure-approvers/org-structure-approvers.component';
+import { OrgUnitApproversFormComponent } from './org-structure-units/org-unit-submit/org-unit-approvers-form/org-unit-approvers-form.component';
+import { OrgStructureApproversModalComponent } from './org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
 
 @NgModule({
 	declarations: [
@@ -25,6 +28,9 @@ import { OrgProfileInfoComponent } from './org-profile-info/org-profile-info.com
 		OrgUnitSubmitFormComponent,
 		OrgUnitExtraApproversFormComponent,
 		OrgProfileInfoComponent,
+		OrgStructureApproversComponent,
+		OrgUnitApproversFormComponent,
+		OrgStructureApproversModalComponent,
 	],
 	providers: [FullNamePipe],
 	imports: [CommonModule, OrgStructureRoutingModule, SharedModule, ReactiveFormsModule],

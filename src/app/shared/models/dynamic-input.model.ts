@@ -11,6 +11,7 @@ import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
 import { Params } from '@angular/router';
 import { Observable } from 'rxjs';
+import { EditorConfig } from './editor.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -70,10 +71,12 @@ export interface DynamicInput {
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
 	prefix?: string;
+	hint?: FieldHint;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
+	editorConfig?: EditorConfig;
 	fileUploadBtnIcon?: string;
 	labelTemplate?: TemplateRef<any>;
 	is_secondary_email?: boolean;
@@ -273,4 +276,8 @@ export interface DateObjectFormat {
 
 export interface DynamicDocumentInputAnswer {
 	[key: string]: string;
+}
+export interface FieldHint {
+	name: string;
+	translations: Translation;
 }

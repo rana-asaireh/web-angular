@@ -19,7 +19,13 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
-import { DEFAULT_DATE_FORMAT, EMPTY_DASH_LABEL, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_DATE_FORMAT,
+	EMPTY_DASH_LABEL,
+	SHARED_ITEM_STATUS,
+	STATUS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -29,9 +35,10 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { getLastStageColumnsSchema } from '@v2/dashboard-v2/schemas/last-stage-columns-schema';
 import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
-import { Applicant } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { STAGE_ORDER } from '@shared/constants/stages';
+import { Applicant } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -65,11 +72,12 @@ export class DashboardV2Service {
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	numberOfDecimalDigits = 0;
-	openJobApplicationsModal(title: string): NgbModalRef {
+	openJobApplicationsModal({ title, order = -1 }: { title: string; order?: number }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
+		const isSuccessfulStage = order === STAGE_ORDER.SUCCESSFUL;
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
@@ -89,6 +97,18 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
+			...(isSuccessfulStage
+				? [
+						{
+							header: 'dashboard.sign_offer_date',
+							key: 'sign_offer_date',
+						},
+						{
+							header: 'dashboard.interview_date',
+							key: 'interview_date',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.years_of_experience',
 				key: 'years_of_experience',
@@ -125,6 +145,14 @@ export class DashboardV2Service {
 				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
+			...(isSuccessfulStage
+				? [
+						{
+							header: 'dashboard.job_code',
+							key: 'job_code',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
@@ -155,10 +183,11 @@ export class DashboardV2Service {
 			const applicantData = applicant?._source;
 			const jobseeker = applicantData?.jobseeker;
 			const jobPost = applicantData?.job_post;
+			const interview = applicantData?.interview;
 			const { current_stage } = applicantData || {};
 			const { stage } = current_stage || {};
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
-
+			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
@@ -172,7 +201,14 @@ export class DashboardV2Service {
 				creation_date: this.localizedDatePipe.transform(applicantData?.created_at, DEFAULT_DATE_FORMAT) ?? '',
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
-				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
+				joining_date: this.localizedDatePipe.transform(applicantData?.joining_date, DEFAULT_DATE_FORMAT) ?? '',
+				...(isSuccessfulStage && {
+					sign_offer_date: this.getLatestSignedOffer({ applicant: applicantData }) || '',
+					interview_date: interview?.details?.time
+						? this.localizedDatePipe.transform(interview?.details?.time, DEFAULT_DATE_FORMAT) ?? ''
+						: '',
+					job_code: jobPost.job_code || '',
+				}),
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
@@ -194,14 +230,13 @@ export class DashboardV2Service {
 			};
 		});
 	}
-
-	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
-		const filteredOffersThatHasJoiningDate = applicant.job_offers?.filter(
-			({ approved_by_jobseeker }) => approved_by_jobseeker.joining_date,
+	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
+		const signedOffers = applicant.job_offers?.filter(
+			({ approved_by_jobseeker }) => approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED,
 		);
-		const lastOfferJoiningDate = filteredOffersThatHasJoiningDate?.pop()?.approved_by_jobseeker?.joining_date;
+		const lastSignedOfferDate = signedOffers?.pop()?.approved_by_jobseeker?.action_at;
 
-		return this.localizedDatePipe.transform(lastOfferJoiningDate, DEFAULT_DATE_FORMAT);
+		return this.localizedDatePipe.transform(lastSignedOfferDate, DEFAULT_DATE_FORMAT);
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {

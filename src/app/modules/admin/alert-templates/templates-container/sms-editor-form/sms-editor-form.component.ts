@@ -30,6 +30,7 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
+			removeControllerOnDestroy: true,
 		},
 	});
 	smsContent: InputBase<string> = new TextArea({
@@ -38,6 +39,9 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 		placeholder: 'settings.sms_templates.sms_content',
 		validation: {
 			required: true,
+		},
+		config: {
+			removeControllerOnDestroy: true,
 		},
 	});
 	smsTemplateDataClone?: SmsTemplate;

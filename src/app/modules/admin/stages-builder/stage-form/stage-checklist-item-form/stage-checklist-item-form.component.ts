@@ -846,6 +846,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			dynamicInputLevelsCounter: additional_inputs?.length || 1,
 			inchargeLevelsCounter: inchargeLevels.length || 1,
 			cc_stakeholders_dropdown: this.stagesBuilderService.combineStakeholders(this.itemObject as CheckListItem),
+			bcc_stakeholders_dropdown: this.stagesBuilderService.combineBccStakeholders(
+				this.itemObject as CheckListItem,
+			),
 		});
 		// this for patch  officer approvers because there is ngif on the input
 		this.ref.detectChanges();

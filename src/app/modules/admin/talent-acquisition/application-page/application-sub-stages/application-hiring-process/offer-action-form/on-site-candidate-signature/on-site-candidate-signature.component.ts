@@ -62,7 +62,8 @@ export class OnSiteCandidateSignatureComponent {
 								classname: 'bg-success text-light',
 							},
 						);
-						this.modalService.dismissAll();
+						this.activeModal.close();
+						confirmRef.close();
 					});
 			})
 			.catch(() => {});

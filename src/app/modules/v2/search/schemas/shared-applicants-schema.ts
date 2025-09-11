@@ -3,7 +3,11 @@ import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/const
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
-export const sharedApplicantsSchema: FiltersSchema[] = [
+export const getSharedApplicantsSchema = ({
+	canShowExpectedMonthlySalaryFilter,
+}: {
+	canShowExpectedMonthlySalaryFilter: boolean;
+}): FiltersSchema[] => [
 	{
 		key: 'registration_form',
 		label: 'Registration Form',
@@ -152,14 +156,18 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
-			{
-				config: { min: 0, max: 50000, hideTopLabel: true },
-				key: 'expected_monthly_salary',
-				label: 'expected_monthly_salary',
-				options: [],
-				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
-				answer: [],
-			},
+			...(canShowExpectedMonthlySalaryFilter
+				? [
+						{
+							config: { min: 0, max: 50000, hideTopLabel: true },
+							key: 'expected_monthly_salary',
+							label: 'expected_monthly_salary',
+							options: [],
+							type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+							answer: [],
+						} as DynamicInput,
+				  ]
+				: []),
 			{
 				config: {
 					checkboxListClasses: 'flex-column filter-style-wrapper',

@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -12,6 +14,7 @@
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
+        "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
@@ -233,10 +236,12 @@
         "webex_scope": "مجال ويبيكس",
         "enabled": "مفعل",
         "linkedin_company_id": "رقم لينكد ان للشركة",
+        "linkedin_company_url": "رابط لينكد ان للشركة",
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
+        "hide_salary_expectations_in_shared_applicants": "إخفاء توقعات الراتب في صفحة المتقدمين المُشاركين",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
         "hide_comment_section_in_evaluation_form": "إخفاء قسم التعليق في نموذج التقييم",
@@ -337,6 +342,16 @@
             "deleted_successfully" : "تم حذف سعر صرف العملة بنجاح",
             "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
+        },
+        "hr_avatar_integration": {
+            "list_of_catalog": "قائمة العناصر",
+            "assessment_packages": "حزم التقييم",
+            "submit": "إرسال",
+            "assessment_link": "رابط التقييم",
+            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح",
+            "score": "الدرجة",
+            "complete_percent":"نسبة الاكتمال",
+            "download_report": "تنزيل التقرير"
         }
     }
 }
