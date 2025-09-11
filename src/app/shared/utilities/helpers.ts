@@ -32,10 +32,21 @@ export function handleBackspaceFocusNavigation({ elements, index }: { elements: 
 }
 
 export function isEmptyValue({ value }: { value: any }): boolean {
-	return (
-		value === null ||
-		value === undefined ||
-		(typeof value === 'string' && value.trim() === '') ||
-		(Array.isArray(value) && value.length === 0)
-	);
+	if (value === null || value === undefined) {
+		return true;
+	}
+
+	if (typeof value === 'string') {
+		return value.trim() === '';
+	}
+
+	if (Array.isArray(value)) {
+		return value.length === 0;
+	}
+
+	if (typeof value === 'object') {
+		return Object.values(value).every(val => isEmptyValue({ value: val }));
+	}
+
+	return false;
 }

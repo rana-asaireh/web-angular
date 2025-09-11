@@ -489,7 +489,11 @@
 			visibilityFormStatus?.languagesKnown
 		"
 		[languagesKnownData]="languagesKnownData"
-		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[isDisabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.languagesKnown
+		"
 		[formGroup]="form"
 	>
 	</hyr-job-post-languages-known-form>
@@ -548,6 +552,7 @@
 				<div class="col-12 mt-3 pl-0 pr-3">
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
+						[disabled]="disabledSectionFromIntegrationAndTechnicalSettings.internalHiring"
 						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
 						[formGroup]="form"
 						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
@@ -758,7 +763,11 @@
 						[ngClass]="[
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
-						(click)="benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })"
+						(click)="
+							!disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroup
+								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
+								: null
+						"
 					>
 						<i
 							*ngIf="benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key]"
@@ -854,7 +863,11 @@
 		[formInitialValue]="formInitialValue"
 		[cvsUploaded]="nominatedCandidatesCVsUploaded"
 		[emailsUnique]="nominatedCandidatesEmailsUnique"
-		[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[disabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.nominated_candidates
+		"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		class="w-100"
 	></hyr-job-post-nomination-form>
