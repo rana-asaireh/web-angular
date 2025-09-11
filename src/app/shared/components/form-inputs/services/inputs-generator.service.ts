@@ -134,19 +134,6 @@ export class InputsGeneratorService extends InputBase<string> {
 		return fieldValue;
 	}
 
-	richTextRequiredValidator(): ValidatorFn {
-		return (control: AbstractControl): ValidationErrors | null => {
-			const rawHtml = control.value || '';
-			const plainText = cleanHtmlTags({ htmlContent: rawHtml });
-			return plainText ? null : { required: true };
-		};
-	}
-
-	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
-		// Only add the validator if input.validation.exists is true
-		return input?.validation?.exists ? [this.richTextRequiredValidator()] : [];
-	}
-
 	generateFileExtensions({ acceptTypes }: { acceptTypes?: string[] }): string[] {
 		const extensions: string[] = [];
 		if (acceptTypes?.length) {
@@ -163,5 +150,18 @@ export class InputsGeneratorService extends InputBase<string> {
 			});
 		}
 		return extensions;
+	}
+
+	richTextRequiredValidator(): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			const rawHtml = control.value || '';
+			const plainText = cleanHtmlTags({ htmlContent: rawHtml });
+			return plainText ? null : { required: true };
+		};
+	}
+
+	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
+		// Only add the validator if input.validation.exists is true
+		return input?.validation?.exists ? [this.richTextRequiredValidator()] : [];
 	}
 }

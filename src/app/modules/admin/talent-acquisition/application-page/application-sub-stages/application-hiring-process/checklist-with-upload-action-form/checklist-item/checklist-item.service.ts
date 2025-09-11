@@ -33,9 +33,9 @@ export class ChecklistItemService {
 		private translateService: TranslateService,
 		private http: HttpClient,
 		private modalService: NgbModal,
-		private jobPostListService: JobPostListService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private toastService: ToastService,
+		private jobPostListService: JobPostListService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
 	}
