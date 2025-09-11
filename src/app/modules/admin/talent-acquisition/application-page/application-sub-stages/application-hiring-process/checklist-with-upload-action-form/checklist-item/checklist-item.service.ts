@@ -20,6 +20,7 @@ import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,6 +34,7 @@ export class ChecklistItemService {
 		private http: HttpClient,
 		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
+		private inputsGeneratorService: InputsGeneratorService,
 		private toastService: ToastService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
@@ -45,7 +47,10 @@ export class ChecklistItemService {
 				label: 'upload',
 				validation: { required: false },
 				config: {
-					accept: '*',
+					accept: item.accepted_upload_types?.join(',') || '*',
+					extensions: this.inputsGeneratorService.generateFileExtensions({
+						acceptTypes: item.accepted_upload_types,
+					}),
 					hideTopLabel: true,
 					fileUploadType: 'as-button',
 					showPreviewContainer: false,

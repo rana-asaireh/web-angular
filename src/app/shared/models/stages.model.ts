@@ -161,6 +161,7 @@ export interface CheckListItem {
 	assign_incharge_during_hiring_process?: boolean;
 	defined_incharge?: DefinedIncharges;
 	additional_inputs?: DynamicInput[];
+	accepted_upload_types?: string[];
 }
 
 export interface DefinedIncharges {

@@ -65,6 +65,7 @@ export interface DynamicInput {
 	minimum_number_of_references?: number;
 	is_joining_date_time?: boolean;
 	add_signature?: boolean;
+	accepted_upload_types?: string[];
 }
 
 export interface DynamicInputConfigs {
