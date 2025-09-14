@@ -180,9 +180,9 @@ import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/app
 import { PhoneNumberComponent } from './components/hyr-ui/components/phone-number/phone-number.component';
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 import { TableComponent } from './components/table/table.component';
+import { ApproversNamesComponent } from './components/approvers-names/approvers-names.component';
 import { RegistrationFormNameComponent } from './components/registration-form-name/registration-form-name.component';
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
-import { ApproversNamesComponent } from './components/approvers-names/approvers-names.component';
 
 const components = [
 	RegistrationFormNameComponent,

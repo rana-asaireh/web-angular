@@ -53,6 +53,7 @@ import { TechnicalSettingsService } from '../../../../../technical-settings/serv
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 import { UpdateRequisitionApproversModalComponent } from '@v2/requisition-settings-v2/components/update-requisition-approvers-modal/update-requisition-approvers-modal.component';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -129,6 +130,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		private inviewsService: InviewsService,
 		public mainNavService: MainNavMenuService,
 		private technicalSettingsService: TechnicalSettingsService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -846,23 +848,30 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		jobExtraFieldsFromJobPost: ExtraField[],
 	): void {
 		if (!jobExtraFieldsSource?.length) {
-			// TBDiscuss: if the extra fields are deleted, it remove the old one.
 			this.jobExtraFields = [];
 			return;
 		}
-		// keeps the old extra fields if the extra fields are deleted
-		this.jobExtraFields = jobExtraFieldsFromJobPost;
-		jobExtraFieldsSource.forEach((field: ExtraField) => {
-			// find index from JobPostExtraFields, if field from JobExtraFields is exists
-			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (
-				index === -1 &&
-				!this.router.url.includes('requestJob') &&
-				!this.router.url.includes('publish') &&
-				!this.router.url.includes('edit-vacancy')
-			) {
-				this.jobExtraFields.push(field);
+		const jobPostFieldsMap = new Map((jobExtraFieldsFromJobPost || []).map(field => [field.key, field]));
+		this.jobExtraFields = (jobExtraFieldsSource ?? []).map(sourceField => {
+			const jobPostField = jobPostFieldsMap?.get(sourceField.key);
+			const { answer: jobPostAnswer, comment: jobPostComment, type: jobPostType } = jobPostField ?? {};
+			if (jobPostType !== sourceField.type) {
+				return sourceField;
 			}
+			const hasJobPostComment =
+				jobPostAnswer &&
+				jobPostComment &&
+				sourceField.options?.some(({ option }) =>
+					Array.isArray(jobPostAnswer) ? jobPostAnswer.includes(option) : option === jobPostAnswer,
+				);
+
+			return {
+				...sourceField,
+				...(jobPostAnswer && {
+					answer: jobPostAnswer,
+				}),
+				...(hasJobPostComment && { comment: jobPostComment }),
+			};
 		});
 	}
 
@@ -913,20 +922,33 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	changeLanguage(language: string): void {
-		if (language !== this.defaultLanguage) {
-			this.form.get('title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
-		} else {
-			this.form
-				.get('title')
-				?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
-		}
-		this.form.get('title')?.updateValueAndValidity();
+		this.updateFormValidators({ language });
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();
 		this.formInitialValue.title = this.translations[this.selectedLanguage]?.title;
 		this.formInitialValue.job_description = this.translations[this.selectedLanguage]?.job_description;
 		this.formInitialValue.job_requirements = this.translations[this.selectedLanguage]?.job_requirements;
+	}
+
+	updateFormValidators({ language }: { language: string }): void {
+		const {
+			title: titleFormControl,
+			jobRequirements: jobRequirementsFormControl,
+			jobDescription: jobDescriptionFormControl,
+		} = this.form.controls;
+		if (language !== this.defaultLanguage) {
+			titleFormControl?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
+			jobRequirementsFormControl?.setValidators([]);
+			jobDescriptionFormControl?.setValidators([]);
+		} else {
+			titleFormControl?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
+			jobRequirementsFormControl?.setValidators([this.inputsGeneratorService.richTextRequiredValidator()]);
+			jobDescriptionFormControl?.setValidators([this.inputsGeneratorService.richTextRequiredValidator()]);
+		}
+		titleFormControl?.updateValueAndValidity();
+		jobRequirementsFormControl?.updateValueAndValidity();
+		jobDescriptionFormControl?.updateValueAndValidity();
 	}
 
 	templateChanged(template: JobTemplate): void {

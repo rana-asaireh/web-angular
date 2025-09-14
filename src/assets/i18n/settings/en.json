@@ -184,6 +184,7 @@
         "users.create_new": "Create New",
         "users.user_details.create": "Create New User",
         "users.user_details.edit": "Update User Details",
+        "users.employee_number": "Employee Number",
         "roles.super_admin": "super admin",
         "roles.restore_text": "are you sure you want to restore {{role}} ?",
         "roles.restore_text_confirm": "Are you sure you want to restore {{role}} ?",
@@ -672,6 +673,7 @@
         "stageBuilder_create": "Stage Builder - Create",
         "stageBuilder_forJobPost": "Stage Builder - List for Job Post",
         "stageBuilder_manage_cc_stakeholder": "Stage Builder - Manage CC Stakeholders",
+        "stageBuilder_manage_bcc_stakeholder": "Stage Builder - Manage BCC Stakeholders",
         "jobBenefits_create": "Job Benefits/Deductions - Create",
         "jobBenefits_list": "Job Benefits/Deductions - List",
         "jobPost_delete": "Job Post - Delete",
@@ -1647,6 +1649,7 @@
         "variable_name_v1": "Variable name",
         "cc_stakeholders": "CC Stakeholders",
         "cc_email": "CC Email",
+        "bcc_stakeholders": "BCC Stakeholders",
         "cc_stakeholders_on_reject_v1": "CC Stakeholders on Reject",
         "cc_stakeholders_hint": "Allow selecting predefined roles (Hiring Managers, Recruiters, Officers) or adding custom emails to receive stage notifications.",
         "press_enter_to_add_email" :"Press Enter to Add Email",
@@ -1736,6 +1739,8 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "hint_ar":"Field Hint in Arabic",
+        "hint_en":"Field Hint in English",
         "internal_data_hub":"Internal Data Hub",
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",

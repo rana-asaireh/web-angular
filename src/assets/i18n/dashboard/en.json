@@ -1,5 +1,8 @@
 {
 "dashboard": {
+    "sign_offer_date":"Sign Offer Date",
+    "interview_date" :"Interview Date",
+    "job_code" : "Job Code",
     "candidate_joining_date":"Candidate Joining Date",
     "job_id": "Job Id",
     "candidate":"Candidate",

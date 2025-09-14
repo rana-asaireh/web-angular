@@ -134,6 +134,7 @@ export interface WebsiteSettings {
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
 	internal_candidates_as_admin_users: boolean;
+	attach_inviews_report_to_regret_email: boolean;
 	custom_email_enabled: boolean;
 	hide_jobs_filter_from_candidate_side: boolean;
 	hide_jobs_from_candidate_side: boolean;
@@ -196,6 +197,7 @@ export interface WebsiteSettings {
 	enable_cv_confirmation_on_apply: boolean;
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
+	hide_salary_expectations_in_shared_applicants: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

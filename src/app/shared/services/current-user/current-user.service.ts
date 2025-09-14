@@ -230,19 +230,43 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-
-			this.setUserDataCookie({ userData, noOfDays: 30 });
+			this.setUserDataCookie({ userData, noOfDays: 30, rememberMe: true });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
-			this.setUserDataCookie({ userData });
+			this.setUserDataCookie({ userData, rememberMe: false });
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
-	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
-		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+	setUserDataCookie = ({
+		userData,
+		noOfDays,
+		rememberMe,
+	}: {
+		userData: UserData;
+		noOfDays?: number;
+		rememberMe?: boolean;
+	}) => {
+		const {
+			user: { _id: id, email, first_name, last_name, full_name, profile_picture, type },
+			token,
+			refresh_token,
+		} = userData;
+
+		const cookieValue = {
+			_id: id,
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
+			accessToken: token,
+			refreshToken: refresh_token,
+			rememberMe,
+		};
+
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
 

@@ -240,6 +240,7 @@ export interface Applicant {
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
 	approver?: JobSeeker;
+	joining_date?: Date;
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;
@@ -256,7 +257,6 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
-	joining_date: Date;
 }
 
 export interface UploadedBy {
