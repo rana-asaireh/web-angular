@@ -1877,7 +1877,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (rejectEmailsList.length) {
 			customEmail.push({
 				action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-				send_to: USER_ACTION.CREATOR,
+				send_to: USER_ACTION.INCHARGE,
 				email_list: rejectEmailsList,
 			});
 		}
