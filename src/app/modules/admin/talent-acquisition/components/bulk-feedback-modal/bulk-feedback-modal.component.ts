@@ -328,9 +328,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	private getCategoriesWithChecklist({
 		checklistWithUploadStage,
 	}: {
-		checklistWithUploadStage: Stage | undefined;
+		checklistWithUploadStage: Stage;
 	}): ActionCategory[] {
-		return checklistWithUploadStage?.categories?.filter(category => category.check_list?.length) || [];
+		return checklistWithUploadStage.categories?.filter(category => category.check_list?.length) || [];
 	}
 
 	onSubmit(): void {
@@ -340,9 +340,12 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			const selectedStage = this.formGroup.value.stage;
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 			const checklistWithUploadStage = this.getChecklistWithUploadStage({ selectedStage });
-			const categoriesWithChecklist = this.getCategoriesWithChecklist({
-				checklistWithUploadStage,
-			});
+			let categoriesWithChecklist: ActionCategory[] = [];
+			if (checklistWithUploadStage) {
+				categoriesWithChecklist = this.getCategoriesWithChecklist({
+					checklistWithUploadStage,
+				});
+			}
 
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === selectedStage) {
