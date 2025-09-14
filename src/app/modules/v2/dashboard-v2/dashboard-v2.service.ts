@@ -41,6 +41,7 @@ import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberT
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
+import { TIMEZONE_UTC } from '@shared/constants/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -326,7 +327,7 @@ export class DashboardV2Service {
 	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
 		const joiningDate = applicant?.joining_date;
 		if (joiningDate) {
-			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT);
+			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT, TIMEZONE_UTC);
 		}
 		return '';
 	}
