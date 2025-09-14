@@ -19,6 +19,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -604,12 +605,15 @@ export class ChecklistItemService {
 
 	getChecklistItemVariables({
 		jobApplicationId,
+		params,
 	}: {
 		jobApplicationId: string;
+		params?: Params;
 	}): Observable<{ name: string; value: string }[]> {
 		return this.http
 			.get<{ name: string; value: string }[]>(
 				apiPaths.admin.talentAcquisition.checklistVariables.replace('{application_id}', jobApplicationId),
+				{ params },
 			)
 			.pipe(
 				map(data => {
