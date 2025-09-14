@@ -19,12 +19,15 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ChecklistItemService {
 	userId = '';
+	isFilterByOrganizationStructureEnabled = false;
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private usersService: UsersService,
@@ -32,8 +35,10 @@ export class ChecklistItemService {
 		private http: HttpClient,
 		private modalService: NgbModal,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
+		this.isFilterByOrganizationStructureEnabled = this.websiteSettingsService?.getWebsiteSettings()?.filter_by_org;
 	}
 
 	getItemInput(item: CheckListItem): InputBase {
@@ -66,6 +71,9 @@ export class ChecklistItemService {
 	checkIfUserInOrganizationStructureAssignedToJobPost({
 		jobPost,
 	}: { jobPost?: JobPostGETModel | null } = {}): boolean {
+		if (!this.isFilterByOrganizationStructureEnabled) {
+			return true;
+		}
 		const userOrgStructures = this.currentUserService?.getUserData()?.user?.admin_org_structures as any;
 		const jobOrgstructure = jobPost?.basic_details?.org_structure?._id || '';
 		const isUserInOrganizationStructureAssignedToJobPost = userOrgStructures?.includes(jobOrgstructure);
@@ -73,8 +81,11 @@ export class ChecklistItemService {
 	}
 
 	canRecruiterViewChecklistItem({ jobPost }: { jobPost?: JobPostGETModel | null } = {}): boolean {
-		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
 		const isRecruiter = this.currentUserService?.hasFixedRole(FIXED_ROLES.recruiter.key);
+		if (!jobPost) {
+			return isRecruiter;
+		}
+		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
 		const hasJobPostRecruiters = !!jobPost?.basic_details?.recruiters?.length;
 		const isCurrentUserRecruiterInJobPost = jobPost?.basic_details?.recruiters?.some(
 			({ _id }) => _id === currentUserId,
@@ -88,8 +99,11 @@ export class ChecklistItemService {
 	}
 
 	canHiringManagerViewChecklistItem({ jobPost }: { jobPost?: JobPostGETModel | null } = {}): boolean {
-		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
 		const isHiringManager = this.currentUserService?.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+		if (!jobPost) {
+			return isHiringManager;
+		}
+		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
 		const hasJobPostHiringManagers = !!jobPost?.basic_details?.hiring_managers?.length;
 		const isHiringManagerInJobPost = jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
 			admins?.some(admin => admin?._id === currentUserId),
