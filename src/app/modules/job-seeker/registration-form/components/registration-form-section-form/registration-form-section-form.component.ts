@@ -34,6 +34,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() registrationFormStep: RegistrationFormStep | undefined;
 	@Input() sectionIndex!: number;
 	@Input() activeFieldIndex = -1; // will be used in case just we need to show one field in the section like profile case
+	@Input() activeStepNumber = 1; // will be used in case just we need to show one field in the section like profile case
 	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
@@ -206,7 +207,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		// delay apply dependencies till the form controls stabilized
 		setTimeout(() => {
 			// formSections in reg just for the step in profile contains all sections
-			this.applyDependencies(this.formSections, true);
+			const completeStep = (this.profileData as Profile)?.complete_step ?? 0;
+			const isInPreviousStep = this.activeStepNumber <= completeStep;
+			this.applyDependencies(this.formSections, !isInPreviousStep);
 		});
 	}
 
