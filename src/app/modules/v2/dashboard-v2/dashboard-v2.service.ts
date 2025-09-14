@@ -247,7 +247,7 @@ export class DashboardV2Service {
 				creation_date: this.localizedDatePipe.transform(applicantData?.created_at, DEFAULT_DATE_FORMAT) ?? '',
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
-				joining_date: this.localizedDatePipe.transform(applicantData?.joining_date, DEFAULT_DATE_FORMAT) ?? '',
+				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				...(isSuccessfulStage && {
 					sign_offer_date: this.getLatestSignedOffer({ applicant: applicantData }) || '',
 					interview_date: interview?.details?.time
