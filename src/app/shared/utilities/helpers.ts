@@ -32,7 +32,7 @@ export function handleBackspaceFocusNavigation({ elements, index }: { elements: 
 }
 
 export function isEmptyValue({ value }: { value: any }): boolean {
-	if (value === null || value === undefined) {
+	if (value === null || value === undefined || Number.isNaN(value)) {
 		return true;
 	}
 
