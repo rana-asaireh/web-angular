@@ -156,7 +156,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	disabledSectionFromIntegrationAndTechnicalSettings: { [key: string]: boolean } = {
 		nominated_candidates: false,
 		languagesKnown: false,
-		benefitsFormGroup: false,
+		benefits_section: false,
 		internalHiring: false,
 	};
 	editorConfig: EditorConfig = {
@@ -3792,11 +3792,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		monthly_salary_range: ['expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'],
 		number_of_vacancies: 'numberOfVacancies',
 		org_structure: 'orgStructure',
-		benefits_section: 'benefitsFormGroup',
 		languages_known: 'languagesKnown',
 		application_stages: 'stages',
 		internal_hiring: 'internalHiring',
 		salary_scale_units: 'salaryScaleLevels',
+		criteriaAgeGroup: 'age_group',
+		benefits_section: 'benefitsFormGroup',
 	};
 
 	applyDisabledFieldsStatus(): void {
@@ -3841,6 +3842,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 
 				if (shouldDisable) {
+					if (key === 'joiningDate') {
+						this.form.get('immediately')?.disable({ emitEvent: false });
+					}
+					if (key === 'stages') {
+						this.form.get('stage_template')?.disable({ emitEvent: false });
+					}
 					control.disable({ emitEvent: false });
 				}
 			});

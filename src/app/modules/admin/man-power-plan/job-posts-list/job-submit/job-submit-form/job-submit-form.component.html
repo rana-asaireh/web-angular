@@ -764,7 +764,7 @@
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
 						(click)="
-							!disabledSectionFromIntegrationAndTechnicalSettings.benefitsFormGroup
+							!disabledSectionFromIntegrationAndTechnicalSettings.benefits_section
 								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
 								: null
 						"

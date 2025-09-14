@@ -5,7 +5,7 @@
 				[icon]="action.icon"
 				[ngbTooltip]="action.label | translate"
 				[type]="action.buttonType ? action.buttonType : 'btn-outline-dark-primary'"
-				[disabled]="disabled"
+				[disabled]="disabled && action.key !== 'view_cv'"
 				[ngClass]="'d-none d-' + showOn + '-block'"
 				(clicked)="performAction(action)"
 			>
