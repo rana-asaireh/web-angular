@@ -490,7 +490,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		} else {
 			this.itemsList.resetFilteredItems();
 		}
-		// Restore items if filtered list is empty
+		// Restore items on dropdown closed
 		if (this.cachedInitialOptions?.length) {
 			this._setItems(this.cachedInitialOptions);
 		}
