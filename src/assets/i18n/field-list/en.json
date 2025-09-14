@@ -3,6 +3,8 @@
         "from_internal_data_hub" : "From Internal Data Hub",
         "internal_data_hub" : "Internal Data Hub",
         "stage_name":"Stage Name",
+        "pending_shared_applicants":"Pending Shared Applicants",
+        "completed_shared_applicants":"Completed Shared Applicants",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
         "start_date_certificate": "Start Date",

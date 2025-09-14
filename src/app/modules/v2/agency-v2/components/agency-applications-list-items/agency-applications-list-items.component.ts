@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -11,6 +11,10 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { combineLatest } from 'rxjs';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
+import { Stage } from '@shared/models/stages.model';
+import { ChecklistWithUploadActionHistoryModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-action-history-modal.component';
+import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-agency-applications-list-items',
@@ -28,6 +32,8 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	noResultFound = false;
 	searchInputValue = '';
+	agencyApplicationsStatus = '';
+	isCompletedSharedApplicant = false;
 
 	constructor(
 		public agencyService: AgencyService,
@@ -37,9 +43,11 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 		public paginationService: PaginationService,
 		public activatedRoute: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
+		public modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
+		this.getStatusFromRouteData();
 		this.jobInfo = this.agencyService.getParams(this.activatedRoute?.snapshot?.params);
 		this.agencyId = this.activatedRoute.parent?.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
@@ -48,6 +56,31 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 			this.loadApplicationList(this.paginationService.pagination.page);
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+	private getStatusFromRouteData(): void {
+		this.activatedRoute.data.subscribe(({ checkListStatus }) => {
+			if (checkListStatus) {
+				this.agencyApplicationsStatus = checkListStatus;
+				this.isCompletedSharedApplicant = checkListStatus === SHARED_APPLICANTS_STATUS.COMPLETED;
+			}
+		});
+	}
+	getCurrentStage({ applicant }: { applicant: Applicant }): Stage | undefined {
+		return applicant?.job_post?.stages_clone?.find(({ _id }: Stage) => _id === applicant?.current_stage.stage?._id);
+	}
+	openOnboardingModal({ applicant, currentStage }: { applicant: Applicant; currentStage?: Stage }): void {
+		const modal = this.modalService.open(ChecklistWithUploadActionHistoryModalComponent, {
+			size: 'xl',
+		});
+		modal.componentInstance.editableMode = !this.isCompletedSharedApplicant;
+		modal.componentInstance.currentStage = currentStage;
+		modal.componentInstance.application = applicant;
+		modal.componentInstance.withFilteration = true;
+		modal.componentInstance.jobPost = applicant.job_post;
+		modal.result.then(
+			() => {},
+			() => {},
+		);
 	}
 
 	loadApplicationList(page = 1): void {
@@ -64,6 +97,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 		if (this.agencyId) {
 			this.params = {
 				...this.activatedRoute.snapshot.queryParams,
+				...(this.agencyApplicationsStatus && { check_list_status: this.agencyApplicationsStatus }),
 				agency: this.agencyId,
 			};
 		}

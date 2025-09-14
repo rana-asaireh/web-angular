@@ -219,6 +219,18 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.isSuperAdmin() ||
 							this.currentUserService.isSiteEmployer(),
+						children: [
+							{
+								title: 'fields_list.pending_shared_applicants',
+								link: '/admin/man-power-plan/shared-applicants/pending',
+								hasPermission: true,
+							},
+							{
+								title: 'fields_list.completed_shared_applicants',
+								link: '/admin/man-power-plan/shared-applicants/completed',
+								hasPermission: true,
+							},
+						],
 					},
 				],
 				userType: USER_TYPES.ADMIN,

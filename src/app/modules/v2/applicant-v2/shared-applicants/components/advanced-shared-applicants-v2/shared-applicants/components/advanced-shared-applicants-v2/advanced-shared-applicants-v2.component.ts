@@ -22,6 +22,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Stage } from '@shared/models/stages.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -33,7 +34,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	defaultCurrency = '';
 	currentLanguage = LANGUAGE.EN;
 	formGroup: FormGroup = new FormGroup({});
-	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
+	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean; check_list_status?: string } = {};
 	urlParams: any = {};
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
@@ -69,7 +70,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		answer: ['shared_date:-1'],
 	};
 	numberOfSkillsToShow = 5;
-
+	isCompletedSharedApplicant = false;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -84,6 +85,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.getStatusFromRouteData();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.sharedApplicantsSchema = getSharedApplicantsSchema({
@@ -96,6 +98,14 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
 			this.getApplicantsList();
+		});
+	}
+	private getStatusFromRouteData(): void {
+		this.activatedRoute.data.subscribe(({ checkListStatus }) => {
+			if (checkListStatus) {
+				this.searchQuery.check_list_status = checkListStatus;
+				this.isCompletedSharedApplicant = checkListStatus === SHARED_APPLICANTS_STATUS.COMPLETED;
+			}
 		});
 	}
 
@@ -112,6 +122,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
+			check_list_status: this.searchQuery.check_list_status,
 			...params,
 		};
 

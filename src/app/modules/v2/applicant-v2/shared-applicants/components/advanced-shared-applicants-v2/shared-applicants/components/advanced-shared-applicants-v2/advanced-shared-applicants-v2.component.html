@@ -24,6 +24,7 @@
 	</div>
 	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
 		<hyr-application-card
+			[isCompletedSharedApplicant]="isCompletedSharedApplicant"
 			[applicantData]="applicantData"
 			[numberOfSkillsToShow]="5"
 			(actionPerformed)="getApplicantsList()"

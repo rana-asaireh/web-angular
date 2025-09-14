@@ -18,9 +18,14 @@ export class AgencyWrapperComponent {
 			label: 'shared_jobs',
 		},
 		{
-			route: 'shared-applications/applications',
-			name: 'sharedApplications',
-			label: 'shared_applications',
+			route: 'shared-applications/applications/pending',
+			name: 'pending',
+			label: 'pending_shared_applicants',
+		},
+		{
+			route: 'shared-applications/applications/completed',
+			name: 'completed',
+			label: 'completed_shared_applicants',
 		},
 		{
 			route: 'employees',
@@ -39,9 +44,15 @@ export class AgencyWrapperComponent {
 			const tree: UrlTree = this.router.parseUrl(this.router.url);
 			const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
 			const segments: UrlSegment[] = segmentsGroup.segments;
-			this.activeId = this.router.url.includes('shared-applications')
-				? segments[segments.length - 2].path + '/' + segments[segments.length - 1].path
-				: segments[segments.length - 1].path;
+			const lastIndex = segments.length - 1;
+			const lastSegment = segments[lastIndex]?.path || '';
+			if (this.router.url.includes('shared-applications')) {
+				const secondLastSegment = segments[lastIndex - 1]?.path || '';
+				const thirdLastSegment = segments[lastIndex - 2]?.path || '';
+				this.activeId = `${thirdLastSegment}/${secondLastSegment}/${lastSegment}`;
+			} else {
+				this.activeId = lastSegment;
+			}
 		});
 	}
 }
