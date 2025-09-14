@@ -4,8 +4,10 @@
 			{{ 'man_power_plan.no_job_selected' | translate }}
 		</div>
 
-		<form *ngIf="isTherePendingJobs" [formGroup]="form">
-			<hyr-form-input [input]="reason" [form]="form"></hyr-form-input>
-		</form>
+		<hyr-dynamic-input-painter
+			*ngIf="isTherePendingJobs"
+			[inputData]="reason"
+			[formGroup]="form"
+		></hyr-dynamic-input-painter>
 	</ng-template>
 </hyr-modal-wrapper>
