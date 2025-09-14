@@ -22,7 +22,7 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 	@Input() withFilteration = false;
 	loaded = false;
 	checklistValues!: { [key: string]: ChecklistResponse[] };
-	stagesBeforeCurrentWithChecklist?: Stage[];
+	stagesBeforeCurrentStageWithChecklist?: Stage[];
 	categories: ActionCategory[] = [];
 	currentLanguage = '';
 	modalSchema: ModalWrapper = {
@@ -41,9 +41,8 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 		this.loadChecklistValues();
 	}
 	loadChecklistValues(): void {
-		this.checklistActionService.getAllChecklistValuesCompleted(this.application._id).subscribe(
+		this.checklistActionService.getAllChecklistValuesCompleted({ applicationId: this.application._id }).subscribe(
 			(response: ChecklistResponse[]) => {
-				// Group by category Id to be able to direct access
 				this.checklistValues = response.reduce((results, item) => {
 					(results[item.category._id] = results[item.category._id] || []).push(item);
 					return results;
@@ -51,15 +50,19 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 			},
 			() => {},
 			() => {
-				const indexCurrentStage = this.application.job_post.stages_clone.findIndex(
-					stage => stage._id === this.currentStage._id,
-				);
-				this.stagesBeforeCurrentWithChecklist = this.application.job_post.stages_clone.filter(
-					(stage, index) =>
-						index < indexCurrentStage && stage.actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
-				);
+				this.setStagesBeforeCurrentStageWithChecklist();
 				this.loaded = true;
 			},
+		);
+	}
+	private setStagesBeforeCurrentStageWithChecklist(): void {
+		const stagesClone = this.application.job_post.stages_clone;
+
+		const indexCurrentStage = stagesClone.findIndex(stage => stage._id === this.currentStage._id);
+
+		this.stagesBeforeCurrentStageWithChecklist = stagesClone.filter(
+			({ actions }, index) =>
+				index < indexCurrentStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
 	}
 }

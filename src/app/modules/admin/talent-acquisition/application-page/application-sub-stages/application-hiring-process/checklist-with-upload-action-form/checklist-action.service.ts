@@ -28,7 +28,7 @@ export class ChecklistActionService {
 				.replace('{stage_id}', stageId),
 		);
 	}
-	getAllChecklistValuesCompleted(applicationId: string): Observable<any> {
+	getAllChecklistValuesCompleted({ applicationId }: { applicationId: string }): Observable<any> {
 		return this.http.get(
 			apiPaths.admin.talentAcquisition.getAllChecklistItemsCompleted.replace('{application_id}', applicationId),
 		);
