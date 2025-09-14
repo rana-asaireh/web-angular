@@ -1061,7 +1061,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								sectionFieldControl.forEach((fieldControl: any, index: number) => {
 									if (
 										fieldData.mainCompositeFieldIndex === index ||
-										fieldData.mainCompositeFieldIndex === -1
+										fieldData.mainCompositeFieldIndex === -1 // For non composite fields
 									) {
 										const affectedFieldValue =
 											registrationFormField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
