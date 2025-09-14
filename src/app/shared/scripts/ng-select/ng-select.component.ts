@@ -138,8 +138,8 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		this._items = value as any;
 
 		// Keep backup of original items
-		if (value.length > 0) {
-			this._allItems = [...value];
+		if (!this.cachedInitialOptions?.length) {
+			this.cachedInitialOptions = [...value];
 		}
 	}
 
@@ -230,7 +230,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	private _compareWith: any;
 	private _clearSearchOnAdd: any;
 	private _isComposing = false;
-	private _allItems: any[] = [];
+	private cachedInitialOptions: any[] = [];
 
 	private get _editableSearchTerm(): boolean {
 		return this.editableSearchTerm && !this.multiple;
@@ -491,9 +491,8 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			this.itemsList.resetFilteredItems();
 		}
 		// Restore items if filtered list is empty
-		if (!this.itemsList?.filteredItems?.length && this._allItems?.length) {
-			this._setItems(this._allItems);
-			this.itemsList.resetFilteredItems();
+		if (this.cachedInitialOptions?.length) {
+			this._setItems(this.cachedInitialOptions);
 		}
 		this.itemsList.unmarkItem();
 		this._onTouched();
