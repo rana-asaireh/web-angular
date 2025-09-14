@@ -30,7 +30,7 @@ jobs:
         with:
           username: 'oauth2accesstoken'
           password: '${{ steps.auth.outputs.access_token }}'
-          registry: 'me-central2-docker.pkg.dev'
+          registry: 'us-central1-docker.pkg.dev'
           
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -44,8 +44,8 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v6
         env:
-          GCP_REGISTRY: me-central2-docker.pkg.dev
-          GCP_REPOSITORY: kabi-staging/hyrdd/web
+          GCP_REGISTRY: us-central1-docker.pkg.dev
+          GCP_REPOSITORY: kabi-staging/hyrdd-us-central1/web
           IMAGE_TAG: ${{github.sha}}
         with:
           platforms: linux/amd64
@@ -74,12 +74,28 @@ jobs:
         run: |
           gcloud components install gke-gcloud-auth-plugin
         
+      - name: Ensure route to GKE API (temp)
+        env:
+          USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
+        run: |
+          set -euo pipefail
+          API_IP=$(gcloud container clusters describe gke-staging-us-central1 \
+            --region us-central1 --project kabi-staging \
+            --format='value(privateClusterConfig.privateEndpoint)')
+          IFACE=$(ip -o link | awk -F': ' '/tun|tap|wg/ {print $2; exit}')
+          echo "API_IP=${API_IP}  IFACE=${IFACE}"
+          sudo ip route add ${API_IP}/32 dev ${IFACE} || true
+          timeout 5 bash -lc "cat </dev/null >/dev/tcp/${API_IP}/443" && echo "API reachable"
+          
       # Configure kubectl for GKE cluster 
       - name: Configure kubectl for GKE
+        env:
+          USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
         run: |
-          gcloud container clusters get-credentials gke-staging \
-            --region=me-central2 \
-            --project=kabi-staging
+          gcloud container clusters get-credentials gke-staging-us-central1 \
+            --region=us-central1 \
+            --project=kabi-staging \
+            --internal-ip
 
       # hyrdd-staging
       - name: Restart hyrdd-staging web deployment
