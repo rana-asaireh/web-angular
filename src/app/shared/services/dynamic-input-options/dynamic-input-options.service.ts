@@ -92,7 +92,7 @@ export class DynamicInputOptionsService {
 	}
 
 	loadItemById({ id, modal }: { id: string; modal: string }): Observable<Item[]> {
-		return this.http.get<any>(apiPaths.admin.dropdownValues.customGetItemById.replace('{modal}', modal), {
+		return this.http.get<Item[]>(apiPaths.admin.dropdownValues.customGetItemById.replace('{modal}', modal), {
 			params: { ids: id },
 		});
 	}
