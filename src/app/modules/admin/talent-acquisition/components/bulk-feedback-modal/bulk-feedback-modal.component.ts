@@ -299,9 +299,11 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const options = [];
 		const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 		if (
-			!this.isSharedStage() &&
-			(!this.activeStage.actions?.length ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))
+			(!this.isSharedStage() &&
+				(!this.activeStage.actions?.length ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.stagesList[currentStageIndex]?.skippable
 		) {
 			// add next stage as an option
 			this.nextStage = this.stagesList[currentStageIndex + 1];
