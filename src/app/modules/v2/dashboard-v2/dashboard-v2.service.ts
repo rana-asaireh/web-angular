@@ -22,8 +22,8 @@ import { map, takeUntil } from 'rxjs/operators';
 import {
 	DEFAULT_DATE_FORMAT,
 	DEFAULT_DATE_TIME_FORMAT,
-	EMPTY_DASH_LABEL,
 	SHARED_ITEM_STATUS,
+	EMPTY_DASH_LABEL,
 	STATUS,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
@@ -41,6 +41,7 @@ import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberT
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
+import { TIMEZONE_UTC } from '@shared/constants/dates';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 
 @Injectable({
@@ -105,18 +106,6 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
-			...(isSuccessfulStage
-				? [
-						{
-							header: 'dashboard.sign_offer_date',
-							key: 'sign_offer_date',
-						},
-						{
-							header: 'dashboard.interview_date',
-							key: 'interview_date',
-						},
-				  ]
-				: []),
 			{
 				header: 'dashboard.remaining_days',
 				key: 'remaining_days',
@@ -143,6 +132,18 @@ export class DashboardV2Service {
 				key: 'hiring_manager',
 			},
 
+			...(isSuccessfulStage
+				? [
+						{
+							header: 'dashboard.sign_offer_date',
+							key: 'sign_offer_date',
+						},
+						{
+							header: 'dashboard.interview_date',
+							key: 'interview_date',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.years_of_experience',
 				key: 'years_of_experience',
@@ -276,6 +277,7 @@ export class DashboardV2Service {
 			};
 		});
 	}
+
 	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
 		const signedOffers = applicant.job_offers?.filter(
 			({ approved_by_jobseeker }) => approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED,
@@ -327,7 +329,7 @@ export class DashboardV2Service {
 	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
 		const joiningDate = applicant?.joining_date;
 		if (joiningDate) {
-			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT);
+			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT, TIMEZONE_UTC);
 		}
 		return '';
 	}
