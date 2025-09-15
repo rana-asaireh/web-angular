@@ -137,6 +137,7 @@ export const apiPaths = {
 		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			customGetItemById: `${environment.apiPath}/multi-model-search/{modal}`,
 			customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			company: {
