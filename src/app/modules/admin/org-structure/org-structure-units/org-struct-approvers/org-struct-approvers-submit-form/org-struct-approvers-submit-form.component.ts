@@ -30,7 +30,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit, OnDestroy {
 		value: 1,
 		label: 'settings.offer_settings.number_of_approvers',
 		validation: { required: true },
-		config: { isDisabled: true },
+		config: { isDisabled: true, removeControllerOnDestroy: true },
 	});
 
 	adminsDropdown: InputBase<string[]> = new Dropdown({
@@ -57,15 +57,12 @@ export class OrgUnitExtraApproversFormComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
+		const currentFinalApproversLength = this.currentFinalApprovers?.length;
 		// set counter value dynamically
-		this.approverLevelsCounter.value =
-			this.currentFinalApprovers?.length && this.currentFinalApprovers.length > 0
-				? this.currentFinalApprovers.length
-				: 1;
-
+		this.approverLevelsCounter.value = !!currentFinalApproversLength ? currentFinalApproversLength : 1;
 		const approverLevelsCounterControl = this.inputsGenerator.generateFormControl(this.approverLevelsCounter);
 
-		const adminDropdownControls = this.currentFinalApprovers?.length
+		const adminDropdownControls = currentFinalApproversLength
 			? this.currentFinalApprovers.map(() =>
 					this.fb.group({
 						admins: this.inputsGenerator.generateFormControl(this.adminsDropdown),
@@ -90,9 +87,6 @@ export class OrgUnitExtraApproversFormComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		// clean up controls when component is destroyed
-		if (this.formGroup.contains('approverLevelsCounter')) {
-			this.formGroup.removeControl('approverLevelsCounter');
-		}
 		if (this.formGroup.contains('currentFinalApprovers')) {
 			this.formGroup.removeControl('currentFinalApprovers');
 		}

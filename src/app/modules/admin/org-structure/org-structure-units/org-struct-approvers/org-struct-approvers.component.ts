@@ -45,8 +45,6 @@ export class OrgUnitExtraApproversComponent {
 	}
 
 	submitExtraApprovers(): void {
-		console.log(this.formGroup);
-
 		if (!this.formGroup.valid) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.fill_required_fields'), {
 				classname: 'bg-danger text-light',
