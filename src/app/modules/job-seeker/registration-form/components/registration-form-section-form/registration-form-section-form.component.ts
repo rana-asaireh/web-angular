@@ -730,26 +730,25 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 				// get other field to be equaled in composite case
 				if (otherFieldToBeEqualed[0]?.subFieldIndex > -1) {
-					otherFieldToBeEqualedControl = this.sectionField(
-						otherFieldToBeEqualed[0].sectionIndex,
-						otherFieldToBeEqualed[0].fieldIndex,
-					);
 					otherFieldToBeEqualedControl = this.subFieldGroup(
 						otherFieldToBeEqualed[0].sectionIndex,
 						otherFieldToBeEqualed[0].fieldIndex,
-						otherFieldToBeEqualed[0].subFieldIndex,
+						fieldData?.mainCompositeFieldIndex ?? -1,
 						otherFieldToBeEqualed[0].field.key,
 						otherFieldToBeEqualed[0].field.children[otherFieldToBeEqualed[0].subFieldIndex].key,
 					);
+					otherFieldToBeEqualedValue =
+						otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].subField.key];
+
 					// get other field to be equaled in normal field case
 				} else {
 					otherFieldToBeEqualedControl = this.sectionField(
 						otherFieldToBeEqualed[0]?.sectionIndex,
 						otherFieldToBeEqualed[0]?.fieldIndex,
 					);
+					otherFieldToBeEqualedValue =
+						otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].field.key];
 				}
-
-				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].field.key];
 			}
 
 			if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
