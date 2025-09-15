@@ -11,6 +11,7 @@ import { FilesService } from '@shared/services/files.service';
 export class ApplicationDocumentsListComponent {
 	@Input() documents: ApplicantDocument[] = [];
 	USER_TYPES = USER_TYPES;
+	encodeURIComponent = encodeURIComponent;
 
 	constructor(public filesService: FilesService) {}
 }
