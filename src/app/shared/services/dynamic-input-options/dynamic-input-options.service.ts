@@ -14,7 +14,6 @@ import { apiPaths } from '@shared/api-paths';
 import { Item } from '@shared/models/dropdown-values.model';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
 import { Role, User } from '@shared/models/user.model';
-import { ElasticResponse } from '@shared/models/elastic.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Injectable({
