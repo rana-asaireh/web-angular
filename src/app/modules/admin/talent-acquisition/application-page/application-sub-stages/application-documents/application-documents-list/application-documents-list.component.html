@@ -28,7 +28,7 @@
 	<hyr-button
 		type="btn-secondary"
 		icon="ri-download-line"
-		(clicked)="filesService.downloadFile({ fileKey: document.file })"
+		(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
 	>
 	</hyr-button>
 </div>
