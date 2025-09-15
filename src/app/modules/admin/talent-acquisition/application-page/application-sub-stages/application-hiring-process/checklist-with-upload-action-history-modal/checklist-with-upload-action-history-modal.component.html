@@ -14,17 +14,17 @@
 						</ng-template>
 					</hyr-primary-card-wrapper>
 				</div>
-				<hyr-checklist-with-upload-categoryies-history-modal
+				<hyr-checklist-with-upload-categories-history-modal
 					*ngIf="stagesBeforeCurrentStageWithChecklist"
 					[application]="application"
 					[jobPost]="jobPost"
 					[checklistValues]="checklistValues"
 					[currentStage]="stage"
-					[loaded]="loaded"
+					[isLoading]="isLoading"
 					[editableMode]="editableMode"
 					[withFilteration]="withFilteration"
 				>
-				</hyr-checklist-with-upload-categoryies-history-modal>
+				</hyr-checklist-with-upload-categories-history-modal>
 			</div>
 		</ng-container>
 	</ng-template>

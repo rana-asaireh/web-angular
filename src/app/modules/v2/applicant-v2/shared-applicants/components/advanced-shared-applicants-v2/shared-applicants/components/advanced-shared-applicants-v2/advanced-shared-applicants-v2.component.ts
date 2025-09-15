@@ -34,7 +34,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	defaultCurrency = '';
 	currentLanguage = LANGUAGE.EN;
 	formGroup: FormGroup = new FormGroup({});
-	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean; check_list_status?: string } = {};
+	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean; checklist_status?: string } = {};
 	urlParams: any = {};
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
@@ -85,7 +85,8 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getStatusFromRouteData();
+		this.searchQuery.checklist_status = this.activatedRoute.snapshot.data?.checkListStatus;
+		this.isCompletedSharedApplicant = this.searchQuery.checklist_status === SHARED_APPLICANTS_STATUS.COMPLETED;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.sharedApplicantsSchema = getSharedApplicantsSchema({
@@ -98,14 +99,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
 			this.getApplicantsList();
-		});
-	}
-	private getStatusFromRouteData(): void {
-		this.activatedRoute.data.subscribe(({ checkListStatus }) => {
-			if (checkListStatus) {
-				this.searchQuery.check_list_status = checkListStatus;
-				this.isCompletedSharedApplicant = checkListStatus === SHARED_APPLICANTS_STATUS.COMPLETED;
-			}
 		});
 	}
 
@@ -122,7 +115,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
-			check_list_status: this.searchQuery.check_list_status,
+			checklist_status: this.searchQuery.checklist_status,
 			...params,
 		};
 

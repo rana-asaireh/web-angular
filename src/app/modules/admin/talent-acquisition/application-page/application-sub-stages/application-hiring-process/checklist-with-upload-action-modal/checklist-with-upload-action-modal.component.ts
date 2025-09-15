@@ -23,7 +23,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() withFilteration = false;
 	@Output() actionPerformed = new EventEmitter();
 	checklistValues!: { [key: string]: ChecklistResponse[] };
-	loaded = false;
+	isLoading = false;
 	currentLanguage = '';
 	modalSchema!: ModalWrapper;
 	showEmptyMessage = false;
@@ -83,7 +83,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			() => {},
 			() => {
 				this.loadCategories();
-				this.loaded = true;
+				this.isLoading = true;
 			},
 		);
 	}

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -16,43 +16,39 @@ export class AgencyWrapperComponent {
 			route: 'shared-jobs',
 			name: 'sharedJobs',
 			label: 'shared_jobs',
+			matchId: 'shared-jobs',
 		},
 		{
 			route: 'shared-applications/applications/pending',
 			name: 'pending',
 			label: 'pending_shared_applicants',
+			matchId: 'shared-applications/applications/pending',
 		},
 		{
 			route: 'shared-applications/applications/completed',
 			name: 'completed',
 			label: 'completed_shared_applicants',
+			matchId: 'shared-applications/applications/completed',
 		},
 		{
 			route: 'employees',
 			name: 'employees',
 			label: 'employees',
+			matchId: 'employees',
 		},
 		{
 			route: 'shared-documents',
 			name: 'sharedDocuments',
 			label: 'shared_documents',
+			matchId: 'shared-documents',
 		},
 	];
 
 	constructor(public modalService: NgbModal, private router: Router) {
 		this.router.events.subscribe(() => {
-			const tree: UrlTree = this.router.parseUrl(this.router.url);
-			const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
-			const segments: UrlSegment[] = segmentsGroup.segments;
-			const lastIndex = segments.length - 1;
-			const lastSegment = segments[lastIndex]?.path || '';
-			if (this.router.url.includes('shared-applications')) {
-				const secondLastSegment = segments[lastIndex - 1]?.path || '';
-				const thirdLastSegment = segments[lastIndex - 2]?.path || '';
-				this.activeId = `${thirdLastSegment}/${secondLastSegment}/${lastSegment}`;
-			} else {
-				this.activeId = lastSegment;
-			}
+			const currentUrl = this.router.url;
+			const matched = this.routing.find(({ matchId }) => currentUrl.includes(matchId));
+			this.activeId = matched ? matched.matchId : this.SHARED_JOBS;
 		});
 	}
 }

@@ -7,15 +7,15 @@ import { ChecklistItemService } from '@modules/admin/talent-acquisition/applicat
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
-	selector: 'hyr-checklist-with-upload-categoryies-history-modal',
-	templateUrl: './checklist-with-upload-categoryies-history-modal.component.html',
-	styleUrls: ['./checklist-with-upload-categoryies-history-modal.component.scss'],
+	selector: 'hyr-checklist-with-upload-categories-history-modal',
+	templateUrl: './checklist-with-upload-categories-history.component.html',
+	styleUrls: ['./checklist-with-upload-categories-history.component.scss'],
 })
-export class ChecklistWithUploadCategoryiesHistoryModalComponent implements OnInit {
+export class ChecklistWithUploadCategoriesHistoryComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStage!: Stage;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() loaded = false;
+	@Input() isLoading = false;
 	@Input() editableMode = false;
 	@Input() checklistValues!: { [key: string]: ChecklistResponse[] };
 	@Input() withFilteration = false;

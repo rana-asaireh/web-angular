@@ -11,7 +11,7 @@ import { Applicant } from '@shared/models/applicant';
 import { BREAKING_SPACE } from '@shared/constants/unicodes';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ChecklistWithUploadActionHistoryModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-action-history-modal.component';
+import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -26,38 +26,32 @@ export class ApplicationCardComponent implements OnInit {
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	websiteSettings!: WebsiteSettings;
 	currentLanguage = '';
-	actions = [
-		JOB_POST_GENERAL.SHOW_PROFILE,
-		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
-		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
-		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
-		APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
-		APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
-	];
+	actions: string[] = [];
 	BREAKING_SPACE = BREAKING_SPACE;
 	currentStage?: Stage;
-	isChecklistWithUploadAction = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		private modalService: NgbModal,
+		private sharedApplicationService: SharedApplicationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
-		this.isChecklistWithUploadAction =
-			this.currentStage?.actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 		this.filterActionsIfCompletedSharedApplicant();
 	}
-	private filterActionsIfCompletedSharedApplicant(): void {
-		if (this.isCompletedSharedApplicant) {
-			this.actions = this.actions.filter(
-				action => action !== APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
-			);
-		}
+	filterActionsIfCompletedSharedApplicant(): void {
+		this.actions = [
+			JOB_POST_GENERAL.SHOW_PROFILE,
+			JOB_POST_GENERAL.SHOW_JOB_DETAILS,
+			APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+			APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+			APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+			...(this.isCompletedSharedApplicant ? [] : [APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE]),
+		];
 	}
 
 	private initializeData() {
@@ -79,26 +73,26 @@ export class ApplicationCardComponent implements OnInit {
 		);
 	}
 	openOnboardingModal({ applicantData, currentStage }: { applicantData: Applicant; currentStage: Stage }): void {
-		const modalComponent = this.isCompletedSharedApplicant
-			? ChecklistWithUploadActionHistoryModalComponent
-			: ChecklistWithUploadModalComponent;
-		const modal = this.modalService.open(modalComponent, {
+		const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
 			size: 'xl',
 		});
-		modal.componentInstance.editableMode = !this.isCompletedSharedApplicant;
 		modal.componentInstance.currentStage = currentStage;
 		modal.componentInstance.application = applicantData;
 		modal.componentInstance.withFilteration = true;
 		modal.componentInstance.jobPost = applicantData.job_post;
-		if (!this.isCompletedSharedApplicant) {
-			modal.componentInstance.actionPerformed.subscribe(() => {
-				this.actionPerformed.emit();
-			});
-		}
-
+		modal.componentInstance.actionPerformed.subscribe(() => {
+			this.actionPerformed.emit();
+		});
 		modal.result.then(
 			_ => {},
 			() => {},
 		);
+	}
+	openOnboardingHistoryModal({ applicant, currentStage }: { applicant: Applicant; currentStage: Stage }): void {
+		this.sharedApplicationService.openOnboardingModal({
+			applicant,
+			isCompletedSharedApplicant: this.isCompletedSharedApplicant,
+			currentStage,
+		});
 	}
 }

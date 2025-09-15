@@ -232,7 +232,7 @@
 						? 'talent_acquisition.onboarding_forms'
 						: 'talent_acquisition.onboarding_form'
 				"
-				(clicked)="openOnboardingModal({applicantData, currentStage})"
+				(clicked)="isCompletedSharedApplicant?openOnboardingHistoryModal({applicant:applicantData, currentStage}):openOnboardingModal({applicantData, currentStage})"
 			></hyr-button>
 			<hyr-applicant-actions-list
 				size="btn-md"

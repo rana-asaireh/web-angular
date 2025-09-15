@@ -20,7 +20,7 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() editableMode = false;
 	@Input() withFilteration = false;
-	loaded = false;
+	isLoading = false;
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	stagesBeforeCurrentStageWithChecklist?: Stage[];
 	categories: ActionCategory[] = [];
@@ -51,15 +51,13 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 			() => {},
 			() => {
 				this.setStagesBeforeCurrentStageWithChecklist();
-				this.loaded = true;
+				this.isLoading = true;
 			},
 		);
 	}
 	private setStagesBeforeCurrentStageWithChecklist(): void {
 		const stagesClone = this.application.job_post.stages_clone;
-
 		const indexCurrentStage = stagesClone.findIndex(stage => stage._id === this.currentStage._id);
-
 		this.stagesBeforeCurrentStageWithChecklist = stagesClone.filter(
 			({ actions }, index) =>
 				index < indexCurrentStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,

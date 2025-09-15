@@ -1,17 +1,17 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="onCloseButtonClicked()">
 	<ng-template #itemTemplate>
-		<div class="bg-primary-5 p-3 rounded-lg" *ngIf="!categories || (showEmptyMessage && loaded)">
+		<div class="bg-primary-5 p-3 rounded-lg" *ngIf="!categories || (showEmptyMessage && isLoading)">
 			<hyr-no-results-found
 				label="others.no_form_found"
 				[withMinVH100]="false"
-				[noResultsFound]="!categories || (showEmptyMessage && loaded)"
+				[noResultsFound]="!categories || (showEmptyMessage && isLoading)"
 			></hyr-no-results-found>
 		</div>
 		<div class="bg-primary-5 p-3 rounded-lg">
 			<div class="rounded-lg">
 				<ng-container *ngFor="let category of categories; let last = last; trackBy: trackById">
 					<div
-						*ngIf="category?.check_list?.length && loaded"
+						*ngIf="category?.check_list?.length && isLoading"
 						class="checklist-container"
 						[ngClass]="[!last ? 'border-bottom' : '']"
 					>
