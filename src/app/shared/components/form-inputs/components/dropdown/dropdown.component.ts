@@ -276,18 +276,14 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	setDropdownVisibility({ hidden }: { hidden: boolean }): void {
-		if (!this.select?.dropdownPanel || !this.select.dropdownPanel._dropdown) {
+		if (!this.select?.dropdownPanel?._dropdown) {
 			return; // dropdown already destroyed
 		}
 
 		this.renderer.setStyle(this.select.dropdownPanel._dropdown, 'visibility', hidden ? 'hidden' : 'visible');
 
 		if (!hidden) {
-			try {
-				this.select.dropdownPanel.adjustPosition();
-			} catch (err) {
-				console.warn('Dropdown adjustPosition failed:', err);
-			}
+			this.select.dropdownPanel.adjustPosition();
 		}
 	}
 

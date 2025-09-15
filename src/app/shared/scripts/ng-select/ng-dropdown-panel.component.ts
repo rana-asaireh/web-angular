@@ -184,6 +184,9 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	adjustPosition() {
+		if (!this._select || !this._parent) {
+			return;
+		}
 		this._updateXPosition();
 		this._updateYPosition();
 	}
@@ -415,24 +418,24 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	private _updateXPosition() {
-		const select = this._select.getBoundingClientRect();
-		const parent = this._parent.getBoundingClientRect();
-		const offsetLeft = select.left - parent.left;
+		const select = this._select?.getBoundingClientRect();
+		const parent = this._parent?.getBoundingClientRect();
+		const offsetLeft = select?.left - parent?.left;
 
 		this._dropdown.style.left = offsetLeft + 'px';
-		this._dropdown.style.width = select.width + 'px';
-		this._dropdown.style.minWidth = select.width + 'px';
+		this._dropdown.style.width = select?.width + 'px';
+		this._dropdown.style.minWidth = select?.width + 'px';
 	}
 
 	private _updateYPosition(): void {
-		const select = this._select.getBoundingClientRect();
-		const parent = this._parent.getBoundingClientRect();
+		const select = this._select?.getBoundingClientRect();
+		const parent = this._parent?.getBoundingClientRect();
 		const { scrollTop, scrollLeft } = this._parent;
 
-		const offsetTop = select.top - parent.top + scrollTop;
-		const offsetLeft = select.left - parent.left + scrollLeft;
-		const toggleHeight = this._select.offsetHeight;
-		const dropdownHeight = this._dropdown.offsetHeight;
+		const offsetTop = select?.top - parent?.top + scrollTop;
+		const offsetLeft = select?.left - parent?.left + scrollLeft;
+		const toggleHeight = this._select?.offsetHeight;
+		const dropdownHeight = this._dropdown?.offsetHeight;
 
 		let newTop: number;
 
