@@ -59,7 +59,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		const currentFinalApproversLength = this.currentFinalApprovers?.length;
 		// set counter value dynamically
-		this.approverLevelsCounter.value = !!currentFinalApproversLength ? currentFinalApproversLength : 1;
+		this.approverLevelsCounter.value = !!currentFinalApproversLength ? currentFinalApproversLength : 0;
 		const approverLevelsCounterControl = this.inputsGenerator.generateFormControl(this.approverLevelsCounter);
 
 		const adminDropdownControls = currentFinalApproversLength
