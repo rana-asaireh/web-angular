@@ -64,17 +64,28 @@
 				"
 				class="border-bottom py-3"
 			>
-				<div class="d-flex flex-wrap px-3 w-100 mb-3 mb-sm-0">
+				<div class="d-flex justify-content-between flex-wrap px-3 w-100 mb-3 mb-sm-0">
 					<h6 class="p-0">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
-					<hyr-button
-						icon="ri-printer-fill"
-						(clicked)="print({ areaIdName: 'evaluationResult' })"
-						label="talent_acquisition.print_interview"
-						type="btn-secondary"
-						class="col-12 col-sm-auto p-0 ml-sm-auto"
-						blockOn="lg"
-						*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
-					></hyr-button>
+					<div class="d-flex flex-md-nowrap flex-wrap gap-1">
+						<hyr-button
+							icon="ri-printer-fill"
+							(clicked)="print({ areaIdName: 'evaluationResult' })"
+							label="talent_acquisition.print_interview"
+							type="btn-secondary"
+							class="col-12 col-sm-auto p-0 ml-sm-auto"
+							blockOn="lg"
+							*ngIf="activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
+						></hyr-button>
+						<hyr-button
+							*ngIf="interviewsHistory.length >= 1"
+							type="btn-secondary"
+							label="talent_acquisition.interviews_history"
+							(clicked)="openInterviewHistoryModal()"
+							icon="ri-chat-history-line"
+							class="col-12 col-sm-auto p-0 ml-sm-auto"
+							blockOn="lg"
+						></hyr-button>
+					</div>
 				</div>
 
 				<div

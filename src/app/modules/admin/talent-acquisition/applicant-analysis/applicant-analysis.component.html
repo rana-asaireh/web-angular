@@ -99,7 +99,7 @@
 							*ngIf="analysisData?.avg_cost_per_hire?.avg_cost_per_hire"
 						>
 							<span
-								>{{analysisData?.avg_cost_per_hire?.currency?.[0]?.abbreviation || systemDefaultCurrency }}</span
+								>{{(analysisData?.avg_cost_per_hire?.currency?.[0]?.abbreviation || systemDefaultCurrency) | decodeHtmlEntities }}</span
 							>
 							<span class="gray-text">{{
 								analysisData?.avg_cost_per_hire?.avg_cost_per_hire | number: NUMBER_ROUND_2_DIGITS

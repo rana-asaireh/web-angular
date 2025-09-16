@@ -49,3 +49,19 @@ export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({
 		numberOfAllowedDecimal && numberOfAllowedDecimal > 0 ? `^\\d*\\.?\\d{0,${numberOfAllowedDecimal}}$` : `^\\d*$`,
 	);
 };
+
+/**
+ * Cleans HTML tags from the provided HTML content, specifically for use with the TinyMCE editor.
+ * Removes <style> and <head> sections, all remaining HTML tags, and non-breaking spaces.
+ *
+ * @param htmlContent - The HTML content to be cleaned.
+ * @returns The cleaned plain text content.
+ */
+export function cleanHtmlTags({ htmlContent }: { htmlContent: string }): string {
+	return htmlContent
+		.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
+		.replace(/<head[\s\S]*?>[\s\S]*?<\/head>/gi, '')
+		.replace(/<[^>]*>/g, '') // remove remaining HTML tags
+		.replace(/&nbsp;/gi, '')
+		.trim();
+}

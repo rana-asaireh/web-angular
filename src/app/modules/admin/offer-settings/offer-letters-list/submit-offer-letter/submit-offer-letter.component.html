@@ -12,12 +12,5 @@
 			>
 			</hyr-submit-offer-letter-form>
 		</div>
-
-		<div [ngClass]="[mode === 'preview' ? 'd-block' : 'd-none']">
-			<hyr-offer-letter-preview
-				[offerLetterItemDetails]="offerLetterItemDetails"
-				(exitPreviewClicked)="exitPreview()"
-			></hyr-offer-letter-preview>
-		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>

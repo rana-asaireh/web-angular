@@ -73,6 +73,12 @@ export class UserModalComponent implements OnInit {
 			isDisabled: false,
 		},
 	});
+	employeeNumber: DynamicInput = {
+		key: 'employee_number',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'settings.admin.users.employee_number',
+		placeholder: 'others.enter_v2',
+	};
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',

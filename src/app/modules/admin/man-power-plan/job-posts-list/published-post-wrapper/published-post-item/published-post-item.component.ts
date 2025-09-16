@@ -32,7 +32,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	document = document;
 	lastStageName = '';
 	canSeeApplications = false;
-	lang!: string;
+	currentLanguage = '';
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
@@ -48,7 +48,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.id = this.jobPost._id;
 		this.calculateNumberOfDayOpen();
-		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.init();
 
 		this.numberOfApplicationsCardInfoSchema = {
@@ -58,6 +58,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			isFade: !this.canSeeApplications,
 			isCenter: false,
 		};
+		this.lastStageName = this.getLastStageName(this.jobPost);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -68,7 +69,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	getLastStageName(jobPost: JobPost): string {
 		const lastStage = jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id);
-		return lastStage?.[this.lang]?.name || lastStage?.name || '';
+		return lastStage?.translations?.[this.currentLanguage]?.name || lastStage?.name || '';
 	}
 
 	init(): void {

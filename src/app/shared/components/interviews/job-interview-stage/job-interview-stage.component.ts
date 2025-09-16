@@ -345,6 +345,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
 			const modalReference = this.modalService.open(ModalComponent);
+			this.interviewActionModal = modalReference;
 
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.inputs = fields;
@@ -372,6 +373,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					extraFieldValues: formValue,
 					modalRef: modalReference,
 				});
+			});
+
+			modalReference.result.finally(() => {
+				this.resetAndCloseInterviewLoading();
 			});
 		});
 	}
@@ -404,6 +409,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					}),
 			});
 		};
+		this.interviewActionModal.result.finally(() => {
+			this.resetAndCloseInterviewLoading();
+		});
 	}
 
 	reasonFormSubmitted(modal: NgbActiveModal): void {
@@ -643,13 +651,17 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.loadInterview(this.jobItem._id);
 			},
 			() => {
-				this.setInterviewActionModalLoading(false);
-				this.isLoading = false;
-				this.interviewModalClosed.emit();
+				this.resetAndCloseInterviewLoading();
 			},
 			() => {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	resetAndCloseInterviewLoading(): void {
+		this.setInterviewActionModalLoading(false);
+		this.isLoading = false;
+		this.interviewModalClosed.emit();
 	}
 }

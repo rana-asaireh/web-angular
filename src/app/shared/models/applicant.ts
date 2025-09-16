@@ -240,6 +240,7 @@ export interface Applicant {
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
 	approver?: JobSeeker;
+	joining_date?: Date;
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;

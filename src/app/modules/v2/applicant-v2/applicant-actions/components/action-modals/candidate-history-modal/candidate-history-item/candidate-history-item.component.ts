@@ -41,7 +41,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.translateCommentStageName();
 	}
 
-	translateField(item: any): string {
+	translateField(item?: Stage): string {
 		return (
 			item?.translations?.[this.currentLanguage]?.job_post ||
 			item?.translations?.[this.currentLanguage]?.job_seeker ||
@@ -76,7 +76,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 			({ name }) => name?.toLowerCase() === targetStageName?.toLowerCase(),
 		);
 	}
-	customComments(comment: Comment, stageName: string): string {
+	customComments({ comment, stage }: { comment: Comment; stage: Stage }): string {
 		if (isString(comment?.comment)) {
 			return this.translateService.instant(comment.comment);
 		} else {
@@ -85,17 +85,25 @@ export class CandidateHistoryItemComponent implements OnInit {
 					return commentValue;
 				})
 				.map((item: string) => {
-					return this.transformDate(
-						this.translateService.instant(item, {
-							stageName: this.translateField(stageName),
-							job_title: this.jobPostTitle,
-							candidate_name: this.candidateFullName,
-						}),
-						'd MMM, y',
-					);
+					return this.getTranslatedAndFormattedComment({ item, stage });
 				});
 			return arrayOfComments.join(' ');
 		}
+	}
+	getTranslatedAndFormattedComment({ item, stage }: { item: string; stage: Stage }): string {
+		return (
+			this.transformDate(
+				this.translateService.instant(item, {
+					stageName: this.translateField(stage),
+					job_title: this.jobPostTitle,
+					candidate_name: this.candidateFullName,
+				}),
+				'd MMM, y',
+			) || ''
+		);
+	}
+	getCommentAsArray({ comment }: { comment: string | string[] }): string[] {
+		return Array.isArray(comment) ? comment : [comment];
 	}
 	transformDate(data: string, format: string) {
 		const localizedDatePipe = new LocalizedDatePipe(this.translateService);

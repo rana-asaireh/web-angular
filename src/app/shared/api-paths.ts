@@ -52,6 +52,7 @@ export const apiPaths = {
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		sendWebexCodeAuth: environment.apiPath + '/integrations/webex/generate-access-token',
 		sendGoogleMeetAuthCode: environment.apiPath + '/integrations/google/generate-access-token',
+		verifyToken: environment.apiPath + '/auth/verify',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		me: environment.apiPath + '/me',
@@ -1094,5 +1095,12 @@ export const apiPaths = {
 		submissions: {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
+	},
+	hrAvatar: {
+		getAssessmentList: environment.apiPath + '/hr-avatar-integration/catalog',
+		submitAssessment: environment.apiPath + '/hr-avatar-integration/{id}/order',
+		getStatus:
+			environment.apiPath +
+			'/hr-avatar-integration/status?job_application_id={application_id}&stage_id={stage_id}',
 	},
 };

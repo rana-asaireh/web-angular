@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { Role, User, UserData } from '@shared/models/user.model';
+import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -227,49 +227,52 @@ export class CurrentUserService {
 		if (isWithHandlingUserDataSetId) {
 			this.handleUserDataSetId(userData);
 		}
-		const { roles } = userData.user;
-		const userPermissions = this.getAllUserPermissionNames({ roles }) || [];
-
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-			this.setUserDataCookie({ userData, noOfDays: 30 });
-			this.localStorageService.setLocalStorageItem('permissions', JSON.stringify(userPermissions));
+			this.setUserDataCookie({ userData, noOfDays: 30, rememberMe: true });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
-			this.setUserDataCookie({ userData });
-			this.localStorageService.setSessionStorageItem('permissions', JSON.stringify(userPermissions));
+			this.setUserDataCookie({ userData, rememberMe: false });
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
-	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { user, token, refresh_token, ...rest } = userData;
-		const { roles, ...userWithoutRoles } = user;
+	setUserDataCookie = ({
+		userData,
+		noOfDays,
+		rememberMe,
+	}: {
+		userData: UserData;
+		noOfDays?: number;
+		rememberMe?: boolean;
+	}) => {
+		const {
+			user: { _id: id, email, first_name, last_name, full_name, profile_picture, type },
+			token,
+			refresh_token,
+		} = userData;
+
 		const cookieValue = {
-			...rest,
-			...userWithoutRoles,
+			_id: id,
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
 			accessToken: token,
 			refreshToken: refresh_token,
+			rememberMe,
 		};
+
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
 
 	clearUserDataCookie = () => {
 		removeCookie({ cookieName: 'CURRENT_USER' });
 	};
-
-	getAllUserPermissionNames({ roles }: { roles: Role[] }): string[] {
-		const allPermissions = roles?.reduce((item: string[], role) => {
-			role?.permissions?.forEach(({ name }: { name: string }) => {
-				item.push(name);
-			});
-			return item;
-		}, []);
-
-		return Array.from(new Set<string>(allPermissions));
-	}
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
@@ -398,8 +401,6 @@ export class CurrentUserService {
 	removeUserDataFromLocalStorage() {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
-		this.localStorageService.removeLocalStorageItem('permissions');
-		this.localStorageService.removeSessionStorageItem('permissions');
 		localStorage.removeItem('lastActivityTime');
 	}
 

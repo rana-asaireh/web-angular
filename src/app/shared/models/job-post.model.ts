@@ -29,7 +29,7 @@ import { HiringProgramModel } from './hiring-programs.model';
 
 export interface UnitApprover {
 	unit_id: string;
-	admins: string[];
+	admins: any[];
 	status?: Status;
 }
 export interface JobRequestLimited {
@@ -55,6 +55,7 @@ export interface FinalApprovers {
 	admins: Admin[];
 	order: number;
 	status?: Status;
+	unit_id?: string;
 }
 export interface BasicDetails {
 	title: string;

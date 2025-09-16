@@ -1,8 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ApplicantDocument } from '@shared/models/applicant';
-import { apiPaths } from '@shared/api-paths';
-import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-application-documents-list',
@@ -11,12 +10,8 @@ import { USER_TYPES } from '@shared/constants/users';
 })
 export class ApplicationDocumentsListComponent {
 	@Input() documents: ApplicantDocument[] = [];
-	@Input() token = '';
 	USER_TYPES = USER_TYPES;
+	encodeURIComponent = encodeURIComponent;
 
-	downloadFile(document: ApplicantDocument): void {
-		downloadFileUsingUrl(
-			`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file))}&token=${this.token}`,
-		);
-	}
+	constructor(public filesService: FilesService) {}
 }

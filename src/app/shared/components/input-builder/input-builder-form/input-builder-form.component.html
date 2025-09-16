@@ -55,6 +55,20 @@
 				*ngIf="isJoiningDate || isJoiningDateTime"
 			></hyr-button>
 		</div>
+		<ng-container *ngIf="showHint">
+			<div class="d-flex flex-column gap-2">
+				<hyr-dynamic-input-painter
+					*ngIf="inputHintEn"
+					[inputData]="inputHintEn"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="inputHintAr"
+					[inputData]="inputHintAr"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</ng-container>
 
 		<div *ngIf="showVisibilityConfiguration" class="d-flex flex-column align-items-start row-gap-2 w-100">
 			<div class="fs-16 font-weight-bold">

@@ -69,6 +69,7 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { HrAvatarIntegrationService } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -153,6 +154,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isHrAvatarStage = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -173,6 +175,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private inviewsService: InviewsService,
 		private router: Router,
 		private extraFieldsService: ExtraFieldsService,
+		private hrAvatarIntegrationService: HrAvatarIntegrationService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -211,6 +214,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+		this.isHrAvatarIntegrationStage();
 	}
 
 	initRoles() {
@@ -380,6 +384,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.setUpStageData();
 		}
 		this.isCanShowAddSurveysButton = this.canShowAddSurveysButton();
+		this.isHrAvatarIntegrationStage();
 	}
 
 	loadInviewsSubscription(): void {
@@ -1317,6 +1322,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.weightedActionFormData = data;
 				this.ref?.detectChanges();
 			});
+	}
+
+	isHrAvatarIntegrationStage(): void {
+		this.isHrAvatarStage = this.hrAvatarIntegrationService.isHrAvatarStage({ currentStage: this.currentStage });
 	}
 
 	ngOnDestroy(): void {
