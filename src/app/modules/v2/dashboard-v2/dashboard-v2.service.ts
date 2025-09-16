@@ -304,7 +304,7 @@ export class DashboardV2Service {
 		if (applicationJoiningDate) {
 			const joiningDate = new Date(applicationJoiningDate);
 			const inductionDate = new Date(joiningDate.setDate(joiningDate.getDate() + 1));
-			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT) ?? '';
+			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT, 'UTC') ?? '';
 		}
 		return '';
 	}
@@ -317,8 +317,8 @@ export class DashboardV2Service {
 		const joiningDate = new Date(joiningDateStr);
 		const today = new Date();
 		// Reset time for accurate day difference
-		joiningDate.setHours(0, 0, 0, 0);
-		today.setHours(0, 0, 0, 0);
+		joiningDate.setUTCHours(0, 0, 0, 0);
+		today.setUTCHours(0, 0, 0, 0);
 		const diffTime = joiningDate.getTime() - today.getTime();
 		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 		return diffDays > 0 ? diffDays + '' : '';
