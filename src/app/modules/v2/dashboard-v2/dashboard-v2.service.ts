@@ -304,7 +304,7 @@ export class DashboardV2Service {
 		if (applicationJoiningDate) {
 			const joiningDate = new Date(applicationJoiningDate);
 			const inductionDate = new Date(joiningDate.setDate(joiningDate.getDate() + 1));
-			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT, 'UTC') ?? '';
+			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT, TIMEZONE_UTC) ?? '';
 		}
 		return '';
 	}
