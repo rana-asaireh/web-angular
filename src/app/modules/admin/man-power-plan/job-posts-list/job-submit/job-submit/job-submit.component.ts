@@ -104,6 +104,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	extraFieldsLimit = 100;
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
+	jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
 	redirectRequestPagePath = 'budget-vacancies';
@@ -163,6 +164,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
+		this.loadDisabledJobFields();
 	}
 
 	loadWebsiteSettings(): void {
@@ -221,6 +223,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
 						this.loadJobTemplateFields({ jobExtraFieldsList });
+						this.loadDisabledJobFields();
 
 						if (response?.basic_details?.org_structure?._id) {
 							this.orgStructureService
@@ -1023,6 +1026,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						}
 					}
 				}
+			});
+	}
+
+	loadDisabledJobFields(): void {
+		this.technicalSettingsService
+			.getListOfDisabledFields({ type: FIELD_CUSTOMIZATION_TYPES['add-job'] })
+			.subscribe(data => {
+				this.jobPostTechnicalSettingsDisabledFields = data;
 			});
 	}
 
