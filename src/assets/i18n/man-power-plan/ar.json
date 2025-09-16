@@ -327,6 +327,8 @@
         "closes_on":"تغلق بتاريخ",
         "the_application_list_report_will_be_sent_to_your_email":"سيتم إرسال تقرير قائمة الطلبات إلى بريدك الإلكتروني",
         "the_application_list_report_failed":"فشل إنشاء تقرير قائمة الطلبات",
+        "the_applicant_status_report_failed":"فشل إنشاء تقرير حالة المتقدمين",
+        "the_applicant_status_report_will_be_sent_to_your_email":"سيتم إرسال تقرير حالة المتقدمين إلى بريدك الإلكتروني",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
         "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف",
         "organization_structure":"الهيكل التنظيمي للمستخدم",
