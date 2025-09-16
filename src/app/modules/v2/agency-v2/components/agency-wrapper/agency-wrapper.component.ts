@@ -16,39 +16,39 @@ export class AgencyWrapperComponent {
 			route: 'shared-jobs',
 			name: 'sharedJobs',
 			label: 'shared_jobs',
-			matchId: 'shared-jobs',
+			matchPath: 'shared-jobs',
 		},
 		{
 			route: 'shared-applications/applications/pending',
 			name: 'pending',
 			label: 'pending_shared_applicants',
-			matchId: 'shared-applications/applications/pending',
+			matchPath: 'shared-applications/applications/pending',
 		},
 		{
 			route: 'shared-applications/applications/completed',
 			name: 'completed',
 			label: 'completed_shared_applicants',
-			matchId: 'shared-applications/applications/completed',
+			matchPath: 'shared-applications/applications/completed',
 		},
 		{
 			route: 'employees',
 			name: 'employees',
 			label: 'employees',
-			matchId: 'employees',
+			matchPath: 'employees',
 		},
 		{
 			route: 'shared-documents',
 			name: 'sharedDocuments',
 			label: 'shared_documents',
-			matchId: 'shared-documents',
+			matchPath: 'shared-documents',
 		},
 	];
 
 	constructor(public modalService: NgbModal, private router: Router) {
 		this.router.events.subscribe(() => {
 			const currentUrl = this.router.url;
-			const matched = this.routing.find(({ matchId }) => currentUrl.includes(matchId));
-			this.activeId = matched ? matched.matchId : this.SHARED_JOBS;
+			const matched = this.routing.find(({ matchPath }) => currentUrl.includes(matchPath));
+			this.activeId = matched ? matched.matchPath : this.SHARED_JOBS;
 		});
 	}
 }

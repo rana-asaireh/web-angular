@@ -41,6 +41,7 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 		this.loadChecklistValues();
 	}
 	loadChecklistValues(): void {
+		this.isLoading = true;
 		this.checklistActionService.getAllChecklistValuesCompleted({ applicationId: this.application._id }).subscribe(
 			(response: ChecklistResponse[]) => {
 				this.checklistValues = response.reduce((results, item) => {
@@ -51,7 +52,7 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 			() => {},
 			() => {
 				this.setStagesBeforeCurrentStageWithChecklist();
-				this.isLoading = true;
+				this.isLoading = false;
 			},
 		);
 	}

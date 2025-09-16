@@ -41,9 +41,9 @@ export class ApplicationCardComponent implements OnInit {
 	ngOnInit(): void {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
-		this.filterActionsIfCompletedSharedApplicant();
+		this.generateSharedApplicantActions();
 	}
-	filterActionsIfCompletedSharedApplicant(): void {
+	generateSharedApplicantActions(): void {
 		this.actions = [
 			JOB_POST_GENERAL.SHOW_PROFILE,
 			JOB_POST_GENERAL.SHOW_JOB_DETAILS,

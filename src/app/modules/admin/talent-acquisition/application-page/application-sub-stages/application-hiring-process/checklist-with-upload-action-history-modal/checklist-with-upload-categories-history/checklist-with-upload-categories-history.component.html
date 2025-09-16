@@ -1,15 +1,20 @@
-<div class="bg-primary-5 p-3 rounded-lg" *ngIf="!categories || (showEmptyMessage && isLoading)">
-	<hyr-no-results-found
-		*ngIf="!categories || (showEmptyMessage && isLoading)"
-		label="others.no_form_found"
-		[withMinVH100]="false"
-		[noResultsFound]="true"
-	></hyr-no-results-found>
-</div>
+<hyr-primary-card-wrapper
+	background="bg-primary-5"
+	[showHeader]="false"
+	*ngIf="!categories || (showEmptyMessage && !isLoading)"
+>
+	<ng-template #itemTemplate>
+		<hyr-no-results-found
+			label="others.no_form_found"
+			[withMinVH100]="false"
+			[noResultsFound]="true"
+		></hyr-no-results-found>
+	</ng-template>
+</hyr-primary-card-wrapper>
 
 <ng-container *ngFor="let category of categories; let last = last; trackBy: trackById">
 	<div
-		*ngIf="category?.check_list?.length && isLoading"
+		*ngIf="category?.check_list?.length && !isLoading"
 		class="checklist-container"
 		[ngClass]="[!last ? 'border-bottom' : '']"
 	>
