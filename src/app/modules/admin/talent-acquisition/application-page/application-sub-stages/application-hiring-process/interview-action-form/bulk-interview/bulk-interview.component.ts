@@ -105,6 +105,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+	@Output() interviewActionState = new EventEmitter<boolean>();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;

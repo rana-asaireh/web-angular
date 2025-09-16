@@ -19,6 +19,7 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 	@Input() interview!: InterviewGETModel | InterviewSlotGET;
 	@Input() application!: Applicant;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@Output() interviewActionState = new EventEmitter<boolean>();
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
@@ -41,6 +42,7 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 		);
 	}
 	doActionOnInterview(): void {
+		this.interviewActionState.emit(false);
 		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
 			size: 'lg',
 		});
@@ -54,8 +56,11 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 				if (data) {
 					this.refreshApplicant.emit();
 				}
+				this.interviewActionState.emit(true);
 			},
-			() => {},
+			() => {
+				this.interviewActionState.emit(true);
+			},
 		);
 	}
 }
