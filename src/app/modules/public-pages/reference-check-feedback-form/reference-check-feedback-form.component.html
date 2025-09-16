@@ -37,6 +37,16 @@
 	>
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
+				<h6 class="font-weight-bold mb-4 pt-2 pb-4 border-bottom">
+					{{
+						'talent_acquisition.reference_check_candidate_name_at_job_title'
+							| translate
+								: {
+										candidateName: referenceCheckEasyApprovalDetails?.candidate_name,
+										jobTitle: referenceCheckEasyApprovalDetails?.job_title
+								  }
+					}}
+				</h6>
 				<div class="row">
 					<div class="col-md-4">
 						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.name' | translate }}</p>
@@ -72,16 +82,23 @@
 				<p class="fs-14 text-color">
 					{{ 'talent_acquisition.please_fill_out_the_following_form' | translate }}
 				</p>
-				<p
-					*ngFor="let question of referenceCheckEasyApprovalDetails?.feedback_questions"
-					class="fs-16 font-weight-bold mt-3"
-				>
-					{{ question.question }}
-				</p>
-				<hyr-dynamic-input-painter
-					[inputData]="referrerFeedback"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
+				<form [formGroup]="formGroup">
+					<div formArrayName="feedback">
+						<div
+							class="mt-3"
+							*ngFor="let control of feedbacksArray.controls; let index = index"
+							[formGroupName]="index"
+						>
+							<p class="fs-16 font-weight-bold mb-2">
+								{{ referenceCheckEasyApprovalDetails?.feedback_questions?.[index]?.question }}
+							</p>
+							<hyr-dynamic-input-painter
+								[inputData]="referrerFeedback"
+								[formGroup]="$any(control)"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
+				</form>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 		<div class="d-flex justify-content-end mt-4">

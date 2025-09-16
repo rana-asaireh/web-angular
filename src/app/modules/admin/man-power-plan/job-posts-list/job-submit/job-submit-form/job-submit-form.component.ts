@@ -17,7 +17,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
-
 import { FinalApprovers, HiringManager, JobPostField, UnitApprover } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
@@ -85,6 +84,7 @@ import { HiringProgramService } from '@modules/v2/hiring-program/services/hiring
 import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
+import { isEmptyValue } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -117,6 +117,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+	@Input() jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Input() approversLevels!: { [key: string]: UnitApprover[] | undefined };
 	@Output() approversLevelsChange = new EventEmitter();
@@ -152,6 +153,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
+	disabledSectionFromIntegrationAndTechnicalSettings: { [key: string]: boolean } = {
+		nominated_candidates: false,
+		languagesKnown: false,
+		benefits_section: false,
+		internalHiring: false,
+	};
 	editorConfig: EditorConfig = {
 		excludedButtons: ['code'],
 	};
@@ -1209,6 +1216,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.websiteSettings.enable_contract_type) {
 			this.addContractTypeInput();
 		}
+		this.applyDisabledFieldsStatus();
 		this.initializeInviewsJobs();
 	}
 
@@ -1999,7 +2007,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				},
 			};
 		}
-
+		this.applyDisabledFieldsStatus();
 		this.formatConvertToPublicDate();
 	}
 
@@ -3752,6 +3760,85 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		});
+	}
+
+	integrationDisableSettingsFieldsKeyMap: Record<string, string | string[]> = {
+		joining_date: 'joiningDate',
+		yearsOfExperience: ['yearsOfExperienceFrom', 'yearsOfExperienceTo'],
+		monthly_salary_range: ['expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'],
+		number_of_vacancies: 'numberOfVacancies',
+		org_structure: 'orgStructure',
+		languages_known: 'languagesKnown',
+		application_stages: 'stages',
+		internal_hiring: 'internalHiring',
+		salary_scale_units: 'salaryScaleLevels',
+		criteriaAgeGroup: 'age_group',
+		benefits_section: 'benefitsFormGroup',
+	};
+
+	applyDisabledFieldsStatus(): void {
+		const jobPostFromIntegration = this.jobPost?.extra_details?.from_integration;
+		if (this.isCopy || !jobPostFromIntegration) {
+			return;
+		}
+
+		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
+			// special handling for inviews
+			// special handling for selection criteria
+			const specificSectionsFieldsKeys = { inviews: 'inviews', selection_criteria: 'criteria' };
+			if (specificSectionsFieldsKeys[fieldKey] && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
+				this.disableFormControlsByPrefix({ prefix: specificSectionsFieldsKeys[fieldKey] });
+			}
+
+			const settingsDisableMappedKeys = this.integrationDisableSettingsFieldsKeyMap[fieldKey];
+
+			// if fieldKey not in map, fallback to original key
+			const controlKeys = Array.isArray(settingsDisableMappedKeys)
+				? settingsDisableMappedKeys
+				: settingsDisableMappedKeys
+				? [settingsDisableMappedKeys]
+				: [fieldKey];
+
+			controlKeys.forEach(key => {
+				const control = this.form.get(key);
+
+				if (!control) {
+					return;
+				}
+
+				const shouldDisable =
+					this.jobPostTechnicalSettingsDisabledFields[fieldKey] && !isEmptyValue({ value: control.value });
+
+				if (!shouldDisable) {
+					return;
+				}
+
+				if (this.disabledSectionFromIntegrationAndTechnicalSettings.hasOwnProperty(fieldKey)) {
+					this.disabledSectionFromIntegrationAndTechnicalSettings[fieldKey] = true;
+				}
+
+				if (shouldDisable) {
+					if (key === 'joiningDate') {
+						this.form.get('immediately')?.disable({ emitEvent: false });
+					}
+					if (key === 'stages') {
+						this.form.get('stage_template')?.disable({ emitEvent: false });
+					}
+					control.disable({ emitEvent: false });
+				}
+			});
+		});
+	}
+
+	disableFormControlsByPrefix({ prefix }: { prefix: string }): void {
+		// check if the disabled field is active for this fieldKey
+		// loop through all controls in the form
+		Object.keys(this.form.controls)
+			// keep only those starting with the given prefix
+			.filter(controlName => controlName.startsWith(prefix))
+			.forEach(controlName => {
+				this.form.get(controlName)?.disable({ emitEvent: false });
+			});
 	}
 
 	openApproversModal({ orgStructureLevel }: { orgStructureLevel: Level }): void {
