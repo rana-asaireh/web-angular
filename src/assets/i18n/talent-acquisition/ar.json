@@ -872,7 +872,7 @@
         "share_with_in_charge": "مشاركة مع المسؤول",
         "share_item_with_in_charge": "مشاركة العنصر مع المستخدمين المسؤولين",
         "select_in_charge_users": "حدد المسؤولين المستخدمين",
-        "reference_check_candidate_name_at_job_title": "التحقق من مرجع {{candidateName}} لوظيفة {{jobTitle}} ",
+        "reference_check_candidate_name_at_job_title": "التحقق من مرجع {{candidateName}}",
         "please_provide_your_feedback_below": "يرجى تقديم ملاحظاتك أدناه",
         "please_fill_out_the_following_form": "يرجى تعبئة النموذج التالي",
         "reference_feedback": "ملاحظات المرجع",
