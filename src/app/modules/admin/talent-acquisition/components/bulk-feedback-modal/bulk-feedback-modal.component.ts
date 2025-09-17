@@ -12,7 +12,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage } from '@shared/models/stages.model';
+import { ActionCategory, BulkFeedbackFileUploadCandidatesEmailListCheck, Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -325,6 +325,13 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			({ _id, actions }) => _id === selectedStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
 	}
+	private getCategoriesWithChecklist({
+		checklistWithUploadStage,
+	}: {
+		checklistWithUploadStage: Stage;
+	}): ActionCategory[] {
+		return checklistWithUploadStage.categories?.filter(category => category.check_list?.length) || [];
+	}
 
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
@@ -333,6 +340,12 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			const selectedStage = this.formGroup.value.stage;
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 			const checklistWithUploadStage = this.getChecklistWithUploadStage({ selectedStage });
+			let categoriesWithChecklist: ActionCategory[] = [];
+			if (checklistWithUploadStage) {
+				categoriesWithChecklist = this.getCategoriesWithChecklist({
+					checklistWithUploadStage,
+				});
+			}
 
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === selectedStage) {
@@ -359,9 +372,15 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 				});
 			} else if (
 				checklistWithUploadStage &&
+				categoriesWithChecklist?.length &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
 			) {
-				this.openEditApprovalModal({ stage: checklistWithUploadStage });
+				this.openEditApprovalModal({
+					stage: {
+						...checklistWithUploadStage,
+						categories: categoriesWithChecklist,
+					},
+				});
 			} else {
 				this.submitForm();
 			}
