@@ -882,6 +882,9 @@
         "import_users":"استيراد المستخدمين",
         "download_user_template": "تحميل نموذج المستخدمين",
         "feedback_questions": "أسئلة التغذية الراجعة",
-        "question": "سؤال"
+        "question": "سؤال",
+        "candidates_invited_successfully": "تم دعوة المرشحين",
+        "invite_to_apply": "دعوة للتقديم",
+        "eligible_candidates": "المشرحون المؤهلون"
     }
 }

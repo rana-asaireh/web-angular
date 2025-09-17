@@ -97,6 +97,7 @@ export interface ExtraDetails {
 	job_requirements: string;
 	joining_date: string;
 	immediately: boolean;
+	hiring_program?: HiringProgramModel;
 }
 
 export interface Preferable {

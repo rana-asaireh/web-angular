@@ -15,6 +15,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share-with-client-modal/share-with-client-modal.component';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
+import { JobPost } from '@shared/models/job-post-item.model';
 @Component({
 	selector: 'hyr-applicants-top-bar',
 	templateUrl: './applicants-top-bar.component.html',
@@ -23,6 +24,7 @@ import { CompanyService } from '@v2/company/_lib/services/company.service';
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
+	@Input() jobDetails?: JobPost;
 	@Input() stagesList: Stage[] = [];
 	@Input() hasAtleastOneApplicantSelected = false;
 	@Input() activeStage: Stage = {

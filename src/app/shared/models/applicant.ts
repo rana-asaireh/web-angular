@@ -308,6 +308,7 @@ export interface JobSeekers {
 export interface SelectionAction {
 	key: string;
 	label: string;
+	icon?: string;
 	roles: string[];
 	permissions?: string[];
 	showConfirmationDialog?: boolean;
@@ -385,6 +386,7 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 };
 
 export interface BulkBodyModel {
+	action?: string;
 	currentJobId?: string;
 	company_id?: string;
 	selected_fields?: string[];
