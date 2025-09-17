@@ -277,7 +277,7 @@
         "select_job_posting_service_error_msg": "Please select the job posting services",
         "latest_share_at": "Latest Share on",
         "share_removed_at": "Share deleted at",
-        "share_as_job_on_provider" :"Share as job on {{serviceName}} provider",
+        "share_as_job_on_provider" :"Share as job on {{serviceName}}",
         "share_with_job_posting_services_response": "Share With Job Posting Services Response",
         "service_name": "Service Name",
         "response": "Response",
