@@ -14,7 +14,7 @@ export class EligibleCandidatesComponent implements OnInit {
 	selectionActions: SelectionAction[] = [
 		{
 			key: BULK_ACTIONS.INVITE_ELIGIBLE_CANDIDATES,
-			label: 'talent_acquisition.invite_to_apply',
+			label: 'talent_acquisition.send_invite_to_selected',
 			icon: 'ri-group-line',
 			roles: [FIXED_ROLES.recruiter.key],
 			permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
