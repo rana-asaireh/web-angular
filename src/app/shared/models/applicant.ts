@@ -5,7 +5,7 @@ import { City, Country } from '@shared/models/countries-and-cities.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
-import { JobPostGETModel } from './job-post.model';
+import { Admin, JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
@@ -377,6 +377,7 @@ export interface SharedStatus {
 	stage: Stage[];
 	reason?: string;
 	by: string;
+	delegatee?: Admin;
 }
 export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'> & {
 	current_stage: Omit<CurrentStage, 'stage'> & { stage: string };

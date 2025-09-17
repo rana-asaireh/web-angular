@@ -62,9 +62,11 @@
 
 					<div class="d-flex align-items-center text-capitalize" *ngIf="jobPost?.created_by?.full_name">
 						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
+
 						<hyr-name-container
 							background="bg-gold-100"
-							[names]="[jobPost.created_by.full_name]"
+							[user]="jobPost.created_by"
+							[delegatee]="jobPost.created_by.delegatee"
 						></hyr-name-container>
 					</div>
 
