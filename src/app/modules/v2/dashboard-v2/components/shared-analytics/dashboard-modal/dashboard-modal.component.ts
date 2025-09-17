@@ -163,7 +163,7 @@ export class DashboardModalComponent implements OnInit {
 		this.jobListService
 			.getOfferJobTitles({
 				term: event?.data?.term || '',
-				rejected: this.isRejectedOfferType ? 0 : 1,
+				offer_status: this.isRejectedOfferType ? 0 : 1,
 				...this.activatedRoute.snapshot.queryParams,
 			})
 			.subscribe((data: { docs: { title: string }[] }) => {
