@@ -9,6 +9,8 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { User } from './user.model';
 import { CreatedBy } from './created-by.model';
 import { JobQuestionsGroup } from './job-questions.model';
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -172,4 +174,39 @@ export interface JobPostList {
 	totalDocs: number;
 	limit: number;
 	totalPages: number;
+}
+
+export interface JobCloseOptions {
+	isDismissed?: boolean;
+	closeJob?: boolean;
+	send_email?: boolean;
+	move_to_unsuccessful_stage?: boolean;
+	notify_hiring_managers?: boolean;
+}
+
+export interface CloseJobPost {
+	job_post_id: string;
+	close_job_params: JobCloseOptions;
+	move_to_unsuccessful?: boolean;
+}
+
+export interface BulkFeedbackEvent {
+	filter: string;
+	selected_stage: string;
+	selection_criteria: string;
+	range: { from: number; to: number };
+	rejection_reason?: string;
+	reason?: string;
+	caused_by?: string;
+	notify_candidate?: boolean;
+	bulk_back_to_stage: boolean;
+	file_upload_selected_applicants_ids?: string[];
+	check_list_items_approvers?: EditApprovalsModalResultData;
+	bcc_stakeholders?: string[];
+	bcc_stakeholders_emails?: string[];
+	bcc_stakeholders_roles?: string[];
+	cc_stakeholders?: boolean;
+	cc_stakeholders_emails?: string[];
+	cc_stakeholders_roles?: string[];
+	modal_ref?: NgbModalRef;
 }
