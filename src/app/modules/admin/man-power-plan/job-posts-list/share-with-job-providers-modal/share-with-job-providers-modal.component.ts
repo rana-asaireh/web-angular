@@ -10,6 +10,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { LINKEDIN_SERVICE_ACTIONS, LINKEDIN_SERVICE_NAME } from '@shared/constants/job-posting-service';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -22,7 +23,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	jobPostId = '';
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
-	isJobPostPaused = false;
+	isJobPostPublished = false;
 	socialMediaSettings: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -44,7 +45,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.jobPostId = this.jobPost._id;
-		this.isJobPostPaused = this.jobPost.linkedin_integration.status === 'paused';
+		this.isJobPostPublished = this.jobPost?.linkedin_integration?.status === LINKEDIN_SERVICE_ACTIONS.PUBLISHED;
 		this.getJobPostingProviders();
 		this.socialMediaSettings = this.websiteSettingsService.getWebsiteSettings().social_media;
 	}
@@ -64,7 +65,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	onShareClicked(name: string): void {
-		if (name === 'LinkedIn') {
+		if (name === LINKEDIN_SERVICE_NAME) {
 			this.actionViaLinkedIn();
 			return;
 		}
@@ -94,29 +95,33 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.body = this.translateService.instant(
-			this.isJobPostPaused
+			this.isJobPostPublished
 				? 'man_power_plan.pause_with_job_posting_services_confirmation'
 				: 'man_power_plan.share_with_job_posting_services_confirmation',
 		);
-		modal.componentInstance.header = 'man_power_plan.pause_with_job_posting_services';
+		modal.componentInstance.header = this.isJobPostPublished
+			? 'man_power_plan.pause_with_job_posting_services'
+			: 'man_power_plan.share_with_job_posting_services';
 		modal.componentInstance.confirmationType = 'submit';
 		modal.result
 			.then(() => {
 				const payload = {
 					job_post: this.jobPostId,
-					status: this.isJobPostPaused ? 'published' : 'paused',
+					status: this.isJobPostPublished
+						? LINKEDIN_SERVICE_ACTIONS.PAUSED
+						: LINKEDIN_SERVICE_ACTIONS.PUBLISHED,
 				};
 
-				this.jobPostListService.actionViaLinkedIn({ payload }).subscribe(() => {
+				this.jobPostListService.actionViaLinkedIn({ jobPostId: this.jobPostId, payload }).subscribe(() => {
 					this.toastService.showToastMessage({
 						message: this.translateService.instant(
-							this.isJobPostPaused
-								? 'man_power_plan.job_post_published_successfully'
-								: 'man_power_plan.job_post_paused_successfully',
+							this.isJobPostPublished
+								? 'man_power_plan.job_post_paused_on_linkedin_successfully'
+								: 'man_power_plan.job_post_published_on_linkedin_successfully',
 						),
 					});
+					this.activeModal.close();
 				});
-				this.activeModal.close();
 			})
 			.catch(() => {});
 	}

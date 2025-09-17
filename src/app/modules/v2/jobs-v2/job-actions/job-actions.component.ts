@@ -159,7 +159,9 @@ export class JobActionsComponent implements OnInit {
 		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
 		modalReference.result.then(
 			responses => {
-				this.openShareWithJobProviderResponseModal(responses);
+				responses
+					? this.openShareWithJobProviderResponseModal(responses)
+					: this.jobPostActionClicked.emit({ action: 'update' });
 			},
 			() => {},
 		);

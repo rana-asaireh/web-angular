@@ -1102,7 +1102,10 @@ export class JobPostListService {
 		return modalReference;
 	}
 
-	actionViaLinkedIn({ payload }: { payload: LinkedInIntegration }): Observable<{}> {
-		return this.http.put<{}>(apiPaths.admin.jobPosting.actionViaLinkedInProvider, payload);
+	actionViaLinkedIn({ jobPostId, payload }: { jobPostId: string; payload: LinkedInIntegration }): Observable<{}> {
+		return this.http.put<{}>(
+			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
+			payload,
+		);
 	}
 }
