@@ -155,7 +155,7 @@ export class JobActionsComponent implements OnInit {
 
 	shareWithJobProvider(): void {
 		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
-		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.componentInstance.jobPost = this.jobPost;
 		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
 		modalReference.result.then(
 			responses => {

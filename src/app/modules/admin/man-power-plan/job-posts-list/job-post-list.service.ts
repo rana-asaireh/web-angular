@@ -12,7 +12,7 @@ import {
 	JobPostStatusApprover,
 	JobPostsTitlesList,
 } from '@shared/models/job-post.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
+import { JobPostHiringManager, LinkedInIntegration } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -1100,5 +1100,9 @@ export class JobPostListService {
 		);
 
 		return modalReference;
+	}
+
+	actionViaLinkedIn({ payload }: { payload: LinkedInIntegration }): Observable<{}> {
+		return this.http.put<{}>(apiPaths.admin.jobPosting.actionViaLinkedInProvider, payload);
 	}
 }

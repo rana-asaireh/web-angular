@@ -661,6 +661,7 @@ export const apiPaths = {
 			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
+			actionViaLinkedInProvider: `${environment.apiPath}/job-post/{id}/linkedin-job-posting`,
 			exportApplications: `${environment.apiPath}/job-post/export`,
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,

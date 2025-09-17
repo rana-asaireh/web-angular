@@ -143,6 +143,13 @@ export interface JobPost {
 	is_pinned?: boolean;
 	job_vacancy_approvers?: Approver[];
 	current_job_vacancy_approvers?: Admin[];
+	linkedin_integration: LinkedInIntegration;
+}
+
+export interface LinkedInIntegration {
+	job_post: string;
+	status: string;
+	at?: Date;
 }
 
 export interface SuggestedBy {
