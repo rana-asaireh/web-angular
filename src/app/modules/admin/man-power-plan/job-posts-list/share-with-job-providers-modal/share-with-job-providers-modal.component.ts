@@ -24,6 +24,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
 	isJobPostPublished = false;
+	currentUserLanguage = '';
 	socialMediaSettings: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,

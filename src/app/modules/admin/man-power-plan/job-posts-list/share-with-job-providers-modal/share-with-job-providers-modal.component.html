@@ -21,7 +21,8 @@
 									</a>
 
 									<span class="fs-16 mt-4">{{
-										'man_power_plan.share_with_job_posting_services' | translate
+										'man_power_plan.share_as_job_on_provider'
+											| translate: { serviceName: service.name }
 									}}</span>
 									<div class="fs-11" *ngIf="getLatestShare(service) as latestShare">
 										{{

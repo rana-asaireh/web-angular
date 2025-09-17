@@ -43,6 +43,7 @@ import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan
 	providedIn: 'root',
 })
 export class JobPostListService {
+	currentUserLanguage = '';
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
@@ -269,7 +270,9 @@ export class JobPostListService {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-	) {}
+	) {
+		this.currentUserLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -740,6 +743,9 @@ export class JobPostListService {
 	getJobPostingProviders(): Observable<JobPostingServiceGetModel[]> {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
+				data.forEach((provider: JobPostingServiceGetModel) => {
+					provider.name = provider?.translations?.[this.currentUserLanguage]?.name || provider?.name;
+				});
 				return data as JobPostingServiceGetModel[];
 			}),
 		);

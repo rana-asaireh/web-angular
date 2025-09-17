@@ -287,6 +287,7 @@
         "latest_share_at": "أحدث مشاركة في",
         "share_removed_at": "تم حذف المشاركة في",
         "share_with_job_posting_services_response": "مشاركة الإجابة مع موفري الوظائف",
+        "share_as_job_on_provider" :"مشاركة كوظيفة على مزود {{serviceName}}",
         "service_name": "اسم موفر الوظيفة",
         "response": "الإجابة",
         "error": "خطأ",
