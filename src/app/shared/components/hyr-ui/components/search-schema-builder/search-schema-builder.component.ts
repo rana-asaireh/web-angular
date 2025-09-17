@@ -65,6 +65,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		[INTERVIEW_TYPES.CANCELLED]: {},
 	};
 	routeSubscription?: Subscription;
+	offer_status = '';
 
 	constructor(
 		public paginationService: PaginationService,
@@ -87,6 +88,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			// To fix reset when there is no elastic search and the fields have data source attribute to it.
 			if (!this.searchData) {
 				this.routeSubscription = this.route.queryParamMap.subscribe(() => {
+					const queryParams = this.route.snapshot.queryParams;
+					this.offer_status = queryParams.status;
 					this.prepareSearchData();
 				});
 			} else {
@@ -349,7 +352,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			sharedOffersJobTitles: () => {
-				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const param = {
+					term: name,
+					page: this.getPageForScroll(filterInput, loadMoreContent),
+					...(this.offer_status && {
+						offer_status: this.offer_status,
+					}),
+				};
 				return this.jobListService.getOfferJobTitles(param).subscribe(data => {
 					const filterOptions = filterInput.options;
 					filterInput.options = data.docs.map((option: { title: string }) => {
