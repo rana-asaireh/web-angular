@@ -93,7 +93,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	actionViaLinkedIn(): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
+		const modal = this.modalService.open(ModalComponent);
 
 		modal.componentInstance.body = this.translateService.instant(
 			this.isJobPostPublished

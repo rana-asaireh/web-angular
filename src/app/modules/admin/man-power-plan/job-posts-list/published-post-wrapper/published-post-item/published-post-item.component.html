@@ -131,7 +131,7 @@
 					<div class="text-left text-color mt-3" *ngIf="jobPost?.linkedin_integration">
 						<span class="font-weight-bold fs-16 mt-3 mb-2">
 							{{
-								(jobPost.linkedin_integration.status === LINKEDIN_SERVICE_ACTIONS.PUBLISHED
+								(jobPost?.linkedin_integration?.status === LINKEDIN_SERVICE_ACTIONS.PUBLISHED
 									? 'man_power_plan.published_on'
 									: 'man_power_plan.paused_on'
 								) | translate

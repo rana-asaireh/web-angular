@@ -12,7 +12,7 @@ import {
 	JobPostStatusApprover,
 	JobPostsTitlesList,
 } from '@shared/models/job-post.model';
-import { JobPostHiringManager, LinkedInIntegration } from '@shared/models/job-post-item.model';
+import { JobPostHiringManager, JobPostLinkedInIntegration } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -38,6 +38,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -270,6 +271,7 @@ export class JobPostListService {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {
 		this.currentUserLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
@@ -744,7 +746,7 @@ export class JobPostListService {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
 				data.forEach((provider: JobPostingServiceGetModel) => {
-					provider.name = provider?.translations?.[this.currentUserLanguage]?.name || provider?.name;
+					provider.name = this.getFieldTranslation.transform(provider);
 				});
 				return data as JobPostingServiceGetModel[];
 			}),
@@ -1108,7 +1110,13 @@ export class JobPostListService {
 		return modalReference;
 	}
 
-	actionViaLinkedIn({ jobPostId, payload }: { jobPostId: string; payload: LinkedInIntegration }): Observable<{}> {
+	actionViaLinkedIn({
+		jobPostId,
+		payload,
+	}: {
+		jobPostId: string;
+		payload: JobPostLinkedInIntegration;
+	}): Observable<{}> {
 		return this.http.put<{}>(
 			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
 			payload,
