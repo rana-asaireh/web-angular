@@ -746,7 +746,7 @@ export class JobPostListService {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
 				data.forEach((provider: JobPostingServiceGetModel) => {
-					provider.name = this.getFieldTranslation.transform(provider);
+					provider.service_name = this.getFieldTranslation.transform(provider);
 				});
 				return data as JobPostingServiceGetModel[];
 			}),
