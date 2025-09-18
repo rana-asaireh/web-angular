@@ -22,6 +22,16 @@ export class JobPostApproversComponent implements OnInit {
 		this.lastJobPostApprovalStatus = this.jobPost?.latest_status;
 	}
 
+	get showLastJobPostApprovalStatus(): boolean {
+		const hasApprovers = this.approvers?.length;
+		const hasFinalApprovers = this.jobPost.basic_details.final_approvers?.length;
+		const hasLastStatus = !!this.lastJobPostApprovalStatus;
+		const isPending =
+			this.jobStatus[this.lastJobPostApprovalStatus?.status?.name || ''] === APPROVAL_STATUS.PENDING;
+
+		return !hasApprovers && !hasFinalApprovers && hasLastStatus && !isPending;
+	}
+
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	jobStatus: { [key in string]: APPROVAL_STATUS } = {
 		[JOB_STATUS.REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,

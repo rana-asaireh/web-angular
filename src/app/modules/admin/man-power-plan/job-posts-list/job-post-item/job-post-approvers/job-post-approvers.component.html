@@ -32,15 +32,7 @@
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>
 	</div>
-	<div
-		class="d-flex flex-wrap"
-		*ngIf="
-			!approvers?.length &&
-			!jobPost.basic_details.final_approvers?.length &&
-			lastJobPostApprovalStatus &&
-			jobStatus[lastJobPostApprovalStatus?.status?.name || ''] !== APPROVAL_STATUS.PENDING
-		"
-	>
+	<div class="d-flex flex-wrap" *ngIf="showLastJobPostApprovalStatus">
 		<span class="font-italic">
 			<hyr-approval-status
 				[status]="jobStatus[lastJobPostApprovalStatus?.status?.name || '']"
