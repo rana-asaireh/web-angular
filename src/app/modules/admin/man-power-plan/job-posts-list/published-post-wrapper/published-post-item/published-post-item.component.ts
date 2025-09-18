@@ -10,6 +10,7 @@ import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { INPUT_ACTION, NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
+import { LINKEDIN_SERVICE_ACTIONS } from '@shared/constants/job-posting-service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -40,6 +41,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	isShowPinIcon = false;
 	applicationRatio = 0;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
+	LINKEDIN_SERVICE_ACTIONS = LINKEDIN_SERVICE_ACTIONS;
 
 	constructor(
 		private jobPostListService: JobPostListService,

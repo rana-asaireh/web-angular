@@ -1,9 +1,12 @@
+import { Translation } from './translations.model';
+
 export interface JobPostingServiceGetModel {
 	_id: string;
 	name: string;
 	enabled: boolean;
 	icon: string;
 	latest_share_at?: Date;
+	translations: Translation;
 }
 
 export interface JobPostingService {
