@@ -113,11 +113,11 @@ export class EditApproversModalComponent implements OnInit {
 	}
 
 	private mapApproversList({ approversList }: { approversList: Approver[] }): Approver[] {
-		return approversList.map(
+		return approversList?.map(
 			approver =>
 				({
-					approvers: approver.approvers || [],
-					officer_approvers: approver.officer_approvers || [],
+					approvers: approver?.approvers || [],
+					officer_approvers: approver?.officer_approvers || [],
 				} as Approver),
 		);
 	}
