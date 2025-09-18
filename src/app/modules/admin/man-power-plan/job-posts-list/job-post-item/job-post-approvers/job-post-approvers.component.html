@@ -32,7 +32,15 @@
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>
 	</div>
-	<div *ngIf="!approvers?.length && lastJobPostApprovalStatus">
+	<div
+		class="d-flex flex-wrap"
+		*ngIf="
+			!approvers?.length &&
+			!jobPost.basic_details.final_approvers?.length &&
+			lastJobPostApprovalStatus &&
+			jobStatus[lastJobPostApprovalStatus?.status?.name || ''] !== APPROVAL_STATUS.PENDING
+		"
+	>
 		<span class="font-italic">
 			<hyr-approval-status
 				[status]="jobStatus[lastJobPostApprovalStatus?.status?.name || '']"
@@ -40,7 +48,7 @@
 				[delegatee]="lastJobPostApprovalStatus?.delegatee"
 			></hyr-approval-status>
 		</span>
-		<span *ngIf="lastJobPostApprovalStatus?.at">
+		<span class="ml-1" *ngIf="lastJobPostApprovalStatus?.at">
 			{{ 'others.on' | translate }} <hyr-date [date]="lastJobPostApprovalStatus?.at"></hyr-date>
 		</span>
 	</div>

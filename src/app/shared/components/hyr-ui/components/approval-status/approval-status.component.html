@@ -1,6 +1,7 @@
 <span class="d-flex">
-	<ng-container *ngIf="status === APPROVAL_STATUS.APPROVED || status === APPROVAL_STATUS.REJECTED">
-		<span class="d-contents" [ngClass]="[status === APPROVAL_STATUS.APPROVED ? 'text-success' : 'text-danger']">
+	<ng-container *ngIf="statusesWithApprovalDetails.has(status)">
+		<span *ngIf="status === APPROVAL_STATUS.ON_HOLD" class="mr-1">{{ 'talent_acquisition.put' | translate }}</span>
+		<span class="d-contents" [ngClass]="statusClass">
 			{{ getApprovalStatusKey | translate }}
 		</span>
 		<span class="ml-1 d-contents" *ngIf="approverName">{{ 'others.by' | translate }}</span>
