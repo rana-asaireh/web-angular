@@ -784,6 +784,7 @@ export class DashboardV2Service {
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,
+				joining_date,
 				job_number,
 				translations,
 				country,
@@ -815,7 +816,7 @@ export class DashboardV2Service {
 					user: approvers.action_by,
 					delegatee: approvers?.delegatee,
 				});
-				const joiningDate = approved_by_jobseeker?.joining_date;
+				const joiningDate = joining_date || approved_by_jobseeker?.joining_date;
 
 				return {
 					job_number,

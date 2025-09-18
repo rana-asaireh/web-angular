@@ -233,6 +233,7 @@ export interface DashboardOffer {
 	approvers_first: boolean;
 	salary_to_be_offered: number;
 	job_units: DropdownItem[];
+	joining_date?: Date;
 }
 
 export interface DashboardOffersList extends PaginatedResponse {
