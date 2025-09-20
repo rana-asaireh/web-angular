@@ -70,6 +70,25 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				if (error.error instanceof Blob) {
+					error.error.text().then(text => {
+						try {
+							const json = JSON.parse(text);
+							this.sendToastMessage({
+								errorMessage: json.message,
+								isHandleShowingMultipleErrorMessages: false,
+								messageType: 'danger',
+							});
+						} catch {
+							this.sendToastMessage({
+								errorMessage: 'others.api_error',
+								isHandleShowingMultipleErrorMessages: false,
+								messageType: 'danger',
+							});
+						}
+					});
+				}
+
 				if (!navigator.onLine) {
 					const offlineMessage = this.translateService?.instant('others.offline_error');
 					this.toastService.showToastMessage({ message: offlineMessage, isWarning: true });
