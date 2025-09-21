@@ -69,7 +69,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+			mainHint: 'settings.stages_builder.notify_hiring_manager_hint',
 		},
 	};
 	arabicName: InputBase<string> = new TextBox({

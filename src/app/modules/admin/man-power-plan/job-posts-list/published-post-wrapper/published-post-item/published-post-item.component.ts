@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { INPUT_ACTION } from '@shared/constants/general';
+import { INPUT_ACTION, NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 import { LINKEDIN_SERVICE_ACTIONS } from '@shared/constants/job-posting-service';
 
 @Component({
@@ -40,6 +40,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
 	LINKEDIN_SERVICE_ACTIONS = LINKEDIN_SERVICE_ACTIONS;
+	applicationRatio = 0;
+	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -82,6 +84,15 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({
 			showApplicationsByHiringManager: this.websiteSettings.show_applications_by_hiring_manager,
 		});
+		this.calculateApplicationRatio();
+	}
+
+	calculateApplicationRatio(): void {
+		this.applicationRatio = this.jobPost?.views
+			? ((this.jobPost?.applicants_count - (this.jobPost?.uploaded_applicants_count || 0)) /
+					this.jobPost?.views) *
+			  100
+			: 0;
 	}
 
 	loadJobPost(): void {

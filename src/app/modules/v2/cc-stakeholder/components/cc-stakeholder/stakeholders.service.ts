@@ -42,7 +42,7 @@ export class StakeholdersService {
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
 				hideTopLabel: true,
-				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholders_hint' }),
+				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholder_hint' }),
 			},
 		};
 	}
@@ -92,7 +92,7 @@ export class StakeholdersService {
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
 				hideTopLabel: true,
-				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholders_hint' }),
+				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholder_hint' }),
 			},
 		};
 	}
