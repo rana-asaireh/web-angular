@@ -852,7 +852,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	submitBulkInterview(data: any): void {
 		const { interview_details, applications } = data;
-		const { toDate, toTime, timeZone, interviewTimeType, interviewers, approvers } = interview_details;
+		const {
+			toDate,
+			toTime,
+			timeZone,
+			interviewTimeType,
+			interviewers,
+			approvers,
+			additional_information,
+		} = interview_details;
 
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(toDate.year, toDate.month - 1, toDate.day, toTime.hour, toTime.minute, 0),
@@ -868,6 +876,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		};
 		const body = {
 			applications,
+			additional_information,
 			interview_details: interview,
 		};
 		const params = {
