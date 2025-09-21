@@ -1,0 +1,14 @@
+.analytic-container {
+	height: 161px;
+}
+
+.gradient-border-element {
+	border: 1px solid transparent; /* Essential for the gradient to show through */
+	background: linear-gradient(white, white) padding-box,
+		/* Inner background color */ linear-gradient(to right, #67d89a, #1c61b1) border-box; /* Gradient for the border */
+}
+
+.cv-image {
+	width: 90px;
+	height: 90px;
+}

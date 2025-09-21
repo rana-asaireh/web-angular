@@ -257,6 +257,16 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	advanced_matching_score: AdvancedMatchingScore;
+}
+
+export interface AdvancedMatchingScore {
+	total_score: number;
+	educations_score: number;
+	work_experiences_score: number;
+	skills_score: number;
+	overall_score_reason: string;
+	translations?: Translation;
 }
 
 export interface UploadedBy {

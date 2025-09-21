@@ -1,0 +1,179 @@
+<div class="d-flex flex-column gap-3 border-bottom pb-3">
+	<div
+		class="d-flex flex-wrap mx-0 mt-3 row-gap-3 px-2"
+		[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
+		(click)="openApplication()"
+	>
+		<!-- ===== Row 1 ===== -->
+		<div class="col-xl-5 col-12 px-2">
+			<!-- General Info Card -->
+			<hyr-profile-general-info-card
+				[applicantData]="applicantData.jobseeker"
+				[currentLanguage]="currentLanguage"
+				[showJobTitle]="showJobTitle"
+				[uploadedByAgency]="applicantData.uploaded_by_agency"
+				*ngIf="applicantData.jobseeker"
+			>
+			</hyr-profile-general-info-card>
+		</div>
+
+		<div
+			class="col-xl-3 col-12 px-2"
+			*ngIf="jobDetails?.scoring_criteria_size || jobDetails?.scoring_criteria_clone?.length"
+		>
+			<!-- Special Matching Score -->
+			<div
+				class="d-flex flex-column justify-content-center fs-12 gradient-border-element rounded-top h-100 text-center analytic-container p-3"
+			>
+				<hyr-circle-progress-bar
+					[value]="
+						applicantData.scoring_criteria_percentage
+							? +applicantData.scoring_criteria_percentage.toFixed(2)
+							: 0 || 0
+					"
+					color="#74CB9D"
+				></hyr-circle-progress-bar>
+				<span class="text-headings fs-14 d-block mt-2">{{
+					'talent_acquisition.special_matching_percentage_v1' | translate
+				}}</span>
+			</div>
+		</div>
+
+		<!-- ===== Row 2 ===== -->
+		<div class="col-xl-4 col-12 px-2">
+			<!-- AI Matching Score with progress bars -->
+			<div
+				class="d-flex flex-wrap flex-column-reverse flex-xxl-row gradient-border-element rounded p-3 row-gap-3 h-xxl-100"
+			>
+				<ng-container *ngIf="totalAdvancedMatchingScore >= AI_SCORE_THRESHOLD">
+					<div class="d-flex flex-wrap col-xxl-6 col-12 px-2 row-gap-3">
+						<div class="col-12 px-2">
+							<ng-container
+								[ngTemplateOutlet]="progressBar"
+								[ngTemplateOutletContext]="{
+									value: {
+										name: ('talent_acquisition.work_experience' | translate),
+										value: workExperienceScore
+									}
+								}"
+							></ng-container>
+						</div>
+						<div class="col-12 px-2">
+							<ng-container
+								[ngTemplateOutlet]="progressBar"
+								[ngTemplateOutletContext]="{
+									value: { name: ('talent_acquisition.ai_skills' | translate), value: aiSkillsScore }
+								}"
+							></ng-container>
+						</div>
+						<div class="col-12 px-2">
+							<ng-container
+								[ngTemplateOutlet]="progressBar"
+								[ngTemplateOutletContext]="{
+									value: { name: ('talent_acquisition.education' | translate), value: educationScore }
+								}"
+							></ng-container>
+						</div>
+					</div>
+
+					<div class="col-12 px-2 text-center mt-2 col-xxl-6">
+						<hyr-circle-progress-bar
+							[value]="totalAdvancedMatchingScore"
+							color="#0577E4"
+						></hyr-circle-progress-bar>
+						<span class="text-headings fs-14 d-block mt-2">{{
+							'talent_acquisition.ai_matching_percentage' | translate
+						}}</span>
+					</div>
+				</ng-container>
+				<div class="col-12" *ngIf="totalAdvancedMatchingScore < AI_SCORE_THRESHOLD">
+					<div class="d-flex justify-content-center col-12 px-2 text-center mt-2">
+						<hyr-circle-progress-bar
+							[value]="100"
+							title="talent_acquisition.limited_alignment"
+							color="#F6AB40"
+						></hyr-circle-progress-bar>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap mx-0 mt-3 row-gap-3 flex-column-reverse flex-xl-row px-2">
+		<div class="col-xl-5 col-12 px-2">
+			<!-- Rank / Dates Card -->
+			<div class="d-flex flex-wrap bg-body border rounded p-2 row-gap-3">
+				<hyr-icon-card
+					class="col-xxl-6 col-12 px-2"
+					icon="ri-graduation-cap-line"
+					header="talent_acquisition.highest_education"
+					[value]="applicantData.jobseeker?.highest_education?.translations?.[currentLanguage]?.job_post"
+					type="string"
+				>
+				</hyr-icon-card>
+				<hyr-icon-card
+					class="col-xxl-6 col-12 px-2"
+					icon="ri-shield-user-line"
+					header="talent_acquisition.years_of_experience"
+					[value]="applicantData.jobseeker?.years_of_experience"
+					type="string"
+				>
+				</hyr-icon-card>
+
+				<hyr-icon-card
+					class="col-xxl-6 col-12 px-2"
+					icon="ri-flag-line"
+					header="talent_acquisition.nationality"
+					[value]="applicantData.jobseeker?.nationality?.translations?.[currentLanguage]?.job_post"
+					type="string"
+				>
+				</hyr-icon-card>
+				<hyr-icon-card
+					class="col-xxl-6 col-12 px-2"
+					icon="ri-currency-line"
+					header="talent_acquisition.salary_expectations"
+					[value]="applicantData.jobseeker?.expected_monthly_salary"
+					type="currency"
+					[valueSecondaryLabel]="defaultCurrency"
+				></hyr-icon-card>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-12 px-2">
+			<!-- Candidate CV -->
+			<div
+				class="d-flex flex-column justify-content-center fs-12 border rounded-top h-100 text-center analytic-container cursor-pointer p-3"
+				(click)="filesService.downloadFile({
+					fileKey: encodeURIComponent(applicantData.jobseeker?.cvs?.[0]?.file),
+					fileName: applicantData.jobseeker?.cvs?.[0]?.file_name
+				})"
+			>
+				<img class="align-self-center cv-image" src="assets/images/application/cv.png" />
+				<span class="text-headings fs-14 d-block mt-2">{{
+					'talent_acquisition.candidate_cv' | translate
+				}}</span>
+			</div>
+		</div>
+
+		<div class="col-xl-4 col-12 px-2">
+			<!-- Matching Rationale -->
+			<div class="rounded-top h-100 p-3 bg-green-light">
+				<h6 class="fw-bold mb-2">
+					<i class="text-success ri-brain-line mr-2"></i
+					>{{ 'talent_acquisition.matching_rationale' | translate }}
+				</h6>
+				<p class="fs-13 mb-0 text-muted">
+					{{ overallScoreReason }}
+				</p>
+			</div>
+		</div>
+	</div>
+</div>
+<ng-template #progressBar let-value="value">
+	<div>
+		<div class="d-flex justify-content-between fs-13">
+			<span>{{ value.name }}</span>
+			<span>{{ value.value }}%</span>
+		</div>
+		<ngb-progressbar height="8px" [type]="'success'" [value]="value.value"></ngb-progressbar>
+	</div>
+</ng-template>

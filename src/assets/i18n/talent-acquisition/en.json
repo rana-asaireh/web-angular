@@ -1,6 +1,13 @@
 {
     "talent_acquisition": {
+        "limited_alignment": "Limited Alignment",
         "recruitment_team": "Recruitment Team",
+        "matching_rationale": "Matching Rationale",
+        "work_experience": "Work Experience",
+        "special_matching_score": "Special Matching Score",
+        "ai_matching_percentage": "AI Matching Percentage",
+        "education": "Education",
+        "candidate_cv": "Candidate CV",
         "handled_by_recruitment_team": "Handled by Recruitment Team",
         "should_be_handled_by_recruitment_team": "This item should be handled by the recruitment team",
         "download_process_logs": "Download Process Logs",
@@ -12,6 +19,7 @@
         "education_information" : "Education Information",
         "submission_date" : "Submission Date",
         "schedule_interview" : "Schedule Interview",
+        "ai_skills": "Skills",
         "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",

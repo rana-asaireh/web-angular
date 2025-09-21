@@ -398,3 +398,5 @@ export const TEXT_DIRECTIONS = {
 export const MIME_TYPES = {
 	html: 'text/html',
 };
+
+export const AI_SCORE_THRESHOLD = 70;

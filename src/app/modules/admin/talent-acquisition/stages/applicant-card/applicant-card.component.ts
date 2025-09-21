@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -18,7 +17,6 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { decodeHtmlEntities } from '@shared/utilities/string';
-import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -44,7 +42,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	primaryActionKeys = ['move_candidate_to_next_stage', 'view_documents', 'reject_applicant'];
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
-	currentStageName: Stage | undefined;
+	currentStage: Stage | undefined;
 	hasPendingInterview = false;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -63,9 +61,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	canViewInternalDatabaseDetails = false;
 	weightedFormTotalScore = '';
+	isAdvancedAIMatchingEnabled = false;
 
 	constructor(
-		private router: Router,
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
@@ -76,7 +74,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	) {}
 
 	get currentStageDisplayName(): string {
-		return this.getFieldTranslation.transform(this.currentStageName);
+		return this.getFieldTranslation.transform(this.currentStage);
 	}
 
 	ngOnInit(): void {
@@ -98,9 +96,14 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
 		}
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
 		const currencyAbbreviation =
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 		this.defaultCurrency = decodeHtmlEntities({ str: currencyAbbreviation });
+		this.isAdvancedAIMatchingEnabled = this.websiteSettings?.advanced_ai_matching_enabled;
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -116,7 +119,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	setCurrentStage(): void {
-		this.currentStageName = this.applicantData?.job_post?.stages_clone?.find(
+		this.currentStage = this.applicantData?.job_post?.stages_clone?.find(
 			(stage: Stage) => stage?._id === this.applicantData?.current_stage.stage?._id,
 		);
 	}
@@ -164,42 +167,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.modalService.dismissAll();
 	}
 
-	translateField(item: any): string {
-		return (
-			item?.translations?.[this.currentLanguage]?.job_post ||
-			item?.translations?.[this.currentLanguage]?.job_seeker ||
-			item?.translations?.[this.currentLanguage]?.name ||
-			item?.job_post ||
-			item?.job_seeker ||
-			item?.name ||
-			''
-		);
-	}
-
 	checkboxUpdated(event: any): void {
 		this.applicantData.selected = event.control.value;
 		this.isSelected = event.control.value;
 		this.applicantToggled.emit(this.applicantData._id);
-	}
-
-	openApplication(): void {
-		if (this.openApplicationDetails) {
-			if (this.canViewApplicantDetails) {
-				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`], {
-					queryParams: this.query,
-				});
-			}
-		} else {
-			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-				size: 'xl',
-			});
-			modal.componentInstance.currentStage = this.currentStageName;
-			modal.componentInstance.application = this.applicantData;
-			modal.componentInstance.jobPost = this.applicantData.job_post;
-			modal.result.then(
-				_ => {},
-				() => {},
-			);
-		}
 	}
 }
