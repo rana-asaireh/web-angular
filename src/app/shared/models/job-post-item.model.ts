@@ -145,6 +145,7 @@ export interface JobPost {
 	is_pinned?: boolean;
 	job_vacancy_approvers?: Approver[];
 	current_job_vacancy_approvers?: Admin[];
+	uploaded_applicants_count?: number;
 }
 
 export interface SuggestedBy {
