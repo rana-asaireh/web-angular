@@ -87,6 +87,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							});
 						}
 					});
+					return throwError(error);
 				}
 
 				if (!navigator.onLine) {
