@@ -146,6 +146,13 @@ export interface JobPost {
 	job_vacancy_approvers?: Approver[];
 	current_job_vacancy_approvers?: Admin[];
 	uploaded_applicants_count?: number;
+	linkedin_integration?: JobPostLinkedInIntegration;
+}
+
+export interface JobPostLinkedInIntegration {
+	job_post: string;
+	status: string;
+	at?: Date;
 }
 
 export interface SuggestedBy {

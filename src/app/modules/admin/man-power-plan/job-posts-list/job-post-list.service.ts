@@ -12,7 +12,7 @@ import {
 	JobPostStatusApprover,
 	JobPostsTitlesList,
 } from '@shared/models/job-post.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
+import { JobPostHiringManager, JobPostLinkedInIntegration } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem, CloseJobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
@@ -40,11 +40,13 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostListService {
+	currentUserLanguage = '';
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
@@ -271,7 +273,10 @@ export class JobPostListService {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-	) {}
+		private getFieldTranslation: getFieldTranslationPipe,
+	) {
+		this.currentUserLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -755,6 +760,9 @@ export class JobPostListService {
 	getJobPostingProviders(): Observable<JobPostingServiceGetModel[]> {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
+				data.forEach((provider: JobPostingServiceGetModel) => {
+					provider.service_name = this.getFieldTranslation.transform(provider);
+				});
 				return data as JobPostingServiceGetModel[];
 			}),
 		);
@@ -1115,6 +1123,19 @@ export class JobPostListService {
 		);
 
 		return modalReference;
+	}
+
+	actionViaLinkedIn({
+		jobPostId,
+		payload,
+	}: {
+		jobPostId: string;
+		payload: JobPostLinkedInIntegration;
+	}): Observable<{}> {
+		return this.http.put<{}>(
+			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
+			payload,
+		);
 	}
 
 	getSuccessfulStageInfo({
