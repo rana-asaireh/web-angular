@@ -74,10 +74,8 @@ export class ApprovalStatusComponent implements OnInit {
 				return 'text-success';
 			case APPROVAL_STATUS.REJECTED:
 			case APPROVAL_STATUS.CANCELLED:
-			case APPROVAL_STATUS.EXPIRED:
 				return 'text-danger';
 			case APPROVAL_STATUS.ON_HOLD:
-			case APPROVAL_STATUS.PENDING:
 				return 'text-warning';
 			default:
 				return '';
