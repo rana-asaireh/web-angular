@@ -59,10 +59,6 @@ export class ApprovalStatusComponent implements OnInit {
 				return this.isShowLast ? 'others.last_approved' : 'others.approved';
 			case APPROVAL_STATUS.ACTIVE:
 				return 'talent_acquisition.published';
-			case APPROVAL_STATUS.PENDING:
-				return 'others.pending';
-			case APPROVAL_STATUS.EXPIRED:
-				return 'others.expired';
 			case APPROVAL_STATUS.CANCELLED:
 				return 'talent_acquisition.cancelled';
 			case APPROVAL_STATUS.ON_HOLD:
