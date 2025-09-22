@@ -1064,7 +1064,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	onRegistrationFormValueExists({ value }: { value: boolean }): void {
-		this.registrationFormIncludesMissingValues = value;
+		// if user cleared the registration form, then force "false"
+		const hasSelectedForms =
+			Array.isArray(this.formInitialValue?.jobseeker_registration_form) &&
+			this.formInitialValue.jobseeker_registration_form?.length > 0;
+
+		this.registrationFormIncludesMissingValues = value && hasSelectedForms;
 	}
 
 	ngOnDestroy(): void {
