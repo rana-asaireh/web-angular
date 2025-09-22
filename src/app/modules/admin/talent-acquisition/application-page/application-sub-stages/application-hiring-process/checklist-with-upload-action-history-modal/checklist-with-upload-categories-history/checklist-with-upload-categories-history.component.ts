@@ -5,9 +5,10 @@ import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistItemService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
-	selector: 'hyr-checklist-with-upload-categories-history-modal',
+	selector: 'hyr-checklist-with-upload-categories-history',
 	templateUrl: './checklist-with-upload-categories-history.component.html',
 	styleUrls: ['./checklist-with-upload-categories-history.component.scss'],
 })
@@ -21,12 +22,14 @@ export class ChecklistWithUploadCategoriesHistoryComponent implements OnInit {
 	@Input() withFilteration = false;
 	trackById = trackById;
 	categories: ActionCategory[] = [];
-	showEmptyMessage = false;
+	showStage = false;
+	currentLanguage = '';
 
-	constructor(private checklistItemService: ChecklistItemService) {}
+	constructor(private currentUserService: CurrentUserService, private checklistItemService: ChecklistItemService) {}
 
 	ngOnInit(): void {
 		this.loadCategories();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadCategories() {
@@ -41,9 +44,9 @@ export class ChecklistWithUploadCategoriesHistoryComponent implements OnInit {
 				}),
 			);
 		}
-		this.showEmptyMessage =
-			this.categories?.every(category => {
-				return !category.check_list?.length;
+		this.showStage =
+			this.categories?.some(category => {
+				return category.check_list?.length;
 			}) || false;
 	}
 }

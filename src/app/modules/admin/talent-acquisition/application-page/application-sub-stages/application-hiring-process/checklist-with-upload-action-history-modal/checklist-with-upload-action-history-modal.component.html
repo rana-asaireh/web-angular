@@ -4,28 +4,17 @@
 			<hyr-no-results-found label="others.no_form_found" [withMinVH100]="false"></hyr-no-results-found>
 		</div>
 		<ng-container *ngFor="let stage of stagesBeforeCurrentStageWithChecklist">
-			<div class="bg-primary-5 p-3 mb-3 rounded-lg">
-				<div class="mb-3">
-					<hyr-primary-card-wrapper [showHeader]="false">
-						<ng-template #itemTemplate>
-							<p class="font-weight-bold m-0">
-								{{stage?.translations?.[currentLanguage]?.name || stage?.name}}
-							</p>
-						</ng-template>
-					</hyr-primary-card-wrapper>
-				</div>
-				<hyr-checklist-with-upload-categories-history-modal
-					*ngIf="stagesBeforeCurrentStageWithChecklist"
-					[application]="application"
-					[jobPost]="jobPost"
-					[checklistValues]="checklistValues"
-					[currentStage]="stage"
-					[isLoading]="isLoading"
-					[editableMode]="editableMode"
-					[withFilteration]="withFilteration"
-				>
-				</hyr-checklist-with-upload-categories-history-modal>
-			</div>
+			<hyr-checklist-with-upload-categories-history
+				*ngIf="stagesBeforeCurrentStageWithChecklist"
+				[application]="application"
+				[jobPost]="jobPost"
+				[checklistValues]="checklistValues"
+				[currentStage]="stage"
+				[isLoading]="isLoading"
+				[editableMode]="editableMode"
+				[withFilteration]="withFilteration"
+			>
+			</hyr-checklist-with-upload-categories-history>
 		</ng-container>
 	</ng-template>
 </hyr-modal-wrapper>

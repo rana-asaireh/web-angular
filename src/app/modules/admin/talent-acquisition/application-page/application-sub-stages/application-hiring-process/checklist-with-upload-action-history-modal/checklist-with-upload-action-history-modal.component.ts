@@ -6,7 +6,6 @@ import { Applicant } from '@shared/models/applicant';
 import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -24,20 +23,14 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	stagesBeforeCurrentStageWithChecklist?: Stage[];
 	categories: ActionCategory[] = [];
-	currentLanguage = '';
 	modalSchema: ModalWrapper = {
 		isSubmitButtonShown: false,
 		title: 'talent_acquisition.onboarding_form_history',
 	};
 
-	constructor(
-		public activeModal: NgbActiveModal,
-		private checklistActionService: ChecklistActionService,
-		private currentUserService: CurrentUserService,
-	) {}
+	constructor(public activeModal: NgbActiveModal, private checklistActionService: ChecklistActionService) {}
 
 	ngOnInit(): void {
-		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadChecklistValues();
 	}
 	loadChecklistValues(): void {
