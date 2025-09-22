@@ -1124,6 +1124,19 @@ export class JobPostListService {
 		return modalReference;
 	}
 
+	actionViaLinkedIn({
+		jobPostId,
+		payload,
+	}: {
+		jobPostId: string;
+		payload: JobPostLinkedInIntegration;
+	}): Observable<{}> {
+		return this.http.put<{}>(
+			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
+			payload,
+		);
+	}
+
 	getSuccessfulStageInfo({
 		jobDetails,
 	}: {
@@ -1160,18 +1173,5 @@ export class JobPostListService {
 		jobDetails: JobPost | JobPostItem;
 	}): { currentSuccessfulCount: number; totalVacancies: number } {
 		return this.getSuccessfulStageInfo({ jobDetails });
-	}
-
-	actionViaLinkedIn({
-		jobPostId,
-		payload,
-	}: {
-		jobPostId: string;
-		payload: JobPostLinkedInIntegration;
-	}): Observable<{}> {
-		return this.http.put<{}>(
-			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
-			payload,
-		);
 	}
 }
