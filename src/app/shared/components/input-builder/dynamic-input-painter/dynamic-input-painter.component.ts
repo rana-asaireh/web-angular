@@ -553,7 +553,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 			return (
 				option.option === $event.value || // matches on "1st"
 				option._id === $event.key || // matches on db _id
-				option._id === $event.id?.toString() // matches if dropdown passed numeric id
+				option._id === $event.id // matches if dropdown passed numeric id
 			);
 		});
 
