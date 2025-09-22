@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { from, Observable, throwError } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -70,6 +70,29 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				// to handle when error is Blob (happens when downloading a file and get error)
+				if (error.error instanceof Blob) {
+					return from(error.error.text()).pipe(
+						switchMap(text => {
+							try {
+								const json = JSON.parse(text);
+								this.sendToastMessage({
+									errorMessage: json.message,
+									isHandleShowingMultipleErrorMessages: false,
+									messageType: 'danger',
+								});
+							} catch {
+								this.sendToastMessage({
+									errorMessage: 'others.api_error',
+									isHandleShowingMultipleErrorMessages: false,
+									messageType: 'danger',
+								});
+							}
+							return throwError(error);
+						}),
+					);
+				}
+
 				if (!navigator.onLine) {
 					const offlineMessage = this.translateService?.instant('others.offline_error');
 					this.toastService.showToastMessage({ message: offlineMessage, isWarning: true });
