@@ -390,6 +390,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	showInterviewSetup(): void {
+		this.interviewActionState.emit(false);
 		// load timezones...
 		// if we do not have any interview, then show setup interview form
 		combineLatest([
@@ -416,6 +417,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.prepareInterviewers();
 			}
 			this.formPrepared = true;
+			this.interviewActionState.emit(true);
 		});
 	}
 
