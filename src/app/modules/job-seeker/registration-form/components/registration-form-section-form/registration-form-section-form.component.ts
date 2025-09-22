@@ -728,28 +728,26 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				const otherFieldToBeEqualed = this.getAffectField(dependency.other_field_to_be_equaled);
 				let otherFieldToBeEqualedControl = null;
 
-				// get other field to be equaled in composite case
-				if (otherFieldToBeEqualed[0]?.subFieldIndex > -1) {
-					otherFieldToBeEqualedControl = this.sectionField(
-						otherFieldToBeEqualed[0].sectionIndex,
-						otherFieldToBeEqualed[0].fieldIndex,
-					);
-					otherFieldToBeEqualedControl = this.subFieldGroup(
-						otherFieldToBeEqualed[0].sectionIndex,
-						otherFieldToBeEqualed[0].fieldIndex,
-						otherFieldToBeEqualed[0].subFieldIndex,
-						otherFieldToBeEqualed[0].field.key,
-						otherFieldToBeEqualed[0].field.children[otherFieldToBeEqualed[0].subFieldIndex].key,
-					);
-					// get other field to be equaled in normal field case
-				} else {
-					otherFieldToBeEqualedControl = this.sectionField(
-						otherFieldToBeEqualed[0]?.sectionIndex,
-						otherFieldToBeEqualed[0]?.fieldIndex,
-					);
-				}
+				const { sectionIndex, fieldIndex, field, subFieldIndex, subField } = otherFieldToBeEqualed?.[0] || {};
 
-				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].field.key];
+				// composite case
+				if (subFieldIndex > -1) {
+					otherFieldToBeEqualedControl = this.subFieldGroup(
+						sectionIndex,
+						fieldIndex,
+						fieldData?.mainCompositeFieldIndex ?? -1,
+						field.key,
+						field.children[subFieldIndex].key,
+					);
+
+					otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[subField.key];
+
+					// normal field case
+				} else {
+					otherFieldToBeEqualedControl = this.sectionField(sectionIndex, fieldIndex);
+
+					otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[field.key];
+				}
 			}
 
 			if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
