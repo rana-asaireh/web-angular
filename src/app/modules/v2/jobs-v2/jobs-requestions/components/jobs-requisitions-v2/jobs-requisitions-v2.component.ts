@@ -115,6 +115,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
+		this.getPendingJobs();
 	}
 
 	checkPermissions(): void {
