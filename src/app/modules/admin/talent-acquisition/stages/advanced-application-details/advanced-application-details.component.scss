@@ -12,3 +12,20 @@
 	width: 90px;
 	height: 90px;
 }
+.ai-matching-container {
+	min-height: 100%;
+}
+
+.ai-matching-container::after {
+	content: '';
+	position: absolute;
+	left: 36;
+	bottom: -9px;
+	background-image: url('/assets/images/application/tile.svg');
+	background-repeat: no-repeat;
+	background-position: center;
+	object-fit: contain;
+	z-index: 222;
+	width: 24px;
+	height: 14px;
+}
