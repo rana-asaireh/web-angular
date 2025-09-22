@@ -885,6 +885,9 @@
         "import_users":"Import Users",
         "download_user_template": "Download Template",
         "feedback_questions": "Feedback Questions",
-        "question": "Question"
+        "question": "Question",
+        "reference_name": "Reference Name",
+        "contact_date": "Contact Date",
+        "employer": "Employer"
     }
 }

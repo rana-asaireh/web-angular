@@ -882,6 +882,9 @@
         "import_users":"استيراد المستخدمين",
         "download_user_template": "تحميل نموذج المستخدمين",
         "feedback_questions": "أسئلة التغذية الراجعة",
-        "question": "سؤال"
+        "question": "سؤال",
+        "reference_name": "اسم المرجع",
+        "contact_date": "تاريخ التواصل",
+        "employer": "جهة العمل"
     }
 }

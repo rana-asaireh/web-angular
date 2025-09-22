@@ -633,6 +633,7 @@ export const apiPaths = {
 			},
 			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
 			checklistVariables: `${environment.apiPath}/job-applications/{application_id}/checklist-variables`,
+			referenceCheckList: `${environment.apiPath}/job-applications/{application_id}/references-list`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
