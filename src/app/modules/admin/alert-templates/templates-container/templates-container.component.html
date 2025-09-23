@@ -141,8 +141,15 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 		<hyr-no-results-found
-			*ngIf="!selectedAlertTemplate"
-			[noResultsFound]="!!(!isLoading && isCustomTemplates && !this.alertTemplatesList?.custom_email?.length)"
+			*ngIf="
+				!!(
+					!isLoading &&
+					!selectedAlertTemplate &&
+					isCustomTemplates &&
+					!this.alertTemplatesList?.custom_email?.length
+				)
+			"
+			[noResultsFound]="true"
 			label="settings.email_templates.no_templates_found"
 			class="flex-grow-1"
 		></hyr-no-results-found>
