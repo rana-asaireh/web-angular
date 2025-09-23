@@ -2304,7 +2304,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.documentFileUpload = {
 			...this.documentFileUpload,
 			validations: {
-				...this.documentFileUpload.config,
+				...this.documentFileUpload.validations,
 				isIn: allowedUploadTypes || [],
 			},
 		};
