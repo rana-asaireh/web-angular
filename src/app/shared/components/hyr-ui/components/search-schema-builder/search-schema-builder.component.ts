@@ -319,7 +319,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			sharedOffersJobTitles: () => {
-				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const queryParams = this.route.snapshot.queryParams;
+				const offer_status = queryParams.status;
+				const param = {
+					term: name,
+					page: this.getPageForScroll(filterInput, loadMoreContent),
+					...(offer_status && {
+						offer_status,
+					}),
+				};
 				return this.jobListService.getOfferJobTitles(param).subscribe(data => {
 					const filterOptions = filterInput.options;
 					filterInput.options = data.docs.map((option: { title: string }) => {
