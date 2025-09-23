@@ -106,6 +106,7 @@ import { AdditionalInputsItemFormComponent } from './application-page/applicatio
 import { EditInchargeModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/edit-incharge-modal/edit-incharge-modal.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
 import { HrAvatarIntegrationModule } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.module';
+import { WeightedActionFormModalComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form-modal/weighted-action-form-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -200,6 +201,7 @@ const declarations = [
 		ReferenceCheckFormComponent,
 		AdditionalInputsItemFormComponent,
 		EditInchargeModalComponent,
+		WeightedActionFormModalComponent,
 	],
 	imports: [
 		CommonModule,

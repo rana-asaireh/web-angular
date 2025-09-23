@@ -12,6 +12,7 @@ import { BREAKING_SPACE } from '@shared/constants/unicodes';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -34,6 +35,7 @@ export class ApplicationCardComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
 	];
 	BREAKING_SPACE = BREAKING_SPACE;
+	weightedFormTotalScore = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -41,6 +43,7 @@ export class ApplicationCardComponent implements OnInit {
 		private router: Router,
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -50,6 +53,7 @@ export class ApplicationCardComponent implements OnInit {
 	private initializeData() {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.setWeightedFormTotalScore();
 	}
 
 	viewJobDetails({ applicantData }: { applicantData: Applicant }) {
@@ -84,5 +88,15 @@ export class ApplicationCardComponent implements OnInit {
 
 	get isOnHoldApplication(): boolean {
 		return !!this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
+	}
+
+	setWeightedFormTotalScore(): void {
+		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() ?? '';
+	}
+
+	openWeightedFormDetails(): void {
+		this.weightedActionFormService.openWeightedActionFormDetails({
+			application: this.applicantData,
+		});
 	}
 }
