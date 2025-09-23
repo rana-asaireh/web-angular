@@ -135,14 +135,17 @@ export function replaceAllTemplateVariablesOccurrences(
 		return '';
 	}
 	// Escape any special characters in the stringToBeReplaced to ensure that they are treated as literal characters in the regex.
-	let regex;
-	if (typeof stringToBeReplaced === 'string') {
-		const escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		regex = new RegExp(escapedStringToBeReplaced, 'g');
-	} else {
-		regex = stringToBeReplaced;
-	}
+	const regex = toGlobalRegex({ regex: stringToBeReplaced });
 	return content.replace(regex, valueToReplace || '');
+}
+
+function toGlobalRegex({ regex, flags = 'g' }: { regex: string | RegExp; flags?: string }): RegExp {
+	if (typeof regex === 'string') {
+		const escapedStringToBeReplaced = regex.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		return new RegExp(escapedStringToBeReplaced, flags);
+	} else {
+		return regex;
+	}
 }
 
 /**
