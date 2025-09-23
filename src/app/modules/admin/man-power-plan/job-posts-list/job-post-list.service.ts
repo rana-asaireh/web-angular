@@ -747,7 +747,7 @@ export class JobPostListService {
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
-	isJobNotPublished(jobPost: JobPostGETModel): boolean {
+	isJobNotPublished(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return [
 			JOB_STATUS.REQUESTED_REJECTED,
