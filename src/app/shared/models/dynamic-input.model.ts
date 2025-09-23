@@ -66,6 +66,7 @@ export interface DynamicInput {
 	is_joining_date_time?: boolean;
 	add_signature?: boolean;
 	accepted_upload_types?: string[];
+	sectionKey?: string;
 }
 
 export interface DynamicInputConfigs {
