@@ -8,10 +8,6 @@ import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
-import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
-import { TranslateService } from '@ngx-translate/core';
-import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,11 +26,7 @@ export class OfferLetterService {
 		},
 	};
 
-	constructor(
-		private http: HttpClient,
-		private currentUserService: CurrentUserService,
-		private translateService: TranslateService,
-	) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get offer letters list
@@ -151,61 +143,5 @@ export class OfferLetterService {
 			canUpdate: this.currentUserService.hasPermission(permissions.canUpdate),
 			canDelete: this.currentUserService.hasPermission(permissions.canDelete),
 		};
-	}
-
-	generateReferenceCheckVariables({
-		referenceCheckList,
-	}: {
-		referenceCheckList: ReferenceCheckEasyApprovalDetails[];
-	}): { name: string | RegExp; value: string }[] {
-		const localizedDatePipe = new LocalizedDatePipe(this.translateService);
-		const variables: {
-			name: string | RegExp;
-			value: string;
-		}[] = [];
-		const baseVariable = 'Reference_Details';
-		const tableHeader = `<table><thead><tr><td>${this.translateService.instant(
-			'talent_acquisition.reference_name',
-		)}</td><td>${this.translateService.instant(
-			'talent_acquisition.job_title',
-		)}</td><td>${this.translateService.instant(
-			'talent_acquisition.contact_date',
-		)}</td><td>${this.translateService.instant('talent_acquisition.employer')}</td></tr></thead><tbody>`;
-		let baseValue = tableHeader;
-		referenceCheckList.forEach((reference, index: number) => {
-			const referenceRow = this.generateReferenceRow({ reference, localizedDatePipe });
-			variables.push({
-				name: '${' + baseVariable + '_' + index + '}',
-				value: `${tableHeader}${referenceRow}</tbody></table>`,
-			});
-
-			baseValue += referenceRow;
-		});
-
-		baseValue += '</tbody></table>';
-		variables.push({
-			name: '${' + baseVariable + '}',
-			value: baseValue,
-		});
-
-		variables.push({
-			name: /\$\{Reference_Details_[0-9]+\}/g,
-			value: '',
-		});
-		return variables;
-	}
-
-	generateReferenceRow({
-		reference,
-		localizedDatePipe,
-	}: {
-		reference: ReferenceCheckEasyApprovalDetails;
-		localizedDatePipe: LocalizedDatePipe;
-	}): string {
-		const { reference_name, reference_job_title, reference_submission_date, reference_company_name } = reference;
-		return `<tr><td>${reference_name}</td><td>${reference_job_title}</td><td>${localizedDatePipe.transform(
-			reference_submission_date,
-			DEFAULT_DATE_FORMAT,
-		)}</td><td>${reference_company_name}</td></tr>`;
 	}
 }

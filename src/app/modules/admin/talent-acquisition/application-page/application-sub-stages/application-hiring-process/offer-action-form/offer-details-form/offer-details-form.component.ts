@@ -57,7 +57,6 @@ import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
-import { OfferLetterService } from '@modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -81,7 +80,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private offerDetailsFormService: OfferDetailsFormService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
-		private offerLettersService: OfferLetterService,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -1640,7 +1638,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					roleDescription: this.jobPost?.extra_details?.job_description,
 				}),
 			},
-			...this.offerLettersService.generateReferenceCheckVariables({
+			...this.documentHelperVariablesService.generateReferenceCheckVariables({
 				referenceCheckList: this.referenceCheckList,
 			}),
 			...this.checklistVariables,
@@ -1659,6 +1657,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string | RegExp; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
+			});
+			offer = this.documentHelperVariablesService.replaceUnmatchedVariables({
+				content: offer,
 			});
 			if (this.websiteSettings.enable_salary_percentage_calculation) {
 				offer = this.calculatePercentageSalary({ offer });
