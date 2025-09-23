@@ -1,6 +1,7 @@
 {
     "man_power_plan": {
         "multi_approval": "Multi Approval",
+        "inviews_interview": "AI Technical Interview",
         "send_to_unsuccessful":"Send to Unsuccessful",
         "generating_report" : "Generating report, it will be sent to your email.",
         "select_client" : "Select Client",

@@ -650,7 +650,15 @@
 		<ng-template #itemTemplate>
 			<ng-container *ngFor="let inviewsDropdown of inviewsDropdowns; let i = index">
 				<div class="mt-2 d-flex flex-wrap no-gutters row-gap-2">
-					<div class="col-12 col-xl-6 pr-xl-2">
+					<div
+						class="col-12 pr-xl-2"
+						[ngClass]="
+							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
+							AI_TECHNICAL_INTERVIEW
+								? 'col-xl-4'
+								: 'col-xl-6'
+						"
+					>
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsDropdown"
 							[formGroup]="form"
@@ -666,11 +674,50 @@
 							"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-12 col-xl-6 pl-xl-2">
+					<div
+						class="col-12 pr-xl-2"
+						[ngClass]="
+							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
+							AI_TECHNICAL_INTERVIEW
+								? 'col-xl-4'
+								: 'col-xl-6'
+						"
+					>
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsLanguageDropdowns[i]"
 							[formGroup]="form"
+							(dropDownChanged)="
+								selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
+								AI_TECHNICAL_INTERVIEW
+									? inviewsLanguageDropdownChanged({ value: $event?.event?.id })
+									: null
+							"
 							[keyReference]="keyReference"
+							[disabled]="
+								!canEditInviewsJobs ||
+								(!!numberOfApplications && !!!isCopy) ||
+								isDisabled ||
+								(isPublish && !canEditOnPublish)
+							"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div
+						*ngIf="
+							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
+							AI_TECHNICAL_INTERVIEW
+						"
+						class="col-12 pr-xl-2"
+						[ngClass]="
+							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
+							AI_TECHNICAL_INTERVIEW
+								? 'col-xl-4'
+								: 'col-xl-6'
+						"
+					>
+						<hyr-dynamic-input-painter
+							[inputData]="inviewsInterviewDropdown"
+							[formGroup]="form"
+							[keyReference]="inviewsInterviewDropdown.keyReference"
 							[disabled]="
 								!canEditInviewsJobs ||
 								(!!numberOfApplications && !!!isCopy) ||

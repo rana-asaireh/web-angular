@@ -35,6 +35,7 @@ import { ExtraField } from '@shared/models/extra-field.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
+import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
 
 @Injectable({
 	providedIn: 'root',
@@ -383,7 +384,7 @@ export class JobPostSubmitService {
 	generateInviewsJobsData(
 		formData: any,
 		selectedInviewsData: SelectedInviewsData,
-	): { stage_id: string; inviews_job_post: string; target_profile: string }[] {
+	): { stage_id: string; inviews_job_post: string; target_profile?: string }[] {
 		const inviewsStages: string[] = formData.stages?.filter((stage: string) => {
 			return (
 				selectedInviewsData?.[`inviews${stage}`] &&
@@ -391,11 +392,15 @@ export class JobPostSubmitService {
 			);
 		});
 		return inviewsStages?.map(inviewsStage => {
+			const isAiTechnicalInterview =
+				selectedInviewsData[`inviews_target_profile${inviewsStage}`]?.target_profile_type?.key ===
+				AI_TECHNICAL_INTERVIEW;
 			return {
 				stage_id: inviewsStage,
 				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
 				target_profile: selectedInviewsData[`inviews_target_profile${inviewsStage}`] as string,
 				interview_language: formData[`inviews_language${inviewsStage}`] as string,
+				ai_technical_interview: isAiTechnicalInterview ? (formData.inviews_interview as string) : undefined,
 			};
 		});
 	}
@@ -632,11 +637,14 @@ export class JobPostSubmitService {
 				selectedInviewsData[`inviews${job.stage_id}`] = job.inviews_job_post;
 				selectedInviewsData[`inviews_target_profile${job.stage_id}`] = job.target_profile;
 				selectedInviewsData[`inviews_language${job.stage_id}`] = job.interview_language;
-
 				(jobPostFormModel as any)[`inviews_target_profile${job.stage_id}`] = job.target_profile?._id;
+				const aiTechnicalInterview = job.ai_technical_interview;
+				if (aiTechnicalInterview) {
+					(jobPostFormModel as any).inviews_interview = aiTechnicalInterview;
+					(jobPostFormModel as any).ai_inviews_language = job.interview_language;
+				}
 			});
 		}
-
 		return jobPostFormModel;
 	}
 
