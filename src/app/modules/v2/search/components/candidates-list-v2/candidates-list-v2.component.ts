@@ -1,7 +1,7 @@
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
-import { JobSeekers, SelectionAction } from '@shared/models/applicant';
+import { BulkBodyModel, JobSeekers, SelectionAction } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -36,12 +36,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	@Input() hideExportToExcel = false;
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
-	@Output() bulkActionSubmitted = new EventEmitter<{
-		action: string;
-		canApplyCandidatesToJob?: boolean;
-		selectedApplicantsIds: string[];
-		allPagesSelected: boolean;
-	}>();
+	@Output() bulkActionSubmitted = new EventEmitter<BulkBodyModel>();
 	isPageSelected = false;
 	isAllPagesSelected = false;
 	formGroup = new FormGroup({});
