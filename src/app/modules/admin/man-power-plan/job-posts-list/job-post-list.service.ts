@@ -47,6 +47,13 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 })
 export class JobPostListService {
 	currentUserLanguage = '';
+	cancelApprovalAction: JobPostAction = {
+		key: JOB_POST_ITEM_ACTIONS.CANCEL_APPROVAL,
+		label: 'man_power_plan.cancel_job',
+		icon: 'ri-spam-3-line',
+		confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
+		permission: ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+	};
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
@@ -201,6 +208,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			permission: ADMIN_ROLES.JOB_POST_UPDATE,
 		},
+		this.cancelApprovalAction,
 	];
 
 	receivedJobActionsArr = [
@@ -235,6 +243,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
 			icon: 'ri-briefcase-4-fill',
 		},
+		this.cancelApprovalAction,
 	];
 
 	budgetVacancyApprovalActions = [
@@ -256,6 +265,7 @@ export class JobPostListService {
 			isReloadListOnSuccess: true,
 			toastMessage: 'man_power_plan.vacancy_approved_successfully',
 		},
+		this.cancelApprovalAction,
 	];
 	currentUserId = '';
 
@@ -507,7 +517,8 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ACTIVE) {
@@ -601,12 +612,20 @@ export class JobPostListService {
 		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const isJobPostOnHeld = this.isJobPostOnHold(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
+		const jobPostNotPublished = this.isJobNotPublished(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
 			superAdmin ||
 			isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 			this.isCurrentUserActionTurn(jobPost);
+		const canCancelApproval = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+		);
+		const allowedActions: JobPostAction[] = [];
+		if (canCancelApproval && jobPostNotPublished) {
+			allowedActions.push(this.cancelApprovalAction);
+		}
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
 			!superAdminTookAction &&
@@ -621,12 +640,14 @@ export class JobPostListService {
 		) {
 			const approvalActions = [JOB_POST_ITEM_ACTIONS.APPROVE_JOB, JOB_POST_ITEM_ACTIONS.REJECT_JOB];
 
-			return this.receivedJobActionsArr.filter(action => {
-				return (
-					(!isJobPostOnHeld && approvalActions.some(key => action.key.includes(key))) ||
-					action.key.includes(JOB_POST_ITEM_ACTIONS.DETAILS)
-				);
-			});
+			allowedActions.push(
+				...this.receivedJobActionsArr.filter(action => {
+					return (
+						(!isJobPostOnHeld && approvalActions.some(key => action.key.includes(key))) ||
+						[JOB_POST_ITEM_ACTIONS.DETAILS].includes(action.key)
+					);
+				}),
+			);
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (
@@ -641,17 +662,28 @@ export class JobPostListService {
 					!jobPost.basic_details.recruiters.length) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH))
 		) {
-			return this.receivedJobActionsArr.filter(action => {
-				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
-			});
+			allowedActions.push(
+				...this.receivedJobActionsArr.filter(action => {
+					return [JOB_POST_ITEM_ACTIONS.PUBLISH_JOB].includes(action.key);
+				}),
+			);
 		}
-		return [];
+		return allowedActions;
 	}
 
 	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
 		const defaultActions = this.getActionsByKeys({
 			keys: [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB],
 		});
+		const canCancelApproval = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+		);
+		const isJobNotPublished = this.isJobNotPublished(jobPost);
+
+		if (canCancelApproval && isJobNotPublished) {
+			defaultActions.push(this.cancelApprovalAction);
+		}
+
 		const latestStatusName = jobPost.latest_status.status.name;
 		if (latestStatusName === JOB_STATUS.VACANCY_REQUESTED_APPROVED) {
 			return [...defaultActions, ...this.getActionsByKeys({ keys: [JOB_POST_ITEM_ACTIONS.REQUEST_JOB] })];
@@ -713,6 +745,19 @@ export class JobPostListService {
 	isJobPostRejected(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
+	}
+
+	isJobNotPublished(jobPost: JobPostGETModel): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		return [
+			JOB_STATUS.REQUESTED_REJECTED,
+			JOB_STATUS.REQUESTED_APPROVED,
+			JOB_STATUS.REQUESTED_ON_HOLD,
+			JOB_STATUS.REQUESTED_PENDING,
+			JOB_STATUS.VACANCY_REQUESTED_APPROVED,
+			JOB_STATUS.VACANCY_REQUESTED_PENDING,
+			JOB_STATUS.VACANCY_REQUESTED_REJECTED,
+		].includes(latestStatus?.status?.name);
 	}
 
 	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel | JobPostItem): boolean {
