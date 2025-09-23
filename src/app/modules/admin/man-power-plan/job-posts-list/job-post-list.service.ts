@@ -795,12 +795,8 @@ export class JobPostListService {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
-	generateJobReport(id: string): Observable<{ file_key: string }> {
-		return this.http.get(`${apiPaths.admin.jobPosting.jobReport.replace('{id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	generateJobReport(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.jobReport.replace('{id}', id));
 	}
 	canShareJob(actions: JobAction[]): JobAction[] {
 		return actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER);
