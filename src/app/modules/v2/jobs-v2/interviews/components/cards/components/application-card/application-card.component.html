@@ -248,10 +248,7 @@
 		></hyr-button>
 
 		<div class="d-flex justify-content-center align-items-baseline no-gutters fs-14 flex-grow-1 flex-sm-grow-0">
-			<div
-				class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap"
-				[ngClass]="{ 'mr-2': !!weightedFormTotalScore }"
-			>
+			<div class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap">
 				{{ 'talent_acquisition.current_stage' | translate }}:{{ BREAKING_SPACE }}
 				<span class="text-primary">
 					{{
@@ -260,7 +257,7 @@
 			</div>
 			<span
 				*ngIf="weightedFormTotalScore"
-				class="pl-2 border-left col-auto cursor-pointer"
+				class="ml-2 pl-2 border-left col-auto cursor-pointer"
 				(click)="openWeightedFormDetails()"
 			>
 				{{ 'settings.stages_builder.calculated_score' | translate }}:

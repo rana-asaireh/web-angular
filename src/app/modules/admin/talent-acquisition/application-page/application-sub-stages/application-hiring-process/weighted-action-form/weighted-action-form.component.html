@@ -27,7 +27,7 @@
 						>
 					</span>
 					<hyr-button
-						*ngIf="!hideSaveButton"
+						*ngIf="canShowSaveButton"
 						[label]="'others.save'"
 						(clicked)="saveWeightedFormItemData()"
 						[disabled]="!formGroup.valid || !editableMode"
