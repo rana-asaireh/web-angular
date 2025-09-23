@@ -4,6 +4,11 @@
 			class="align-items-lg-center d-flex flex-column-reverse flex-md-row flex-wrap justify-content-between row-gap-2 w-100"
 		>
 			<div class="col-12 col-md-6 text-left p-0">
+				<div class="mb-2">
+					<hyr-job-post-number
+						[jobPostNumber]="applicantData?.job_post?.job_post_number"
+					></hyr-job-post-number>
+				</div>
 				<p class="d-flex flex-wrap flex-sm-nowrap no-gutters gap-1 mb-2 font-weight-bold">
 					<span
 						class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
