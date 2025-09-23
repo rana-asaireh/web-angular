@@ -23,6 +23,7 @@ import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Params } from '@angular/router';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Injectable({
 	providedIn: 'root',
@@ -683,5 +684,15 @@ export class ChecklistItemService {
 					}));
 				}),
 			);
+	}
+
+	getReferenceCheckList({
+		jobApplicationId,
+	}: {
+		jobApplicationId: string;
+	}): Observable<ReferenceCheckEasyApprovalDetails[]> {
+		return this.http.get<ReferenceCheckEasyApprovalDetails[]>(
+			apiPaths.admin.talentAcquisition.referenceCheckList.replace('{application_id}', jobApplicationId),
+		);
 	}
 }

@@ -56,6 +56,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -244,6 +245,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	checklistVariables: { name: string; value: string }[] = [];
+	referenceCheckList: ReferenceCheckEasyApprovalDetails[] = [];
 
 	ngOnInit(): void {
 		this.tableStyle = this.documentHelperVariablesService.getDefaultTableStyle;
@@ -303,6 +305,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		this.getChecklistItemsVariables();
+		this.getReferenceCheckList();
 	}
 
 	getHiringManagers(): string {
@@ -1069,6 +1072,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	getReferenceCheckList(): void {
+		this.checklistItemService
+			.getReferenceCheckList({
+				jobApplicationId: this.applicationId,
+			})
+			.subscribe((data: ReferenceCheckEasyApprovalDetails[]) => {
+				this.referenceCheckList = data;
+			});
+	}
+
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.numberOfDecimalDigits = this.websiteSettings.number_of_decimals_digits_for_benefits;
@@ -1643,6 +1656,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					roleDescription: this.jobPost?.extra_details?.job_description,
 				}),
 			},
+			...this.documentHelperVariablesService.generateReferenceCheckVariables({
+				referenceCheckList: this.referenceCheckList,
+			}),
 			...this.checklistVariables,
 		];
 
@@ -1657,8 +1673,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (offer) {
 			// replace offer variables
-			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
+			variablesToReplace.forEach((item: { name: string | RegExp; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
+			});
+			offer = this.documentHelperVariablesService.replaceUnmatchedVariables({
+				content: offer,
 			});
 			if (this.websiteSettings.enable_salary_percentage_calculation) {
 				offer = this.calculatePercentageSalary({ offer });
