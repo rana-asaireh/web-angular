@@ -1329,8 +1329,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						details: interview,
 					};
 				});
-				const aiInviewsLanguage = this.formInitialValue.ai_inviews_language;
-				if (this.formInitialValue.ai_inviews_language) {
+				const aiInviewsLanguage = this?.formInitialValue?.ai_inviews_language;
+				if (aiInviewsLanguage) {
 					this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
 						language: aiInviewsLanguage,
 					});
@@ -1343,6 +1343,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.inviewsInterviewDropdown.options = value
 			? this.getInviewsInterviewsBasedOnLanguage({ language: value })
 			: [];
+		this.form.patchValue({ inviews_interview: undefined });
 		this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
 	}
 
