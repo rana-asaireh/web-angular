@@ -140,10 +140,7 @@
 			<!-- Candidate CV -->
 			<div
 				class="d-flex flex-column justify-content-center fs-12 border rounded-top h-100 text-center analytic-container cursor-pointer p-3"
-				(click)="filesService.downloadFile({
-					fileKey: encodeURIComponent(applicantData.jobseeker?.cvs?.[0]?.file),
-					fileName: applicantData.jobseeker?.cvs?.[0]?.file_name
-				})"
+				(click)="downloadCV()"
 			>
 				<img class="align-self-center cv-image" src="assets/images/application/cv.png" />
 				<span class="text-headings fs-14 d-block mt-2">{{
@@ -160,7 +157,12 @@
 					>{{ 'talent_acquisition.matching_rationale' | translate }}
 				</h6>
 				<p class="fs-13 mb-0 text-muted">
-					{{ overallScoreReason }}
+					<ng-container *ngIf="totalAdvancedMatchingScore >= AI_SCORE_THRESHOLD; else noScoreTemplate">
+						{{ overallScoreReason }}
+					</ng-container>
+					<ng-template #noScoreTemplate>
+						{{ 'talent_acquisition.limited_alignment_description' | translate }}</ng-template
+					>
 				</p>
 			</div>
 		</div>

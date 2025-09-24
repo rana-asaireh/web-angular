@@ -9,6 +9,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { AI_SCORE_THRESHOLD } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-advanced-application-details',
@@ -30,7 +32,13 @@ export class AdvancedApplicationDetailsComponent {
 	AI_SCORE_THRESHOLD = AI_SCORE_THRESHOLD;
 	encodeURIComponent = encodeURIComponent;
 
-	constructor(public filesService: FilesService, public modalService: NgbModal, private router: Router) {}
+	constructor(
+		public filesService: FilesService,
+		public modalService: NgbModal,
+		private router: Router,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
 
 	openApplication(): void {
 		if (this.openApplicationDetails) {
@@ -50,6 +58,20 @@ export class AdvancedApplicationDetailsComponent {
 				_ => {},
 				() => {},
 			);
+		}
+	}
+
+	downloadCV(): void {
+		const cvFile = this.applicantData.jobseeker?.cvs.find(cv => cv.default);
+		if (cvFile) {
+			this.filesService.downloadFile({
+				fileKey: encodeURIComponent(cvFile?.file),
+				fileName: cvFile?.file_name,
+			});
+		} else {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+			});
 		}
 	}
 
