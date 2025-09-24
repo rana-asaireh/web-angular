@@ -34,7 +34,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() registrationFormStep: RegistrationFormStep | undefined;
 	@Input() sectionIndex!: number;
 	@Input() activeFieldIndex = -1; // will be used in case just we need to show one field in the section like profile case
-	@Input() activeStepNumber = 1; // will be used in case just we need to show one field in the section like profile case
+	@Input() activeStepNumber = 1;
 	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
