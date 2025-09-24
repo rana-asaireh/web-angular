@@ -174,12 +174,6 @@ export class JobActionsComponent implements OnInit {
 					),
 				});
 			},
-			error: () => {
-				this.toastService.showToastMessage({
-					message: this.translate.instant('man_power_plan.the_applicant_status_report_failed'),
-					isWarning: true,
-				});
-			},
 		});
 	}
 
