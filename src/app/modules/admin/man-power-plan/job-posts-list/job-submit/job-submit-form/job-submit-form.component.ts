@@ -3231,7 +3231,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const restoredOption = (this.selectedInviewsData?.[`${event?.input?.key}`] as InviewsTargetedProfileGetModel)
 			?._id;
 		const inviewsLanguageKey = event.input.key.replace('inviews_target_profile', 'inviews_language');
-		const selectedTatgetedProfile = event.event.id;
+		const selectedTargetedProfile = event.event.id;
 		const inviewsLanguage = this.inviewsLanguageDropdowns.find(input => {
 			return input.key === inviewsLanguageKey;
 		}) as DynamicInput;
@@ -3246,13 +3246,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			delete this.selectedInviewsData[event?.input?.key];
 		} else {
 			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
-				option => option._id === selectedTatgetedProfile,
+				option => option._id === selectedTargetedProfile,
 			)?.details;
 			this.form.get(inviewsLanguageKey)?.setValidators(Validators.required);
 			inviewsLanguage.validations = { exists: true };
-			this.modifyInviewsJobsOption(selectedTatgetedProfile, true);
+			this.modifyInviewsJobsOption(selectedTargetedProfile, true);
 		}
-		if (selectedTatgetedProfile === AI_TECHNICAL_INTERVIEW) {
+		if (selectedTargetedProfile === AI_TECHNICAL_INTERVIEW) {
 			const inviewsLanguageValue = this.form.value?.[inviewsLanguageKey];
 			if (inviewsLanguageValue) {
 				this.inviewsLanguageDropdownChanged({ value: inviewsLanguageValue });
