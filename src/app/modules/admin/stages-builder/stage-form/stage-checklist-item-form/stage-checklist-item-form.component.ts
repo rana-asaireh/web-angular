@@ -33,7 +33,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
-	FILE_TYPES,
+	CHECKLIST_FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	REFERENCE_CHECK,
@@ -499,13 +499,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
-		options: Object.keys(FILE_TYPES).map(label => {
+		options: Object.keys(CHECKLIST_FILE_TYPES).map(label => {
 			return {
-				_id: FILE_TYPES[label],
+				_id: CHECKLIST_FILE_TYPES[label],
 				option: this.translateService.instant(`fields_list.${label}`),
 			};
 		}),
-		answer: Object.values(FILE_TYPES),
+		answer: Object.values(CHECKLIST_FILE_TYPES),
 	};
 
 	inChargeRequiredError = false;
@@ -1101,15 +1101,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	documentUploadUpdated({ checked }: { checked: boolean }): void {
+		const allowedUploadTypesFormControl = this.form?.get(this.allowedUploadTypesInput.key);
 		if (checked) {
 			// by default its disabled, it will be enabled if its available for jobseeker.
 			this.enableDisableControl(this.candidateCanConfirm.key, false);
 			// incase of editMode, we need to handle previous selected data if DYNAMIC
 			this.inputTypeChanged({ id: this.itemObject?.input_definition?.type });
 			this.showCanApprove = true;
+			allowedUploadTypesFormControl?.setValidators([Validators.required]);
 		} else {
 			this.showCanApprove = false;
 			this.removeTwoWayUploadIncharge();
+			allowedUploadTypesFormControl?.clearValidators();
 		}
 		this.form?.get(this.isSensitiveDataCheckbox.key)?.setValue(false);
 		if (this.itemObject) {
