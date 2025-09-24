@@ -6,19 +6,6 @@
 	border: 1px solid transparent; /* Essential for the gradient to show through */
 }
 
-:host-context([dir='ltr']) {
-	.gradient-border-element {
-		background: linear-gradient(white, white) padding-box,
-			/* Inner background color */ linear-gradient(to right, #67d89a, #1c61b1) border-box; /* Gradient for the border */
-	}
-}
-:host-context([dir='rtl']) {
-	.gradient-border-element {
-		background: linear-gradient(white, white) padding-box,
-			/* Inner background color */ linear-gradient(to right, #1c61b1, #67d89a) border-box; /* Gradient for the border */
-	}
-}
-
 .cv-image {
 	width: 90px;
 	height: 90px;
@@ -36,7 +23,6 @@
 .ai-matching-container::after {
 	content: '';
 	position: absolute;
-	left: 36;
 	bottom: -9px;
 	background-image: url('/assets/images/application/tile.svg');
 	background-repeat: no-repeat;
@@ -45,4 +31,24 @@
 	z-index: 222;
 	width: 24px;
 	height: 14px;
+}
+
+:host-context([dir='ltr']) {
+	.gradient-border-element {
+		background: linear-gradient(white, white) padding-box,
+			/* Inner background color */ linear-gradient(to right, #67d89a, #1c61b1) border-box; /* Gradient for the border */
+	}
+
+	.ai-matching-container::after {
+		left: 36px;
+	}
+}
+:host-context([dir='rtl']) {
+	.gradient-border-element {
+		background: linear-gradient(white, white) padding-box,
+			/* Inner background color */ linear-gradient(to right, #1c61b1, #67d89a) border-box; /* Gradient for the border */
+	}
+	.ai-matching-container::after {
+		right: 36px;
+	}
 }

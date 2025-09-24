@@ -30,6 +30,12 @@ export class CircleProgressBarComponent implements AfterViewInit {
 		lg: 'fs-36',
 	};
 
+	titleSizeFont = {
+		sm: 'fs-10',
+		md: 'fs-14',
+		lg: 'fs-30',
+	};
+
 	ngAfterViewInit(): void {
 		this.drawBar();
 	}
