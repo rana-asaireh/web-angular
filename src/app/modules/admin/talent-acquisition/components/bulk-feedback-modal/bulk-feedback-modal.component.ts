@@ -23,7 +23,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
+import {
+	BULK_FEEDBACK_FILTER_BY,
+	BULK_FEEDBACK_SELECTION_CRITERIA,
+	BULK_FEEDBACK_UPLOAD_SHEET_NAME,
+} from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CC_STAKEHOLDERS_KEY, BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
@@ -152,11 +156,18 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			},
 		],
 	};
+	alignedCheckbox: DynamicInput = {
+		key: 'not_aligned',
+		label: 'talent_acquisition.not_aligned',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true, removeControllerOnDestroy: true },
+	};
 
 	notifyCandidate: DynamicInput | undefined;
 	ccStakeholders: DynamicInput | undefined;
 	language = '';
 	BULK_FEEDBACK_SELECTION_CRITERIA = BULK_FEEDBACK_SELECTION_CRITERIA;
+	BULK_FEEDBACK_FILTER_BY = BULK_FEEDBACK_FILTER_BY;
 	bulkFileUpload!: FileUpload;
 	isLoading = false;
 	progress = 0;
@@ -166,6 +177,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	canShowNotifyCcStakeHolder: undefined | boolean = false;
 	bccStakeholders: DynamicInput | undefined;
 	canShowNotifyBccStakeholders = false;
+	canShowNotAllignedCheckbox = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -200,6 +212,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
+		this.canShowNotAllignedCheckbox = websiteSettings.enable_advanced_ai_matching;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
 		if (websiteSettings.matching_score_enabled) {
 			this.filter = {
@@ -444,7 +457,15 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		modalRef?: NgbModalRef;
 	} = {}): void {
 		const formValue = this.formGroup.value;
-		const { notify_candidate, bcc_stakeholders, cc_stakeholders, stage, filter, selectionCriteria } = formValue;
+		const {
+			notify_candidate,
+			bcc_stakeholders,
+			cc_stakeholders,
+			stage,
+			filter,
+			selectionCriteria,
+			not_aligned,
+		} = formValue;
 		const stakeholderData = notify_candidate
 			? this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)
 			: null;
@@ -453,6 +474,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			selected_stage: stage,
 			filter,
 			range: this.sliderRange,
+			not_aligned,
 			selection_criteria: selectionCriteria,
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? notify_candidate : false,

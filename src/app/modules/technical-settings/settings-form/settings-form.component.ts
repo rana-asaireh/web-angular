@@ -244,12 +244,29 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	advancedAiMatchingEnabled: DynamicInput = {
-		key: 'enable_advance_ai_matching',
-		label: 'technical_settings.enable_advance_ai_matching',
+		key: 'enable_advanced_ai_matching',
+		label: 'technical_settings.enable_advanced_ai_matching',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	advancedAiMatchingThreshold: DynamicInput = {
+		key: 'advanced_ai_matching_threshold',
+		label: 'technical_settings.advanced_ai_matching_threshold',
+		answer: ['70'],
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			hideTopLabel: true,
+			removeControllerOnDestroy: true,
+		},
+		validations: {
+			exists: true,
+			isFloat: true,
+			min: 1,
+			max: 100,
 		},
 	};
 	enableToggleUser: DynamicInput = {
@@ -1832,7 +1849,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
 				enable_salary_scale_on_shortlist_candidate,
-				enable_advance_ai_matching,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -1862,6 +1879,7 @@ export class SettingsFormComponent implements OnInit {
 				login_and_signup_section_visibility,
 				token_refresh_enabled,
 				token_expiry_time,
+				advanced_ai_matching_threshold,
 				default_language,
 				targeted_org_structure_enabled,
 				add_job,
@@ -2073,7 +2091,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_routing_docs = show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage = job_seeker_can_see_current_process_stage;
 			formValue.enable_salary_scale_on_shortlist_candidate = enable_salary_scale_on_shortlist_candidate;
-			formValue.enable_advance_ai_matching = enable_advance_ai_matching;
+			formValue.enable_advanced_ai_matching = enable_advanced_ai_matching;
 			formValue.job_seeker_can_reschedule_interview = job_seeker_can_reschedule_interview;
 			formValue.jobseeker_view_enabled = jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = enable_jobseeker_view_as_internal;
@@ -2125,6 +2143,7 @@ export class SettingsFormComponent implements OnInit {
 			this.defaultNumberOfTimeTokenExpired.answer = [
 				token_expiry_time?.toString() || SESSION_TIMEOUT_PERIOD + '',
 			];
+			this.advancedAiMatchingThreshold.answer = [advanced_ai_matching_threshold?.toString()];
 			formValue.default_language = default_language;
 			formValue.targeted_org_structure_enabled = targeted_org_structure_enabled;
 			formValue.add_job = add_job;
@@ -2469,7 +2488,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages,
 				job_seeker_can_see_current_process_stage,
 				enable_salary_scale_on_shortlist_candidate,
-				enable_advance_ai_matching,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -2582,6 +2601,7 @@ export class SettingsFormComponent implements OnInit {
 				upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required,
 				token_expiry_time,
+				advanced_ai_matching_threshold,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side,
@@ -2693,7 +2713,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages: job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage: job_seeker_can_see_current_process_stage || false,
 				enable_salary_scale_on_shortlist_candidate: enable_salary_scale_on_shortlist_candidate || false,
-				enable_advance_ai_matching,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:
@@ -2856,6 +2876,7 @@ export class SettingsFormComponent implements OnInit {
 				upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required,
 				token_expiry_time: !!token_refresh_enabled ? token_expiry_time : SESSION_TIMEOUT_PERIOD,
+				advanced_ai_matching_threshold,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side,

@@ -103,7 +103,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		const currencyAbbreviation =
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 		this.defaultCurrency = decodeHtmlEntities({ str: currencyAbbreviation });
-		this.isAdvancedAIMatchingEnabled = this.websiteSettings?.enable_advance_ai_matching;
+		this.isAdvancedAIMatchingEnabled = this.websiteSettings?.enable_advanced_ai_matching;
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {

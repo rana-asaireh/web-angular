@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -8,7 +8,6 @@ import { ChecklistWithUploadModalComponent } from '../../application-page/applic
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
-import { AI_SCORE_THRESHOLD } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -17,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './advanced-application-details.component.html',
 	styleUrls: ['./advanced-application-details.component.scss'],
 })
-export class AdvancedApplicationDetailsComponent {
+export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() canViewApplicantDetails = false;
 	@Input() openApplicationDetails = false;
 	@Input() currentLanguage = '';
@@ -29,7 +28,7 @@ export class AdvancedApplicationDetailsComponent {
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() currentStage: Stage | undefined;
-	AI_SCORE_THRESHOLD = AI_SCORE_THRESHOLD;
+	aiMatchingThreshold = 70;
 	encodeURIComponent = encodeURIComponent;
 
 	constructor(
@@ -39,6 +38,10 @@ export class AdvancedApplicationDetailsComponent {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
+
+	ngOnInit(): void {
+		this.aiMatchingThreshold = Number(this.websiteSettings.advanced_ai_matching_threshold) || 70;
+	}
 
 	openApplication(): void {
 		if (this.openApplicationDetails) {
