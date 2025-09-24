@@ -1348,7 +1348,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	getInviewsInterviewsBasedOnLanguage({ language = '' }: { language?: string }): DynamicOption[] {
-		const languageName = this.inviewsLanguages.find(lang => lang._id === language)?.details.name as string;
+		const languageName = this.inviewsLanguages.find(({ _id }) => _id === language)?.details.name as string;
 		return this.inviewsInterviewsOptions.filter(interviewOption => {
 			return interviewOption.details.language === languageName;
 		});
@@ -3904,6 +3904,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			.forEach(controlName => {
 				this.form.get(controlName)?.disable({ emitEvent: false });
 			});
+	}
+
+	isAiTechnicalInterviewSelected({ dropdownKey }: { dropdownKey: string }): boolean {
+		return this.selectedInviewsData[dropdownKey]?.target_profile_type?.key === AI_TECHNICAL_INTERVIEW;
+	}
+
+	get isInviewsDropdownsDisabled(): boolean {
+		return (
+			!this.canEditInviewsJobs ||
+			(!!this.numberOfApplications && !this.isCopy) ||
+			this.isDisabled ||
+			(this.isPublish && !this.canEditOnPublish)
+		);
 	}
 
 	openApproversModal({ orgStructureLevel }: { orgStructureLevel: Level }): void {

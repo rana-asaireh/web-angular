@@ -653,8 +653,7 @@
 					<div
 						class="col-12 pr-xl-2"
 						[ngClass]="
-							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
-							AI_TECHNICAL_INTERVIEW
+							isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
 								? 'col-xl-4'
 								: 'col-xl-6'
 						"
@@ -666,19 +665,13 @@
 							(dropDownCleared)="inviewsDropdownChanged($event, true)"
 							(dropDownSearch)="loadInviewsJobs($event)"
 							[keyReference]="keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
-							"
+							[disabled]="isInviewsDropdownsDisabled"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
 						class="col-12 pr-xl-2"
 						[ngClass]="
-							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
-							AI_TECHNICAL_INTERVIEW
+							isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
 								? 'col-xl-4'
 								: 'col-xl-6'
 						"
@@ -687,37 +680,23 @@
 							[inputData]="inviewsLanguageDropdowns[i]"
 							[formGroup]="form"
 							(dropDownChanged)="
-								selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
-								AI_TECHNICAL_INTERVIEW
+								isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
 									? inviewsLanguageDropdownChanged({ value: $event?.event?.id })
 									: null
 							"
 							[keyReference]="keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
-							"
+							[disabled]="isInviewsDropdownsDisabled"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
-						*ngIf="
-							selectedInviewsData[inviewsDropdown.key]?.target_profile_type?.key ===
-							AI_TECHNICAL_INTERVIEW
-						"
+						*ngIf="isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })"
 						class="col-12 col-xl-4 pr-xl-2"
 					>
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsInterviewDropdown"
 							[formGroup]="form"
 							[keyReference]="inviewsInterviewDropdown.keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
-							"
+							[disabled]="isInviewsDropdownsDisabled"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
