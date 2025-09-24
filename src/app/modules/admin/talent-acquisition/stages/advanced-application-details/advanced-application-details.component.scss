@@ -4,23 +4,16 @@
 
 .gradient-border-element {
 	border: 1px solid transparent; /* Essential for the gradient to show through */
-
-	background: linear-gradient(white, white) padding-box,
-		/* Inner background color */ linear-gradient(to right, #67d89a, #1c61b1) border-box; /* Gradient for the border */
 }
 
 :host-context([dir='ltr']) {
 	.gradient-border-element {
-		border: 1px solid transparent; /* Essential for the gradient to show through */
-
 		background: linear-gradient(white, white) padding-box,
 			/* Inner background color */ linear-gradient(to right, #67d89a, #1c61b1) border-box; /* Gradient for the border */
 	}
 }
 :host-context([dir='rtl']) {
 	.gradient-border-element {
-		border: 1px solid transparent; /* Essential for the gradient to show through */
-
 		background: linear-gradient(white, white) padding-box,
 			/* Inner background color */ linear-gradient(to right, #1c61b1, #67d89a) border-box; /* Gradient for the border */
 	}
