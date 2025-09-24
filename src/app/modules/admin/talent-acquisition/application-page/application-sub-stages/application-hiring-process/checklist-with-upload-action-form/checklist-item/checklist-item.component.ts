@@ -62,6 +62,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SignatureData } from '@shared/models/dynamic-document.model';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -139,6 +140,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isCompositeType = false;
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
+	isMultiPeriodJoiningDateCalendar = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -156,9 +158,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private joiningDateInputService: JoiningDateFieldService,
 		private profileSchemaService: ProfileSchemaService,
 		private filesService: FilesService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.isMultiPeriodJoiningDateCalendar = this.websiteSettingsService.getWebsiteSettings().enable_multi_period_joining_date_calendar;
 		setTimeout(() => {
 			this.initializeUserData();
 			this.processInputDefinition();
@@ -298,7 +302,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
 		const inputDefinition = this.item.input_definition;
-		const { allowed_joining_days = [], selected_joining_dates = [], answer } = inputDefinition || {};
+		const { answer = [] } = inputDefinition || {};
+		let { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
+		this.isMultiPeriodJoiningDateCalendar ? (allowed_joining_days = []) : (selected_joining_dates = []);
 
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
@@ -551,6 +557,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			cc_stakeholders: boolean;
 			cc_stakeholders_emails: string[];
 			cc_stakeholders_roles: string[];
+			bcc_stakeholders: boolean;
+			bcc_stakeholders_emails: string[];
+			bcc_stakeholders_roles: string[];
 		};
 	}): void {
 		const checklistApprovalPayload = {

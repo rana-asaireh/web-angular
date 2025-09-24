@@ -69,7 +69,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+			mainHint: 'settings.stages_builder.notify_hiring_manager_hint',
 		},
 	};
 	arabicName: InputBase<string> = new TextBox({
@@ -484,6 +484,9 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								bcc_stakeholders,
+								bcc_stakeholders_emails,
+								bcc_stakeholders_roles,
 								request_on_demand,
 								assign_incharge_during_hiring_process,
 								additional_inputs,
@@ -543,6 +546,9 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									bcc_stakeholders,
+									bcc_stakeholders_emails,
+									bcc_stakeholders_roles,
 									request_on_demand,
 									assign_incharge_during_hiring_process,
 									use_as_variable,
@@ -838,6 +844,9 @@ export class StageFormComponent implements OnInit {
 					email: emailItem.email?._id || emailItem.email,
 				})),
 			})),
+			bcc_stakeholders: !!(
+				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
+			),
 		};
 	}
 

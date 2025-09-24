@@ -66,6 +66,11 @@
 							[itemDetails]="stageDetails"
 							[canAddEmail]="true"
 						></hyr-cc-stakeholder>
+						<hyr-bcc-stakeholder
+							[formGroup]="form"
+							[itemDetails]="stageDetails"
+							[canAddEmail]="true"
+						></hyr-bcc-stakeholder>
 						<ng-container *ngIf="!stageDetails?.fixed">
 							<hyr-form-input
 								class="text-transform-none"

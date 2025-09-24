@@ -67,6 +67,7 @@ export class ImportUsersModalComponent implements OnInit {
 	}
 
 	importUsers(): void {
+		this.isLoading = true;
 		this.usersService.importUsers(this.usersList).subscribe({
 			next: (response: { errors?: ImportUserError[] }) => {
 				if (response.errors?.length) {
@@ -80,6 +81,10 @@ export class ImportUsersModalComponent implements OnInit {
 			},
 			error: (err: HttpErrorResponse) => {
 				this.errorsList = err?.error?.errors || [];
+				this.isLoading = false;
+			},
+			complete: () => {
+				this.isLoading = false;
 			},
 		});
 	}
@@ -122,6 +127,7 @@ export class ImportUsersModalComponent implements OnInit {
 				first_name,
 				last_name,
 				email,
+				employee_number,
 				mobile_number,
 				job_title,
 				roles,
@@ -141,6 +147,7 @@ export class ImportUsersModalComponent implements OnInit {
 				job_title: this.getValue({ cell: job_title }),
 				roles: this.splitAndDeduplicateInput({ input: roles }),
 				admin_org_structures: this.splitAndDeduplicateInput({ input: admin_org_structures }),
+				employee_number: this.getValue({ cell: employee_number }),
 				delegate_to: this.getValue({ cell: delegate_to }),
 				delegate_roles: this.splitAndDeduplicateInput({ input: delegate_roles }),
 				not_specified:

@@ -872,7 +872,7 @@
         "share_with_in_charge": "مشاركة مع المسؤول",
         "share_item_with_in_charge": "مشاركة العنصر مع المستخدمين المسؤولين",
         "select_in_charge_users": "حدد المسؤولين المستخدمين",
-        "reference_check_candidate_name_at_job_title": "التحقق من مرجع {{candidateName}} لوظيفة {{jobTitle}} ",
+        "reference_check_candidate_name_at_job_title": "التحقق من مرجع {{candidateName}}",
         "please_fill_out_the_following_form": "يرجى تعبئة النموذج التالي",
         "reference_feedback": "ملاحظات المرجع",
         "referrer_name": "اسم المرجع",
@@ -891,6 +891,9 @@
         "import_users":"استيراد المستخدمين",
         "download_user_template": "تحميل نموذج المستخدمين",
         "feedback_questions": "أسئلة التغذية الراجعة",
-        "question": "سؤال"
+        "question": "سؤال",
+        "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟",
+        "job_post_closed_successfully": "تم إغلاق الوظيفة بنجاح",
+        "error_closing_job_post": "خطأ في إغلاق الوظيفة"
     }
 }

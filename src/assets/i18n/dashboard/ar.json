@@ -1,5 +1,8 @@
 {
     "dashboard": {
+        "sign_offer_date":"تاريخ توقيع العرض",
+        "interview_date" :"تاريخ المقابلة",
+        "job_code" : "رمز الوظيفة",
         "candidate_joining_date":"تاريخ انضمام المرشح",
         "candidate":"مرشح",
         "admin":"حساب مسؤول",
@@ -320,6 +323,13 @@
         "job_seekers_registration_sources": "مصادر تسجيل الباحثين عن عمل",
         "job_seekers_registration_sources_by_gender": "مصادر تسجيل الباحثين عن عمل حسب الجنس",
         "days_ago": "منذ أيام",
+        "personal_email" : "البريد الإلكتروني الشخصي",
+        "remaining_days" : "الأيام المتبقية",
+        "unit":"الوحدة",
+        "grade" : "الدرجة",
+        "company":"الشركة",
+        "induction" :"الانضمام",
+        "direct_manager":"المدير المباشر",
         "application": "الطلبات",
         "education": "مجال الدراسة",
         "social_media": "وسائل التواصل الاجتماعي",

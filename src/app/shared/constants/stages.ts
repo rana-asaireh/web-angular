@@ -45,6 +45,7 @@ export const STAGE_ACTIONS = {
 	BOARDING_LIST: 'boarding_list',
 	ASSESSMENT: 'assessment',
 	WEIGHTED_FORM: 'weighted_form',
+	HR_AVATAR_INTEGRATION: 'hr_avatar_integration',
 };
 
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
@@ -216,6 +217,8 @@ export const SUBMISSION_STATUS = {
 
 export const CC_STAKEHOLDERS_DROPDOWN_KEY = 'cc_stakeholders_dropdown';
 export const CC_STAKEHOLDERS_KEY = 'cc_stakeholders';
+export const BCC_STAKEHOLDERS_DROPDOWN_KEY = 'bcc_stakeholders_dropdown';
+export const BCC_STAKEHOLDERS_KEY = 'bcc_stakeholders';
 
 export const CHECKLIST_INCHARGE_STATUS = {
 	WAITING: 'WAITING', // Not his role yet

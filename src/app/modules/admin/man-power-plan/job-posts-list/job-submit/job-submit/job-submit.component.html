@@ -52,6 +52,9 @@
 	[selectedInviewsData]="selectedInviewsData"
 	[isLoading]="isLoading"
 	[visibilityFormStatus]="visibilityFormStatus"
+	[approversLevels]="approversLevels"
+	(approversLevelsChange)="approversLevels = $event"
+	[jobPostTechnicalSettingsDisabledFields]="jobPostTechnicalSettingsDisabledFields"
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields

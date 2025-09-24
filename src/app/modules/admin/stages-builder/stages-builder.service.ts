@@ -188,6 +188,7 @@ export class StagesBuilderService {
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
 			order: 3,
 			cc_stakeholders: !!formValue.cc_stakeholders,
+			bcc_stakeholders: !!formValue.bcc_stakeholders,
 			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
 			allowed_joining_days: formValue?.allowed_joining_days || [],
 			...(isNotNullable(templateId) && { stage_template: templateId }),
@@ -206,25 +207,53 @@ export class StagesBuilderService {
 
 	splitStakeholdersEmailsAndRoles({
 		cc_stakeholders_dropdown,
+		bcc_stakeholders_dropdown,
 		cc_stakeholders,
+		bcc_stakeholders,
 	}: {
 		cc_stakeholders_dropdown: string[];
+		bcc_stakeholders_dropdown: string[];
 		cc_stakeholders: boolean;
-	}): { cc_stakeholders_roles: string[]; cc_stakeholders_emails: string[] } {
-		if (cc_stakeholders === false) {
-			return { cc_stakeholders_roles: [], cc_stakeholders_emails: [] };
-		}
-		const cc_stakeholders_emails: string[] = [];
-		const cc_stakeholders_roles: string[] = [];
+		bcc_stakeholders: boolean;
+	}): {
+		cc_stakeholders_roles: string[];
+		cc_stakeholders_emails: string[];
+		bcc_stakeholders_roles: string[];
+		bcc_stakeholders_emails: string[];
+	} {
+		let cc_stakeholders_emails: string[] = [];
+		let cc_stakeholders_roles: string[] = [];
+		let bcc_stakeholders_emails: string[] = [];
+		let bcc_stakeholders_roles: string[] = [];
 		const stakeholderRolesKeys = Object.values(STAKEHOLDERS_USERS_TYPES);
-		cc_stakeholders_dropdown?.forEach(stakeholder => {
-			stakeholderRolesKeys.includes(stakeholder)
-				? cc_stakeholders_roles.push(stakeholder)
-				: cc_stakeholders_emails.push(stakeholder);
-		});
+
+		if (cc_stakeholders === false) {
+			cc_stakeholders_roles = [];
+			cc_stakeholders_emails = [];
+		} else {
+			cc_stakeholders_dropdown?.forEach(stakeholder => {
+				stakeholderRolesKeys.includes(stakeholder)
+					? cc_stakeholders_roles.push(stakeholder)
+					: cc_stakeholders_emails.push(stakeholder);
+			});
+		}
+
+		if (bcc_stakeholders === false) {
+			bcc_stakeholders_roles = [];
+			bcc_stakeholders_emails = [];
+		} else {
+			bcc_stakeholders_dropdown?.forEach(stakeholder => {
+				stakeholderRolesKeys.includes(stakeholder)
+					? bcc_stakeholders_roles.push(stakeholder)
+					: bcc_stakeholders_emails.push(stakeholder);
+			});
+		}
+
 		return {
 			cc_stakeholders_emails,
 			cc_stakeholders_roles,
+			bcc_stakeholders_emails,
+			bcc_stakeholders_roles,
 		};
 	}
 
@@ -261,6 +290,13 @@ export class StagesBuilderService {
 
 	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
 		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
+	}
+
+	combineBccStakeholders({
+		bcc_stakeholders_roles = [],
+		bcc_stakeholders_emails = [],
+	}: Stage | CheckListItem): string[] {
+		return [...bcc_stakeholders_roles, ...bcc_stakeholders_emails];
 	}
 
 	enableDisableInchargeLevels({

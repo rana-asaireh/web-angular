@@ -361,7 +361,12 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					this.templateData.notification_title = res.notification_title;
 					this.templateData.notification_content = res.notification_content;
 					this.templateData.translations = res.translations;
-					this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
+					this.templateData.notification_translations = res.notification_translations;
+					this.editorContent = this.getEditorContent({
+						templateData: this.templateData,
+						alertType: this.alertType,
+						lang: this.selectedLanguage,
+					});
 					this.formGroup.controls.subject?.patchValue(
 						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
 					);
@@ -369,6 +374,21 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 				});
 			})
 			.catch(() => {});
+	}
+
+	getEditorContent({
+		templateData,
+		alertType,
+		lang,
+	}: {
+		templateData: AlertTemplate;
+		alertType: string;
+		lang: string;
+	}): string {
+		if (alertType === ALERT_TYPE.NOTIFICATION) {
+			return templateData.notification_translations?.[lang]?.notification_content || '';
+		}
+		return templateData.translations?.[lang]?.content || '';
 	}
 
 	editorContentChanged(editorContent: string): void {
