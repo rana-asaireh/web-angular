@@ -30,16 +30,11 @@ import { TranslateService } from '@ngx-translate/core';
 	providedIn: 'root',
 })
 export class UsersService {
-	onBehalfTranslation = '';
-	commaTranslation = '';
 	constructor(
 		private http: HttpClient,
 		private fullNamePipe: FullNamePipe,
 		private translateService: TranslateService,
-	) {
-		this.onBehalfTranslation = this.translateService.instant('others.on_behalf');
-		this.commaTranslation = this.translateService.instant('others.comma_v4');
-	}
+	) {}
 
 	getUsersList(params?: { [param: string]: number | string | string[] | boolean | undefined }): Observable<any> {
 		if (params) {
@@ -218,7 +213,11 @@ export class UsersService {
 		const delegateeUserFullName = delegatee?.full_name || user?.delegatee?.full_name;
 
 		return `${delegateeUserFullName || userFullName || ''}${
-			delegateeUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${userFullName}` : ``
+			delegateeUserFullName
+				? `${this.translateService.instant('others.comma_v4')} ${this.translateService.instant(
+						'others.on_behalf',
+				  )} ${userFullName}`
+				: ``
 		}`;
 	}
 }
