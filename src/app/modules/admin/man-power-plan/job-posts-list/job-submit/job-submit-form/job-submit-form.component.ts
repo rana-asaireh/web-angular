@@ -85,6 +85,8 @@ import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
 import { isEmptyValue } from '@shared/utilities/helpers';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1191,6 +1193,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private hiringProgramsService: HiringProgramService,
 		private modalService: NgbModal,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
 	) {}
 
 	ngOnInit(): void {
@@ -3858,5 +3862,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.approversLevelsChange.emit(approvers);
 			})
 			.catch(() => {});
+	}
+
+	getBenefitsIconSrc({ fileKey }: { fileKey: string }): string {
+		let iconSrc = '';
+		this.filesService.getFile(fileKey).subscribe(res => {
+			const objectURL = URL.createObjectURL(res);
+			iconSrc = this.sanitizer.bypassSecurityTrustUrl(objectURL) as string;
+		});
+		return iconSrc;
 	}
 }

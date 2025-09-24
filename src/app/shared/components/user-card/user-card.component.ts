@@ -13,6 +13,8 @@ import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -46,6 +48,8 @@ export class UserCardComponent implements OnInit {
 		private authService: AuthService,
 		private socketService: SocketService,
 		private rolesService: RolesService,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
 	) {}
 
 	ngOnInit(): void {
@@ -65,10 +69,10 @@ export class UserCardComponent implements OnInit {
 					roles: currentUser.roles,
 				});
 				if (currentUser.profile_picture) {
-					this.userLogo = apiPaths.files.getFile.replace(
-						'{file_key}',
-						encodeURIComponent(currentUser.profile_picture),
-					);
+					this.filesService.getFile(currentUser.profile_picture).subscribe(res => {
+						const objectURL = URL.createObjectURL(res);
+						this.userLogo = this.sanitizer.bypassSecurityTrustUrl(objectURL) as string;
+					});
 				} else {
 					this.userLogo = '';
 				}
