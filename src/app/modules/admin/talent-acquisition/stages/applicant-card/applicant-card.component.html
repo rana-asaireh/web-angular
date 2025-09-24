@@ -43,7 +43,7 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<hyr-application-details
-				*ngIf="false"
+				*ngIf="!isAdvancedAIMatchingEnabled"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
 				[canViewApplicantDetails]="canViewApplicantDetails"
@@ -56,7 +56,7 @@
 				[currentStage]="currentStage"
 			></hyr-application-details>
 			<hyr-advanced-application-details
-				*ngIf="true"
+				*ngIf="isAdvancedAIMatchingEnabled"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
 				[canViewApplicantDetails]="canViewApplicantDetails"

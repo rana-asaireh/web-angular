@@ -10,7 +10,7 @@
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
-        "advanced_ai_matching_enabled" : "Enable Advanced AI Matching",
+        "enable_advance_ai_matching" : "Enable Advanced AI Matching",
         "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",

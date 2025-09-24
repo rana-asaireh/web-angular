@@ -17,13 +17,11 @@
 			</hyr-profile-general-info-card>
 		</div>
 
-		<div
-			class="col-xl-3 col-12 px-2"
-			*ngIf="jobDetails?.scoring_criteria_size || jobDetails?.scoring_criteria_clone?.length"
-		>
+		<div class="col-xl-3 col-12 px-2">
 			<!-- Special Matching Score -->
 			<div
 				class="d-flex flex-column justify-content-center fs-12 gradient-border-element rounded-top h-100 text-center analytic-container p-3"
+				*ngIf="jobDetails?.scoring_criteria_size || jobDetails?.scoring_criteria_clone?.length"
 			>
 				<hyr-circle-progress-bar
 					[value]="
@@ -43,7 +41,7 @@
 		<div class="col-xl-4 col-12 px-2">
 			<!-- AI Matching Score with progress bars -->
 			<div
-				class="d-flex flex-wrap flex-column-reverse flex-xxl-row gradient-border-element ai-matching-container rounded p-3 row-gap-3"
+				class="d-flex flex-wrap flex-column-reverse flex-xxl-row align-content-center justify-content-center justify-content-xxl-start gradient-border-element ai-matching-container rounded p-3 row-gap-3"
 			>
 				<ng-container *ngIf="totalAdvancedMatchingScore >= AI_SCORE_THRESHOLD">
 					<div class="d-flex flex-wrap col-xxl-6 col-12 px-2 row-gap-3">
@@ -87,7 +85,7 @@
 					</div>
 				</ng-container>
 				<div class="col-12" *ngIf="totalAdvancedMatchingScore < AI_SCORE_THRESHOLD">
-					<div class="d-flex justify-content-center col-12 px-2 text-center mt-2">
+					<div class="d-flex justify-content-center col-12 px-2 text-center">
 						<hyr-circle-progress-bar
 							[value]="100"
 							title="talent_acquisition.limited_alignment"

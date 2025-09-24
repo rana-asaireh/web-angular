@@ -16,7 +16,7 @@
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
-        "advanced_ai_matching_enabled" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
+        "enable_advance_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",

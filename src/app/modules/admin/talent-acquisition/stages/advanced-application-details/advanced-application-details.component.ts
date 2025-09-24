@@ -75,4 +75,8 @@ export class AdvancedApplicationDetailsComponent {
 	get totalAdvancedMatchingScore(): number {
 		return this.applicantData?.advanced_matching_score?.total_score ?? 0;
 	}
+
+	get isScoringCriteriaEnabled(): boolean {
+		return !!(this.jobDetails?.scoring_criteria_size || this.jobDetails?.scoring_criteria_clone?.length);
+	}
 }
