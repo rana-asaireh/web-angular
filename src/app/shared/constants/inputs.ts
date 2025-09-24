@@ -264,13 +264,18 @@ export const EXTENSIONS_MAP: { [key: string]: string[] } = {
 	'application/vnd.ms-excel': ['xls'],
 };
 
-export const FILE_TYPES: { [key: string]: string } = {
+export const CHECKLIST_FILE_TYPES: { [key: string]: string } = {
 	XLSX: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 	XLS: 'application/vnd.ms-excel',
 	PDF: 'application/pdf',
 	DOCX: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 	DOC: 'application/msword',
 	IMAGE: 'image/*',
+};
+
+export const FILE_TYPES: { [key: string]: string } = {
+	...CHECKLIST_FILE_TYPES,
+	VIDEO: 'video/*',
 };
 
 export const REJECTION_REASON = 'rejection_reason';
