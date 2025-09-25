@@ -2027,20 +2027,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			inchargeOfficersInputs: this.inchargeOfficersInputs,
 			officers: this.officers,
 		});
-		const inchargeLevels = this?.form?.value?.inchargeLevels;
-		const incharageLevelsLastIndex = inchargeLevels?.length - 1;
-		const inchargeOfficers = inchargeLevels?.[incharageLevelsLastIndex]?.incharge_officers || [];
-		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
-		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
-		const availableOptions: Option[] = this.filterAvailableOfficersOptions({ officers: this.selectedUsers });
-		//Filter last incharge officer level from first approver officer level
-		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = this.inchargeOfficersInputs[
-			incharageLevelsLastIndex
-		].options?.filter(({ _id }) => !officerApprovers?.includes(_id));
-		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableOptions };
+		this.inchargeOfficers = { ...this.inchargeOfficers };
 		this.officerApprovers = {
 			...this.officerApprovers,
-			options: availableOptions,
 		};
 		this.getCanConfirm(this.form?.getRawValue());
 	}
