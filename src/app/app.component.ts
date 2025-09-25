@@ -13,6 +13,8 @@ import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
+import { fromEvent } from 'rxjs';
+import { filter, distinctUntilChanged, map } from 'rxjs/operators';
 
 @Component({
 	selector: 'hyr-root',
@@ -53,6 +55,7 @@ export class AppComponent implements OnInit {
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();
 		this.backButtonService.generatePreviousUrl();
+		this.reloadOnLanguageChange();
 	}
 
 	// to handle when the user click on reload, close tab, close browser
@@ -61,6 +64,22 @@ export class AppComponent implements OnInit {
 		if (this.browsingService.getHasUnsavedChanges()) {
 			$event.returnValue = true;
 		}
+	}
+	/**
+	 * Listens for changes to the 'language' item in localStorage across different browser tabs.
+	 * If the language is changed in another tab, this will trigger a page reload
+	 * to ensure the application reflects the newly selected language.
+	 */
+	reloadOnLanguageChange(): void {
+		fromEvent<StorageEvent>(window, 'storage')
+			.pipe(
+				filter(event => event.key === 'language'),
+				map(event => event.newValue),
+				distinctUntilChanged(),
+			)
+			.subscribe(() => {
+				location.reload();
+			});
 	}
 
 	readLanguageFromUrl(): void {
