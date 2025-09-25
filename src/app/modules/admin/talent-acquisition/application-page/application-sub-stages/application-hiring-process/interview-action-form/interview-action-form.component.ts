@@ -1108,7 +1108,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadInterviewExtraFields(): void {
 		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
 			this.interviewAdditionalInputs = extraFields;
-			console.log({ extraFields });
 		});
 	}
 }
