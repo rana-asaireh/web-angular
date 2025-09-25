@@ -271,8 +271,14 @@ export class UserModalComponent implements OnInit {
 			[this.canRequestJob.key]: user.can_request_job,
 			[this.canReceiveApplicant.key]: user.can_receive_applicant,
 		});
-		this.canRequestJobUpdated();
-		this.canReceiveApplicantUpdated();
+		this.ensureAtLeastOneSelected({
+			primaryKey: this.canRequestJob.key,
+			fallbackKey: this.canReceiveApplicant.key,
+		});
+		this.ensureAtLeastOneSelected({
+			primaryKey: this.canReceiveApplicant.key,
+			fallbackKey: this.canRequestJob.key,
+		});
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
 			if (!orgStructureFoundedInOptions) {
@@ -397,19 +403,12 @@ export class UserModalComponent implements OnInit {
 		});
 	}
 
-	canRequestJobUpdated(): void {
-		if (this.form.getRawValue()[this.canRequestJob.key]) {
-			this.form.get(this.canReceiveApplicant.key)?.enable();
-		} else {
-			this.form.get(this.canReceiveApplicant.key)?.disable();
-		}
-	}
+	ensureAtLeastOneSelected({ primaryKey, fallbackKey }: { primaryKey: string; fallbackKey: string }): void {
+		const primaryControl = this.form.get(primaryKey);
+		const fallbackControl = this.form.get(fallbackKey);
 
-	canReceiveApplicantUpdated(): void {
-		if (this.form.getRawValue()[this.canReceiveApplicant.key]) {
-			this.form.get(this.canRequestJob.key)?.enable();
-		} else {
-			this.form.get(this.canRequestJob.key)?.disable();
+		if (!primaryControl?.value && !fallbackControl?.value) {
+			fallbackControl?.setValue(true, { emitEvent: false });
 		}
 	}
 

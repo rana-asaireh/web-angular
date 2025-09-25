@@ -63,13 +63,23 @@
 					<hyr-dynamic-input-painter
 						[inputData]="canRequestJob"
 						[formGroup]="form"
-						(checkboxUpdated)="canRequestJobUpdated()"
+						(checkboxUpdated)="
+							ensureAtLeastOneSelected({
+								primaryKey: canRequestJob.key,
+								fallbackKey: canReceiveApplicant.key
+							})
+						"
 					>
 					</hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						[inputData]="canReceiveApplicant"
 						[formGroup]="form"
-						(checkboxUpdated)="canReceiveApplicantUpdated()"
+						(checkboxUpdated)="
+							ensureAtLeastOneSelected({
+								primaryKey: canReceiveApplicant.key,
+								fallbackKey: canRequestJob.key
+							})
+						"
 						class="mx-4"
 					>
 					</hyr-dynamic-input-painter>
