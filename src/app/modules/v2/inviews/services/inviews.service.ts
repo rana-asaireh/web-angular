@@ -65,6 +65,12 @@ export class InviewsService {
 		);
 	}
 
+	getInterviews(data: { apiLink: string }): Observable<InviewsLookup[]> {
+		return this.http.get<InviewsLookup[]>(
+			apiPaths.integrations.inviews.getInterviews.replace('{api}', data.apiLink),
+		);
+	}
+
 	getBigFiveMapping(apiLink: string): Observable<BigFiveMapper> {
 		return this.http.get<BigFiveMapper>(apiPaths.integrations.inviews.getBigFiveMappings.replace('{api}', apiLink));
 	}
@@ -268,10 +274,11 @@ export class InviewsService {
 				country: selectedInviewsData.country || undefined,
 				city: selectedInviewsData.city || undefined,
 				sector: selectedInviewsData.sector || undefined,
-				interview_lang: formData?.[`inviews_language${stage}`],
+				interview_lang: formData?.inviews_interview ? formData?.[`inviews_language${stage}`] : undefined,
 				target_profile: items,
 				type: (target_profile_type as InviewsType).key,
 				pass_score: test_pass_percentage,
+				ai_technical_interview: formData?.inviews_interview,
 			};
 		});
 	}

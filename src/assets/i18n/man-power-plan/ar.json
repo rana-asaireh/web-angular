@@ -5,6 +5,7 @@
         "reject_action": "رفضها",
         "send_to_unsuccessful":"ارسال الى الطلبات غير الناجحة",
         "multi_approval": "الموافقة المتعددة",
+        "inviews_interview": "المقابلة التقنية بالذكاء الاصطناعي",
         "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
         "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",

@@ -1061,6 +1061,7 @@ export const apiPaths = {
 			getInviewsTypes: `${environment.apiPath}/target-profile/types`,
 			getDescriptionFromInviewsType: `${environment.apiPath}/integrations/inviews/{type}/post-description`,
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
+			getInterviews: `${environment.apiPath}/integrations/inviews/interviews`,
 		},
 		nafath: {
 			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,

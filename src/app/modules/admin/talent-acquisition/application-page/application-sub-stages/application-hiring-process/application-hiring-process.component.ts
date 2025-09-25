@@ -61,7 +61,7 @@ import {
 	inviewsInvitationStatus,
 } from '@shared/models/inviews.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
-import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
+import { AI_TECHNICAL_INTERVIEW, INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
@@ -143,7 +143,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	canShareInterview = false;
 	cuurentLanguage = '';
 	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
-	inviewsJobDetails: InviewsJobDetails | undefined = { name: '' };
+	inviewsJobDetails: InviewsJobDetails | undefined = { title: '', type: AI_TECHNICAL_INTERVIEW };
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
@@ -486,7 +486,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.isInviewsLoading = true;
 		this.inviewsSubscription = undefined;
 		this.inviewsInvitationStatus = { status: '' };
-		this.inviewsJobDetails = { name: '' };
+		this.inviewsJobDetails = { title: '', type: AI_TECHNICAL_INTERVIEW };
 		this.inviewsInterviewResult = undefined;
 		this.currentInviewsInvitation = this.application.inviews_invitations?.find(invitation => {
 			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
