@@ -72,7 +72,7 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { isNotNullable, objectDeepCopy } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
-import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
+import { InviewsTargetedProfileGetModel, InviewsType, SelectedInviewsData } from '@shared/models/inviews.model';
 import { ActivatedRoute } from '@angular/router';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
@@ -3907,7 +3907,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	isAiTechnicalInterviewSelected({ dropdownKey }: { dropdownKey: string }): boolean {
-		return this.selectedInviewsData[dropdownKey]?.target_profile_type?.key === AI_TECHNICAL_INTERVIEW;
+		return (
+			((this.selectedInviewsData[dropdownKey] as InviewsTargetedProfileGetModel)
+				?.target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW
+		);
 	}
 
 	get isInviewsDropdownsDisabled(): boolean {

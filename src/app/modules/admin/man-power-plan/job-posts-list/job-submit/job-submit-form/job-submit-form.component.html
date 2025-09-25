@@ -669,11 +669,11 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
-						class="col-12 pr-xl-2"
+						class="col-12"
 						[ngClass]="
 							isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
-								? 'col-xl-4'
-								: 'col-xl-6'
+								? 'col-xl-4 px-xl-2'
+								: 'col-xl-6 pl-xl-2'
 						"
 					>
 						<hyr-dynamic-input-painter
@@ -690,7 +690,7 @@
 					</div>
 					<div
 						*ngIf="isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })"
-						class="col-12 col-xl-4 pr-xl-2"
+						class="col-12 col-xl-4 pl-xl-2"
 					>
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsInterviewDropdown"

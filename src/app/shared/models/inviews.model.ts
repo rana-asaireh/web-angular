@@ -236,5 +236,5 @@ export interface SelectedInviewsData {
 	country: string;
 	city: string;
 	sector: string;
-	[key: string]: any;
+	[key: string]: InviewsTargetedProfileGetModel | string;
 }

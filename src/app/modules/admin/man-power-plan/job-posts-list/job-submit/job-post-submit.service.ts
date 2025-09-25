@@ -29,7 +29,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
-import { SelectedInviewsData } from '@shared/models/inviews.model';
+import { InviewsTargetedProfileGetModel, InviewsType, SelectedInviewsData } from '@shared/models/inviews.model';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
@@ -393,8 +393,8 @@ export class JobPostSubmitService {
 		});
 		return inviewsStages?.map(inviewsStage => {
 			const isAiTechnicalInterview =
-				selectedInviewsData[`inviews_target_profile${inviewsStage}`]?.target_profile_type?.key ===
-				AI_TECHNICAL_INTERVIEW;
+				((selectedInviewsData[`inviews_target_profile${inviewsStage}`] as InviewsTargetedProfileGetModel)
+					?.target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW;
 			return {
 				stage_id: inviewsStage,
 				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
