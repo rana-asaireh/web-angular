@@ -894,9 +894,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			{ name: 'name', value: event.data?.term || '' },
 		];
 		if (
-			this.filterByOrg || this.websiteSettings?.multi_employer_enabled
-				? !this.currentUserService.isSiteEmployer
-				: !this.currentUserService.isSuperAdmin()
+			(this.filterByOrg || this.websiteSettings?.multi_employer_enabled
+				? !this.currentUserService.isSiteEmployer()
+				: !this.currentUserService.isSuperAdmin()) &&
+			this.selectedOrgStructure?._id
 		) {
 			params.push({
 				name: 'org_structures',
