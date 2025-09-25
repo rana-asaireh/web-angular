@@ -20,6 +20,7 @@ import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Injectable({
 	providedIn: 'root',
@@ -677,5 +678,15 @@ export class ChecklistItemService {
 					}));
 				}),
 			);
+	}
+
+	getReferenceCheckList({
+		jobApplicationId,
+	}: {
+		jobApplicationId: string;
+	}): Observable<ReferenceCheckEasyApprovalDetails[]> {
+		return this.http.get<ReferenceCheckEasyApprovalDetails[]>(
+			apiPaths.admin.talentAcquisition.referenceCheckList.replace('{application_id}', jobApplicationId),
+		);
 	}
 }

@@ -888,6 +888,9 @@
         "question": "Question",
         "close_job_confirmation_message": "Moving this candidate to 'Successful' will fully fill the job vacancies. Do you want to close the job now?",
         "job_post_closed_successfully": "Job post closed successfully",
-        "error_closing_job_post": "Error closing job post"
+        "error_closing_job_post": "Error closing job post",
+         "reference_name": "Reference Name",
+        "contact_date": "Contact Date",
+        "employer": "Employer"
     }
 }
