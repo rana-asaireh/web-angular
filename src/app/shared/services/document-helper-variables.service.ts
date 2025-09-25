@@ -181,7 +181,9 @@ export class DocumentHelperVariablesService {
 			name: string | RegExp;
 			value: string;
 		}[] = [];
-		const tableHeader = `<table><thead><tr><td>${this.translateService.instant(
+		const tableHeader = `<div>${
+			this.defaultTableStyle
+		}<table class='main-table reference-table'><thead><tr><td>${this.translateService.instant(
 			'talent_acquisition.reference_name',
 		)}</td><td>${this.translateService.instant(
 			'talent_acquisition.job_title',
@@ -193,13 +195,13 @@ export class DocumentHelperVariablesService {
 			const referenceRow = this.generateReferenceRow({ reference });
 			variables.push({
 				name: '${' + baseVariable + '_' + index + '}',
-				value: `${tableHeader}${referenceRow}</tbody></table>`,
+				value: `${tableHeader}${referenceRow}</tbody></table></div>`,
 			});
 
 			baseValue += referenceRow;
 		});
 
-		baseValue += '</tbody></table>';
+		baseValue += '</tbody></table></div>';
 		variables.push({
 			name: '${' + baseVariable + '}',
 			value: baseValue,
