@@ -901,6 +901,8 @@
         "error_closing_job_post": "Error closing job post",
          "reference_name": "Reference Name",
         "contact_date": "Contact Date",
-        "employer": "Employer"
+        "employer": "Employer",
+        "candidates_invited_successfully": "Candidates invited successfully",
+        "eligible_candidates": "Eligible Candidates"
     }
 }

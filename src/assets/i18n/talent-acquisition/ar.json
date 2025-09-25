@@ -898,7 +898,10 @@
         "error_closing_job_post": "خطأ في إغلاق الوظيفة",
         "reference_name": "اسم المرجع",
         "contact_date": "تاريخ التواصل",
-        "employer": "جهة العمل"
+        "employer": "جهة العمل",
+         "candidates_invited_successfully": "تم دعوة المرشحين",
+        "eligible_candidates": "المشرحون المؤهلون"
+
     
     }
 }
