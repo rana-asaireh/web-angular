@@ -24,7 +24,7 @@ export class CandidateSearchV2Component implements OnInit {
 	@Input() isInitialLoad = true;
 	@Input() selectionActions: SelectionAction[] = [];
 	@Input() showSelectAllPages = false;
-	@Input() hideExportToExcel = false;
+	@Input() showExportToExcel = true;
 	candidates!: JobSeekers | undefined;
 	searchData!: ElasticResponse;
 	limit = DEFAULT_LIST_LIMIT;

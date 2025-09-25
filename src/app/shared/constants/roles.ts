@@ -166,6 +166,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_CHANGE_APPROVERS: 'jobPost_change_approvers',
 	JOB_POST_CHANGE_RECRUITERS: 'jobPost_change_recruiters',
 	JOB_POST_SUGGESTED_CANDIDATES: 'jobPost_suggested_candidates',
+	JOB_POST_ELIGIBLE_CANDIDATES: 'jobPost_eligible_candidates',
 	JOB_POST_ANALYTICS: 'jobPost_analytics',
 	JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS: 'jobPost_recruiter_can_see_all_jobs',
 	JOB_POST_UPDATE_VACANCY_APPROVERS: 'jobPost_update_vacancy_approvers',

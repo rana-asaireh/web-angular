@@ -33,7 +33,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	@Input() folderId = '';
 	@Input() selectionActions: SelectionAction[] = [];
 	@Input() showSelectAllPages = false;
-	@Input() hideExportToExcel = false;
+	@Input() showExportToExcel = true;
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	@Output() bulkActionSubmitted = new EventEmitter<BulkBodyModel>();
@@ -100,7 +100,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 			this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		}
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
-		this.canExportToExcel = this.candidateSearchService.hasCandidateSearchExportToExcelPermission();
+		if (this.showExportToExcel) {
+			this.canExportToExcel = this.candidateSearchService.hasCandidateSearchExportToExcelPermission();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

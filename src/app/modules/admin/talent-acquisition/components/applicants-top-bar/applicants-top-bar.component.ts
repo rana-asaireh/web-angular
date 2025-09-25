@@ -75,6 +75,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canUpdateScoringCriteria = false;
 	canShowBulkFeedBack = false;
 	canShareWithClient = false;
+	canShowEligibleCandidates = false;
 	isShareWithClientEnabled = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
@@ -248,6 +249,9 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.canAccessApplicantAnalysis =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
+		this.canShowEligibleCandidates = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_POST_ELIGIBLE_CANDIDATES,
+		);
 	}
 
 	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
