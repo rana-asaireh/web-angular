@@ -46,9 +46,9 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { InternalDataHubService } from '@modules/v2/internal-data-hub/services/internal-data-hub.service';
 import { FilesService } from '@shared/services/files.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
