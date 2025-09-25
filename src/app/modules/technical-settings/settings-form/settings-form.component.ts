@@ -259,7 +259,6 @@ export class SettingsFormComponent implements OnInit {
 		answer: ['70'],
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
-			hideTopLabel: true,
 			removeControllerOnDestroy: true,
 		},
 		validations: {
