@@ -49,6 +49,7 @@ export class JobPostListService {
 		icon: 'ri-spam-3-line',
 		confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
 		permission: ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+		roles: [],
 	};
 	allJobPostActions: JobPostAction[] = [
 		{
