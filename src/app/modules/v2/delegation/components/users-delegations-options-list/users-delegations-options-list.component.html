@@ -22,7 +22,7 @@
 		>
 			{{ 'others.back_to_my_account' | translate }}
 		</p>
-		<ng-container *ngFor="let delegationUser of user?.delegated_users">
+		<ng-container *ngFor="let delegationUser of user?.delegated_users; trackBy: trackByUser">
 			<p
 				ngbDropdownItem
 				*ngIf="delegationUser.user._id !== user?.on_behalf?._id"
