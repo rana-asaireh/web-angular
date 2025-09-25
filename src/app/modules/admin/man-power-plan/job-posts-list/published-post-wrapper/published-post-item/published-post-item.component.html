@@ -76,6 +76,12 @@
 						{{ 'man_power_plan.expires_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
 					</div>
+					<div class="text-color">
+						{{ 'man_power_plan.visible_to_jobseeker' | translate }}:
+						<span class="text-dark">{{
+							(jobPost?.visible_to_jobseeker ? 'man_power_plan.yes' : 'man_power_plan.no') | translate
+						}}</span>
+					</div>
 				</div>
 				<div>
 					<div
