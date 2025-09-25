@@ -253,21 +253,6 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	advancedAiMatchingThreshold: DynamicInput = {
-		key: 'advanced_ai_matching_threshold',
-		label: 'technical_settings.advanced_ai_matching_threshold',
-		answer: ['70'],
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			removeControllerOnDestroy: true,
-		},
-		validations: {
-			exists: true,
-			isFloat: true,
-			min: 1,
-			max: 100,
-		},
-	};
 	enableToggleUser: DynamicInput = {
 		key: 'jobseeker_view_enabled',
 		label: 'technical_settings.enable_toggle_user',
@@ -1878,7 +1863,6 @@ export class SettingsFormComponent implements OnInit {
 				login_and_signup_section_visibility,
 				token_refresh_enabled,
 				token_expiry_time,
-				advanced_ai_matching_threshold,
 				default_language,
 				targeted_org_structure_enabled,
 				add_job,
@@ -2142,7 +2126,6 @@ export class SettingsFormComponent implements OnInit {
 			this.defaultNumberOfTimeTokenExpired.answer = [
 				token_expiry_time?.toString() || SESSION_TIMEOUT_PERIOD + '',
 			];
-			this.advancedAiMatchingThreshold.answer = [advanced_ai_matching_threshold?.toString()];
 			formValue.default_language = default_language;
 			formValue.targeted_org_structure_enabled = targeted_org_structure_enabled;
 			formValue.add_job = add_job;
@@ -2600,7 +2583,6 @@ export class SettingsFormComponent implements OnInit {
 				upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required,
 				token_expiry_time,
-				advanced_ai_matching_threshold,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side,
@@ -2875,7 +2857,6 @@ export class SettingsFormComponent implements OnInit {
 				upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required,
 				token_expiry_time: !!token_refresh_enabled ? token_expiry_time : SESSION_TIMEOUT_PERIOD,
-				advanced_ai_matching_threshold,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
 				hide_jobs_status_from_candidate_side,

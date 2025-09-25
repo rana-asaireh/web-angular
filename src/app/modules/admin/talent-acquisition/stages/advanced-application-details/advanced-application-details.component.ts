@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
 	selector: 'hyr-advanced-application-details',
@@ -28,7 +29,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() currentStage: Stage | undefined;
-	aiMatchingThreshold = 70;
+	aiMatchingThreshold = 0;
 	encodeURIComponent = encodeURIComponent;
 
 	constructor(
@@ -40,7 +41,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.aiMatchingThreshold = Number(this.websiteSettings.advanced_ai_matching_threshold) || 70;
+		this.aiMatchingThreshold = +environment.aiMatchingThreshold || 70;
 	}
 
 	openApplication(): void {
