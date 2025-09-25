@@ -181,15 +181,18 @@ export class DocumentHelperVariablesService {
 			name: string | RegExp;
 			value: string;
 		}[] = [];
+		const cellBorder = this.cellBorder;
 		const tableHeader = `<div>${
 			this.defaultTableStyle
-		}<table class='main-table reference-table'><thead><tr><td>${this.translateService.instant(
+		}<table class='main-table reference-table'><thead><tr><th ${cellBorder}>${this.translateService.instant(
 			'talent_acquisition.reference_name',
-		)}</td><td>${this.translateService.instant(
+		)}</th><th ${cellBorder}>${this.translateService.instant(
 			'talent_acquisition.job_title',
-		)}</td><td>${this.translateService.instant(
+		)}</th><th ${cellBorder}>${this.translateService.instant(
 			'talent_acquisition.contact_date',
-		)}</td><td>${this.translateService.instant('talent_acquisition.employer')}</td></tr></thead><tbody>`;
+		)}</th><th ${cellBorder}>${this.translateService.instant(
+			'talent_acquisition.employer',
+		)}</th></tr></thead><tbody>`;
 		let baseValue = tableHeader;
 		referenceCheckList.forEach((reference, index: number) => {
 			const referenceRow = this.generateReferenceRow({ reference });
@@ -211,10 +214,12 @@ export class DocumentHelperVariablesService {
 
 	generateReferenceRow({ reference }: { reference: ReferenceCheckEasyApprovalDetails }): string {
 		const { reference_name, reference_job_title, reference_submission_date, reference_company_name } = reference;
-		return `<tr><td>${reference_name}</td><td>${reference_job_title}</td><td>${this.localizedDatePipe.transform(
+		return `<tr><td ${this.cellBorder}>${reference_name}</td><td ${
+			this.cellBorder
+		}>${reference_job_title}</td><td ${this.cellBorder}>${this.localizedDatePipe.transform(
 			reference_submission_date,
 			DEFAULT_DATE_FORMAT,
-		)}</td><td>${reference_company_name}</td></tr>`;
+		)}</td><td ${this.cellBorder}>${reference_company_name}</td></tr>`;
 	}
 
 	/**
