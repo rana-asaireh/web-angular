@@ -5,5 +5,5 @@ export const environment = {
 	cloudFlareRecaptchaSiteKey: '',
 	googleMapsApiKey: '',
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
-	aiMatchingThreshold: 70,
+	ADVANCED_AI_MATCHING_THRESHOLD: 70,
 };

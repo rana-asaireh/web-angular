@@ -41,7 +41,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.aiMatchingThreshold = +environment.aiMatchingThreshold || 70;
+		this.aiMatchingThreshold = +environment.ADVANCED_AI_MATCHING_THRESHOLD || 70;
 	}
 
 	openApplication(): void {
