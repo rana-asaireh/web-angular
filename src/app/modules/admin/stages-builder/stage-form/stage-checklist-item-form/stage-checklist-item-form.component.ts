@@ -2055,6 +2055,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			inchargeOfficersInputs: this.inchargeOfficersInputs,
 			officers: this.officers,
 		});
+		this.inchargeOfficers = { ...this.inchargeOfficers };
+		this.officerApprovers = {
+			...this.officerApprovers,
+		};
 		this.getCanConfirm(this.form?.getRawValue());
 	}
 
