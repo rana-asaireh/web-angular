@@ -262,7 +262,6 @@ export interface Applicant {
 
 export interface AdvancedMatchingScore {
 	total_score: number;
-	stabilized_score: number;
 	educations_score: number;
 	work_experiences_score: number;
 	skills_score: number;

@@ -99,7 +99,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get totalAdvancedMatchingScore(): number {
-		return this.applicantData?.advanced_matching_score?.stabilized_score ?? 0;
+		return this.applicantData?.advanced_matching_score?.total_score ?? 0;
 	}
 
 	get isScoringCriteriaEnabled(): boolean {
