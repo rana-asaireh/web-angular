@@ -59,10 +59,10 @@ export class AdminAccessRequestsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			const queryParams = this.route.snapshot.queryParams;
-			this.requestStatusFilter.answer = [queryParams?.request_status || ''];
+			const { request_status } = this.route.snapshot.queryParams;
+			this.requestStatusFilter.answer = [request_status || ''];
 			this.filterFormGroup.patchValue({
-				[this.requestStatusFilter.key]: queryParams?.request_status || undefined,
+				[this.requestStatusFilter.key]: request_status || undefined,
 			});
 			this.getRequests();
 		});
