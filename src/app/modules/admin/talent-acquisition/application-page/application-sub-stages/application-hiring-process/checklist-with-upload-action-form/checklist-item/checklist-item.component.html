@@ -123,6 +123,12 @@
 
 				<div class="d-flex mr-1 gap-1">
 					<hyr-button
+						*ngIf="canViewDynamicDocument()"
+						(clicked)="viewFile()"
+						label="talent_acquisition.view"
+						type="btn-secondary"
+					></hyr-button>
+					<hyr-button
 						*ngIf="editableMode && enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
 						(clicked)="onSaveClicked()"
 						label="talent_acquisition.save"
@@ -157,12 +163,6 @@
 						type="btn-secondary"
 						[disabled]="isLoading"
 						label="talent_acquisition.fill"
-					></hyr-button>
-					<hyr-button
-						*ngIf="canViewDynamicDocument()"
-						(clicked)="viewFile()"
-						label="talent_acquisition.view"
-						type="btn-secondary"
 					></hyr-button>
 				</div>
 				<div
