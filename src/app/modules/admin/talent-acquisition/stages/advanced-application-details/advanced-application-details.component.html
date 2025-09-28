@@ -1,7 +1,7 @@
 <div class="d-flex flex-column gap-2 border-bottom pb-3">
 	<div
 		class="d-flex flex-wrap mx-0 mt-3 row-gap-3 px-2"
-		[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
+		[ngClass]="{ 'cursor-pointer': canViewApplicantDetails || !openApplicationDetails }"
 		(click)="openApplication()"
 	>
 		<!-- ===== Row 1 ===== -->
@@ -24,11 +24,7 @@
 				*ngIf="isScoringCriteriaEnabled"
 			>
 				<hyr-circle-progress-bar
-					[value]="
-						applicantData.scoring_criteria_percentage
-							? +applicantData.scoring_criteria_percentage.toFixed(2)
-							: 0 || 0
-					"
+					[value]="+((applicantData.scoring_criteria_percentage | number: NUMBER_ROUND_2_DIGITS) || 0)"
 					color="#74CB9D"
 				></hyr-circle-progress-bar>
 				<span class="text-headings font-weight-bold fs-14 d-block mt-2">{{

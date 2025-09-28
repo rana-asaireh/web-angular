@@ -3,6 +3,6 @@
 	<span
 		id="value"
 		[ngClass]="[title ? titleSizeFont[size] : sizeFont[size], textColor, title ? 'font-weight-bold' : '']"
-		>{{ (title | translate) || (value | number: '1.0-0') + '%' }}</span
+		>{{ (title | translate) || (value | number: NUMBER_ROUND_1_DIGITS) + '%' }}</span
 	>
 </div>

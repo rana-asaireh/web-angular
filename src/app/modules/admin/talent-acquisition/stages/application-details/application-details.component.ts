@@ -8,6 +8,7 @@ import { FilesService } from '@shared/services/files.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-details',
@@ -26,6 +27,7 @@ export class ApplicationDetailsComponent {
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() currentStage: Stage | undefined;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(public filesService: FilesService, public modalService: NgbModal, private router: Router) {}
 
@@ -43,10 +45,6 @@ export class ApplicationDetailsComponent {
 			modal.componentInstance.currentStage = this.currentStage;
 			modal.componentInstance.application = this.applicantData;
 			modal.componentInstance.jobPost = this.applicantData.job_post;
-			modal.result.then(
-				_ => {},
-				() => {},
-			);
 		}
 	}
 }

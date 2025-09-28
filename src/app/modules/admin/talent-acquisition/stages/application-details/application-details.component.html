@@ -1,6 +1,6 @@
 <div
 	class="d-flex flex-wrap p-3 justify-content-between row-gap-2 no-gutters"
-	[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
+	[ngClass]="{ 'cursor-pointer': canViewApplicantDetails || !openApplicationDetails }"
 	(click)="openApplication()"
 >
 	<div class="d-flex col-12 col-lg-6">
@@ -60,11 +60,7 @@
 			*ngIf="jobDetails?.scoring_criteria_size || jobDetails?.scoring_criteria_clone?.length"
 		>
 			<hyr-circle-progress-bar
-				[value]="
-					applicantData.scoring_criteria_percentage
-						? +applicantData.scoring_criteria_percentage.toFixed(2)
-						: 0 || 0
-				"
+				[value]="+((applicantData.scoring_criteria_percentage | number: NUMBER_ROUND_2_DIGITS) || 0)"
 			></hyr-circle-progress-bar>
 			<span class="text-headings fs-14">{{
 				'talent_acquisition.special_matching_percentage_v1' | translate

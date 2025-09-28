@@ -11,6 +11,7 @@ import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from 'src/environments/environment';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-advanced-application-details',
@@ -31,6 +32,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() currentStage: Stage | undefined;
 	aiMatchingThreshold = 0;
 	encodeURIComponent = encodeURIComponent;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		public filesService: FilesService,
@@ -58,10 +60,6 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 			modal.componentInstance.currentStage = this.currentStage;
 			modal.componentInstance.application = this.applicantData;
 			modal.componentInstance.jobPost = this.applicantData.job_post;
-			modal.result.then(
-				_ => {},
-				() => {},
-			);
 		}
 	}
 
@@ -73,8 +71,9 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 				fileName: cvFile?.file_name,
 			});
 		} else {
-			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
-				classname: 'bg-danger text-light',
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
+				isWarning: true,
 			});
 		}
 	}
