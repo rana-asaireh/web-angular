@@ -18,7 +18,6 @@ export class UsersDelegationsOptionsListComponent {
 	}
 
 	trackByUser(_: number, item: DelegatedUser): string {
-		console.log(item);
 		return item?._id;
 	}
 }
