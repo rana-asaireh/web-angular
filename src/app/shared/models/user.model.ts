@@ -75,7 +75,7 @@ export interface User {
 	is_internal?: boolean;
 }
 
-type DelegatedUser = {
+export type DelegatedUser = {
 	_id: string;
 	user: User;
 	delegation_from: string;
