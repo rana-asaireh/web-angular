@@ -899,9 +899,8 @@
         "reference_name": "اسم المرجع",
         "contact_date": "تاريخ التواصل",
         "employer": "جهة العمل",
-         "candidates_invited_successfully": "تم دعوة المرشحين",
+        "candidates_invited_successfully": "تم دعوة المرشحين",
         "eligible_candidates": "المشرحون المؤهلون"
 
-    
     }
 }
