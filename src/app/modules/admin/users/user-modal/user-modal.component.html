@@ -65,8 +65,8 @@
 						[formGroup]="form"
 						(checkboxUpdated)="
 							ensureAtLeastOneSelected({
-								primaryKey: canRequestJob.key,
-								fallbackKey: canReceiveApplicant.key
+								checkedKey: canRequestJob.key,
+								secondKey: canReceiveApplicant.key
 							})
 						"
 					>
@@ -76,8 +76,8 @@
 						[formGroup]="form"
 						(checkboxUpdated)="
 							ensureAtLeastOneSelected({
-								primaryKey: canReceiveApplicant.key,
-								fallbackKey: canRequestJob.key
+								checkedKey: canReceiveApplicant.key,
+								secondKey: canRequestJob.key
 							})
 						"
 						class="mx-4"
