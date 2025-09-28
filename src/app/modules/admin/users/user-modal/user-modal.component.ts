@@ -233,7 +233,27 @@ export class UserModalComponent implements OnInit {
 		if (!this.isSiteManager) {
 			this.form.addControl(this.orgStructures.key, this.inputsGenerator.generateFormControl(this.orgStructures));
 		}
+		this.setupRoleChangeListener();
 		this.ref.detectChanges();
+	}
+
+	onRoleSelectionChange(): void {
+		const selectedRoles = this.selectedRoles.value || [];
+		const isHiringManagerSelected = selectedRoles.includes(this.hiringManagerId);
+		if (isHiringManagerSelected) {
+			this.form.patchValue(
+				{
+					[this.canRequestJob.key]: true,
+					[this.canReceiveApplicant.key]: true,
+				},
+				{ emitEvent: false },
+			);
+		}
+	}
+	setupRoleChangeListener(): void {
+		this.selectedRoles.valueChanges.subscribe(() => {
+			this.onRoleSelectionChange();
+		});
 	}
 
 	get selectedRoles(): FormControl {
@@ -272,12 +292,12 @@ export class UserModalComponent implements OnInit {
 			[this.canReceiveApplicant.key]: user.can_receive_applicant,
 		});
 		this.ensureAtLeastOneSelected({
-			primaryKey: this.canRequestJob.key,
-			fallbackKey: this.canReceiveApplicant.key,
+			checkedKey: this.canRequestJob.key,
+			secondKey: this.canReceiveApplicant.key,
 		});
 		this.ensureAtLeastOneSelected({
-			primaryKey: this.canReceiveApplicant.key,
-			fallbackKey: this.canRequestJob.key,
+			checkedKey: this.canReceiveApplicant.key,
+			secondKey: this.canRequestJob.key,
 		});
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
@@ -403,12 +423,12 @@ export class UserModalComponent implements OnInit {
 		});
 	}
 
-	ensureAtLeastOneSelected({ primaryKey, fallbackKey }: { primaryKey: string; fallbackKey: string }): void {
-		const primaryControl = this.form.get(primaryKey);
-		const fallbackControl = this.form.get(fallbackKey);
+	ensureAtLeastOneSelected({ checkedKey, secondKey }: { checkedKey: string; secondKey: string }): void {
+		const checkedControl = this.form.get(checkedKey);
+		const secondControl = this.form.get(secondKey);
 
-		if (!primaryControl?.value && !fallbackControl?.value) {
-			fallbackControl?.setValue(true, { emitEvent: false });
+		if (!checkedControl?.value && !secondControl?.value) {
+			secondControl?.setValue(true, { emitEvent: false });
 		}
 	}
 
