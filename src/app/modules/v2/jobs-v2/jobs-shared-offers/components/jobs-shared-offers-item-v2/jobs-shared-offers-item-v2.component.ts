@@ -19,6 +19,7 @@ import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 import { OfferService } from '@shared/services/offer/offer.service';
 import { FilesService } from '@shared/services/files.service';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -145,8 +146,15 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
 		const currentStageClone = this.getCurrentStageClone({ sharedOffersItem });
-		currentStageClone;
-		this.canShowShareOfferWithCandidate = true;
+		this.canShowShareOfferWithCandidate =
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN,
+				)) &&
+			this.offerService.checkIfCanShareOfferToCandidate({
+				currentStageClone,
+				activeOffer: sharedOffersItem,
+			});
 	}
 
 	shouldShowRejectionMessage(): void {
