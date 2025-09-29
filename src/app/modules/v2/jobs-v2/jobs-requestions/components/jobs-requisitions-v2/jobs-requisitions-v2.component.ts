@@ -115,7 +115,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
-		this.getPendingJobs();
 	}
 
 	checkPermissions(): void {
@@ -271,7 +270,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 						scrollTo();
 						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
 					}
-					this.isLoading = false;
 					this.getPendingJobs();
 				},
 				() => {
@@ -354,6 +352,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			.subscribe(
 				pedningJobs => {
 					this.allPendingJobs = pedningJobs;
+					this.isLoading = false;
 				},
 				() => {},
 			);
