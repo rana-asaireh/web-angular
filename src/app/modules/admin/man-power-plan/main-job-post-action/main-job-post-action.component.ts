@@ -69,7 +69,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	}
 
 	performAction(action: { key: string }): void {
-		if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
+		if ([JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB, JOB_POST_ITEM_ACTIONS.REQUEST_JOB].includes(action.key)) {
 			return this.editJobPostItem.emit({
 				jobPost: this.jobPost,
 				requestJob: true,
