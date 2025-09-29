@@ -24,6 +24,7 @@ import { JobsBudgetVacancyApprovalV2Component } from '@v2/jobs-v2/jobs-budget-va
 import { JobsRequisitionsGuard } from './job-posts-list/guards/job-requisitions.guard';
 import { PendingInterviewsSchedulingComponent } from '@v2/jobs-v2/interviews/components/pending-interviews-scheduling/pending-interviews-scheduling.component';
 import { PendingInterviewSchedulingGuard } from '@v2/jobs-v2/interviews/guards/pending-interview-scheduling.guard';
+import { JobsBudgetVacancyApprovalGuard } from './job-posts-list/guards/job-budget-vacancy-approval.guard';
 
 const routes: Routes = [
 	{
@@ -40,7 +41,7 @@ const routes: Routes = [
 			{
 				path: 'budget-vacancy-approval',
 				component: JobsBudgetVacancyApprovalV2Component,
-				canActivate: [JobTabsGuard, JobsGuard],
+				canActivate: [JobTabsGuard, JobsGuard, JobsBudgetVacancyApprovalGuard],
 			},
 			{
 				path: 'jobs-requisitions',
