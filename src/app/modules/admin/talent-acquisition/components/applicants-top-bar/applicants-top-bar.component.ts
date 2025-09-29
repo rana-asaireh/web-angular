@@ -234,24 +234,22 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 
-		this.canAccessSuggestedCandidates =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
+		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
-		this.canUploadCV =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
+		this.canAccessSuggestedCandidates = isRecruiter || this.isSuperAdmin || this.isSiteEmployer;
+
+		this.canUploadCV = isRecruiter || this.isSuperAdmin || this.isSiteEmployer;
 
 		this.canBulkFeedback =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			isRecruiter ||
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE);
 
-		this.canAccessApplicantAnalysis =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
+		this.canAccessApplicantAnalysis = isRecruiter || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
-		this.canShowEligibleCandidates = this.currentUserService.hasPermission(
-			ADMIN_ROLES.JOB_POST_ELIGIBLE_CANDIDATES,
-		);
+		this.canShowEligibleCandidates =
+			isRecruiter || this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_ELIGIBLE_CANDIDATES);
 	}
 
 	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
