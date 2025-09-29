@@ -30,7 +30,9 @@
 				<span
 					*ngIf="activeOffer.approved_by_jobseeker.reason"
 					class="cursor-pointer fs-14 text-primary text-underlined cursor-pointer"
-					(click)="openReasonModal({ reason: activeOffer?.approved_by_jobseeker?.reason || '' })"
+					(click)="
+						openReasonModal({ reason: activeOffer?.approved_by_jobseeker?.reason || '', isApproved: false })
+					"
 				>
 					{{ 'talent_acquisition.reason_v2' | translate }}</span
 				>
@@ -48,7 +50,9 @@
 				<span
 					*ngIf="activeOffer.approved_by_jobseeker.reason"
 					class="fs-14 text-primary text-underlined cursor-pointer"
-					(click)="openReasonModal({ reason: activeOffer?.approved_by_jobseeker?.reason || '' })"
+					(click)="
+						openReasonModal({ reason: activeOffer?.approved_by_jobseeker?.reason || '', isApproved: true })
+					"
 				>
 					{{ 'talent_acquisition.reason_v2' | translate }}</span
 				>
