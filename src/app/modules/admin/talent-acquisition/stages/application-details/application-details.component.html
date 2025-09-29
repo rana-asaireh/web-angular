@@ -1,7 +1,7 @@
 <div
 	class="d-flex flex-wrap p-3 justify-content-between row-gap-2 no-gutters"
 	[ngClass]="{ 'cursor-pointer': canViewApplicantDetails || !openApplicationDetails }"
-	(click)="openApplication()"
+	(click)="applicationOpened.emit()"
 >
 	<div class="d-flex col-12 col-lg-6">
 		<hyr-profile-general-info-card

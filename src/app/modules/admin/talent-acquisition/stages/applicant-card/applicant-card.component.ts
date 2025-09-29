@@ -17,6 +17,8 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { decodeHtmlEntities } from '@shared/utilities/string';
+import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -42,7 +44,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	primaryActionKeys = ['move_candidate_to_next_stage', 'view_documents', 'reject_applicant'];
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
-	currentStage: Stage | undefined;
+	currentStage?: Stage;
 	hasPendingInterview = false;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -71,6 +73,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private tagsService: TagsService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private router: Router,
 	) {}
 
 	get currentStageDisplayName(): string {
@@ -100,10 +103,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	getWebsiteSettings(): void {
+		const { default_currency, enable_advanced_ai_matching } = this.websiteSettings;
 		const currencyAbbreviation =
-			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
+			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || default_currency;
 		this.defaultCurrency = decodeHtmlEntities({ str: currencyAbbreviation });
-		this.isAdvancedAIMatchingEnabled = this.websiteSettings?.enable_advanced_ai_matching;
+		this.isAdvancedAIMatchingEnabled = enable_advanced_ai_matching;
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -171,5 +175,22 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.applicantData.selected = event.control.value;
 		this.isSelected = event.control.value;
 		this.applicantToggled.emit(this.applicantData._id);
+	}
+
+	openApplication(): void {
+		if (this.openApplicationDetails) {
+			if (this.canViewApplicantDetails) {
+				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`], {
+					queryParams: this.query,
+				});
+			}
+		} else {
+			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
+				size: 'xl',
+			});
+			modal.componentInstance.currentStage = this.currentStage;
+			modal.componentInstance.application = this.applicantData;
+			modal.componentInstance.jobPost = this.applicantData.job_post;
+		}
 	}
 }

@@ -1,12 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FilesService } from '@shared/services/files.service';
-import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -29,7 +27,9 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() numberOfSkillsToShow = 3;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
-	@Input() currentStage: Stage | undefined;
+	@Input() currentStage?: Stage;
+	@Output() applicationOpened = new EventEmitter<void>();
+
 	aiMatchingThreshold = 0;
 	encodeURIComponent = encodeURIComponent;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
@@ -37,7 +37,6 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	constructor(
 		public filesService: FilesService,
 		public modalService: NgbModal,
-		private router: Router,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
@@ -46,21 +45,8 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 		this.aiMatchingThreshold = +environment.ADVANCED_AI_MATCHING_THRESHOLD || 70;
 	}
 
-	openApplication(): void {
-		if (this.openApplicationDetails) {
-			if (this.canViewApplicantDetails) {
-				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`], {
-					queryParams: this.query,
-				});
-			}
-		} else {
-			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
-				size: 'xl',
-			});
-			modal.componentInstance.currentStage = this.currentStage;
-			modal.componentInstance.application = this.applicantData;
-			modal.componentInstance.jobPost = this.applicantData.job_post;
-		}
+	get isApplicationCardClickable(): boolean {
+		return this.canViewApplicantDetails || !this.openApplicationDetails;
 	}
 
 	downloadCV(): void {

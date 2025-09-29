@@ -10,15 +10,6 @@
 	width: 90px;
 	height: 90px;
 }
-.ai-matching-container {
-	min-height: 100%;
-}
-
-:host-context([dir='rtl']) {
-	.border-right {
-		border-right: inherit !important;
-	}
-}
 
 .ai-matching-container::after {
 	content: '';
@@ -43,6 +34,7 @@
 		left: 36px;
 	}
 }
+
 :host-context([dir='rtl']) {
 	.gradient-border-element {
 		background: linear-gradient(white, white) padding-box,

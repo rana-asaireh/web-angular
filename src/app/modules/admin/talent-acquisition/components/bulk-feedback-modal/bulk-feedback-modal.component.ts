@@ -156,9 +156,9 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			},
 		],
 	};
-	alignedCheckbox: DynamicInput = {
-		key: 'not_aligned',
-		label: 'talent_acquisition.not_aligned',
+	limitedAlignmentCheckbox: DynamicInput = {
+		key: 'limited_alignment',
+		label: 'talent_acquisition.limited_alignment',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: { hideTopLabel: true, removeControllerOnDestroy: true },
 	};
@@ -464,7 +464,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			stage,
 			filter,
 			selectionCriteria,
-			not_aligned,
+			limited_alignment,
 		} = formValue;
 		const stakeholderData = notify_candidate
 			? this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)
@@ -474,7 +474,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			selected_stage: stage,
 			filter,
 			range: this.sliderRange,
-			not_aligned,
+			limited_alignment,
 			selection_criteria: selectionCriteria,
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
 			notify_candidate: this.showNotifyCandidateInput ? notify_candidate : false,
@@ -506,10 +506,17 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	}
 
 	filterChanged(): void {
+		const filterValue = this.formGroup.value.filter;
 		if (this.formGroup.value.filter === 'expected_salary') {
 			this.sliderRangeMax = 50000;
+			this.sliderRange.to = 50000;
 		} else {
 			this.sliderRangeMax = 100;
+			this.sliderRange.to = 100;
+		}
+
+		if (filterValue !== BULK_FEEDBACK_FILTER_BY.MATCHING_SCORE) {
+			this.formGroup.get('limited_alignment')?.setValue(false);
 		}
 	}
 
