@@ -315,6 +315,10 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		if (unsuccessfulStage && !this.activeStage?.final_stage) {
 			options.push(unsuccessfulStage);
 		}
+		const successfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
+		if (successfulStage && !this.activeStage?.final_stage && this.isSharedStage()) {
+			options.push(successfulStage);
+		}
 		if (
 			this.showPreviousStage &&
 			!this.previousStage?.fixed_name &&
