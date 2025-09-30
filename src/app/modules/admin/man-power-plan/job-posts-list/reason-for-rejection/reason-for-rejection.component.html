@@ -1,4 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" [submitButtonIsDisabled]="!form.valid" (submitClicked)="handleSubmit()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	[submitButtonIsDisabled]="!form.valid"
+	[isLoading]="isLoading"
+	(submitClicked)="handleSubmit()"
+>
 	<ng-template #itemTemplate>
 		<div *ngIf="!isTherePendingJobs">
 			{{ 'man_power_plan.no_job_selected' | translate }}
