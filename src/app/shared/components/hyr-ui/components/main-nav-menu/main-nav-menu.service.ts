@@ -1172,7 +1172,10 @@ export class MainNavMenuService {
 
 	//TODO: to try unify with getUserDefaultPage function
 	getJobsDefaultPage(): string {
-		if (
+		const budgetVacanciesPage = `/admin/man-power-plan/budget-vacancies`;
+		if (this.currentUserService.isSuperAdmin()) {
+			return budgetVacanciesPage;
+		} else if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
 		) {
@@ -1181,13 +1184,13 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
-			return '/admin/man-power-plan/budget-vacancies';
+			return budgetVacanciesPage;
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
 			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
 		}
-		return '/admin/man-power-plan/budget-vacancies';
+		return budgetVacanciesPage;
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {
