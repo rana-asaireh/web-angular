@@ -18,6 +18,7 @@ export class SubmittedOfferStatusCardComponent implements OnInit, OnChanges {
 	isOfferApprovedByJobseeker?: number;
 
 	constructor(public translateService: TranslateService, private offerReasonModalService: OfferReasonModalService) {}
+
 	ngOnInit(): void {
 		this.stageName = capitalizeSentences(this.stageName);
 	}
@@ -27,8 +28,12 @@ export class SubmittedOfferStatusCardComponent implements OnInit, OnChanges {
 		}
 	}
 
-	openReasonModal({ reason, isApproved }: { reason: string; isApproved: boolean }): void {
-		this.offerReasonModalService.openReasonModal({ reason, isApproved, stageName: this.stageName });
+	openReasonModal({ isApproved }: { isApproved: boolean }): void {
+		this.offerReasonModalService.openReasonModal({
+			reason: this.activeOffer?.approved_by_jobseeker?.reason || '',
+			isApproved,
+			stageName: this.stageName,
+		});
 	}
 
 	checkJobseekerApprovalStatus() {
