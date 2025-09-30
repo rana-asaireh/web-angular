@@ -307,6 +307,7 @@ export interface ExtraDetailsPopulated {
 	hiring_program?: HiringProgramModel;
 	original_hiring_program?: HiringProgramModel;
 	from_integration?: boolean;
+	job_level?: string;
 }
 
 export interface PreferablePopulated {

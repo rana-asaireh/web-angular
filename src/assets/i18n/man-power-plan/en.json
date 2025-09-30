@@ -410,6 +410,7 @@
         "reject_vacancy_confirmation": "Are you sure you want to reject this vacancy?",
         "vacancy_approved_successfully": "Vacancy approved successfully!",
         "vacancy_rejected_successfully": "Vacancy rejected successfully!",
-        "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted"
+        "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted",
+        "job_level": "Job Level"
     }
 }

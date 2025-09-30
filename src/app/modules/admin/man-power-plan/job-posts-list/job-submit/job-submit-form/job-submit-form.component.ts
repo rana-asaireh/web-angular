@@ -3034,6 +3034,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
 			});
 	}
+
 	loadContractPeriods(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
 			.getList(
