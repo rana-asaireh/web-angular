@@ -500,7 +500,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			placeholder: 'others.enter_v2',
 			validations: {
-				exists: true,
+				exists: this.defaultLanguage === LANGUAGE.AR,
 			},
 		};
 

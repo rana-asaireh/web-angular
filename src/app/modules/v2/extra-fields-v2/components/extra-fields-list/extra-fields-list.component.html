@@ -36,7 +36,7 @@
 		>
 			<ng-template #itemTemplate>
 				<hyr-list-card
-					[label]="extraField | getFieldTranslation: 'label'"
+					[label]="(extraField | getFieldTranslation: 'label') || extraField?.translations?.['EN']?.label"
 					[showActiveLabel]="false"
 					[id]="extraField._id"
 					[deleted]="!!extraField.deleted"
