@@ -1304,7 +1304,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(this.uploadFromOfficer.key, true);
 					this.enableDisableControl(this.officerCanConfirm.key, true);
-					this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+					this.enableDisableControl(
+						this.hiringManagerCanConfirm.key,
+						!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+					);
 
 					this.enableDisableControl(
 						this.uploadFromRecruiter.key,
@@ -1360,7 +1363,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.agencyCanConfirm.key, !lastInchargeLevel?.[this.uploadFromAgency.key]);
 			this.enableDisableControl(this.candidateCanConfirm.key, !lastInchargeLevel?.[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);
-			this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+			this.enableDisableControl(
+				this.hiringManagerCanConfirm.key,
+				!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+			);
 
 			if (
 				!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
