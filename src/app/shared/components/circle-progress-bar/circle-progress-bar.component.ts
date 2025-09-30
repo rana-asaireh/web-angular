@@ -11,6 +11,7 @@ export class CircleProgressBarComponent implements AfterViewInit {
 	@Input() value = 0;
 	@Input() color = '';
 	@Input() textColor = '';
+	@Input() title = '';
 	@ViewChild('canvas', { read: ElementRef }) canvas!: ElementRef;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	sizeRadius = {
@@ -29,6 +30,12 @@ export class CircleProgressBarComponent implements AfterViewInit {
 		sm: 'fs-14',
 		md: 'fs-18',
 		lg: 'fs-36',
+	};
+
+	titleSizeFont = {
+		sm: 'fs-10',
+		md: 'fs-14',
+		lg: 'fs-30',
 	};
 
 	ngAfterViewInit(): void {

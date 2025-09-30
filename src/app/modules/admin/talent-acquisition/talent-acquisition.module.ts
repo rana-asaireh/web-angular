@@ -107,6 +107,8 @@ import { EditInchargeModalComponent } from './application-page/application-sub-s
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
 import { HrAvatarIntegrationModule } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.module';
 import { WeightedActionFormModalComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form-modal/weighted-action-form-modal.component';
+import { ApplicationDetailsComponent } from './stages/application-details/application-details.component';
+import { AdvancedApplicationDetailsComponent } from './stages/advanced-application-details/advanced-application-details.component';
 
 const declarations = [
 	StagesListComponent,
@@ -202,6 +204,8 @@ const declarations = [
 		AdditionalInputsItemFormComponent,
 		EditInchargeModalComponent,
 		WeightedActionFormModalComponent,
+		ApplicationDetailsComponent,
+		AdvancedApplicationDetailsComponent,
 	],
 	imports: [
 		CommonModule,

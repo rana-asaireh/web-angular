@@ -260,6 +260,16 @@ export interface Applicant {
 	total_score?: number;
 	shl_integration?: ShlIntegrationItemResponse[];
 	on_hold?: OnHold;
+	advanced_matching_score: AdvancedMatchingScore;
+}
+
+export interface AdvancedMatchingScore {
+	total_score: number;
+	educations_score: number;
+	work_experiences_score: number;
+	skills_score: number;
+	overall_score_reason: string;
+	translations?: Translation;
 }
 
 export interface OnHold {

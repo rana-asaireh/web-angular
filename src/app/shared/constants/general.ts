@@ -154,6 +154,13 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILE_UPLOAD: 'file_upload',
 };
 
+export const BULK_FEEDBACK_FILTER_BY = {
+	MATCHING_SCORE: 'matching_score',
+	AGE: 'age',
+	EXPECTED_SALARY: 'expected_salary',
+	YEARS_OF_EXPERIENCE: 'years_of_experience',
+};
+
 // Regex will allow letters numbers and dashes only and up to one space only
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
