@@ -236,6 +236,19 @@ export class UserModalComponent implements OnInit {
 		this.ref.detectChanges();
 	}
 
+	onRoleSelectionChange(): void {
+		const selectedRoles = this.selectedRoles.value || [];
+		const isHiringManagerSelected = selectedRoles.includes(this.hiringManagerId);
+		if (isHiringManagerSelected) {
+			this.form.patchValue(
+				{
+					[this.canRequestJob.key]: true,
+					[this.canReceiveApplicant.key]: true,
+				},
+				{ emitEvent: false },
+			);
+		}
+	}
 	get selectedRoles(): FormControl {
 		return this.form.get('roles') as FormControl;
 	}
@@ -271,8 +284,14 @@ export class UserModalComponent implements OnInit {
 			[this.canRequestJob.key]: user.can_request_job,
 			[this.canReceiveApplicant.key]: user.can_receive_applicant,
 		});
-		this.canRequestJobUpdated();
-		this.canReceiveApplicantUpdated();
+		this.ensureAtLeastOneSelected({
+			checkedKey: this.canRequestJob.key,
+			secondKey: this.canReceiveApplicant.key,
+		});
+		this.ensureAtLeastOneSelected({
+			checkedKey: this.canReceiveApplicant.key,
+			secondKey: this.canRequestJob.key,
+		});
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
 			if (!orgStructureFoundedInOptions) {
@@ -397,19 +416,12 @@ export class UserModalComponent implements OnInit {
 		});
 	}
 
-	canRequestJobUpdated(): void {
-		if (this.form.getRawValue()[this.canRequestJob.key]) {
-			this.form.get(this.canReceiveApplicant.key)?.enable();
-		} else {
-			this.form.get(this.canReceiveApplicant.key)?.disable();
-		}
-	}
+	ensureAtLeastOneSelected({ checkedKey, secondKey }: { checkedKey: string; secondKey: string }): void {
+		const checkedControl = this.form.get(checkedKey);
+		const secondControl = this.form.get(secondKey);
 
-	canReceiveApplicantUpdated(): void {
-		if (this.form.getRawValue()[this.canReceiveApplicant.key]) {
-			this.form.get(this.canRequestJob.key)?.enable();
-		} else {
-			this.form.get(this.canRequestJob.key)?.disable();
+		if (!checkedControl?.value && !secondControl?.value) {
+			secondControl?.setValue(true, { emitEvent: false });
 		}
 	}
 
