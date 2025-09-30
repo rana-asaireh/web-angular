@@ -384,6 +384,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_VACANCY_APPROVERS) &&
 				isCreate
 			) {
+				this.loading = true;
 				this.updateVacancyApprovers({ formData, levelsApprovers, hiringManagers });
 			} else {
 				this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
@@ -407,9 +408,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			modal.result
 				.then((newApprovers: FinalApprovers[]) => {
 					formData.job_vacancy_approvers = newApprovers;
+					this.loading = false;
 					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 				})
-				.catch(() => {});
+				.catch(() => {
+					this.loading = false;
+				});
+			modal.componentInstance.closeButtonClicked.subscribe(() => {
+				this.loading = false;
+			});
 		});
 	}
 
