@@ -93,20 +93,19 @@ export class AppComponent implements OnInit {
 	}
 
 	handleInactivityValidation({
-		websiteSettings: { token_refresh_enabled, token_expiry_time },
+		websiteSettings: { token_refresh_enabled: isTokenRefreshEnabled, token_expiry_time: expiredTokenTime },
 	}: {
 		websiteSettings: WebsiteSettings;
 	}): void {
-		const isTokenRefreshEnabled = token_refresh_enabled;
 		const isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		const isHandleTokenRefresh = isTokenRefreshEnabled && isUserLoggedIn;
 		if (isHandleTokenRefresh) {
 			localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-			this.inactivityService.clickListening(token_expiry_time);
 		}
+		this.inactivityService.clickListening({ expiredTokenTime, isHandleTokenRefresh });
 
 		this.inactivityService.tabChangeRevalidation({
-			expiredTokenTime: token_expiry_time,
+			expiredTokenTime,
 			isHandleTokenRefresh,
 		});
 	}
