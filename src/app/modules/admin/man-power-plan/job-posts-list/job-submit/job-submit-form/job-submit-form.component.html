@@ -673,9 +673,10 @@
 							[inputData]="inviewsLanguageDropdowns[i]"
 							[formGroup]="form"
 							(dropDownChanged)="
-								isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
-									? inviewsLanguageDropdownChanged({ value: $event?.event?.id })
-									: null
+								inviewsLanguageDropdownChanged({
+									inputKey: inviewsLanguageDropdowns[i].key,
+									value: $event?.event?.id
+								})
 							"
 							[keyReference]="keyReference"
 							[disabled]="isInviewsDropdownsDisabled"

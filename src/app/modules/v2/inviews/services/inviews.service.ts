@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
+	AI_TECHNICAL_INTERVIEW,
 	INVIEWS_LEVEL,
 	INVIEWS_REPORT_TYPE,
 	INVIEWS_TRAITS_TYPES,
@@ -268,17 +269,19 @@ export class InviewsService {
 			const { target_profile_type, items, test_pass_percentage = undefined } = selectedInviewsData?.[
 				`inviews_target_profile${stage}`
 			] as InviewsTargetedProfile;
+
+			const isAiTechnicalInterview = (target_profile_type as InviewsType).key === AI_TECHNICAL_INTERVIEW;
 			return {
 				...(!isCopyJob && { _id: selectedInviewsData?.[`inviews${stage}`] as string }),
 				title: formData.title,
 				country: selectedInviewsData.country || undefined,
 				city: selectedInviewsData.city || undefined,
 				sector: selectedInviewsData.sector || undefined,
-				interview_lang: formData?.inviews_interview ? formData?.[`inviews_language${stage}`] : undefined,
+				interview_lang: formData?.[`inviews_language${stage}`],
 				target_profile: items,
 				type: (target_profile_type as InviewsType).key,
 				pass_score: test_pass_percentage,
-				ai_technical_interview: formData?.inviews_interview,
+				ai_technical_interview: isAiTechnicalInterview ? formData?.inviews_interview : undefined,
 			};
 		});
 	}

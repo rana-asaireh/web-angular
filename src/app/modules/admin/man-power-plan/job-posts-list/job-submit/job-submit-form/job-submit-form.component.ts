@@ -1339,12 +1339,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	inviewsLanguageDropdownChanged({ value }: { value?: string }): void {
-		this.inviewsInterviewDropdown.options = value
-			? this.getInviewsInterviewsBasedOnLanguage({ language: value })
-			: [];
-		this.form.patchValue({ inviews_interview: undefined });
-		this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
+	inviewsLanguageDropdownChanged({ inputKey, value }: { inputKey: string; value?: string }): void {
+		value ? (this.selectedInviewsData[inputKey] = value) : delete this.selectedInviewsData[inputKey];
+		const targetProfileKey = inputKey.replace('inviews_language', 'inviews_target_profile');
+		if (this.isAiTechnicalInterviewSelected({ dropdownKey: targetProfileKey })) {
+			this.inviewsInterviewDropdown.options = value
+				? this.getInviewsInterviewsBasedOnLanguage({ language: value })
+				: [];
+			this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown, answer: [] };
+			this.form.patchValue({ inviews_interview: undefined });
+		}
 	}
 
 	getInviewsInterviewsBasedOnLanguage({ language = '' }: { language?: string }): DynamicOption[] {
@@ -1374,7 +1378,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const targetProfile = this.selectedInviewsData?.[
 				`inviews_target_profile${stage._id}`
 			] as InviewsTargetedProfileGetModel;
-			const { _id: targetProfileId, name: targetProfileName } = targetProfile || {};
+			const { _id: targetProfileId, name: targetProfileName, target_profile_type } = targetProfile || {};
+			if ((target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW) {
+				this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
+					language: (this.selectedInviewsData?.[`inviews_language${stage._id}`] as string) || '',
+				});
+				this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
+			}
 			if (targetProfile) {
 				this.modifyInviewsJobsOption(targetProfileId, true);
 			}
@@ -3244,6 +3254,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			inviewsLanguage.validations = { exists: false };
 			this.form.get(event.input.key)?.patchValue(undefined);
 			delete this.selectedInviewsData[event?.input?.key];
+			delete this.selectedInviewsData[inviewsLanguageKey];
 		} else {
 			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
 				option => option._id === selectedTargetedProfile,
@@ -3255,7 +3266,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (selectedTargetedProfile === AI_TECHNICAL_INTERVIEW) {
 			const inviewsLanguageValue = this.form.value?.[inviewsLanguageKey];
 			if (inviewsLanguageValue) {
-				this.inviewsLanguageDropdownChanged({ value: inviewsLanguageValue });
+				this.inviewsLanguageDropdownChanged({ inputKey: inviewsLanguageKey, value: inviewsLanguageValue });
 			}
 		}
 		this.form.get(inviewsLanguageKey)?.updateValueAndValidity();
