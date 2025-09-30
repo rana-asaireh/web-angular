@@ -1340,8 +1340,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	inviewsLanguageDropdownChanged({ inputKey, value }: { inputKey: string; value?: string }): void {
+		// store inviews language in selectedInviewsData
 		value ? (this.selectedInviewsData[inputKey] = value) : delete this.selectedInviewsData[inputKey];
 		const targetProfileKey = inputKey.replace('inviews_language', 'inviews_target_profile');
+
+		// change interview options if language is changed for ai technical interview
 		if (this.isAiTechnicalInterviewSelected({ dropdownKey: targetProfileKey })) {
 			this.inviewsInterviewDropdown.options = value
 				? this.getInviewsInterviewsBasedOnLanguage({ language: value })
@@ -1379,6 +1382,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				`inviews_target_profile${stage._id}`
 			] as InviewsTargetedProfileGetModel;
 			const { _id: targetProfileId, name: targetProfileName, target_profile_type } = targetProfile || {};
+
+			//load ai technical interview options if selected
 			if ((target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW) {
 				this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
 					language: (this.selectedInviewsData?.[`inviews_language${stage._id}`] as string) || '',
