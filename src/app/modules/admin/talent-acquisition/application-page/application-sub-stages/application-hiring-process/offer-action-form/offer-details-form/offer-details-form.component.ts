@@ -1372,16 +1372,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
-				value: `${
+				value: [
 					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
-					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
-					''
-				}, ${
+						this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+						'',
 					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
 						?.job_seeker ||
-					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
-					''
-				}`,
+						this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+						'',
+				]
+					.filter(Boolean)
+					.join(', '),
 			},
 			{
 				name: '${Candidate_Phone_Number}',
