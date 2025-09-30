@@ -299,9 +299,8 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const options = [];
 		const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 		if (
-			!this.isSharedStage() &&
-			(!this.activeStage.actions?.length ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))
+			!this.activeStage.actions?.length ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE)
 		) {
 			// add next stage as an option
 			this.nextStage = this.stagesList[currentStageIndex + 1];
@@ -314,10 +313,6 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 		if (unsuccessfulStage && !this.activeStage?.final_stage) {
 			options.push(unsuccessfulStage);
-		}
-		const successfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
-		if (successfulStage && !this.activeStage?.final_stage && this.isSharedStage()) {
-			options.push(successfulStage);
 		}
 		if (
 			this.showPreviousStage &&
