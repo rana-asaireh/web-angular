@@ -400,6 +400,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		levelsApprovers: UnitApprover[];
 		hiringManagers: UnitApprover[];
 	}): void {
+		this.loading = true;
 		const orgStructureUnits = Object.values(formData.orgStructureLevels || {}).filter(value => value);
 		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
 			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
@@ -407,9 +408,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			modal.result
 				.then((newApprovers: FinalApprovers[]) => {
 					formData.job_vacancy_approvers = newApprovers;
+					this.loading = false;
 					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 				})
-				.catch(() => {});
+				.catch(() => {
+					this.loading = false;
+				});
+			modal.componentInstance.closeButtonClicked.subscribe(() => {
+				this.loading = false;
+			});
 		});
 	}
 
