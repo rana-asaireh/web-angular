@@ -2,10 +2,10 @@
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withShadow]="false">
 		<ng-template #itemTemplate>
 			<div
-				class="d-flex no-gutters flex-wrap bg-primary-100 p-3 rounded-top"
+				class="d-flex no-gutters flex-wrap bg-primary-100 p-3 rounded-top row-gap-2"
 				[ngClass]="showProcessLog ? 'border-bottom' : ''"
 			>
-				<div class="col-9">
+				<div class="col-12 col-lg-8 col-xl-9">
 					<p class="font-weight-bold text-wrap">
 						{{ titleJobPost }}
 					</p>
@@ -49,7 +49,6 @@
 				<hyr-button
 					type="btn-secondary"
 					label="man_power_plan.view_details"
-					class="ml-auto"
 					[icon]="showProcessLog ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
 					(clicked)="showProcessLog = !showProcessLog"
 					iconPosition="right"
