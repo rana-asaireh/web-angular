@@ -6,6 +6,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../job-post-list.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-reason-for-rejection',
@@ -23,6 +24,8 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() title?: string;
 	@Input() submitLabel?: string;
 	@Input() hint?: string;
+	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
+
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.rejection_job',
 		submitLabel: 'others.reject',
@@ -77,5 +80,12 @@ export class ReasonForRejectionComponent implements OnInit {
 					this.isLoading = false;
 				},
 			);
+	}
+
+	handleSubmit(): void {
+		if (this.onAcceptReject) {
+			this.onAcceptReject({ reason: this.form.value.reason, comment: '' });
+		}
+		this.modal.close();
 	}
 }
