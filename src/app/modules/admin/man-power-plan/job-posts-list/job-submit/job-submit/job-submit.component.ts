@@ -411,13 +411,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					this.loading = false;
 					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 				})
-				
-				// .catch(() => {
-				// 	this.loading = false;
-				// });
-			// modal.componentInstance.closeButtonClicked.subscribe(() => {
-			// 	this.loading = false;
-			// });
+				.catch(() => {
+					this.loading = false;
+				});
+			modal.componentInstance.closeButtonClicked.subscribe(() => {
+				this.loading = false;
+			});
 		});
 	}
 
