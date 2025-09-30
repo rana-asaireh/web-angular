@@ -233,7 +233,6 @@ export class UserModalComponent implements OnInit {
 		if (!this.isSiteManager) {
 			this.form.addControl(this.orgStructures.key, this.inputsGenerator.generateFormControl(this.orgStructures));
 		}
-		this.setupRoleChangeListener();
 		this.ref.detectChanges();
 	}
 
@@ -250,12 +249,6 @@ export class UserModalComponent implements OnInit {
 			);
 		}
 	}
-	setupRoleChangeListener(): void {
-		this.selectedRoles.valueChanges.subscribe(() => {
-			this.onRoleSelectionChange();
-		});
-	}
-
 	get selectedRoles(): FormControl {
 		return this.form.get('roles') as FormControl;
 	}

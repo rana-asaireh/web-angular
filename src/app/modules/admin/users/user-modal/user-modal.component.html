@@ -55,7 +55,13 @@
 				</div>
 
 				<div class="mb-3">
-					<hyr-form-input class="w-100" [input]="roles" [form]="form" (dropDownSearch)="rolesSearch($event)">
+					<hyr-form-input
+						class="w-100"
+						[input]="roles"
+						[form]="form"
+						(dropDownSearch)="rolesSearch($event)"
+						(dropdownChanged)="onRoleSelectionChange()"
+					>
 					</hyr-form-input>
 				</div>
 
