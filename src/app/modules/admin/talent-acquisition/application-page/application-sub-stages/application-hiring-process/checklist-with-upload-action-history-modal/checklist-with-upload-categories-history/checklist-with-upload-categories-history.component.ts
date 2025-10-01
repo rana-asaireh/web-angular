@@ -3,9 +3,10 @@ import { trackById } from '@shared/utilities/helpers';
 import { Applicant } from '@shared/models/applicant';
 import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { ChecklistItemService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ChecklistWithUploadActionModalService } from '../checklist-with-upload-action-modal.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-categories-history',
@@ -22,10 +23,16 @@ export class ChecklistWithUploadCategoriesHistoryComponent implements OnInit {
 	@Input() withFilteration = false;
 	trackById = trackById;
 	categories: ActionCategory[] = [];
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.onboarding_form_history',
+	};
 	showStage = false;
 	currentLanguage = '';
 
-	constructor(private currentUserService: CurrentUserService, private checklistItemService: ChecklistItemService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private checklistWithUploadActionModalService: ChecklistWithUploadActionModalService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadCategories();
@@ -33,20 +40,14 @@ export class ChecklistWithUploadCategoriesHistoryComponent implements OnInit {
 	}
 
 	loadCategories() {
-		if (this.currentStage && this.currentStage?.categories) {
-			this.categories = this.currentStage?.categories.map(category =>
-				this.checklistItemService.fillItems({
-					category,
-					application: this.application,
-					jobPost: this.jobPost,
-					checklistValues: this.checklistValues[category._id],
-					withFilteration: this.withFilteration,
-				}),
-			);
-		}
-		this.showStage =
-			this.categories?.some(category => {
-				return category.check_list?.length;
-			}) || false;
+		this.categories = this.checklistWithUploadActionModalService.getVisibleCategoriesForStage({
+			stage: this.currentStage,
+			checklistValues: this.checklistValues,
+			application: this.application,
+			jobPost: this.jobPost,
+			withFilteration: this.withFilteration,
+		});
+
+		this.showStage = this.categories.some(category => category.check_list && category.check_list.length > 0);
 	}
 }
