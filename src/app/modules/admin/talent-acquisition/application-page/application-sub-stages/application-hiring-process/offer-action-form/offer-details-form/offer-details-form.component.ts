@@ -1382,7 +1382,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						'',
 				]
 					.filter(Boolean)
-					.join(', '),
+					.join(this.translateService.instant('others.comma_v4')),
 			},
 			{
 				name: '${Candidate_Phone_Number}',
