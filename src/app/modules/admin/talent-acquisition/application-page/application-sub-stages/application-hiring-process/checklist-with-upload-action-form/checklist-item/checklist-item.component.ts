@@ -64,7 +64,6 @@ import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list
 import { Admin } from '@shared/models/admin.model';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -143,7 +142,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	currentUserId = '';
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
-	isMultiPeriodJoiningDateCalendar = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -162,12 +160,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private profileSchemaService: ProfileSchemaService,
 		private jobPostListService: JobPostListService,
 		private filesService: FilesService,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentUserId = this.currentUserService.getUserId();
-		this.isMultiPeriodJoiningDateCalendar = this.websiteSettingsService.getWebsiteSettings().enable_multi_period_joining_date_calendar;
 		setTimeout(() => {
 			this.initializeUserData();
 			this.processInputDefinition();
@@ -312,9 +308,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
 		const inputDefinition = this.item.input_definition;
 		const { answer = [] } = inputDefinition || {};
-		let { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
-		this.isMultiPeriodJoiningDateCalendar ? (allowed_joining_days = []) : (selected_joining_dates = []);
-
+		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,

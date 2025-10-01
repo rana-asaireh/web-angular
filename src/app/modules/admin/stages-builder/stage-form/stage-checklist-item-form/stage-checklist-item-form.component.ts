@@ -516,6 +516,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
 	selectedCountryOfResidence: any[] = [];
+	isMultiPeriodJoiningDateCalendar = false;
 	additionalInputOptions = [
 		{
 			key: VISA_MANAGEMENT,
@@ -644,6 +645,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 		this.buildForm();
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isMultiPeriodJoiningDateCalendar = websiteSettings.enable_multi_period_joining_date_calendar;
 		if (websiteSettings.bayanati_settings?.enabled) {
 			this.additionalInputOptions.push({
 				key: BAYANATI_GRADE,
@@ -765,7 +767,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const { is_joining_date, is_joining_date_time, selected_joining_dates, allowed_joining_days } =
 			input_definition || {};
 		if (is_joining_date || is_joining_date_time) {
-			this.joiningDates = selected_joining_dates || [];
+			if (this.isMultiPeriodJoiningDateCalendar) {
+				this.joiningDates = selected_joining_dates || [];
+			}
 		}
 		const inchargeOfficers: string[] =
 			incharge_officers?.map((officer: Admin) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
