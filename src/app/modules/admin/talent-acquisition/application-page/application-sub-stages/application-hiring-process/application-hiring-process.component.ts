@@ -155,7 +155,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isHrAvatarStage = false;
-	checkIsStageReadyToClickMainAction = true;
+	checkIsStageReadyToClickMainAction = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
