@@ -11,6 +11,7 @@ import { ChecklistItemService } from '@modules/admin/talent-acquisition/applicat
 export class ChecklistWithUploadActionModalService {
 	constructor(private checklistItemService: ChecklistItemService) {}
 
+	// ::TODO: This function is being called twice,it's called only once in Check-list-With-Upload-Action-History-ModalComponent
 	getVisibleCategoriesForStage({
 		stage,
 		checklistValues,

@@ -47,7 +47,6 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 					(results[item.category._id] = results[item.category._id] || []).push(item);
 					return results;
 				}, {});
-				console.log(this.checklistValues);
 			},
 			() => {},
 			() => {
