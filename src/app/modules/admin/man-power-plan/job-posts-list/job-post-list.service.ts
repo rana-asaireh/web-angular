@@ -266,7 +266,6 @@ export class JobPostListService {
 			isReloadListOnSuccess: true,
 			toastMessage: 'man_power_plan.vacancy_approved_successfully',
 		},
-		this.cancelApprovalAction,
 	];
 	currentUserId = '';
 
@@ -516,7 +515,6 @@ export class JobPostListService {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
@@ -613,7 +611,7 @@ export class JobPostListService {
 		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const isJobPostOnHeld = this.isJobPostOnHold(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
-		const jobPostNotPublished = this.isJobNotPublished(jobPost);
+		const isJobPostInRequisition = this.isJobPostInRequisition(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
 			superAdmin ||
@@ -624,7 +622,7 @@ export class JobPostListService {
 			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
 		);
 		const allowedActions: JobPostAction[] = [];
-		if (canCancelApproval && jobPostNotPublished) {
+		if (canCancelApproval && isJobPostInRequisition) {
 			allowedActions.push(this.cancelApprovalAction);
 		}
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
@@ -679,9 +677,9 @@ export class JobPostListService {
 		const canCancelApproval = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
 		);
-		const isJobNotPublished = this.isJobNotPublished(jobPost);
+		const isJobPostInRequisition = this.isJobPostInRequisition(jobPost);
 
-		if (canCancelApproval && isJobNotPublished) {
+		if (canCancelApproval && isJobPostInRequisition) {
 			defaultActions.push(this.cancelApprovalAction);
 		}
 
@@ -748,16 +746,14 @@ export class JobPostListService {
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
-	isJobNotPublished(jobPost: JobPostGETModel | JobPostItem): boolean {
+	isJobPostInRequisition(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
+
 		return [
 			JOB_STATUS.REQUESTED_REJECTED,
 			JOB_STATUS.REQUESTED_APPROVED,
 			JOB_STATUS.REQUESTED_ON_HOLD,
 			JOB_STATUS.REQUESTED_PENDING,
-			JOB_STATUS.VACANCY_REQUESTED_APPROVED,
-			JOB_STATUS.VACANCY_REQUESTED_PENDING,
-			JOB_STATUS.VACANCY_REQUESTED_REJECTED,
 		].includes(latestStatus?.status?.name);
 	}
 
