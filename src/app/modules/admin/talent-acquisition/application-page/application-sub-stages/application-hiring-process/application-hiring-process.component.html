@@ -52,7 +52,7 @@
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
-		(interviewActionState)="setInviteOrRescheduleAllowed({ value: $event })"
+		(interviewActionState)="setCheckIsStageReadyToClickMainAction({ value: $event })"
 		class="h-100"
 	>
 	</hyr-bulk-interview>
@@ -189,7 +189,7 @@
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
-							[disabled]="isLoading || inviteBtnDisabled || !allowInviteOrRescheduleInterview"
+							[disabled]="isLoading || inviteBtnDisabled || !checkIsStageReadyToClickMainAction"
 							[label]="
 								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview

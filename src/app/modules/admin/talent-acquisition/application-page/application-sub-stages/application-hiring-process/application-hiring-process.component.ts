@@ -155,7 +155,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isHrAvatarStage = false;
-	allowInviteOrRescheduleInterview = true;
+	checkIsStageReadyToClickMainAction = true;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -1329,8 +1329,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.isHrAvatarStage = this.hrAvatarIntegrationService.isHrAvatarStage({ currentStage: this.currentStage });
 	}
 
-	setInviteOrRescheduleAllowed({ value }: { value: boolean }): void {
-		this.allowInviteOrRescheduleInterview = value;
+	setCheckIsStageReadyToClickMainAction({ value }: { value: boolean }): void {
+		this.checkIsStageReadyToClickMainAction = value;
 	}
 
 	ngOnDestroy(): void {
