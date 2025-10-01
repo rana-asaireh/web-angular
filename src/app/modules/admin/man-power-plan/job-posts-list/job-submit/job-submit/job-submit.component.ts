@@ -735,12 +735,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Promise(resolve => {
 			// here we need to check if there is additional actions to be done, like approving
 			if (this.requestJob) {
-				const isJobCancelled = this.jobPost.latest_status?.status?.name === JOB_STATUS.REQUESTED_CANCELLED;
+				const isJobCancelledOrRejected = [
+					JOB_STATUS.REQUESTED_CANCELLED,
+					JOB_STATUS.REQUESTED_REJECTED,
+				].includes(this.jobPost.latest_status?.status?.name);
 				// request job approval
 				this.jobPostListService
 					.performAction(
 						this.id,
-						isJobCancelled ? JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB : JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
+						isJobCancelledOrRejected
+							? JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
+							: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 						{ comment: passedDataFromForm?.comment },
 					)
 					.subscribe(_ => {
