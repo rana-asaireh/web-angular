@@ -15,14 +15,6 @@ export class LocalizedDatePipe implements PipeTransform {
 		timezone?: string,
 		dateLanguage: string = '',
 	): string | null {
-		if (!value) {
-			return null;
-		}
-
-		// If it's already a localized string (like Arabic month names), return it as-is
-		if (typeof value === 'string' && isNaN(Date.parse(value))) {
-			return value;
-		}
 		const datePipe: DatePipe = new DatePipe(dateLanguage ? dateLanguage : this.translateService.currentLang);
 		let formattedDate = datePipe.transform(
 			value,
