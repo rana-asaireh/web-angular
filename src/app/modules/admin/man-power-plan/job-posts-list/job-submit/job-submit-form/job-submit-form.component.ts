@@ -3600,7 +3600,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			{ name: 'name', value: event.data?.term || '' },
 		];
-		if (this.filterByOrg) {
+		if (this.filterByOrg && this.selectedOrgStructure?._id) {
 			params.push({
 				name: 'org_structures',
 				value: this.selectedOrgStructure?._id || '',
@@ -3680,15 +3680,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.orgStructureService
 			.getAll({ name: $event?.data?.term || '' })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures?.docs
-					?.filter((org: OrgStructure) => !org.deleted)
-					.map((orgStructure: OrgStructure, index: number) => {
-						return {
-							id: index,
-							key: orgStructure._id,
-							value: this.getFieldTranslation.transform(orgStructure),
-						};
-					});
+				$event.input.options = orgStructures?.docs.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: this.getFieldTranslation.transform(orgStructure),
+					};
+				});
 			});
 	}
 
