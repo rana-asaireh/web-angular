@@ -10,7 +10,7 @@
 					*ngIf="item.icon"
 					[alt]="type + ' image'"
 					class="w-100 h-100"
-					[src]="getDropdownIconSrc({ fileKey: item.icon })"
+					[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(item.icon))"
 				/>
 			</div>
 			<div class="d-flex flex-column justify-content-center align-items-center">

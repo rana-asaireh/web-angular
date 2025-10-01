@@ -1,12 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 import { User } from '@shared/models/user.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FilesService } from '@shared/services/files.service';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -33,8 +32,6 @@ export class BurgerMenuComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private socketService: SocketService,
-		private sanitizer: DomSanitizer,
-		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -79,19 +76,16 @@ export class BurgerMenuComponent implements OnInit {
 		this.currentUserService.userData$.subscribe(data => {
 			const currentUser = data?.user;
 			if (data && data?.user) {
-				this.filesService.getFile(currentUser?.profile_picture).subscribe(res => {
-					const objectURL = URL.createObjectURL(res);
-					this.userLogo = this.sanitizer.bypassSecurityTrustUrl(objectURL) as string;
-				});
+				this.userLogo = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(currentUser?.profile_picture),
+				);
 			}
 		});
 
 		this.currentUserService.profilePictureObservable$.subscribe(logo => {
 			if (logo) {
-				this.filesService.getFile(logo).subscribe(res => {
-					const objectURL = URL.createObjectURL(res);
-					this.userLogo = this.sanitizer.bypassSecurityTrustUrl(objectURL) as string;
-				});
+				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));
 				this.userLogoLoadingError = false;
 			}
 		});
