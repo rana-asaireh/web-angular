@@ -160,6 +160,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isShlStage = false;
 	isHrAvatarStage = false;
+	checkIsStageReadyToClickMainAction = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -1367,6 +1368,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 	isHrAvatarIntegrationStage(): void {
 		this.isHrAvatarStage = this.hrAvatarIntegrationService.isHrAvatarStage({ currentStage: this.currentStage });
+	}
+
+	setCheckIsStageReadyToClickMainAction({ value }: { value: boolean }): void {
+		this.checkIsStageReadyToClickMainAction = value;
 	}
 
 	ngOnDestroy(): void {
