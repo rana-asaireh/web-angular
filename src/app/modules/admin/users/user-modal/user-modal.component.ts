@@ -247,6 +247,14 @@ export class UserModalComponent implements OnInit {
 				},
 				{ emitEvent: false },
 			);
+		} else {
+			this.form.patchValue(
+				{
+					[this.canRequestJob.key]: false,
+					[this.canReceiveApplicant.key]: false,
+				},
+				{ emitEvent: false },
+			);
 		}
 	}
 	get selectedRoles(): FormControl {
@@ -283,14 +291,6 @@ export class UserModalComponent implements OnInit {
 		this.form.patchValue({
 			[this.canRequestJob.key]: user.can_request_job,
 			[this.canReceiveApplicant.key]: user.can_receive_applicant,
-		});
-		this.ensureAtLeastOneSelected({
-			checkedKey: this.canRequestJob.key,
-			secondKey: this.canReceiveApplicant.key,
-		});
-		this.ensureAtLeastOneSelected({
-			checkedKey: this.canReceiveApplicant.key,
-			secondKey: this.canRequestJob.key,
 		});
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
