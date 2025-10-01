@@ -578,6 +578,11 @@ export class MainNavMenuService {
 										hasPermission: true,
 									},
 									{
+										title: 'settings.dropdown_values.job_levels',
+										link: '/admin/dropdown-values/job-post/job-levels',
+										hasPermission: true,
+									},
+									{
 										title: 'settings.dropdown_values.gender',
 										link: '/admin/dropdown-values/job-post/genders',
 										hasPermission: true,
