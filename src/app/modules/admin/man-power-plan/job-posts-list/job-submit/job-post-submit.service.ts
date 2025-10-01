@@ -640,8 +640,8 @@ export class JobPostSubmitService {
 				(jobPostFormModel as any)[`inviews_target_profile${job.stage_id}`] = job.target_profile?._id;
 				const aiTechnicalInterview = job.ai_technical_interview;
 				if (aiTechnicalInterview) {
-					(jobPostFormModel as any).inviews_interview = aiTechnicalInterview;
 					(jobPostFormModel as any).ai_inviews_language = job.interview_language;
+					selectedInviewsData.inviews_interview = aiTechnicalInterview as string;
 				}
 			});
 		}

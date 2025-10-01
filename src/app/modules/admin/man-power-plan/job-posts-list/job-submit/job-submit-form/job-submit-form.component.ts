@@ -1351,6 +1351,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				options: value ? this.getInviewsInterviewsBasedOnLanguage({ language: value }) : [],
 				answer: [],
 			};
+			delete this.selectedInviewsData.inviews_interview;
 			this.form.patchValue({ inviews_interview: undefined });
 		}
 	}
@@ -1389,8 +1390,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const { _id: targetProfileId, name: targetProfileName, target_profile_type } = targetProfile || {};
 			if ((target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW) {
 				const language = (this.selectedInviewsData?.[`inviews_language${stage._id}`] as string) || '';
+				const aiInviewsInterview = this.selectedInviewsData?.inviews_interview as string;
 				this.inviewsInterviewDropdown = {
 					...this.inviewsInterviewDropdown,
+					answer: [aiInviewsInterview],
 					options: this.getInviewsInterviewsBasedOnLanguage({ language }),
 				};
 			}
@@ -3274,7 +3277,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			inviewsLanguage.validations = { exists: true };
 			this.modifyInviewsJobsOption(selectedTargetedProfile, true);
 		}
-		if (selectedTargetedProfile === AI_TECHNICAL_INTERVIEW) {
+		const selectedTargetedProfileKey = ((this.selectedInviewsData?.[
+			event?.input?.key
+		] as InviewsTargetedProfileGetModel)?.target_profile_type as InviewsType)?.key;
+		if (selectedTargetedProfileKey === AI_TECHNICAL_INTERVIEW) {
 			const inviewsLanguageValue = this.form.value?.[inviewsLanguageKey];
 			if (inviewsLanguageValue) {
 				this.inviewsLanguageDropdownChanged({ inputKey: inviewsLanguageKey, value: inviewsLanguageValue });
@@ -3282,6 +3288,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		this.form.get(inviewsLanguageKey)?.updateValueAndValidity();
 		this.refreshInviewsDropdownsOptions(false);
+	}
+
+	inviewsInterviewDropdownChanged({ value }: { value: string }): void {
+		this.selectedInviewsData.inviews_interview = value;
 	}
 
 	get benefitsFormGroup(): FormGroup {

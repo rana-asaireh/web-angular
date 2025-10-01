@@ -691,6 +691,7 @@
 							[formGroup]="form"
 							[keyReference]="inviewsInterviewDropdown.keyReference"
 							[disabled]="isInviewsDropdownsDisabled"
+							(dropDownChanged)="inviewsInterviewDropdownChanged({ value: $event?.event?.id })"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
