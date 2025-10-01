@@ -25,6 +25,7 @@ import { JobsBudgetVacancyApprovalV2Component } from '@v2/jobs-v2/jobs-budget-va
 import { JobsRequisitionsGuard } from './job-posts-list/guards/job-requisitions.guard';
 import { PendingInterviewsSchedulingComponent } from '@v2/jobs-v2/interviews/components/pending-interviews-scheduling/pending-interviews-scheduling.component';
 import { PendingInterviewSchedulingGuard } from '@v2/jobs-v2/interviews/guards/pending-interview-scheduling.guard';
+import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
 
 const routes: Routes = [
 	{
@@ -84,7 +85,22 @@ const routes: Routes = [
 					},
 				],
 			},
-			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component, canActivate: [JobTabsGuard] },
+			{
+				path: 'shared-applicants',
+				canActivate: [JobTabsGuard],
+				children: [
+					{
+						path: 'pending',
+						data: { checkListStatus: SHARED_APPLICANTS_STATUS.PENDING },
+						component: AdvancedSharedApplicantsV2Component,
+					},
+					{
+						path: 'completed',
+						data: { checkListStatus: SHARED_APPLICANTS_STATUS.COMPLETED },
+						component: AdvancedSharedApplicantsV2Component,
+					},
+				],
+			},
 		],
 	},
 	{ path: 'new/add-vacancy', component: JobSubmitV2Component, canActivate: [JobCreateGuard] },
