@@ -3284,6 +3284,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.refreshInviewsDropdownsOptions(false);
 	}
 
+	inviewsInterviewDropdownChanged({ value }: { value: string }): void {
+		this.selectedInviewsData.inviews_interview = value;
+	}
+
 	get benefitsFormGroup(): FormGroup {
 		return this.form.controls.benefitsFormGroup as FormGroup;
 	}

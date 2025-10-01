@@ -641,7 +641,7 @@ export class JobPostSubmitService {
 				const aiTechnicalInterview = job.ai_technical_interview;
 				if (aiTechnicalInterview) {
 					(jobPostFormModel as any).ai_inviews_language = job.interview_language;
-					selectedInviewsData.inviews_interview = job.ai_technical_interview as string;
+					selectedInviewsData.inviews_interview = aiTechnicalInterview as string;
 				}
 			});
 		}
