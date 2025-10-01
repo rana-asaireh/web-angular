@@ -3275,7 +3275,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			event?.input?.key
 		] as InviewsTargetedProfileGetModel)?.target_profile_type as InviewsType)?.key;
 		if (selectedTargetedProfileKey === AI_TECHNICAL_INTERVIEW) {
-			console.log('here');
 			const inviewsLanguageValue = this.form.value?.[inviewsLanguageKey];
 			if (inviewsLanguageValue) {
 				this.inviewsLanguageDropdownChanged({ inputKey: inviewsLanguageKey, value: inviewsLanguageValue });
