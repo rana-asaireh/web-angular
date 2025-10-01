@@ -176,6 +176,7 @@ export enum DROPDOWN_VALUES_INPUTS {
 	NOTICE_PERIODS = 'noticePeriods',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	CURRENCIES = 'currencies',
+	JOB_LEVELS = 'jobLevels',
 }
 
 export const REMINDERS_LIST = [
