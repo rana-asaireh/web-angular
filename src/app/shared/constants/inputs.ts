@@ -152,7 +152,6 @@ export enum DROPDOWN_VALUES {
 	COMMUNICATION_CHANNEL = 'communication_channel',
 	COMPANY = 'company',
 	REFERRED_BY = 'referred_by',
-	JOB_LEVEL = 'jobLevel',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {
@@ -176,7 +175,6 @@ export enum DROPDOWN_VALUES_INPUTS {
 	NOTICE_PERIODS = 'noticePeriods',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	CURRENCIES = 'currencies',
-	JOB_LEVELS = 'jobLevels',
 }
 
 export const REMINDERS_LIST = [

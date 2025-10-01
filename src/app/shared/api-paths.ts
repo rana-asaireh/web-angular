@@ -267,14 +267,6 @@ export const apiPaths = {
 				update: environment.apiPath + '/job-types/{id}?type={type}',
 				delete: environment.apiPath + '/job-types/{id}?type={type}',
 			},
-			jobLevels: {
-				get: environment.apiPath + '/job-levels/{id}?type={type}',
-				list: environment.apiPath + '/job-levels?type={type}',
-				find: environment.apiPath + '/job-levels?type={type}',
-				create: environment.apiPath + '/job-levels?type={type}',
-				update: environment.apiPath + '/job-levels/{id}?type={type}',
-				delete: environment.apiPath + '/job-levels/{id}?type={type}',
-			},
 			departments: {
 				get: environment.apiPath + '/departments/{id}?type={type}',
 				list: environment.apiPath + '/departments?type={type}',

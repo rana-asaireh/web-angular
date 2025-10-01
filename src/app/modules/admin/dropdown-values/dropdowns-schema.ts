@@ -48,7 +48,6 @@ const {
 	skills,
 	hiringTypes,
 	company,
-	jobLevels,
 } = apiPaths.admin.dropdownValues;
 
 const COMPANY_COLORS = {
@@ -226,11 +225,6 @@ export const dropDownsSchema: DropdownSchema = {
 			apiPathsObject: languages,
 			headerTitle: 'settings.dropdown_values.languages',
 			rolePrefix: 'LANGUAGES',
-		},
-		'job-levels': {
-			apiPathsObject: jobLevels,
-			headerTitle: 'settings.dropdown_values.job_levels',
-			rolePrefix: 'JOB_LEVELS',
 		},
 	},
 	job_seeker: {
