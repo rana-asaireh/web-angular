@@ -277,21 +277,15 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_translations?.[this.selectedLanguage]?.notification_title || '',
 		);
 		notificationEnabledControl?.patchValue(!!notification_enabled);
-		this.editorContent =
-			this.alertType === ALERT_TYPE.NOTIFICATION
-				? notification_translations?.[this.selectedLanguage]?.notification_content || ''
-				: translations?.[this.selectedLanguage]?.content || '';
+		this.editorContent = this.getEditorContent({
+			templateData: this.templateData,
+			alertType: this.alertType,
+			lang: this.selectedLanguage,
+		});
 		this.subjectValue =
 			this.alertType === ALERT_TYPE.NOTIFICATION
 				? this.formGroup.controls.notification_title?.value || ''
 				: this.formGroup.controls.subject?.value || '';
-		if (this.editorContent.includes('primary_color') && this.backgroundColorButton) {
-			this.editorContent = replaceAllTemplateVariablesOccurrences(
-				this.editorContent,
-				'${primary_color}',
-				this.backgroundColorButton,
-			);
-		}
 		this.emailTemplateVariables = email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
@@ -385,10 +379,20 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		alertType: string;
 		lang: string;
 	}): string {
-		if (alertType === ALERT_TYPE.NOTIFICATION) {
-			return templateData.notification_translations?.[lang]?.notification_content || '';
+		let editorContent =
+			(alertType === ALERT_TYPE.NOTIFICATION
+				? templateData.notification_translations?.[lang]?.notification_content
+				: templateData.translations?.[lang]?.content) || '';
+
+		if (editorContent.includes('primary_color') && this.backgroundColorButton) {
+			editorContent = replaceAllTemplateVariablesOccurrences(
+				editorContent,
+				'${primary_color}',
+				this.backgroundColorButton,
+			);
 		}
-		return templateData.translations?.[lang]?.content || '';
+
+		return editorContent;
 	}
 
 	editorContentChanged(editorContent: string): void {
