@@ -41,7 +41,7 @@ const routes: Routes = [
 			{
 				path: 'budget-vacancy-approval',
 				component: JobsBudgetVacancyApprovalV2Component,
-				canActivate: [JobTabsGuard, JobsGuard, JobsBudgetVacancyApprovalGuard],
+				canActivate: [JobsBudgetVacancyApprovalGuard],
 			},
 			{
 				path: 'jobs-requisitions',
