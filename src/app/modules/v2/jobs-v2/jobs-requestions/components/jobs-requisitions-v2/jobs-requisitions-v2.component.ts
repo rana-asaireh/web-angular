@@ -354,7 +354,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.allPendingJobs = pedningJobs;
 					this.isLoading = false;
 				},
-				() => {},
+				() => {
+					this.isLoading = false;
+				},
 			);
 	}
 
