@@ -239,23 +239,13 @@ export class UserModalComponent implements OnInit {
 	onRoleSelectionChange(): void {
 		const selectedRoles = this.selectedRoles.value || [];
 		const isHiringManagerSelected = selectedRoles.includes(this.hiringManagerId);
-		if (isHiringManagerSelected) {
-			this.form.patchValue(
-				{
-					[this.canRequestJob.key]: true,
-					[this.canReceiveApplicant.key]: true,
-				},
-				{ emitEvent: false },
-			);
-		} else {
-			this.form.patchValue(
-				{
-					[this.canRequestJob.key]: false,
-					[this.canReceiveApplicant.key]: false,
-				},
-				{ emitEvent: false },
-			);
-		}
+		this.form.patchValue(
+			{
+				[this.canRequestJob.key]: isHiringManagerSelected,
+				[this.canReceiveApplicant.key]: isHiringManagerSelected,
+			},
+			{ emitEvent: false },
+		);
 	}
 	get selectedRoles(): FormControl {
 		return this.form.get('roles') as FormControl;
