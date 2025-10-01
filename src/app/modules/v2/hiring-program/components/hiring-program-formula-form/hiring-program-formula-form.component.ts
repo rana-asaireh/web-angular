@@ -29,7 +29,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	jobseekerInputSubFields!: DynamicInput;
 	relationDropdown?: DynamicInput;
 	comparisonValues?: DynamicInput;
-	isJobLevelRealted?: DynamicInput;
+	isJobLevelRelated?: DynamicInput;
 
 	isRelativeCheckbox?: DynamicInput;
 	isInternalDataHubCheckbox?: DynamicInput;
@@ -104,7 +104,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	initializeIsJobLevelRelatedCheckbox({ is_job_level_related }: { is_job_level_related?: boolean }): void {
-		this.isJobLevelRealted = {
+		this.isJobLevelRelated = {
 			key: 'is_job_level_related',
 			label: 'settings.hiring_program.is_job_level_related',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
