@@ -36,7 +36,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -735,9 +735,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Promise(resolve => {
 			// here we need to check if there is additional actions to be done, like approving
 			if (this.requestJob) {
+				const isJobCancelledOrRejected = [
+					JOB_STATUS.REQUESTED_CANCELLED,
+					JOB_STATUS.REQUESTED_REJECTED,
+				].includes(this.jobPost.latest_status?.status?.name);
 				// request job approval
 				this.jobPostListService
-					.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB, { comment: passedDataFromForm?.comment })
+					.performAction(
+						this.id,
+						isJobCancelledOrRejected
+							? JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
+							: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
+						{ comment: passedDataFromForm?.comment },
+					)
 					.subscribe(_ => {
 						resolve({});
 						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {

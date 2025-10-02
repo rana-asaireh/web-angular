@@ -723,6 +723,7 @@
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
             "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",
+            "jobPost_cancel_job_during_approval": "إلغاء الوظيفة أثناء الموافقة",
             "jobApplication_can_manage_on_hold":"إدارة طلبات التوظيف المعلّقة",
             "jobApplication_stages_control": "التحكم في المراحل في طلبات التوظيف",
             "jobApplication_hiring_process": "عملية التوظيف في طلب التوظيف",

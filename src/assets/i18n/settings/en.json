@@ -692,6 +692,7 @@
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
+        "jobPost_cancel_job_during_approval": "Job Post - Cancel Job During Approval",
         "job_request_limitation_title": "Job Post Request is limited within timeframe",
         "jobApplication_stages_control": "Job Application - Stage Control",
         "jobApplication_can_manage_on_hold": "Job Application - Can Manage On Hold",
