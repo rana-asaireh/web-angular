@@ -622,6 +622,7 @@
 						*ngFor="let additionalInput of interviewAdditionalInputs"
 						[inputData]="additionalInput"
 						[formGroup]="additionalFormGroup"
+						[disabled]="!editableMode"
 						class="mb-3"
 					>
 					</hyr-dynamic-input-painter>
