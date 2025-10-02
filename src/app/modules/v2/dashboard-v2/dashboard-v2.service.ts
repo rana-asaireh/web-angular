@@ -21,8 +21,9 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
 import {
 	DEFAULT_DATE_FORMAT,
-	EMPTY_DASH_LABEL,
+	DEFAULT_DATE_TIME_FORMAT,
 	SHARED_ITEM_STATUS,
+	EMPTY_DASH_LABEL,
 	STATUS,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
@@ -37,8 +38,10 @@ import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
+import { TIMEZONE_UTC } from '@shared/constants/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -94,9 +97,39 @@ export class DashboardV2Service {
 				key: 'candidate_email',
 			},
 			{
+				header: 'dashboard.personal_email',
+				key: 'personal_email',
+			},
+			{
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
+			{
+				header: 'dashboard.remaining_days',
+				key: 'remaining_days',
+			},
+
+			{
+				header: 'dashboard.induction',
+				key: 'induction',
+			},
+			{
+				header: 'dashboard.unit',
+				key: 'unit',
+			},
+			{
+				header: 'dashboard.grade',
+				key: 'grade',
+			},
+			{
+				header: 'dashboard.company',
+				key: 'company_name',
+			},
+			{
+				header: 'dashboard.direct_manager',
+				key: 'hiring_manager',
+			},
+
 			...(isSuccessfulStage
 				? [
 						{
@@ -179,6 +212,7 @@ export class DashboardV2Service {
 	}
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
+		const { company_name } = this.websiteSettingsService.getWebsiteSettings() || {};
 		return applications.hits.hits.map((applicant: Hit) => {
 			const applicantData = applicant?._source;
 			const jobseeker = applicantData?.jobseeker;
@@ -192,6 +226,17 @@ export class DashboardV2Service {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
+				unit:
+					applicantData?.last_level?.last_unit?.translation?.[this.currentLang].name ||
+					applicantData?.last_level?.last_unit?.name ||
+					'',
+				grade: this.getLastSalaryScaleUnit({ jobPost }),
+				induction: this.getInductionDate({ jobApplication: applicantData }),
+				remaining_days: this.getRemainingDaysFromJoiningDate({ jobApplication: applicantData }),
+				personal_email:
+					jobseeker?.internal_database_fields?.additional_info?.employee_email || jobseeker.email || '',
+				hiring_manager: this.getLastHiringManagersUnit({ jobPost }),
+				company_name,
 				years_of_experience: jobseeker?.years_of_experience,
 				nationality: jobseeker?.nationality?.translations?.[this.currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[this.currentLang]?.job_post,
@@ -201,7 +246,7 @@ export class DashboardV2Service {
 				creation_date: this.localizedDatePipe.transform(applicantData?.created_at, DEFAULT_DATE_FORMAT) ?? '',
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
-				joining_date: this.localizedDatePipe.transform(applicantData?.joining_date, DEFAULT_DATE_FORMAT) ?? '',
+				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
 				...(isSuccessfulStage && {
 					sign_offer_date: this.getLatestSignedOffer({ applicant: applicantData }) || '',
 					interview_date: interview?.details?.time
@@ -230,6 +275,7 @@ export class DashboardV2Service {
 			};
 		});
 	}
+
 	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
 		const signedOffers = applicant.job_offers?.filter(
 			({ approved_by_jobseeker }) => approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED,
@@ -237,6 +283,53 @@ export class DashboardV2Service {
 		const lastSignedOfferDate = signedOffers?.pop()?.approved_by_jobseeker?.action_at;
 
 		return this.localizedDatePipe.transform(lastSignedOfferDate, DEFAULT_DATE_FORMAT);
+	}
+
+	getLastSalaryScaleUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastSalaryScaleUnit = jobPost?.extra_details?.salary_scale_units?.slice(-1)?.[0];
+		const { translations, name } = lastSalaryScaleUnit || {};
+		return translations?.[this.currentLang]?.name || name || '';
+	}
+
+	getLastHiringManagersUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastHiringManagersUnit = jobPost?.basic_details?.hiring_managers?.slice(-1)?.[0];
+		const { admins } = lastHiringManagersUnit || {};
+		return (
+			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('other.comma_v4')) || ''
+		);
+	}
+
+	getInductionDate({ jobApplication }: { jobApplication: Applicant }): string {
+		const applicationJoiningDate = jobApplication?.joining_date;
+		if (applicationJoiningDate) {
+			const joiningDate = new Date(applicationJoiningDate);
+			const inductionDate = new Date(joiningDate.setDate(joiningDate.getDate() + 1));
+			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT, TIMEZONE_UTC) ?? '';
+		}
+		return '';
+	}
+
+	getRemainingDaysFromJoiningDate({ jobApplication }: { jobApplication: Applicant }): string {
+		const joiningDateStr = jobApplication?.joining_date;
+		if (!joiningDateStr) {
+			return '';
+		}
+		const joiningDate = new Date(joiningDateStr);
+		const today = new Date();
+		// Reset time for accurate day difference
+		joiningDate.setUTCHours(0, 0, 0, 0);
+		today.setUTCHours(0, 0, 0, 0);
+		const diffTime = joiningDate.getTime() - today.getTime();
+		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+		return diffDays > 0 ? diffDays + '' : '';
+	}
+
+	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
+		const joiningDate = applicant?.joining_date;
+		if (joiningDate) {
+			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT, TIMEZONE_UTC);
+		}
+		return '';
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {

@@ -251,7 +251,7 @@ export const ALL_EXTENSIONS = [
 	...CSV_EXTENSIONS,
 	...VIDEO_EXTENSIONS,
 ];
-export const EXTENSIONS_MAP = {
+export const EXTENSIONS_MAP: { [key: string]: string[] } = {
 	'video/*': VIDEO_EXTENSIONS,
 	'image/*': IMAGE_EXTENSIONS,
 	'.pdf': PDF_EXTENSIONS,
@@ -260,7 +260,24 @@ export const EXTENSIONS_MAP = {
 	'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['docx'],
 	'application/pdf': PDF_EXTENSIONS,
 	'application/msword': ['doc'],
+	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['xlsx'],
+	'application/vnd.ms-excel': ['xls'],
 };
+
+export const CHECKLIST_FILE_TYPES: { [key: string]: string } = {
+	XLSX: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+	XLS: 'application/vnd.ms-excel',
+	PDF: 'application/pdf',
+	DOCX: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+	DOC: 'application/msword',
+	IMAGE: 'image/*',
+};
+
+export const FILE_TYPES: { [key: string]: string } = {
+	...CHECKLIST_FILE_TYPES,
+	VIDEO: 'video/*',
+};
+
 export const REJECTION_REASON = 'rejection_reason';
 export const PROFILE_FIELD_TYPES = {
 	DROPDOWN: 'dropdown',

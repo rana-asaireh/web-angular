@@ -69,7 +69,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+			mainHint: 'settings.stages_builder.notify_hiring_manager_hint',
 		},
 	};
 	arabicName: InputBase<string> = new TextBox({
@@ -492,6 +492,7 @@ export class StageFormComponent implements OnInit {
 								additional_inputs,
 								use_as_variable,
 								allowed_first_level_approvers,
+								accepted_upload_types,
 							}) => {
 								return {
 									_id,
@@ -553,6 +554,7 @@ export class StageFormComponent implements OnInit {
 									assign_incharge_during_hiring_process,
 									use_as_variable,
 									allowed_first_level_approvers,
+									accepted_upload_types,
 								};
 							},
 						)

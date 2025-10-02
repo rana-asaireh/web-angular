@@ -17,10 +17,7 @@
 		<hyr-no-results-found [noResultsFound]="!documents?.length && !isLoading" wraperClasses="min-vh-100">
 		</hyr-no-results-found>
 		<div class="p-3" *ngIf="documents?.length && !isLoading">
-			<hyr-application-documents-list
-				[documents]="documents"
-				[token]="currentUserToken"
-			></hyr-application-documents-list>
+			<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
