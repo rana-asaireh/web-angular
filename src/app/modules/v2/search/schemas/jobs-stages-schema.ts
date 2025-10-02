@@ -415,6 +415,33 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
+		key: 'on_hold',
+		label: 'on_hold',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'on_hold',
+				label: 'on_hold',
+				options: [
+					{
+						_id: '2',
+						option: 'true',
+						label: 'talent_acquisition.on_hold_status',
+					},
+				],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				schemaConfig: {
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+		] as DynamicInput[],
+	},
+	{
 		key: 'status',
 		label: 'Status',
 		filter_inputs: [

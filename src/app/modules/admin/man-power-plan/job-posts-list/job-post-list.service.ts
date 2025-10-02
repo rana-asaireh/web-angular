@@ -12,8 +12,10 @@ import {
 	JobPostStatusApprover,
 	JobPostsTitlesList,
 } from '@shared/models/job-post.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
-import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
+import { JobPostHiringManager, JobPostLinkedInIntegration } from '@shared/models/job-post-item.model';
+import { JobPost as JobPostItem, CloseJobPost } from '@shared/models/job-post-item.model';
+import { Stage } from '@shared/models/stages.model';
+import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -38,11 +40,13 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostListService {
+	currentUserLanguage = '';
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
@@ -269,7 +273,10 @@ export class JobPostListService {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-	) {}
+		private getFieldTranslation: getFieldTranslationPipe,
+	) {
+		this.currentUserLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -348,7 +355,7 @@ export class JobPostListService {
 		id: string,
 		action: string,
 		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
-		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean },
 	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
@@ -365,6 +372,19 @@ export class JobPostListService {
 					return data;
 				}),
 			);
+	}
+
+	closeJobPost({
+		job_post_id,
+		close_job_params,
+		move_to_unsuccessful = true,
+	}: CloseJobPost): Observable<JobPostGETModel> {
+		const finalParams = {
+			...close_job_params,
+			move_to_unsuccessful_stage: move_to_unsuccessful,
+		};
+
+		return this.performAction(job_post_id, JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, finalParams);
 	}
 
 	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
@@ -740,6 +760,9 @@ export class JobPostListService {
 	getJobPostingProviders(): Observable<JobPostingServiceGetModel[]> {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
+				data.forEach((provider: JobPostingServiceGetModel) => {
+					provider.service_name = this.getFieldTranslation.transform(provider);
+				});
 				return data as JobPostingServiceGetModel[];
 			}),
 		);
@@ -772,12 +795,8 @@ export class JobPostListService {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
-	generateJobReport(id: string): Observable<{ file_key: string }> {
-		return this.http.get(`${apiPaths.admin.jobPosting.jobReport.replace('{id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	generateJobReport(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.jobReport.replace('{id}', id));
 	}
 	canShareJob(actions: JobAction[]): JobAction[] {
 		return actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER);
@@ -1100,5 +1119,56 @@ export class JobPostListService {
 		);
 
 		return modalReference;
+	}
+
+	actionViaLinkedIn({
+		jobPostId,
+		payload,
+	}: {
+		jobPostId: string;
+		payload: JobPostLinkedInIntegration;
+	}): Observable<{}> {
+		return this.http.put<{}>(
+			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
+			payload,
+		);
+	}
+
+	getSuccessfulStageInfo({
+		jobDetails,
+	}: {
+		jobDetails: JobPost | JobPostGETModel | JobPostItem;
+	}): { currentSuccessfulCount: number; totalVacancies: number } {
+		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
+		const successfulStage = (stages_clone as Stage[]).find(({ order }) => order === STAGE_ORDER.SUCCESSFUL);
+		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+
+		return { currentSuccessfulCount, totalVacancies };
+	}
+
+	getCurrentSuccessfulCount({
+		jobDetails,
+		nextStage,
+		candidatesToMove = 1,
+	}: {
+		jobDetails: JobPost | JobPostGETModel;
+		nextStage: Stage;
+		candidatesToMove?: number;
+	}): boolean {
+		if (nextStage.order !== STAGE_ORDER.SUCCESSFUL) {
+			return false;
+		}
+
+		const { currentSuccessfulCount, totalVacancies } = this.getSuccessfulStageInfo({ jobDetails });
+
+		return currentSuccessfulCount + candidatesToMove === totalVacancies;
+	}
+
+	getVacancyFulfillmentInfo({
+		jobDetails,
+	}: {
+		jobDetails: JobPost | JobPostItem;
+	}): { currentSuccessfulCount: number; totalVacancies: number } {
+		return this.getSuccessfulStageInfo({ jobDetails });
 	}
 }

@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FormGroup } from '@angular/forms';
 import { USER_TYPES } from '@shared/constants/users';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -40,7 +41,10 @@ export class ApplicationSubStagesComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	document = document;
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	ngOnInit(): void {
 		this.isHiringProcessTabVisible = this.canAccessTab(this.HIRING_PROCESS);
@@ -81,5 +85,9 @@ export class ApplicationSubStagesComponent implements OnInit {
 		} else if ($event.type === 'updateCounter') {
 			this.application.documents_count += $event.count;
 		}
+	}
+
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.application });
 	}
 }

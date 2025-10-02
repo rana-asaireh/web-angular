@@ -11,6 +11,7 @@ import { Applicant } from '@shared/models/applicant';
 import { BREAKING_SPACE } from '@shared/constants/unicodes';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 
 @Component({
@@ -41,6 +42,7 @@ export class ApplicationCardComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		private modalService: NgbModal,
+		private talentAcquisitionService: TalentAcquisitionService,
 		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
@@ -82,6 +84,10 @@ export class ApplicationCardComponent implements OnInit {
 			_ => {},
 			() => {},
 		);
+	}
+
+	get isOnHoldApplication(): boolean {
+		return !!this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
 	}
 
 	setWeightedFormTotalScore(): void {

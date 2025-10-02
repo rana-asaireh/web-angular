@@ -70,6 +70,8 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+		APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;

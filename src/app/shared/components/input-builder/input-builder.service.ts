@@ -140,7 +140,9 @@ export class InputBuilderService {
 				is_joining_date_time: !!formValues.is_joining_date_time,
 			}),
 			...((formValues.is_joining_date || formValues.is_joining_date_time) && {
-				allowed_joining_days: formValues?.allowed_joining_days || [],
+				allowed_joining_days: selectedJoiningDate?.length
+					? this.getSelectedDaysFromDates({ selectedDates: selectedJoiningDate })
+					: formValues?.allowed_joining_days || [],
 				selected_joining_dates: selectedJoiningDate,
 			}),
 			add_signature: !!formValues.add_signature,
@@ -148,6 +150,10 @@ export class InputBuilderService {
 			maximum_number_of_references: formValues.maximum_number_of_references,
 			minimum_number_of_references: formValues.minimum_number_of_references,
 		};
+	}
+
+	getSelectedDaysFromDates({ selectedDates }: { selectedDates: SelectedDate[] | undefined }): number[] {
+		return [...new Set(selectedDates?.map(({ day }) => day))];
 	}
 
 	checkIfAllDependenciesAreValid(dependencies: Dependency[]): boolean {

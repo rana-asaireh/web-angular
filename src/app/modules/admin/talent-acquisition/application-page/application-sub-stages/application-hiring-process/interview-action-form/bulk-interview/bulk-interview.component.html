@@ -52,6 +52,7 @@
 						(clicked)="openRescheduleRequestModal()"
 						icon="ri-restart-line"
 						class="w-lg-100"
+						[disabled]="!editableMode"
 						[block]="true"
 					></hyr-button>
 				</div>
