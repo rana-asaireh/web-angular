@@ -536,6 +536,7 @@ export const apiPaths = {
 			bulkShortlistCandidates: `${environment.apiPath}/candidate-search/bulk-apply`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
+			onHoldAction: `${environment.apiPath}/job-applications/{id}/on-hold`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,

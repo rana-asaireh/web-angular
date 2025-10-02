@@ -17,8 +17,9 @@ import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-l
 import { OfferLetterContent } from '@shared/models/offer-letter';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 import { OfferService } from '@shared/services/offer/offer.service';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { FilesService } from '@shared/services/files.service';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -83,6 +84,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private offerService: OfferService,
 		private translationService: TranslateService,
 		private filesService: FilesService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -408,5 +410,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				classname: 'bg-success text-light',
 			},
 		);
+	}
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({
+			application: this.sharedOffersItem.job_application,
+		});
 	}
 }
