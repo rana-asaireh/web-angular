@@ -14,7 +14,8 @@ export class getFieldTranslationPipe implements PipeTransform {
 
 	transform(field: any, key = 'name'): string {
 		return (
-			field?.translations?.[this.currentUserLanguage]?.[key] || this.translateService.instant(field?.[key]) || ''
+			field?.translations?.[this.currentUserLanguage]?.[key] ||
+			(field?.[key] ? this.translateService.instant(field?.[key]) : '')
 		);
 	}
 }
