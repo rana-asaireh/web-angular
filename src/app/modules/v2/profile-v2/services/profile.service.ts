@@ -98,9 +98,7 @@ export class ProfileService {
 							(index ? comma : '') +
 							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
 								?.job_seeker || lang?.language?.job_seeker) +
-							' (' +
-							this.translateService.instant('job_seeker.' + lang.level) +
-							')';
+							(lang?.level ? ` (${this.translateService.instant('job_seeker.' + lang.level)})` : '');
 					});
 					return text || '-';
 				},
