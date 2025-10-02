@@ -179,6 +179,8 @@
 
 
 
+
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -283,6 +285,7 @@
 		</div>
 		<div class="pl-xl-3 w-100">
 			<hyr-application-sub-stages
+				*ngIf="!isLoading"
 				[applicationId]="applicationId"
 				[stageToView]="stageToView"
 				[stages]="stages"
