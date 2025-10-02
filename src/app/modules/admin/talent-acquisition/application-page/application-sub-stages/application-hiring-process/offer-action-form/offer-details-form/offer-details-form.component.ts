@@ -1182,6 +1182,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getMatchedBenefits(): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
 		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		this.calculateSalaryPosition();
 	}
