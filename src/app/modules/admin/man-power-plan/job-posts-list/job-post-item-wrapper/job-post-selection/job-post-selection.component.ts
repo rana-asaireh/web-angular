@@ -254,7 +254,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	// preform an action on job post like: approve, reject
 	actionOnJob(action: string, reason?: string): void {
 		let selectedJobIds = [...this.selectedJobs];
-		if (this.APPROVE_REJECT_ACTION_KEYS.has(action)) {
+		if (this.APPROVE_REJECT_ACTION_KEYS.has(action) && !this.isAllPagesSelected) {
 			selectedJobIds = this.getApproveRejectJobIds();
 		}
 		this.jobPostListService

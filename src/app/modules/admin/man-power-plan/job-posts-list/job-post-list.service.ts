@@ -46,7 +46,6 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 	providedIn: 'root',
 })
 export class JobPostListService {
-	currentUserLanguage = '';
 	cancelApprovalAction: JobPostAction = {
 		key: JOB_POST_ITEM_ACTIONS.CANCEL_APPROVAL,
 		label: 'man_power_plan.cancel_job',
@@ -55,6 +54,7 @@ export class JobPostListService {
 		permission: ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
 		roles: [],
 	};
+	currentUserLanguage = '';
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,

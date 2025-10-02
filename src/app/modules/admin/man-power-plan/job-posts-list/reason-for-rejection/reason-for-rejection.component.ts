@@ -4,9 +4,9 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../job-post-list.service';
+import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 
 @Component({
 	selector: 'hyr-reason-for-rejection',
@@ -23,9 +23,9 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() jobPostList: JobPost[] = [];
 	@Input() title?: string;
 	@Input() submitLabel?: string;
-	@Input() hint?: string;
 	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
 
+	@Input() hint?: string;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.rejection_job',
 		submitLabel: 'others.reject',

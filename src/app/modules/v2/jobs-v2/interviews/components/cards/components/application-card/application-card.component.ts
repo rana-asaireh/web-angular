@@ -108,6 +108,7 @@ export class ApplicationCardComponent implements OnInit {
 			application: this.applicantData,
 		});
 	}
+
 	openOnboardingHistoryModal({ applicant, currentStage }: { applicant: Applicant; currentStage: Stage }): void {
 		this.sharedApplicationService.openOnboardingModal({
 			applicant,
