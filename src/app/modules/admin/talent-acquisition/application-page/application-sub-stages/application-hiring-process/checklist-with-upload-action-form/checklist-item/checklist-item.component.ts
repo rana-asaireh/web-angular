@@ -361,7 +361,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.itemValue?.currentValue) {
+		if (!!changes.itemValue?.currentValue) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
@@ -384,7 +384,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.enableDisableUploadFormControl();
 			this.setRecTeamMessageVisibility();
 		}
-		if (changes.item.currentValue) {
+		if (!!changes.item?.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});

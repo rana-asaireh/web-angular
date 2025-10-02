@@ -140,7 +140,7 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	ngOnChanges(changes: SimpleChanges) {
 		if (changes.items) {
 			const change = changes.items;
-			this._onItemsChange(change.currentValue, change.firstChange);
+			this._onItemsChange(change?.currentValue, change.firstChange);
 		}
 	}
 
