@@ -14,7 +14,7 @@ export class ApplicationStagesComponent implements OnChanges {
 	currentActiveStageIndex = -1;
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes?.stages?.currentValue) {
+		if (!!changes?.stages?.currentValue) {
 			this.currentActiveStageIndex = this.getActiveStageIndex();
 		}
 	}

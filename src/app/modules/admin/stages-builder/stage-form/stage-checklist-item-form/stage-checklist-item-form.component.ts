@@ -1308,7 +1308,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(this.uploadFromOfficer.key, true);
 					this.enableDisableControl(this.officerCanConfirm.key, true);
-					this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+					this.enableDisableControl(
+						this.hiringManagerCanConfirm.key,
+						!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+					);
 
 					this.enableDisableControl(
 						this.uploadFromRecruiter.key,
@@ -1364,7 +1367,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.agencyCanConfirm.key, !lastInchargeLevel?.[this.uploadFromAgency.key]);
 			this.enableDisableControl(this.candidateCanConfirm.key, !lastInchargeLevel?.[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);
-			this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+			this.enableDisableControl(
+				this.hiringManagerCanConfirm.key,
+				!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+			);
 
 			if (
 				!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
@@ -1884,7 +1890,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (rejectEmailsList.length) {
 			customEmail.push({
 				action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-				send_to: USER_ACTION.CREATOR,
+				send_to: USER_ACTION.INCHARGE,
 				email_list: rejectEmailsList,
 			});
 		}

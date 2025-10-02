@@ -2,6 +2,9 @@
     "man_power_plan": {
         "multi_approval": "الموافقة المتعددة",
         "send_to_unsuccessful":"ارسال الى الطلبات غير الناجحة",
+        "perform_action_on_jobs_message_hint": "النظام سينفّذ الإجراء فقط للوظائف التي يمكنك {{action}}.",
+        "approve_action": "الموافقة عليها",
+        "reject_action": "رفضها",
         "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
         "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",
@@ -189,7 +192,7 @@
         "orgStructures": "الهياكل التنظيمية",
         "job_posted_by": "تم نشر الوظيفة بواسطة",
         "posted_by":"تم النشر بواسطة",
-        "reason_for_rejection_title": "سبب الرفض",
+        "rejection_job": "رفض الوظيفة",
         "save": "حفظ",
         "yes": "نعم",
         "no": "لا",
