@@ -20,6 +20,9 @@ import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,6 +37,7 @@ export class ChecklistItemService {
 		private translateService: TranslateService,
 		private http: HttpClient,
 		private modalService: NgbModal,
+		private inputsGeneratorService: InputsGeneratorService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
@@ -48,7 +52,10 @@ export class ChecklistItemService {
 				label: 'upload',
 				validation: { required: false },
 				config: {
-					accept: '*',
+					accept: item.accepted_upload_types?.join(',') || '*',
+					extensions: this.inputsGeneratorService.generateFileExtensions({
+						acceptTypes: item.accepted_upload_types,
+					}),
 					hideTopLabel: true,
 					fileUploadType: 'as-button',
 					showPreviewContainer: false,
@@ -662,12 +669,15 @@ export class ChecklistItemService {
 
 	getChecklistItemVariables({
 		jobApplicationId,
+		params,
 	}: {
 		jobApplicationId: string;
+		params?: Params;
 	}): Observable<{ name: string; value: string }[]> {
 		return this.http
 			.get<{ name: string; value: string }[]>(
 				apiPaths.admin.talentAcquisition.checklistVariables.replace('{application_id}', jobApplicationId),
+				{ params },
 			)
 			.pipe(
 				map(data => {
@@ -677,5 +687,15 @@ export class ChecklistItemService {
 					}));
 				}),
 			);
+	}
+
+	getReferenceCheckList({
+		jobApplicationId,
+	}: {
+		jobApplicationId: string;
+	}): Observable<ReferenceCheckEasyApprovalDetails[]> {
+		return this.http.get<ReferenceCheckEasyApprovalDetails[]>(
+			apiPaths.admin.talentAcquisition.referenceCheckList.replace('{application_id}', jobApplicationId),
+		);
 	}
 }

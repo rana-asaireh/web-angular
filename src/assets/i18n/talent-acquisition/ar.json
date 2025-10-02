@@ -894,6 +894,9 @@
         "question": "سؤال",
         "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟",
         "job_post_closed_successfully": "تم إغلاق الوظيفة بنجاح",
-        "error_closing_job_post": "خطأ في إغلاق الوظيفة"
+        "error_closing_job_post": "خطأ في إغلاق الوظيفة",
+          "reference_name": "اسم المرجع",
+        "contact_date": "تاريخ التواصل",
+        "employer": "جهة العمل"
     }
 }
