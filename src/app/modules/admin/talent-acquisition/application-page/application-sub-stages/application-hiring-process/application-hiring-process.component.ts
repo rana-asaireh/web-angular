@@ -70,6 +70,8 @@ import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { HrAvatarIntegrationService } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.service';
+import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -81,6 +83,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() isOnHoldApplication!: boolean;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
@@ -176,6 +179,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private router: Router,
 		private extraFieldsService: ExtraFieldsService,
 		private hrAvatarIntegrationService: HrAvatarIntegrationService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -269,9 +273,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
 			if (
-				this.stageToView.order <
+				(this.stageToView.order <
 					(this.jobPost.stages_clone.find(stage => stage._id === currentStage._id)?.order || 0) &&
-				this.stageToView._id !== currentStage._id
+					this.stageToView._id !== currentStage._id) ||
+				this.talentAcquisitionService.isOnHoldApplication({ application: this.application })
 			) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
@@ -377,7 +382,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.stageToView?.currentValue) {
+		if (simpleChanges.stageToView?.currentValue || simpleChanges.onHold) {
 			this.viewStageChange();
 		}
 		if (simpleChanges.application?.currentValue) {
@@ -686,6 +691,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				nextStageId: string;
 				notifyCandidate: boolean;
 				htmlProfile: string;
+				closeJobFormValues?: JobCloseOptions;
 				check_list_items_approvers: EditApprovalsModalResultData;
 				setModalLoadingFalse?: () => void;
 			}) => {
@@ -703,8 +709,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 								},
 							);
 							this.checkIfStageHasAnyDocuments();
-							modalReference.componentInstance.loading = false;
-							this.modalService.dismissAll();
+							if (
+								result?.closeJobFormValues &&
+								'move_to_unsuccessful_stage' in result.closeJobFormValues
+							) {
+								this.handleCloseJobRequest({ closeJobFormValues: result.closeJobFormValues });
+							} else {
+								this.modalService.dismissAll();
+							}
 						},
 						() => {
 							modalReference.componentInstance.loading = false;
@@ -718,6 +730,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 					});
 			},
 		);
+	}
+
+	handleCloseJobRequest({ closeJobFormValues }: { closeJobFormValues: JobCloseOptions }) {
+		const { move_to_unsuccessful_stage, ...closeParams } = closeJobFormValues;
+
+		this.jobPostListService
+			.closeJobPost({
+				job_post_id: this.jobPost?._id,
+				close_job_params: closeParams,
+				move_to_unsuccessful: move_to_unsuccessful_stage,
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
+					});
+					this.modalService.dismissAll();
+				},
+			});
 	}
 
 	checkIfStageHasAnyDocuments(): void {
@@ -1364,6 +1395,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.hasActiveInterview) &&
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
+			this.editableMode &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}
@@ -1377,7 +1409,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.unsuccessfulStage &&
 			this.isCurrentUseAJobPostRecruiter() &&
 			!this.application.current_stage.stage.final_stage &&
-			this.editableMode &&
+			(this.editableMode ||
+				(this.stageToView?._id === this.application.current_stage.stage._id &&
+					this.talentAcquisitionService.isOnHoldApplication({ application: this.application }))) &&
 			this.canDoActionOnJobApplication
 		);
 	}

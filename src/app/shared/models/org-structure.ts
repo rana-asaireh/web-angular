@@ -98,3 +98,7 @@ export interface ApproversForm {
 	multi_level: boolean;
 	approvers: { admins: string[] }[];
 }
+
+export interface CanAssignRecruitersResponse {
+	can_assign_recruiter: boolean;
+}

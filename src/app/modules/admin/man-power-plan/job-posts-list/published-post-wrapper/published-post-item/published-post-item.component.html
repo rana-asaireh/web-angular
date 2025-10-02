@@ -76,6 +76,12 @@
 						{{ 'man_power_plan.expires_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
 					</div>
+					<div class="mt-1 text-color">
+						{{ 'man_power_plan.visible_to_jobseeker' | translate }}:
+						<span class="text-dark">{{
+							(jobPost?.visible_to_jobseeker ? 'man_power_plan.yes' : 'man_power_plan.no') | translate
+						}}</span>
+					</div>
 				</div>
 				<div>
 					<div
@@ -127,6 +133,18 @@
 								[names]="jobPostingServices"
 							></hyr-name-container>
 						</div>
+					</div>
+					<div class="text-left text-color mt-3" *ngIf="jobPost?.linkedin_integration">
+						<span class="font-weight-bold fs-16 mt-3 mb-2">
+							{{
+								(jobPost?.linkedin_integration?.status === LINKEDIN_SERVICE_ACTIONS.PUBLISHED
+									? 'man_power_plan.published_on'
+									: 'man_power_plan.paused_on'
+								) | translate
+							}}:
+						</span>
+						<span class="text-blue">{{ 'man_power_plan.linkedin_job' | translate }}</span> |
+						<hyr-date [date]="jobPost?.linkedin_integration?.at" formatType="date"></hyr-date>
 					</div>
 				</div>
 			</div>
@@ -202,7 +220,7 @@
 							<ng-template #bodyTemplate>
 								<div class="py-4 px-3">
 									<div class="mb-2 text-heading font-weight-bolder">
-										{{ jobPost?.closed_vacancies || 0 }}
+										{{ applicationRatio | number: NUMBER_ROUND_1_DIGITS }}%
 									</div>
 									<div class="text-color fs-14">
 										{{ 'man_power_plan.application_ratio' | translate }}

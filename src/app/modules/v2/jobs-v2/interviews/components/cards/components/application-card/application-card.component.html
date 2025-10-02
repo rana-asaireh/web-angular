@@ -4,6 +4,11 @@
 			class="align-items-lg-center d-flex flex-column-reverse flex-md-row flex-wrap justify-content-between row-gap-2 w-100"
 		>
 			<div class="col-12 col-md-6 text-left p-0">
+				<div class="mb-2">
+					<hyr-job-post-number
+						[jobPostNumber]="applicantData?.job_post?.job_post_number"
+					></hyr-job-post-number>
+				</div>
 				<p class="d-flex flex-wrap flex-sm-nowrap no-gutters gap-1 mb-2 font-weight-bold">
 					<span
 						class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -225,6 +230,7 @@
 		<div class="d-flex gap-1 mb-3" *ngIf="currentStage?.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD">
 			<hyr-button
 				label="talent_acquisition.onboarding_form"
+				[disabled]="isOnHoldApplication"
 				(clicked)="openOnboardingModal({applicantData, currentStage})"
 			></hyr-button>
 			<hyr-applicant-actions-list
@@ -244,15 +250,27 @@
 					? 'talent_acquisition.reschedule_interview'
 					: 'talent_acquisition.schedule_interview'
 			"
+			[disabled]="isOnHoldApplication"
 			(clicked)="openScheduleInterviewModal({applicantData})"
 		></hyr-button>
 
-		<div class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap">
-			{{ 'talent_acquisition.current_stage' | translate }}:{{ BREAKING_SPACE }}
-			<span class="text-primary">
-				{{
+		<div class="d-flex justify-content-center align-items-baseline no-gutters fs-14 flex-grow-1 flex-sm-grow-0">
+			<div class="mb-2 mb-sm-0 d-flex justify-content-end align-items-end flex-wrap">
+				{{ 'talent_acquisition.current_stage' | translate }}:{{ BREAKING_SPACE }}
+				<span class="text-primary">
+					{{
                     currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span
+				>
+				<hyr-on-hold-status [onHold]="applicantData?.on_hold"></hyr-on-hold-status>
+			</div>
+			<span
+				*ngIf="weightedFormTotalScore"
+				class="ml-2 pl-2 border-left col-auto cursor-pointer"
+				(click)="openWeightedFormDetails()"
 			>
+				{{ 'settings.stages_builder.calculated_score' | translate }}:
+				<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
+			</span>
 		</div>
 	</div>
 </ng-template>
