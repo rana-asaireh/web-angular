@@ -2,6 +2,9 @@
     "man_power_plan": {
         "multi_approval": "Multi Approval",
         "send_to_unsuccessful":"Send to Unsuccessful",
+        "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
+        "approve_action": "approve",
+        "reject_action": "reject",
         "generating_report" : "Generating report, it will be sent to your email.",
         "select_client" : "Select Client",
         "move_to_unsuccessful_stage" : "Close the job without changing the status of candidates",

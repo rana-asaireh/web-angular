@@ -25,6 +25,7 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() submitLabel?: string;
 	@Input() onAcceptReject!: (result: AcceptProfileModalPayload) => void;
 
+	@Input() hint?: string;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.rejection_job',
 		submitLabel: 'others.reject',
