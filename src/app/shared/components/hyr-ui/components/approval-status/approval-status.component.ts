@@ -1,8 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { APPROVAL_STATUS } from '@shared/constants/general';
 import { Admin } from '@shared/models/admin.model';
-import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
+import { ApprovalService } from '@shared/services/approval.service';
 
 @Component({
 	selector: 'hyr-approval-status',
@@ -20,14 +19,8 @@ export class ApprovalStatusComponent implements OnInit {
 	approverName? = '';
 	onBehalfName? = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
-	readonly statusesWithApprovalDetails = new Set<APPROVAL_STATUS>([
-		APPROVAL_STATUS.ACTIVE,
-		APPROVAL_STATUS.APPROVED,
-		APPROVAL_STATUS.REJECTED,
-		APPROVAL_STATUS.CANCELLED,
-		APPROVAL_STATUS.ON_HOLD,
-	]);
-	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
+
+	constructor(private approvalService: ApprovalService) {}
 
 	ngOnInit(): void {
 		if (this.approver) {
@@ -36,49 +29,25 @@ export class ApprovalStatusComponent implements OnInit {
 	}
 
 	generateApproverName(): void {
-		const approversName = this.joinArrayPipe.transform(
-			Array.isArray(this.approver) ? this.approver : [this.approver],
+		const { approverName, onBehalfName } = this.approvalService.generateApproverDisplayNames(
+			this.approver,
 			this.approverNameKey,
-			this.translateService.instant('others.comma_v4'),
+			this.delegatee,
 		);
-
-		if (this.delegatee) {
-			this.approverName = this.delegatee.full_name;
-			this.onBehalfName = approversName;
-		} else {
-			this.approverName = approversName;
-		}
+		this.approverName = approverName;
+		this.onBehalfName = onBehalfName;
 	}
 
 	get getApprovalStatusKey(): string {
-		return this.autoApprove ? 'others.auto_approved' : this.getStatusName;
-	}
-	get getStatusName(): string {
+		if (this.autoApprove) {
+			return 'others.auto_approved';
+		}
+
 		switch (this.status) {
 			case APPROVAL_STATUS.APPROVED:
 				return this.isShowLast ? 'others.last_approved' : 'others.approved';
-			case APPROVAL_STATUS.ACTIVE:
-				return 'talent_acquisition.published';
-			case APPROVAL_STATUS.CANCELLED:
-				return 'talent_acquisition.cancelled';
-			case APPROVAL_STATUS.ON_HOLD:
-				return 'talent_acquisition.on_hold';
 			default:
 				return 'others.rejected';
-		}
-	}
-	get statusClass(): string {
-		switch (this.status) {
-			case APPROVAL_STATUS.APPROVED:
-			case APPROVAL_STATUS.ACTIVE:
-				return 'text-success';
-			case APPROVAL_STATUS.REJECTED:
-			case APPROVAL_STATUS.CANCELLED:
-				return 'text-danger';
-			case APPROVAL_STATUS.ON_HOLD:
-				return 'text-warning';
-			default:
-				return '';
 		}
 	}
 }
