@@ -17,7 +17,8 @@ export class JobsBudgetVacancyApprovalGuard implements CanActivate {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			return true;
 		}
