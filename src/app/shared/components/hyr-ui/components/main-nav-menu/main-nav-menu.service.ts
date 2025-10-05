@@ -31,8 +31,6 @@ export class MainNavMenuService {
 		const canViewBudgetedVacancies =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
@@ -89,7 +87,12 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.budget_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
-						hasPermission: websiteSettings.job_vacancy_approver_cycle_enabled && canViewBudgetedVacancies,
+						hasPermission:
+							websiteSettings.job_vacancy_approver_cycle_enabled &&
+							(canViewBudgetedVacancies ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
 					},
 					{
 						title: 'fields_list.jobs_requisitions_v2',
