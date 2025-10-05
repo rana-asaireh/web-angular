@@ -78,8 +78,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get matchingScore(): number {
-		// return this.applicantData?.matching_score ?? 0;
-		return 70;
+		return this.applicantData?.matching_score ?? 0;
 	}
 
 	get overallScoreReason(): string {
@@ -102,14 +101,10 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get canShowResults(): boolean {
-		return this.applicantData?.advanced_matching_score?.total_score >= this.advancedAIMatchingThreshold;
+		return !!this.applicantData?.advanced_matching_score;
 	}
 
 	get isLimitedAlignment(): boolean {
-		return (
-			this.matchingScore < this.aiMatchingThreshold ||
-			(this.applicantData?.advanced_matching_score &&
-				this.applicantData?.advanced_matching_score?.total_score < this.advancedAIMatchingThreshold)
-		);
+		return this.matchingScore < this.aiMatchingThreshold;
 	}
 }
