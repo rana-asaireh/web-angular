@@ -110,6 +110,9 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 			this.extraField,
 			this.showTranslatedLabels,
 			this.removeControllerOnDestroy,
+			undefined,
+			false,
+			this.defaultLanguage,
 		);
 		if (!this.showExtraInputs) {
 			return inputBuilderData;
@@ -130,14 +133,10 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		}
 		this.isSubmiting = true;
 		const formData: ExtraField = this.generateJobExtraFieldPayload();
-		const formDataWithLabel = {
-			...formData,
-			label: formData.translations?.[this.defaultLanguage.toUpperCase()]?.label || '',
-		};
 		if (this.extraFieldItemId) {
-			this.updateExtraField(formDataWithLabel);
+			this.updateExtraField(formData);
 		} else {
-			this.createExtraField(formDataWithLabel);
+			this.createExtraField(formData);
 		}
 	}
 
