@@ -72,6 +72,7 @@ export interface Shared {
 	at: Date;
 	stage: string;
 	shared_at: Date;
+	delegatee: Admin;
 }
 
 export interface InterviewSuggestedDate {
