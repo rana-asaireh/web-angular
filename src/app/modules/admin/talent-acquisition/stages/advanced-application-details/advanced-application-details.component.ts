@@ -31,6 +31,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Output() applicationOpened = new EventEmitter<void>();
 
 	aiMatchingThreshold = 0;
+	advancedAIMatchingThreshold = 0;
 	encodeURIComponent = encodeURIComponent;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
@@ -76,6 +77,11 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 		return this.applicantData?.advanced_matching_score?.educations_score ?? 0;
 	}
 
+	get matchingScore(): number {
+		// return this.applicantData?.matching_score ?? 0;
+		return 70;
+	}
+
 	get overallScoreReason(): string {
 		return (
 			this.applicantData?.advanced_matching_score?.translations?.[this.currentLanguage]?.overall_score_reason ??
@@ -89,5 +95,21 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	get isScoringCriteriaEnabled(): boolean {
 		return !!(this.jobDetails?.scoring_criteria_size || this.jobDetails?.scoring_criteria_clone?.length);
+	}
+
+	get isInProcessing(): boolean {
+		return this.matchingScore >= this.aiMatchingThreshold && !this.applicantData.advanced_matching_score;
+	}
+
+	get canShowResults(): boolean {
+		return this.applicantData?.advanced_matching_score?.total_score >= this.advancedAIMatchingThreshold;
+	}
+
+	get isLimitedAlignment(): boolean {
+		return (
+			this.matchingScore < this.aiMatchingThreshold ||
+			(this.applicantData?.advanced_matching_score &&
+				this.applicantData?.advanced_matching_score?.total_score < this.advancedAIMatchingThreshold)
+		);
 	}
 }

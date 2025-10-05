@@ -10,7 +10,10 @@
 	width: 90px;
 	height: 90px;
 }
-
+.star-image {
+	width: 24px;
+	height: 24px;
+}
 .ai-matching-container::after {
 	content: '';
 	position: absolute;
