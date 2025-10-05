@@ -8,12 +8,14 @@ import { NOW } from '@shared/constants/general';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InputBuilderService {
 	constructor(private http: HttpClient) {}
+
 	formatPayLoad(
 		formGroup: FormGroup,
 		inputData: DynamicInput | null = null,
@@ -21,17 +23,24 @@ export class InputBuilderService {
 		removeControllerOnDestroy = false,
 		selectedJoiningDate?: SelectedDate[],
 		isWithHint = false,
+		defaultLanguage = LANGUAGE.EN,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
 		const { inputHintEN, inputHintAR } = formValues;
+		const label = isWithTranslations
+			? defaultLanguage === LANGUAGE.EN
+				? formValues.inputLabelEN
+				: formValues.inputLabelAR
+			: formValues.inputLabel;
+
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key
 				? inputData?.key
-				: formValues.inputLabel
+				: label
 				? snakeCase(
 						' ' +
-							formValues.inputLabel +
+							label +
 							' ' +
 							formValues.inputTypes +
 							(formValues.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && formValues.isFloat
@@ -42,7 +51,7 @@ export class InputBuilderService {
 										: '')),
 				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
-			label: formValues.inputLabel,
+			label,
 			...(isWithTranslations && {
 				translations: {
 					AR: {
