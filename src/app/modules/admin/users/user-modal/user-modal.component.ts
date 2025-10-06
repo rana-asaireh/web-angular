@@ -120,6 +120,7 @@ export class UserModalComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 		value: true,
 	};
@@ -130,6 +131,7 @@ export class UserModalComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 		value: true,
 	};
@@ -239,21 +241,16 @@ export class UserModalComponent implements OnInit {
 	onRoleSelectionChange(): void {
 		const selectedRoles = this.selectedRoles.value || [];
 		const isHiringManagerSelected = selectedRoles.includes(this.hiringManagerId);
-		const jobKey = this.canRequestJob.key;
-		const applicantKey = this.canReceiveApplicant.key;
-		const controls = [
-			{ key: jobKey, control: this.form.get(jobKey) },
-			{ key: applicantKey, control: this.form.get(applicantKey) },
+		const requestJobKey = this.canRequestJob.key;
+		const receiveApplicantKey = this.canReceiveApplicant.key;
+		const hiringManagerConfiguration = [
+			{ key: requestJobKey, control: this.form.get(requestJobKey) },
+			{ key: receiveApplicantKey, control: this.form.get(receiveApplicantKey) },
 		];
-		controls.forEach(({ key, control }) => {
-			if (isHiringManagerSelected) {
-				if (!control) {
-					this.form.patchValue({ [key]: true }, { emitEvent: false });
-				}
-			} else {
-				if (control) {
-					this.form.removeControl(key);
-				}
+		// If the hiring manager role is selected and is the control is already exist in the form don't add it again
+		hiringManagerConfiguration.forEach(({ key, control }) => {
+			if (isHiringManagerSelected && !control) {
+				this.form.patchValue({ [key]: true }, { emitEvent: false });
 			}
 		});
 	}
