@@ -31,7 +31,9 @@
         "add_candidate_formula" : "Add Candidate Matching Formula",
         "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
-        "comparison_order": "Allowed Grade Difference"
+        "comparison_order": "Allowed Grade Difference",
+        "job_level_mismatch_comparison_order": "Allowed Grade Difference (job level mismatch)",
+        "is_job_level_related": "Is Job Level Related"
         },
     "sorting_criteria": {
         "skills": "Skills",
@@ -377,6 +379,7 @@
         "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
         "add_new_submit":"Create Now",
+        "job_levels": "Job Levels",
         "company_colors": {
             "heading_background": "Heading Background",
             "content_background_color": "Content Background Color",
