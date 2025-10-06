@@ -270,7 +270,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 						scrollTo();
 						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
 					}
-					this.isLoading = false;
 					this.getPendingJobs();
 				},
 				() => {
@@ -353,8 +352,11 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			.subscribe(
 				pedningJobs => {
 					this.allPendingJobs = pedningJobs;
+					this.isLoading = false;
 				},
-				() => {},
+				() => {
+					this.isLoading = false;
+				},
 			);
 	}
 

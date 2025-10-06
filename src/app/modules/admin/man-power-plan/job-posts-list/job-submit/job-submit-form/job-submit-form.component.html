@@ -489,7 +489,11 @@
 			visibilityFormStatus?.languagesKnown
 		"
 		[languagesKnownData]="languagesKnownData"
-		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[isDisabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.languagesKnown
+		"
 		[formGroup]="form"
 	>
 	</hyr-job-post-languages-known-form>
@@ -548,6 +552,7 @@
 				<div class="col-12 mt-3 pl-0 pr-3">
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
+						[disabled]="disabledSectionFromIntegrationAndTechnicalSettings.internalHiring"
 						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
 						[formGroup]="form"
 						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
@@ -644,8 +649,15 @@
 
 		<ng-template #itemTemplate>
 			<ng-container *ngFor="let inviewsDropdown of inviewsDropdowns; let i = index">
-				<div class="mt-2 d-flex flex-wrap no-gutters row-gap-2">
-					<div class="col-12 col-xl-6 pr-xl-2">
+				<div
+					class="mt-2 d-flex flex-wrap no-gutters row-gap-2 mx-n2"
+					[ngClass]="
+						isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
+							? 'row-cols-xl-3'
+							: 'row-cols-xl-2'
+					"
+				>
+					<div class="px-2 w-100 d-block">
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsDropdown"
 							[formGroup]="form"
@@ -653,25 +665,33 @@
 							(dropDownCleared)="inviewsDropdownChanged($event, true)"
 							(dropDownSearch)="loadInviewsJobs($event)"
 							[keyReference]="keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
-							"
+							[disabled]="isInviewsDropdownsDisabled"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-12 col-xl-6 pl-xl-2">
+					<div class="px-2 w-100 d-block">
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsLanguageDropdowns[i]"
 							[formGroup]="form"
-							[keyReference]="keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
+							(dropDownChanged)="
+								inviewsLanguageDropdownChanged({
+									inputKey: inviewsLanguageDropdowns[i].key,
+									value: $event?.event?.id
+								})
 							"
+							[keyReference]="keyReference"
+							[disabled]="isInviewsDropdownsDisabled"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div
+						*ngIf="isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })"
+						class="px-2 w-100 d-block"
+					>
+						<hyr-dynamic-input-painter
+							[inputData]="inviewsInterviewDropdown"
+							[formGroup]="form"
+							[keyReference]="inviewsInterviewDropdown.keyReference"
+							[disabled]="isInviewsDropdownsDisabled"
+							(dropDownChanged)="inviewsInterviewDropdownChanged({ value: $event?.event?.id })"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -758,7 +778,11 @@
 						[ngClass]="[
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
-						(click)="benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })"
+						(click)="
+							!disabledSectionFromIntegrationAndTechnicalSettings.benefits_section
+								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
+								: null
+						"
 					>
 						<i
 							*ngIf="benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key]"
@@ -854,7 +878,11 @@
 		[formInitialValue]="formInitialValue"
 		[cvsUploaded]="nominatedCandidatesCVsUploaded"
 		[emailsUnique]="nominatedCandidatesEmailsUnique"
-		[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[disabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.nominated_candidates
+		"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		class="w-100"
 	></hyr-job-post-nomination-form>

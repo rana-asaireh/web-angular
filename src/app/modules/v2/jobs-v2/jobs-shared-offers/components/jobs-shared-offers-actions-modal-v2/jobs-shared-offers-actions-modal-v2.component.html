@@ -6,6 +6,7 @@
 				[ngbTooltip]="action.label | translate"
 				[icon]="action.icon"
 				[ngClass]="'d-none d-' + showOn + '-block'"
+				[disabled]="!!action.disabled"
 				type="btn-outline-dark-primary"
 				(clicked)="actionClicked({ action: action })"
 			>

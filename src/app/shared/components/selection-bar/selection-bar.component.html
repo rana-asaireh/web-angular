@@ -1,4 +1,7 @@
-<div class="d-flex align-items-center flex-wrap w-100 w-lg-auto light-shadow primary-radius gap-1 no-gutters">
+<div
+	class="d-flex align-items-center flex-wrap w-100 w-lg-auto light-shadow primary-radius gap-1 no-gutters"
+	[ngClass]="{ 'justify-content-between': fullWidth }"
+>
 	<div class="d-flex flex-wrap flex-lg-nowrap w-auto col-12 col-lg-auto gap-2 text-color">
 		<div class="d-flex flex-wrap w-100 w-lg-auto">
 			<hyr-form-input
@@ -40,6 +43,7 @@
 			*ngFor="let action of actions"
 			class="col-12 col-lg-auto"
 			[block]="true"
+			[icon]="action.icon || ''"
 			[label]="action.label"
 			(clicked)="performAction(action)"
 		></hyr-button>

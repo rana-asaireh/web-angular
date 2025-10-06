@@ -185,11 +185,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeUserData(): void {
 		const userService = this.currentUserService;
-		const { current_approver, incharge_officers } = this.item || {};
 		this.currentUserObject = userService.getUserData().user;
 		this.isSuperAdmin = userService.isSuperAdmin();
 		this.isSiteEmployer = userService.isSiteEmployer();
 		this.isCandidate = userService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.checkOfficersActions();
+	}
+
+	checkOfficersActions(): void {
+		const { current_approver, incharge_officers } = this.item || {};
 		this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(current_approver?.officer_approvers || []);
 		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(incharge_officers || []);
 	}
@@ -298,8 +302,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
 		const inputDefinition = this.item.input_definition;
-		const { allowed_joining_days = [], selected_joining_dates = [], answer } = inputDefinition || {};
-
+		const { answer = [] } = inputDefinition || {};
+		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
@@ -357,7 +361,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.itemValue?.currentValue) {
+		if (!!changes.itemValue?.currentValue) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
@@ -380,10 +384,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.enableDisableUploadFormControl();
 			this.setRecTeamMessageVisibility();
 		}
-		if (changes.item.currentValue) {
+		if (!!changes.item?.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});
+			this.checkOfficersActions();
 		}
 		this.isLoading = false;
 	}

@@ -47,7 +47,7 @@
 			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
-		<ng-container *ngIf="(currentInchargeIndex >= 1 || currentInchargeIndex === -1) && !isJobseeker">
+		<ng-container *ngIf="canShowFeedbackSection">
 			<div class="col-12 px-2 mb-2 d-flex justify-content-between align-items-center">
 				<h6 class="font-weight-bold mb-0">{{ 'talent_acquisition.feedback_questions' | translate }}</h6>
 				<hyr-form-input
@@ -59,12 +59,21 @@
 				>
 				</hyr-form-input>
 			</div>
-			<ng-container *ngFor="let questionForm of getFeedbackQuestionsFormArray(index).controls">
+			<ng-container
+				*ngFor="let questionForm of getFeedbackQuestionsFormArray(index)?.controls; let questionIndex = index"
+			>
 				<hyr-dynamic-input-painter
 					[inputData]="questionInput"
 					[formGroup]="$any(questionForm)"
 					[disabled]="!enabledChecklistItem || currentInchargeIndex !== 1"
 					class="col-12 px-2"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="currentInchargeIndex >= 2 || currentInchargeIndex === -1"
+					[inputData]="referrerFeedback"
+					[formGroup]="$any(getReferenceFeedbackFormArray(index).at(questionIndex))"
+					[disabled]="isSecondLevelFeildsDisabled({index})"
+					class="col-12 px-2 mt-2"
 				></hyr-dynamic-input-painter>
 			</ng-container>
 		</ng-container>
@@ -74,12 +83,6 @@
 				[formGroup]="$any(referrerForm)"
 				[disabled]="true"
 				class="col-lg-6 px-2"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[inputData]="referrerFeedback"
-				[formGroup]="$any(referrerForm)"
-				[disabled]="isSecondLevelFeildsDisabled({index})"
-				class="col-12 px-2"
 			></hyr-dynamic-input-painter>
 		</ng-container>
 		<hr class="col-12" *ngIf="!last" />

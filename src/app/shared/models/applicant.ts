@@ -257,8 +257,13 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	on_hold?: OnHold;
 }
 
+export interface OnHold {
+	active: boolean;
+	reason?: string;
+}
 export interface UploadedBy {
 	user: string;
 	at: Date;
@@ -308,6 +313,7 @@ export interface JobSeekers {
 export interface SelectionAction {
 	key: string;
 	label: string;
+	icon?: string;
 	roles: string[];
 	permissions?: string[];
 	showConfirmationDialog?: boolean;
@@ -385,6 +391,7 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 };
 
 export interface BulkBodyModel {
+	action?: string;
 	currentJobId?: string;
 	company_id?: string;
 	selected_fields?: string[];

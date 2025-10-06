@@ -9,6 +9,7 @@ import {
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	sharedApplicant,
 	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
@@ -70,7 +71,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { ReferenceFeedback, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
@@ -201,6 +202,21 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	onHoldApplicationAction({
+		applicationId,
+		isOnHold,
+		reason,
+	}: {
+		applicationId: string;
+		isOnHold: boolean;
+		reason?: string;
+	}): Observable<{}> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.onHoldAction.replace('{id}', applicationId)}`, {
+			active: isOnHold,
+			reason,
+		});
 	}
 
 	/**
@@ -1255,7 +1271,7 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		reference_email: string;
-		reference_feedback: string;
+		reference_feedback: ReferenceFeedback;
 		checklist_id: string;
 		reference_company_name?: string;
 		reference_job_title?: string;
@@ -1371,5 +1387,9 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
+		return !!application?.on_hold?.active;
 	}
 }

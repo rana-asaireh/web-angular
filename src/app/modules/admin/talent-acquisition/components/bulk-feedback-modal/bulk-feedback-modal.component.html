@@ -63,20 +63,32 @@
 					(changed)="sliderRangeChanged($event)"
 				></hyr-slider-range>
 			</div>
-			<div class="col-12">
+			<div class="col-12" *ngIf="showNotifyCandidateInput">
 				<hr class="mt-0" />
-				<hyr-dynamic-input-painter
-					*ngIf="showNotifyCandidateInput"
-					[inputData]="notifyCandidate"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-				<hyr-bcc-stakeholder
-					*ngIf="canShowNotifyBccStakeholders"
-					[formGroup]="formGroup"
-					[itemDetails]="nextStage"
-					[isDropdownWithFullWidth]="true"
-					[showMainHint]="false"
-				></hyr-bcc-stakeholder>
+				<div class="d-flex flex-column row-gap-1">
+					<hyr-dynamic-input-painter
+						[inputData]="notifyCandidate"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
+						<div *ngIf="nextStage?.cc_stakeholders">
+							<hyr-cc-stakeholder
+								[formGroup]="formGroup"
+								[itemDetails]="nextStage"
+								[isDropdownWithFullWidth]="true"
+								[showMainHint]="false"
+							></hyr-cc-stakeholder>
+						</div>
+						<div *ngIf="canShowNotifyBccStakeholders">
+							<hyr-bcc-stakeholder
+								[formGroup]="formGroup"
+								[itemDetails]="nextStage"
+								[isDropdownWithFullWidth]="true"
+								[showMainHint]="false"
+							></hyr-bcc-stakeholder>
+						</div>
+					</ng-container>
+				</div>
 			</div>
 			<div
 				*ngIf="

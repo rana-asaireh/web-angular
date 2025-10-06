@@ -15,12 +15,19 @@ import { CandidateSearchV2Component } from '@v2/search/components/candidate-sear
 import { StagesV2Component } from '@v2/jobs-v2/stages-v2/stages-v2.component';
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
+import { EligibleCandidatesComponent } from '@modules/v2/search/components/eligible-candidates/eligible-candidates.component';
+import { EligibleCandidatesGuard } from './guards/eligible-candidates.guard';
 
 const routes: Routes = [
 	{
 		path: 'suggested-candidates/:jobId',
 		component: SuggestedCandidatesComponent,
 		canActivate: [SuggestedCandidatesGuard],
+	},
+	{
+		path: 'eligible-candidates/:jobId',
+		component: EligibleCandidatesComponent,
+		canActivate: [EligibleCandidatesGuard],
 	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
 	{

@@ -97,6 +97,7 @@ export interface ExtraDetails {
 	job_requirements: string;
 	joining_date: string;
 	immediately: boolean;
+	hiring_program?: HiringProgramModel;
 }
 
 export interface Preferable {
@@ -306,6 +307,8 @@ export interface ExtraDetailsPopulated {
 	contract_period?: DropdownItem;
 	hiring_program?: HiringProgramModel;
 	original_hiring_program?: HiringProgramModel;
+	from_integration?: boolean;
+	job_level?: string;
 }
 
 export interface PreferablePopulated {

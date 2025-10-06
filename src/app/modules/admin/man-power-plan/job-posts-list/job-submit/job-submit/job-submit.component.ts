@@ -36,7 +36,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -104,6 +104,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	extraFieldsLimit = 100;
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
+	jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
 	redirectRequestPagePath = 'budget-vacancies';
@@ -163,6 +164,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
+		this.loadDisabledJobFields();
 	}
 
 	loadWebsiteSettings(): void {
@@ -221,6 +223,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
 						this.loadJobTemplateFields({ jobExtraFieldsList });
+						this.loadDisabledJobFields();
 
 						if (response?.basic_details?.org_structure?._id) {
 							this.orgStructureService
@@ -397,6 +400,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		levelsApprovers: UnitApprover[];
 		hiringManagers: UnitApprover[];
 	}): void {
+		this.loading = true;
 		const orgStructureUnits = Object.values(formData.orgStructureLevels || {}).filter(value => value);
 		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
 			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
@@ -404,9 +408,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			modal.result
 				.then((newApprovers: FinalApprovers[]) => {
 					formData.job_vacancy_approvers = newApprovers;
+					this.loading = false;
 					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 				})
-				.catch(() => {});
+				.catch(() => {
+					this.loading = false;
+				});
+			modal.componentInstance.closeButtonClicked.subscribe(() => {
+				this.loading = false;
+			});
 		});
 	}
 
@@ -732,9 +742,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Promise(resolve => {
 			// here we need to check if there is additional actions to be done, like approving
 			if (this.requestJob) {
+				const isJobCancelledOrRejected = [
+					JOB_STATUS.REQUESTED_CANCELLED,
+					JOB_STATUS.REQUESTED_REJECTED,
+				].includes(this.jobPost.latest_status?.status?.name);
 				// request job approval
 				this.jobPostListService
-					.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB, { comment: passedDataFromForm?.comment })
+					.performAction(
+						this.id,
+						isJobCancelledOrRejected
+							? JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
+							: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
+						{ comment: passedDataFromForm?.comment },
+					)
 					.subscribe(_ => {
 						resolve({});
 						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
@@ -1023,6 +1043,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						}
 					}
 				}
+			});
+	}
+
+	loadDisabledJobFields(): void {
+		this.technicalSettingsService
+			.getListOfDisabledFields({ type: FIELD_CUSTOMIZATION_TYPES['add-job'] })
+			.subscribe(data => {
+				this.jobPostTechnicalSettingsDisabledFields = data;
 			});
 	}
 

@@ -119,7 +119,7 @@ export const CUSTOM_EMAIL_ACTION = {
 	},
 	[`${EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM} - ${USER_ACTION.CREATOR}`]: {
 		action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-		send_to: USER_ACTION.CREATOR,
+		send_to: USER_ACTION.INCHARGE,
 		translations: { EN: 'Rejected Item', AR: 'رفض العنصر' },
 	},
 	[`${EMAIL_ACTION.SHARE_WITH_APPROVERS} - ${USER_ACTION.APPROVER}`]: {
@@ -165,6 +165,7 @@ export const MEETING_LINK_TYPES = {
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
 	JOB_INVITE_CANDIDATES: 'inviteCandidatesToJob',
+	INVITE_ELIGIBLE_CANDIDATES: 'inviteEligibleCandidates',
 };
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
