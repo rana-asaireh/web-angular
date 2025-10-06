@@ -1038,13 +1038,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="recruitmentFunnelStageTemplate"
 					[formGroup]="formGroup"
-					(dropDownChanged)="
-						sectionsFilterApiTemplate({
-							sectionKey: 'funnelAnalytics',
-							apiPath: apiPaths.dashboard.funnelAnalytics,
-							wantedKey: 'funnel_analytics'
-						})
-					"
+					(dropDownChanged)="recruitmentFunnelStageTemplateChanged()"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

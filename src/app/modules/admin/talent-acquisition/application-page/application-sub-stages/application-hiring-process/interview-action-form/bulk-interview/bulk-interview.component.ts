@@ -529,6 +529,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
 			placeholder: 'others.enter_v2',
+			config: {
+				isDisabled: !this.editableMode,
+			},
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',

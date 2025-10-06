@@ -13,7 +13,7 @@
 		<span *ngIf="!input?.config?.translationsPrefix">
 			{{ getInputLabel() | translate: labelTranslationVariables }}</span
 		>
-		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+		<span *ngIf="input['subLabel']" class="text-body ml-1">({{ input['subLabel'] | translate }})</span>
 		<hyr-required-field-indicator
 			*ngIf="
 				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)

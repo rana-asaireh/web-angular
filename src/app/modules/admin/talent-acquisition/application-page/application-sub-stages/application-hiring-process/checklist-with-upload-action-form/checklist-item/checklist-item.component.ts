@@ -62,7 +62,6 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SignatureData } from '@shared/models/dynamic-document.model';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -140,7 +139,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isCompositeType = false;
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
-	isMultiPeriodJoiningDateCalendar = false;
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -158,11 +156,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private joiningDateInputService: JoiningDateFieldService,
 		private profileSchemaService: ProfileSchemaService,
 		private filesService: FilesService,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
-		this.isMultiPeriodJoiningDateCalendar = this.websiteSettingsService.getWebsiteSettings().enable_multi_period_joining_date_calendar;
 		setTimeout(() => {
 			this.initializeUserData();
 			this.processInputDefinition();
@@ -189,11 +185,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeUserData(): void {
 		const userService = this.currentUserService;
-		const { current_approver, incharge_officers } = this.item || {};
 		this.currentUserObject = userService.getUserData().user;
 		this.isSuperAdmin = userService.isSuperAdmin();
 		this.isSiteEmployer = userService.isSiteEmployer();
 		this.isCandidate = userService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.checkOfficersActions();
+	}
+
+	checkOfficersActions(): void {
+		const { current_approver, incharge_officers } = this.item || {};
 		this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(current_approver?.officer_approvers || []);
 		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(incharge_officers || []);
 	}
@@ -303,9 +303,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
 		const inputDefinition = this.item.input_definition;
 		const { answer = [] } = inputDefinition || {};
-		let { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
-		this.isMultiPeriodJoiningDateCalendar ? (allowed_joining_days = []) : (selected_joining_dates = []);
-
+		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
@@ -363,7 +361,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.itemValue?.currentValue) {
+		if (!!changes.itemValue?.currentValue) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
@@ -386,10 +384,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.enableDisableUploadFormControl();
 			this.setRecTeamMessageVisibility();
 		}
-		if (changes.item.currentValue) {
+		if (!!changes.item?.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});
+			this.checkOfficersActions();
 		}
 		this.isLoading = false;
 	}

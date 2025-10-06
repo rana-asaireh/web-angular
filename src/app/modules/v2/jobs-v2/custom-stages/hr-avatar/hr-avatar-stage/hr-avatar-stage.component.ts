@@ -15,6 +15,7 @@ import { HrAvatarIntegrationService } from '../hr-avatar-integration.service';
 export class HrAvatarStageComponent implements OnChanges {
 	@Input() applicantId = '';
 	@Input() stageId = '';
+	@Input() editableMode = false;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	formGroup: FormGroup = new FormGroup({});
 	assessmentPackages: DynamicInput = {

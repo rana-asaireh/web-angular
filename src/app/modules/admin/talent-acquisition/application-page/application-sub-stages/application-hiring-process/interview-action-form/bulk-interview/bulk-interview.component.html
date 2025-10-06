@@ -52,6 +52,7 @@
 						(clicked)="openRescheduleRequestModal()"
 						icon="ri-restart-line"
 						class="w-lg-100"
+						[disabled]="!editableMode"
 						[block]="true"
 					></hyr-button>
 				</div>
@@ -622,6 +623,7 @@
 						*ngFor="let additionalInput of interviewAdditionalInputs"
 						[inputData]="additionalInput"
 						[formGroup]="additionalFormGroup"
+						[disabled]="!editableMode"
 						class="mb-3"
 					>
 					</hyr-dynamic-input-painter>

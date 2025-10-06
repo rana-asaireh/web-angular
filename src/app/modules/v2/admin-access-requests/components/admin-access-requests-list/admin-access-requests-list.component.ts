@@ -41,7 +41,7 @@ export class AdminAccessRequestsListComponent implements OnInit {
 		options: Object.values(AccessRequestStatus).map(status => {
 			return {
 				_id: status,
-				option: this.translateService.instant(`settings.admin.access_requests.${status}`),
+				option: `settings.admin.access_requests.${status}`,
 			};
 		}),
 	};
@@ -59,6 +59,11 @@ export class AdminAccessRequestsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			const { request_status } = this.route.snapshot.queryParams;
+			this.requestStatusFilter.answer = [request_status || ''];
+			this.filterFormGroup.patchValue({
+				[this.requestStatusFilter.key]: request_status || undefined,
+			});
 			this.getRequests();
 		});
 
