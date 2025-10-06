@@ -23,7 +23,7 @@ export interface StatusResponse {
 	at: Date;
 	by: User;
 	reason: string;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 export interface ChecklistResponse {
 	category: ActionCategory;

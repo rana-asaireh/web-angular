@@ -13,7 +13,7 @@ export class SwitchToDelegatedUserRolesGuard implements CanActivate {
 		route: ActivatedRouteSnapshot,
 	): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		const queryParams = route.queryParams;
-		if (queryParams.delegation_user_id === this.currentUserService.getUserData()?.user?.on_behalf?._id) {
+		if (queryParams.delegation_user_id === this.currentUserService.getUserData()?.user?._id) {
 			return this.router.parseUrl(queryParams.redirect);
 		}
 		return true;

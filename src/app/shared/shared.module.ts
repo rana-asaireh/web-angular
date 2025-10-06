@@ -184,6 +184,7 @@ import { ApproversNamesComponent } from './components/approvers-names/approvers-
 import { RegistrationFormNameComponent } from './components/registration-form-name/registration-form-name.component';
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
+import { UserFullNameComponent } from './components/hyr-ui/components/user-full-name/user-full-name.component';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -355,6 +356,7 @@ const components = [
 	TextComponent,
 	SignatureModalComponent,
 	OnHoldStatusComponent,
+	UserFullNameComponent,
 ];
 
 @NgModule({

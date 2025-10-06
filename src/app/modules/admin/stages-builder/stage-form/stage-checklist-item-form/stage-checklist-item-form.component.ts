@@ -53,6 +53,7 @@ import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -772,7 +773,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 		}
 		const inchargeOfficers: string[] =
-			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
+			incharge_officers?.map((officer: Admin) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
 		const levels = can_confirm.map((level: any) => {
 			const approveCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)

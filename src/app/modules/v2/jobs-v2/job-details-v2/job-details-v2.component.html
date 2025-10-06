@@ -64,7 +64,12 @@
 						<span class="text-color mx-1 text-color">
 							{{ 'man_power_plan.posted_by' | translate }}
 						</span>
-						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
+						<span class="text-color">
+							<hyr-user-full-name
+								[user]="jobDetails?.created_by"
+								[delegatee]="jobDetails?.created_by?.delegatee"
+							></hyr-user-full-name>
+						</span>
 					</div>
 
 					<div *ngIf="canShowDetails" class="mt-2">
@@ -206,7 +211,10 @@
 							<hyr-date class="text-color" [date]="jobDetails?.created_at" formatType="date"></hyr-date>
 							<div class="text-color mt-1" *ngIf="jobDetails?.created_by?.full_name">
 								{{ 'others.by' | translate }}
-								{{ jobDetails.created_by.full_name }}
+								<hyr-user-full-name
+									[user]="jobDetails?.created_by"
+									[delegatee]="jobDetails?.created_by?.delegatee"
+								></hyr-user-full-name>
 							</div>
 							<span *ngIf="!jobDetails?.created_by?.full_name && !isLoadingData" class="text-color">
 								{{ 'others.not_found' | translate }}
@@ -233,7 +241,10 @@
 							></hyr-date>
 							<div class="text-color mt-1" *ngIf="canShowDetails && jobDetails?.requested_by?.full_name">
 								{{ 'others.by' | translate }}
-								{{ jobDetails.requested_by.full_name }}
+								<hyr-user-full-name
+									[user]="jobDetails?.requested_by"
+									[delegatee]="jobDetails?.requested_by_delegatee"
+								></hyr-user-full-name>
 							</div>
 							<span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
 								{{ 'others.not_found' | translate }}
@@ -265,7 +276,10 @@
 									*ngIf="canShowDetails && jobDetails?.published_by?.full_name"
 								>
 									{{ 'others.by' | translate }}
-									{{ jobDetails.published_by.full_name }}
+									<hyr-user-full-name
+										[user]="jobDetails?.published_by"
+										[delegatee]="jobDetails?.published_by_delegatee"
+									></hyr-user-full-name>
 								</div>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span *ngIf="!jobDetails?.publishing_date && !isLoadingData">
@@ -291,7 +305,10 @@
 							<div class="text-color mt-1 d-flex" *ngIf="jobDetails?.closed_by?.full_name">
 								{{ 'others.by' | translate }}
 								<span [ngbTooltip]="closedByFullName" class="text-truncate-one-line ml-1">
-									{{ closedByFullName }}
+									<hyr-user-full-name
+										[user]="jobDetails?.closed_by"
+										[delegatee]="jobDetails?.closed_by_delegatee"
+									></hyr-user-full-name>
 								</span>
 							</div>
 							<span *ngIf="!jobDetails?.closed_by?.full_name && !isLoadingData" class="text-color">
@@ -374,7 +391,10 @@
 						</div>
 						<div>
 							{{ 'others.by' | translate }}
-							{{ jobDetails?.comment?.by?.full_name }}
+							<hyr-user-full-name
+								[user]="jobDetails?.comment?.by"
+								[delegatee]="jobDetails?.comment?.delegatee"
+							></hyr-user-full-name>
 						</div>
 					</div>
 					<span *ngIf="!jobDetails?.comment" class="text-color">

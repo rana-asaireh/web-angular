@@ -24,12 +24,22 @@ import { Option } from '@shared/models/dynamic-input.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import {} from '@shared/components/form-inputs/input-base';
 import { EMAIL_REGEX } from '@shared/constants/regex';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UsersService {
-	constructor(private http: HttpClient, private fullNamePipe: FullNamePipe) {}
+	onBehalfTranslation = '';
+	commaTranslation = '';
+	constructor(
+		private http: HttpClient,
+		private fullNamePipe: FullNamePipe,
+		private translateService: TranslateService,
+	) {
+		this.onBehalfTranslation = this.translateService.instant('others.delegatee');
+		this.commaTranslation = this.translateService.instant('others.comma_v4');
+	}
 
 	getUsersList(params?: { [param: string]: number | string | string[] | boolean | undefined }): Observable<any> {
 		if (params) {
@@ -201,5 +211,14 @@ export class UsersService {
 		errors?: ImportUserError[];
 	}> {
 		return this.http.post(apiPaths.admin.users.importUsers, payload);
+	}
+
+	getUserFullNameWithDelegate({ user }: { user: Admin }): string {
+		const userFullName = user?.full_name;
+		const delegateeUserFullName = user?.delegatee?.full_name;
+
+		return `${delegateeUserFullName || userFullName}${
+			delegateeUserFullName ? `${this.commaTranslation} ${this.onBehalfTranslation} ${userFullName}` : ``
+		}`;
 	}
 }

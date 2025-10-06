@@ -23,6 +23,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Params } from '@angular/router';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,6 +39,8 @@ export class ChecklistItemService {
 		private http: HttpClient,
 		private modalService: NgbModal,
 		private inputsGeneratorService: InputsGeneratorService,
+		private jobPostListService: JobPostListService,
+
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
@@ -237,13 +240,12 @@ export class ChecklistItemService {
 			if (isOfficer) {
 				isCurrentUserInchargeOrApprover ||=
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.incharge_officers?.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						)) ||
+						!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
 					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.current_approver?.officer_approvers?.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						));
+						this.jobPostListService.isUserCurrentApprover({
+							approvers: item?.current_approver?.officer_approvers,
+							currentUserId: this.userId,
+						}));
 			}
 			// check for hiring manager
 			if (isHiringManager) {
@@ -350,9 +352,7 @@ export class ChecklistItemService {
 	}
 
 	isCurrentUserInchargeOfficer({ checklistItem }: { checklistItem: CheckListItem }): boolean {
-		return !!checklistItem?.incharge_officers?.some(officer =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officer?._id }),
-		);
+		return !!checklistItem?.incharge_officers?.some(({ _id }) => this.userId === _id);
 	}
 
 	isCurrentUserDidActionOrIncharge({
@@ -368,9 +368,7 @@ export class ChecklistItemService {
 				?.some(
 					level =>
 						level.incharge?.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
-						level.incharge_officers?.some(officerId =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officerId }),
-						),
+						level.incharge_officers?.some(officerId => this.userId === officerId),
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
 		);
 	}

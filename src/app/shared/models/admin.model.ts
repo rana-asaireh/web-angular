@@ -10,6 +10,7 @@ export interface Admin {
 	middle_name: string;
 	last_name: string;
 	full_name: string;
+	delegatee?: Admin;
 	name?: string;
 	email: string;
 	created_at: Date;

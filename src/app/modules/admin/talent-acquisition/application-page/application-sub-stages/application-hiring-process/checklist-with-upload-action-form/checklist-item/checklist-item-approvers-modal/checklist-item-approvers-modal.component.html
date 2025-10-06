@@ -8,7 +8,7 @@
 							<hyr-approval-status
 								[status]="APPROVAL_STATUS.REJECTED"
 								[approver]="approver?.action_by"
-								[onBehalf]="approver?.on_behalf"
+								[delegatee]="approver?.delegatee"
 							>
 							</hyr-approval-status>
 							<p
@@ -23,7 +23,7 @@
 							<hyr-approval-status
 								[status]="APPROVAL_STATUS.APPROVED"
 								[approver]="approver?.action_by"
-								[onBehalf]="approver?.on_behalf"
+								[delegatee]="approver?.delegatee"
 							>
 							</hyr-approval-status>
 							<p
