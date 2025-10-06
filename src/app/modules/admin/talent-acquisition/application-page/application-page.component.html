@@ -172,6 +172,9 @@
 
 
 
+
+
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -199,7 +202,9 @@
 						</div>
 						<div *ngIf="application?.jobseeker?.mobile_number as mobileNumber">
 							<p class="font-weight-bold mb-1">{{ 'talent_acquisition.mobile_number' | translate }}</p>
-							<p class="text-color text-ltr">{{ mobileNumber }}</p>
+							<div class="mb-3">
+								<hyr-phone-number class="text-color" [value]="mobileNumber"></hyr-phone-number>
+							</div>
 						</div>
 						<div>
 							<p class="font-weight-bold mb-1">
