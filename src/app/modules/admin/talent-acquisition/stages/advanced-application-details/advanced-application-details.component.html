@@ -39,7 +39,11 @@
 			<div
 				class="d-flex flex-wrap flex-column-reverse flex-xxl-row align-content-center justify-content-center justify-content-xxl-start gradient-border-element ai-matching-container min-h-100 rounded-lg row-gap-3"
 			>
-				<ng-container *ngIf="totalAdvancedMatchingScore >= aiMatchingThreshold">
+				<div class="col-12" *ngIf="isInProcessing">
+					<ng-container [ngTemplateOutlet]="processingTemplate"></ng-container>
+				</div>
+
+				<ng-container *ngIf="canShowResults">
 					<div class="d-flex flex-wrap col-xxl-7 col-12 px-2 row-gap-3 mb-xxl-0 mb-3">
 						<div class="col-12 px-2">
 							<ng-container
@@ -80,7 +84,7 @@
 						}}</span>
 					</div>
 				</ng-container>
-				<div class="col-12" *ngIf="totalAdvancedMatchingScore < aiMatchingThreshold">
+				<div class="col-12" *ngIf="isLimitedAlignment">
 					<div class="d-flex justify-content-center col-12 px-2 text-center">
 						<hyr-circle-progress-bar
 							[value]="100"
@@ -95,7 +99,7 @@
 	<div class="d-flex flex-wrap mx-0 row-gap-3 flex-column-reverse flex-xl-row px-2">
 		<div class="col-xl-6 col-12 px-2">
 			<!-- Rank / Dates Card -->
-			<div class="d-flex flex-wrap bg-body border rounded py-3 px-2 row-gap-2">
+			<div class="d-flex flex-wrap bg-body border rounded-lg py-3 px-2 row-gap-2">
 				<hyr-icon-card
 					class="col-xxl-6 col-12 px-2"
 					icon="ri-graduation-cap-line"
@@ -152,18 +156,22 @@
 		<div class="col-12 col-xl-4 px-2">
 			<!-- Matching Rationale -->
 			<div class="rounded-top-lg h-100 p-3 bg-green">
-				<h6 class="d-flex align-items-center fw-bold mb-2">
-					<i class="text-success ri-brain-line fs-22 mr-2"></i
-					>{{ 'talent_acquisition.matching_rationale' | translate }}
-				</h6>
-				<p class="fs-15 mb-0 text-muted">
-					<ng-container *ngIf="totalAdvancedMatchingScore >= aiMatchingThreshold; else noScoreTemplate">
-						{{ overallScoreReason }}
-					</ng-container>
-					<ng-template #noScoreTemplate>
-						{{ 'talent_acquisition.limited_alignment_description' | translate }}</ng-template
-					>
-				</p>
+				<ng-container *ngIf="canShowResults || isLimitedAlignment">
+					<h6 class="d-flex align-items-center fw-bold mb-2">
+						<i class="text-success ri-brain-line fs-22 mr-2"></i
+						>{{ 'talent_acquisition.matching_rationale' | translate }}
+					</h6>
+					<p class="fs-15 mb-0 text-muted">
+						<ng-container *ngIf="canShowResults">
+							{{ overallScoreReason }}
+						</ng-container>
+						<ng-container *ngIf="isLimitedAlignment">
+							{{ 'talent_acquisition.limited_alignment_description' | translate }}</ng-container
+						>
+					</p>
+				</ng-container>
+				<ng-container #isInProcessingTemplate *ngIf="isInProcessing" [ngTemplateOutlet]="processingTemplate">
+				</ng-container>
 			</div>
 		</div>
 	</div>
@@ -175,5 +183,13 @@
 			<span>{{ value.value }}%</span>
 		</div>
 		<ngb-progressbar height="8px" [type]="'success'" [value]="value.value"></ngb-progressbar>
+	</div>
+</ng-template>
+
+<ng-template #processingTemplate>
+	<div class="d-flex flex-column align-items-center justify-content-center min-h-100">
+		<img class="align-self-center star-image" src="assets/images/application/star.gif" />
+
+		<h6 class="mt-1">{{ 'talent_acquisition.ai_analyzing' | translate }}</h6>
 	</div>
 </ng-template>
