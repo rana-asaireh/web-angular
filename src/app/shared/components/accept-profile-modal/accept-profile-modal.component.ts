@@ -115,6 +115,8 @@ export class AcceptProfileModalComponent implements OnInit {
 			config: {
 				appendToRelativeWrapper: true,
 				removeControllerOnDestroy: true,
+				appendToRelativeWrapper: true,
+				dropdownPosition: 'auto',
 			},
 		};
 		if (this.shouldAddDefaultDate) {
