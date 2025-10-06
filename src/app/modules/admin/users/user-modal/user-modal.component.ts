@@ -239,35 +239,23 @@ export class UserModalComponent implements OnInit {
 	onRoleSelectionChange(): void {
 		const selectedRoles = this.selectedRoles.value || [];
 		const isHiringManagerSelected = selectedRoles.includes(this.hiringManagerId);
-		const canRequestJobKey = this.canRequestJob.key;
-		const canReceiveApplicantKey = this.canReceiveApplicant.key;
-		const canRequestJobControl = this.form.get(canRequestJobKey);
-		const canReceiveApplicantControl = this.form.get(canReceiveApplicantKey);
-		if (isHiringManagerSelected) {
-			if (!canRequestJobControl) {
-				this.form.patchValue(
-					{
-						[canRequestJobKey]: isHiringManagerSelected,
-					},
-					{ emitEvent: false },
-				);
+		const jobKey = this.canRequestJob.key;
+		const applicantKey = this.canReceiveApplicant.key;
+		const controls = [
+			{ key: jobKey, control: this.form.get(jobKey) },
+			{ key: applicantKey, control: this.form.get(applicantKey) },
+		];
+		controls.forEach(({ key, control }) => {
+			if (isHiringManagerSelected) {
+				if (!control) {
+					this.form.patchValue({ [key]: true }, { emitEvent: false });
+				}
+			} else {
+				if (control) {
+					this.form.removeControl(key);
+				}
 			}
-			if (!canReceiveApplicantControl) {
-				this.form.patchValue(
-					{
-						[canReceiveApplicantKey]: isHiringManagerSelected,
-					},
-					{ emitEvent: false },
-				);
-			}
-		} else {
-			if (canRequestJobControl) {
-				this.form.removeControl(canRequestJobKey);
-			}
-			if (canReceiveApplicantControl) {
-				this.form.removeControl(canReceiveApplicantKey);
-			}
-		}
+		});
 	}
 	get selectedRoles(): FormControl {
 		return this.form.get('roles') as FormControl;
