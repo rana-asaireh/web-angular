@@ -898,6 +898,7 @@ export const apiPaths = {
 		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
 		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
+		bulkInviteEligibleCandidates: `${environment.apiPath}/candidate-search/bulk-invite-eligible-candidates`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {

@@ -892,6 +892,8 @@
         "download_user_template": "تحميل نموذج المستخدمين",
         "feedback_questions": "أسئلة التغذية الراجعة",
         "question": "سؤال",
+        "candidates_invited_successfully": "تم دعوة المرشحين",
+        "eligible_candidates": "المشرحون المؤهلون",
         "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟",
         "job_post_closed_successfully": "تم إغلاق الوظيفة بنجاح",
         "error_closing_job_post": "خطأ في إغلاق الوظيفة",
