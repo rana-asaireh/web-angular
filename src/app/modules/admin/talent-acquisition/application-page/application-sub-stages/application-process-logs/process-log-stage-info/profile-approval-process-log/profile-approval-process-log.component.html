@@ -1,7 +1,10 @@
 <div *ngIf="processLog.shared?.shared?.length" class="pb-3">
 	<div *ngFor="let shared of processLog.shared?.shared || []; let last = last" class="text-capitalize">
 		<div class="d-flex flex-column mt-2 ml-3" [ngClass]="{ ' border-bottom pb-3': !last }">
-			<span class="text-capitalize font-weight-bold mb-2"> {{ shared.by?.full_name }}</span>
+			<span class="text-capitalize font-weight-bold mb-2"
+				><hyr-user-full-name [user]="shared.by" [delegatee]="shared.delegatee"></hyr-user-full-name>
+				{{ shared.by?.full_name }}</span
+			>
 			<hyr-date class="fs-14 mb-2" [date]="shared.at"></hyr-date>
 			<span
 				*ngIf="shared.accepted === undefined"
