@@ -37,20 +37,22 @@ export class OfferService {
 	checkIfCanShareOfferToCandidate({
 		currentStageClone,
 		activeOffer,
+		isReShareOfferTechnicalSettingEnabled = false,
 	}: {
 		currentStageClone?: Stage;
 		activeOffer: HiringOfferModel | SharedOffersModel;
+		isReShareOfferTechnicalSettingEnabled?: boolean;
 	}): boolean {
-		const { approvers_first, approved_by_approvers, approved_by_jobseeker, shared_with_approvers } = activeOffer;
+		const { approvers_first, approved_by_approvers, approved_by_jobseeker } = activeOffer;
+		const jobseekerApprovalStatus = approved_by_jobseeker.approved;
+		const isWaitingOrRejectedStatusFromJobseekerSite =
+			jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING ||
+			(isReShareOfferTechnicalSettingEnabled && jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED);
+
 		return (
 			!currentStageClone?.skip_candidate_action &&
-			((!approvers_first &&
-				approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
-				approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED) ||
-				(approvers_first &&
-					shared_with_approvers === true &&
-					approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED &&
-					approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING))
+			isWaitingOrRejectedStatusFromJobseekerSite &&
+			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED)
 		);
 	}
 }

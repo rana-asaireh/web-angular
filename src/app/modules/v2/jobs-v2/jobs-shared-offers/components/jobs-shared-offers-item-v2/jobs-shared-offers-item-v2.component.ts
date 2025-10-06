@@ -154,6 +154,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.offerService.checkIfCanShareOfferToCandidate({
 				currentStageClone,
 				activeOffer: sharedOffersItem,
+				isReShareOfferTechnicalSettingEnabled: this.websiteSettings?.rejected_offers_reshare_enabled,
 			});
 	}
 
