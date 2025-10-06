@@ -36,8 +36,10 @@ export interface MatchingFormula {
 	value: any[];
 	is_internal_data_hub: boolean;
 	is_relative: boolean;
+	is_job_level_related: boolean;
 	compare_from_job_post: boolean;
 	salary_scale_level: string;
 	comparison_order: string;
+	job_level_mismatch_comparison_order?: number;
 	jobpost_dropdown: string;
 }

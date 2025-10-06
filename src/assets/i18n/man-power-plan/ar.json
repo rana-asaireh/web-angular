@@ -376,6 +376,7 @@
         "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
         "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!",
         "salary_scale_units": "وحدات سلم الرواتب",
-        "registration_form_value_not_exists":"تم حذف استمارة أو أكثر من استمارات تسجيل الباحثين عن عمل المستهدفين المرتبطة بهذا الإعلان الوظيفي"
+        "registration_form_value_not_exists":"تم حذف استمارة أو أكثر من استمارات تسجيل الباحثين عن عمل المستهدفين المرتبطة بهذا الإعلان الوظيفي",
+        "job_level": "المستوى الوظيفي"
     }
 }
