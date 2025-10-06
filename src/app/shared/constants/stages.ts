@@ -226,3 +226,7 @@ export const CHECKLIST_INCHARGE_STATUS = {
 	PENDING: 'PENDING', // is the current role
 	COMPLETED: 'COMPLETED', // Has filled his role
 };
+export const SHARED_APPLICANTS_STATUS = {
+	PENDING: 'pending',
+	COMPLETED: 'completed',
+};

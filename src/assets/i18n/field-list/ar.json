@@ -4,6 +4,8 @@
         "from_internal_data_hub" : "من مركز البيانات الداخلي",
         "internal_data_hub" : "مركز البيانات الداخلي",
         "stage_name":"اسم المرحلة",
+        "pending_shared_applicants":"المتقدمون المشاركون قيد الانتظار",
+        "completed_shared_applicants":"المتقدمون المشاركون المكتملون",
         "acceptance_date_from":"تاريخ القبول من",
         "acceptance_date_to":"تاريخ القبول إلى",
         "start_date_certificate": "تاريخ البدء",
