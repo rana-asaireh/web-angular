@@ -255,7 +255,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	isPublishDateVisible: InputBase<string | boolean> = new Checkbox({
 		key: 'isPublishDateVisible',
 		label: 'publish_date_visibility',
-		value: true,
+		value: false,
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
@@ -831,7 +831,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-12 mb-3',
 			key: 'publishingDate',
 			label: 'publish_date_visibility',
-			value: true,
+			value: false,
 			configs: {
 				hideTopLabel: true,
 				isSwitch: true,
