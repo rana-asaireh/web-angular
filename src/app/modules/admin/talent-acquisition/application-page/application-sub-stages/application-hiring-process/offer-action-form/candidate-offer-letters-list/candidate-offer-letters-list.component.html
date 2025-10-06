@@ -36,7 +36,7 @@
 			></hyr-button>
 			<hyr-button
 				*ngIf="canShareOfferToCandidate"
-				label="talent_acquisition.share_with_candidate"
+				[label]="shareWithCandidateLabel"
 				(clicked)="showShareOfferModal(activeOffer._id, false)"
 				type="btn-secondary"
 				size="btn-lg"

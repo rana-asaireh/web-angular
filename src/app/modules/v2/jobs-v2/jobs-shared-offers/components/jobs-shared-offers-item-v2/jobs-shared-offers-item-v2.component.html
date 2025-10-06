@@ -29,7 +29,7 @@
 					<hyr-button
 						*ngIf="canShowShareOfferWithCandidate"
 						class="mr-2"
-						label="talent_acquisition.share_with_candidate"
+						[label]="shareWithCandidateLabel"
 						(clicked)="openShareOfferWithCandidateModal()"
 						[disabled]="isLoading || isOnHoldApplication"
 					></hyr-button>

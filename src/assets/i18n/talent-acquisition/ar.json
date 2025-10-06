@@ -468,6 +468,7 @@
         "move_to_under offer": "الإنتقال إلى تحت العرض /موافقة جزئية",
         "share_with_approvers": "شارك مع المعتمدين",
         "share_with_candidate": "شارك مع المرشح",
+        "re_share_with_candidate": "إعادة المشاركة مع المرشح",
         "re_generate_new_stage_name": "إعادة إنشاء {{stageName}} جديد",
         "offer_letter_generated_successfully": "تم إنشاء رسالة العرض بنجاح",
         "are_you_sure_want_to_share_this_offer_with_approvers": "هل أنت متأكد أنك تريد مشاركة هذا العرض مع المعتمدين",

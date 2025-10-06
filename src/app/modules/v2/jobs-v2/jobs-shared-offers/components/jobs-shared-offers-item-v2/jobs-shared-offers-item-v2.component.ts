@@ -71,6 +71,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusesNotFound = false;
 	canShowShareOfferWithCandidate = false;
 	showRejectionMessage = false;
+	shareWithCandidateLabel = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -156,6 +157,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				activeOffer: sharedOffersItem,
 				isReShareOfferTechnicalSettingEnabled: this.websiteSettings?.rejected_offers_reshare_enabled,
 			});
+		this.shareWithCandidateLabel = this.offerService.getShareWithCandidateLabel({
+			activeOffer: sharedOffersItem,
+		});
 	}
 
 	shouldShowRejectionMessage(): void {

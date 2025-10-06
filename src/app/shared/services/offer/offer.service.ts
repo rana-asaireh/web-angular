@@ -55,4 +55,10 @@ export class OfferService {
 			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED)
 		);
 	}
+
+	getShareWithCandidateLabel({ activeOffer }: { activeOffer: HiringOfferModel | SharedOffersModel }): string {
+		return activeOffer.approved_by_jobseeker.approved
+			? 'talent_acquisition.share_with_candidate'
+			: 'talent_acquisition.re_share_with_candidate';
+	}
 }
