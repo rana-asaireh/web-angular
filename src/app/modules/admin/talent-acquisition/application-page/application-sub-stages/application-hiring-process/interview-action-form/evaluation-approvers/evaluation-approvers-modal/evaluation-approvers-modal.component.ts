@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
+import { EVALUATION_APPROVAL_STATUS, EVALUATION_STATUS_TRANSLATION } from '@shared/constants/general';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -15,6 +15,6 @@ export class EvaluationApproversModalComponent {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.approvers', isSubmitButtonShown: false };
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
-
+	EVALUATION_STATUS_TRANSLATION = EVALUATION_STATUS_TRANSLATION;
 	constructor(public modal: NgbActiveModal) {}
 }
