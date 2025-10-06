@@ -690,40 +690,49 @@ export class AuthService {
 		this.socketService.initializeSocket();
 		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
-			const isHandleTokenRefresh = websiteSettings.token_refresh_enabled;
-			if (isHandleTokenRefresh) {
-				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
-			}
-			this.inactivityService.tabChangeRevalidation({
-				expiredTokenTime: websiteSettings.token_expiry_time,
-				isHandleTokenRefresh,
-			});
-			this.showLoginSuccessMessage();
-			if (returnUrl) {
-				this.router.navigateByUrl(returnUrl).then(
-					success => {
-						if (!success) {
-							this.navigateToDefaultPage();
-						}
-					},
-					() => {
-						this.navigateToDefaultPage();
-					},
-				);
-			} else {
-				this.navigateToDefaultPage();
-			}
-			if (routeToRedirect) {
-				this.localStorageService.removeSessionStorageItem('routeToRedirect');
-				this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
-					if (!isRedirectSuccessful) {
+		this.websiteSettingsService
+			.loadWebsiteSettings()
+			.subscribe(
+				({
+					token_expiry_time: expiredTokenTime,
+					token_refresh_enabled: isHandleTokenRefresh,
+				}: WebsiteSettings) => {
+					if (isHandleTokenRefresh) {
+						localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+					}
+					this.inactivityService.clickListening({
+						expiredTokenTime,
+						isHandleTokenRefresh,
+					});
+					this.inactivityService.tabChangeRevalidation({
+						expiredTokenTime,
+						isHandleTokenRefresh,
+					});
+					this.showLoginSuccessMessage();
+					if (returnUrl) {
+						this.router.navigateByUrl(returnUrl).then(
+							success => {
+								if (!success) {
+									this.navigateToDefaultPage();
+								}
+							},
+							() => {
+								this.navigateToDefaultPage();
+							},
+						);
+					} else {
 						this.navigateToDefaultPage();
 					}
-				});
-			}
-		});
+					if (routeToRedirect) {
+						this.localStorageService.removeSessionStorageItem('routeToRedirect');
+						this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+							if (!isRedirectSuccessful) {
+								this.navigateToDefaultPage();
+							}
+						});
+					}
+				},
+			);
 	}
 
 	showLoginSuccessMessage(): void {
