@@ -745,6 +745,7 @@
         "system" : "النظام",
         "moved_to_unsuccessful":"تمّ نقل المتقدّم إلى مرحلة عدم النّجاح بواسطة النّظام",
         "offer_shared": "تمّ مشاركة {{stageName}} مع المتقدّم للوظيفة",
+        "offer_re_shared": "تمّ إعادة مشاركة {{stageName}} مع المتقدّم للوظيفة",
         "approver_offer_accepted_comment": "تمّ الموافقة على {{stageName}}, التّعليق: ",
         "approver_offer_accepted": "تمّ الموافقة على {{stageName}}",
         "approver_offer_rejected": "تمّ رفض {{stageName}}, سبب الرّفض: ",

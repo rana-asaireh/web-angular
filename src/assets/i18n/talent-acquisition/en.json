@@ -753,6 +753,7 @@
         "system": "System",
         "moved_to_unsuccessful": "Moved by the system to unsuccessful stage",
         "offer_shared": "{{stageName}} has been shared with candidate",
+        "offer_re_shared": "{{stageName}} has been re-shared with candidate",
         "approver_offer_accepted_comment": "The {{stageName}} has been accepted, comment: ",
         "approver_offer_accepted": "The {{stageName}} has been accepted",
         "approver_offer_rejected": "The {{stageName}} has been rejected, reason: ",
