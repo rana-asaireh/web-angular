@@ -84,7 +84,6 @@ export class JobDetailsV2Component implements OnInit {
 	canApply = false;
 	canShare = false;
 	isAllShareOptionsOff = false;
-	stepperOrgStructureLevelsData: { levelName: string; unitName: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	activeStatus: any = {};
@@ -201,7 +200,6 @@ export class JobDetailsV2Component implements OnInit {
 		this.initRoles();
 		this.findActiveStatus(this.jobDetails);
 		if (this.canShowDetails) {
-			this.fillOrgStructureLevels();
 			this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
 			this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
 		}
@@ -284,14 +282,6 @@ export class JobDetailsV2Component implements OnInit {
 				!this.websiteSettingsService.isHiddenField(field.label) &&
 				(this.canShowDetails || field.visible_to_jobseeker),
 		);
-	}
-
-	fillOrgStructureLevels(): void {
-		const orgStructureUnits: { levelName: string; unitName: string }[] = [];
-		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name, level }) =>
-			orgStructureUnits.push({ levelName: level.name, unitName: name }),
-		);
-		this.stepperOrgStructureLevelsData = [...orgStructureUnits];
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {

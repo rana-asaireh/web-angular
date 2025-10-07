@@ -24,6 +24,7 @@ export class ApplicationCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() isCompletedSharedApplicant = false;
 	@Input() numberOfSkillsToShow = 5;
+	@Input() showOrgStructureDetails = false;
 	@Output() actionPerformed = new EventEmitter();
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	websiteSettings!: WebsiteSettings;
