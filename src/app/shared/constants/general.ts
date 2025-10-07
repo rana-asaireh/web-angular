@@ -222,11 +222,6 @@ export enum EVALUATION_APPROVAL_STATUS {
 	REJECTED = 0,
 }
 
-export const EVALUATION_STATUS_TRANSLATION = {
-	[EVALUATION_APPROVAL_STATUS.ACCEPTED]: 'talent_acquisition.approved_on',
-	[EVALUATION_APPROVAL_STATUS.REJECTED]: 'talent_acquisition.rejected_on',
-};
-
 export enum JOB_SUGGESTION_ACTION {
 	DEFAULT_JOB_ACTION = 0,
 	SUGGEST_JOB = 1,

@@ -1,7 +1,5 @@
 {
     "talent_acquisition": {
-        "approved_on" : "Approved on",
-        "rejected_on" : "Rejected on",
         "candidate_put_on_hold":"Candidate has been put On Hold",
         "candidate_release_from_on_hold":"Candidate has been released from On Hold",
         "on_hold_status" : "On Hold",

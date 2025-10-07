@@ -1,7 +1,5 @@
 {
     "talent_acquisition": {
-        "approved_on" : "تمت الموافقة في",
-        "rejected_on" : "تم رفضه في",
         "candidate_put_on_hold":"تم وضع المرشح في قائمة التعليق",
         "candidate_release_from_on_hold":"تم إزالة المرشح من قائمة التعليق",
         "on_hold_status" : "قائمة التعليق",

@@ -8,7 +8,7 @@
 					[ngClass]="{ 'border-top': first }"
 				>
 					<hyr-approval-status
-						[status]="approver.status"
+						[status]="evaluationStatus[approver.status]"
 						[approver]="approver.approver"
 						[delegatee]="approver.delegatee"
 					></hyr-approval-status>
