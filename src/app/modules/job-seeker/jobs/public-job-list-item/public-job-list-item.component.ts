@@ -76,8 +76,4 @@ export class PublicJobListItemComponent implements OnInit {
 			});
 		}
 	}
-
-	get jobPublishDate(): string {
-		return (this.jobPost.hidden_fields?.date_published && this.jobPost.publishing_date) || '';
-	}
 }

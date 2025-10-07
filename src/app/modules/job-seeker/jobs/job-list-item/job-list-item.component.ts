@@ -96,8 +96,4 @@ export class JobListItemComponent implements OnInit {
 		modalRef.componentInstance.jobPostId = this.jobPost._id;
 		modalRef.componentInstance.websiteSettings = this.websiteSettings;
 	}
-
-	get jobPublishDate(): string {
-		return (this.jobPost.hidden_fields?.date_published && this.jobPost.publishing_date) || '';
-	}
 }

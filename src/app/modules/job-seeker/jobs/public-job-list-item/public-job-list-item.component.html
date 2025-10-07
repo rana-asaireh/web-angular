@@ -56,9 +56,9 @@
 						}}<span *ngIf="jobCountry">{{ 'others.comma_v4' | translate }} </span>{{ jobCountry }}</span
 					>
 
-					<div class="fs-14 text-color mt-1" *ngIf="jobPublishDate">
+					<div class="fs-14 text-color mt-1" *ngIf="jobPost.publishing_date">
 						<span class="ri-time-line"></span>
-						{{ jobPublishDate | remainingTime }}
+						{{ jobPost.publishing_date | remainingTime }}
 					</div>
 				</div>
 			</div>
