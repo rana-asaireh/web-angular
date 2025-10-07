@@ -355,8 +355,8 @@ const components = [
 	PhoneNumberComponent,
 	TextComponent,
 	SignatureModalComponent,
-	UserFullNameComponent,
 	OnHoldStatusComponent,
+	UserFullNameComponent,
 ];
 
 @NgModule({

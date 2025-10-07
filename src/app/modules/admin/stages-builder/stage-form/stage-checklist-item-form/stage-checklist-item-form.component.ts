@@ -52,8 +52,8 @@ import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Admin } from '@shared/models/admin.model';
 import { TranslateService } from '@ngx-translate/core';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',

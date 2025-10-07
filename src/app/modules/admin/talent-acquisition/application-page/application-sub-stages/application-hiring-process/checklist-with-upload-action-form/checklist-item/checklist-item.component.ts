@@ -139,9 +139,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
-	currentUserId = '';
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
+	currentUserId = '';
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
