@@ -43,9 +43,9 @@
 						>{{ jobPost?.extra_details?.job_country?.job_post }}
 					</span>
 
-					<span class="fs-14 text-color mt-1" *ngIf="jobPost.publishing_date">
+					<span class="fs-14 text-color mt-1" *ngIf="jobPost?.publishing_date">
 						{{ 'job_seeker.posted_on' | translate }}
-						<hyr-date [date]="jobPost.publishing_date" formatType="date"></hyr-date>
+						<hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date>
 					</span>
 
 					<span class="fs-14 text-color mt-1" *ngIf="jobPost?.extra_details?.expiry_date">
