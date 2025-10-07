@@ -380,7 +380,7 @@ export interface JobPostGETModel {
 	job_code: string;
 	job_template: JobTemplate;
 	applied?: boolean;
-	publishing_date?: Date;
+	publishing_date?: string;
 	requisition_date?: Date;
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];

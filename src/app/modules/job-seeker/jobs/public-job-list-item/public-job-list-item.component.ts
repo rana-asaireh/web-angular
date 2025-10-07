@@ -29,7 +29,6 @@ export class PublicJobListItemComponent implements OnInit {
 	jobTitle = '';
 	orgStructureName = '';
 	jobCountry = '';
-	publishingDate!: Date | undefined;
 
 	constructor(
 		public translateService: TranslateService,
@@ -41,7 +40,6 @@ export class PublicJobListItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.publishingDate = this.jobPost.publishing_date;
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		this.getWebsiteSettings();
@@ -77,5 +75,9 @@ export class PublicJobListItemComponent implements OnInit {
 				}
 			});
 		}
+	}
+
+	get jobPublishDate(): string {
+		return (this.jobPost.hidden_fields?.date_published && this.jobPost.publishing_date) || '';
 	}
 }
