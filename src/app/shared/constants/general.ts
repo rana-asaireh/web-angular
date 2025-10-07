@@ -367,6 +367,7 @@ export enum APPROVAL_STATUS {
 	APPROVED = 1,
 	PENDING = 2,
 	EXPIRED = 6,
+	REJECTED_EVALUATION = 0,
 }
 
 export enum QUEUE_JOB_STATUS {
