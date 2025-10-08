@@ -1758,6 +1758,7 @@
             "today": "اليوم",
             "confirmation_body_for_sensitive_data": "هل أنت متأكد أنك تريد تحويل هذه البيانات إلى بيانات حساسة؟",
             "sensitive_data": "بيانات حساسة",
+            "is_disabled_from_integration": "تعطيل عند وجود قيمة من التكامل",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "label": "ملصق",

@@ -51,6 +51,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showValidations = false;
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
+	@Input() showDisabledFromIntegration = false;
 	@Input() showWithComment = true;
 	@Input() showHint = false;
 	@Input() showWithBar = false;
@@ -224,6 +225,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	isSearchable: DynamicInput = {
 		key: 'searchable',
 		label: 'settings.form_builder.use_as_filter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	isDisabledFromIntegration: DynamicInput = {
+		key: 'is_disabled_from_integration',
+		label: 'settings.form_builder.is_disabled_from_integration',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -715,6 +728,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;
+			this.isDisabledFromIntegration.value = this.inputData?.config?.is_disabled_from_integration;
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;

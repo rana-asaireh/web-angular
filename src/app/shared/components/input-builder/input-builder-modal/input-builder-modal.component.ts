@@ -19,6 +19,7 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() hideMainFields = false;
 	@Input() showValidations = false;
 	@Input() showFilterConfig = false;
+	@Input() showDisabledFromIntegration = false;
 	@Input() showDependency = false;
 	@Input() showHint = false;
 	@Input() showWithComment = true;
