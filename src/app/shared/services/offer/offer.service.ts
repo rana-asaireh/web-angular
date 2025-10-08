@@ -5,12 +5,17 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { Stage } from '@shared/models/stages.model';
 import { Approver, SharedOffersModel } from '@shared/models/shared-offers.model';
+import { WebsiteSettingsService } from '../website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OfferService {
-	constructor(private modalService: NgbModal) {}
+	reShareOfferTechnicalSettingEnabled = false;
+
+	constructor(private modalService: NgbModal, private websiteSettings: WebsiteSettingsService) {
+		this.reShareOfferTechnicalSettingEnabled = this.websiteSettings.getWebsiteSettings().rejected_offers_reshare_enabled;
+	}
 
 	openShareWithCandidateModal({
 		approversList,
@@ -40,17 +45,13 @@ export class OfferService {
 	checkIfCanShareOfferToCandidate({
 		currentStageClone,
 		activeOffer,
-		isReShareOfferTechnicalSettingEnabled = false,
 	}: {
 		currentStageClone?: Stage;
 		activeOffer: HiringOfferModel | SharedOffersModel;
-		isReShareOfferTechnicalSettingEnabled?: boolean;
 	}): boolean {
 		const { approvers_first, approved_by_approvers, approved_by_jobseeker } = activeOffer;
 		const jobseekerApprovalStatus = approved_by_jobseeker.approved;
-		const isWaitingOrRejectedStatusFromJobseekerSite =
-			jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING ||
-			(isReShareOfferTechnicalSettingEnabled && jobseekerApprovalStatus === SHARED_ITEM_STATUS.REJECTED);
+		const isWaitingOrRejectedStatusFromJobseekerSite = jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING;
 
 		return (
 			!currentStageClone?.skip_candidate_action &&
@@ -59,9 +60,8 @@ export class OfferService {
 		);
 	}
 
-	getShareWithCandidateLabel({ activeOffer }: { activeOffer: HiringOfferModel | SharedOffersModel }): string {
-		return activeOffer.approved_by_jobseeker.approved
-			? 'talent_acquisition.share_with_candidate'
-			: 'talent_acquisition.re_share_with_candidate';
+	checkIfCanReShareOfferToCandidate({ activeOffer }: { activeOffer: HiringOfferModel | SharedOffersModel }): boolean {
+		const isOfferRejectedByCandidate = activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
+		return this.reShareOfferTechnicalSettingEnabled && isOfferRejectedByCandidate;
 	}
 }

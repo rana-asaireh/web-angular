@@ -58,7 +58,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		ROUTING_DOC: 'routing_doc_file',
 	};
 	canDoActionOnJobApplication = false;
-	shareWithCandidateLabel = '';
+	canReShareOfferToCandidate = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -234,9 +234,8 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		this.canShareOfferToCandidate = this.offerService.checkIfCanShareOfferToCandidate({
 			currentStageClone: this.currentStageClone,
 			activeOffer: this.activeOffer,
-			isReShareOfferTechnicalSettingEnabled: this.websiteSettings?.rejected_offers_reshare_enabled,
 		});
-		this.shareWithCandidateLabel = this.offerService.getShareWithCandidateLabel({
+		this.canReShareOfferToCandidate = this.offerService.checkIfCanReShareOfferToCandidate({
 			activeOffer: this.activeOffer,
 		});
 		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({

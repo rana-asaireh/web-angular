@@ -70,8 +70,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isCandidateStatusesNotFound = false;
 	canShowShareOfferWithCandidate = false;
+	canReShareOfferWithCandidate = false;
 	showRejectionMessage = false;
-	shareWithCandidateLabel = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -148,19 +148,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
 		const currentStageClone = this.getCurrentStageClone({ sharedOffersItem });
+		const hasPermissionToShareOffer =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN);
 		this.canShowShareOfferWithCandidate =
-			(this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN,
-				)) &&
+			hasPermissionToShareOffer &&
 			this.offerService.checkIfCanShareOfferToCandidate({
 				currentStageClone,
 				activeOffer: sharedOffersItem,
-				isReShareOfferTechnicalSettingEnabled: this.websiteSettings?.rejected_offers_reshare_enabled,
 			});
-		this.shareWithCandidateLabel = this.offerService.getShareWithCandidateLabel({
-			activeOffer: sharedOffersItem,
-		});
+		this.canReShareOfferWithCandidate =
+			hasPermissionToShareOffer &&
+			this.offerService.checkIfCanReShareOfferToCandidate({
+				activeOffer: sharedOffersItem,
+			});
 	}
 
 	shouldShowRejectionMessage(): void {
