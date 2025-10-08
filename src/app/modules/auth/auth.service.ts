@@ -769,7 +769,7 @@ export class AuthService {
 	 * @returns Boolean
 	 */
 	samlUserExists({ samlResponseId }: { samlResponseId: string }): Observable<Boolean> {
-		return this.http.post<Boolean>(apiPaths.auth.saml.check, { saml_response_id: samlResponseId });
+		return this.http.get<Boolean>(apiPaths.auth.saml.check, { params: { saml_response_id: samlResponseId } });
 	}
 
 	samlLogin({
