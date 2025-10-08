@@ -1297,7 +1297,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		return (
 			(this.websiteSettings?.job_seeker_can_reschedule_interview ||
 				this.websiteSettings?.enable_candidate_suggested_interview_dates) &&
-			!!this.activeInterview?.reschedule_suggestions &&
 			this.activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
 		);
 	}
