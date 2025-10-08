@@ -128,7 +128,11 @@
 
 						<hyr-button
 							*ngIf="canUpdateJob"
-							label="man_power_plan.update_job"
+							[label]="
+								isHiringManager && isJobPublished
+									? 'man_power_plan.view_details'
+									: 'man_power_plan.update_job'
+							"
 							type="btn-outline-dark"
 							(clicked)="openJobPostSubmit()"
 						>
