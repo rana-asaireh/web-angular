@@ -38,7 +38,8 @@ export class OfferService {
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.componentInstance.isApproversFirstFromActiveOffer = isApproversFirstFromActiveOffer;
 		modal.componentInstance.stageName = offerStageName;
-		modal.componentInstance.isRejectedOffer = offer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
+		modal.componentInstance.isOfferRejectedByJobseeker =
+			offer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
 		return modal;
 	}
 
