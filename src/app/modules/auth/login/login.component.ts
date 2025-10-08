@@ -82,6 +82,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	queryParamsSubscription?: Subscription;
 	uaePassLoginProvider?: ServiceProvider;
 	isUaePass = false;
+	SSO = LOGIN_PROVIDERS.SSO;
 
 	constructor(
 		private authService: AuthService,
