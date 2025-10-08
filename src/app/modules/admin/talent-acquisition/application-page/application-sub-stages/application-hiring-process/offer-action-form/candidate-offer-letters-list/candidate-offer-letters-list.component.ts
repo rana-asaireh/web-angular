@@ -148,6 +148,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			isApproversFirst,
 			offerStageName: capitalizeSentences(this.stageName),
 			approversList,
+			offer: this.activeOffer,
 		});
 
 		modal.componentInstance.formSubmitted.subscribe((data: any) => {

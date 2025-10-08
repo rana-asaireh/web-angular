@@ -11,10 +11,18 @@
 				}}
 			</p>
 			<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)" class="mt-4">
-				{{
-					'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
-						| translate: { stageName: stageName }
-				}}
+				<ng-container *ngIf="!isRejectedOffer">
+					{{
+						'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
+							| translate: { stageName: stageName }
+					}}
+				</ng-container>
+				<ng-container *ngIf="isRejectedOffer">
+					{{
+						'talent_acquisition.are_you_sure_want_to_re_share_this_stage_name_with_candidate'
+							| translate: { stageName: stageName }
+					}}
+				</ng-container>
 			</p>
 			<form [formGroup]="formGroup">
 				<div class="row flex-column no-gutters">

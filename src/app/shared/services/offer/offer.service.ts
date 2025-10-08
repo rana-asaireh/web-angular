@@ -18,12 +18,14 @@ export class OfferService {
 		isApproversFirst,
 		isApproversFirstFromActiveOffer,
 		offerStageName,
+		offer,
 	}: {
 		approversList: HiringApprover[] | Approver[];
 		approvers_updated?: boolean;
 		isApproversFirst: boolean;
 		isApproversFirstFromActiveOffer: boolean;
 		offerStageName: string;
+		offer: HiringOfferModel | SharedOffersModel;
 	}) {
 		const modal = this.modalService.open(ShareOfferModalComponent);
 		modal.componentInstance.approversList = approversList;
@@ -31,6 +33,7 @@ export class OfferService {
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.componentInstance.isApproversFirstFromActiveOffer = isApproversFirstFromActiveOffer;
 		modal.componentInstance.stageName = offerStageName;
+		modal.componentInstance.isRejectedOffer = offer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
 		return modal;
 	}
 

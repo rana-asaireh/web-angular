@@ -133,6 +133,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			offerStageName: capitalizeSentences(this.getCurrentStageName(this.sharedOffersItem)),
 			approversList: approvers,
 			approvers_updated,
+			offer: this.sharedOffersItem,
 		});
 		modal.componentInstance.formSubmitted.subscribe(
 			({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
