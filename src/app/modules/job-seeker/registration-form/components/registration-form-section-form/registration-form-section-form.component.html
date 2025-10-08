@@ -33,7 +33,7 @@
 				[keyReference]="field.keyReference"
 				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
-				[disabled]="!!(field?.config?.isReadOnly || isDisabled)"
+				[disabled]="!!(field?.config?.isReadOnly || isDisabled) || isFieldDisabledFromIntegration({ field })"
 				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
@@ -82,7 +82,7 @@
 						(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)"
 						(uploadStarted)="uploadStarted.emit()"
 						(uploadEnded)="uploadEnded.emit()"
-						[disabled]="isDisabled"
+						[disabled]="isDisabled || isFieldDisabledFromIntegration({ field })"
 					></hyr-dynamic-input-painter>
 				</div>
 			</ng-container>
@@ -218,7 +218,7 @@
 											[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 											[renderCountryWithCity]="false"
 											[keyReference]="subField.keyReference"
-											[disabled]="isDisabled"
+											[disabled]="isDisabled|| isFieldDisabledFromIntegration({ field })"
 											(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
 											(dropDownChanged)="
 												dropDownChanged(
@@ -390,7 +390,7 @@
 													[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 													[renderCountryWithCity]="false"
 													[keyReference]="subField.keyReference"
-													[disabled]="isDisabled"
+													[disabled]="isDisabled || isFieldDisabledFromIntegration({ field })"
 													(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
 													(dropDownChanged)="
 														dropDownChanged(

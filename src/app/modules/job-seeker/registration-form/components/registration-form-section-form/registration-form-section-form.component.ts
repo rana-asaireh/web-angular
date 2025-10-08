@@ -51,6 +51,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	FORM_STATUS = FORM_STATUS;
 	initialFormSections: RegistrationFormSection[] = [];
+	fromIntegration: Set<string> = new Set();
+
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -63,6 +65,14 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.setInitialFormSections();
 		this.renderStepSectionsForm();
+		this.initFromIntegration();
+	}
+
+	private initFromIntegration(): void {
+		if ('from_integration' in this.profileData) {
+			const data = this.profileData as Profile;
+			this.fromIntegration = new Set(data.from_integration);
+		}
 	}
 
 	setInitialFormSections(): void {
@@ -1192,5 +1202,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} else {
 			popover.open({ name });
 		}
+	}
+
+	isFieldDisabledFromIntegration({ field }: { field: DynamicInput }): boolean {
+		return (field?.config?.is_disabled_from_integration && this.fromIntegration.has(field.key)) || false;
 	}
 }

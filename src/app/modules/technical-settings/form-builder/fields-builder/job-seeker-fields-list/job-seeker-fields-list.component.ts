@@ -110,7 +110,6 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 			inputConfigModalReference.componentInstance.hideMainFields = field.pre_defined;
 			inputConfigModalReference.componentInstance.inputData = field;
 		}
-		console.log(field);
 
 		if (!field?.pre_defined) {
 			inputConfigModalReference.componentInstance.showFilterConfig = true;
