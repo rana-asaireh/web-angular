@@ -13,7 +13,7 @@ import {
 	UserData,
 	ConfirmedUserPravicy,
 } from '@shared/models/user.model';
-import { ActiveService } from '@shared/models/service-provider.model';
+import { ActiveService, ServiceProvider } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
@@ -763,16 +763,72 @@ export class AuthService {
 		return this.http.get<{ login_url: string }>(apiPaths.auth.saml.getLoginUrl);
 	}
 
-	samlLogin(data: { saml_response_id: string }): Observable<UserData> {
-		return this.http.post<EncryptedUserData>(apiPaths.auth.saml.login, data).pipe(
-			map((encryptedUserData?: EncryptedUserData) => {
-				const userData = this.prepareUserData(encryptedUserData);
-				this.currentUser.setUserData(userData, true);
-				this.currentUser.pushLoginEventToDataLayer();
+	/**
+	 * Checks if the current user exists in the database
+	 *
+	 * @returns Boolean
+	 */
+	samlUserExists({ samlResponseId }: { samlResponseId: string }): Observable<Boolean> {
+		return this.http.get<Boolean>(apiPaths.auth.saml.check, { params: { saml_response_id: samlResponseId } });
+	}
 
-				return userData;
-			}),
-		);
+	samlLogin({
+		samlResponseId,
+		samlProvider,
+	}: {
+		samlResponseId: string;
+		samlProvider: ServiceProvider;
+	}): Observable<UserData | undefined> {
+		return new Observable(subscriber => {
+			if (samlProvider.required_fields?.allowed_signup_user_types?.length === 1) {
+				this.submitSamlLogin({ samlResponseId }).subscribe(
+					userData => subscriber.next(userData),
+					error => subscriber.error(error),
+				);
+			} else {
+				this.samlUserExists({ samlResponseId }).subscribe((userExists: Boolean) => {
+					if (userExists) {
+						this.submitSamlLogin({ samlResponseId }).subscribe(
+							userData => subscriber.next(userData),
+							error => subscriber.error(error),
+						);
+					} else {
+						this.router.navigate(['/auth/saml/signup'], {
+							queryParams: {
+								samlResponseId,
+							},
+						});
+					}
+				});
+			}
+		});
+	}
+
+	submitSamlLogin({
+		samlResponseId,
+		userType,
+	}: {
+		samlResponseId: string;
+		userType?: string;
+	}): Observable<UserData | undefined> {
+		return this.http
+			.post<EncryptedUserData>(apiPaths.auth.saml.login, {
+				saml_response_id: samlResponseId,
+				user_type: userType,
+			})
+			.pipe(
+				map((encryptedUserData?: EncryptedUserData) => {
+					if (encryptedUserData?.token) {
+						const userData = this.prepareUserData(encryptedUserData);
+						this.currentUser.setUserData(userData, true);
+						this.currentUser.pushLoginEventToDataLayer();
+
+						return userData;
+					}
+
+					return;
+				}),
+			);
 	}
 
 	confirmUser(): Observable<UserData> {

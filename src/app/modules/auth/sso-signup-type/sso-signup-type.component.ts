@@ -24,6 +24,11 @@ export class SsoSignupTypeComponent implements OnInit {
 	];
 	returnUrl?: string;
 	showSuccessMessage = false;
+	ssoType!: string;
+	loginFunctions: { [key: string]: ({ type }: { type: string }) => void } = {
+		sso: ({ type }: { type: string }) => this.ssoLogin({ type }),
+		saml: ({ type }: { type: string }) => this.samlLogin({ type }),
+	};
 
 	constructor(
 		private authService: AuthService,
@@ -35,13 +40,22 @@ export class SsoSignupTypeComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initReturnUrl();
+		this.initSsoType();
 	}
 
 	initReturnUrl(): void {
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
 	}
 
+	initSsoType(): void {
+		this.ssoType = this.activatedRoute.snapshot.params.type || '';
+	}
+
 	signupTypeClicked({ type }: { type: string }): void {
+		this.loginFunctions[this.ssoType]({ type });
+	}
+
+	ssoLogin({ type }: { type: string }): void {
 		const accessToken = this.authService.getSsoAccessToken();
 		if (!accessToken) {
 			this.toastService.showToastMessage({
@@ -58,6 +72,21 @@ export class SsoSignupTypeComponent implements OnInit {
 				userType: type,
 			})
 			.subscribe((userData: UserData) => {
+				if (userData?.token) {
+					this.authService.onLoginPassed();
+				} else {
+					this.showSuccessMessage = true;
+				}
+			});
+	}
+
+	samlLogin({ type }: { type: string }): void {
+		this.authService
+			.submitSamlLogin({
+				samlResponseId: this.activatedRoute.snapshot.queryParams.samlResponseId,
+				userType: type,
+			})
+			.subscribe((userData?: UserData) => {
 				if (userData?.token) {
 					this.authService.onLoginPassed();
 				} else {
