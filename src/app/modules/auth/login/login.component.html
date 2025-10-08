@@ -136,7 +136,7 @@
 							loginProvider.name +
 							' ' +
 							currentLanguage,
-						loginProvider.name === 'sso' ? 'w-100 order-1' : ''
+						loginProvider.name === SSO ? 'w-100 order-1' : ''
 					]"
 					(click)="loginByProvider(loginProvider)"
 					type="button"
@@ -148,7 +148,7 @@
 							[alt]="loginProvider.name + ' logo'"
 						/>
 						<label
-							*ngIf="loginProvider.name === 'sso'"
+							*ngIf="loginProvider.name === SSO"
 							class="font-weight-bold mb-0"
 							style="color: #00675f"
 							>{{ 'login.login_sso_button' | translate }}</label
