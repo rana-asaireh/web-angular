@@ -1296,4 +1296,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}) {
 		return 'interviewer_group' in selectedInterviewerObject || 'admins' in selectedInterviewerObject;
 	}
+	get canShowRescheduleRequestButton(): boolean {
+		return (
+			(this.websiteSettings?.job_seeker_can_reschedule_interview ||
+				this.websiteSettings?.enable_candidate_suggested_interview_dates) &&
+			this.activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
+		);
+	}
 }
