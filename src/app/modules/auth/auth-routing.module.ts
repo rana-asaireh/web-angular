@@ -27,7 +27,7 @@ const routes: Routes = [
 		canActivate: [ConsentConfirmationGuard],
 	},
 	{ path: 'sso', component: LoginComponent },
-	{ path: 'sso/signup', component: SsoSignupTypeComponent },
+	{ path: ':type/signup', component: SsoSignupTypeComponent },
 	{ path: 'uae-pass', component: LoginComponent },
 	{ path: 'admin', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
 	{ path: 'admin/sso', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
