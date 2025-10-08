@@ -70,7 +70,10 @@
 	[visibilityFormStatus]="visibilityFormStatus"
 ></hyr-job-post-translation-fields>
 
-<div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
+<div
+	class="d-flex justify-content-end w-100 mt-4 pb-3"
+	*ngIf="!hideSaveButton && defaultLanguage === selectedLanguage && !isLoading"
+>
 	<hyr-button
 		*ngIf="!isFullDetails && haveOtherThanBasicKeys"
 		type="btn-secondary"
@@ -81,9 +84,7 @@
 		class="mr-2"
 	></hyr-button>
 	<hyr-button
-		*ngIf="
-			!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION && !isHiringManager
-		"
+		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 		(clicked)="checkForCommentAndSubmitJobForm()"
 		[label]="
 			requestJob

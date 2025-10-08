@@ -110,6 +110,7 @@ export class JobDetailsV2Component implements OnInit {
 	generalProvisionContent = '';
 	jobDescription = '';
 	jobRequirements = '';
+	isHiringManager = false;
 
 	init(): void {
 		this.setFormattedJobDetails();
@@ -247,6 +248,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getJobDetails(this.jobId);
 		this.isNewWindowTab = window.history.length === 1;
+		this.isHiringManager = this.currentUserService.isHiringManager();
 	}
 
 	getAgenciesString(): string {

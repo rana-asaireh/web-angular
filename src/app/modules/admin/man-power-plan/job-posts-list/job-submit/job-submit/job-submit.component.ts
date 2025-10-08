@@ -110,8 +110,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	redirectRequestPagePath = 'budget-vacancies';
 	registrationFormIncludesMissingValues = false;
 	approversLevels: { [key: string]: UnitApprover[] } = {};
-	isHiringManager = false;
-
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -167,7 +165,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.loadDisabledJobFields();
-		this.isHiringManager = this.currentUserService.isHiringManager();
 	}
 
 	loadWebsiteSettings(): void {
