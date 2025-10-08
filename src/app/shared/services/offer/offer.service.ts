@@ -23,14 +23,14 @@ export class OfferService {
 		isApproversFirst,
 		isApproversFirstFromActiveOffer,
 		offerStageName,
-		offer,
+		isReshareOfferWithCandidate = false,
 	}: {
 		approversList: HiringApprover[] | Approver[];
 		approvers_updated?: boolean;
 		isApproversFirst: boolean;
 		isApproversFirstFromActiveOffer: boolean;
 		offerStageName: string;
-		offer: HiringOfferModel | SharedOffersModel;
+		isReshareOfferWithCandidate?: boolean;
 	}) {
 		const modal = this.modalService.open(ShareOfferModalComponent);
 		modal.componentInstance.approversList = approversList;
@@ -38,8 +38,7 @@ export class OfferService {
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.componentInstance.isApproversFirstFromActiveOffer = isApproversFirstFromActiveOffer;
 		modal.componentInstance.stageName = offerStageName;
-		modal.componentInstance.isOfferRejectedByJobseeker =
-			offer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
+		modal.componentInstance.isReshareOfferWithCandidate = isReshareOfferWithCandidate;
 		return modal;
 	}
 
@@ -52,11 +51,11 @@ export class OfferService {
 	}): boolean {
 		const { approvers_first, approved_by_approvers, approved_by_jobseeker } = activeOffer;
 		const jobseekerApprovalStatus = approved_by_jobseeker.approved;
-		const isWaitingOrRejectedStatusFromJobseekerSite = jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING;
+		const isWaitingStatusFromJobseekerSide = jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING;
 
 		return (
 			!currentStageClone?.skip_candidate_action &&
-			isWaitingOrRejectedStatusFromJobseekerSite &&
+			isWaitingStatusFromJobseekerSide &&
 			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED)
 		);
 	}

@@ -125,7 +125,11 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		});
 	}
 
-	openShareOfferWithCandidateModal(): void {
+	openShareOfferWithCandidateModal({
+		isReshareOfferWithCandidate = false,
+	}: {
+		isReshareOfferWithCandidate?: boolean;
+	}): void {
 		const { approvers, approvers_first, approvers_updated, _id: selectedOfferId } = this.sharedOffersItem;
 		const modal = this.offerService.openShareWithCandidateModal({
 			isApproversFirst: false,
@@ -133,7 +137,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			offerStageName: capitalizeSentences(this.getCurrentStageName(this.sharedOffersItem)),
 			approversList: approvers,
 			approvers_updated,
-			offer: this.sharedOffersItem,
+			isReshareOfferWithCandidate,
 		});
 		modal.componentInstance.formSubmitted.subscribe(
 			({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
