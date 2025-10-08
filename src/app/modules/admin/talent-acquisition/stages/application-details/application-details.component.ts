@@ -6,7 +6,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { FilesService } from '@shared/services/files.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { MATCHING_SCORE_PENDING, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-details',
@@ -26,7 +26,7 @@ export class ApplicationDetailsComponent {
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() currentStage?: Stage;
 	@Output() applicationOpened = new EventEmitter<void>();
-
+	MATCHING_SCORE_PENDING = MATCHING_SCORE_PENDING;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(public filesService: FilesService, public modalService: NgbModal) {}

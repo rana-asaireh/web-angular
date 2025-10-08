@@ -9,7 +9,7 @@ import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from 'src/environments/environment';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { MATCHING_SCORE_PENDING, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-advanced-application-details',
@@ -97,7 +97,10 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get isInProcessing(): boolean {
-		return this.matchingScore >= this.aiMatchingThreshold && !this.applicantData.advanced_matching_score;
+		return (
+			this.matchingScore === MATCHING_SCORE_PENDING ||
+			(this.matchingScore >= this.aiMatchingThreshold && !this.applicantData.advanced_matching_score)
+		);
 	}
 
 	get canShowResults(): boolean {
@@ -105,6 +108,6 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get isLimitedAlignment(): boolean {
-		return this.matchingScore < this.aiMatchingThreshold;
+		return this.matchingScore !== MATCHING_SCORE_PENDING && this.matchingScore < this.aiMatchingThreshold;
 	}
 }
