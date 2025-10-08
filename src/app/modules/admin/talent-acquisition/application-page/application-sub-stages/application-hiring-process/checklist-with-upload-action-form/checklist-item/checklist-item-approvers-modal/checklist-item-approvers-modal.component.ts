@@ -5,6 +5,10 @@ import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { APPROVAL_STATUS } from '@shared/constants/general';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { TranslateService } from '@ngx-translate/core';
+import { Recruiter } from '@shared/models/job-post-item.model';
+import { HiringManager } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-checklist-item-approvers-modal',
@@ -13,6 +17,8 @@ import { APPROVAL_STATUS } from '@shared/constants/general';
 })
 export class ChecklistItemApproversModalComponent implements OnInit {
 	@Input() approvers: Approver[] = [];
+	@Input() recruiters: Recruiter[] = [];
+	@Input() hiringManagers: HiringManager[] = [];
 	generatedApprovers: Approver[] = [];
 	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
 	modalSchema: ModalWrapper = {
@@ -22,7 +28,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	};
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
-	constructor(public activeModal: NgbActiveModal, private modalService: NgbModal) {}
+	constructor(
+		public activeModal: NgbActiveModal,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.generateApprovers();
@@ -44,5 +54,117 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = reason;
+	}
+
+	getApproverString(approver: any): string {
+		if (!this.recruiters || !this.hiringManagers) {
+			return '';
+		}
+
+		const waitingText = this.translateService.instant('talent_acquisition.waiting_approver_action');
+
+		switch (approver.type) {
+			case 'Hiring Manager':
+				return this.getHiringManagerApproverText({ waitingText });
+
+			case 'Recruiter':
+				return this.getRecruiterApproverText({ waitingText });
+
+			case 'Officer':
+				return this.getOfficerApproverText({ approver, waitingText });
+
+			default:
+				return this.getDefaultApproverText({ approver, waitingText });
+		}
+	}
+
+	/**
+	 *  Handles Hiring Manager approver text generation
+	 */
+	private getHiringManagerApproverText({ waitingText }: { waitingText: string }): string {
+		const fullNamePipe = new FullNamePipe();
+		const hiringManagers = this.hiringManagers ?? [];
+
+		if (!Array.isArray(hiringManagers) || !hiringManagers.length) {
+			return `${waitingText}: ${this.translateService.instant(
+				'settings.stages_builder.hiring_manager',
+			)} (${this.translateService.instant('talent_acquisition.no_hiring_manager_assigned_for_this_job')})`;
+		}
+
+		const names: string[] = [];
+		for (const hm of hiringManagers) {
+			if (hm?.admins?.length) {
+				for (const admin of hm.admins) {
+					if (admin) {
+						names.push(fullNamePipe.transform(admin as any));
+					}
+				}
+			}
+		}
+
+		return `${waitingText}: ${this.translateService.instant(
+			'settings.stages_builder.hiring_manager',
+		)} (${names.join(', ')})`;
+	}
+
+	/**
+	 *  Handles Recruiter approver text generation
+	 */
+	private getRecruiterApproverText({ waitingText }: { waitingText: string }): string {
+		const fullNamePipe = new FullNamePipe();
+		const recruiters = this.recruiters ?? [];
+
+		if (!Array.isArray(recruiters) || !recruiters.length) {
+			return `${waitingText}: ${this.translateService.instant('settings.stages_builder.recruiter')}`;
+		}
+
+		const names: string[] = recruiters
+			.filter(recruiter => !!recruiter)
+			.map(recruiter => fullNamePipe.transform(recruiter as any));
+
+		return `${waitingText}: ${this.translateService.instant('settings.stages_builder.recruiter')} (${names.join(
+			', ',
+		)})`;
+	}
+
+	/**
+	 *  Handles Officer approver text generation
+	 */
+	private getOfficerApproverText({ approver, waitingText }: { approver: any; waitingText: string }): string {
+		const fullNamePipe = new FullNamePipe();
+		const officers = approver.officer_approvers ?? [];
+
+		if (!Array.isArray(officers) || !officers.length) {
+			return `${waitingText}: ${this.translateService.instant('settings.stages_builder.officer')}`;
+		}
+
+		const names: string[] = officers
+			.filter(officer => !!officer)
+			.map(officer => fullNamePipe.transform(officer as any));
+
+		return `${waitingText}: ${this.translateService.instant('settings.stages_builder.officer')} (${names.join(
+			', ',
+		)})`;
+	}
+
+	/**
+	 *  Fallback handler for other roles
+	 */
+	private getDefaultApproverText({ approver, waitingText }: { approver: any; waitingText: string }): string {
+		if (approver?.approvers?.length) {
+			const roles = approver.approvers.map((r: string) =>
+				this.translateService.instant('settings.stages_builder.' + r.toLowerCase()),
+			);
+			return `${waitingText}: ${roles.join(', ')}`;
+		}
+
+		return '';
+	}
+
+	/**
+	 *  Helper used in HTML to inject the role type dynamically
+	 */
+	getApproverStringWithRole({ approver, role }: { approver: any; role: string }): string {
+		return this.getApproverString({ ...approver, type: role });
 	}
 }
