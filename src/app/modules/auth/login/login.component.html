@@ -142,17 +142,17 @@
 					type="button"
 				>
 					<div class="d-flex align-items-center gap-1">
+						<label
+							*ngIf="loginProvider.name === SSO"
+							class="font-weight-bold mb-0"
+							style="color: #00675f"
+							>{{ 'login.login_sso_label' | translate }}</label
+						>
 						<img
 							[src]="'assets/images/login/' + loginProvider.name + '1.svg'"
 							style="width: 30px; height: 30px"
 							[alt]="loginProvider.name + ' logo'"
 						/>
-						<label
-							*ngIf="loginProvider.name === SSO"
-							class="font-weight-bold mb-0"
-							style="color: #00675f"
-							>{{ 'login.login_sso_button' | translate }}</label
-						>
 					</div>
 				</button>
 			</div>
