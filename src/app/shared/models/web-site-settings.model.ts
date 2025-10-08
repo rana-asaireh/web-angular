@@ -201,6 +201,7 @@ export interface WebsiteSettings {
 	shl_settings: ActiveService;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	advanced_ai_matching_threshold: string;
+	rejected_offers_reshare_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
