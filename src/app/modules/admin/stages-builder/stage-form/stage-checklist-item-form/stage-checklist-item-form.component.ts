@@ -1414,10 +1414,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	enableDisableInchargeLevels(): void {
+		const isReferenceCheck = this.selectedInputType === REFERENCE_CHECK;
 		this.stagesBuilderService.enableDisableInchargeLevels({
 			inchargeLevels: this.inchargeLevels,
 			inchargeArray: [
-				this.uploadFromRecruiter.key,
+				...(isReferenceCheck ? [] : [this.uploadFromRecruiter.key]),
 				this.uploadFromHiringManager.key,
 				this.uploadFromCandidate.key,
 				this.uploadFromAgency.key,
