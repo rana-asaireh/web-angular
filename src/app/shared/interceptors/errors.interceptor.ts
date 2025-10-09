@@ -17,6 +17,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
 	isShowErrorMessage = true;
 
+	// used only for blob errors
+	shownBlobErrors = new Map<string, number>();
+	blobDeduplicationWindow = 5000; // 5s
+
 	constructor(
 		private toastService: ToastService,
 		private domSanitizer: DomSanitizer,
@@ -32,6 +36,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 			this.translateService = this.injector.get(TranslateService);
 		});
 	}
+
 	hasTranslation(key: string): boolean {
 		const translation = this.translateService?.instant(key);
 		return translation !== key && translation !== '';
@@ -47,6 +52,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		messageType: string;
 	}): void {
 		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
+
 		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 		if (!translatedErrorMessage.includes('validation.')) {
 			errorMessage = translatedErrorMessage;
@@ -59,35 +65,53 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				html: true,
 			});
 		}
+
 		if (isHandleShowingMultipleErrorMessages) {
 			this.isShowErrorMessage = false;
 		}
+	}
+
+	/**
+	 * Determines if a blob error message should be shown again (5s cooldown)
+	 */
+	private shouldShowBlobError(message: string): boolean {
+		const now = Date.now();
+		const lastShown = this.shownBlobErrors.get(message);
+		if (lastShown && now - lastShown < this.blobDeduplicationWindow) {
+			return false;
+		}
+		this.shownBlobErrors.set(message, now);
+		return true;
 	}
 
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		let suppressErrors = false;
 		// do not send suppressErrors param to backend, we need to use it here only
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
+
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
 				// to handle when error is Blob (happens when downloading a file and get error)
 				if (error.error instanceof Blob) {
 					return from(error.error.text()).pipe(
 						switchMap(text => {
+							let message = 'others.api_error';
 							try {
 								const json = JSON.parse(text);
-								this.sendToastMessage({
-									errorMessage: json.message,
-									isHandleShowingMultipleErrorMessages: false,
-									messageType: 'danger',
-								});
+								message = json?.message || message;
 							} catch {
+								message = 'others.api_error';
+							}
+
+							// show only once every 5 seconds for same message
+							if (this.shouldShowBlobError(message)) {
 								this.sendToastMessage({
-									errorMessage: 'others.api_error',
+									errorMessage: message,
 									isHandleShowingMultipleErrorMessages: false,
 									messageType: 'danger',
 								});
 							}
+
 							return throwError(error);
 						}),
 					);
@@ -95,15 +119,20 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 				if (!navigator.onLine) {
 					const offlineMessage = this.translateService?.instant('others.offline_error');
-					this.toastService.showToastMessage({ message: offlineMessage, isWarning: true });
+					this.toastService.showToastMessage({
+						message: offlineMessage,
+						isWarning: true,
+					});
 					throw new Error(error.message);
 				}
+
 				const isHandleShowingMultipleErrorMessages = [
 					'expired_system',
 					'session_interrupted',
 					'user_not_found',
 					'account_banned',
 				].includes(error?.error?.message);
+
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
 					this.localStorageService.setSessionStorageItem(
@@ -148,6 +177,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				if (error.status !== 401 && !suppressErrors && error.error?.message !== 'login_account_banned') {
 					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
 					const messageType = error?.error?.message_type;
+
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
@@ -165,7 +195,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							return;
 						});
 					} else {
-						this.sendToastMessage({ errorMessage, isHandleShowingMultipleErrorMessages, messageType });
+						this.sendToastMessage({
+							errorMessage,
+							isHandleShowingMultipleErrorMessages,
+							messageType,
+						});
 					}
 				}
 
