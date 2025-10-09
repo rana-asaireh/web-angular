@@ -935,4 +935,11 @@ export class AuthService {
 			redirect_uri: GOOGLE_MEET_REDIRECTION_URL,
 		});
 	}
+
+	handleLoginSuccess({ userData }: { userData: UserData }): void {
+		const preparedUserData = this.prepareUserData(userData);
+		this.currentUserService.setUserData(preparedUserData, true);
+		this.currentUserService.pushLoginEventToDataLayer();
+		this.onLoginPassed();
+	}
 }
