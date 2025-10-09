@@ -118,7 +118,7 @@ export class InputBuilderService {
 						},
 					},
 				}),
-				...(formValues.is_disabled_from_integration && {
+				...(isNotNullable(formValues.is_disabled_from_integration) && {
 					is_disabled_from_integration: formValues.is_disabled_from_integration,
 				}),
 			},

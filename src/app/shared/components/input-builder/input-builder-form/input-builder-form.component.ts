@@ -234,18 +234,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
-	isDisabledFromIntegration: DynamicInput = {
-		key: 'is_disabled_from_integration',
-		label: 'settings.form_builder.is_disabled_from_integration',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: false,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
+	isDisabledFromIntegration?: DynamicInput;
 	showFilterAs: undefined | DynamicInput;
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
@@ -599,6 +588,22 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
+	initDisabledFromIntegrationField(): void {
+		if (this.showDisabledFromIntegration) {
+			this.isDisabledFromIntegration = {
+				key: 'is_disabled_from_integration',
+				label: 'settings.form_builder.is_disabled_from_integration',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				value: this.inputData?.config?.is_disabled_from_integration,
+				config: {
+					labelClasses: 'font-weight-bold mx-1',
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+				},
+			};
+		}
+	}
 	getAvailableInputTypesAsOptions(): Option[] {
 		return this.availableInputTypes.map((inputType: string, index: number) => {
 			return {
@@ -724,11 +729,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
 			}
+			this.initDisabledFromIntegrationField();
 
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;
-			this.isDisabledFromIntegration.value = this.inputData?.config?.is_disabled_from_integration;
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
 			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
