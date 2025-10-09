@@ -9,6 +9,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { TranslateService } from '@ngx-translate/core';
 import { Recruiter } from '@shared/models/job-post-item.model';
 import { HiringManager } from '@shared/models/job-post.model';
+import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-checklist-item-approvers-modal',
@@ -20,13 +21,15 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	@Input() recruiters: Recruiter[] = [];
 	@Input() hiringManagers: HiringManager[] = [];
 	generatedApprovers: Approver[] = [];
+
 	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
+	APPROVAL_STATUS = APPROVAL_STATUS;
+	separator = ', ';
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.approvers',
 		isSubmitButtonShown: false,
 		closeLabel: 'others.cancel',
 	};
-	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -36,8 +39,12 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.generateApprovers();
+		this.separator = this.translateService.instant('others.comma_v4');
 	}
 
+	/**
+	 * Generate the approvers list up to the one that has a reason
+	 */
 	generateApprovers(): void {
 		const newApprovers = [];
 		for (const approver of this.approvers) {
@@ -49,6 +56,9 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		this.generatedApprovers = [...newApprovers];
 	}
 
+	/**
+	 * Open modal to display reason text
+	 */
 	openReasonModal({ reason }: { reason: string }): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.isSubmitButtonShown = false;
@@ -56,6 +66,9 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		modalReference.componentInstance.body = reason;
 	}
 
+	/**
+	 * Main dispatcher that selects which approver text method to use
+	 */
 	getApproverString(approver: any): string {
 		if (!this.recruiters || !this.hiringManagers) {
 			return '';
@@ -64,13 +77,13 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		const waitingText = this.translateService.instant('talent_acquisition.waiting_approver_action');
 
 		switch (approver.type) {
-			case 'Hiring Manager':
+			case SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER:
 				return this.getHiringManagerApproverText({ waitingText });
 
-			case 'Recruiter':
+			case SURVEY_USER_ROLES_OPTIONS.RECRUITER:
 				return this.getRecruiterApproverText({ waitingText });
 
-			case 'Officer':
+			case SURVEY_USER_ROLES_OPTIONS.OFFICER:
 				return this.getOfficerApproverText({ approver, waitingText });
 
 			default:
@@ -79,7 +92,7 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	}
 
 	/**
-	 *  Handles Hiring Manager approver text generation
+	 * Handles Hiring Manager approver text generation
 	 */
 	private getHiringManagerApproverText({ waitingText }: { waitingText: string }): string {
 		const fullNamePipe = new FullNamePipe();
@@ -92,9 +105,9 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		}
 
 		const names: string[] = [];
-		for (const hm of hiringManagers) {
-			if (hm?.admins?.length) {
-				for (const admin of hm.admins) {
+		for (const hiringManager of hiringManagers) {
+			if (hiringManager?.admins?.length) {
+				for (const admin of hiringManager.admins) {
 					if (admin) {
 						names.push(fullNamePipe.transform(admin as any));
 					}
@@ -104,11 +117,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 
 		return `${waitingText}: ${this.translateService.instant(
 			'settings.stages_builder.hiring_manager',
-		)} (${names.join(', ')})`;
+		)} (${names.join(this.separator)})`;
 	}
 
 	/**
-	 *  Handles Recruiter approver text generation
+	 * Handles Recruiter approver text generation
 	 */
 	private getRecruiterApproverText({ waitingText }: { waitingText: string }): string {
 		const fullNamePipe = new FullNamePipe();
@@ -123,12 +136,12 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 			.map(recruiter => fullNamePipe.transform(recruiter as any));
 
 		return `${waitingText}: ${this.translateService.instant('settings.stages_builder.recruiter')} (${names.join(
-			', ',
+			this.separator,
 		)})`;
 	}
 
 	/**
-	 *  Handles Officer approver text generation
+	 * Handles Officer approver text generation
 	 */
 	private getOfficerApproverText({ approver, waitingText }: { approver: any; waitingText: string }): string {
 		const fullNamePipe = new FullNamePipe();
@@ -143,26 +156,26 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 			.map(officer => fullNamePipe.transform(officer as any));
 
 		return `${waitingText}: ${this.translateService.instant('settings.stages_builder.officer')} (${names.join(
-			', ',
+			this.separator,
 		)})`;
 	}
 
 	/**
-	 *  Fallback handler for other roles
+	 * Fallback handler for other roles
 	 */
 	private getDefaultApproverText({ approver, waitingText }: { approver: any; waitingText: string }): string {
 		if (approver?.approvers?.length) {
-			const roles = approver.approvers.map((r: string) =>
-				this.translateService.instant('settings.stages_builder.' + r.toLowerCase()),
+			const roles = approver.approvers.map((role: string) =>
+				this.translateService.instant('settings.stages_builder.' + role.toLowerCase()),
 			);
-			return `${waitingText}: ${roles.join(', ')}`;
+			return `${waitingText}: ${roles.join(this.separator)}`;
 		}
 
 		return '';
 	}
 
 	/**
-	 *  Helper used in HTML to inject the role type dynamically
+	 * Helper used in HTML to inject the role type dynamically
 	 */
 	getApproverStringWithRole({ approver, role }: { approver: any; role: string }): string {
 		return this.getApproverString({ ...approver, type: role });
