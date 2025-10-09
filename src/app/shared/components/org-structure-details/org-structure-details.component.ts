@@ -18,7 +18,7 @@ export class OrgStructureDetailsComponent implements OnInit {
 	fillOrgStructureLevels(): void {
 		const orgStructureUnits: { levelName: string; unitName: string }[] = [];
 		this.orgStructureUnits.forEach(({ name, level }) =>
-			orgStructureUnits.push({ levelName: level.name, unitName: name }),
+			orgStructureUnits.push({ levelName: level?.plain_name || level.name, unitName: name }),
 		);
 		this.stepperOrgStructureLevelsData = [...orgStructureUnits];
 	}
