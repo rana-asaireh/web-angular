@@ -792,7 +792,7 @@
 						<div class="benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
 							<img
 								draggable="false"
-								[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
+								[src]="getBenefitsIconSrc({ fileKey: benefit.icon })"
 								[alt]="benefitsCheckBoxes[i].label"
 								(error)="benefit.imageLoadError = true"
 							/>
