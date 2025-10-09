@@ -63,9 +63,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initFromIntegration();
 		this.setInitialFormSections();
 		this.renderStepSectionsForm();
-		this.initFromIntegration();
 	}
 
 	private initFromIntegration(): void {
@@ -188,6 +188,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 			if (field.children?.length) {
 				field.children.forEach((compositeField: DynamicInput) => {
+					if (compositeField?.config?.is_disabled_from_integration) {
+						compositeField.config.isDisabled = this.isFieldDisabledFromIntegration({
+							field: compositeField,
+						});
+					}
 					compositeField.value = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
@@ -197,6 +202,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						compositeField,
 					);
 				});
+				// will handle field dont have children
+			} else if (field?.config?.is_disabled_from_integration) {
+				field.config.isDisabled = this.isFieldDisabledFromIntegration({ field });
 			}
 
 			sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup, field.key)];
@@ -1205,6 +1213,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	isFieldDisabledFromIntegration({ field }: { field: DynamicInput }): boolean {
-		return (field?.config?.is_disabled_from_integration && this.fromIntegration.has(field.key)) || false;
+		return this.fromIntegration.has(field.key) || false;
 	}
 }
