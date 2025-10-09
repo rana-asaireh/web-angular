@@ -156,9 +156,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			})
 			.subscribe(
 				(formValue: JobCloseOptions) => {
-					if (formValue?.isDismissed) {
-						return;
-					}
 					this.onCloseJobModalResultUpdated({ formValue });
 				},
 				() => this.onCloseJobModalResultUpdated(),

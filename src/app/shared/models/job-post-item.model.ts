@@ -186,7 +186,6 @@ export interface JobPostList {
 }
 
 export interface JobCloseOptions {
-	isDismissed?: boolean;
 	closeJob?: boolean;
 	send_email?: boolean;
 	move_to_unsuccessful_stage?: boolean;
