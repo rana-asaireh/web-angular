@@ -2,7 +2,7 @@
 	<canvas id="canvas" [width]="sizeHeight[size]" [height]="sizeHeight[size]" #canvas></canvas>
 	<span
 		id="value"
-		[ngClass]="[title ? titleSizeFont[size] : sizeFont[size], textColor, title ? 'font-weight-bold' : '']"
-		>{{ (title | translate) || (value | number: NUMBER_ROUND_1_DIGITS) + '%' }}</span
+		[ngClass]="[label ? titleSizeFont[size] : sizeFont[size], textColor, label ? 'font-weight-bold' : '']"
+		>{{ (label | translate) || (value | number: NUMBER_ROUND_1_DIGITS) + '%' }}</span
 	>
 </div>
