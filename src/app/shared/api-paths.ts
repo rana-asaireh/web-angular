@@ -214,12 +214,12 @@ export const apiPaths = {
 				delete: environment.apiPath + '/experience-levels/{id}?type={type}',
 			},
 			genders: {
-				get: environment.apiPath + '/gender/{id}?type={type}',
-				list: environment.apiPath + '/gender?type={type}',
-				find: environment.apiPath + '/gender?type={type}',
-				create: environment.apiPath + '/gender?type={type}',
-				update: environment.apiPath + '/gender/{id}?type={type}',
-				delete: environment.apiPath + '/gender/{id}?type={type}',
+				get: environment.apiPath + '/genders/{id}?type={type}',
+				list: environment.apiPath + '/genders?type={type}',
+				find: environment.apiPath + '/genders?type={type}',
+				create: environment.apiPath + '/genders?type={type}',
+				update: environment.apiPath + '/genders/{id}?type={type}',
+				delete: environment.apiPath + '/genders/{id}?type={type}',
 			},
 			maritalStatuses: {
 				get: environment.apiPath + '/marital-statuses/{id}?type={type}',
