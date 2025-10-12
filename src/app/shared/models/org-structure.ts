@@ -8,6 +8,7 @@ export interface Level {
 	units: any[];
 	_id: string;
 	name: string;
+	plain_name?: string;
 	order: number;
 	created_at?: string;
 	org_structure: string;
