@@ -173,6 +173,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 					!isApproversFirst && data?.levels?.length && data.levels[0].approver,
 				isSiteSignature,
 				expiry_date: data.expiry_date,
+				activeModal: modal,
 			});
 		});
 	}
