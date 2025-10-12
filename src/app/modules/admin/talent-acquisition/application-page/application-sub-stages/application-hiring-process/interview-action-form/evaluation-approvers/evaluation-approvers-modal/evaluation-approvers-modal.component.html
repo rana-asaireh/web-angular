@@ -1,21 +1,11 @@
 <div class="approvers-modal">
 	<hyr-modal-wrapper [modalSchema]="modalSchema">
 		<ng-template #itemTemplate>
-			<div class="d-flex flex-column">
-				<div
-					*ngFor="let approver of interview?.approvers; let first = first"
-					class="d-flex align-items-center border-bottom px-4 py-3"
-					[ngClass]="{ 'border-top': first }"
-				>
-					<hyr-approval-status
-						[status]="evaluationStatus[approver.status]"
-						[approver]="approver.approver"
-						[delegatee]="approver.delegatee"
-					></hyr-approval-status>
-					<span *ngIf="approver?.at as actionDate" class="ml-1">
-						{{ 'others.on' | translate }} <hyr-date [date]="actionDate"></hyr-date
-					></span>
-				</div>
+			<div class="mx-n3">
+				<hyr-evaluation-approvers
+					[activeInterview]="interview"
+					[editableMode]="false"
+				></hyr-evaluation-approvers>
 			</div>
 		</ng-template>
 	</hyr-modal-wrapper>
