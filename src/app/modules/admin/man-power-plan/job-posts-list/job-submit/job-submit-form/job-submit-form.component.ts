@@ -1170,6 +1170,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	inviewsLanguages: DynamicOption[] = [];
 	inviewsInterviewsOptions: DynamicOption[] = [];
+	isEmptyValue = isEmptyValue;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
