@@ -35,20 +35,21 @@
 							</p>
 						</div>
 						<div
-							class="d-flex align-items-center text-warning flex-wrap"
+							class="d-flex flex-column flex-wrap"
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.PENDING"
 						>
 							<ng-container *ngIf="approver?.approvers?.length">
-								<span
-									class="font-weight-bold"
-									*ngFor="let role of approver?.approvers; let last = last"
-								>
-									{{ getApproverStringWithRole({approver, role}) }}
-									<span *ngIf="!last" class="mr-1">{{ 'others.comma_v4' | translate }}</span>
+								<!-- Header -->
+								<span class="font-weight-bold mb-1 text-warning">
+									{{ getApproverHeader(approver) }}
+								</span>
+
+								<!-- Names -->
+								<span class="font-weight-bold text-primary">
+									{{ getApproverNames(approver) }}
 								</span>
 							</ng-container>
 						</div>
-
 						<div
 							class="d-flex align-items-center text-black"
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.WAITING"
