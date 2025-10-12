@@ -18,8 +18,8 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	isShowErrorMessage = true;
 
 	// used only for blob errors
-	shownBlobErrors = new Map<string, number>();
-	blobDeduplicationWindow = 5000; // 5s
+	showErrors = new Map<string, number>();
+	deduplicationToastWindowTime = 5000; // 5s
 
 	constructor(
 		private toastService: ToastService,
@@ -74,13 +74,13 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	/**
 	 * Determines if a blob error message should be shown again (5s cooldown)
 	 */
-	private shouldShowBlobError(message: string): boolean {
+	private shouldShowError(message: string): boolean {
 		const now = Date.now();
-		const lastShown = this.shownBlobErrors.get(message);
-		if (lastShown && now - lastShown < this.blobDeduplicationWindow) {
+		const lastShown = this.showErrors.get(message);
+		if (lastShown && now - lastShown < this.deduplicationToastWindowTime) {
 			return false;
 		}
-		this.shownBlobErrors.set(message, now);
+		this.showErrors.set(message, now);
 		return true;
 	}
 
@@ -104,7 +104,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							}
 
 							// show only once every 5 seconds for same message
-							if (this.shouldShowBlobError(message)) {
+							if (this.shouldShowError(message)) {
 								this.sendToastMessage({
 									errorMessage: message,
 									isHandleShowingMultipleErrorMessages: false,
