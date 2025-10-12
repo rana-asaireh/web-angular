@@ -406,4 +406,4 @@ export const MIME_TYPES = {
 	html: 'text/html',
 };
 
-export const MATCHING_SCORE_PENDING = -1;
+export const MATCHING_SCORE_PENDING = undefined;

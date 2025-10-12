@@ -77,8 +77,8 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 		return this.applicantData?.advanced_matching_score?.educations_score ?? 0;
 	}
 
-	get matchingScore(): number {
-		return this.applicantData?.matching_score ?? 0;
+	get matchingScore(): number | undefined {
+		return this.applicantData?.matching_score;
 	}
 
 	get overallScoreReason(): string {
