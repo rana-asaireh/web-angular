@@ -589,20 +589,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	}
 
 	initDisabledFromIntegrationField(): void {
-		if (this.showDisabledFromIntegration) {
-			this.isDisabledFromIntegration = {
-				key: 'is_disabled_from_integration',
-				label: 'settings.form_builder.is_disabled_from_integration',
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				value: this.inputData?.config?.is_disabled_from_integration,
-				config: {
-					labelClasses: 'font-weight-bold mx-1',
-					hideTopLabel: true,
-					isSwitch: true,
-					switchSize: 'sm',
-				},
-			};
-		}
+		this.isDisabledFromIntegration = {
+			key: 'is_disabled_from_integration',
+			label: 'settings.form_builder.is_disabled_from_integration',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: this.inputData?.config?.is_disabled_from_integration,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		};
 	}
 	getAvailableInputTypesAsOptions(): Option[] {
 		return this.availableInputTypes.map((inputType: string, index: number) => {
@@ -729,7 +727,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
 			}
-			this.initDisabledFromIntegrationField();
+			if (this.showDisabledFromIntegration) {
+				this.initDisabledFromIntegrationField();
+			}
 
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
