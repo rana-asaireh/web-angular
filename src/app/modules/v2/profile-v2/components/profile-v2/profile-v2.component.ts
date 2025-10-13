@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { COMPOSITE } from '@shared/constants/general';
 import { Admin } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -14,7 +13,6 @@ import {
 	Schema,
 	RegistrationForm,
 	RegistrationFormStep,
-	RegistrationFormSection,
 	RegistrationFormExtendedFields,
 } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
@@ -235,87 +233,14 @@ export class ProfileV2Component implements OnInit {
 
 	getRegistrationFormDetails(id: string): void {
 		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
-			this.allFieldsArray = [];
-			const customSteps = data.steps
-				.map((step: RegistrationFormStep) => {
-					// generate array of custom field with custom composites and their children fields
-					return step.sections
-						.map((section: RegistrationFormSection) => {
-							const customFields: DynamicInput[] = [];
-							section.fields.forEach((field: DynamicInput) => {
-								// get the composite if at least on of its children is custom
-								if (!field?.children?.length) {
-									this.allFieldsArray.push(field);
-								} else {
-									field.children.forEach(childField => {
-										if (field?.type === COMPOSITE && childField?.pre_defined) {
-											childField = {
-												...childField,
-												[childField.key]: this.profile[childField.key],
-											};
-										}
-										this.allFieldsArray.push({ ...childField, sectionKey: field.key });
-									});
-								}
-								if (field.type === COMPOSITE) {
-									const customCompositeFields: DynamicInput[] = [];
-									if (field.pre_defined && field.children) {
-										this.extendedFields[field.key] = field.children.filter(
-											(compositeField: DynamicInput) => {
-												return !compositeField.pre_defined;
-											},
-										);
-									}
-
-									if (field?.children) {
-										field.children?.forEach(childField => {
-											this.customFieldDependency({
-												childField,
-												registrationFormStep: step,
-											});
-										});
-									}
-									if (!field.pre_defined) {
-										field.children?.forEach((compositeField: DynamicInput) => {
-											const profileValue = this.profile[compositeField.key];
-											if (!compositeField.pre_defined) {
-												customCompositeFields.push(compositeField);
-											} else if (
-												this.profile &&
-												((!profileValue && typeof profileValue !== 'boolean') ||
-													(Array.isArray(profileValue) && !profileValue?.length))
-											) {
-												this.profile[compositeField.key] = this.profile[field.key][0][
-													compositeField.key
-												];
-												this.profile = { ...this.profile };
-											}
-										});
-										field.children = customCompositeFields;
-										if (field.children.length) {
-											customFields.push(field);
-											field.children.forEach(childField => {
-												this.allFieldsArray.push({ ...childField, sectionKey: field.key });
-											});
-										}
-									}
-								} else if (!field.pre_defined) {
-									customFields.push(field);
-								}
-							});
-							section.fields = customFields;
-
-							return section;
-						})
-						.filter((customSection: RegistrationFormSection) => {
-							return customSection.fields?.length;
-						});
-				})
-				.filter((customSection: RegistrationFormSection[]) => {
-					return customSection.length;
-				});
+			const { processedSteps, extendedFields, allFieldsArray } = this.profileService.processFormSteps(
+				data.steps,
+				this.profile,
+			);
+			this.extendedFields = extendedFields;
+			this.allFieldsArray = allFieldsArray;
 			// flatten all steps sections into one array
-			this.customSections = [].concat.apply([], customSteps as any);
+			this.customSections = [].concat.apply([], processedSteps as any);
 			this.clonedApiResponse = { ...this.profile };
 			this.generateTagsName();
 			this.schema = this.profileSchemaService.getProfileSchema({
