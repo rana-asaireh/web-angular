@@ -515,18 +515,21 @@ export class ProfileService {
 		});
 	}
 
-	processFormSteps(
-		steps: RegistrationFormStep[],
-		profile: Profile,
-	): {
-		processedSteps: RegistrationFormSection[][];
+	processFormSteps({
+		steps,
+		profile,
+	}: {
+		steps: RegistrationFormStep[];
+		profile: Profile;
+	}): {
+		customSteps: RegistrationFormSection[][];
 		allFieldsArray: DynamicInput[];
 		extendedFields: Record<string, DynamicInput[]>;
 	} {
 		const allFieldsArray: DynamicInput[] = [];
 		const extendedFields: Record<string, DynamicInput[]> = {};
 
-		const processedSteps = steps
+		const customSteps = steps
 			.map((step: RegistrationFormStep) => {
 				return step.sections
 					.map((section: RegistrationFormSection) => {
@@ -601,6 +604,6 @@ export class ProfileService {
 			})
 			.filter(customSections => customSections.length);
 
-		return { processedSteps, allFieldsArray, extendedFields };
+		return { customSteps, allFieldsArray, extendedFields };
 	}
 }

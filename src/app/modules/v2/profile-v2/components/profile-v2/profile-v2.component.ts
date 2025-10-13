@@ -177,14 +177,14 @@ export class ProfileV2Component implements OnInit {
 
 	getRegistrationFormDetails(id: string): void {
 		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
-			const { processedSteps, extendedFields, allFieldsArray } = this.profileService.processFormSteps(
-				data.steps,
-				this.profile,
-			);
+			const { customSteps, extendedFields, allFieldsArray } = this.profileService.processFormSteps({
+				steps: data.steps,
+				profile: this.profile,
+			});
 			this.extendedFields = extendedFields;
 			this.allFieldsArray = allFieldsArray;
 			// flatten all steps sections into one array
-			this.customSections = [].concat.apply([], processedSteps as any);
+			this.customSections = [].concat.apply([], customSteps as any);
 			this.clonedApiResponse = { ...this.profile };
 			this.generateTagsName();
 			this.schema = this.profileSchemaService.getProfileSchema({
