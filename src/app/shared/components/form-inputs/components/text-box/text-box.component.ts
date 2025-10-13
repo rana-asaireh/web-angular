@@ -111,7 +111,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	 * keys 17, 65, 67, 86, 88, 90 are control, copy, cut, paste, undo, selectall
 	 */
 	keyDown = (event: KeyboardEvent) => {
-		console.log(this.input.config);
 		if (this.input?.type === 'number') {
 			const key: number = event.keyCode || event.which;
 			// Skip validation on tab key to handle moving focus between inputs.
