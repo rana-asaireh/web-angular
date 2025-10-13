@@ -1718,7 +1718,8 @@
          "view_calender":"View Calendar",
          "joining_date":"Joining Date",
          "use_as_variable": "Use as Variable",
-         "reference": "Reference"
+         "reference": "Reference",
+         "Officer" : "Officer"
     },
     "job_questions": {
         "name_v1": "Name",

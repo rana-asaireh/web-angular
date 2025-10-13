@@ -1385,6 +1385,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	showApprovers() {
 		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
 		modal.componentInstance.approvers = this.item.can_confirm || [];
+		modal.componentInstance.recruiters = this.jobPost?.basic_details?.recruiters || [];
+		modal.componentInstance.hiringManagers = this.jobPost?.basic_details?.hiring_managers || [];
 	}
 
 	openReasonModal(): void {
