@@ -1402,7 +1402,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}): boolean {
 		const availableFormIds = new Set(registrationFormList.map(form => form._id));
 		const selectedFormIds = this.formInitialValue?.jobseeker_registration_form ?? [];
-		return selectedFormIds.some((formId: string) => !availableFormIds.has(formId));
+		return !selectedFormIds.some((formId: string) => !availableFormIds.has(formId));
 	}
 
 	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
