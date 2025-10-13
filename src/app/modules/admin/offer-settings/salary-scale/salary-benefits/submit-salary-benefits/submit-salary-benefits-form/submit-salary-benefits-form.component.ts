@@ -70,7 +70,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			allowNegativeNumber: true,
+			allowCustomPattern: true,
 		},
 	});
 	formula: InputBase<string> = new TextArea({

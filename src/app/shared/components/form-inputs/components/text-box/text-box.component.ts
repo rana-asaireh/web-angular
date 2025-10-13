@@ -17,10 +17,11 @@ import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
-import { NUMBER_WITH_NEGATIVE_PATTERN, WILD_REGEX } from '@shared/constants/general';
+import { INTEGER_WITH_OPTIONAL_MINUS_REGEX, WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
-import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
+import { convertPatternStringToRegExp, createSingleRegex } from '@shared/utilities/regular-expression';
+import { SliderRangeService } from '@shared/components/slider-range/slider-range.service';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -45,7 +46,11 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor(private differs: KeyValueDiffers, private dynamicInputPainterService: DynamicInputPainterService) {
+	constructor(
+		private differs: KeyValueDiffers,
+		private dynamicInputPainterService: DynamicInputPainterService,
+		private sliderRangeService: SliderRangeService,
+	) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -136,16 +141,15 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	keypress(event: any): void {
-		if (this.input?.config?.allowNegativeNumber) {
-			const allowedPattern = new RegExp(NUMBER_WITH_NEGATIVE_PATTERN);
-			if (allowedPattern.test(event.key)) {
-				this.inputKeypress.emit(event);
-			} else {
+		if (this.input?.config?.allowCustomPattern) {
+			const newValue = this.sliderRangeService.getInputNewValue({ inputElement: event.target, key: event.key });
+			const getAllowedPattern = createSingleRegex({ pattern: INTEGER_WITH_OPTIONAL_MINUS_REGEX });
+			if (!getAllowedPattern.test(newValue)) {
 				event.preventDefault();
+				return;
 			}
-		} else {
-			this.inputKeypress.emit(event);
 		}
+		this.inputKeypress.emit(event);
 	}
 
 	keyup = () => {

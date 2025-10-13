@@ -18,3 +18,11 @@ export function convertPatternStringToRegExp({ pattern }: { pattern: RegExp | st
 	}
 	return new RegExp(pattern);
 }
+
+export function createSingleRegex({ pattern, flags = 'g' }: { pattern: string; flags?: string }): RegExp {
+	let regexInstance: RegExp | null = null;
+	if (!regexInstance) {
+		regexInstance = new RegExp(pattern, flags);
+	}
+	return regexInstance;
+}
