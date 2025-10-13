@@ -160,7 +160,7 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
-	datepickerPosition?: 'top-left' | 'top-right';
+	datepickerPosition?: 'top-left' | 'top-right' | 'bottom-start';
 	sliderRangeStep?: number;
 	withTextInputsRange?: boolean;
 	debounceTime?: number;
