@@ -86,6 +86,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	is_disabled_from_integration?: boolean;
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;

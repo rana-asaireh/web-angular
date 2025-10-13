@@ -52,6 +52,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showValidations = false;
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
+	@Input() showDisabledFromIntegration = false;
 	@Input() showWithComment = true;
 	@Input() showHint = false;
 	@Input() showWithBar = false;
@@ -234,6 +235,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
+	isDisabledFromIntegration?: DynamicInput;
 	showFilterAs: undefined | DynamicInput;
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
@@ -587,6 +589,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
+	initDisabledFromIntegrationField(): void {
+		this.isDisabledFromIntegration = {
+			key: 'is_disabled_from_integration',
+			label: 'settings.form_builder.is_disabled_from_integration',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: this.inputData?.config?.is_disabled_from_integration,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		};
+	}
 	getAvailableInputTypesAsOptions(): Option[] {
 		return this.availableInputTypes.map((inputType: string, index: number) => {
 			return {
@@ -711,6 +727,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
+			}
+			if (this.showDisabledFromIntegration) {
+				this.initDisabledFromIntegrationField();
 			}
 
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
