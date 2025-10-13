@@ -6,15 +6,9 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { Admin } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { PublicAction } from '@shared/models/public-action-modal';
-import {
-	Schema,
-	RegistrationForm,
-	RegistrationFormStep,
-	RegistrationFormExtendedFields,
-} from '@shared/models/registration-form.model';
+import { Schema, RegistrationForm, RegistrationFormExtendedFields } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -32,7 +26,6 @@ import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.serv
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
-import { INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 import { objectDeepCopy } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-profile-v2',
@@ -179,55 +172,6 @@ export class ProfileV2Component implements OnInit {
 			this.canShowInternalDatabaseSection =
 				!!this.websiteSettings.internal_database &&
 				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
-		});
-	}
-	customFieldDependency({
-		childField,
-		registrationFormStep,
-	}: {
-		childField: DynamicInput;
-		registrationFormStep: RegistrationFormStep;
-	}): void {
-		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
-			const targetFieldIndex = this.profileService.getAffectField(affected_field, registrationFormStep);
-			if (!targetFieldIndex) {
-				return;
-			}
-			const affectedTargetField =
-				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
-					targetFieldIndex[0].fieldIndex
-				];
-			if (!affectedTargetField) {
-				return;
-			}
-			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
-				targetFieldIndex[0].field?.key
-			]?.[0]?.[childField.key]?.toString();
-			let affectingFieldTargetValue = '';
-			if (childField.pre_defined) {
-				// Handle pre-defined fields with two possible sources of value:
-				// 1. Use the value from this.profile if available (submitted in the model).
-				// 2. Otherwise, use the value from the registration form (affectingFieldTargetValueFromCustomField).
-				affectingFieldTargetValue =
-					this.profile?.[childField.key]?.toString() || affectingFieldTargetValueFromCustomField;
-			} else {
-				affectingFieldTargetValue = affectingFieldTargetValueFromCustomField;
-			}
-			if (affectedTargetField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
-				let isHiddenByCompoField = false;
-				if (condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
-					const isValueIncluded = affecting_field_value.includes(affectingFieldTargetValue);
-					if (action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
-						isHiddenByCompoField = !isValueIncluded;
-					} else if (action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
-						isHiddenByCompoField = isValueIncluded;
-					}
-				}
-				affectedTargetField.children[targetFieldIndex[0].subFieldIndex] = {
-					...affectedTargetField.children[targetFieldIndex[0].subFieldIndex],
-					isHiddenByCompoField,
-				};
-			}
 		});
 	}
 
