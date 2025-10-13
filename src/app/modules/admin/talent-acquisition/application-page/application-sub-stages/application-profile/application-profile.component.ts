@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-application-profile',
@@ -19,7 +20,7 @@ export class ApplicationProfileComponent implements OnInit {
 	schemaUtils = this.profileService.getProfileSchemaUtils();
 	extendedFields: RegistrationFormExtendedFields = {};
 	customSections: Schema[] = [];
-	allFieldsArray: any[] = [];
+	allFieldsArray: DynamicInput[] = [];
 
 	constructor(
 		public currentUserService: CurrentUserService,
