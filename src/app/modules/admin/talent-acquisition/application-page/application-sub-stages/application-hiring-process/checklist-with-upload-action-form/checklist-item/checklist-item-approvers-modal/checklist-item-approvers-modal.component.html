@@ -39,13 +39,10 @@
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.PENDING"
 						>
 							<ng-container *ngIf="approver?.approvers?.length">
-								<!-- Header -->
 								<span class="font-weight-bold mb-1 text-warning">
 									{{ getApproverHeader(approver) }}
 								</span>
-
-								<!-- Names -->
-								<span class="text-primary">
+								<span class="font-weight-bold text-primary">
 									{{ getApproverNames(approver) }}
 								</span>
 							</ng-container>
