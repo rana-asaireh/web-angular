@@ -297,7 +297,8 @@ export class DashboardV2Service {
 		const lastHiringManagersUnit = jobPost?.basic_details?.hiring_managers?.slice(-1)?.[0];
 		const { admins } = lastHiringManagersUnit || {};
 		return (
-			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('other.comma_v4')) || ''
+			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('others.comma_v4')) ||
+			''
 		);
 	}
 
