@@ -97,9 +97,9 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	private getHiringManagerNames(): string[] {
 		const fullNamePipe = new FullNamePipe();
 		const names: string[] = [];
-		for (const hm of this.hiringManagers ?? []) {
-			if (hm?.admins?.length) {
-				for (const admin of hm.admins) {
+		for (const hiringManager of this.hiringManagers ?? []) {
+			if (hiringManager?.admins?.length) {
+				for (const admin of hiringManager.admins) {
 					names.push(fullNamePipe.transform(admin as any));
 				}
 			}
@@ -109,11 +109,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 
 	private getRecruiterNames(): string[] {
 		const fullNamePipe = new FullNamePipe();
-		return (this.recruiters ?? []).map(r => fullNamePipe.transform(r as any));
+		return (this.recruiters ?? []).map(recruiter => fullNamePipe.transform(recruiter as any));
 	}
 
 	private getOfficerNames(approver: any): string[] {
 		const fullNamePipe = new FullNamePipe();
-		return (approver.officer_approvers ?? []).map((o: any) => fullNamePipe.transform(o));
+		return (approver.officer_approvers ?? []).map((officer: any) => fullNamePipe.transform(officer));
 	}
 }
