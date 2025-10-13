@@ -72,6 +72,6 @@ export class CloseJobPostModalComponent {
 	}
 
 	closeModal() {
-		this.modal.close({ isDismissed: true });
+		this.modal.dismiss();
 	}
 }
