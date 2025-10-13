@@ -691,6 +691,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
+		if (this.showDisabledFromIntegration) {
+			this.initDisabledFromIntegrationField();
+		}
 
 		if (this.showHint) {
 			this.generateHintInputs();
@@ -727,9 +730,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
-			}
-			if (this.showDisabledFromIntegration) {
-				this.initDisabledFromIntegrationField();
 			}
 
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
