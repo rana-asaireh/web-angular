@@ -36,6 +36,7 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private fullName: FullNamePipe,
 	) {}
 
 	ngOnInit(): void {
@@ -78,15 +79,18 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 
 		switch (role) {
 			case SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER:
-			case 'Hiring Manager':
-				return this.getHiringManagerNames().join(this.separator);
+				const hiringManagerNames = this.getHiringManagerNames();
+				if (!hiringManagerNames.length) {
+					return `(${this.translateService.instant(
+						'talent_acquisition.no_hiring_manager_assigned_for_this_job',
+					)})`;
+				}
+				return hiringManagerNames.join(this.separator);
 
 			case SURVEY_USER_ROLES_OPTIONS.RECRUITER:
-			case 'Recruiter':
 				return this.getRecruiterNames().join(this.separator);
 
 			case SURVEY_USER_ROLES_OPTIONS.OFFICER:
-			case 'Officer':
 				return this.getOfficerNames(approver).join(this.separator);
 
 			default:
@@ -95,12 +99,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	}
 
 	private getHiringManagerNames(): string[] {
-		const fullNamePipe = new FullNamePipe();
 		const names: string[] = [];
 		for (const hiringManager of this.hiringManagers ?? []) {
 			if (hiringManager?.admins?.length) {
 				for (const admin of hiringManager.admins) {
-					names.push(fullNamePipe.transform(admin as any));
+					names.push(this.fullName.transform(admin as any));
 				}
 			}
 		}
@@ -108,12 +111,10 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	}
 
 	private getRecruiterNames(): string[] {
-		const fullNamePipe = new FullNamePipe();
-		return (this.recruiters ?? []).map(recruiter => fullNamePipe.transform(recruiter as any));
+		return (this.recruiters ?? []).map(recruiter => this.fullName.transform(recruiter as any));
 	}
 
 	private getOfficerNames(approver: any): string[] {
-		const fullNamePipe = new FullNamePipe();
-		return (approver.officer_approvers ?? []).map((officer: any) => fullNamePipe.transform(officer));
+		return (approver.officer_approvers ?? []).map((officer: any) => this.fullName.transform(officer));
 	}
 }
