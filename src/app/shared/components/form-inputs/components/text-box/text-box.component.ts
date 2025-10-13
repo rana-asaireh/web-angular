@@ -17,7 +17,7 @@ import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
-import { WILD_REGEX } from '@shared/constants/general';
+import { NUMBER_WITH_NEGATIVE_PATTERN, WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
@@ -111,6 +111,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	 * keys 17, 65, 67, 86, 88, 90 are control, copy, cut, paste, undo, selectall
 	 */
 	keyDown = (event: KeyboardEvent) => {
+		console.log(this.input.config);
 		if (this.input?.type === 'number') {
 			const key: number = event.keyCode || event.which;
 			// Skip validation on tab key to handle moving focus between inputs.
@@ -136,7 +137,16 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	keypress(event: any): void {
-		this.inputKeypress.emit(event);
+		if (this.input?.config?.allowNegativeNumber) {
+			const allowedPattern = new RegExp(NUMBER_WITH_NEGATIVE_PATTERN);
+			if (allowedPattern.test(event.key)) {
+				this.inputKeypress.emit(event);
+			} else {
+				event.preventDefault();
+			}
+		} else {
+			this.inputKeypress.emit(event);
+		}
 	}
 
 	keyup = () => {

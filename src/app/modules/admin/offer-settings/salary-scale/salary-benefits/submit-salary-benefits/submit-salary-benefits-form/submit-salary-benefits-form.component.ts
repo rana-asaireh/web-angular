@@ -65,9 +65,12 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		key: 'amount',
 		label: 'settings.offer_settings.amount',
 		placeholder: 'others.enter_v2',
-		type: 'number',
+		type: 'text',
 		validation: {
 			required: true,
+		},
+		config: {
+			allowNegativeNumber: true,
 		},
 	});
 	formula: InputBase<string> = new TextArea({
