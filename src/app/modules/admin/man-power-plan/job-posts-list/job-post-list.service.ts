@@ -406,7 +406,13 @@ export class JobPostListService {
 		);
 	}
 
-	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+	getAllPendingJobs(body: {
+		ids: string[];
+		lang?: string;
+		reason?: string;
+		fetch_only: boolean;
+		org_structure?: string;
+	}): Observable<any> {
 		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
 			map((data: any) => {
 				return data;
