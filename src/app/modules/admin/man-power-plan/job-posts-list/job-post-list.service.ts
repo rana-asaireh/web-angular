@@ -669,9 +669,8 @@ export class JobPostListService {
 	}
 
 	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
-		const defaultActions = this.getActionsBasedOnRole().filter(
-			({ key }) => key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB || key === JOB_POST_ITEM_ACTIONS.DELETE_JOB,
-		);
+		const jobActionKeys = [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB];
+		const defaultActions = this.getActionsBasedOnRole().filter(({ key }) => jobActionKeys.includes(key));
 		const canCancelApproval = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
 		);
