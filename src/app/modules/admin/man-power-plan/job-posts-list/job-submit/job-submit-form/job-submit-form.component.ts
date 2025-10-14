@@ -2850,8 +2850,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 		const currentRecruiters: string[] =
-			this.form.get('recruiters')?.value ||
-			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : []);
+			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : this.formInitialValue?.recruiters) ||
+			[];
 		const recruiters = currentRecruiters.filter(id => filteredOptions.some(({ key }) => key === id));
 		this.ref.detectChanges();
 		this.form.patchValue({
