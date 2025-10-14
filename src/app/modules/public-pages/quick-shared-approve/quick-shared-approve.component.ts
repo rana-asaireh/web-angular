@@ -348,18 +348,23 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					isApproveReasonRequired: this.isApproveReasonRequired,
 					stageName: this.currentStageName,
 				})
-				.subscribe(modal => {
-					modal.result.then(
-						result => {
-							this.isActionButtonDisabled = true;
-							if (result) {
-								this.acceptOffer(offerActionData.offerId, result);
-							}
-						},
-						() => {
-							this.isActionButtonDisabled = false;
-						},
-					);
+				.subscribe({
+					next: modal => {
+						modal.result.then(
+							result => {
+								this.isActionButtonDisabled = true;
+								if (result) {
+									this.acceptOffer(offerActionData.offerId, result);
+								}
+							},
+							() => {
+								this.isActionButtonDisabled = false;
+							},
+						);
+					},
+					error: () => {
+						this.isActionButtonDisabled = false;
+					},
 				});
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
@@ -590,18 +595,23 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				selectedJoiningDates: selected_joining_dates,
 				allowedJoiningDays: allowed_joining_days,
 			})
-			.subscribe(modal => {
-				modal.result.then(
-					result => {
-						this.isActionButtonDisabled = true;
-						if (result) {
-							this.acceptOfferForJobSeeker(result);
-						}
-					},
-					() => {
-						this.isActionButtonDisabled = false;
-					},
-				);
+			.subscribe({
+				next: modal => {
+					modal.result.then(
+						result => {
+							this.isActionButtonDisabled = true;
+							if (result) {
+								this.acceptOfferForJobSeeker(result);
+							}
+						},
+						() => {
+							this.isActionButtonDisabled = false;
+						},
+					);
+				},
+				error: () => {
+					this.isActionButtonDisabled = false;
+				},
 			});
 	}
 	openActionModal(actionType: string, action: boolean): void {
