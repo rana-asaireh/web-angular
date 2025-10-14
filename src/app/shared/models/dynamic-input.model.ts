@@ -173,7 +173,6 @@ export interface DynamicInputConfigs {
 	with_order?: boolean;
 	customValidator?: (file: File) => Observable<boolean>;
 	clearable?: boolean;
-	allowNegativeNumber?: boolean;
 }
 
 export interface Validations {

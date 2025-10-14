@@ -18,7 +18,7 @@ import { convertNameToVariable } from '@shared/utilities/string';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
-import { SALARY_TO_BE_OFFERED } from '@shared/constants/general';
+import { INTEGER_WITH_OPTIONAL_MINUS_REGEX, SALARY_TO_BE_OFFERED } from '@shared/constants/general';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
@@ -70,6 +70,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
+			pattern: INTEGER_WITH_OPTIONAL_MINUS_REGEX,
 			allowCustomPattern: true,
 		},
 	});

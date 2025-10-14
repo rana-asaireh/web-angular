@@ -17,7 +17,7 @@ import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
-import { INTEGER_WITH_OPTIONAL_MINUS_REGEX, WILD_REGEX } from '@shared/constants/general';
+import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 import { convertPatternStringToRegExp, createSingleRegex } from '@shared/utilities/regular-expression';
@@ -143,7 +143,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	keypress(event: any): void {
 		if (this.input?.config?.allowCustomPattern) {
 			const newValue = this.sliderRangeService.getInputNewValue({ inputElement: event.target, key: event.key });
-			const getAllowedPattern = createSingleRegex({ pattern: INTEGER_WITH_OPTIONAL_MINUS_REGEX });
+			const dynamicPattern = this.input.config.pattern;
+			const getAllowedPattern = createSingleRegex({ pattern: dynamicPattern });
 			if (!getAllowedPattern.test(newValue)) {
 				event.preventDefault();
 				return;
