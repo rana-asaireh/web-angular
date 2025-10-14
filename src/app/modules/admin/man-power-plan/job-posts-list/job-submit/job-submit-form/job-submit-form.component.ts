@@ -2809,7 +2809,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	prepareRecruitersInput(options: Option[], fromTemplate: boolean): void {
 		const currentOption: Option[] = [];
 		let filteredOptions = options;
-		if (this.selectedOrgStructure && Array.isArray(options)) {
+		if (this.selectedOrgStructure) {
 			const allowedRecruiterIds = this.recruitersList?.docs?.map(({ _id }) => _id) ?? [];
 			filteredOptions = options.filter(({ key }) => allowedRecruiterIds.includes(key));
 		}
