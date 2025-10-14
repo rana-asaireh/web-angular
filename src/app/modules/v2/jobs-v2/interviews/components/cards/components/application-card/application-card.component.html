@@ -142,21 +142,10 @@
 								'talent_acquisition.special_matching_percentage_v1' | translate
 							}}</span>
 						</div>
-						<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
-							<hyr-circle-progress-bar
-								*ngIf="
-									applicantData?.jobseeker?.score ||
-									applicantData?.matching_score ||
-									applicantData?.jobseeker?.score === 0 ||
-									applicantData?.matching_score === 0
-								"
-								[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
-								size="md"
-							></hyr-circle-progress-bar>
-							<span class="text-headings font-weight-bold fs-12 w-50">{{
-								'talent_acquisition.matching_score' | translate
-							}}</span>
-						</div>
+						<hyr-matching-score
+							*ngIf="websiteSettings?.matching_score_enabled"
+							[score]="applicantData?.matching_score"
+						></hyr-matching-score>
 					</div>
 				</div>
 			</div>
