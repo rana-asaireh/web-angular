@@ -588,6 +588,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						...this.recruiters,
 						options: recruiters,
 					};
+					this.formGroup.get('recruiters')?.patchValue([], { emitEvent: false });
+					this.recruiters = {
+						...this.recruiters,
+						config: {
+							...this.recruiters.config,
+							currentOption: [],
+						},
+					};
+
 					subscriber.next();
 				});
 				const levelsFormControlsGroup = this.fb.group(formGroup);

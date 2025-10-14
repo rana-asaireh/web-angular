@@ -2808,6 +2808,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	 */
 	prepareRecruitersInput(options: Option[], fromTemplate: boolean): void {
 		const currentOption: Option[] = [];
+		let filteredOptions = options;
+		if (this.selectedOrgStructure && Array.isArray(options)) {
+			const allowedRecruiterIds = this.recruitersList?.docs?.map(({ _id }) => _id) ?? [];
+			filteredOptions = options.filter(({ key }) => allowedRecruiterIds.includes(key));
+		}
 		if (fromTemplate) {
 			this.jobRecruiters.forEach((admin: Admin) => {
 				currentOption.push({
@@ -2838,15 +2843,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				inputClasses: 'mb-3',
 				labelSize: 'fs-15',
 				isSearchable: true,
-				currentOption,
+				currentOption: [],
 			},
 			validation: { required: this.isRecruiterDropdownRequired },
-			options,
+			options: filteredOptions,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
-		const recruiters =
-			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : this.formInitialValue?.recruiters) ||
-			[];
+		const currentRecruiters: string[] =
+			this.form.get('recruiters')?.value ||
+			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : []);
+		const recruiters = currentRecruiters.filter(id => filteredOptions.some(({ key }) => key === id));
 		this.ref.detectChanges();
 		this.form.patchValue({
 			recruiters,
