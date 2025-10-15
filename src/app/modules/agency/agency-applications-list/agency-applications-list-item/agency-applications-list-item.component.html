@@ -3,18 +3,27 @@
 	[ngClass]="{ 'cursor-pointer': isSharedApplication && isInOnboardingStage }"
 	(click)="moveToApplication()"
 >
-	<div class="col-12 col-md-9 col-xl-10">
+	<div class="col-12 col-md-9 col-xxl-10">
 		<hyr-agency-applicant-info
 			*ngIf="applicant"
 			[applicant]="jobSeekerInfo"
 			[currentStageName]="currentStageName"
 		></hyr-agency-applicant-info>
 	</div>
-	<div
-		*ngIf="applicant.jobseeker.years_of_experience"
-		class="bg-primary-100 p-4 d-flex flex-column col-12 col-sm-8 col-md-3 col-xl-2 justify-content-center align-items-center rounded"
-	>
-		<span class="text-black font-weight-bold fs-20">{{ applicant.jobseeker.years_of_experience }}</span>
-		<span class="fs-13 text-heading mt-2">{{ 'agency.years_of_experience' | translate }}</span>
+	<div class="d-flex flex-column gap-1 col-12 col-sm-8 col-md-3 col-xxl-2">
+		<hyr-button
+			class="d-flex justify-content-end pt-3 pb-0"
+			*ngIf="isCompletedSharedApplicant"
+			[block]="true"
+			label="talent_acquisition.onboarding_forms"
+			(clicked)="onboardingFormClicked.emit(); $event.stopPropagation()"
+		></hyr-button>
+		<div
+			*ngIf="applicant.jobseeker.years_of_experience"
+			class="d-flex flex-column justify-content-center align-items-center rounded h-100 w-100 bg-primary-100 p-4"
+		>
+			<span class="text-black font-weight-bold fs-20">{{ applicant.jobseeker.years_of_experience }}</span>
+			<span class="fs-13 text-heading mt-2">{{ 'agency.years_of_experience' | translate }}</span>
+		</div>
 	</div>
 </div>

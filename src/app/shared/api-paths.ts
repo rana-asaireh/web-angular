@@ -603,6 +603,7 @@ export const apiPaths = {
 			offerInvitationsHistory: `${environment.apiPath}/job-offer/{id}/onsite-signature-history`,
 			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
+			getAllChecklistItemsCompleted: `${environment.apiPath}/job-applications/{application_id}/checklist`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,

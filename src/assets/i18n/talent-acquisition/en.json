@@ -797,6 +797,8 @@
         "benefits_and_deductions":"Benefits and Deductions",
         "registration_date": "Registration date",
         "onboarding_form":"OnBoarding Form",
+        "onboarding_forms":"OnBoarding Forms",
+        "onboarding_form_history":"OnBoarding Forms History",
         "following_interviewers_are_unavailable": "The following interviewers are unavailable",
         "assessment_history": "Assessment History",
         "update_approvers": "Update Approvers",
