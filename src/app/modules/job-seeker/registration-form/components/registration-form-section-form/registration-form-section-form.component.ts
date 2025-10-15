@@ -51,6 +51,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	FORM_STATUS = FORM_STATUS;
 	initialFormSections: RegistrationFormSection[] = [];
+	fromIntegration: Set<string> = new Set();
+
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -61,8 +63,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initFromIntegration();
 		this.setInitialFormSections();
 		this.renderStepSectionsForm();
+	}
+
+	private initFromIntegration(): void {
+		if ('from_integration' in this.profileData) {
+			const data = this.profileData as Profile;
+			this.fromIntegration = new Set(data.from_integration);
+		}
 	}
 
 	setInitialFormSections(): void {
@@ -178,6 +188,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 			if (field.children?.length) {
 				field.children.forEach((compositeField: DynamicInput) => {
+					if (compositeField?.config?.is_disabled_from_integration) {
+						compositeField.config.isDisabled = this.isFieldDisabledFromIntegration({
+							field: compositeField,
+						});
+					}
 					compositeField.value = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
@@ -187,6 +202,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						compositeField,
 					);
 				});
+				// will handle field dont have children
+			} else if (field?.config?.is_disabled_from_integration) {
+				field.config.isDisabled = this.isFieldDisabledFromIntegration({ field });
 			}
 
 			sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup, field.key)];
@@ -1192,5 +1210,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} else {
 			popover.open({ name });
 		}
+	}
+
+	isFieldDisabledFromIntegration({ field }: { field: DynamicInput }): boolean {
+		return this.fromIntegration.has(field.key) || false;
 	}
 }

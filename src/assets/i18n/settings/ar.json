@@ -32,7 +32,9 @@
             "add_candidate_formula" : "إضافة صيغة مطابقة المرشح",
             "job_post_dropdown": "القائمة المنسدلة للوظيفة",
             "salary_scale_level": "مستويات سلم الرواتب",
-            "comparison_order": "الفارق المسموح للدرجة"
+            "comparison_order": "الفارق المسموح للدرجة",
+            "job_level_mismatch_comparison_order": "الفارق المسموح للدرجة (إذا لم يطابق مستوى الوظيفة)",
+            "is_job_level_related": "هل المستوى الوظيفي ذو علاقة"
         },
         "sorting_criteria": {
             "sector": "قطاع",
@@ -378,6 +380,7 @@
             "company_classifications": "اصناف الشركة",
             "expected_monthly_salary_percentage_ranges": "نطاق نسبة الراتب الشهري المتوقع",
             "add_new_submit": "أنشئ الآن",
+            "job_levels": "المستويات الوظيفية",
             "company_colors": {
                 "heading_background": "لون خلفية العنوان",
                 "content_background_color": "لون خلفية المحتوى",
@@ -916,6 +919,7 @@
             "candidate_convert_to_internal_data_hub": "نقل الى مركز البيانات الداخلي",
             "visaManagement_suitable_visa": "التأشيرة المناسبة من إدارة التأشيرات",
             "jobPost_suggested_candidates": "المرشحون المقترحون لإعلان الوظيفة",
+            "jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
             "jobPost_analytics": "تحليلات إعلان الوظيفة",
             "jobApplication_upload_cv": "رفع السيرة الذاتية في طلب التوظيف",
             "jobPost_change_recruiters": "تغيير الموظفين في إعلان الوظيفة",
@@ -1712,7 +1716,8 @@
             "select_joining_date": "حدد تاريخ الانضمام",
             "use_as_variable": "استخدم كمتغير",
             "reference": "المرجع",
-            "cc_email": "نسخة إلى"
+            "cc_email": "نسخة إلى",
+            "Officer": "ضابط التهيئة"
         },
         "job_questions": {
             "name_v1": "الاسم",
@@ -1754,6 +1759,7 @@
             "today": "اليوم",
             "confirmation_body_for_sensitive_data": "هل أنت متأكد أنك تريد تحويل هذه البيانات إلى بيانات حساسة؟",
             "sensitive_data": "بيانات حساسة",
+            "is_disabled_from_integration": "تعطيل عند وجود قيمة من التكامل",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "label": "ملصق",

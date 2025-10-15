@@ -62,6 +62,7 @@ export const apiPaths = {
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
+			check: `${environment.apiPath}/auth/saml-check`,
 		},
 	},
 	admin: {
@@ -602,6 +603,7 @@ export const apiPaths = {
 			offerInvitationsHistory: `${environment.apiPath}/job-offer/{id}/onsite-signature-history`,
 			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
+			getAllChecklistItemsCompleted: `${environment.apiPath}/job-applications/{application_id}/checklist`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,
@@ -898,6 +900,7 @@ export const apiPaths = {
 		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
 		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
+		bulkInviteEligibleCandidates: `${environment.apiPath}/candidate-search/bulk-invite-eligible-candidates`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
@@ -1060,6 +1063,7 @@ export const apiPaths = {
 			getInviewsTypes: `${environment.apiPath}/target-profile/types`,
 			getDescriptionFromInviewsType: `${environment.apiPath}/integrations/inviews/{type}/post-description`,
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
+			getInterviews: `${environment.apiPath}/integrations/inviews/interviews`,
 		},
 	},
 	notifications: {

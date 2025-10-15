@@ -54,6 +54,19 @@
 </div>
 <div class="d-flex flex-wrap flex-lg-nowrap gap-1" *ngIf="buttonsToShow === 'topBarButtons'">
 	<hyr-button
+		*ngIf="
+			canShowEligibleCandidates &&
+			websiteSettings.hiring_program_enabled &&
+			jobDetails?.extra_details?.hiring_program?._id
+		"
+		type="btn-outline-primary"
+		label="talent_acquisition.eligible_candidates"
+		[ngbTooltip]="'talent_acquisition.eligible_candidates' | translate"
+		[block]="true"
+		[routerLink]="['/admin/talent-acquisition/eligible-candidates/' + jobId]"
+		[disabled]="isPopulatingCv"
+	></hyr-button>
+	<hyr-button
 		*ngIf="canViewSuggestedCandidates()"
 		type="btn-dark-green"
 		img="assets/svg/suggested-candidate.svg"

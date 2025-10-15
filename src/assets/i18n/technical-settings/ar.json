@@ -104,6 +104,7 @@
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
+        "rejected_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "fake_emails_restriction": "تقييد نطاقات البريد الإلكتروني الوهمية",
@@ -184,7 +185,10 @@
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
             "app_id_url": "رابط التطبيق",
             "private_key": "المقتاح الخاص",
-            "allowed_user_types": "الأنواع المسموح بها للمستخدمين"
+            "allowed_user_types": "الأنواع المسموح بها للمستخدمين",
+            "allowed_login_user_types": "اﻷنواع المسموح بها لتسجيل الدخول",
+            "allowed_signup_user_types": "اﻷنواع المسموح بها لتسجيل حساب",
+            "access_request_required": "طلب الوصول إجباري"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",

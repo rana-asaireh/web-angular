@@ -1,6 +1,7 @@
 {
     "man_power_plan": {
         "multi_approval": "Multi Approval",
+        "inviews_interview": "AI Technical Interview",
         "send_to_unsuccessful":"Send to Unsuccessful",
         "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
         "approve_action": "approve",
@@ -424,6 +425,7 @@
         "reject_vacancy_confirmation": "Are you sure you want to reject this vacancy?",
         "vacancy_approved_successfully": "Vacancy approved successfully!",
         "vacancy_rejected_successfully": "Vacancy rejected successfully!",
-        "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted"
+        "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted",
+        "job_level": "Job Level"
     }
 }

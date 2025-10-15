@@ -165,6 +165,7 @@ export const MEETING_LINK_TYPES = {
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
 	JOB_INVITE_CANDIDATES: 'inviteCandidatesToJob',
+	INVITE_ELIGIBLE_CANDIDATES: 'inviteEligibleCandidates',
 };
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
@@ -224,4 +225,8 @@ export const CHECKLIST_INCHARGE_STATUS = {
 	WAITING: 'WAITING', // Not his role yet
 	PENDING: 'PENDING', // is the current role
 	COMPLETED: 'COMPLETED', // Has filled his role
+};
+export const SHARED_APPLICANTS_STATUS = {
+	PENDING: 'pending',
+	COMPLETED: 'completed',
 };

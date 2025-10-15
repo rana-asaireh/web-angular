@@ -13,6 +13,7 @@ import { CandidateCardComponent } from '@v2/search/components/candidate-card/can
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { InternalDataHubModule } from '../internal-data-hub/internal-data-hub.module';
+import { EligibleCandidatesComponent } from './components/eligible-candidates/eligible-candidates.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +22,7 @@ import { InternalDataHubModule } from '../internal-data-hub/internal-data-hub.mo
 		SearchTagsV2Component,
 		SearchTagsContainerComponent,
 		CandidateCardComponent,
+		EligibleCandidatesComponent,
 	],
 	imports: [
 		CommonModule,

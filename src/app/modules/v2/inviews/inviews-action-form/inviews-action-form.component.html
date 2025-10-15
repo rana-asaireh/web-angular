@@ -7,9 +7,9 @@
 		></hyr-inviews-subscription-header> </ng-template
 	><ng-template #itemTemplate>
 		<ng-container *ngIf="!isInviewsLoading && inviewsJobDetails">
-			<div class="mt-2" *ngIf="inviewsJobDetails?.name">
+			<div class="mt-2" *ngIf="inviewsJobDetails?.title">
 				<span class="fs-16">
-					<strong>{{ 'inviews.job_name' | translate }} :</strong> {{ inviewsJobDetails?.name }}
+					<strong>{{ 'inviews.job_name' | translate }} :</strong> {{ inviewsJobDetails?.title }}
 				</span>
 			</div>
 			<div class="d-flex flex-column gap-1 py-4">
@@ -80,7 +80,10 @@
 				<div class="border-black d-flex justify-content-between flex-wrap pb-3">
 					<span class="fs-16 font-weight-bold">{{ 'inviews.inviews_result' | translate }}</span>
 					<hyr-button
-						*ngIf="inviewsInterviewResult?.report_link"
+						*ngIf="
+							this.inviewsJobDetails.type !== AI_TECHNICAL_INTERVIEW &&
+							inviewsInterviewResult?.report_link
+						"
 						label="inviews.download_report"
 						(clicked)="downloadInviewsReport()"
 						size="btn-lg"

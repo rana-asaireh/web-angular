@@ -31,7 +31,9 @@
         "add_candidate_formula" : "Add Candidate Matching Formula",
         "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
-        "comparison_order": "Allowed Grade Difference"
+        "comparison_order": "Allowed Grade Difference",
+        "job_level_mismatch_comparison_order": "Allowed Grade Difference (job level mismatch)",
+        "is_job_level_related": "Is Job Level Related"
         },
     "sorting_criteria": {
         "skills": "Skills",
@@ -377,6 +379,7 @@
         "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
         "add_new_submit":"Create Now",
+        "job_levels": "Job Levels",
         "company_colors": {
             "heading_background": "Heading Background",
             "content_background_color": "Content Background Color",
@@ -893,6 +896,7 @@
         "candidate_convert_to_internal_data_hub": "Move to Internal Data Hub",
         "visaManagement_suitable_visa": "Visa Management - Suitable Visa",
         "jobPost_suggested_candidates": "Job Post - Suggested Candidates",
+        "jobPost_eligible_candidates": "Job Post - Eligible Candidates",
         "jobPost_analytics": "Job Post - Analytics",
         "jobApplication_upload_cv": "Job Application - Upload CV",
         "jobPost_change_recruiters": "Job Post - Change Recruiters",
@@ -1714,7 +1718,8 @@
          "view_calender":"View Calendar",
          "joining_date":"Joining Date",
          "use_as_variable": "Use as Variable",
-         "reference": "Reference"
+         "reference": "Reference",
+         "Officer" : "Officer"
     },
     "job_questions": {
         "name_v1": "Name",
@@ -1755,6 +1760,7 @@
         "prefix" : "Prefix",
         "max_number_of_characters_v2" : "Max Number of Characters",
         "use_as_filter": "Use as a filter",
+        "is_disabled_from_integration": "Disable When Filled by Integration",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
         "label_ar": "Label in Arabic",
