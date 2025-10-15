@@ -474,6 +474,7 @@
         "waiting_to_offer_stage_name_to_be_shared": "Waiting {{stageName}} to be shared",
         "waiting_to_be_shared": "Waiting to be shared",
         "waiting_approver_action": "Waiting approver action",
+        "no_hiring_manager_assigned_for_this_job": "No hiring managers assigned to the job",
         "has_shared_offer": "has shared an offer",
         "has_shared_routing_doc": "has shared a routing doc",
         "the_offer": "the offer",

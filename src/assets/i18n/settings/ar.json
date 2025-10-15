@@ -1716,7 +1716,8 @@
             "select_joining_date": "حدد تاريخ الانضمام",
             "use_as_variable": "استخدم كمتغير",
             "reference": "المرجع",
-            "cc_email": "نسخة إلى"
+            "cc_email": "نسخة إلى",
+            "Officer": "ضابط التهيئة"
         },
         "job_questions": {
             "name_v1": "الاسم",

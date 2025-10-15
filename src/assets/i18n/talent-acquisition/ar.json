@@ -485,6 +485,7 @@
         "waiting_to_be_shared": "انتظار ليتم مشاركته",
         "waiting_to_offer_stage_name_to_be_shared": "انتظار {{stageName}} ليتم مشاركته",
         "waiting_approver_action": "في انتظار إجراء المعتمد",
+        "no_hiring_manager_assigned_for_this_job": "لم يتم تعيين مديري توظيف لهذه الوظيفة",
         "has_shared_offer": "شارك عرض",
         "has_shared_routing_doc": "شارك مستند توجيه",
         "the_offer": "عرض الوظيفة",
