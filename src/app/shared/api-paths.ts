@@ -62,6 +62,7 @@ export const apiPaths = {
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
+			check: `${environment.apiPath}/auth/saml-check`,
 		},
 	},
 	admin: {

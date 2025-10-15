@@ -268,7 +268,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			centered: true,
 		});
-
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;

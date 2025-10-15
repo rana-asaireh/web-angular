@@ -1718,7 +1718,8 @@
          "view_calender":"View Calendar",
          "joining_date":"Joining Date",
          "use_as_variable": "Use as Variable",
-         "reference": "Reference"
+         "reference": "Reference",
+         "Officer" : "Officer"
     },
     "job_questions": {
         "name_v1": "Name",
@@ -1759,6 +1760,7 @@
         "prefix" : "Prefix",
         "max_number_of_characters_v2" : "Max Number of Characters",
         "use_as_filter": "Use as a filter",
+        "is_disabled_from_integration": "Disable When Filled by Integration",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
         "label_ar": "Label in Arabic",
