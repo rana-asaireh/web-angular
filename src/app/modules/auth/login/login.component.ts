@@ -30,6 +30,7 @@ import { LOGIN_USER_TYPES } from '@shared/constants/users';
 import { Subscription } from 'rxjs';
 
 import { RecaptchaService } from '../recaptcha.service';
+import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -502,8 +503,15 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.authService.loginToSSO();
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SAML_SSO) {
 			this.loginWithSaml();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.NAFATH) {
+			this.loginWithNafath();
 		}
 	}
+
+	loginWithNafath(): void {
+		this.modalService.open(NafathLoginModalComponent);
+	}
+
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUserService.setUserData(data, rememberMe);
 		this.currentUserService.pushLoginEventToDataLayer();

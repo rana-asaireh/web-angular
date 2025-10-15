@@ -24,7 +24,7 @@
 					<hyr-button
 						*ngIf="action.isVisible"
 						type="btn-secondary"
-						[label]="action.labelAll"
+						[label]="action.labelAll || ''"
 						(clicked)="performAction(action)"
 					>
 					</hyr-button>

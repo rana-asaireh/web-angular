@@ -161,6 +161,7 @@ export const LOGIN_PROVIDERS = {
 	SSO: 'sso',
 	UAE_PASS: 'uaepass',
 	SAML_SSO: 'saml sso',
+	NAFATH: 'nafath',
 };
 
 export const EXPORTABLE_FIELD_TYPE = {

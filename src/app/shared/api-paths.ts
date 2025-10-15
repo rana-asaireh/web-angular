@@ -1065,6 +1065,10 @@ export const apiPaths = {
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
 			getInterviews: `${environment.apiPath}/integrations/inviews/interviews`,
 		},
+		nafath: {
+			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
+			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
+		},
 	},
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,
