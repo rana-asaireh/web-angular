@@ -244,7 +244,6 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
 			icon: 'ri-briefcase-4-fill',
 		},
-		this.cancelApprovalAction,
 	];
 
 	budgetVacancyApprovalActions = [
