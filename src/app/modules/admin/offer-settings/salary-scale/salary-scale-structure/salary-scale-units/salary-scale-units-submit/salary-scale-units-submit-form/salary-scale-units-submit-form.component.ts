@@ -43,6 +43,8 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		options: [],
 		config: {
 			multiple: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 	};
 	parentInput: DynamicInput | undefined;
