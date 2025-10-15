@@ -15,6 +15,7 @@
 					[item]="item"
 					[itemValue]="itemValue"
 					[lastAction]="lastAction"
+					(referenceFormSaved)="referenceFormSaved()"
 				></hyr-reference-check-form>
 			</div>
 			<div class="w-100 my-1" *ngIf="isCompositeType">

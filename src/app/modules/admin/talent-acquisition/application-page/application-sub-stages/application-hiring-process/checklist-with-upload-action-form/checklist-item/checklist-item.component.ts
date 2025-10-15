@@ -1489,4 +1489,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		};
 		this.checklistItemService.openEditInchargeModal(modalConfig);
 	}
+
+	referenceFormSaved(): void {
+		this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
+			classname: 'bg-success text-light',
+		});
+		this.checklistItemUpdated.emit();
+	}
 }

@@ -899,6 +899,7 @@
         "error_closing_job_post": "خطأ في إغلاق الوظيفة",
           "reference_name": "اسم المرجع",
         "contact_date": "تاريخ التواصل",
-        "employer": "جهة العمل"
+        "employer": "جهة العمل",
+        "save_reference": "حفظ الملاحظات"
     }
 }
