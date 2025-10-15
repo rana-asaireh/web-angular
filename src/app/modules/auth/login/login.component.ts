@@ -156,9 +156,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.initializeSSO(providers.sso);
 			}
 
-			if (routePath === 'saml') {
-				this.initSamlLogin();
-			}
 			if (routePath === 'uae-pass' && providers[LOGIN_PROVIDERS.UAE_PASS]) {
 				this.initUaePass();
 			}
@@ -178,6 +175,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 						({ name }) => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(name),
 					);
 				}
+			}
+
+			if (routePath === 'saml') {
+				this.initSamlLogin();
 			}
 		});
 	}
@@ -292,14 +293,21 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
 			if (queryParams.saml_response_id) {
 				this.isLoading = true;
-				this.authService.samlLogin({ saml_response_id: queryParams.saml_response_id }).subscribe(
-					() => {
-						this.authService.onLoginPassed(this.returnUrl);
-					},
-					() => {
-						this.isLoading = false;
-					},
-				);
+				const samlProvider = this.loginProviders.find(provider => provider.name === LOGIN_PROVIDERS.SAML_SSO);
+				if (samlProvider) {
+					this.authService
+						.samlLogin({ samlResponseId: queryParams.saml_response_id, samlProvider })
+						.subscribe(
+							loginData => {
+								if (loginData) {
+									this.authService.onLoginPassed(this.returnUrl);
+								}
+							},
+							() => {
+								this.isLoading = false;
+							},
+						);
+				}
 			}
 		});
 	}
