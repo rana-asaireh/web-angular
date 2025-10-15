@@ -84,6 +84,19 @@
 				[disabled]="true"
 				class="col-lg-6 px-2"
 			></hyr-dynamic-input-painter>
+			<div
+				class="col-6 d-flex justify-content-end align-items-end"
+				*ngIf="
+					!isSecondLevelFeildsDisabled({index}) && editableMode && enabledChecklistItem && (currentInchargeIndex == 2 || currentInchargeIndex == -1)
+				"
+			>
+				<hyr-button
+					label="talent_acquisition.save_reference"
+					[loading]="isItemSaving === index"
+					[disabled]="isItemSaving !== -1"
+					(clicked)="saveReference({ referrerForm: $any(referrerForm), index })"
+				></hyr-button>
+			</div>
 		</ng-container>
 		<hr class="col-12" *ngIf="!last" />
 	</ng-container>
