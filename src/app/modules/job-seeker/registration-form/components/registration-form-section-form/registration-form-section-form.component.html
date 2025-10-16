@@ -13,7 +13,7 @@
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
 				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex) ||
-				field.config?.is_hidden
+				field.config?.is_hidden_for_dependency
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>

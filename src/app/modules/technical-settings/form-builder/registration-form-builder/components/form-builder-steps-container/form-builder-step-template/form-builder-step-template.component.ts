@@ -198,7 +198,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 				return inputType;
 			},
 		);
-		const isHiddenInput = field.config?.is_hidden ?? false;
+		const isHiddenInput = field.config?.is_hidden_for_dependency ?? false;
 		inputConfigModalReference.componentInstance.showPrefix = true;
 		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 
