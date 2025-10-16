@@ -71,6 +71,7 @@ export interface DynamicInput {
 
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
+	is_hidden?: boolean;
 	prefix?: string;
 	hint?: FieldHint;
 	mainHint?: string;

@@ -12,7 +12,8 @@
 			'col-12': (field.children?.length && !field.flat_field) || field?.schemaConfig?.fullWidth,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
-				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
+				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex) ||
+				field.config?.is_hidden
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>

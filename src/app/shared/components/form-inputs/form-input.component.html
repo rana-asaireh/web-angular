@@ -23,8 +23,16 @@
 		<div class="text-body opacity-3" *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}
 		</div>
+		<span *ngIf="input?.config?.is_hidden" class="ml-1">
+			<i
+				class="ri-information-line text-muted fs-20 align-self-end cursor-pointer text-secondary"
+				[ngbPopover]="'others.this_is_hidden_field' | translate"
+				placement="auto"
+				triggers="mouseenter:mouseleave"
+				popoverClass="popover-sm"
+			></i>
+		</span>
 	</label>
-
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input
              accept any input type[text, email, number] by providing input schema
