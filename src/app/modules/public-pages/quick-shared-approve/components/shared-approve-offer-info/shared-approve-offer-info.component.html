@@ -8,9 +8,9 @@
 			<h5 class="text-primary">
 				<hyr-text [text]="jobTitle"></hyr-text>
 			</h5>
-			<p class="mb-0 text-color">
+			<p class="mb-0 text-color" *ngIf="jobApplication?.job_post?.publishing_date as publishDate">
 				<span>{{ 'talent_acquisition.posted_on' | translate }}:</span
-				><hyr-date [date]="jobApplication?.job_post?.publishing_date" [formatType]="'date'"></hyr-date>
+				><hyr-date [date]="publishDate" [formatType]="'date'"></hyr-date>
 			</p>
 		</div>
 		<div class="d-flex align-self-end gap-1 ml-auto">
