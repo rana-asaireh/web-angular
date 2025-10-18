@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, sharedApplicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -25,7 +25,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() query: any;
 	@Input() numberOfSkillsToShow = 3;
-	@Input() applicantData!: Applicant;
+	@Input() applicantData!: Applicant | sharedApplicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() currentStage?: Stage;
 	@Output() applicationOpened = new EventEmitter<void>();
@@ -47,7 +47,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get isApplicationCardClickable(): boolean {
-		return this.canViewApplicantDetails || !this.openApplicationDetails;
+		return this.canViewApplicantDetails || this.openApplicationDetails;
 	}
 
 	downloadCV(): void {
