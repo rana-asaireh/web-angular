@@ -590,6 +590,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						options: recruiters,
 						config: {
 							...this.recruiters.config,
+							currentOption: {},
 						},
 					};
 					subscriber.next();
