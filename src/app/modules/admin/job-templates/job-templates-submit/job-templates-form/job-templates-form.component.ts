@@ -356,10 +356,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					...(changes.formValue.currentValue.skills && {
 						skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
 					}),
-					recruiters:
-						changes.formValue.currentValue?.recruiters
-							?.map((admin: Admin) => admin._id)
-							.filter((id: string) => this.recruiters.options?.some(option => option._id === id)) || [],
+					recruiters: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => admin._id),
 					job_title:
 						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_title ||
 						changes.formValue.currentValue?.job_title,
