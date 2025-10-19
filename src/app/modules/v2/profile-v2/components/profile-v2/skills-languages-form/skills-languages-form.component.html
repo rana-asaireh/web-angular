@@ -12,7 +12,7 @@
 		</div>
 		<div *ngFor="let field of profile?.skills" class="mb-4">
 			<hyr-skills-languages-form-item
-				[field]="{ primaryLabel: field.skill || 'not_found', secondaryLabel: field.level || 'not_found' }"
+				[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 			></hyr-skills-languages-form-item>
 		</div>
 		<span *ngIf="!profile?.skills?.length" class="text-color">{{ 'others.not_found' | translate }}</span>

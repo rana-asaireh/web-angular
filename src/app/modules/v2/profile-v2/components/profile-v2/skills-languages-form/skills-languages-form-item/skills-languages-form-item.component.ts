@@ -14,10 +14,10 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 		primaryLabel: {
 			name?: string;
 			_id?: string;
-			level: string;
+			level?: string;
 			job_post?: string;
 			job_seeker?: string;
-			translations: Translation;
+			translations?: Translation;
 		};
 		secondaryLabel: string;
 	};
@@ -32,6 +32,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
 			this.translateSkills();
 		}
+		console.log('field', this.field);
 		switch (this.field?.secondaryLabel) {
 			case 'beginner':
 				this.total.fill(0);
@@ -43,7 +44,7 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 			case 'expert':
 				this.total.fill(100);
 				break;
-			case 'not_found':
+			default:
 				this.total.fill(0);
 				break;
 		}
@@ -59,6 +60,6 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 		}
 	}
 	setSkillValue(): void {
-		this.skillLabel = this.field?.primaryLabel?.job_seeker || '';
+		this.skillLabel = this.field?.primaryLabel?.job_seeker || 'job_seeker.not_found';
 	}
 }
