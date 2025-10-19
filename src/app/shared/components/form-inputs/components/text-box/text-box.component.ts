@@ -20,7 +20,7 @@ import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
-import { convertPatternStringToRegExp, createSingleRegex } from '@shared/utilities/regular-expression';
+import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 import { SliderRangeService } from '@shared/components/slider-range/slider-range.service';
 @Component({
 	selector: 'hyr-text-box',
@@ -43,6 +43,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	layoutDirection = 'ltr';
+	patternRegex!: RegExp;
+
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -141,11 +143,12 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	keypress(event: any): void {
-		if (this.input?.config?.allowCustomPattern) {
-			const newValue = this.sliderRangeService.getInputNewValue({ inputElement: event.target, key: event.key });
-			const dynamicPattern = this.input.config.pattern;
-			const getAllowedPattern = createSingleRegex({ pattern: dynamicPattern });
-			if (!getAllowedPattern.test(newValue)) {
+		if (this.input?.config?.allowCustomPattern && this.input.config.pattern) {
+			const newValue = this.sliderRangeService.getInputNewValue({
+				inputElement: event.target,
+				key: event.key,
+			});
+			if (this.patternRegex && !this.patternRegex.test(newValue)) {
 				event.preventDefault();
 				return;
 			}
@@ -179,6 +182,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
+		}
+		if (this.input?.config?.allowCustomPattern && this.input.config.pattern) {
+			this.patternRegex = new RegExp(this.input.config.pattern);
 		}
 	}
 
