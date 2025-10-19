@@ -58,7 +58,10 @@ export class InputDependencyFormComponent implements OnChanges {
 		// TODO reflect new options to options list
 		if (this.formFields) {
 			this.initAffectingFieldControl();
-			this.initAffectedFieldControl();
+			const { action } = this.dependencyGroup(this.dependencyIndex).value;
+			if (action) {
+				this.onActionChanged({ action });
+			}
 			this.initConditionFieldControl();
 			this.initActionFieldControl();
 			this.initOtherFieldToBeEqualedFieldControl();
@@ -322,13 +325,13 @@ export class InputDependencyFormComponent implements OnChanges {
 		});
 	}
 
-	onActionChanged($event: any): void {
+	onActionChanged({ action }: { action: string }): void {
 		const dependencyControl: FormArray = this.formGroup.get('dependency') as FormArray;
 
 		// Update/exclude affected field options according to selected action type
 		if (this.formFields) {
 			dependencyControl.controls[this.dependencyIndex].patchValue({ affected_field: null });
-			switch ($event.event.id) {
+			switch (action) {
 				case 'optional':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {
