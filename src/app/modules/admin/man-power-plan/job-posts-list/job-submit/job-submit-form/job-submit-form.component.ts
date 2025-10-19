@@ -2091,7 +2091,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (!this.visibilityFormStatus?.org_structure) {
 			return;
 		}
-		this.updateOrgStructureRelatedData({ id: template.org_structure }, true).subscribe(() => {
+		this.updateOrgStructureRelatedData({ id: template.org_structure }, true, false).subscribe(() => {
 			this.ref.detectChanges();
 			const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
 				const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
@@ -2299,11 +2299,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	onOrgStructureChange(event: { id: string; input?: Input }): void {
-		this.updateOrgStructureRelatedData(event).subscribe(() => {});
+	onOrgStructureChange(event: { id: string; input?: Input }, disablePreselectionRecruiter = true): void {
+		this.updateOrgStructureRelatedData(event, false, disablePreselectionRecruiter).subscribe(() => {});
 	}
 
-	updateOrgStructureRelatedData(event: { id: string; input?: Input }, fromTemplate = false): Observable<void> {
+	updateOrgStructureRelatedData(
+		event: { id: string; input?: Input },
+		fromTemplate = false,
+		disablePreselectionRecruiter = false,
+	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure =
 				this.orgStructureList.find(orgStructure => {
@@ -2339,7 +2343,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
 					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
-						this.setRecruitersInDropdown(fromTemplate);
+						this.setRecruitersInDropdown(fromTemplate, disablePreselectionRecruiter);
 					}
 					this.addLevelHiringManagersFormGroup();
 					if (this.isDisabled) {
@@ -2785,7 +2789,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	setRecruitersInDropdown(fromTemplate: boolean): void {
+	setRecruitersInDropdown(fromTemplate: boolean, disablePreselectionRecruiter = false): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (
 			!options.length &&
@@ -2794,9 +2798,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'status', value: 'active' }])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
+					{ name: 'status', value: 'active' },
+					{ name: 'org_structures', value: this.selectedOrgStructure ? this.selectedOrgStructure?._id : '' },
+				])
 				.subscribe((allRecruitres: AdminsList) => {
-					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs), fromTemplate);
+					this.prepareRecruitersInput(
+						this.convertAdminsToOptions(allRecruitres.docs),
+						fromTemplate,
+						disablePreselectionRecruiter,
+					);
 				});
 		} else {
 			this.prepareRecruitersInput(options, fromTemplate);
@@ -2806,32 +2817,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	/**
 	 * Prepares the recruiters input
 	 */
-	prepareRecruitersInput(options: Option[], fromTemplate: boolean): void {
+	prepareRecruitersInput(options: Option[], fromTemplate: boolean, disablePreselectionRecruiter = false): void {
 		const currentOption: Option[] = [];
-		let filteredOptions = options;
-		if (this.selectedOrgStructure) {
-			const allowedRecruiterIds = this.recruitersList?.docs?.map(({ _id }) => _id) ?? [];
-			filteredOptions = options.filter(({ key }) => allowedRecruiterIds.includes(key));
-		}
-		if (fromTemplate) {
-			this.jobRecruiters.forEach((admin: Admin) => {
-				currentOption.push({
-					id: 0,
-					key: admin._id,
-					value: admin.full_name,
-				});
-			});
-		} else {
-			this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
-				const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
-				if (!exists) {
+		if (!disablePreselectionRecruiter) {
+			if (fromTemplate) {
+				this.jobRecruiters.forEach((admin: Admin) => {
 					currentOption.push({
-						id: options.length + index,
-						key: recruiterItem._id,
-						value: recruiterItem.full_name || '',
+						id: 0,
+						key: admin._id,
+						value: admin.full_name,
 					});
-				}
-			});
+				});
+			} else {
+				this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
+					const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
+					if (!exists) {
+						currentOption.push({
+							id: options.length + index,
+							key: recruiterItem._id,
+							value: recruiterItem.full_name || '',
+						});
+					}
+				});
+			}
 		}
 		this.recruiters = new Dropdown({
 			key: 'recruiters',
@@ -2843,16 +2851,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				inputClasses: 'mb-3',
 				labelSize: 'fs-15',
 				isSearchable: true,
-				currentOption: [],
+				currentOption,
 			},
 			validation: { required: this.isRecruiterDropdownRequired },
-			options: filteredOptions,
+			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
-		const currentRecruiters: string[] =
-			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : this.formInitialValue?.recruiters) ||
+		const recruiters =
+			(fromTemplate
+				? this.jobRecruiters?.map(admin => admin._id)
+				: this.formInitialValue?.recruiters?.filter((id: string) => options.some(({ key }) => key === id))) ||
 			[];
-		const recruiters = currentRecruiters.filter(id => filteredOptions.some(({ key }) => key === id));
+
 		this.ref.detectChanges();
 		this.form.patchValue({
 			recruiters,
