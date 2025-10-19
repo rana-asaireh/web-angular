@@ -125,7 +125,10 @@ export class DynamicDocumentService {
 			const dataLoader = [
 				this.getById(id),
 				this.themeService.themeObservable$,
-				this.checklistItemService.getChecklistItemVariables({ jobApplicationId: application._id }),
+				this.checklistItemService.getChecklistItemVariables({
+					jobApplicationId: application._id,
+					params: { include_joining_time: true },
+				}),
 			];
 			if (hospitalId) {
 				dataLoader.push(
@@ -354,6 +357,14 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${Short_Candidate_Joining_Time}',
+								value:
+									checklistVariables?.find(
+										(variable: { name: string; value: string }) =>
+											variable?.name === '${short_candidate_joining_time}',
+									)?.value || '',
 							},
 							...checklistVariables,
 						];

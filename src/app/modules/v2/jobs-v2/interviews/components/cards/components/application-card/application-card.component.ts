@@ -11,6 +11,9 @@ import { Applicant } from '@shared/models/applicant';
 import { BREAKING_SPACE } from '@shared/constants/unicodes';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
+import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -19,35 +22,48 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class ApplicationCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
+	@Input() isCompletedSharedApplicant = false;
 	@Input() numberOfSkillsToShow = 5;
+	@Input() showOrgStructureDetails = false;
 	@Output() actionPerformed = new EventEmitter();
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	websiteSettings!: WebsiteSettings;
 	currentLanguage = '';
-	actions = [
-		JOB_POST_GENERAL.SHOW_PROFILE,
-		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
-		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
-		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
-		APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
-		APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
-	];
+	actions: string[] = [];
 	BREAKING_SPACE = BREAKING_SPACE;
+	currentStage?: Stage;
+	weightedFormTotalScore = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		private modalService: NgbModal,
+		private sharedApplicationService: SharedApplicationService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeData();
+		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
+		this.generateSharedApplicantActions();
+	}
+	generateSharedApplicantActions(): void {
+		this.actions = [
+			JOB_POST_GENERAL.SHOW_PROFILE,
+			JOB_POST_GENERAL.SHOW_JOB_DETAILS,
+			APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+			APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+			APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+			...(this.isCompletedSharedApplicant ? [] : [APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE]),
+		];
 	}
 
 	private initializeData() {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.setWeightedFormTotalScore();
 	}
 
 	viewJobDetails({ applicantData }: { applicantData: Applicant }) {
@@ -69,6 +85,7 @@ export class ApplicationCardComponent implements OnInit {
 		});
 		modal.componentInstance.currentStage = currentStage;
 		modal.componentInstance.application = applicantData;
+		modal.componentInstance.withFilteration = true;
 		modal.componentInstance.jobPost = applicantData.job_post;
 		modal.componentInstance.actionPerformed.subscribe(() => {
 			this.actionPerformed.emit();
@@ -77,5 +94,26 @@ export class ApplicationCardComponent implements OnInit {
 			_ => {},
 			() => {},
 		);
+	}
+
+	get isOnHoldApplication(): boolean {
+		return !!this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
+	}
+
+	setWeightedFormTotalScore(): void {
+		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() ?? '';
+	}
+
+	openWeightedFormDetails(): void {
+		this.weightedActionFormService.openWeightedActionFormDetails({
+			application: this.applicantData,
+		});
+	}
+	openOnboardingHistoryModal({ applicant, currentStage }: { applicant: Applicant; currentStage: Stage }): void {
+		this.sharedApplicationService.openOnboardingModal({
+			applicant,
+			isCompletedSharedApplicant: this.isCompletedSharedApplicant,
+			currentStage,
+		});
 	}
 }

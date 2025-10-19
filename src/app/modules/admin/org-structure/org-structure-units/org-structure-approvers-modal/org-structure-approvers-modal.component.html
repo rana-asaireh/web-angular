@@ -1,0 +1,11 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="updateApprovers()">
+	<ng-template #itemTemplate>
+		<hyr-org-structure-approvers
+			*ngIf="approvers"
+			[isMultiLevel]="true"
+			[approversObject]="approvers"
+			[adminsOptionsList]="adminsOptionsList"
+			[formGroup]="formGroup"
+		></hyr-org-structure-approvers>
+	</ng-template>
+</hyr-modal-wrapper>

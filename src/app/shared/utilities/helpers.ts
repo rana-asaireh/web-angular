@@ -30,3 +30,23 @@ export function handleBackspaceFocusNavigation({ elements, index }: { elements: 
 		prevInput?.nativeElement?.querySelector('input')?.focus();
 	}
 }
+
+export function isEmptyValue({ value }: { value: any }): boolean {
+	if (value === null || value === undefined || Number.isNaN(value)) {
+		return true;
+	}
+
+	if (typeof value === 'string') {
+		return value.trim() === '';
+	}
+
+	if (Array.isArray(value)) {
+		return value.length === 0;
+	}
+
+	if (typeof value === 'object') {
+		return Object.values(value).every(val => isEmptyValue({ value: val }));
+	}
+
+	return false;
+}

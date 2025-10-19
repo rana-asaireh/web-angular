@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -17,8 +17,9 @@ import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-l
 import { OfferLetterContent } from '@shared/models/offer-letter';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 import { OfferService } from '@shared/services/offer/offer.service';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { FilesService } from '@shared/services/files.service';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -51,6 +52,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isStatusRejected = false;
 	isStatusApproved = false;
 	isStatusPending = false;
+	isStatusAccepted = false;
 	isStatusExpired = false;
 	steps: { status: string }[] = [];
 	reasonMessage = '';
@@ -68,6 +70,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isCandidateStatusesNotFound = false;
 	canShowShareOfferWithCandidate = false;
+	canReShareOfferWithCandidate = false;
+	showRejectionMessage = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -81,6 +85,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private offerService: OfferService,
 		private translationService: TranslateService,
 		private filesService: FilesService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -91,6 +96,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.generatereasonMessage();
 		this.findMoveToOfferStageTime();
 		this.checkIfCanShowShareWithCandidate({ sharedOffersItem: this.sharedOffersItem });
+		this.shouldShowRejectionMessage();
 	}
 
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {
@@ -119,7 +125,11 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		});
 	}
 
-	openShareOfferWithCandidateModal(): void {
+	openShareOfferWithCandidateModal({
+		isReshareOfferWithCandidate = false,
+	}: {
+		isReshareOfferWithCandidate?: boolean;
+	}): void {
 		const { approvers, approvers_first, approvers_updated, _id: selectedOfferId } = this.sharedOffersItem;
 		const modal = this.offerService.openShareWithCandidateModal({
 			isApproversFirst: false,
@@ -127,27 +137,44 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			offerStageName: capitalizeSentences(this.getCurrentStageName(this.sharedOffersItem)),
 			approversList: approvers,
 			approvers_updated,
+			isReshareOfferWithCandidate,
 		});
-		modal.result.then(({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
-			this.shareOfferWithCandidate({
-				selectedOfferId,
-				isApproversFirst,
-				expiry_date,
-			});
-		});
+		modal.componentInstance.formSubmitted.subscribe(
+			({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
+				modal.componentInstance.isSubmitting = true;
+				this.shareOfferWithCandidate({
+					selectedOfferId,
+					isApproversFirst,
+					expiry_date,
+					modal,
+				});
+			},
+		);
 	}
 
 	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
 		const currentStageClone = this.getCurrentStageClone({ sharedOffersItem });
+		const hasPermissionToShareOffer =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN);
 		this.canShowShareOfferWithCandidate =
-			(this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN,
-				)) &&
+			hasPermissionToShareOffer &&
 			this.offerService.checkIfCanShareOfferToCandidate({
 				currentStageClone,
 				activeOffer: sharedOffersItem,
 			});
+		this.canReShareOfferWithCandidate =
+			hasPermissionToShareOffer &&
+			this.offerService.checkIfCanReShareOfferToCandidate({
+				activeOffer: sharedOffersItem,
+			});
+	}
+
+	shouldShowRejectionMessage(): void {
+		this.showRejectionMessage =
+			((!this.isSharedWithCandidate && this.isStatusRejected) ||
+				(this.isSharedWithCandidate && this.isCandidateStatusRejected)) &&
+			!this.isStatusAccepted;
 	}
 
 	getCurrentStageClone({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }) {
@@ -341,6 +368,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
+			isAcceptedByApprovers,
 		} = this.jobsV2Service.getSharedOffersApprovalStatuses({
 			sharedOffersItem: this.sharedOffersItem,
 			isSharedWithCandidate: this.isSharedWithCandidate,
@@ -354,6 +382,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isStatusApproved = isStatusApproved;
 			this.isStatusPending = isStatusPending;
 			this.isStatusExpired = isStatusExpired;
+			this.isStatusAccepted = isAcceptedByApprovers;
 		} else {
 			this.isCandidateStatusRejected = isCandidateStatusRejected;
 			this.isCandidateStatusAccepted = isCandidateStatusAccepted;
@@ -367,18 +396,22 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		selectedOfferId,
 		expiry_date,
 		isApproversFirst,
+		modal,
 	}: {
 		selectedOfferId: string;
 		isApproversFirst: boolean;
 		expiry_date?: string;
+		modal: NgbModalRef;
 	}): void {
 		this.isLoading = true;
 		this.applicationDetailService.shareOfferLetter({ selectedOfferId, expiry_date, isApproversFirst }).subscribe(
 			() => {
 				this.offerUpdated.emit();
 				this.showToastMessage('talent_acquisition.stage_name_shared_with_candidate');
+				this.modalService.dismissAll();
 			},
 			() => {
+				modal.componentInstance.isSubmitting = false;
 				this.isLoading = false;
 			},
 			() => {},
@@ -393,5 +426,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				classname: 'bg-success text-light',
 			},
 		);
+	}
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({
+			application: this.sharedOffersItem.job_application,
+		});
 	}
 }

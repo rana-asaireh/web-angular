@@ -1,10 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { apiPaths } from '@shared/api-paths';
 import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CareerFairEvent, CareerFairEventList } from '@shared/models/career-fair-event.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { FilesService } from '@shared/services/files.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 
 import { map, Observable } from 'rxjs';
@@ -14,7 +16,12 @@ import { map, Observable } from 'rxjs';
 })
 export class CareerFairEventsService {
 	registrationLink = `${window.location.origin}/jobs/career-fair-event-registration/`;
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+	) {}
 	getAll(params: { [key: string]: string | number }): Observable<CareerFairEventList> {
 		params.sort = 'created_at:-1';
 		const currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
@@ -90,7 +97,10 @@ export class CareerFairEventsService {
 			event.gender.job_post = event.gender.translations[currentLanguage]?.job_post;
 		}
 		if (event.image) {
-			event.image_link = apiPaths.files.getFile.replace('{file_key}', event.image);
+			this.filesService.getFile(event.image).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				event.image_link = this.sanitizer.bypassSecurityTrustUrl(objectURL) as string;
+			});
 		}
 	}
 

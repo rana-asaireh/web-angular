@@ -128,7 +128,10 @@
 					<div class="border-bottom px-3 pb-3 my-3 text-capitalize">
 						<h6>
 							{{ 'talent_acquisition.base_salary' | translate }} ({{ websiteSettings.default_currency }})
-							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
+							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span
+							><hyr-required-field-indicator
+								*ngIf="salaryToBeOffer.validation?.required"
+							></hyr-required-field-indicator>
 						</h6>
 						<hyr-form-input
 							[input]="salaryToBeOffer"

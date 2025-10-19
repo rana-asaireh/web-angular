@@ -121,7 +121,11 @@
 
 						<hyr-button
 							*ngIf="canUpdateJob"
-							label="man_power_plan.update_job"
+							[label]="
+								isHiringManager && isJobPublished
+									? 'man_power_plan.view_details'
+									: 'man_power_plan.update_job'
+							"
 							type="btn-outline-dark"
 							(clicked)="openJobPostSubmit()"
 						>
@@ -408,11 +412,10 @@
 	<ng-container *ngIf="canShowDetails">
 		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
-				<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
-				<div class="text-color mb-3">
-					{{ jobDetails?.basic_details?.org_structure | getFieldTranslation }}
-				</div>
-				<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>
+				<hyr-org-structure-details
+					[orgStructure]="jobDetails?.basic_details?.org_structure"
+					[orgStructureUnits]="jobDetails?.basic_details?.org_structure_units || []"
+				></hyr-org-structure-details>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>

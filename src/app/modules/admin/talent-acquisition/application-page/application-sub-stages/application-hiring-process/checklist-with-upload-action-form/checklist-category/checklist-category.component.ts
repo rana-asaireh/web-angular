@@ -26,11 +26,12 @@ export class ChecklistCategoryComponent implements OnChanges {
 	@Input() application!: Applicant;
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
+	@Input() withFilteration = false;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.category?.currentValue) {
+		if (!!changes.category?.currentValue) {
 			this.sortChecklistsByOrder();
 		}
 	}

@@ -28,6 +28,11 @@ export class ChecklistActionService {
 				.replace('{stage_id}', stageId),
 		);
 	}
+	getAllChecklistValuesCompleted({ applicationId }: { applicationId: string }): Observable<any> {
+		return this.http.get(
+			apiPaths.admin.talentAcquisition.getAllChecklistItemsCompleted.replace('{application_id}', applicationId),
+		);
+	}
 
 	rejectedItemEmail(data: any): Observable<any> {
 		return this.http.put(apiPaths.admin.talentAcquisition.rejectedItemEmail, data);

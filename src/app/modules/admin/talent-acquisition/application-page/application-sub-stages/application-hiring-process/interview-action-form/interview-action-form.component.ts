@@ -41,7 +41,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TIME_ZONES, SVG_PATH, URL_REGEX } from '@shared/constants/general';
+import { TIME_ZONES, SVG_PATH } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { objectDeepCopy } from '@shared/utilities/object';
 import {
@@ -58,6 +58,9 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewService } from '../../../../services/interview.service';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UserGroup } from '@shared/models/user.model';
+import { URL_REGEX } from '@shared/constants/regex';
+import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 
 @Component({
 	selector: 'hyr-interview-action-form',
@@ -187,6 +190,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	isHiringManagerHasViewOnly = false;
 	isShowMeetingLinkSourceType = false;
 	isShowGeneratedHint = false;
+	interviewAdditionalInputs: DynamicInput[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -203,6 +207,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private interviewService: InterviewService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private extraFieldsService: ExtraFieldsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -216,6 +221,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
 		this.initRoles();
+		this.loadInterviewExtraFields();
 	}
 
 	initRoles() {
@@ -664,6 +670,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			},
 		});
 		this.interviewForm.addControl('evaluationForms', this.evaluationFormsFormGroup);
+		this.interviewForm.addControl('additional_information', new FormGroup({}));
 		this.setInterviewTimeZoneDefaultValue();
 	}
 
@@ -1094,5 +1101,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	viewCalendar(): void {
 		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
+	}
+	get additionalFormGroup(): FormGroup {
+		return this.interviewForm.get('additional_information') as FormGroup;
+	}
+	loadInterviewExtraFields(): void {
+		this.extraFieldsService.getInputs(EXTRA_FIELD_GROUP.INTERVIEW_FORM).subscribe(extraFields => {
+			this.interviewAdditionalInputs = extraFields;
+		});
 	}
 }

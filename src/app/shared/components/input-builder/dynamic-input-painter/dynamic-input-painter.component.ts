@@ -19,7 +19,6 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	EXTENDED_INPUT_BUILDER_TYPES,
-	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
 	TEXT_BOX_INPUT_TYPE,
 	WILD_SLIDER,
@@ -27,6 +26,7 @@ import {
 import { isNotNullable } from '@shared/utilities/object';
 import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
+import { Editor } from '@shared/components/editor/editor';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -127,6 +127,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 		}
 		if (this.inputData?.config?.resetOnDisable && changes?.disabled?.currentValue) {
 			this.resetFormControl();
+		}
+		if (changes?.disabled?.currentValue !== changes?.disabled?.previousValue) {
+			this.keyReference = Math.random();
 		}
 	}
 
@@ -264,6 +267,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							config: {
 								isDisabled: this.disabled,
 								isSearchable: true,
+								appendToRelativeWrapper: this.inputData?.config?.appendToRelativeWrapper,
 							},
 							validation: {
 								required: this.inputData?.validations?.exists,
@@ -350,7 +354,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
-						extensions: this.generateFileExtensions(this.inputData?.validations?.isIn),
+						extensions: this.inputsGenerator.generateFileExtensions({
+							acceptTypes: this.inputData?.validations?.isIn,
+						}),
 						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
@@ -438,6 +444,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						hideTopLabel: true,
 					},
+				});
+				this.addSchemaControl();
+				break;
+			case CONTROLLER_TYPES.EDITOR:
+				this.inputSchema = new Editor({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '',
+					config: {
+						...this.inputData.config,
+					},
+					validation: { ...this.inputData?.validations },
 				});
 				this.addSchemaControl();
 				break;
@@ -600,22 +618,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 		return dateValue;
-	}
-
-	generateFileExtensions(acceptTypes: string[]): string[] {
-		const extensions: string[] = [];
-		if (acceptTypes?.length) {
-			acceptTypes.forEach((type: string) => {
-				if (EXTENSIONS_MAP[type]) {
-					extensions.push(...EXTENSIONS_MAP[type]);
-				}
-			});
-		} else {
-			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
-				extensions.push(...extension);
-			});
-		}
-		return extensions;
 	}
 
 	fileInputupdated(event: any): void {

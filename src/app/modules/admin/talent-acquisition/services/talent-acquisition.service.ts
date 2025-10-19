@@ -9,6 +9,7 @@ import {
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	sharedApplicant,
 	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
@@ -70,7 +71,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { ReferenceFeedback, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
@@ -201,6 +202,21 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	onHoldApplicationAction({
+		applicationId,
+		isOnHold,
+		reason,
+	}: {
+		applicationId: string;
+		isOnHold: boolean;
+		reason?: string;
+	}): Observable<{}> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.onHoldAction.replace('{id}', applicationId)}`, {
+			active: isOnHold,
+			reason,
+		});
 	}
 
 	/**
@@ -648,6 +664,9 @@ export class TalentAcquisitionService {
 		cc_stakeholders = false,
 		cc_stakeholders_emails,
 		cc_stakeholders_roles,
+		bcc_stakeholders = false,
+		bcc_stakeholders_emails,
+		bcc_stakeholders_roles,
 		move_shared_applicant,
 	}: {
 		applicantDataId: string;
@@ -657,6 +676,9 @@ export class TalentAcquisitionService {
 		cc_stakeholders?: boolean;
 		cc_stakeholders_emails?: string[];
 		cc_stakeholders_roles?: string[];
+		bcc_stakeholders?: boolean;
+		bcc_stakeholders_emails?: string[];
+		bcc_stakeholders_roles?: string[];
 		move_shared_applicant?: boolean;
 		check_list_items_approvers?: EditApprovalsModalResultData;
 	}): Observable<{}> {
@@ -664,8 +686,10 @@ export class TalentAcquisitionService {
 			stage: nextStageId,
 			notifyCandidate,
 			cc_stakeholders,
+			bcc_stakeholders,
 			check_list_items_approvers,
 			...(cc_stakeholders && { cc_stakeholders_emails, cc_stakeholders_roles }),
+			...(bcc_stakeholders && { bcc_stakeholders_emails, bcc_stakeholders_roles }),
 			...(htmlProfile && { html_profile: htmlProfile }),
 			move_shared_applicant,
 		};
@@ -1247,7 +1271,7 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		reference_email: string;
-		reference_feedback: string;
+		reference_feedback: ReferenceFeedback;
 		checklist_id: string;
 		reference_company_name?: string;
 		reference_job_title?: string;
@@ -1363,5 +1387,9 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
+		return !!application?.on_hold?.active;
 	}
 }

@@ -1,7 +1,7 @@
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
-export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
+export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([\-A-Z0-9+&@#\/%=~_$?!:,.]*\)|[\-A-Z0-9+&@#\/%=~_$?!:,.])*(?:\([\-A-Z0-9+&@#\/%=~_$?!:,.]*\)|[A-Z0-9+&@#\/%=~_$])/i;
 export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
@@ -49,3 +49,19 @@ export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({
 		numberOfAllowedDecimal && numberOfAllowedDecimal > 0 ? `^\\d*\\.?\\d{0,${numberOfAllowedDecimal}}$` : `^\\d*$`,
 	);
 };
+
+/**
+ * Cleans HTML tags from the provided HTML content, specifically for use with the TinyMCE editor.
+ * Removes <style> and <head> sections, all remaining HTML tags, and non-breaking spaces.
+ *
+ * @param htmlContent - The HTML content to be cleaned.
+ * @returns The cleaned plain text content.
+ */
+export function cleanHtmlTags({ htmlContent }: { htmlContent: string }): string {
+	return htmlContent
+		.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
+		.replace(/<head[\s\S]*?>[\s\S]*?<\/head>/gi, '')
+		.replace(/<[^>]*>/g, '') // remove remaining HTML tags
+		.replace(/&nbsp;/gi, '')
+		.trim();
+}

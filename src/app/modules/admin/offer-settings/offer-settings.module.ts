@@ -16,7 +16,6 @@ import { SubmitSalaryRangeComponent } from './salary-scale/salary-range/submit-s
 import { SubmitSalaryRangeFormComponent } from './salary-scale/salary-range/submit-salary-range-form/submit-salary-range-form.component';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit.component';
 import { SalaryScaleUnitsSubmitFormComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit-form/salary-scale-units-submit-form.component';
-import { OfferLetterPreviewComponent } from './offer-letters-list/offer-letter-preview/offer-letter-preview.component';
 import { OfferRequisitionComponent } from './offer-requisition/offer-requisition/offer-requisition.component';
 import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-requisition/offer-requisition-org-modal/offer-requisition-org-modal.component';
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
@@ -33,6 +32,7 @@ import { BenefitTypeModalComponent } from './salary-scale/salary-benefits/submit
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/main-benefit-item-form/main-benefit-item-form.component';
 import { OfferLettersItemComponent } from './offer-letters-list/offer-letters-item/offer-letters-item.component';
+import { OfferLetterPreviewModalComponent } from './offer-letters-list/offer-letter-preview-modal/offer-letter-preview-modal.component';
 import { offerRequisitionCardComponent } from './offer-requisition/offer-requisition/offer-requisition-card/offer-requisition-card.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
@@ -44,6 +44,7 @@ import { SalaryPositionModalComponent } from './salary-scale/salary-range/salary
 	declarations: [
 		OfferLettersListComponent,
 		OfferLettersItemComponent,
+		OfferLetterPreviewModalComponent,
 		SubmitOfferLetterComponent,
 		SubmitOfferLetterFormComponent,
 		SalaryScaleStructureComponent,
@@ -57,7 +58,6 @@ import { SalaryPositionModalComponent } from './salary-scale/salary-range/salary
 		SalaryScaleUnitsComponent,
 		SalaryScaleUnitsSubmitComponent,
 		SalaryScaleUnitsSubmitFormComponent,
-		OfferLetterPreviewComponent,
 		OfferRequisitionComponent,
 		OfferRequisitionOrgModalComponent,
 		OfferRequisitionSubmitComponent,

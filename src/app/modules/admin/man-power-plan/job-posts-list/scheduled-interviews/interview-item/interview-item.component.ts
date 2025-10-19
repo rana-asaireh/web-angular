@@ -247,7 +247,9 @@ export class InterviewItemComponent implements OnInit {
 						? 'ri-article-line'
 						: 'ri-lock-2-line'
 				} fs-18`,
-				disabled: !(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers),
+				disabled:
+					!(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers) ||
+					this.isOnHoldApplication,
 				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
 				withText: true,
@@ -258,7 +260,7 @@ export class InterviewItemComponent implements OnInit {
 				label: 'talent_acquisition.reject',
 				icon: 'ri-close-circle-fill',
 				color: 'text-danger',
-				disabled: false,
+				disabled: this.isOnHoldApplication,
 				conditions: this.getAcceptRejectConditions(),
 			},
 			{
@@ -266,7 +268,7 @@ export class InterviewItemComponent implements OnInit {
 				label: 'talent_acquisition.accept',
 				icon: 'ri-checkbox-circle-fill',
 				color: 'text-success',
-				disabled: false,
+				disabled: this.isOnHoldApplication,
 				conditions: this.getAcceptRejectConditions(),
 			},
 		];
@@ -686,5 +688,9 @@ export class InterviewItemComponent implements OnInit {
 			this.interview.shared_with_approvers &&
 			this.canApprove
 		);
+	}
+
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.interview.job_application });
 	}
 }

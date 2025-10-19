@@ -7,6 +7,7 @@ import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CheckListItem, CustomEmail } from '@shared/models/stages.model';
 import { AlertTemplate } from '@shared/models/templates';
+import { StagesBuilderService } from '../../stages-builder.service';
 
 @Component({
 	selector: 'hyr-custom-emails-checklist',
@@ -135,6 +136,8 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		config: {},
 	};
 	keyReference = 0;
+
+	constructor(private stagesBuilderService: StagesBuilderService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.customEmailsOptions.currentValue && this.customEmailsOptions) {
@@ -275,14 +278,14 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		const { level1_incharge, document, two_way_upload } = this.form?.value;
 		const firstLevelInchargeTwoWayUpload = level1_incharge;
 		return (
-			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
+			((this.hasInchargeRecruiter ||
+				this.hasInchargeHiringManager ||
+				this.hasInchargeOfficer ||
+				this.hasInchargeCandidate) &&
 				(!document || !two_way_upload)) ||
 			(document &&
 				two_way_upload &&
-				(firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.RECRUITER) ||
-					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.HIRING_MANAGER) ||
-					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.OFFICER) ||
-					firstLevelInchargeTwoWayUpload?.includes(IN_CHARGE.AGENCY)))
+				this.stagesBuilderService.isInchargeHasValidUsers({ incharges: firstLevelInchargeTwoWayUpload }))
 		);
 	}
 

@@ -34,6 +34,7 @@ export interface ChecklistResponse {
 	hospital?: string;
 	fixed_document?: string;
 	time?: string;
+	job_application?: string;
 }
 
 export interface InchargeFormModel {
@@ -53,5 +54,9 @@ export interface ChecklistApprovalPayloadModel {
 	cc_stakeholders_dropdown: string[];
 	cc_stakeholders_emails: any[];
 	cc_stakeholders_roles: string[];
+	bcc_stakeholders: boolean;
+	bcc_stakeholders_dropdown: string[];
+	bcc_stakeholders_emails: string[];
+	bcc_stakeholders_roles: string[];
 	reason: string;
 }

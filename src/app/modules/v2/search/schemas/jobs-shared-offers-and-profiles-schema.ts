@@ -1,7 +1,7 @@
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS, OFFER_APPROVAL_STATUS } from '@shared/constants/general';
 
 export const getJobsSharedOffersOrProfilesSchema = ({
 	isSharedProfile = false,
@@ -60,10 +60,15 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 					key: 'status',
 					label: 'status',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					options: Object.entries(SHARED_ITEM_STATUS)
+					options: Object.entries(OFFER_APPROVAL_STATUS)
 						.filter(([_, value]: [string, number]) => {
 							if (isSharedProfile) {
-								return value !== SHARED_ITEM_STATUS.WAITING;
+								const excludedForShared = [
+									OFFER_APPROVAL_STATUS.WAITING,
+									OFFER_APPROVAL_STATUS.EXPIRED,
+									OFFER_APPROVAL_STATUS.APPROVED,
+								];
+								return !excludedForShared.includes(value);
 							}
 							return value !== SHARED_ITEM_STATUS.WAITING && value !== SHARED_ITEM_STATUS.SKIPPED;
 						})

@@ -110,6 +110,7 @@ export interface JobSeeker {
 	blacklisted: boolean;
 	account_deleted: boolean;
 	joining_date: Date;
+	is_internal?: boolean;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -239,6 +240,7 @@ export interface Applicant {
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
 	approver?: JobSeeker;
+	joining_date?: Date;
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;
@@ -255,15 +257,19 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	on_hold?: OnHold;
 }
 
+export interface OnHold {
+	active: boolean;
+	reason?: string;
+}
 export interface UploadedBy {
 	user: string;
 	at: Date;
 	name: string;
 	from: string;
 	source: string;
-	is_internal: boolean;
 }
 
 export interface Applicants {
@@ -307,6 +313,7 @@ export interface JobSeekers {
 export interface SelectionAction {
 	key: string;
 	label: string;
+	icon?: string;
 	roles: string[];
 	permissions?: string[];
 	showConfirmationDialog?: boolean;
@@ -385,6 +392,7 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 };
 
 export interface BulkBodyModel {
+	action?: string;
 	currentJobId?: string;
 	company_id?: string;
 	selected_fields?: string[];

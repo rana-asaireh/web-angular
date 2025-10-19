@@ -30,13 +30,12 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import {
 	BAYANATI_GRADE,
 	COMPOSITE,
-	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
+	CHECKLIST_FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
-	PDF_EXTENSIONS,
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
@@ -54,6 +53,7 @@ import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Admin } from '@shared/models/admin.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -358,8 +358,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		validations: { exists: true },
 		config: {
 			hideTopLabel: true,
-			accept: '.pdf,.doc,.docx',
-			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			showPreviewContainer: true,
 		},
 	};
@@ -492,6 +490,24 @@ export class StageChecklistItemFormComponent implements OnInit {
 			removeControllerOnDestroy: true,
 		},
 	};
+	allowedUploadTypesInput: DynamicInput = {
+		key: 'accepted_upload_types',
+		label: 'settings.form_builder.accepted_types',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+		},
+		validations: {
+			exists: true,
+		},
+		options: Object.keys(CHECKLIST_FILE_TYPES).map(label => {
+			return {
+				_id: CHECKLIST_FILE_TYPES[label],
+				option: this.translateService.instant(`fields_list.${label}`),
+			};
+		}),
+		answer: Object.values(CHECKLIST_FILE_TYPES),
+	};
 
 	inChargeRequiredError = false;
 	showReferenceErrorMessageLimits = false;
@@ -501,6 +517,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
 	selectedCountryOfResidence: any[] = [];
+	isMultiPeriodJoiningDateCalendar = false;
 	additionalInputOptions = [
 		{
 			key: VISA_MANAGEMENT,
@@ -575,6 +592,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		public salaryRangeService: SalaryRangeService,
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -628,6 +646,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 		this.buildForm();
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isMultiPeriodJoiningDateCalendar = websiteSettings.enable_multi_period_joining_date_calendar;
 		if (websiteSettings.bayanati_settings?.enabled) {
 			this.additionalInputOptions.push({
 				key: BAYANATI_GRADE,
@@ -744,11 +763,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		assign_incharge_during_hiring_process,
 		additional_inputs,
 		use_as_variable,
+		accepted_upload_types,
 	}: CheckListItem): void {
 		const { is_joining_date, is_joining_date_time, selected_joining_dates, allowed_joining_days } =
 			input_definition || {};
 		if (is_joining_date || is_joining_date_time) {
-			this.joiningDates = selected_joining_dates || [];
+			if (this.isMultiPeriodJoiningDateCalendar) {
+				this.joiningDates = selected_joining_dates || [];
+			}
 		}
 		const inchargeOfficers: string[] =
 			incharge_officers?.map((officer: Admin) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
@@ -829,6 +851,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			dynamicInputLevelsCounter: additional_inputs?.length || 1,
 			inchargeLevelsCounter: inchargeLevels.length || 1,
 			cc_stakeholders_dropdown: this.stagesBuilderService.combineStakeholders(this.itemObject as CheckListItem),
+			bcc_stakeholders_dropdown: this.stagesBuilderService.combineBccStakeholders(
+				this.itemObject as CheckListItem,
+			),
 		});
 		// this for patch  officer approvers because there is ngif on the input
 		this.ref.detectChanges();
@@ -879,6 +904,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			request_on_demand,
 			assign_incharge_during_hiring_process,
 			use_as_variable,
+			accepted_upload_types,
 		});
 		this.dynamicDocEmailsInput = {
 			...this.dynamicDocEmailsInput,
@@ -899,6 +925,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			level1_incharge,
 			level2_incharge,
 		});
+		this.allowedUploadTypesChanged();
 	}
 
 	updateFieldsBasedOnMultiInchargeValue({ checked }: { checked: boolean }): void {
@@ -999,6 +1026,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 		this.prepareAdditionalInputsFormArray();
 		this.loadDynamicDocuments();
+		this.assignDefaultTemplateAllowedFiles({
+			allowedUploadTypes: this.itemObject?.accepted_upload_types,
+		});
 	}
 
 	prepareAdditionalInputsFormArray(): void {
@@ -1076,15 +1106,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	documentUploadUpdated({ checked }: { checked: boolean }): void {
+		const allowedUploadTypesFormControl = this.form?.get(this.allowedUploadTypesInput.key);
 		if (checked) {
 			// by default its disabled, it will be enabled if its available for jobseeker.
 			this.enableDisableControl(this.candidateCanConfirm.key, false);
 			// incase of editMode, we need to handle previous selected data if DYNAMIC
 			this.inputTypeChanged({ id: this.itemObject?.input_definition?.type });
 			this.showCanApprove = true;
+			allowedUploadTypesFormControl?.setValidators([Validators.required]);
 		} else {
 			this.showCanApprove = false;
 			this.removeTwoWayUploadIncharge();
+			allowedUploadTypesFormControl?.clearValidators();
 		}
 		this.form?.get(this.isSensitiveDataCheckbox.key)?.setValue(false);
 		if (this.itemObject) {
@@ -1276,7 +1309,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(this.uploadFromOfficer.key, true);
 					this.enableDisableControl(this.officerCanConfirm.key, true);
-					this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+					this.enableDisableControl(
+						this.hiringManagerCanConfirm.key,
+						!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+					);
 
 					this.enableDisableControl(
 						this.uploadFromRecruiter.key,
@@ -1332,7 +1368,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.agencyCanConfirm.key, !lastInchargeLevel?.[this.uploadFromAgency.key]);
 			this.enableDisableControl(this.candidateCanConfirm.key, !lastInchargeLevel?.[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);
-			this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+			this.enableDisableControl(
+				this.hiringManagerCanConfirm.key,
+				!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+			);
 
 			if (
 				!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
@@ -1376,10 +1415,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	enableDisableInchargeLevels(): void {
+		const isReferenceCheck = this.selectedInputType === REFERENCE_CHECK;
 		this.stagesBuilderService.enableDisableInchargeLevels({
 			inchargeLevels: this.inchargeLevels,
 			inchargeArray: [
-				this.uploadFromRecruiter.key,
+				...(isReferenceCheck ? [] : [this.uploadFromRecruiter.key]),
 				this.uploadFromHiringManager.key,
 				this.uploadFromCandidate.key,
 				this.uploadFromAgency.key,
@@ -1509,6 +1549,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			ducumentUploadControl?.removeValidators(Validators.required);
 		}
 		ducumentUploadControl?.updateValueAndValidity();
+		this.allowedUploadTypesChanged();
 	}
 
 	getInchargeLevels(): InchargeLevels[] {
@@ -1646,6 +1687,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						? this.getAdditionalInputDefinitions()
 						: [],
 				use_as_variable: !!formValue.use_as_variable,
+				accepted_upload_types: formValue.accepted_upload_types,
 			};
 			this.formSubmitted.emit({ checkListItem: formGroupStageChecklistItem });
 		}
@@ -1668,9 +1710,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	prepareCustomEmails(): CustomEmail[] {
 		const customEmail: CustomEmail[] = [];
+		const hasIncharge =
+			this.hasInchargeRecruiter ||
+			this.hasInchargeHiringManager ||
+			this.hasInchargeOfficer ||
+			this.hasInchargeCandidate;
 		if (
-			((this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer) &&
-				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
+			(hasIncharge && (!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
 			(this.form?.value?.document && this.form?.value?.two_way_upload) ||
 			this.selectedInputType === REFERENCE_CHECK
 		) {
@@ -1678,14 +1724,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if (
 				this.form?.value?.move_next_stage_incharge_custom_email &&
 				this.form?.value?.incharge_custom_email_enabled &&
-				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) &&
-					(this.hasInchargeRecruiter || this.hasInchargeHiringManager || this.hasInchargeOfficer)) ||
+				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) && hasIncharge) ||
 					(this.form?.value?.document &&
 						this.form?.value?.two_way_upload &&
-						(this.form.value?.level1_incharge?.includes(IN_CHARGE.RECRUITER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
-							this.form.value?.level1_incharge?.includes(IN_CHARGE.AGENCY))))
+						this.stagesBuilderService.isInchargeHasValidUsers({
+							incharges: this.form?.value?.level1_incharge,
+						})))
 			) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_custom_email, level: 1 });
 			}
@@ -1848,7 +1892,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (rejectEmailsList.length) {
 			customEmail.push({
 				action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-				send_to: USER_ACTION.CREATOR,
+				send_to: USER_ACTION.INCHARGE,
 				email_list: rejectEmailsList,
 			});
 		}
@@ -2023,20 +2067,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			inchargeOfficersInputs: this.inchargeOfficersInputs,
 			officers: this.officers,
 		});
-		const inchargeLevels = this?.form?.value?.inchargeLevels;
-		const incharageLevelsLastIndex = inchargeLevels?.length - 1;
-		const inchargeOfficers = inchargeLevels?.[incharageLevelsLastIndex]?.incharge_officers || [];
-		const officerApprovers = this?.form?.value?.levels?.[0]?.officer_approvers || [];
-		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
-		const availableOptions: Option[] = this.filterAvailableOfficersOptions({ officers: this.selectedUsers });
-		//Filter last incharge officer level from first approver officer level
-		this.inchargeOfficersInputs[incharageLevelsLastIndex].options = this.inchargeOfficersInputs[
-			incharageLevelsLastIndex
-		].options?.filter(({ _id }) => !officerApprovers?.includes(_id));
-		this.inchargeOfficers = { ...this.inchargeOfficers, options: availableOptions };
+		this.inchargeOfficers = { ...this.inchargeOfficers };
 		this.officerApprovers = {
 			...this.officerApprovers,
-			options: availableOptions,
 		};
 		this.getCanConfirm(this.form?.getRawValue());
 	}
@@ -2260,5 +2293,24 @@ export class StageChecklistItemFormComponent implements OnInit {
 				return !!(formControl && !formControl.disabled);
 			})
 			.map(([role]) => role);
+	}
+
+	allowedUploadTypesChanged(): void {
+		const formValue = this.form?.value;
+		if (formValue?.[this.documentFileCheckbox.key]) {
+			this.assignDefaultTemplateAllowedFiles({
+				allowedUploadTypes: formValue?.[this.allowedUploadTypesInput.key],
+			});
+		}
+	}
+
+	assignDefaultTemplateAllowedFiles({ allowedUploadTypes }: { allowedUploadTypes?: string[] }): void {
+		this.documentFileUpload = {
+			...this.documentFileUpload,
+			validations: {
+				...this.documentFileUpload.validations,
+				isIn: allowedUploadTypes || [],
+			},
+		};
 	}
 }

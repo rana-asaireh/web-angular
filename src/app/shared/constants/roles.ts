@@ -166,9 +166,11 @@ export const ADMIN_ROLES = {
 	JOB_POST_CHANGE_APPROVERS: 'jobPost_change_approvers',
 	JOB_POST_CHANGE_RECRUITERS: 'jobPost_change_recruiters',
 	JOB_POST_SUGGESTED_CANDIDATES: 'jobPost_suggested_candidates',
+	JOB_POST_ELIGIBLE_CANDIDATES: 'jobPost_eligible_candidates',
 	JOB_POST_ANALYTICS: 'jobPost_analytics',
 	JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS: 'jobPost_recruiter_can_see_all_jobs',
 	JOB_POST_UPDATE_VACANCY_APPROVERS: 'jobPost_update_vacancy_approvers',
+	JOB_POST_CANCEL_JOB_DURING_APPROVAL: 'jobPost_cancel_job_during_approval',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
@@ -183,6 +185,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
+	JOB_APPLICATION_CAN_MANAGE_ON_HOLD: 'jobApplication_can_manage_on_hold',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
@@ -200,6 +203,7 @@ export const ADMIN_ROLES = {
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
 	STAGE_BUILDER_LIST: 'stageBuilder_forJobPost',
 	STAGE_BUILDER_MANAGE_CC_STAKEHOLDER: 'stageBuilder_manage_cc_stakeholder',
+	STAGE_BUILDER_MANAGE_BCC_STAKEHOLDER: 'stageBuilder_manage_bcc_stakeholder',
 	DICTIONARY_SYNC: 'dictionary_sync',
 	DICTIONARY_LIST: 'dictionary_list',
 	DICTIONARY_CREATE: 'dictionary_create',
@@ -381,6 +385,7 @@ export const ADMIN_ROLES = {
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
+	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
 };
 
 export const FIXED_ROLES = {
@@ -443,6 +448,8 @@ export const APPLICANT_ACTIONS_KEYS = {
 	VIEW_DOCUMENTS: 'view_documents',
 	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
 	MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'move_shared_applicant_to_next_stage',
+	PUT_ON_HOLD: 'put_on_hold',
+	RELEASE_HOLD: 'release_hold',
 	RANK_APPLICATION: 'rank_application',
 	PICTURE_AS_PDF: 'picture_as_pdf',
 	SHOW_PROFILE: 'show_profile',
@@ -470,6 +477,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
+	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
 };
 
 export const ROLES_NAVIGATIONS = {

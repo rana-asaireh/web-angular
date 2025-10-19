@@ -44,7 +44,9 @@ export class JobPostImportService {
 		const startDateColIndex = headers.findIndex(col => ['Start date', 'تاريخ بدء الوظيفة '].includes(col));
 		const salaryScaleColCount = startDateColIndex - benefitColIndex - 1;
 		headers.splice(benefitColIndex + 1, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
-		const salaryScale = values.splice(benefitColIndex, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
+		const salaryScale = values
+			.splice(benefitColIndex, salaryScaleColCount > 0 ? salaryScaleColCount : 0)
+			.filter(item => item);
 		const [
 			title,
 			jobCode,
@@ -151,49 +153,58 @@ export class JobPostImportService {
 					?.split(',')
 					?.map((city: string) => city.split(':')[1]?.trim())
 					?.filter(item => item),
-				sector,
+				...(sector && { sector }),
 				...(functionalArea && { functional_area: functionalArea }),
 				minimum_education: minimumEducation,
-				experience_level: applicantExperienceLevel,
-				benefits: benefits
-					?.split(',')
-					?.map(item => item.trim())
-					?.filter(item => item),
-				salary_scale_levels: salaryScale,
-				start_date: new Date(startDate).toISOString(),
-				expiry_date: new Date(expiryDate).toISOString(),
-				years_of_experience_from: yearsOfExperienceFrom,
-				years_of_experience_to: yearsOfExperienceTo,
-				expected_monthly_salary_from: expectedMonthlySalaryFrom,
-				expected_monthly_salary_to: expectedMonthlySalaryTo,
-				salary_currency: salaryCurrency,
+				...(applicantExperienceLevel && { experience_level: applicantExperienceLevel }),
+				...(benefits && {
+					benefits: benefits
+						?.split(',')
+						?.map(item => item.trim())
+						?.filter(item => item),
+				}),
+				...(salaryScale && { salary_scale_levels: salaryScale }),
+				...(startDate && { start_date: new Date(startDate).toISOString() }),
+				...(expiryDate && { expiry_date: new Date(expiryDate).toISOString() }),
+				...(yearsOfExperienceFrom && { years_of_experience_from: yearsOfExperienceFrom }),
+				...(yearsOfExperienceTo && { years_of_experience_to: yearsOfExperienceTo }),
+				...(expectedMonthlySalaryFrom && { expected_monthly_salary_from: expectedMonthlySalaryFrom }),
+				...(expectedMonthlySalaryTo && { expected_monthly_salary_to: expectedMonthlySalaryTo }),
+				...(salaryCurrency && { salary_currency: salaryCurrency }),
 				internal_hiring: internalHiring,
 				...(isNotNullable(targetedDateInternalHiring) && {
 					targeted_date_internal_hiring: new Date(targetedDateInternalHiring).toISOString(),
 				}),
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
-				joining_date: new Date(joiningDate).toISOString(),
-				immediately,
+				...(joiningDate && { joining_date: new Date(joiningDate).toISOString() }),
+				immediately: immediately || false,
 			},
 			preferable: {
-				driving_license: preferableDrivingLicense,
-				country: preferableApplicantCountry,
-				marital_status: preferableMaritalStatus,
-				skills: preferableSkills
-					?.split(',')
-					?.map((skill: string) => skill?.trim())
-					?.filter(item => item),
-				languages: preferableLanguages
-					?.split(',')
-					?.map((language: string) => language?.trim())
-					?.filter(item => item),
-				visa_status: preferableVisaStatus,
-				gender: preferableGender?.trim(),
-				nationalities: preferableNationalities
-					?.split(',')
-					?.map((country: string) => country?.trim())
-					?.filter(item => item),
+				driving_license: preferableDrivingLicense || false,
+				...(preferableApplicantCountry && { country: preferableApplicantCountry }),
+				...(preferableMaritalStatus && { marital_status: preferableMaritalStatus }),
+				...(preferableSkills && {
+					skills: preferableSkills
+						.split(',')
+						.map((skill: string) => skill.trim())
+						.filter(item => item),
+				}),
+				...(preferableLanguages && {
+					languages: preferableLanguages
+						.split(',')
+						.map((language: string) => language.trim())
+						.filter(item => item),
+				}),
+				...(preferableVisaStatus && { visa_status: preferableVisaStatus }),
+				...(preferableGender && { gender: preferableGender?.trim() }),
+				...(preferableNationalities && {
+					nationalities:
+						preferableNationalities
+							?.split(',')
+							?.map((country: string) => country?.trim())
+							?.filter(item => item) || [],
+				}),
 			},
 			selection_criteria: {
 				applicant_location: selectionCriteriaApplicantCountry || false,
@@ -205,7 +216,7 @@ export class JobPostImportService {
 				gender: selectionCriteriaApplicantGender || false,
 				language: selectionCriteriaApplicantLanguage || false,
 				sector: selectionCriteriaSector || false,
-				functional_area: selectionCriteriaFunctionalArea,
+				functional_area: selectionCriteriaFunctionalArea || false,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
@@ -237,9 +248,9 @@ export class JobPostImportService {
 		const hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
 
 		/* this is a function to filter orgStructureUnits data into arrays ,'
-				index of i is OrgStructureUnit
-				index of i+1 is the Approvers for i OrgStructureUnit
-				index of i+2 is the HiringManagers for i OrgStructureUnit */
+                index of i is OrgStructureUnit
+                index of i+1 is the Approvers for i OrgStructureUnit
+                index of i+2 is the HiringManagers for i OrgStructureUnit */
 		for (let i = 0; i <= data.length - 3; i += 3) {
 			if (data[i]) {
 				orgStructureUnits.push(data[i]);

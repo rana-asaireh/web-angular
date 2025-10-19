@@ -35,7 +35,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	}
 
 	intializeApprovers() {
-		this.approversLevels = this.checkItem.can_confirm.filter(({ approvers }: Approver) => approvers.length);
+		this.approversLevels = this.checkItem?.can_confirm?.filter(({ approvers }: Approver) => approvers.length);
 	}
 
 	initializeCounterInput() {

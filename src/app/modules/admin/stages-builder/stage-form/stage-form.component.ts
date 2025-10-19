@@ -69,7 +69,7 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
-			mainHint: 'settings.stages_builder.notify_hiring_managers_hint',
+			mainHint: 'settings.stages_builder.notify_hiring_manager_hint',
 		},
 	};
 	arabicName: InputBase<string> = new TextBox({
@@ -302,7 +302,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.patchValue({
 			name: stageDetails?.translations?.EN.name || stageDetails.name,
 			translationName: stageDetails?.translations?.AR.name || stageDetails.name,
-			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
+			action: stageDetails?.actions?.[0]?._id ?? null,
 			skippable: stageDetails.skippable,
 			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
 			final_stage: stageDetails.fixed ? stageDetails.final_stage : false,
@@ -484,11 +484,15 @@ export class StageFormComponent implements OnInit {
 								cc_stakeholders,
 								cc_stakeholders_emails,
 								cc_stakeholders_roles,
+								bcc_stakeholders,
+								bcc_stakeholders_emails,
+								bcc_stakeholders_roles,
 								request_on_demand,
 								assign_incharge_during_hiring_process,
 								additional_inputs,
 								use_as_variable,
 								allowed_first_level_approvers,
+								accepted_upload_types,
 							}) => {
 								return {
 									_id,
@@ -543,10 +547,14 @@ export class StageFormComponent implements OnInit {
 									cc_stakeholders,
 									cc_stakeholders_emails,
 									cc_stakeholders_roles,
+									bcc_stakeholders,
+									bcc_stakeholders_emails,
+									bcc_stakeholders_roles,
 									request_on_demand,
 									assign_incharge_during_hiring_process,
 									use_as_variable,
 									allowed_first_level_approvers,
+									accepted_upload_types,
 								};
 							},
 						)
@@ -838,6 +846,9 @@ export class StageFormComponent implements OnInit {
 					email: emailItem.email?._id || emailItem.email,
 				})),
 			})),
+			bcc_stakeholders: !!(
+				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
+			),
 		};
 	}
 

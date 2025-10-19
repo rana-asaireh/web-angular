@@ -119,13 +119,13 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
-		if (changes?.stageTemplateRetrigger?.currentValue) {
+		if (!!changes?.stageTemplateRetrigger?.currentValue) {
 			this.stageTemplateChanged();
 		}
-		if (changes.stageTemplate?.currentValue) {
+		if (!!changes.stageTemplate?.currentValue) {
 			this.handleStageTemplateChange();
 		}
-		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
+		if (!!changes.stageClone?.currentValue || !!changes.stageList?.currentValue) {
 			this.handleStageCloneOrListChange();
 		}
 		if (changes.numberOfApplications && this.numberOfApplications && !this.isCopy) {
@@ -145,6 +145,12 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		this.stageClone = this.stageClone.filter(({ _id }: Stage) => stageIds.has(_id));
 	}
 
+	private getSelectedStages({ isCopy }: { isCopy: boolean }): Stage[] {
+		const hasStageClones = !!this.stageClone.length;
+		const useStageClone = this.stageTemplateEnabled ? !isCopy && hasStageClones : hasStageClones;
+		return useStageClone ? this.stageClone : this.stageList;
+	}
+
 	initializeStageListAndStagesDropdown(isCopy: boolean): void {
 		// `this.isCopy` may differ from the `isCopy` parameter.
 		if (this.isCopy || !this.numberOfApplications) {
@@ -157,7 +163,7 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 			...this.stagesDropdown,
 			options: this.getStagesDropdownOptions({ stageList: this.stageList }),
 		};
-		const selectedStages = !isCopy && !!this.stageClone.length ? this.stageClone : this.stageList;
+		const selectedStages = this.getSelectedStages({ isCopy });
 		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
 		}
@@ -257,7 +263,9 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		if (this.stageTemplateEnabled && this.stageTemplate) {
 			this.loadStages(this.stageTemplate || '', false);
 		} else {
-			this.initializeStageListAndStagesDropdown(this.isCopy);
+			if (this.stageList?.length) {
+				this.initializeStageListAndStagesDropdown(this.isCopy);
+			}
 		}
 	}
 

@@ -32,6 +32,7 @@ export interface Stage {
 	order: number;
 	count: number;
 	cc_stakeholders?: boolean;
+	bcc_stakeholders?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
@@ -42,8 +43,10 @@ export interface Stage {
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
+	bcc_stakeholders_roles?: string[];
 	selected_joining_dates?: SelectedDate[];
 	cc_stakeholders_emails?: string[];
+	bcc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
 }
@@ -142,6 +145,9 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	bcc_stakeholders: boolean;
+	bcc_stakeholders_roles: string[];
+	bcc_stakeholders_emails: string[];
 	request_on_demand?: boolean;
 	use_as_variable?: boolean;
 	on_demand?: {
@@ -155,6 +161,7 @@ export interface CheckListItem {
 	defined_incharge?: DefinedIncharges;
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
+	accepted_upload_types?: string[];
 }
 
 export interface DefinedIncharges {
@@ -233,6 +240,7 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders: boolean;
+	bcc_stakeholders: boolean;
 	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
@@ -245,6 +253,8 @@ export interface StageDto {
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
+	bcc_stakeholders_emails: string[];
+	bcc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
 	selected_joining_dates?: SelectedDate[];
 }
@@ -266,9 +276,13 @@ export interface UnsuccessfullStagePayload {
 	rejection_reason: string;
 	cc_stakeholders?: boolean;
 	cc_stakeholders_dropdown?: string[];
+	bcc_stakeholders?: boolean;
+	bcc_stakeholders_dropdown?: string[];
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+	bcc_stakeholders_emails?: string[];
+	bcc_stakeholders_roles?: string[];
 }
 
 export interface IApproversLevels {

@@ -20,10 +20,12 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() showValidations = false;
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
+	@Input() showHint = false;
 	@Input() showWithComment = true;
 	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() formFields: DynamicInput[] | undefined;
+	@Input() excludedDropdownOptions: string[] = [];
 	@Input() availableInputTypes: string[] = [
 		INPUT_BUILDER_TYPES.TEXT_INPUT,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -66,7 +68,14 @@ export class InputBuilderModalComponent implements OnInit {
 		) {
 			if (this.formGroup.valid) {
 				this.activeModal.close({
-					value: this.inputBuilderService.formatPayLoad(this.formGroup, this.inputData),
+					value: this.inputBuilderService.formatPayLoad(
+						this.formGroup,
+						this.inputData,
+						false,
+						false,
+						[],
+						this.showHint,
+					),
 					action: this.action,
 				});
 			}

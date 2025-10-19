@@ -21,7 +21,10 @@
 	[candidateSearchSchema]="candidateSearchSchema"
 	[folderId]="folderId"
 	[isLoading]="isLoading"
+	[selectionActions]="selectionActions"
+	[showSelectAllPages]="showSelectAllPages"
+	[showExportToExcel]="showExportToExcel"
 	(resetSearch)="resetEventHandle()"
 	(pageChanged)="changePage($event)"
-	(bulkCandidateInvited)="bulkInviteCandidates($event)"
+	(bulkActionSubmitted)="bulkActionClicked($event)"
 ></hyr-candidates-list-v2>

@@ -1,5 +1,11 @@
 {
     "man_power_plan": {
+        "multi_approval": "الموافقة المتعددة",
+        "send_to_unsuccessful":"ارسال الى الطلبات غير الناجحة",
+        "perform_action_on_jobs_message_hint": "النظام سينفّذ الإجراء فقط للوظائف التي يمكنك {{action}}.",
+        "approve_action": "الموافقة عليها",
+        "reject_action": "رفضها",
+        "inviews_interview": "المقابلة التقنية بالذكاء الاصطناعي",
         "generating_report" : "جاري إنشاء التقرير، وسيتم إرساله إلى بريدك الإلكتروني.",
         "select_client" : "اختيار العميل",
         "shared_with": "تمت المشاركة مع",
@@ -187,7 +193,7 @@
         "orgStructures": "الهياكل التنظيمية",
         "job_posted_by": "تم نشر الوظيفة بواسطة",
         "posted_by":"تم النشر بواسطة",
-        "reason_for_rejection_title": "سبب الرفض",
+        "rejection_job": "رفض الوظيفة",
         "save": "حفظ",
         "yes": "نعم",
         "no": "لا",
@@ -276,9 +282,17 @@
         "share_via_email": "مشاركة عبر البريد الإلكتروني",
         "share_with_job_posting_services": "مشاركة مع موفري الوظائف",
         "select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف",
+        "pause_with_job_posting_services": "إيقاف مع خدمات نشر الوظائف",
+        "pause_with_job_posting_services_confirmation" : "هل أنت متأكد أنك تريد إيقاف هذا الإعلان الوظيفي مع خدمات نشر الوظائف؟",
+        "job_post_published_on_linkedin_successfully" :"تم نشر الإعلان الوظيفي على لينكدإن بنجاح",
+        "job_post_paused_on_linkedin_successfully" :"تم إيقاف الإعلان الوظيفي على لينكدإن بنجاح",
+        "published_on": "تم النشر في",
+        "paused_on": "تم الإيقاف في",
+        "linkedin_job": "وظيفة لينكدإن",
         "latest_share_at": "أحدث مشاركة في",
         "share_removed_at": "تم حذف المشاركة في",
         "share_with_job_posting_services_response": "مشاركة الإجابة مع موفري الوظائف",
+        "share_as_job_on_provider" :"مشاركة كوظيفة على {{serviceName}}",
         "service_name": "اسم موفر الوظيفة",
         "response": "الإجابة",
         "error": "خطأ",
@@ -326,6 +340,8 @@
         "closes_on":"تغلق بتاريخ",
         "the_application_list_report_will_be_sent_to_your_email":"سيتم إرسال تقرير قائمة الطلبات إلى بريدك الإلكتروني",
         "the_application_list_report_failed":"فشل إنشاء تقرير قائمة الطلبات",
+        "the_applicant_status_report_failed":"فشل إنشاء تقرير حالة المتقدمين",
+        "the_applicant_status_report_will_be_sent_to_your_email":"سيتم إرسال تقرير حالة المتقدمين إلى بريدك الإلكتروني",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
         "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف",
         "organization_structure":"الهيكل التنظيمي للمستخدم",
@@ -360,6 +376,7 @@
         "vacancy_approved_successfully": "تمت الموافقة على الشاغر بنجاح!",
         "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!",
         "salary_scale_units": "وحدات سلم الرواتب",
-        "registration_form_value_not_exists":"تم حذف استمارة أو أكثر من استمارات تسجيل الباحثين عن عمل المستهدفين المرتبطة بهذا الإعلان الوظيفي"
+        "registration_form_value_not_exists":"تم حذف استمارة أو أكثر من استمارات تسجيل الباحثين عن عمل المستهدفين المرتبطة بهذا الإعلان الوظيفي",
+        "job_level": "المستوى الوظيفي"
     }
 }

@@ -52,6 +52,7 @@ export const apiPaths = {
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		sendWebexCodeAuth: environment.apiPath + '/integrations/webex/generate-access-token',
 		sendGoogleMeetAuthCode: environment.apiPath + '/integrations/google/generate-access-token',
+		verifyToken: environment.apiPath + '/auth/verify',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		me: environment.apiPath + '/me',
@@ -61,6 +62,7 @@ export const apiPaths = {
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
+			check: `${environment.apiPath}/auth/saml-check`,
 		},
 	},
 	admin: {
@@ -535,6 +537,7 @@ export const apiPaths = {
 			bulkShortlistCandidates: `${environment.apiPath}/candidate-search/bulk-apply`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
+			onHoldAction: `${environment.apiPath}/job-applications/{id}/on-hold`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
@@ -600,6 +603,7 @@ export const apiPaths = {
 			offerInvitationsHistory: `${environment.apiPath}/job-offer/{id}/onsite-signature-history`,
 			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
+			getAllChecklistItemsCompleted: `${environment.apiPath}/job-applications/{application_id}/checklist`,
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			shareChecklistItem: `${environment.apiPath}/job-applications/{id}/share-checklist-item`,
@@ -632,6 +636,7 @@ export const apiPaths = {
 			},
 			getReferenceCheckEasyApproval: `${environment.apiPath}/job-applications/{application_id}/reference`,
 			checklistVariables: `${environment.apiPath}/job-applications/{application_id}/checklist-variables`,
+			referenceCheckList: `${environment.apiPath}/job-applications/{application_id}/references-list`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -640,6 +645,7 @@ export const apiPaths = {
 			updateBasicDetails: `${environment.apiPath}/job-post/{job_post_id}/basic-details`,
 			assignRecruiter: `${environment.apiPath}/job-post/{job_post_id}/assign-recruiter`,
 			bulkAssignRecruiter: `${environment.apiPath}/job-post/bulk-assign-recruiter`,
+			canAssignRecruiters: `${environment.apiPath}/job-post/{id}/approver-can-assign-recruiter`,
 			getOrgStructuresRecruiters: `${environment.apiPath}/job-post/org-structures-recruiters`,
 			delete: `${environment.apiPath}/job-post/{job_post_id}`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
@@ -660,6 +666,7 @@ export const apiPaths = {
 			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
+			actionViaLinkedInProvider: `${environment.apiPath}/job-post/{id}/linkedin-job-posting`,
 			exportApplications: `${environment.apiPath}/job-post/export`,
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
@@ -893,6 +900,7 @@ export const apiPaths = {
 		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
 		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
+		bulkInviteEligibleCandidates: `${environment.apiPath}/candidate-search/bulk-invite-eligible-candidates`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
@@ -1009,6 +1017,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/field-customization`,
 			getListOfIncludedAndExcludedFields: `${environment.apiPath}/field-customization/fields-visibility`,
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
+			getListOfDisabledFields: `${environment.apiPath}/field-customization/fields-disabled`,
 		},
 	},
 	technicalSupport: {
@@ -1054,6 +1063,11 @@ export const apiPaths = {
 			getInviewsTypes: `${environment.apiPath}/target-profile/types`,
 			getDescriptionFromInviewsType: `${environment.apiPath}/integrations/inviews/{type}/post-description`,
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
+			getInterviews: `${environment.apiPath}/integrations/inviews/interviews`,
+		},
+		nafath: {
+			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
+			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
 		},
 	},
 	notifications: {
@@ -1093,5 +1107,12 @@ export const apiPaths = {
 		submissions: {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
+	},
+	hrAvatar: {
+		getAssessmentList: environment.apiPath + '/hr-avatar-integration/catalog',
+		submitAssessment: environment.apiPath + '/hr-avatar-integration/{id}/order',
+		getStatus:
+			environment.apiPath +
+			'/hr-avatar-integration/status?job_application_id={application_id}&stage_id={stage_id}',
 	},
 };

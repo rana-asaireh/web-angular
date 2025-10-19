@@ -13,7 +13,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
+import { JobCloseOptions, JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { Observable } from 'rxjs';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
@@ -150,6 +150,7 @@ export class JobsV2Service {
 		isCandidateOfferStatusExpired: boolean;
 		isCandidateStatusesNotFound: boolean;
 		isCanAcceptRejectOffer: boolean;
+		isAcceptedByApprovers: boolean;
 	} {
 		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
@@ -210,6 +211,7 @@ export class JobsV2Service {
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
+			isAcceptedByApprovers,
 		};
 	}
 
@@ -271,23 +273,23 @@ export class JobsV2Service {
 
 	openCloseJobPostModal({
 		hiringManagers,
+		confirmationMessage,
+		isMoveCandidateAction = false,
 	}: {
 		hiringManagers: JobPostHiringManager[];
-	}): Observable<{ send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean }> {
+		confirmationMessage?: string;
+		isMoveCandidateAction?: boolean;
+	}): Observable<JobCloseOptions> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
+			modalReference.componentInstance.confirmationMessage = confirmationMessage ?? '';
+			modalReference.componentInstance.isMoveCandidateAction = isMoveCandidateAction;
 			modalReference.result
-				.then(
-					(formValue: {
-						send_email?: boolean;
-						move_to_unsuccessful_stage?: boolean;
-						notify_hiring_managers?: boolean;
-					}) => {
-						subscribe.next(formValue);
-						subscribe.complete();
-					},
-				)
+				.then((formValue: JobCloseOptions) => {
+					subscribe.next(formValue);
+					subscribe.complete();
+				})
 				.catch(() => subscribe.complete());
 		});
 	}

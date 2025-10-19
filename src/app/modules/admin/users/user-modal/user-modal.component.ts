@@ -10,7 +10,6 @@ import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { upperCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
@@ -18,7 +17,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -75,6 +73,12 @@ export class UserModalComponent implements OnInit {
 			isDisabled: false,
 		},
 	});
+	employeeNumber: DynamicInput = {
+		key: 'employee_number',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'settings.admin.users.employee_number',
+		placeholder: 'others.enter_v2',
+	};
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
@@ -116,6 +120,7 @@ export class UserModalComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 		value: true,
 	};
@@ -126,6 +131,7 @@ export class UserModalComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 		value: true,
 	};
@@ -232,27 +238,32 @@ export class UserModalComponent implements OnInit {
 		this.ref.detectChanges();
 	}
 
+	onRoleSelectionChange(): void {
+		const selectedRoles = this.selectedRoles.value || [];
+		const isHiringManagerSelected = selectedRoles.includes(this.hiringManagerId);
+		const requestJobKey = this.canRequestJob.key;
+		const receiveApplicantKey = this.canReceiveApplicant.key;
+		const hiringManagerConfiguration = [
+			{ key: requestJobKey, control: this.form.get(requestJobKey) },
+			{ key: receiveApplicantKey, control: this.form.get(receiveApplicantKey) },
+		];
+		// If the hiring manager role is selected and is the control is already exist in the form don't add it again
+		hiringManagerConfiguration.forEach(({ key, control }) => {
+			if (isHiringManagerSelected && !control) {
+				this.form.patchValue({ [key]: true }, { emitEvent: false });
+			}
+		});
+	}
 	get selectedRoles(): FormControl {
 		return this.form.get('roles') as FormControl;
 	}
 
 	setRolesOptions(roles: Role[]): void {
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			roles.forEach((role: Role) => {
-				if (
-					role.translations &&
-					role.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
-				) {
-					role.name = role.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
-				}
-			});
-		}
-
 		this.roles.options = roles.map((role: any) => {
 			return {
 				id: role._id,
 				key: role._id,
-				value: role.name,
+				value: this.getFieldTranslation.transform(role),
 			};
 		});
 	}
@@ -278,8 +289,6 @@ export class UserModalComponent implements OnInit {
 			[this.canRequestJob.key]: user.can_request_job,
 			[this.canReceiveApplicant.key]: user.can_receive_applicant,
 		});
-		this.canRequestJobUpdated();
-		this.canReceiveApplicantUpdated();
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
 			if (!orgStructureFoundedInOptions) {
@@ -378,7 +387,7 @@ export class UserModalComponent implements OnInit {
 					return {
 						id: role._id,
 						key: role._id,
-						value: role.name,
+						value: this.getFieldTranslation.transform(role),
 					};
 				});
 
@@ -404,19 +413,12 @@ export class UserModalComponent implements OnInit {
 		});
 	}
 
-	canRequestJobUpdated(): void {
-		if (this.form.getRawValue()[this.canRequestJob.key]) {
-			this.form.get(this.canReceiveApplicant.key)?.enable();
-		} else {
-			this.form.get(this.canReceiveApplicant.key)?.disable();
-		}
-	}
+	ensureAtLeastOneSelected({ checkedKey, secondKey }: { checkedKey: string; secondKey: string }): void {
+		const checkedControl = this.form.get(checkedKey);
+		const secondControl = this.form.get(secondKey);
 
-	canReceiveApplicantUpdated(): void {
-		if (this.form.getRawValue()[this.canReceiveApplicant.key]) {
-			this.form.get(this.canRequestJob.key)?.enable();
-		} else {
-			this.form.get(this.canRequestJob.key)?.disable();
+		if (!checkedControl?.value && !secondControl?.value) {
+			secondControl?.setValue(true, { emitEvent: false });
 		}
 	}
 

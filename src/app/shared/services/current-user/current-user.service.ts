@@ -1,5 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
 import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -58,10 +58,9 @@ export class CurrentUserService {
 		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
 	}
 
-	switchPreferredLanguage(lang: string): void {
-		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
-			this.onSwitchPreferredLanguage(lang);
-		});
+	async switchPreferredLanguage(lang: string): Promise<void> {
+		await firstValueFrom(this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang));
+		this.onSwitchPreferredLanguage(lang);
 	}
 
 	onSwitchPreferredLanguage(lang: string) {
@@ -78,15 +77,28 @@ export class CurrentUserService {
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
+	private updateUserSession(): void {
+		const currentUserData = this.getUserData();
+		if (currentUserData) {
+			this.handleUserDataSetId(currentUserData);
+			const rememberMe = !!localStorage.getItem('user');
+			if (rememberMe) {
+				this.localStorageService.setLocalStorageItem('user', JSON.stringify(currentUserData));
+			} else {
+				this.localStorageService.setSessionStorageItem('user', JSON.stringify(currentUserData));
+			}
+		}
+	}
 	// TODO: we should receive language object not just string
-	switchLanguage(lang: string): void {
+	async switchLanguage(lang: string): Promise<void> {
 		// i think here we need to reload the page
 		if (lang !== this.getCurrentLanguage()) {
 			if (this.isCurrentUserLoggedIn()) {
-				this.switchPreferredLanguage(lang);
+				await this.switchPreferredLanguage(lang);
 			} else {
 				this.onSwitchPreferredLanguage(lang);
 			}
+			this.updateUserSession();
 			return;
 		}
 		this.localStorageService.setLocalStorageItem('language', lang);
@@ -230,19 +242,43 @@ export class CurrentUserService {
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-
-			this.setUserDataCookie({ userData, noOfDays: 30 });
+			this.setUserDataCookie({ userData, noOfDays: 30, rememberMe: true });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
-			this.setUserDataCookie({ userData });
+			this.setUserDataCookie({ userData, rememberMe: false });
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
-	setUserDataCookie = ({ userData, noOfDays }: { userData: UserData; noOfDays?: number }) => {
-		const { email, name, full_name, first_name, middle_name, last_name, type } = userData?.user || {};
-		const cookieValue = { email, name, full_name, first_name, middle_name, last_name, type };
+	setUserDataCookie = ({
+		userData,
+		noOfDays,
+		rememberMe,
+	}: {
+		userData: UserData;
+		noOfDays?: number;
+		rememberMe?: boolean;
+	}) => {
+		const {
+			user: { _id: id, email, first_name, last_name, full_name, profile_picture, type },
+			token,
+			refresh_token,
+		} = userData;
+
+		const cookieValue = {
+			_id: id,
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
+			accessToken: token,
+			refreshToken: refresh_token,
+			rememberMe,
+		};
+
 		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
 	};
 

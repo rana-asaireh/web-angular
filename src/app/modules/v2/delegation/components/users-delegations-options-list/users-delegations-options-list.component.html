@@ -1,4 +1,4 @@
-<a class="d-block border-bottom text-left" (click)="isDelegatedUsersSectionShown = !isDelegatedUsersSectionShown">
+<div class="d-block border-bottom text-left" (click)="isDelegatedUsersSectionShown = !isDelegatedUsersSectionShown">
 	<div class="users-delegations-item dropdown-color">
 		<div class="d-flex cursor-pointer p-3">
 			<i class="ri-user-2-fill fs-16"></i>
@@ -22,7 +22,7 @@
 		>
 			{{ 'others.back_to_my_account' | translate }}
 		</p>
-		<ng-container *ngFor="let delegationUser of user?.delegated_users">
+		<ng-container *ngFor="let delegationUser of user?.delegated_users; trackBy: trackByUser">
 			<p
 				ngbDropdownItem
 				*ngIf="delegationUser.user._id !== user?._id"
@@ -33,4 +33,4 @@
 			</p>
 		</ng-container>
 	</div>
-</a>
+</div>
