@@ -2838,6 +2838,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				inputClasses: 'mb-3',
 				labelSize: 'fs-15',
 				isSearchable: true,
+				currentOption: [],
 			},
 			validation: { required: this.isRecruiterDropdownRequired },
 			options,
