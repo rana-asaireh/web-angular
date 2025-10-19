@@ -43,6 +43,9 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 			case 'expert':
 				this.total.fill(100);
 				break;
+			case 'not_found':
+				this.total.fill(0);
+				break;
 		}
 		this.setSkillValue();
 	}
