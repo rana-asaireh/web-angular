@@ -43,6 +43,7 @@
         "keep_your_browser_uptodate": "Keep your browser up-to-date",
         "keep_your_browser_uptodate_hint": "Keeping your internet browser up-to-date is important for both security and ensuring that web pages display properly. Web browsers receive frequent critical updates geared toward fixing known security vulnerabilities and other issues.",
         "dont_share_your_information_with_others": "Don’t share your information with others",
+        "this_is_hidden_field" :"This is a hidden field and will not be visible to users.",
         "dont_share_your_information_with_others_hint": "Requesting personal information is a warning sign. Few companies/websites (if any) will request sensitive financial or personal information from you via email.",
         "share_info_first_step": "When someone asks you for this information by email, you should be wary of their motives.",
         "share_info_second_step": "Make every effort to keep your personal information private.",
