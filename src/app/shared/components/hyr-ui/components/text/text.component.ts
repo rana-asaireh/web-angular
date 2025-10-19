@@ -10,6 +10,7 @@ export class TextComponent implements OnInit {
 	@Input() text = '';
 	@Input() bold = false;
 	@Input() capitalize = false;
+	@Input() isBreakWordAll = false;
 	classes = {};
 
 	ngOnInit(): void {
@@ -21,6 +22,8 @@ export class TextComponent implements OnInit {
 			'text-truncate-one-line': this.withTruncate,
 			'text-capitalize': this.capitalize,
 			'font-weight-bold': this.bold,
+			'break-word': !this.isBreakWordAll,
+			'word-break-all': this.isBreakWordAll,
 		};
 	}
 }
