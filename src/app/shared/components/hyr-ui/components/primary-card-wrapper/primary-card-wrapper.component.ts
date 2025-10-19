@@ -10,6 +10,7 @@ export class PrimaryCardWrapperComponent {
 	@ContentChild('headerTemplate') headerTemplateRef!: TemplateRef<any>;
 	@Input() withPadding = true;
 	@Input() showHeader = true;
+	@Input() withHeaderBorder = true;
 	@Input() background = 'bg-white';
 	@Input() headerBackground: 'bg-primary-5' | 'bg-body' | '' = '';
 	@Input() withH100 = false;

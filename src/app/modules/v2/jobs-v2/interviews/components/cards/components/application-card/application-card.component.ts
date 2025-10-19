@@ -23,6 +23,7 @@ export class ApplicationCardComponent implements OnInit {
 	@Output() actionPerformed = new EventEmitter();
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	websiteSettings!: WebsiteSettings;
+	isAdvancedAiMatchingEnabled = false;
 	currentLanguage = '';
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
@@ -46,8 +47,13 @@ export class ApplicationCardComponent implements OnInit {
 	}
 
 	private initializeData() {
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	getWebsiteSettings() {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isAdvancedAiMatchingEnabled = this.websiteSettings?.enable_advanced_ai_matching;
 	}
 
 	viewJobDetails({ applicantData }: { applicantData: Applicant }) {

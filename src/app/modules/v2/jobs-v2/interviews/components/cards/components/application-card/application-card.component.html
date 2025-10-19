@@ -1,7 +1,7 @@
-<hyr-primary-card-wrapper [withPadding]="false">
+<hyr-primary-card-wrapper [withPadding]="false" [withHeaderBorder]="!isAdvancedAiMatchingEnabled">
 	<ng-template #headerTemplate>
 		<div
-			class="align-items-lg-center d-flex flex-column-reverse flex-md-row flex-wrap justify-content-between row-gap-2 w-100"
+			class="align-items-lg-center d-flex flex-column-reverse flex-md-row flex-wrap justify-content-between row-gap-2 w-100 border rounded-lg p-3"
 		>
 			<div class="col-12 col-md-6 text-left p-0">
 				<p class="d-flex flex-wrap flex-sm-nowrap no-gutters gap-1 mb-2 font-weight-bold">
@@ -56,17 +56,18 @@
 	</ng-template>
 	<ng-template #itemTemplate>
 		<hyr-shared-jobseeker-card
-			*ngIf="!websiteSettings.enable_advanced_ai_matching"
+			*ngIf="!isAdvancedAiMatchingEnabled"
 			[sharedApplication]="applicantData"
 			[currentLanguage]="currentLanguage"
 			[numberOfSkillsToShow]="numberOfSkillsToShow"
 		></hyr-shared-jobseeker-card>
-		<hyr-advanced-application-details
-			*ngIf="websiteSettings.enable_advanced_ai_matching"
-			[applicantData]="applicantData"
-			[currentLanguage]="currentLanguage"
-			[numberOfSkillsToShow]="numberOfSkillsToShow"
-		></hyr-advanced-application-details>
+		<div *ngIf="isAdvancedAiMatchingEnabled" class="mt-n3">
+			<hyr-advanced-application-details
+				[applicantData]="applicantData"
+				[currentLanguage]="currentLanguage"
+				[numberOfSkillsToShow]="numberOfSkillsToShow"
+			></hyr-advanced-application-details>
+		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
 

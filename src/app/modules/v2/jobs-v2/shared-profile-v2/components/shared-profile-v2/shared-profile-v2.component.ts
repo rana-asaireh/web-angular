@@ -30,6 +30,7 @@ export class SharedProfileV2Component implements OnInit {
 	defaultValues = { status: `${SHARED_ITEM_STATUS.PENDING}` };
 	searchInputValue = '';
 	isLoading = true;
+	isAdvancedAiMatchingEnabled = false;
 
 	constructor(
 		private websiteSettingService: WebsiteSettingsService,
@@ -42,9 +43,15 @@ export class SharedProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
+		this.getWebsiteSettings();
+
 		this.setUpLoadSharedApplications();
 		this.getUserCurrentLanguage();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
+		this.isAdvancedAiMatchingEnabled = this.websiteSettings?.enable_advanced_ai_matching;
 	}
 
 	changePage(event: any): void {

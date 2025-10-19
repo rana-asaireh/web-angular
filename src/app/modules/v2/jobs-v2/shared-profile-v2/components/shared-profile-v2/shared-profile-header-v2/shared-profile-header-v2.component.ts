@@ -27,6 +27,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	@Output() applicationUpdated = new EventEmitter();
 	shared: sharedApplication[] = [];
 	isActionButtonsShown = false;
+	isAdvancedAiMatchingEnabled = false;
 	actionSubmitted = false;
 	approverName = '';
 	sharedProfileActionModal!: NgbModalRef;
@@ -62,6 +63,11 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		this.isActionButtonsShown =
 			this.sharedApplication?.current_stage?.stage === this.sharedApplication.shared_status?.stage?._id;
 		this.getSharedWithHiringManagerArray();
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.isAdvancedAiMatchingEnabled = this.websiteSettings?.enable_advanced_ai_matching;
 	}
 
 	getSharedWithHiringManagerArray(): void {

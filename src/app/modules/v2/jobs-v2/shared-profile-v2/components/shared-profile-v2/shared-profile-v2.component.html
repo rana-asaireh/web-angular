@@ -25,6 +25,7 @@
 			<hyr-primary-card-wrapper
 				*ngFor="let sharedApplication of sharedApplicationsList?.docs"
 				[withPadding]="false"
+				[withHeaderBorder]="!isAdvancedAiMatchingEnabled"
 			>
 				<ng-template #headerTemplate>
 					<hyr-shared-profile-header-v2
@@ -42,12 +43,14 @@
 						[currentLanguage]="currentLang"
 						[numberOfSkillsToShow]="numberOfSkillsToShow"
 					></hyr-shared-jobseeker-card>
-					<hyr-advanced-application-details
-						*ngIf="websiteSettings.enable_advanced_ai_matching"
-						[applicantData]="sharedApplication"
-						[currentLanguage]="currentLang"
-						[numberOfSkillsToShow]="numberOfSkillsToShow"
-					></hyr-advanced-application-details>
+					<div class="mt-n3">
+						<hyr-advanced-application-details
+							*ngIf="websiteSettings.enable_advanced_ai_matching"
+							[applicantData]="sharedApplication"
+							[currentLanguage]="currentLang"
+							[numberOfSkillsToShow]="numberOfSkillsToShow"
+						></hyr-advanced-application-details>
+					</div>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</ng-container>
