@@ -20,6 +20,7 @@ import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
 import { INTEGER_WITH_OPTIONAL_MINUS_REGEX, SALARY_TO_BE_OFFERED } from '@shared/constants/general';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { TEXT_BOX_INPUT_TYPE } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -65,7 +66,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		key: 'amount',
 		label: 'settings.offer_settings.amount',
 		placeholder: 'others.enter_v2',
-		type: 'text',
+		type: TEXT_BOX_INPUT_TYPE.TEXT,
 		validation: {
 			required: true,
 		},
