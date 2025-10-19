@@ -2091,7 +2091,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (!this.visibilityFormStatus?.org_structure) {
 			return;
 		}
-		this.updateOrgStructureRelatedData({ id: template.org_structure }, true, false).subscribe(() => {
+		this.updateOrgStructureRelatedData({ id: template.org_structure }, true).subscribe(() => {
 			this.ref.detectChanges();
 			const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
 				const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);

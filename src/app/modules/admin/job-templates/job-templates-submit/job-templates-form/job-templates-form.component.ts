@@ -262,7 +262,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						.getItem(changes?.formValue?.currentValue?.org_structure)
 						.subscribe((orgStructure: OrgStructure) => {
 							this.orgStructureList.push(orgStructure);
-							this.updateOrgStructure(changes);
+							this.updateOrgStructure(changes, true);
 						});
 				}
 			});
@@ -327,100 +327,107 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	updateOrgStructure(changes: SimpleChanges): void {
+	updateOrgStructure(changes: SimpleChanges, disablePreselectionRecruitern = false): void {
 		this.setupDropDownOptions(this.orgStructureList, this.orgStructure);
-		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }).subscribe(() => {
-			this.ref.detectChanges();
-			const orgStructureLevels = {};
+		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }, true).subscribe(
+			() => {
+				this.ref.detectChanges();
+				const orgStructureLevels = {};
 
-			changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
-				if (this.selectedOrgStructure) {
-					orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
+				changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
+					if (this.selectedOrgStructure) {
+						orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
+					}
+				});
+				const salaryScaleUnitsChanges = changes?.formValue?.currentValue?.salary_scale_units;
+				if (salaryScaleUnitsChanges) {
+					this.addSalaryScaleLevels({ salaryScaleUnits: salaryScaleUnitsChanges });
 				}
-			});
-			const salaryScaleUnitsChanges = changes?.formValue?.currentValue?.salary_scale_units;
-			if (salaryScaleUnitsChanges) {
-				this.addSalaryScaleLevels({ salaryScaleUnits: salaryScaleUnitsChanges });
-			}
 
-			this.ref.detectChanges();
-			this.formGroup.patchValue({
-				...changes.formValue.currentValue,
-				sector: changes.formValue.currentValue.sector?._id,
-				functional_area: changes.formValue.currentValue.functional_area?._id,
-				org_structure_units: orgStructureLevels,
-				...(changes.formValue.currentValue.minimum_education && {
-					minimum_education: changes.formValue.currentValue.minimum_education._id,
-				}),
-				...(changes.formValue.currentValue.skills && {
-					skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
-				}),
-				recruiters: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => admin._id),
-				job_title:
-					changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_title ||
-					changes.formValue.currentValue?.job_title,
-				job_description:
-					changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_description ||
-					changes.formValue.currentValue?.job_description,
-				job_requirements:
-					changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_requirements ||
-					changes.formValue.currentValue?.job_requirements,
-			});
-
-			this.recruiters = {
-				...this.recruiters,
-				config: {
-					...this.recruiters.config,
-					currentOption: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => {
-						return {
-							id: 0,
-							key: admin._id,
-							value: admin.full_name,
-						};
+				this.ref.detectChanges();
+				this.formGroup.patchValue({
+					...changes.formValue.currentValue,
+					sector: changes.formValue.currentValue.sector?._id,
+					functional_area: changes.formValue.currentValue.functional_area?._id,
+					org_structure_units: orgStructureLevels,
+					...(changes.formValue.currentValue.minimum_education && {
+						minimum_education: changes.formValue.currentValue.minimum_education._id,
 					}),
-				},
-			};
-			const hiringManagers = {};
-			const approvers = {};
-			this.selectedOrgStructure?.levels.forEach((level, index) => {
-				this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });
-				hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
-					(admin: Admin) => admin._id,
-				);
-				approvers[level._id] = this.formValue.approvers[index]?.admins.map((admin: Admin) => admin._id);
-				this.approverInputs[index] = {
-					...this.approverInputs[index],
-					config: {
-						...this.approverInputs[index].config,
-						currentOption: this.formValue.approvers[index]?.admins.map((admin: Admin) => {
-							return {
-								id: 0,
-								key: admin._id,
-								value: admin.full_name || '',
-							};
-						}),
-					},
-				};
-				this.hiringManagerInputs[index] = {
-					...this.hiringManagerInputs[index],
-					config: {
-						...this.hiringManagerInputs[index].config,
-						currentOption: this.formValue.hiring_managers[index]?.admins.map((admin: Admin) => {
-							return {
-								id: 0,
-								key: admin._id,
-								value: admin.full_name || '',
-							};
-						}),
-					},
-				};
-			});
-			this.ref.detectChanges();
-			this.formGroup.patchValue({
-				hiring_managers: hiringManagers,
-				approvers,
-			});
-		});
+					...(changes.formValue.currentValue.skills && {
+						skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
+					}),
+					recruiters:
+						changes.formValue.currentValue?.recruiters
+							?.map((admin: Admin) => admin._id)
+							.filter((id: string) => this.recruiters.options?.some(option => option._id === id)) || [],
+					job_title:
+						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_title ||
+						changes.formValue.currentValue?.job_title,
+					job_description:
+						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_description ||
+						changes.formValue.currentValue?.job_description,
+					job_requirements:
+						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_requirements ||
+						changes.formValue.currentValue?.job_requirements,
+				});
+				if (disablePreselectionRecruitern) {
+					this.recruiters = {
+						...this.recruiters,
+						config: {
+							...this.recruiters.config,
+							currentOption: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => {
+								return {
+									id: 0,
+									key: admin._id,
+									value: admin.full_name,
+								};
+							}),
+						},
+					};
+				}
+				const hiringManagers = {};
+				const approvers = {};
+
+				this.selectedOrgStructure?.levels.forEach((level, index) => {
+					this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });
+					hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
+						(admin: Admin) => admin._id,
+					);
+					approvers[level._id] = this.formValue.approvers[index]?.admins.map((admin: Admin) => admin._id);
+					this.approverInputs[index] = {
+						...this.approverInputs[index],
+						config: {
+							...this.approverInputs[index].config,
+							currentOption: this.formValue.approvers[index]?.admins.map((admin: Admin) => {
+								return {
+									id: 0,
+									key: admin._id,
+									value: admin.full_name || '',
+								};
+							}),
+						},
+					};
+					this.hiringManagerInputs[index] = {
+						...this.hiringManagerInputs[index],
+						config: {
+							...this.hiringManagerInputs[index].config,
+							currentOption: this.formValue.hiring_managers[index]?.admins.map((admin: Admin) => {
+								return {
+									id: 0,
+									key: admin._id,
+									value: admin.full_name || '',
+								};
+							}),
+						},
+					};
+				});
+				this.ref.detectChanges();
+				this.formGroup.patchValue({
+					hiring_managers: hiringManagers,
+					approvers,
+				});
+			},
+		);
 	}
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
@@ -505,11 +512,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		return this.formGroup.get('org_structure_units') as FormGroup;
 	}
 
-	onOrgStructureChange(event: { id: string; input?: Input }): void {
-		this.onOrgStructureChangeObservable(event).subscribe(() => {});
+	onOrgStructureChange(event: { id: string; input?: Input }, disablePreselectionRecruitern = true): void {
+		this.onOrgStructureChangeObservable(event, disablePreselectionRecruitern).subscribe(() => {});
 	}
 
-	onOrgStructureChangeObservable(event: { id: string; input?: Input }): Observable<void> {
+	onOrgStructureChangeObservable(
+		event: { id: string; input?: Input },
+		disablePreselectionRecruitern = false,
+	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure = this.orgStructureList.find(
 				(orgStructure: OrgStructure) => orgStructure._id === event.id,
@@ -584,15 +594,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						this.onOrgStructureLevelUnitSelected({ level, levelIndex, firstCall: true });
 						this.ref.detectChanges();
 					});
-					this.formGroup.get('recruiters')?.patchValue([], { emitEvent: false });
-					this.recruiters = {
-						...this.recruiters,
-						options: recruiters,
-						config: {
-							...this.recruiters.config,
-							currentOption: {},
-						},
-					};
+
+					if (disablePreselectionRecruitern) {
+						this.recruiters = {
+							...this.recruiters,
+							options: recruiters,
+						};
+						this.formGroup.get('recruiters')?.reset();
+					}
 					subscriber.next();
 				});
 				const levelsFormControlsGroup = this.fb.group(formGroup);
