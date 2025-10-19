@@ -994,8 +994,8 @@ export class JobPostListService {
 			return this.mapApproversToStatusApprovers(jobPost.job_vacancy_approvers || []);
 		} else {
 			return [
-				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.final_approvers || []),
 				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.approvers || []),
+				...this.mapApproversToStatusApprovers(jobPost?.basic_details?.final_approvers || []),
 			];
 		}
 	}
