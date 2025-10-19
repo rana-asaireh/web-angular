@@ -239,7 +239,12 @@
 						(!item.assign_incharge_during_hiring_process || itemValue?.checklist?.defined_incharge?.defined)
 					"
 				>
-					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					<ng-container *ngIf="!showRecTeamMessage; else recTeam">
+						{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					</ng-container>
+					<ng-template #recTeam>
+						{{ 'talent_acquisition.should_be_handled_by_recruitment_team' | translate }}
+					</ng-template>
 					<span
 						class="fs-12 font-italic text-color"
 						*ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()"
@@ -277,11 +282,16 @@
 					lastAction?.created_by?._id !== currentUserObject?._id
 				"
 			>
-				{{ 'talent_acquisition.handled_by' | translate
-				}}<hyr-user-full-name
-					[user]="lastAction?.created_by"
-					[delegatee]="lastAction?.created_by?.delegatee"
-				></hyr-user-full-name>
+				<ng-container *ngIf="!showHandledByRecTeamMessage; else handledByRecTeam">
+					{{ 'talent_acquisition.handled_by' | translate
+					}}<hyr-user-full-name
+						[user]="lastAction?.created_by"
+						[delegatee]="lastAction?.created_by?.delegatee"
+					></hyr-user-full-name>
+				</ng-container>
+				<ng-template #handledByRecTeam>
+					{{ 'talent_acquisition.handled_by_recruitment_team' | translate }}
+				</ng-template>
 			</label>
 			<label
 				class="mb-0 fs-12 font-italic align-self-end text-color"
@@ -297,8 +307,13 @@
 			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
 				{{ 'talent_acquisition.confirmed_by' | translate
 				}}<hyr-user-full-name
+					*ngIf="!isCandidate"
 					[user]="lastAction?.response?.by"
 					[delegatee]="lastAction?.response?.delegatee"
+				></hyr-user-full-name>
+				<hyr-user-full-name
+					*ngIf="isCandidate"
+					[user]="{ full_name: ('talent_acquisition.recruitment_team' | translate) }"
 				></hyr-user-full-name>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
@@ -308,8 +323,12 @@
 			>
 				<hyr-approval-status
 					[status]="APPROVAL_STATUS.APPROVED"
-					[approver]="lastAction?.response?.by"
-					[delegatee]="lastAction?.response?.delegatee"
+					[approver]="
+						isCandidate
+							? { name: ('talent_acquisition.recruitment_team' | translate) }
+							: lastAction?.response?.by
+					"
+					[delegatee]="isCandidate ? undefined : lastAction?.response?.delegatee"
 					approverNameKey="name"
 				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)

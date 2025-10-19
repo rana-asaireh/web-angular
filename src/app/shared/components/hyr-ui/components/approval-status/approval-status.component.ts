@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { APPROVAL_STATUS } from '@shared/constants/general';
 import { Admin } from '@shared/models/admin.model';
@@ -9,7 +9,7 @@ import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 	templateUrl: './approval-status.component.html',
 	styleUrls: ['./approval-status.component.scss'],
 })
-export class ApprovalStatusComponent implements OnInit {
+export class ApprovalStatusComponent implements OnChanges {
 	// TODO:unify user and Admin Types
 	@Input() approver?: Admin[] | Admin | any;
 	@Input() delegatee?: Admin | any;
@@ -23,7 +23,7 @@ export class ApprovalStatusComponent implements OnInit {
 
 	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		if (this.approver) {
 			this.generateApproverName();
 		}

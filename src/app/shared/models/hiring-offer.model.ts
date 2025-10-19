@@ -15,6 +15,7 @@ export interface CreatedBy {
 	last_name: string;
 	full_name?: string;
 	at?: string;
+	delegatee?: Admin;
 }
 
 export interface Approver {

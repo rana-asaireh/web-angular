@@ -17,6 +17,8 @@ export const IN_CHARGE = {
 	HIRING_MANAGER: 'Hiring Manager',
 };
 
+export const IN_CHARGE_REFERENCE = 'Reference';
+
 export const STAKEHOLDERS_USERS_TYPES = {
 	RECRUITER: 'recruiter',
 	HIRING_MANAGER: 'hiring_manager',

@@ -11,6 +11,8 @@ import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-chec
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { deepEqual } from '@shared/utilities/object';
+import { CHECKLIST_INCHARGE_STATUS } from '@shared/constants/stages';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -88,6 +90,24 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			exists: true,
 		},
 	};
+	questionInput: DynamicInput = {
+		key: 'question',
+		label: 'talent_acquisition.question',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		validations: {
+			exists: true,
+		},
+	};
+	questionsCounter = new Counter({
+		key: 'questionsCounter',
+		value: 1,
+		label: '',
+		config: {
+			isDisabled: true,
+			hideTopLabel: true,
+		},
+		validation: { min: 1 },
+	});
 
 	maximumNumberOfReferences = 1;
 	minimumNumberOfReferences = 1;
@@ -95,6 +115,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
 	isJobseeker = false;
+	currentInchargeIndex = 0;
 
 	USER_TYPES = USER_TYPES;
 	constructor(
@@ -113,6 +134,15 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges) {
 		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
 		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
+		this.currentInchargeIndex = 0;
+
+		if (this.itemValue?.checklist?.incharge_levels) {
+			this.currentInchargeIndex =
+				this.itemValue?.checklist?.incharge_levels?.findIndex(
+					level => level.status === CHECKLIST_INCHARGE_STATUS.PENDING,
+				) || 0;
+		}
+
 		if (changes?.lastAction && !deepEqual(changes?.lastAction?.previousValue, changes?.lastAction?.currentValue)) {
 			if (this.formGroup.get('referrersFormArray')) {
 				this.completedForms = [];
@@ -150,23 +180,38 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			...(!this.isJobseeker && {
-				[this.referrerFeedback.key]: [
-					referenceCheck?.reference_feedback ?? '',
-					[requiredValidation, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
-				],
-				[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
-				[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
-				[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
-				[this.submissionDate.key]: [
-					referenceCheck?.reference_submission_date
-						? this.localizedDatePipe.transform(
-								referenceCheck?.reference_submission_date,
-								DEFAULT_DATE_TIME_FORMAT,
-						  )
-						: '',
-				],
-			}),
+			[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
+			[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
+			[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
+			...(!this.isJobseeker &&
+				(this.currentInchargeIndex === 2 || this.currentInchargeIndex === -1) && {
+					[this.referrerFeedback.key]: [
+						referenceCheck?.reference_feedback ?? '',
+						[
+							requiredValidation,
+							Validators.minLength(10),
+							Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT),
+						],
+					],
+					[this.submissionDate.key]: [
+						referenceCheck?.reference_submission_date
+							? this.localizedDatePipe.transform(
+									referenceCheck?.reference_submission_date,
+									DEFAULT_DATE_TIME_FORMAT,
+							  )
+							: '',
+					],
+				}),
+			[this.questionsCounter.key]: [1],
+			feedback_questions: referenceCheck?.feedback_questions?.length
+				? this.fb.array(
+						referenceCheck.feedback_questions.map(question =>
+							this.fb.group({
+								[this.questionInput.key]: [question.question, Validators.required],
+							}),
+						),
+				  )
+				: new FormArray([new FormGroup({})]),
 		});
 
 		this.referrerFormArray.push(formToAdd);
@@ -181,9 +226,26 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		return this.formGroup.controls.referrersFormArray as FormArray;
 	}
 
+	getFeedbackQuestionsFormArray(index: number): FormArray {
+		return this.referrerFormArray.at(index).get('feedback_questions') as FormArray;
+	}
+
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
 		return (
 			!this.enabledChecklistItem || this.isFirstLevelInCharge || !this.lastAction || this.completedForms[index]
 		);
+	}
+
+	addFeedbackQuestion({ index }: { index: number }): void {
+		this.getFeedbackQuestionsFormArray(index).push(new FormGroup({}));
+	}
+
+	removeFeedbackQuestion({ index }: { index: number }): void {
+		const feedbackQuestions = this.getFeedbackQuestionsFormArray(index);
+
+		if (feedbackQuestions.length === 1) {
+			return;
+		}
+		feedbackQuestions.removeAt(feedbackQuestions.length - 1);
 	}
 }
