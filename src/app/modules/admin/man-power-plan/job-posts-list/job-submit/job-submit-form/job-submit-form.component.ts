@@ -2797,7 +2797,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.isSiteEmployer ||
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
-			const params: { name: string; value: any }[] = [{ name: 'status', value: 'active' }];
+			const params: { name: string; value: string }[] = [{ name: 'status', value: 'active' }];
 
 			if (this.selectedOrgStructure?._id) {
 				params.push({

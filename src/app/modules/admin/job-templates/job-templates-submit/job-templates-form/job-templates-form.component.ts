@@ -262,7 +262,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						.getItem(changes?.formValue?.currentValue?.org_structure)
 						.subscribe((orgStructure: OrgStructure) => {
 							this.orgStructureList.push(orgStructure);
-							this.updateOrgStructure(changes, true);
+							this.updateOrgStructure(changes);
 						});
 				}
 			});
@@ -327,7 +327,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	updateOrgStructure(changes: SimpleChanges, IsOnOrgStructerChange = false): void {
+	updateOrgStructure(changes: SimpleChanges): void {
 		this.setupDropDownOptions(this.orgStructureList, this.orgStructure);
 		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }, true).subscribe(
 			() => {
@@ -367,21 +367,19 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_requirements ||
 						changes.formValue.currentValue?.job_requirements,
 				});
-				if (IsOnOrgStructerChange) {
-					this.recruiters = {
-						...this.recruiters,
-						config: {
-							...this.recruiters.config,
-							currentOption: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => {
-								return {
-									id: 0,
-									key: admin._id,
-									value: admin.full_name,
-								};
-							}),
-						},
-					};
-				}
+				this.recruiters = {
+					...this.recruiters,
+					config: {
+						...this.recruiters.config,
+						currentOption: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => {
+							return {
+								id: 0,
+								key: admin._id,
+								value: admin.full_name,
+							};
+						}),
+					},
+				};
 				const hiringManagers = {};
 				const approvers = {};
 
@@ -594,6 +592,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.recruiters = {
 						...this.recruiters,
 						options: recruiters,
+						config: {
+							...this.recruiters.config,
+							currentOption: [],
+						},
 					};
 					if (IsOnOrgStructerChange) {
 						this.formGroup.get('recruiters')?.reset();
