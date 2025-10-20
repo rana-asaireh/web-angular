@@ -819,7 +819,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 						document_content: document.content,
 						hospital: response.hospital,
 					};
-					console.log('0');
 					this.checklistActionService
 						.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
 						.subscribe(
