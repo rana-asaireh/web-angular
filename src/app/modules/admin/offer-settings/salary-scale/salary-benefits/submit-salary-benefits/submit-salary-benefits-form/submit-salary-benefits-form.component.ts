@@ -72,7 +72,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		},
 		config: {
 			pattern: INTEGER_WITH_OPTIONAL_MINUS_REGEX,
-			allowCustomPattern: true,
+			enableKeypressPatternValidation: true,
 		},
 	});
 	formula: InputBase<string> = new TextArea({
