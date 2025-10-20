@@ -1,5 +1,5 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { ActionCategory, Approver, CheckListItem, InchargeLevels } from '@shared/models/stages.model';
+import { ActionCategory, Approver, CheckListItem, InchargeLevels, Stage } from '@shared/models/stages.model';
 import { Injectable } from '@angular/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -123,6 +123,88 @@ export class ChecklistItemService {
 		return !!(isHiringManager && (isHiringManagerInJobPost || isHiringManagerInOrgStructureAssignedToJobPost));
 	}
 
+	filterStageCategories({
+		stage,
+		jobPost,
+		application,
+	}: {
+		stage: Stage;
+		jobPost?: JobPostGETModel;
+		application?: Applicant;
+	}): ActionCategory[] {
+		return (
+			stage?.categories
+				?.map(category => {
+					return {
+						...category,
+						check_list: category?.check_list?.filter(checklistItem =>
+							this.isChecklistItemMatchedWithCandidateAndJobPost({
+								checklistItem,
+								jobPost,
+								application,
+							}),
+						),
+					};
+				})
+				?.filter(category => category.check_list && category.check_list.length > 0) || []
+		);
+	}
+
+	isChecklistItemMatchedWithCandidateAndJobPost({
+		checklistItem,
+		jobPost,
+		application,
+	}: {
+		checklistItem: CheckListItem;
+		jobPost?: JobPostGETModel | null;
+		application?: Applicant;
+	}): boolean {
+		const matchedProjectLocation = checklistItem?.project_locations?.some(
+			(location: any) => location?._id === jobPost?.extra_details?.job_country?._id,
+		);
+		// check if candidate nationality matches
+		const candidateNationalityMatched =
+			!application ||
+			checklistItem?.candidate_nationalities?.some(
+				(nationality: any) =>
+					nationality._id ===
+					(application?.jobseeker?.nationality?._id || application?.jobseeker?.nationality),
+			);
+		// check if candidate country of residence matches
+		const candidateCountryOfResidenceMatched =
+			!application ||
+			checklistItem?.countries_of_residence?.some(
+				(country: any) =>
+					country._id ===
+					(application?.jobseeker?.current_country_of_residence?._id ||
+						application?.jobseeker?.current_country_of_residence),
+			);
+
+		return (
+			// if exclude and not match or not exclude and match or no locations selected at all
+			((checklistItem?.exclude_project_locations && !matchedProjectLocation) ||
+				(!checklistItem?.exclude_project_locations && matchedProjectLocation) ||
+				!checklistItem?.project_locations?.length) &&
+			// if exclude and not match or not exclude and match or no nationalities selected at all
+			((checklistItem?.exclude_candidate_nationalities && !candidateNationalityMatched) ||
+				(!checklistItem?.exclude_candidate_nationalities && candidateNationalityMatched) ||
+				!checklistItem?.candidate_nationalities?.length) &&
+			// if exclude and not match or not exclude and match or no countries selected at all
+			((checklistItem?.exclude_countries_of_residence && !candidateCountryOfResidenceMatched) ||
+				(!checklistItem?.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
+				!checklistItem?.countries_of_residence?.length) &&
+			// check if salary scale units in checklist item exact matches salary scale units in jobPost
+			(!checklistItem?.salary_scale_units?.length ||
+				checklistItem?.salary_scale_units?.length ===
+					jobPost?.extra_details.salary_scale_units?.filter(unit =>
+						checklistItem?.salary_scale_units?.some(
+							unitItem =>
+								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
+						),
+					)?.length)
+		);
+	}
+
 	showChecklistItem({
 		item,
 		jobPost,
@@ -152,50 +234,17 @@ export class ChecklistItemService {
 		) {
 			return hasHiringProcessPermission || isRecruiter;
 		}
-
-		// check if job post location match
-		const matchedProjectLocation = item?.project_locations?.some(
-			(location: any) => location._id === jobPost?.extra_details?.job_country?._id,
-		);
-		// check if candidate nationality matches
-		const candidateNationalityMatched = item?.candidate_nationalities?.some(
-			(nationality: any) =>
-				nationality._id === (application.jobseeker.nationality?._id || application.jobseeker.nationality),
-		);
-		// check if candidate country of residence matches
-		const candidateCountryOfResidenceMatched = item?.countries_of_residence?.some(
-			(country: any) =>
-				country._id ===
-				(application.jobseeker.current_country_of_residence?._id ||
-					application.jobseeker.current_country_of_residence),
-		);
 		if (item.actions?.[0]?.created_by?._id?._id === this.userId) {
 			return true;
 		}
 
-		if (
-			// if exclude and not match or not exclude and match or no locations selected at all
-			((item.exclude_project_locations && !matchedProjectLocation) ||
-				(!item.exclude_project_locations && matchedProjectLocation) ||
-				!item?.project_locations?.length) &&
-			// if exclude and not match or not exclude and match or no nationalities selected at all
-			((item.exclude_candidate_nationalities && !candidateNationalityMatched) ||
-				(!item.exclude_candidate_nationalities && candidateNationalityMatched) ||
-				!item?.candidate_nationalities?.length) &&
-			// if exclude and not match or not exclude and match or no countries selected at all
-			((item.exclude_countries_of_residence && !candidateCountryOfResidenceMatched) ||
-				(!item.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
-				!item?.countries_of_residence?.length) &&
-			// check if salary scale units in checklist item exact matches salary scale units in jobPost
-			(!item.salary_scale_units?.length ||
-				item.salary_scale_units?.length ===
-					jobPost?.extra_details.salary_scale_units?.filter(unit =>
-						item.salary_scale_units?.some(
-							unitItem =>
-								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
-						),
-					)?.length)
-		) {
+		const isChecklistItemMatchedWithCandidateAndJobPost = this.isChecklistItemMatchedWithCandidateAndJobPost({
+			checklistItem: item,
+			jobPost,
+			application,
+		});
+
+		if (isChecklistItemMatchedWithCandidateAndJobPost) {
 			//check if the current incharge user did the action before
 			if (this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })) {
 				return true;
