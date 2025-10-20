@@ -162,9 +162,12 @@ export class ChecklistItemService {
 		const matchedProjectLocation = checklistItem?.project_locations?.some(
 			(location: any) => location?._id === jobPost?.extra_details?.job_country?._id,
 		);
+		// in case if it was bulk feedback , so we have alot of applications , we consider it as matched
+		const isApplicationMissing = !application;
+
 		// check if candidate nationality matches
 		const candidateNationalityMatched =
-			!application ||
+			isApplicationMissing ||
 			checklistItem?.candidate_nationalities?.some(
 				(nationality: any) =>
 					nationality._id ===
@@ -172,7 +175,7 @@ export class ChecklistItemService {
 			);
 		// check if candidate country of residence matches
 		const candidateCountryOfResidenceMatched =
-			!application ||
+			isApplicationMissing ||
 			checklistItem?.countries_of_residence?.some(
 				(country: any) =>
 					country._id ===
