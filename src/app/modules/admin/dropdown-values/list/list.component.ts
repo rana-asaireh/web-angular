@@ -113,7 +113,6 @@ export class ListComponent implements OnInit, OnChanges {
 			// as it is has it is own route
 			([{}, params]) => {
 				const { dropdownType = this.dropdownType || '' } = this.activatedRoute.snapshot.params;
-				console.log('dropdownType', dropdownType);
 				const queryParams = this.activatedRoute.snapshot.queryParams;
 				if (dropdownType) {
 					this.list = null;
