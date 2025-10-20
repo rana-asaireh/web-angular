@@ -41,6 +41,9 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ChecklistItemService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -65,6 +68,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		count: 0,
 	};
 	@Input() jobPostId = '';
+	@Input() jobDetails?: JobPost | JobPostGETModel;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
@@ -177,6 +181,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private stageBuilderService: StagesBuilderService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -358,13 +363,6 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			({ _id, actions }) => _id === selectedStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
 	}
-	private getCategoriesWithChecklist({
-		checklistWithUploadStage,
-	}: {
-		checklistWithUploadStage: Stage;
-	}): ActionCategory[] {
-		return checklistWithUploadStage.categories?.filter(category => category.check_list?.length) || [];
-	}
 
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
@@ -375,8 +373,9 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			const checklistWithUploadStage = this.getChecklistWithUploadStage({ selectedStage });
 			let categoriesWithChecklist: ActionCategory[] = [];
 			if (checklistWithUploadStage) {
-				categoriesWithChecklist = this.getCategoriesWithChecklist({
-					checklistWithUploadStage,
+				categoriesWithChecklist = this.checklistItemService.filterStageCategories({
+					stage: checklistWithUploadStage,
+					jobPost: this.jobDetails as JobPostGETModel,
 				});
 			}
 
