@@ -766,6 +766,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 						if (
 							response.actions?.length &&
 							!response.actions[0]?.file &&
+							response.actions[0].input_definition?.answer?.length &&
 							response.actions[0].input_definition.type === DYNAMIC_DOCUMENT
 						) {
 							observables.push(this.updateCheckListItem(response));
@@ -818,6 +819,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 						document_content: document.content,
 						hospital: response.hospital,
 					};
+					console.log('0');
 					this.checklistActionService
 						.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
 						.subscribe(
