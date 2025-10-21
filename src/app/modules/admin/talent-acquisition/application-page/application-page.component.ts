@@ -310,4 +310,8 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 				},
 			});
 	}
+
+	get totalRating(): number {
+		return Number((this.profile?.total_rating ?? 0).toFixed(2));
+	}
 }
