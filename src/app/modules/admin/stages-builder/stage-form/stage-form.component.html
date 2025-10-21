@@ -65,11 +65,13 @@
 							[formGroup]="form"
 							[itemDetails]="stageDetails"
 							[canAddEmail]="true"
+							[showOfficerOption]="isChecklistWithUploadStageAction"
 						></hyr-cc-stakeholder>
 						<hyr-bcc-stakeholder
 							[formGroup]="form"
 							[itemDetails]="stageDetails"
 							[canAddEmail]="true"
+							[showOfficerOption]="isChecklistWithUploadStageAction"
 						></hyr-bcc-stakeholder>
 						<ng-container *ngIf="!stageDetails?.fixed">
 							<hyr-form-input
