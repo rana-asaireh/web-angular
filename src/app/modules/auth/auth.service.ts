@@ -31,6 +31,8 @@ import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-plat
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 import { ApiResponse } from '@shared/models/api-response';
+import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
+import { isRememberMe } from '@shared/utilities/helpers';
 
 @Injectable({
 	providedIn: 'root',
@@ -62,6 +64,7 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -750,11 +753,19 @@ export class AuthService {
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
-				userData = this.prepareUserData(userData);
-				this.currentUserService.setUserData(userData, true);
-				this.currentUserService?.setToken(token);
-				location.replace(this.currentUserService.getUserDefaultPage());
-				return { user: userData.user, token, refresh_token };
+				const decryptedUserData = this.prepareUserData(userData);
+				const rememberMe = isRememberMe();
+				this.nextJsIntegrationService
+					.setCurrentUserCookie({ userData: { ...decryptedUserData, refresh_token, token }, rememberMe })
+					.subscribe({
+						next: () => {
+							this.currentUserService.setUserData(decryptedUserData, rememberMe);
+							this.currentUserService?.setToken(token);
+							location.replace(this.currentUserService.getUserDefaultPage());
+						},
+					});
+
+				return { user: decryptedUserData.user, token, refresh_token };
 			}),
 		);
 	}
@@ -928,19 +939,26 @@ export class AuthService {
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
-				userData = this.prepareUserData(userData);
-				this.currentUserService.setUserData(userData, true);
-				this.currentUserService?.setToken(token);
-				const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
-				if (withDelay) {
-					setTimeout(() => {
-						location.replace(redirectPath);
-					}, SWITCH_TO_DELEGATED_USER_DELAY);
-				} else {
-					location.replace(redirectPath);
-				}
+				const decryptedUserData = this.prepareUserData(userData);
+				const rememberMe = isRememberMe();
+				this.nextJsIntegrationService
+					.setCurrentUserCookie({ userData: { ...decryptedUserData, refresh_token, token }, rememberMe })
+					.subscribe({
+						next: () => {
+							this.currentUserService.setUserData(decryptedUserData, rememberMe);
+							this.currentUserService?.setToken(token);
+							const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+							if (withDelay) {
+								setTimeout(() => {
+									location.replace(redirectPath);
+								}, SWITCH_TO_DELEGATED_USER_DELAY);
+							} else {
+								location.replace(redirectPath);
+							}
+						},
+					});
 
-				return { user: userData.user, token, refresh_token };
+				return { user: decryptedUserData.user, token, refresh_token };
 			}),
 		);
 	}

@@ -31,6 +31,7 @@ import { Subscription } from 'rxjs';
 
 import { RecaptchaService } from '../recaptcha.service';
 import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
+import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -97,6 +98,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private ngZone: NgZone,
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {}
 
 	ngOnInit(): void {
@@ -319,10 +321,14 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.errorMsg = '';
 		loginData.uae_pass_token = this.uaePassAccessToken;
 		this.authService[this.adminView ? 'adminLogin' : 'login'](loginData).subscribe(
-			(data: { userData: any; rememberMe: boolean }) => {
+			(data: { userData: UserData; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
-					this.setUserData(data.userData, data.rememberMe);
+					this.nextJsIntegrationService
+						.setCurrentUserCookie({ userData: data.userData, rememberMe: data.rememberMe })
+						.subscribe(() => {
+							this.setUserData(data.userData, data.rememberMe);
+						});
 				}
 			},
 			error => {
