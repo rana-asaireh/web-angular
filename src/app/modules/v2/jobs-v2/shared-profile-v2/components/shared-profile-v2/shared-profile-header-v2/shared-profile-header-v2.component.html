@@ -91,6 +91,7 @@
 
 
 
+
 				}}<hyr-on-hold-status [onHold]="sharedApplication?.on_hold"></hyr-on-hold-status
 			></span>
 		</p>
@@ -133,7 +134,13 @@
 						? 'talent_acquisition.approved_by'
 						: 'talent_acquisition.rejected_by'
 					) | translate
-				}}: <span class="text-primary">{{ approverName }}</span>
+				}}:
+				<span class="text-primary"
+					><hyr-user-full-name
+						[user]="{ full_name: approverName }"
+						[delegatee]="sharedApplication?.shared_status?.delegatee"
+					></hyr-user-full-name
+				></span>
 			</p>
 		</span>
 		<div

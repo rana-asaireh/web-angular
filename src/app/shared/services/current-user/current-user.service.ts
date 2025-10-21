@@ -315,6 +315,10 @@ export class CurrentUserService {
 		return parsedCurrentUserData as UserData;
 	}
 
+	getUserId(): string {
+		return this.getUserData()?.user?._id;
+	}
+
 	/**
 	 * Get user data based where its add [local storage, session storage]
 	 * @return observer object
@@ -736,10 +740,5 @@ export class CurrentUserService {
 
 	isLoggedInAndNotJobSeeker(): boolean {
 		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
-	}
-
-	isCurrentUserOrOnBehalfUserExist({ targetUserId }: { targetUserId: string }): boolean {
-		const { _id: currentUserId, on_behalf } = this.getUserData()?.user || {};
-		return (on_behalf?._id ? on_behalf._id : currentUserId) === targetUserId;
 	}
 }

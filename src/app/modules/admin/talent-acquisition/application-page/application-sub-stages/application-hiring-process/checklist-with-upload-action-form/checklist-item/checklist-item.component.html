@@ -286,11 +286,11 @@
 				"
 			>
 				<ng-container *ngIf="!showHandledByRecTeamMessage; else handledByRecTeam">
-					{{
-						'talent_acquisition.handled_by'
-							| translate
-								: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
-					}}
+					{{ 'talent_acquisition.handled_by' | translate
+					}}<hyr-user-full-name
+						[user]="lastAction?.created_by"
+						[delegatee]="lastAction?.created_by?.delegatee"
+					></hyr-user-full-name>
 				</ng-container>
 				<ng-template #handledByRecTeam>
 					{{ 'talent_acquisition.handled_by_recruitment_team' | translate }}
@@ -308,15 +308,16 @@
 				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
 			</label>
 			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
-				{{
-					'talent_acquisition.confirmed_by'
-						| translate
-							: {
-									confirmedBy: isCandidate
-										? ('talent_acquisition.recruitment_team' | translate)
-										: lastAction?.response?.by?.name
-							  }
-				}}
+				{{ 'talent_acquisition.confirmed_by' | translate
+				}}<hyr-user-full-name
+					*ngIf="!isCandidate"
+					[user]="lastAction?.response?.by"
+					[delegatee]="lastAction?.response?.delegatee"
+				></hyr-user-full-name>
+				<hyr-user-full-name
+					*ngIf="isCandidate"
+					[user]="{ full_name: ('talent_acquisition.recruitment_team' | translate) }"
+				></hyr-user-full-name>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
 			<label
@@ -330,7 +331,7 @@
 							? { name: ('talent_acquisition.recruitment_team' | translate) }
 							: lastAction?.response?.by
 					"
-					[onBehalf]="isCandidate ? undefined : lastAction?.response?.on_behalf"
+					[delegatee]="isCandidate ? undefined : lastAction?.response?.delegatee"
 					approverNameKey="name"
 				></hyr-approval-status>
 				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
