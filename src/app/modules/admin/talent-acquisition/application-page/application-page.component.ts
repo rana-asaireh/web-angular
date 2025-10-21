@@ -311,7 +311,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 				},
 			});
 	}
-	formatAsNumber(value: string | number | null | undefined): number {
+	formatAsNumber(value: string | number | null): number {
 		const totalRating = Number(value);
 		return isNaN(totalRating) ? 0 : totalRating;
 	}
