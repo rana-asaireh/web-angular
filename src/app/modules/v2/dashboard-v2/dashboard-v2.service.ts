@@ -39,10 +39,10 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
 import { UsersService } from '@modules/admin/users/services/users.service';
+import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
-import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
