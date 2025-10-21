@@ -37,14 +37,14 @@
 		<div class="col-12 col-xl-4 px-2">
 			<!-- AI Matching Score with progress bars -->
 			<div
-				class="d-flex flex-wrap flex-column-reverse flex-xxl-row align-content-center justify-content-center justify-content-xxl-start gradient-border-element ai-matching-container min-h-100 rounded-lg row-gap-3 py-3"
+				class="d-flex flex-wrap flex-column-reverse flex-xxl-row align-content-center justify-content-center justify-content-xxl-start gradient-border-element ai-matching-container min-h-100 rounded-lg row-gap-3"
 			>
 				<div class="col-12" *ngIf="isInProcessing">
 					<ng-container [ngTemplateOutlet]="processingTemplate"></ng-container>
 				</div>
 
 				<ng-container *ngIf="canShowResults">
-					<div class="d-flex flex-wrap col-xxl-7 col-12 px-2 row-gap-3 mb-xxl-0 mb-3">
+					<div class="d-flex flex-wrap col-xxl-7 col-12 p-2 row-gap-3 mb-xxl-0 mb-3">
 						<div class="col-12 px-2">
 							<ng-container
 								[ngTemplateOutlet]="progressBar"
@@ -74,7 +74,7 @@
 						</div>
 					</div>
 
-					<div class="col-12 px-2 text-center col-xxl-5">
+					<div class="col-12 p-2 text-center col-xxl-5">
 						<hyr-circle-progress-bar
 							[value]="totalAdvancedMatchingScore"
 							color="#0577E4"

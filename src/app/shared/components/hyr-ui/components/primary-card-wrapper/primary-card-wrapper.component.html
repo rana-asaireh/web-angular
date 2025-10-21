@@ -12,8 +12,8 @@
 	]"
 >
 	<div
-		class="d-flex justify-content-between p-3 align-items-center flex-wrap"
-		[ngClass]="[headerBackground, withHeaderBorder ? 'border-bottom' : '']"
+		class="border-bottom d-flex justify-content-between p-3 align-items-center flex-wrap"
+		[ngClass]="[headerBackground]"
 		*ngIf="showHeader"
 	>
 		<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
