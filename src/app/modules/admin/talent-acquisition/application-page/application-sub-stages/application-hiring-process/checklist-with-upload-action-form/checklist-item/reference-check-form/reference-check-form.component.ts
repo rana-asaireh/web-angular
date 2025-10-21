@@ -180,9 +180,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			});
 		}
 	}
-	testsss(test: any) {
-		console.log(test);
-	}
 
 	addFormArrayToFormGroup(referenceCheck?: ReferenceCheckEasyApprovalDetails) {
 		const { feedback_questions, reference_feedback } = referenceCheck || {};
