@@ -91,6 +91,7 @@
         "beginner": "Beginner",
         "intermediate": "Intermediate",
         "expert": "Expert",
+        "not_found": "N/A",
         "skills": "Skills",
         "add_3_to_5_skills": "Add 3-5 Skills",
         "add_up_to_5_skills": "Add Up To 5 Skills",
