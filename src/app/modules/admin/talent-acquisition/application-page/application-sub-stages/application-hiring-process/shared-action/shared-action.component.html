@@ -102,8 +102,10 @@
 	<hyr-date [date]="sharedWithHiringManager[index].at" class="fs-12 text-color mb-1"></hyr-date>
 	<div class="row m-0">
 		<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[index].by | fullName }}</span>
-		<span class="d-flex p-0 text-color" style="width: 200px">
-			(<hyr-text [isBreakWordAll]="true" [text]="getRolesByString({ index: index })"></hyr-text>)
+		<span class="d-flex p-0 text-color">
+			<span>(</span>
+			<hyr-text style="max-width: 200px" [text]="getRolesByString({ index: index })"></hyr-text>
+			<span>)</span>
 		</span>
 	</div>
 </ng-template>
