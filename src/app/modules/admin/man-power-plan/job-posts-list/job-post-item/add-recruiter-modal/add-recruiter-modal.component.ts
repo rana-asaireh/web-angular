@@ -127,11 +127,7 @@ export class AddRecruiterModalComponent implements OnInit {
 
 	prepareApiDataForBulkApprove(): void {
 		this.orgStructureList.forEach((orgStructure, index: number) => {
-			if (this.form?.value?.orgStructureRecruiters[index]?.recruiters) {
-				orgStructure.recruitersList = this.form?.value?.orgStructureRecruiters[index]?.recruiters;
-			} else {
-				orgStructure.recruitersList = [];
-			}
+			orgStructure.recruitersList = this.form?.value?.orgStructureRecruiters?.[index]?.recruiters || [];
 		});
 	}
 	onSubmit(): void {
