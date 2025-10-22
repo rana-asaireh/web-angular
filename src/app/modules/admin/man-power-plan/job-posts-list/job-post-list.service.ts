@@ -244,7 +244,6 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
 			icon: 'ri-briefcase-4-fill',
 		},
-		this.cancelApprovalAction,
 	];
 
 	budgetVacancyApprovalActions = [
@@ -267,6 +266,7 @@ export class JobPostListService {
 			toastMessage: 'man_power_plan.vacancy_approved_successfully',
 		},
 	];
+	currentUserId = '';
 
 	jobPostActions = {
 		editJob: (event: JobPostActionClickedEvent) => this.openJobPostSubmit(event),
@@ -285,6 +285,7 @@ export class JobPostListService {
 		private toastService: ToastService,
 		private getFieldTranslation: getFieldTranslationPipe,
 	) {
+		this.currentUserId = this.currentUserService.getUserId();
 		this.currentUserLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
@@ -675,9 +676,8 @@ export class JobPostListService {
 	}
 
 	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
-		const defaultActions = this.getActionsByKeys({
-			keys: [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB],
-		});
+		const jobActionKeys = [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB];
+		const defaultActions = this.getActionsBasedOnRole().filter(({ key }) => jobActionKeys.includes(key));
 		const canCancelApproval = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
 		);
@@ -701,9 +701,10 @@ export class JobPostListService {
 		const currentApprover = jobPost.job_vacancy_approvers?.find(
 			({ status }) => !status || status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
 		);
-		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+		const isCurrentUserTurn = this.isUserCurrentApprover({
+			approvers: currentApprover?.admins || [],
+			currentUserId: this.currentUserId,
+		});
 
 		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
 		if (canPerformAction) {
@@ -713,15 +714,17 @@ export class JobPostListService {
 		return defaultActions;
 	}
 
+	isUserCurrentApprover({ approvers, currentUserId }: { approvers: Admin[]; currentUserId: string }): boolean {
+		return !!approvers?.some(({ _id }) => _id === currentUserId);
+	}
+
 	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {
 		return this.allJobPostActions.filter(({ key }) => keys.includes(key));
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
 		return approvers.some(approver =>
-			approver.admins.some(({ _id }) =>
-				this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-			),
+			this.isUserCurrentApprover({ approvers: approver.admins, currentUserId: this.currentUserId }),
 		);
 	}
 
@@ -730,9 +733,7 @@ export class JobPostListService {
 	}
 
 	isCurrentUserActionTurn(jobPost: JobPostGETModel | JobPostItem): boolean {
-		return jobPost?.current_approvers?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+		return jobPost?.current_approvers?.some(({ _id }) => this.currentUserId === _id);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel | JobPostItem): boolean {

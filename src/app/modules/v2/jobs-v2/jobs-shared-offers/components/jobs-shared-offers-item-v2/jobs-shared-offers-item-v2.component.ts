@@ -70,6 +70,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isCandidateStatusesNotFound = false;
 	canShowShareOfferWithCandidate = false;
+	canReShareOfferWithCandidate = false;
 	showRejectionMessage = false;
 
 	constructor(
@@ -124,7 +125,11 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		});
 	}
 
-	openShareOfferWithCandidateModal(): void {
+	openShareOfferWithCandidateModal({
+		isReshareOfferWithCandidate = false,
+	}: {
+		isReshareOfferWithCandidate?: boolean;
+	}): void {
 		const { approvers, approvers_first, approvers_updated, _id: selectedOfferId } = this.sharedOffersItem;
 		const modal = this.offerService.openShareWithCandidateModal({
 			isApproversFirst: false,
@@ -132,6 +137,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			offerStageName: capitalizeSentences(this.getCurrentStageName(this.sharedOffersItem)),
 			approversList: approvers,
 			approvers_updated,
+			isReshareOfferWithCandidate,
 		});
 		modal.componentInstance.formSubmitted.subscribe(
 			({ isApproversFirst, expiry_date }: { isApproversFirst: boolean; expiry_date: string }) => {
@@ -148,13 +154,18 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	checkIfCanShowShareWithCandidate({ sharedOffersItem }: { sharedOffersItem: SharedOffersModel }): void {
 		const currentStageClone = this.getCurrentStageClone({ sharedOffersItem });
+		const hasPermissionToShareOffer =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN);
 		this.canShowShareOfferWithCandidate =
-			(this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_OFFER_SHARE_WITH_CANDIDATE_FROM_SHARED_OFFERS_SCREEN,
-				)) &&
+			hasPermissionToShareOffer &&
 			this.offerService.checkIfCanShareOfferToCandidate({
 				currentStageClone,
+				activeOffer: sharedOffersItem,
+			});
+		this.canReShareOfferWithCandidate =
+			hasPermissionToShareOffer &&
+			this.offerService.checkIfCanReShareOfferToCandidate({
 				activeOffer: sharedOffersItem,
 			});
 	}

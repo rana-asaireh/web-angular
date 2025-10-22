@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "Is Internal": "Is Internal",
         "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",
         "internal_data_hub" : "Internal Data Hub",

@@ -256,7 +256,7 @@ export class JobPostSubmitService {
 			minimum_education: !!isEducationRequirementVisible,
 			job_type: !!isJobTypeVisible,
 			languages: !!isLanguagesVisible,
-			date_published: !visibilityFormStatus?.publishingDate ? true : !!publishingDate,
+			date_published: !visibilityFormStatus?.publishingDate ? false : !!publishingDate,
 		};
 		const benefits = Object.keys(benefitsFormGroup || {}).filter(key => benefitsFormGroup[key]);
 		if (basicDetailsOnly) {

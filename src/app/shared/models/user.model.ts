@@ -65,7 +65,7 @@ export interface User {
 	is_delegated: boolean;
 	granted_roles?: GrantedRoles;
 	delegated_users?: DelegatedUser[];
-	on_behalf?: User;
+	delegatee?: User;
 	cvs?: Cv[];
 	certificates?: Certificate[];
 	gender?: DropdownListItem;

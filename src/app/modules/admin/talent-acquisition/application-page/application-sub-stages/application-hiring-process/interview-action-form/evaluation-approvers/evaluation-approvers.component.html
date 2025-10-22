@@ -6,7 +6,7 @@
 	>
 		<div>
 			<p *ngIf="approver?.at" class="mb-2 text-color">
-				<hyr-date [date]="approver?.at" formatType="date"></hyr-date>
+				<hyr-date [date]="approver?.at"></hyr-date>
 			</p>
 			<h6>{{ approver.approver?.full_name }}</h6>
 		</div>
@@ -20,7 +20,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.REJECTED"
 						[approver]="approver?.by"
-						[onBehalf]="approver?.on_behalf"
+						[delegatee]="approver?.delegatee"
 					>
 					</hyr-approval-status>
 				</span>
@@ -41,7 +41,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.APPROVED"
 						[approver]="approver?.by"
-						[onBehalf]="approver?.on_behalf"
+						[delegatee]="approver?.delegatee"
 					>
 					</hyr-approval-status>
 				</span>

@@ -62,6 +62,7 @@ export const apiPaths = {
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
+			check: `${environment.apiPath}/auth/saml-check`,
 		},
 	},
 	admin: {
@@ -1063,6 +1064,10 @@ export const apiPaths = {
 			getDescriptionFromInviewsType: `${environment.apiPath}/integrations/inviews/{type}/post-description`,
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
 			getInterviews: `${environment.apiPath}/integrations/inviews/interviews`,
+		},
+		nafath: {
+			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
+			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
 		},
 	},
 	notifications: {

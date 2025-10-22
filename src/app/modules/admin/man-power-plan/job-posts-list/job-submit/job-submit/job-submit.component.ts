@@ -246,6 +246,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										this.isLoading = false;
 									},
 								);
+						} else {
+							setTimeout(() => {
+								this.isLoading = false;
+							}, 2000);
 						}
 						this.isHiringManagerComment = !!response.comment;
 						this.languagesKnownData = this.jobPost?.preferable?.languages?.map(({ language, level }) => ({
