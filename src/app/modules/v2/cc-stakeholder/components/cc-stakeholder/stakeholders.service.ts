@@ -131,6 +131,7 @@ export class StakeholdersService {
 				itemDetails,
 				showStakeholderCheckbox,
 				bccStakeholderControlValue,
+				isOfficerAllowed: showOfficerOption,
 			}),
 			config: {
 				multiple: true,
@@ -200,10 +201,12 @@ export class StakeholdersService {
 		showStakeholderCheckbox,
 		itemDetails,
 		bccStakeholderControlValue,
+		isOfficerAllowed,
 	}: {
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
 		bccStakeholderControlValue?: string[];
+		isOfficerAllowed?: boolean;
 	}): string[] {
 		const stakeholdersValue = itemDetails ? this.stageBuilderService.combineBccStakeholders(itemDetails) : [];
 		return (bccStakeholderControlValue
@@ -217,7 +220,7 @@ export class StakeholdersService {
 					STAKEHOLDERS_USERS_TYPES.RECRUITER,
 					STAKEHOLDERS_USERS_TYPES.OFFICER,
 			  ]
-		).filter(stakeholder => stakeholder !== STAKEHOLDERS_USERS_TYPES.OFFICER);
+		).filter(stakeholder => isOfficerAllowed && stakeholder !== STAKEHOLDERS_USERS_TYPES.OFFICER);
 	}
 
 	updatePermissionForStakeholdersDropdown({
