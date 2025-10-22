@@ -229,6 +229,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.selectedJobs = [];
+		this.selectedJobPostList = [];
+		this.selectAllJobs = false;
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
