@@ -334,7 +334,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.benefitsInput.config.isReadOnly = isReadOnly;
 		}
 		if (this.salaryToBeOffer.config) {
-			this.salaryToBeOffer.config.isReadOnly = isReadOnly;
+			this.salaryToBeOffer.config.isDisabled = isReadOnly;
 		}
 		if (this.routingDocInput.config) {
 			this.routingDocInput.config.isReadOnly = isReadOnly;
