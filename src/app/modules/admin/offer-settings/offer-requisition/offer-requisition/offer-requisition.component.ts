@@ -119,6 +119,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			placeholder: 'Enter',
 			validations: {
 				isFloat: true,
+				min: 1,
 			},
 			config: {
 				isDisabled: !enableAutoApproval,
@@ -263,7 +264,10 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 					{ auto_approve: oldAutoApprove, number_of_days: oldNumberOfDays },
 					{ auto_approve: currentAutoApprove, number_of_days: currentNumberOfDays },
 				]) => {
-					if (oldAutoApprove !== currentAutoApprove || oldNumberOfDays !== currentNumberOfDays) {
+					if (
+						oldAutoApprove !== currentAutoApprove ||
+						(oldNumberOfDays !== currentNumberOfDays && +currentNumberOfDays !== 0)
+					) {
 						this.updateAutoApprovalSettings({
 							auto_approve: currentAutoApprove,
 							number_of_days: currentNumberOfDays,
