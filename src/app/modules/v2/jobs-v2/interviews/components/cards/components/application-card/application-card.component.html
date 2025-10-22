@@ -62,6 +62,14 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
+		<div class="border-bottom py-3" *ngIf="showOrgStructureDetails">
+			<div class="px-3">
+				<hyr-org-structure-details
+					[orgStructure]="applicantData?.job_post?.basic_details?.org_structure"
+					[orgStructureUnits]="applicantData?.job_post?.basic_details?.org_structure_units || []"
+				></hyr-org-structure-details>
+			</div>
+		</div>
 		<hyr-shared-jobseeker-card
 			*ngIf="!websiteSettings.enable_advanced_ai_matching"
 			[sharedApplication]="applicantData"
