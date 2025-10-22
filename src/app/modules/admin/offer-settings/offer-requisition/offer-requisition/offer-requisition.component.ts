@@ -226,7 +226,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		number_of_days: number;
 	}): void {
 		this.updateRequisition({
-			updatedValues: { auto_approve: !!auto_approve, number_of_days: number_of_days || 0 },
+			updatedValues: { auto_approve: !!auto_approve, number_of_days: number_of_days || 1 },
 		});
 	}
 
