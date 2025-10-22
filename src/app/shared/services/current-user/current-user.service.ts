@@ -4,7 +4,7 @@ import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { map } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import {
@@ -347,11 +347,16 @@ export class CurrentUserService {
 		}
 		this.logOutSession({ refresh_token: this.getUserData()?.refresh_token }).subscribe(() => {
 			this.removeUserDataFromLocalStorage();
-			this.nextJsIntegrationService.deleteCookie({ cookieName: 'CURRENT_USER' }).subscribe(() => {
-				if (withNavigationToAuth) {
-					window.location.href = `${window.location.origin}${path}`;
-				}
-			});
+			this.nextJsIntegrationService
+				.deleteCookie({ cookieName: 'CURRENT_USER' })
+				.pipe(
+					finalize(() => {
+						if (withNavigationToAuth) {
+							window.location.href = `${window.location.origin}${path}`;
+						}
+					}),
+				)
+				.subscribe();
 			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		});
 	}

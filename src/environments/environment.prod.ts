@@ -1,7 +1,7 @@
 export const environment = {
 	production: true,
 	apiPath: (window as any)?.env?.apiUrl || 'https://XXXX.hyrdd.io/api/',
-	nextJsApiPath: (window as any)?.env?.nextJsApiPath || 'http://localhost/next-api',
+	basePath: (window as any)?.env?.basePath || 'http://localhost/',
 	recaptchaSiteKey: (window as any)?.env?.recaptchaSiteKey || '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	cloudFlareRecaptchaSiteKey: (window as any)?.env?.cloudFlareRecaptchaSiteKey || '0x4AAAAAAAitm_NAAYvPHU1G',
 	googleMapsApiKey: (window as any)?.env?.googleMapsApiKey || 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',

@@ -4,14 +4,13 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://staging.hyrddsa.com/api',
+	apiPath: 'http://localhost:8001/api',
+	basePath: 'http://localhost/',
 	recaptchaSiteKey: '6LeezcAqAAAAAOInG7UIVaqpbQgyu27mZN5LZdgh',
 	cloudFlareRecaptchaSiteKey: '0x4AAAAAAAitm_NAAYvPHU1G',
 	googleTagManagerId: 'GTM-PFGKJSV5',
-	nextJsApiPath: 'http://localhost/next-api',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
-	ADVANCED_AI_MATCHING_THRESHOLD: 70,
 	appearInSearchEngine: 'false',
 };
 
