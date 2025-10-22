@@ -628,6 +628,11 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		};
 	}
 
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
+	}
+
 	canShowBccStakeholders(): void {
 		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
 	}
