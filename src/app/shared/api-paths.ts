@@ -1116,6 +1116,6 @@ export const apiPaths = {
 			'/hr-avatar-integration/status?job_application_id={application_id}&stage_id={stage_id}',
 	},
 	nextJsIntegration: {
-		cookie: `${environment.basePath}next-api/cookie`,
+		cookie: `${window.location.origin}/next-api/cookie`,
 	},
 };
