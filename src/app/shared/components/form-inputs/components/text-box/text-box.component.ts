@@ -143,7 +143,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	keypress(event: KeyboardEvent): void {
-		if (this.input?.config?.patternValidationOnKeyPress) {
+        if (this.patternRegexOnKyePress) {
 			const isValidPattern = this.isKeypressAllowed(event);
 			if (!isValidPattern) {
 				event.preventDefault();
@@ -154,14 +154,14 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	}
 
 	isKeypressAllowed(event: KeyboardEvent): boolean {
-		if (!this.input.config?.pattern) {
+		if (!this.patternRegexOnKyePress) {
 			return true;
 		}
 		const newValue = this.sliderRangeService.getInputNewValue({
 			inputElement: event.target as HTMLInputElement,
 			key: event.key,
 		});
-		if (!this.patternRegexOnKyePress?.test(newValue)) {
+		if (!this.patternRegexOnKyePress.test(newValue)) {
 			return false;
 		}
 
