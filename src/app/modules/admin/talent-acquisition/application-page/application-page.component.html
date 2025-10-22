@@ -84,11 +84,7 @@
 							>
 							</hyr-profile-image>
 
-							<hyr-rating
-								[showText]="true"
-								[classes]="['fs-25']"
-								[rate]="formatAsNumber(profile?.total_rating | number: NUMBER_ROUND_2_DIGITS)"
-							>
+							<hyr-rating [showText]="true" [classes]="['fs-25']" [rate]="profile?.total_rating || 0">
 							</hyr-rating>
 						</div>
 
@@ -120,6 +116,7 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
 
 
 

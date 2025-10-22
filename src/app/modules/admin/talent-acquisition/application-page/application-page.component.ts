@@ -25,7 +25,6 @@ import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-na
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -79,7 +78,6 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 	lang!: string;
 	agencyBackLink: { link: string } = { link: '' };
 	getClickableLink = getClickableLink;
-	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -310,9 +308,5 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 					}
 				},
 			});
-	}
-	formatAsNumber(value: string | number | null): number {
-		const totalRating = Number(value);
-		return isNaN(totalRating) ? 0 : totalRating;
 	}
 }
