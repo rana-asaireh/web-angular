@@ -254,7 +254,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	}
 
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
-		return !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
+		return !this.editableMode || !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
 	}
 
 	addFeedbackQuestion({ index }: { index: number }): void {
