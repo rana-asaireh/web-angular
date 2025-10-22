@@ -18,8 +18,8 @@ import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { decodeHtmlEntities } from '@shared/utilities/string';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
-import { WeightedActionFormService } from '../../application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 import { Router } from '@angular/router';
+import { WeightedActionFormService } from '../../application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -74,8 +74,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private tagsService: TagsService,
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 		private getFieldTranslation: getFieldTranslationPipe,
-		private weightedActionFormService: WeightedActionFormService,
 		private router: Router,
+		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
 	get currentStageDisplayName(): string {
@@ -193,16 +193,20 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			modal.componentInstance.currentStage = this.currentStage;
 			modal.componentInstance.application = this.applicantData;
 			modal.componentInstance.jobPost = this.applicantData.job_post;
+			modal.result.then(
+				_ => {},
+				() => {},
+			);
 		}
-	}
-
-	get isOnHoldApplication(): boolean {
-		return this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
 	}
 
 	openWeightedFormDetails(): void {
 		this.weightedActionFormService.openWeightedActionFormDetails({
 			application: this.applicantData,
 		});
+	}
+
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
 	}
 }

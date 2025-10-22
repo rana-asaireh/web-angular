@@ -106,9 +106,9 @@ import { AdditionalInputsItemFormComponent } from './application-page/applicatio
 import { EditInchargeModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/edit-incharge-modal/edit-incharge-modal.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
 import { HrAvatarIntegrationModule } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.module';
-import { WeightedActionFormModalComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form-modal/weighted-action-form-modal.component';
 import { ApplicationDetailsComponent } from './stages/application-details/application-details.component';
-import { AdvancedApplicationDetailsComponent } from './stages/advanced-application-details/advanced-application-details.component';
+import { SharedCardsModule } from '@modules/v2/jobs-v2/interviews/components/cards/cards.module';
+import { WeightedActionFormModalComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form-modal/weighted-action-form-modal.component';
 import { ChecklistWithUploadActionHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-action-history-modal.component';
 import { ChecklistWithUploadCategoriesHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-categories-history/checklist-with-upload-categories-history.component';
 
@@ -205,9 +205,8 @@ const declarations = [
 		ReferenceCheckFormComponent,
 		AdditionalInputsItemFormComponent,
 		EditInchargeModalComponent,
-		WeightedActionFormModalComponent,
 		ApplicationDetailsComponent,
-		AdvancedApplicationDetailsComponent,
+		WeightedActionFormModalComponent,
 		ChecklistWithUploadActionHistoryModalComponent,
 		ChecklistWithUploadCategoriesHistoryComponent,
 	],
@@ -235,6 +234,7 @@ const declarations = [
 		InternalDataHubModule,
 		ShlIntegrationModule,
 		HrAvatarIntegrationModule,
+		SharedCardsModule,
 	],
 	exports: [declarations, InterviewSuggestedDatesComponent],
 	providers: [DatePipe],

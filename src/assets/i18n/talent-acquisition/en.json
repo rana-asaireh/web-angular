@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "ai_analyzing" :"AI Analyzing",
+        "limited_alignment_description" : "Based on matching analysis, the candidate's profile does not strongly align with the key requirements of this role. The overall compatibility score is below our minimum threshold, indicating gaps in skills, experience, or role-specific qualifications. While there may be partial alignment, the profile does not sufficiently meet the criteria we are seeking for this position.",
+        "limited_alignment": "Limited Alignment",
         "candidate_put_on_hold":"Candidate has been put On Hold",
         "candidate_release_from_on_hold":"Candidate has been released from On Hold",
         "on_hold_status" : "On Hold",
@@ -9,9 +12,6 @@
         "sure_to_release_this_candidate_on_hold": "Are you sure you want to release this candidate from on hold?",
         "candidate_put_on_hold_successfully": "Candidate has been put on hold successfully.",
         "candidate_released_from_on_hold_successfully": "Candidate has been released from on hold successfully.",
-        "ai_analyzing" :"AI Analyzing",
-        "limited_alignment_description" : "Based on matching analysis, the candidate's profile does not strongly align with the key requirements of this role. The overall compatibility score is below our minimum threshold, indicating gaps in skills, experience, or role-specific qualifications. While there may be partial alignment, the profile does not sufficiently meet the criteria we are seeking for this position.",
-        "limited_alignment": "Limited Alignment",
         "recruitment_team": "Recruitment Team",
         "matching_rationale": "Matching Rationale",
         "work_experience": "Work Experience",
