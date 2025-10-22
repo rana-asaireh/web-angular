@@ -2,9 +2,9 @@
 	<div class="d-flex justify-content-between mb-1">
 		<span
 			class="primary-label fs-14 font-weight-bold text-truncate-lg-one-line word-break-all tooltip-lg-none mr-1"
-			[ngbTooltip]="skillLabel | translate | viewToolTip"
+			[ngbTooltip]="skillLabel | viewToolTip"
 		>
-			{{ skillLabel | translate }}
+			{{ skillLabel }}
 		</span>
 		<span class="secondary-label text-color fs-14">
 			{{ 'job_seeker.' + (field.secondaryLabel || 'not_found') | translate }}</span

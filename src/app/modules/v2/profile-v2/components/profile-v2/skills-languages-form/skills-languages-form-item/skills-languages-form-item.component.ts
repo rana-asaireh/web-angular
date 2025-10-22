@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Translation } from '@shared/models/translations.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-skills-languages-form-item',
@@ -26,13 +27,12 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	rate = 'expert';
 	skillLabel = '';
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
 			this.translateSkills();
 		}
-		console.log('field', this.field);
 		switch (this.field?.secondaryLabel) {
 			case 'beginner':
 				this.total.fill(0);
@@ -60,6 +60,6 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 		}
 	}
 	setSkillValue(): void {
-		this.skillLabel = this.field?.primaryLabel?.job_seeker || 'job_seeker.not_found';
+		this.skillLabel = this.field?.primaryLabel?.job_seeker || this.translateService.instant('job_seeker.not_found');
 	}
 }
