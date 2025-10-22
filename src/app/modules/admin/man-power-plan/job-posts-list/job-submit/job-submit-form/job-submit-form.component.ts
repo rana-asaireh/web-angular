@@ -2306,7 +2306,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	updateOrgStructureRelatedData(
 		event: { id: string; input?: Input },
 		fromTemplate = false,
-		isOnOrgStructerChange = false,
+		isOnOrgStructerDropDownChange = false,
 	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure =
@@ -2343,7 +2343,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
 					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
-						this.setRecruitersInDropdown(fromTemplate, isOnOrgStructerChange);
+						this.setRecruitersInDropdown(fromTemplate, isOnOrgStructerDropDownChange);
 					}
 					this.addLevelHiringManagersFormGroup();
 					if (this.isDisabled) {
@@ -2789,7 +2789,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	setRecruitersInDropdown(fromTemplate: boolean, isOnOrgStructerChange = false): void {
+	setRecruitersInDropdown(fromTemplate: boolean, isOnOrgStructerDropDownChange = false): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (
 			!options.length &&
@@ -2812,7 +2812,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.prepareRecruitersInput(
 						this.convertAdminsToOptions(allRecruitres.docs),
 						fromTemplate,
-						isOnOrgStructerChange,
+						isOnOrgStructerDropDownChange,
 					);
 				});
 		} else {
@@ -2823,9 +2823,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	/**
 	 * Prepares the recruiters input
 	 */
-	prepareRecruitersInput(options: Option[], fromTemplate: boolean, isOnOrgStructerChange = false): void {
+	prepareRecruitersInput(options: Option[], fromTemplate: boolean, isOnOrgStructerDropDownChange = false): void {
 		const currentOption: Option[] = [];
-		if (!isOnOrgStructerChange) {
+		if (!isOnOrgStructerDropDownChange) {
 			if (fromTemplate) {
 				this.jobRecruiters.forEach((admin: Admin) => {
 					currentOption.push({
@@ -2863,7 +2863,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
-		const recruiters = isOnOrgStructerChange
+		const recruiters = isOnOrgStructerDropDownChange
 			? undefined
 			: (fromTemplate
 					? this.jobRecruiters?.map((admin: Admin) => admin._id)

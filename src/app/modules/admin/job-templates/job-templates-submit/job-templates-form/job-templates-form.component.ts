@@ -513,7 +513,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	onOrgStructureChangeObservable(
 		event: { id: string; input?: Input },
-		isOnOrgStructerChange = false,
+		isOnOrgStructerDropDownChange = false,
 	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure = this.orgStructureList.find(
@@ -594,10 +594,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						options: recruiters,
 						config: {
 							...this.recruiters.config,
-							currentOption: [],
+							...(isOnOrgStructerDropDownChange && {
+								currentOption: [],
+							}),
 						},
 					};
-					if (isOnOrgStructerChange) {
+					if (isOnOrgStructerDropDownChange) {
 						this.formGroup.get('recruiters')?.reset();
 					}
 					subscriber.next();
