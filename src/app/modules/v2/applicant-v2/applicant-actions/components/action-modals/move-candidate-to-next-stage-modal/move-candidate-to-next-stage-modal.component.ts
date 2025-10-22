@@ -280,4 +280,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.initNotifyCandidateInput(!websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
 	}
+
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
+	}
 }
