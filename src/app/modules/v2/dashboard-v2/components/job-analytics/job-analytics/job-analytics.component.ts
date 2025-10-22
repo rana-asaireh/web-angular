@@ -1259,6 +1259,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			});
 	}
 
+	recruitmentFunnelStageTemplateChanged(): void {
+		if (
+			this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
+			this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS]
+		) {
+			this.sectionsFilterApiTemplate({
+				sectionKey: 'funnelAnalytics',
+				apiPath: apiPaths.dashboard.funnelAnalytics,
+				wantedKey: 'funnel_analytics',
+			});
+		}
+		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS]) {
+			this.sectionsFilterApiTemplate({
+				sectionKey: 'funnelAnalytics',
+				apiPath: apiPaths.dashboard.recruitmentPath,
+				wantedKey: 'recruitment_process',
+			});
+		}
+	}
+
 	ngOnDestroy() {
 		this.dashboardV2Service.destroyApiCall();
 		this.allDataSubscription?.unsubscribe();

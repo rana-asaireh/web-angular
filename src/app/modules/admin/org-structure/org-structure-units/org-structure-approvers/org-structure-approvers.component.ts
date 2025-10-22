@@ -54,7 +54,7 @@ export class OrgStructureApproversComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes?.adminsOptionsList?.currentValue) {
+		if (!!changes?.adminsOptionsList?.currentValue) {
 			this.defaultApproverInput.options = this.adminsOptionsList;
 			this.assignApproverOptionsToDropdowns();
 		}

@@ -199,6 +199,7 @@ export interface WebsiteSettings {
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
+	rejected_offers_reshare_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

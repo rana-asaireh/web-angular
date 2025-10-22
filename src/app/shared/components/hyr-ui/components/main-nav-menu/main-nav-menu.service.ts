@@ -87,7 +87,12 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.budget_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
-						hasPermission: websiteSettings.job_vacancy_approver_cycle_enabled && canViewBudgetedVacancies,
+						hasPermission:
+							websiteSettings.job_vacancy_approver_cycle_enabled &&
+							(canViewBudgetedVacancies ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
 					},
 					{
 						title: 'fields_list.jobs_requisitions_v2',
@@ -219,6 +224,18 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.isSuperAdmin() ||
 							this.currentUserService.isSiteEmployer(),
+						children: [
+							{
+								title: 'fields_list.pending_shared_applicants',
+								link: '/admin/man-power-plan/shared-applicants/pending',
+								hasPermission: true,
+							},
+							{
+								title: 'fields_list.completed_shared_applicants',
+								link: '/admin/man-power-plan/shared-applicants/completed',
+								hasPermission: true,
+							},
+						],
 					},
 				],
 				userType: USER_TYPES.ADMIN,

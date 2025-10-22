@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
-import { apiPaths } from '../../api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-logo',
@@ -23,6 +24,8 @@ export class LogoComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingService: WebsiteSettingsService,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
 	) {}
 
 	ngOnInit(): void {
@@ -45,15 +48,20 @@ export class LogoComponent implements OnInit {
 			if (this.offline) {
 				this.logoFullPath = this.logoUrl;
 			} else {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.logoUrl));
+				this.filesService.getFile(this.logoUrl).subscribe(res => {
+					const objectURL = URL.createObjectURL(res);
+					this.logoFullPath = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				});
 			}
 		} else if (this.loadDefaultLogo) {
 			this.themeService.themeObservable$.subscribe(theme => {
 				if (theme && theme.logo) {
-					this.logoFullPath = apiPaths.files.getFile.replace(
-						'{file_key}',
-						encodeURIComponent(theme.logo?.translations?.[language] || theme.logo?.logo),
-					);
+					this.filesService
+						.getFile(theme.logo?.translations?.[language] || theme.logo?.logo)
+						.subscribe(res => {
+							const objectURL = URL.createObjectURL(res);
+							this.logoFullPath = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+						});
 				}
 			});
 		}

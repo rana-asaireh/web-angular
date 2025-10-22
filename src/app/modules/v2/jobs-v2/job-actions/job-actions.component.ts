@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { apiPaths } from '@shared/api-paths';
 import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
@@ -9,7 +8,6 @@ import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ShareJobWithProviderResponseModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -155,19 +153,27 @@ export class JobActionsComponent implements OnInit {
 
 	shareWithJobProvider(): void {
 		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
-		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.componentInstance.jobPost = this.jobPost;
 		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
 		modalReference.result.then(
 			responses => {
-				this.openShareWithJobProviderResponseModal(responses);
+				responses
+					? this.openShareWithJobProviderResponseModal(responses)
+					: this.jobPostActionClicked.emit({ action: 'update' });
 			},
 			() => {},
 		);
 	}
 
 	generateReport(): void {
-		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
+		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe({
+			next: () => {
+				this.toastService.showToastMessage({
+					message: this.translate.instant(
+						'man_power_plan.the_applicant_status_report_will_be_sent_to_your_email',
+					),
+				});
+			},
 		});
 	}
 
