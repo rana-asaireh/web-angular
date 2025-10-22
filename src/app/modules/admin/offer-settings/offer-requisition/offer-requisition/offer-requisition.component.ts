@@ -148,7 +148,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 
 			this.initializeAutoApprovalInputs({
 				enableAutoApproval: !!auto_approve,
-				autoApprovalAfterDays: number_of_days,
+				autoApprovalAfterDays: number_of_days || 1,
 			});
 		});
 	}
