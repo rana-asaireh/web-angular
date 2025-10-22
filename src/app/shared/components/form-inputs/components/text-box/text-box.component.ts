@@ -43,7 +43,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	layoutDirection = 'ltr';
-	patternRegexOnKyePress!: RegExp;
+	patternRegexOnKyePress?: RegExp;
 
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
@@ -143,24 +143,28 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	keypress(event: KeyboardEvent): void {
-		const isValidPattern = this.isKeypressAllowed(event, this.patternRegexOnKyePress);
-		if (!isValidPattern) {
-			event.preventDefault();
-			return;
+		if (this.input?.config?.patternValidationOnKeyPress) {
+			const isValidPattern = this.isKeypressAllowed(event);
+			if (!isValidPattern) {
+				event.preventDefault();
+				return;
+			}
 		}
 		this.inputKeypress.emit(event);
 	}
 
-	isKeypressAllowed(event: KeyboardEvent, patternRegex?: RegExp): boolean {
-		if (this.input?.config?.enableKeypressPatternValidation && this.input.config.pattern) {
-			const newValue = this.sliderRangeService.getInputNewValue({
-				inputElement: event.target as HTMLInputElement,
-				key: event.key,
-			});
-			if (patternRegex && !patternRegex.test(newValue)) {
-				return false;
-			}
+	isKeypressAllowed(event: KeyboardEvent): boolean {
+		if (!this.input.config?.pattern) {
+			return true;
 		}
+		const newValue = this.sliderRangeService.getInputNewValue({
+			inputElement: event.target as HTMLInputElement,
+			key: event.key,
+		});
+		if (!this.patternRegexOnKyePress?.test(newValue)) {
+			return false;
+		}
+
 		return true;
 	}
 
@@ -191,7 +195,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
 		}
-		if (this.input?.config?.enableKeypressPatternValidation && this.input.config.pattern) {
+		if (this.input?.config?.patternValidationOnKeyPress && this.input.config.pattern) {
 			this.patternRegexOnKyePress = new RegExp(this.input.config.pattern);
 		}
 	}

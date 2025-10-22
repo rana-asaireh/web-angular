@@ -18,7 +18,7 @@ import { convertNameToVariable } from '@shared/utilities/string';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
-import { INTEGER_WITH_OPTIONAL_MINUS_REGEX, SALARY_TO_BE_OFFERED } from '@shared/constants/general';
+import { POSITIVE_NEGATIVE_INTEGER_NUMBER, SALARY_TO_BE_OFFERED } from '@shared/constants/general';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TEXT_BOX_INPUT_TYPE } from '@shared/constants/inputs';
 
@@ -71,8 +71,8 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			pattern: INTEGER_WITH_OPTIONAL_MINUS_REGEX,
-			enableKeypressPatternValidation: true,
+			pattern: POSITIVE_NEGATIVE_INTEGER_NUMBER,
+			patternValidationOnKeyPress: true,
 		},
 	});
 	formula: InputBase<string> = new TextArea({
