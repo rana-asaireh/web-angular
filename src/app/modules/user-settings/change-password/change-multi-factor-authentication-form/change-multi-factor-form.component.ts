@@ -40,9 +40,10 @@ export class ChangeMultiFactorFormComponent implements OnInit, OnDestroy {
 	loadUserInfo(): void {
 		this.usersService.getMyProfile().subscribe(user => {
 			this.user = user;
-			if (this.user.multi_factor_authentication_enabled) {
-				this.currentUserService.setMultiFactorAuthentication(this.user.multi_factor_authentication_enabled);
-			}
+			this.currentUserService.setMultiFactorAuthentication({
+				isMfaEnabled: this.user.multi_factor_authentication_enabled,
+				isWithHandlingUserDataSetId: false,
+			});
 		});
 	}
 
