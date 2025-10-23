@@ -32,4 +32,21 @@
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>
 	</div>
+	<div class="d-flex flex-wrap" *ngIf="showLastJobPostApprovalStatus">
+		<span class="font-italic">
+			<hyr-approval-status
+				[status]="jobStatus[lastJobPostApprovalStatus?.status?.name || '']"
+				[approver]="lastJobPostApprovalStatus?.by"
+				[delegatee]="lastJobPostApprovalStatus?.delegatee"
+			></hyr-approval-status>
+			<hyr-job-post-action-info
+				[status]="lastJobPostApprovalStatus?.status?.name"
+				[approver]="lastJobPostApprovalStatus?.by"
+				[delegatee]="lastJobPostApprovalStatus?.delegatee"
+			></hyr-job-post-action-info>
+		</span>
+		<span class="ml-1" *ngIf="lastJobPostApprovalStatus?.at">
+			{{ 'others.on' | translate }} <hyr-date [date]="lastJobPostApprovalStatus?.at"></hyr-date>
+		</span>
+	</div>
 </div>
