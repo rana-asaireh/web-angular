@@ -1,6 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { JOB_STATUS } from '@shared/constants/jobs';
-import { JobPost, StatusHistory } from '@shared/models/job-post-item.model';
+import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { APPROVAL_STATUS } from '@shared/constants/general';
@@ -10,18 +10,12 @@ import { APPROVAL_STATUS } from '@shared/constants/general';
 	templateUrl: './job-post-approvers.component.html',
 	styleUrls: ['./job-post-approvers.component.scss'],
 })
-export class JobPostApproversComponent implements OnInit {
+export class JobPostApproversComponent {
 	@Input() approvers: Approver[] | undefined;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
 	@Input() showRequisitionStatusTitle = false;
-	lastJobPostApprovalStatus?: StatusHistory;
-
-	ngOnInit() {
-		this.lastJobPostApprovalStatus = this.jobPost?.latest_status;
-	}
-
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	jobStatus: { [key in string]: APPROVAL_STATUS } = {
 		[JOB_STATUS.REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,
