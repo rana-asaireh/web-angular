@@ -230,10 +230,12 @@ export class DocumentHelperVariablesService {
 
 		feedback_questions.forEach(({ question, order }, index: number) => {
 			const feedbackRow = reference_feedback.find(feedback => feedback.order === order);
-			referenceRow += `<tr><td ${this.cellBorder}>Question ${index + 1}:</td><td ${
-				this.cellBorder
-			} colspan='3'>${question}</td></tr>`;
-			referenceRow += `<tr><td ${this.cellBorder} colspan='4'>${feedbackRow?.feedback || ''}</td></tr>`;
+			referenceRow += `<tr><td ${this.cellBorder}>${this.translateService.instant(
+				'talent_acquisition.question',
+			)} ${index + 1}:</td><td ${this.cellBorder} colspan='3'>${question}</td></tr>`;
+			referenceRow += `<tr><td ${this.cellBorder}>${this.translateService.instant(
+				'talent_acquisition.feedback',
+			)}</td><td ${this.cellBorder} colspan='3'>${feedbackRow?.feedback || ''}</td></tr>`;
 		});
 
 		return referenceRow;
