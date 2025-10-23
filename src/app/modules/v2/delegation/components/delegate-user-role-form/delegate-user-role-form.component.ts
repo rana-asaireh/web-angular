@@ -96,7 +96,7 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 			label: 'others.to',
 			type: INPUT_BUILDER_TYPES.DATE,
 			config: {
-				datepickerPosition: 'bottom-start',
+				datepickerPosition: 'top-left',
 				isReadOnly: this.notSpecifiedValue,
 			},
 			validations: {
@@ -113,6 +113,9 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 				validations: {
 					...minDate,
 					exists: true,
+				},
+				config: {
+					datepickerPosition: 'top-right',
 				},
 			};
 		}
