@@ -181,7 +181,6 @@ import { PhoneNumberComponent } from './components/hyr-ui/components/phone-numbe
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 import { TableComponent } from './components/table/table.component';
 import { UserFullNameComponent } from './components/hyr-ui/components/user-full-name/user-full-name.component';
-import { JobPostActionInfoComponent } from '@modules/admin/man-power-plan/job-posts-list/job-post-item/job-post-action-info/job-post-action-info.component';
 
 const components = [
 	TableComponent,
@@ -339,7 +338,6 @@ const components = [
 	DynamicInputSchemaFillAnswerPipe,
 	getFieldTranslationPipe,
 	ApprovalStatusComponent,
-	JobPostActionInfoComponent,
 	UsersDelegationsOptionsListComponent,
 	RequiredFieldIndicatorComponent,
 	ProcessStatusIndicatorComponent,

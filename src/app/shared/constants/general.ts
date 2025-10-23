@@ -355,9 +355,6 @@ export enum APPROVAL_STATUS {
 	REJECTED = -1,
 	APPROVED = 1,
 	PENDING = 2,
-	ACTIVE = 3,
-	ON_HOLD = 4,
-	CANCELLED = 5,
 	EXPIRED = 6,
 }
 
