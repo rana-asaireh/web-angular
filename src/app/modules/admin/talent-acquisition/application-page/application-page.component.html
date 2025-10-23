@@ -48,6 +48,7 @@
 						[applicantData]="application"
 						[jobDetails]="jobPost"
 						[checklistValues]="checklistValues"
+						[websiteSettings]="websiteSettings"
 						(actionPerformed)="loadApplication()"
 						*ngIf="isAdmin && jobPost"
 						[actions]="actions"
@@ -116,6 +117,7 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
 
 
 

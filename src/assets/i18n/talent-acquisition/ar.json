@@ -906,6 +906,7 @@
           "reference_name": "اسم المرجع",
         "contact_date": "تاريخ التواصل",
         "employer": "جهة العمل",
-        "save_reference": "حفظ الملاحظات"
+        "save_reference": "حفظ الملاحظات",
+        "share_rejection_reason": "تضمين سبب الرفض في البريد الإلكتروني"
     }
 }
