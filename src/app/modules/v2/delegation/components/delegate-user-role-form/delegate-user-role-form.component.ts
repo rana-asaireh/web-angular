@@ -141,7 +141,13 @@ export class DelegateUserRoleFormComponent implements OnInit, OnDestroy {
 			}) || [];
 		this.delegatee = {
 			...this.delegatee,
-			options: [...options, { _id: delegatee?._id || '', option: delegatee?.full_name || '' }],
+			config: {
+				...this.delegatee.config,
+				...(delegatee
+					? { currentOption: { id: delegatee._id, key: delegatee._id, value: delegatee.full_name } }
+					: {}),
+			},
+			options,
 		};
 	}
 
