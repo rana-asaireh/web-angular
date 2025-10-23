@@ -901,6 +901,7 @@
         "download_user_template": "Download Template",
         "feedback_questions": "Feedback Questions",
         "question": "Question",
+        "feedback": "Feedback",
         "candidates_invited_successfully": "Candidates invited successfully",
         "eligible_candidates": "Eligible Candidates",
         "close_job_confirmation_message": "Moving this candidate to 'Successful' will fully fill the job vacancies. Do you want to close the job now?",
