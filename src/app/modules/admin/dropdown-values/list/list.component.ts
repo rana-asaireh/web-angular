@@ -89,10 +89,10 @@ export class ListComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnChanges(): void {
-		// if (this.loadItem) {
-		// 	this.loadItems();
-		// 	this.loadItem = false;
-		// }
+		if (this.loadItem) {
+			this.loadItems();
+			this.loadItem = false;
+		}
 	}
 
 	ngOnInit(): void {
@@ -222,7 +222,6 @@ export class ListComponent implements OnInit, OnChanges {
 							return 0;
 						}),
 					};
-					console.log(res);
 					if (this.isDragAndDrop) {
 						this.docsCopy = [...this.list.docs];
 					}
@@ -558,6 +557,4 @@ export class ListComponent implements OnInit, OnChanges {
 		this.route.navigate([], { queryParams: {} });
 		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
 	}
-
-	trackById = (_: number, item: { _id: string }) => item._id;
 }
