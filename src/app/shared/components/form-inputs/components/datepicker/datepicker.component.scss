@@ -112,7 +112,7 @@
 			border: 0 !important;
 		}
 		ngb-datepicker-navigation-select > .form-select > option {
-			background-color: var(--primary) !important;
+			background-color: rgba($white, 0.1) !important;
 			border-radius: $border-radius-md;
 			color: $black;
 			font-weight: $font-weight-lighter;
