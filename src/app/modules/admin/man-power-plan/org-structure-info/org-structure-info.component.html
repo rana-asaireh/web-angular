@@ -8,7 +8,7 @@
 >
 	<span class="font-weight-bold">{{ 'man_power_plan.units' | translate }}</span>
 	<div class="d-flex flex-wrap">
-		<span class="mr-1" *ngFor="let unit of formattedUnits">
+		<span [ngClass]="{ 'mr-1': !last }" *ngFor="let unit of formattedUnits; let last = last">
 			{{ unit }}
 		</span>
 	</div>
