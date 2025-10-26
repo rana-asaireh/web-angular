@@ -439,7 +439,7 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 
 			if (canShowTemplatesList) {
-				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
+				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, { limit: '1000' }, 'template_list');
 			}
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]) {
@@ -455,10 +455,6 @@ export class DashboardV2Service {
 	};
 
 	templateApi(url: string, params?: { [key: string]: string | string[] }, wantedKey?: string, subKey?: string): void {
-		if (apiPaths.admin.stagesBuilder.templates.list === url) {
-			params = { ...params, limit: '1000' };
-		}
-
 		this.http
 			.get(url, { params })
 			.pipe(takeUntil(this.isDestroyed))
