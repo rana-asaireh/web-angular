@@ -79,6 +79,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 							id: index,
 						};
 					}),
+					answer: [this.timezonesService.getUserTimeZone(this.timezones) ?? ''],
 					validations: {
 						exists: true,
 					},
