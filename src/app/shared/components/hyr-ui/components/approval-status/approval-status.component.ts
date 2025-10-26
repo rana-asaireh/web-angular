@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { APPROVAL_STATUS } from '@shared/constants/general';
 import { Admin } from '@shared/models/admin.model';
-import { ApprovalService } from '@shared/services/approval.service';
+import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 
 @Component({
 	selector: 'hyr-approval-status',
@@ -20,8 +21,7 @@ export class ApprovalStatusComponent implements OnChanges {
 	onBehalfName? = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
-	constructor(private approvalService: ApprovalService) {}
-
+	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
 	ngOnChanges(): void {
 		if (this.approver) {
 			this.generateApproverName();
@@ -29,13 +29,17 @@ export class ApprovalStatusComponent implements OnChanges {
 	}
 
 	generateApproverName(): void {
-		const { approverName, onBehalfName } = this.approvalService.generateApproverDisplayNames(
-			this.approver,
+		const approversName = this.joinArrayPipe.transform(
+			Array.isArray(this.approver) ? this.approver : [this.approver],
 			this.approverNameKey,
-			this.delegatee,
+			this.translateService.instant('others.comma_v4'),
 		);
-		this.approverName = approverName;
-		this.onBehalfName = onBehalfName;
+		if (this.delegatee) {
+			this.approverName = this.delegatee.full_name;
+			this.onBehalfName = approversName;
+		} else {
+			this.approverName = approversName;
+		}
 	}
 
 	get getApprovalStatusKey(): string {

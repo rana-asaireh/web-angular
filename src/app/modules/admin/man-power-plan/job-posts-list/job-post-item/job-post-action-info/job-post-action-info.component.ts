@@ -1,7 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Admin } from '@shared/models/admin.model';
 import { APPROVAL_STATUS } from '@shared/constants/general';
-import { ApprovalService } from '@shared/services/approval.service';
 import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
@@ -9,14 +8,11 @@ import { JOB_STATUS } from '@shared/constants/jobs';
 	templateUrl: './job-post-action-info.component.html',
 	styleUrls: ['./job-post-action-info.component.scss'],
 })
-export class JobPostActionInfoComponent implements OnInit {
+export class JobPostActionInfoComponent {
 	@Input() approver?: Admin[] | Admin | any;
 	@Input() delegatee?: Admin | any;
 	@Input() status?: string;
-	@Input() approverNameKey = 'full_name';
 	JOB_STATUS = JOB_STATUS;
-	approverName? = '';
-	onBehalfName? = '';
 
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	readonly statusesWithApprovalDetails = new Set([
@@ -25,25 +21,9 @@ export class JobPostActionInfoComponent implements OnInit {
 		JOB_STATUS.PUBLISHED_ACTIVE,
 		JOB_STATUS.PUBLISHED_ON_HOLD,
 		JOB_STATUS.PUBLISHED_CANCELLED,
+		JOB_STATUS.REQUESTED_CANCELLED,
+		JOB_STATUS.REQUESTED_ON_HOLD,
 	]);
-
-	constructor(private approvalService: ApprovalService) {}
-
-	ngOnInit(): void {
-		if (this.approver) {
-			this.generateApproverName();
-		}
-	}
-
-	generateApproverName(): void {
-		const { approverName, onBehalfName } = this.approvalService.generateApproverDisplayNames(
-			this.approver,
-			this.approverNameKey,
-			this.delegatee,
-		);
-		this.approverName = approverName;
-		this.onBehalfName = onBehalfName;
-	}
 
 	get getStatusName(): string {
 		switch (this.status) {
@@ -51,12 +31,13 @@ export class JobPostActionInfoComponent implements OnInit {
 			case JOB_STATUS.PUBLISHED_CLOSED:
 				return 'talent_acquisition.published';
 			case JOB_STATUS.PUBLISHED_CANCELLED:
+			case JOB_STATUS.REQUESTED_CANCELLED:
 				return 'talent_acquisition.cancelled';
 			case JOB_STATUS.PUBLISHED_ON_HOLD:
+			case JOB_STATUS.REQUESTED_ON_HOLD:
 				return 'talent_acquisition.on_hold';
 			case JOB_STATUS.PUBLISHED_EXPIRED:
 				return 'others.expired';
-
 			default:
 				return '';
 		}
@@ -67,9 +48,11 @@ export class JobPostActionInfoComponent implements OnInit {
 			case JOB_STATUS.PUBLISHED_ACTIVE:
 				return 'text-success';
 			case JOB_STATUS.PUBLISHED_CANCELLED:
+			case JOB_STATUS.REQUESTED_CANCELLED:
 			case JOB_STATUS.PUBLISHED_EXPIRED:
 				return 'text-danger';
 			case JOB_STATUS.PUBLISHED_ON_HOLD:
+			case JOB_STATUS.REQUESTED_ON_HOLD:
 				return 'text-warning';
 			default:
 				return '';

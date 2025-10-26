@@ -1,18 +1,11 @@
 <ng-container *ngIf="status && statusesWithApprovalDetails.has(status)">
-	<span class="d-flex">
-		<span *ngIf="status === JOB_STATUS.PUBLISHED_ON_HOLD" class="mr-1">{{
+	<span class="d-flex gap-1">
+		<span *ngIf="[JOB_STATUS.REQUESTED_ON_HOLD, JOB_STATUS.PUBLISHED_ON_HOLD].includes(status)" class="mr-1">{{
 			'talent_acquisition.put' | translate
 		}}</span>
 		<span class="d-contents" [ngClass]="statusClass">
 			{{ this.getStatusName | translate }}
 		</span>
-		<ng-container *ngIf="approverName">
-			<span class="ml-1 d-contents">{{ 'others.by' | translate }}</span>
-			<span class="ml-1 d-contents">{{ approverName }}</span>
-		</ng-container>
-		<span class="ml-1 d-contents" *ngIf="delegatee">
-			{{ 'others.on_behalf' | translate }}
-			{{ onBehalfName }}
-		</span>
+		<hyr-user-full-name [user]="approver" [delegatee]="delegatee"></hyr-user-full-name>
 	</span>
 </ng-container>
