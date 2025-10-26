@@ -6,10 +6,10 @@
 		<span class="d-contents" [ngClass]="statusClass">
 			{{ this.getStatusName | translate }}
 		</span>
-		<span class="ml-1 d-contents" *ngIf="approverName">{{ 'others.by' | translate }}</span>
-		<span class="ml-1 d-contents" *ngIf="approverName">
-			{{ approverName }}
-		</span>
+		<ng-container *ngIf="approverName">
+			<span class="ml-1 d-contents">{{ 'others.by' | translate }}</span>
+			<span class="ml-1 d-contents">{{ approverName }}</span>
+		</ng-container>
 		<span class="ml-1 d-contents" *ngIf="delegatee">
 			{{ 'others.on_behalf' | translate }}
 			{{ onBehalfName }}
