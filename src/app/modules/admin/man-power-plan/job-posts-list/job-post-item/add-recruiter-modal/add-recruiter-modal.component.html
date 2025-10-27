@@ -37,6 +37,7 @@
 								*ngIf="controls[index]"
 								[input]="controls[index]"
 								[form]="orgStructureRecruitersGroup(index)"
+								(dropDownSearch)="recruitersDropdownSearch($event)"
 							></hyr-form-input>
 						</div>
 					</div>

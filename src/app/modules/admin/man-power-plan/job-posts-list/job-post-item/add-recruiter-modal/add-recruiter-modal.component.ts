@@ -14,6 +14,7 @@ import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
+import { SearchEvent } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-add-recruiter-modal',
@@ -202,6 +203,7 @@ export class AddRecruiterModalComponent implements OnInit {
 					const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
 					this.orgStructureList[orgStructureListIndex]?.recruitersList.push(recruiterOption);
 				});
+				this.addRecruiters(index);
 			});
 		} else {
 			this.listOfRecruiters.forEach((recruiter, index) => {
@@ -209,11 +211,9 @@ export class AddRecruiterModalComponent implements OnInit {
 				this.orgStructureList.forEach(orgStructure => {
 					orgStructure.recruitersList.push(recruiterOption);
 				});
+				this.addRecruiters(index);
 			});
 		}
-		this.orgStructureList.forEach((_, index) => {
-			this.addRecruiters(index);
-		});
 	}
 
 	convertAdminsToOptions(admins: Admin[]): Option[] {
@@ -241,5 +241,21 @@ export class AddRecruiterModalComponent implements OnInit {
 		} else {
 			this.recruitersDropdown.options = options;
 		}
+	}
+
+	recruitersDropdownSearch(event: SearchEvent): void {
+		if (this.filterByOrg) {
+			return;
+		}
+		const params = [
+			{
+				name: 'status',
+				value: 'active',
+			},
+			{ name: 'name', value: event.data?.term || '' },
+		];
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
+			event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
+		});
 	}
 }
