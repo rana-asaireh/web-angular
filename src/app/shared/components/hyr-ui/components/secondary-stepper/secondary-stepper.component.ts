@@ -7,7 +7,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	styleUrls: ['./secondary-stepper.component.scss'],
 })
 export class secondaryStepperComponent {
-	@Input() steps?: { levelName: string; unitName?: string }[];
+	@Input() steps?: { levelName?: string; unitName?: string; name?: string }[];
 	@Input() title = '';
 	@Input() highlightedStep = -1;
 	@Input() clickableUpToIndex = -1;

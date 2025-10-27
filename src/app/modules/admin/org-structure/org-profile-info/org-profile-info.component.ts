@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { OrgStructure } from '@shared/models/org-structure';
 
@@ -7,9 +7,9 @@ import { OrgStructure } from '@shared/models/org-structure';
 	templateUrl: './org-profile-info.component.html',
 	styleUrls: ['./org-profile-info.component.scss'],
 })
-export class OrgProfileInfoComponent implements OnInit {
+export class OrgProfileInfoComponent {
 	@Input() orgItem: OrgStructure | null | undefined;
-	@Input() steps?: { name: string }[];
+	@Input() steps?: { name: string; levelName?: string; unitName?: string }[];
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Input() clickableUpToIndex = -1;
@@ -17,12 +17,4 @@ export class OrgProfileInfoComponent implements OnInit {
 	@Input() language = LANGUAGE.EN;
 	@Output() stepSelected = new EventEmitter();
 	stepsClone: { levelName: string }[] = [];
-
-	ngOnInit(): void {
-		this.genarateStepperOrgStructureLevelsData();
-	}
-
-	genarateStepperOrgStructureLevelsData(): void {
-		this.stepsClone = this.steps?.map(({ name }) => ({ levelName: name })) || [];
-	}
 }
