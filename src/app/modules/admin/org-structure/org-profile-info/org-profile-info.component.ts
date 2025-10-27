@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { OrgStructure } from '@shared/models/org-structure';
+import { OrgStructure, StepModel } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-org-profile-info',
@@ -9,7 +9,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 })
 export class OrgProfileInfoComponent {
 	@Input() orgItem: OrgStructure | null | undefined;
-	@Input() steps?: { name: string; levelName?: string; unitName?: string }[];
+	@Input() steps?: StepModel[];
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Input() clickableUpToIndex = -1;
