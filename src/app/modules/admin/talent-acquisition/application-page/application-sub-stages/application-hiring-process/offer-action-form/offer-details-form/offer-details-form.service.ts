@@ -87,12 +87,13 @@ export class OfferDetailsFormService {
 	private generateInterviewerRow({ evaluationData }: { evaluationData: Evaluation }): string {
 		const delegatee = evaluationData?.delegatee;
 		const evaluationScore = this.websiteSettingsService?.getWebsiteSettings()?.evaluation_form_score;
+		const user = evaluationData?.by;
 
 		const userName = delegatee?.full_name || this.translateService.instant('others.not_found');
 		const delegateeName = delegatee?.full_name
 			? `${this.translateService.instant('others.comma_v4')}${this.translateService.instant(
 					'delegation_transactions.on_behalf_of',
-			  )} ${userName.full_name}`
+			  )} ${userName.full_name || user?.full_name}`
 			: '';
 		const fullName = `${userName}${delegateeName}`;
 
