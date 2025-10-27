@@ -83,6 +83,7 @@ export class AppComponent implements OnInit {
 			next: (cookieValue: { hasCookie: boolean }) => {
 				if (!cookieValue.hasCookie) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
+					window.location.reload();
 				}
 			},
 		});
