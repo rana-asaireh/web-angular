@@ -19,10 +19,8 @@ export class ViewSharedProfilesGuard implements CanActivate {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
 			return true;
-		} else if (this.currentUserService.getUserData().user.can_request_job) {
-			return this.router.parseUrl('/admin/man-power-plan/jobs-requisitions');
-		} else {
-			return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
 		}
+
+		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
 	}
 }

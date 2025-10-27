@@ -429,6 +429,7 @@ export class CurrentUserService {
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {
+		const userData = this.getUserData().user;
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (
@@ -447,7 +448,11 @@ export class CurrentUserService {
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					return 'admin/man-power-plan/shared-profiles';
+					if (userData.can_receive_applicant) {
+						return 'admin/man-power-plan/shared-profiles';
+					} else {
+						return '/admin/man-power-plan/jobs-requisitions';
+					}
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
@@ -473,7 +478,6 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.JOB_SEEKER:
-				const userData = this.getUserData().user;
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
 				} else if (userData.completed) {
