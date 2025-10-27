@@ -48,13 +48,7 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 			this.getAgencyStatistics(this.agencyId);
 			// if user type is agency then get the agency from active user data
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				const user = this.currentUserService.getUserData().user;
-				if (user.parent) {
-					this.agency = user.parent;
-					this.isAgencyAdmin = false;
-				} else {
-					this.agency = (user as any) as Agency;
-				}
+				this.getCurrentAgencyDetails();
 			}
 			// if admin then get it from details api
 			else {
@@ -88,6 +82,20 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 				translateDropDownField(data.city);
 			}
 			this.agency = data;
+		});
+	}
+	getCurrentAgencyDetails(): void {
+		this.agencyService.getCurrentAgencyDetails().subscribe(data => {
+			if (data.parent) {
+				this.agency = data.parent;
+				this.isAgencyAdmin = false;
+			} else {
+				this.agency = data as Agency;
+			}
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				translateDropDownField(this.agency.country);
+				translateDropDownField(this.agency.city);
+			}
 		});
 	}
 
