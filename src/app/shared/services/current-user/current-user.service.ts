@@ -429,7 +429,7 @@ export class CurrentUserService {
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {
-		const userData = this.getUserData().user;
+		const userData = this.getUserData()?.user;
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (
@@ -448,7 +448,7 @@ export class CurrentUserService {
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					if (userData.can_receive_applicant) {
+					if (userData?.can_receive_applicant) {
 						return 'admin/man-power-plan/shared-profiles';
 					} else {
 						return '/admin/man-power-plan/jobs-requisitions';
