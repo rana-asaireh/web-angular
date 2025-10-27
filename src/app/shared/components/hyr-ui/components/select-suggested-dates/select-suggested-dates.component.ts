@@ -67,6 +67,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 	initializeTimeZone(): void {
 		this.timezonesService.loadTimeZones().subscribe(
 			timezones => {
+				const defaultTimezone = this.timezonesService.getUserTimeZone(this.timezones);
 				this.timezones = timezones;
 				this.timeZone = {
 					key: 'timezone',
@@ -79,7 +80,9 @@ export class SelectSuggestedDatesComponent implements OnInit {
 							id: index,
 						};
 					}),
-					answer: [this.timezonesService.getUserTimeZone(this.timezones) ?? ''],
+					...(defaultTimezone && {
+						answer: [defaultTimezone],
+					}),
 					validations: {
 						exists: true,
 					},
