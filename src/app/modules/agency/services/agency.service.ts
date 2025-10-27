@@ -244,7 +244,7 @@ export class AgencyService {
 		);
 	}
 	getCurrentAgencyDetails(): Observable<AgencyEmployee> {
-		return this.http.get(`${apiPaths.agency.me}`).pipe(
+		return this.http.get(apiPaths.agency.me).pipe(
 			map((data: any) => {
 				return data;
 			}),
