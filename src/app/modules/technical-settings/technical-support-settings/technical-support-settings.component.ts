@@ -32,6 +32,8 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 			exists: true,
 		},
 	};
+	modulesDropdown!: DynamicInput;
+	idsDropdown!: DynamicInput;
 	keyReference = 0;
 
 	constructor(
@@ -43,6 +45,22 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadUserEmails({});
+		this.loadModules();
+	}
+
+	loadModules(): void {
+		this.technicalSettingsService.getModules().subscribe(modules => {
+			this.modulesDropdown = {
+				key: 'modules',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				label: 'technical_settings.modules',
+				options: modules.map(module => ({
+					_id: module.id,
+					option: module.name,
+				})),
+				validations: { exists: true },
+			};
+		});
 	}
 
 	loadUserEmails({ term = '' }: { term?: string }): void {
