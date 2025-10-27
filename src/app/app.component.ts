@@ -75,6 +75,10 @@ export class AppComponent implements OnInit {
 	}
 
 	checkCurrentUserCookieAndClearStorage(): void {
+		//no need to check cookie if theres no user in storage
+		if (!this.currentUserService.getUserId()) {
+			return;
+		}
 		this.nextJsIntegrationService.getCookie({ cookieName: 'CURRENT_USER' }).subscribe({
 			next: (cookieValue: { hasCookie: boolean }) => {
 				if (!cookieValue.hasCookie) {
