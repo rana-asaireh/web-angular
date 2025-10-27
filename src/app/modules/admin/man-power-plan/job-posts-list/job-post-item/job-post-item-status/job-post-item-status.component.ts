@@ -4,11 +4,11 @@ import { APPROVAL_STATUS } from '@shared/constants/general';
 import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
-	selector: 'hyr-job-post-action-info',
-	templateUrl: './job-post-action-info.component.html',
-	styleUrls: ['./job-post-action-info.component.scss'],
+	selector: 'hyr-job-post-item-status',
+	templateUrl: './job-post-item-status.component.html',
+	styleUrls: ['./job-post-item-status.component.scss'],
 })
-export class JobPostActionInfoComponent {
+export class JobPostItemStatusComponent {
 	@Input() approver?: Admin[] | Admin | any;
 	@Input() delegatee?: Admin | any;
 	@Input() status?: string;

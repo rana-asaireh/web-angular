@@ -186,7 +186,7 @@ import { RegistrationFormNameComponent } from './components/registration-form-na
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
-import { JobPostActionInfoComponent } from '@modules/admin/man-power-plan/job-posts-list/job-post-item/job-post-action-info/job-post-action-info.component';
+import { JobPostItemStatusComponent } from '@modules/admin/man-power-plan/job-posts-list/job-post-item/job-post-item-status/job-post-item-status.component';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -346,7 +346,7 @@ const components = [
 	DynamicInputSchemaFillAnswerPipe,
 	getFieldTranslationPipe,
 	ApprovalStatusComponent,
-	JobPostActionInfoComponent,
+	JobPostItemStatusComponent,
 	UsersDelegationsOptionsListComponent,
 	RequiredFieldIndicatorComponent,
 	ProcessStatusIndicatorComponent,
