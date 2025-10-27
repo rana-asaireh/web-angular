@@ -44,7 +44,11 @@ export class InactivityService {
 	}
 
 	handleUserDataWhenChanged(): void {
-		if (this.currentUserService.previousUserDataSetId !== this.currentUserService.getUserData()?.userDataSetId) {
+		const userDataSetId = this.currentUserService.getUserData()?.userDataSetId;
+		if (!userDataSetId) {
+			return;
+		}
+		if (this.currentUserService.previousUserDataSetId !== userDataSetId) {
 			location.replace(this.currentUserService.getUserDefaultPage());
 		}
 	}
