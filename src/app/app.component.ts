@@ -13,6 +13,8 @@ import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
+import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
+
 @Component({
 	selector: 'hyr-root',
 	templateUrl: './app.component.html',
@@ -33,6 +35,7 @@ export class AppComponent implements OnInit {
 		private backButtonService: BackButtonService,
 		private browsingService: BrowsingService,
 		private meta: MetaService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {}
 
 	ngOnInit(): void {
@@ -46,6 +49,7 @@ export class AppComponent implements OnInit {
 		if (environment.appearInSearchEngine === 'false') {
 			this.addNoIndexMetaTag();
 		}
+		this.checkCurrentUserCookieAndClearStorage();
 		this.getWebsiteSettings();
 		this.currentUserService.addGtmToDom();
 		this.loadModalDefaultConfig();
@@ -67,6 +71,21 @@ export class AppComponent implements OnInit {
 			if (params?.lang) {
 				this.currentUserService.switchLanguage(params?.lang === LANGUAGE.EN ? LANGUAGE.EN : LANGUAGE.AR);
 			}
+		});
+	}
+
+	checkCurrentUserCookieAndClearStorage(): void {
+		//no need to check cookie if theres no user in storage
+		if (!this.currentUserService.getUserId()) {
+			return;
+		}
+		this.nextJsIntegrationService.getCookie({ cookieName: 'CURRENT_USER' }).subscribe({
+			next: (cookieValue: { hasCookie: boolean }) => {
+				if (!cookieValue.hasCookie) {
+					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
+					window.location.reload();
+				}
+			},
 		});
 	}
 
