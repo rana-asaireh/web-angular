@@ -12,6 +12,7 @@ export class JobPostItemStatusComponent {
 	@Input() approver?: Admin[] | Admin | any;
 	@Input() delegatee?: Admin | any;
 	@Input() status?: string;
+	@Input() approvalStatus?: { [p: string]: APPROVAL_STATUS };
 	JOB_STATUS = JOB_STATUS;
 
 	APPROVAL_STATUS = APPROVAL_STATUS;

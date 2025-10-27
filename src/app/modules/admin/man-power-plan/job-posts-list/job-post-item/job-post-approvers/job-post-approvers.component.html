@@ -34,19 +34,12 @@
 	</div>
 	<div class="d-flex flex-wrap" *ngIf="showLastJobPostApprovalStatus">
 		<span class="font-italic">
-			<hyr-approval-status
-				*ngIf="jobStatus[lastJobPostApprovalStatus?.status?.name || ''] as status; else jobPostItemStatus"
-				[status]="status"
+			<hyr-job-post-item-status
+				[approvalStatus]="jobStatus"
+				[status]="lastJobPostApprovalStatus?.status?.name"
 				[approver]="lastJobPostApprovalStatus?.by"
 				[delegatee]="lastJobPostApprovalStatus?.delegatee"
-			></hyr-approval-status>
-			<ng-template #jobPostItemStatus>
-				<hyr-job-post-item-status
-					[status]="lastJobPostApprovalStatus?.status?.name"
-					[approver]="lastJobPostApprovalStatus?.by"
-					[delegatee]="lastJobPostApprovalStatus?.delegatee"
-				></hyr-job-post-item-status>
-			</ng-template>
+			></hyr-job-post-item-status>
 		</span>
 		<span class="ml-1" *ngIf="lastJobPostApprovalStatus?.at">
 			{{ 'others.on' | translate }} <hyr-date [date]="lastJobPostApprovalStatus?.at"></hyr-date>
