@@ -85,8 +85,15 @@ export class OfferDetailsFormService {
 	}
 
 	private generateInterviewerRow({ evaluationData }: { evaluationData: Evaluation }): string {
+		const user = evaluationData?.by;
+		const delegatee = evaluationData?.delegatee;
 		const evaluationScore = this.websiteSettingsService?.getWebsiteSettings()?.evaluation_form_score;
-		const fullName = evaluationData?.by?.full_name || this.translateService.instant('others.not_found');
+
+		const userName = user?.full_name || this.translateService.instant('others.not_found');
+		const delegateeName = delegatee?.full_name
+			? ` (${this.translateService.instant('others.on_behalf_of')} ${delegatee.full_name})`
+			: '';
+		const fullName = `${userName}${delegateeName}`;
 
 		const score = convertEvaluationScoreFrom100({
 			score: evaluationData?.score ?? 0,
