@@ -150,7 +150,8 @@
 							*ngIf="
 								application.jobseeker?.preferred_currency?.abbreviation &&
 								application.jobseeker?.preferred_currency?.abbreviation !==
-									websiteSettings.default_currency_obj?.abbreviation
+									websiteSettings.default_currency_obj?.abbreviation &&
+								editableMode
 							"
 							class="mt-3"
 						>

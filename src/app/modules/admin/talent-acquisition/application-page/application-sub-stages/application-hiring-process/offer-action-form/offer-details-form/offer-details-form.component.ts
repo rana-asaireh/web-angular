@@ -340,7 +340,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.routingDocInput.config.isReadOnly = isReadOnly;
 		}
 		if (this.offerLettersInput.config) {
-			this.offerLettersInput.config.isReadOnly = isReadOnly;
+			this.offerLettersInput.config.isDisabled = isReadOnly;
 		}
 
 		this.salaryScaleLevelsSchemas = this.salaryScaleLevelsSchemas.map(level => {
