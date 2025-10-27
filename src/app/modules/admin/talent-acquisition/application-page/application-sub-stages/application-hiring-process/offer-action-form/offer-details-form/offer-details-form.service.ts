@@ -91,7 +91,7 @@ export class OfferDetailsFormService {
 
 		const userName = user?.full_name || this.translateService.instant('others.not_found');
 		const delegateeName = delegatee?.full_name
-			? ` (${this.translateService.instant('others.on_behalf_of')} ${delegatee.full_name})`
+			? ` (${this.translateService.instant('delegation_transactions.on_behalf_of')} ${delegatee.full_name})`
 			: '';
 		const fullName = `${userName}${delegateeName}`;
 
