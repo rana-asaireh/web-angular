@@ -14,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
+import { AuthService } from '@modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-agency-profile',
@@ -36,6 +37,7 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 		private agencyService: AgencyService,
 		private route: ActivatedRoute,
 		public modalService: NgbModal,
+		private authService: AuthService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private router: Router,
@@ -85,12 +87,14 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 		});
 	}
 	getCurrentAgencyDetails(): void {
-		this.agencyService.getCurrentAgencyDetails().subscribe(data => {
-			if (data.parent) {
-				this.agency = data.parent;
+		this.currentUserService.getCurrentUserDataAPI().subscribe(data => {
+			const userCode = this.authService.decrypt(data.user);
+			const userJson = JSON.parse(userCode);
+			if (userJson.parent) {
+				this.agency = userJson.parent;
 				this.isAgencyAdmin = false;
 			} else {
-				this.agency = data as Agency;
+				this.agency = userJson as Agency;
 			}
 			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 				translateDropDownField(this.agency.country);

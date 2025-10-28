@@ -6,7 +6,6 @@ import { map } from 'rxjs/operators';
 import {
 	Agency,
 	AgencyDocument,
-	AgencyEmployee,
 	AgencyStatistics,
 	BulkCVObject,
 	CandidateData,
@@ -238,13 +237,6 @@ export class AgencyService {
 
 	getAgencyDetails(agencyId: string): Observable<Agency> {
 		return this.http.get(`${apiPaths.agency.details.replace('{id}', agencyId)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-	getCurrentAgencyDetails(): Observable<AgencyEmployee> {
-		return this.http.get(apiPaths.agency.me).pipe(
 			map((data: any) => {
 				return data;
 			}),

@@ -910,7 +910,6 @@ export const apiPaths = {
 		getAll: `${environment.apiPath}/agencies`,
 		search: `${environment.apiPath}/agencies/search`,
 		details: `${environment.apiPath}/agencies/{id}`,
-		me: `${environment.apiPath}/agencies/me`,
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,
