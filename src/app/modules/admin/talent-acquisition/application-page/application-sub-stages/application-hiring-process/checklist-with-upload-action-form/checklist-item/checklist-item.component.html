@@ -214,7 +214,10 @@
 						{{ 'talent_acquisition.reason_v2' | translate }}
 					</p>
 				</div>
-				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED" class="font-weight-bold text-success">
+				<span
+					*ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED && application.approver"
+					class="font-weight-bold text-success"
+				>
 					<i class="ri-checkbox-circle-fill fs-16 mr-1"></i>
 					{{ 'talent_acquisition.approved' | translate }}
 				</span>
