@@ -349,23 +349,15 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	applyJob(): void {
-		console.log('applyJob called');
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
-			console.log('applyJob called if');
-
 			if (!this.currentUserService.isProfileCompleted()) {
-				console.log('not isProfileCompleted');
-
 				this.setRedirectUrlAfterRegistration();
 				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				return;
 			}
-			console.log(' isProfileCompleted');
 			this.openApplyingJobsProcessModal();
 		} else {
-			console.log('applyJob called else ');
-
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
 					returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
@@ -377,13 +369,10 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	openApplyingJobsProcessModal(): void {
-		console.log('openApplyingJobsProcessModal called');
 		if (!this.generalProvisionContent) {
-			console.log('no generalProvisionContent');
 			this.openCvUpdateModal();
 			return;
 		}
-		console.log('has generalProvisionContent');
 		this.dynamicPageService.openGeneralProvisionModal({
 			Html: this.generalProvisionContent,
 			submit: () => this.openCvUpdateModal(),
@@ -416,7 +405,6 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	openConfirmationModal(): void {
-		console.log('openConfirmationModal called');
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translateService.instant('job_seeker.apply_to_job_header', {
 			name: this.jobDetails?.translations?.title || this.jobDetails?.basic_details?.title,
@@ -426,7 +414,6 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(() => {
-			console.log('openConfirmationModal confirmed');
 			this.isLoading = true;
 			this.sendApplyRequest();
 		});
