@@ -87,8 +87,8 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 		});
 	}
 	getCurrentAgencyDetails(): void {
-		this.currentUserService.getCurrentUserDataAPI().subscribe(data => {
-			const userCode = this.authService.decrypt(data.user);
+		this.currentUserService.getCurrentUserDataAPI().subscribe(({ user }) => {
+			const userCode = this.authService.decrypt(user);
 			const userJson = JSON.parse(userCode);
 			if (userJson.parent) {
 				this.agency = userJson.parent;
