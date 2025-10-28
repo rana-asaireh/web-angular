@@ -102,7 +102,9 @@
 							</div>
 						</div>
 						<hyr-form-input
+							class="truncate-text"
 							[input]="schema"
+							[ngbTooltip]="(schema.label | viewToolTip) || ''"
 							[form]="orgStructureLevelControlLevels"
 							(dropdownChanged)="
 								selectedOrgStructure &&

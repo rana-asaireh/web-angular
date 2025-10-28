@@ -5,17 +5,14 @@
 			input?.config?.labelSize ? input?.config?.labelSize : '',
 			input?.config?.boldLabel ? 'font-weight-bolder' : ''
 		]"
-		class="d-flex"
 		*ngIf="!input?.config?.hideTopLabel"
 	>
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate: labelTranslationVariables }}</span
 		>
-		<hyr-text
-			*ngIf="!input?.config?.translationsPrefix"
-			[text]="getInputLabel() | translate: labelTranslationVariables"
-		></hyr-text>
-
+		<span *ngIf="!input?.config?.translationsPrefix">
+			{{ getInputLabel() | translate: labelTranslationVariables }}</span
+		>
 		<span *ngIf="input['subLabel']" class="text-body ml-1">({{ input['subLabel'] | translate }})</span>
 		<hyr-required-field-indicator
 			*ngIf="

@@ -47,3 +47,10 @@
 		height: 100%;
 	}
 }
+::ng-deep hyr-form-input.truncate-text label {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
