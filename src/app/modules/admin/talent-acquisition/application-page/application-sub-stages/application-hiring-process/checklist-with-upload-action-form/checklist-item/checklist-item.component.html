@@ -215,7 +215,7 @@
 					</p>
 				</div>
 				<span
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED && application.approver"
+					*ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED && haveApprovers"
 					class="font-weight-bold text-success"
 				>
 					<i class="ri-checkbox-circle-fill fs-16 mr-1"></i>
