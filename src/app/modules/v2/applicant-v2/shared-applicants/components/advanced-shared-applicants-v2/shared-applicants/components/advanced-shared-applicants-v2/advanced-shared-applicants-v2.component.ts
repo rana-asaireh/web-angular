@@ -121,7 +121,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			this.searchData = data;
 			this.numberOfSharedOffer = data?.hits?.total?.value;
-			this.showSort = !!this.numberOfSharedOffer;
+			this.showSort = this.numberOfSharedOffer > 1;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.fillHiringManagers();
