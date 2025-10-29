@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",
         "you_are_about_to_permanently_delete":"أنت على وشك حذف العناصر من النظام بشكل دائم. لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد عن طريق إدخال كلمة المرور الخاصة بك أدناه",
         "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
         "delete_ids" :"حذف المعرفات",

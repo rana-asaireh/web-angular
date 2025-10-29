@@ -42,7 +42,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		label: 'technical_settings.object_ids',
 		options: [],
 		config: { multiple: true },
-		validations: { exists: true },
+		validations: { exists: true, min: 8 },
 	};
 	keyReference = 0;
 	isLoadingIds = false;
@@ -135,7 +135,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 							message: 'technical_settings.ids_deleted_successfully',
 						});
 						modalReference.close();
-						this.modelsFormGroup.patchValue({ ids: undefined });
+						this.modelsFormGroup.controls?.ids?.reset();
 						this.loadIds({ model });
 					},
 					() => {
