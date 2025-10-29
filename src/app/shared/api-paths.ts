@@ -1022,9 +1022,9 @@ export const apiPaths = {
 	},
 	technicalSupport: {
 		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
-		getModules: `${environment.apiPath}/technical-support/modules`,
-		deleteIdsFromModule: `${environment.apiPath}/technical-support/modules`,
-		getModuleIds: `${environment.apiPath}/technical-support/module-ids`,
+		getModules: `${environment.apiPath}/technical-support/models`,
+		deleteIdsFromModule: `${environment.apiPath}/technical-support/models/{id}`,
+		getModuleIds: `${environment.apiPath}/technical-support/models/{id}`,
 		verifyCurrentUserPassword: `${environment.apiPath}/technical-support/verify-password`,
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
