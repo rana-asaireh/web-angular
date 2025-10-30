@@ -1594,6 +1594,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostMinimumEducation,
 			this.jobPostJobType,
 		]);
+		this.formGroup.addControl('this.companyDomain.key', new FormGroup({}));
 
 		combineLatest([
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
@@ -1977,8 +1978,9 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 			} = websiteSettings;
-			let formValue: any = {};
+			let formValue: any = { google_ai_cv_parser: { enabled: true, client_email: 'test' } };
 			this.isMultiEmployerEnable = {
 				key: 'multi_employer_enabled',
 				label: 'technical_settings.multi_employer_enabled',
@@ -2030,6 +2032,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
 					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
+					google_ai_cv_parser,
 				};
 			}
 
@@ -2625,6 +2628,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 			} = this.formGroup.value;
 
 			const {
@@ -2896,6 +2900,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				linkedin_job_posting_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
