@@ -31,12 +31,18 @@
 		<span class="text-capitalize font-weight-bold mb-2">
 			{{ 'talent_acquisition.interview_suggested_date' | translate }}
 		</span>
-		<span *ngFor="let interview_suggested_date of processLog.shared.interview_suggested_dates">
-			<hyr-date
-				*ngFor="let date of interview_suggested_date.dates"
-				class="font-italic d-block"
-				[date]="date"
-			></hyr-date>
-		</span>
+		<div>
+			<div
+				class="row m-0 mt-2"
+				*ngFor="let interview_suggested_date of processLog.shared.interview_suggested_dates"
+			>
+				<hyr-suggested-date-item
+					class="col-12 col-xl-3 col-md-2 p-0 pr-2 gap-1 mb-2"
+					*ngFor="let date of interview_suggested_date.dates"
+					[date]="date"
+					[timezone]="interview_suggested_date.timezone"
+				></hyr-suggested-date-item>
+			</div>
+		</div>
 	</div>
 </div>

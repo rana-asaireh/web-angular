@@ -108,6 +108,7 @@ import { HrAvatarIntegrationModule } from '@modules/v2/jobs-v2/custom-stages/hr-
 import { WeightedActionFormModalComponent } from './application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form-modal/weighted-action-form-modal.component';
 import { ChecklistWithUploadActionHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-action-history-modal.component';
 import { ChecklistWithUploadCategoriesHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-categories-history/checklist-with-upload-categories-history.component';
+import { SuggestedDateItemComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/suggested-date-item/suggested-date-item.component';
 
 const declarations = [
 	StagesListComponent,
@@ -205,6 +206,7 @@ const declarations = [
 		WeightedActionFormModalComponent,
 		ChecklistWithUploadActionHistoryModalComponent,
 		ChecklistWithUploadCategoriesHistoryComponent,
+		SuggestedDateItemComponent,
 	],
 	imports: [
 		CommonModule,
