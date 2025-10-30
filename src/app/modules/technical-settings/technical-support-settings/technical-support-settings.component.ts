@@ -73,6 +73,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		this.technicalSettingsService.getModules().subscribe(modules => {
 			this.modelsDropdown = {
 				key: 'model',
+				answer: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				label: 'technical_settings.models',
 				options: modules.map(modelName => ({
@@ -82,15 +83,19 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 				validations: { exists: true },
 			};
 		});
-		this.modelsFormGroup.patchValue({ ids: undefined });
+	}
+
+	modelChanged({ model }: { model: string }): void {
+		this.modelsFormGroup.controls?.ids?.reset();
+		this.loadIds({ model });
 	}
 
 	loadIds({ model, term }: { model: string; term?: string }): void {
-		this.isLoadingIds = true;
 		if (!model) {
 			this.setIdsDropdownOption({ options: [] });
 			return;
 		}
+		this.isLoadingIds = true;
 		this.technicalSettingsService.getModulesIds({ model, term }).subscribe(
 			ids => {
 				this.setIdsDropdownOption({ options: ids.docs });

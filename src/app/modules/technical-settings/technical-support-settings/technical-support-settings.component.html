@@ -30,7 +30,7 @@
 					class="col-8 p-0"
 					[inputData]="modelsDropdown"
 					[formGroup]="modelsFormGroup"
-					(dropDownChanged)="loadIds({ model: $event?.event?.id })"
+					(dropDownChanged)="modelChanged({ model: $event?.event?.id })"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					[inputData]="idsDropdown"
@@ -38,7 +38,7 @@
 					[disabled]="isLoadingIds"
 					[keyReference]="idsDropdown.keyReference"
 					(dropDownSearch)="
-						loadIds({ model: modelsFormGroup.get('models')?.value || '', term: $event.data?.term })
+						loadIds({ model: modelsFormGroup.get('model')?.value || '', term: $event.data?.term })
 					"
 					class="col-8 p-0"
 				></hyr-dynamic-input-painter>
