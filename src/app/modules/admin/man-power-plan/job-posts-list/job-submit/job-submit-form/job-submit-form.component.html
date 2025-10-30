@@ -86,12 +86,14 @@
 						*ngFor="let schema of orgStructureLevelSchemas; index as i"
 						class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 					>
-						<div *ngIf="enableVisibiltyBoxOrgStructureUnits" class="d-flex justify-content-between">
-							<label>
-								{{ schema.label | translate
-								}}<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
-							</label>
+						<div class="d-flex justify-content-between">
+							<div class="d-flex">
+								<hyr-text [text]="schema.label"></hyr-text>
+								<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
+							</div>
+
 							<div
+								*ngIf="enableVisibiltyBoxOrgStructureUnits"
 								class="d-flex mt-1 visibility-input-container"
 								[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
 							>
@@ -102,7 +104,6 @@
 							</div>
 						</div>
 						<hyr-form-input
-							class="truncate-text"
 							[input]="schema"
 							[ngbTooltip]="(schema.label | viewToolTip) || ''"
 							[form]="orgStructureLevelControlLevels"
