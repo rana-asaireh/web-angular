@@ -2924,7 +2924,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 				});
 		} else {
-			this.prepareRecruitersInput(options, fromTemplate);
+			this.prepareRecruitersInput(options, fromTemplate, isOnOrgStructerDropDownChange);
 		}
 	}
 
