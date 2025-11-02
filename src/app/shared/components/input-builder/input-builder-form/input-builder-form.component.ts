@@ -420,12 +420,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 		value: 1,
 	});
-	defaultValueInput: DynamicInput = {
-		key: 'default_value',
-		label: 'settings.form_builder.default_value',
-		placeholder: 'settings.form_builder.default_value',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-	};
+	defaultValueInput!: DynamicInput;
 
 	defaultValueKeyReference = 0;
 	joningDateCheckBox?: DynamicInput;
@@ -758,13 +753,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.minimumNumberOfReferences.value = this.inputData.minimum_number_of_references;
 			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
 			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
-			if (this.inputData.default_value) {
-				this.defaultValueInput.answer = [this.inputData.default_value];
-			}
-			this.defaultValueInput.dropdown_values_key = this.selectedDropDownValue;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
+		}
+
+		if (this.showDropdownDefaultValueInput) {
+			this.initDefaultDropDownValueInput();
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
@@ -831,6 +826,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		this.checkIfCanShowJoiningDateTimeCheckbox();
 		this.checkIfCanSecondaryEmailCheckbox();
 		this.checkIfCanShowAddSignatureCheckbox();
+	}
+
+	initDefaultDropDownValueInput(): void {
+		this.defaultValueInput = {
+			key: 'default_value',
+			label: 'settings.form_builder.default_value',
+			placeholder: 'settings.form_builder.default_value',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+			dropdown_values_key: this.selectedDropDownValue,
+			answer: this.inputData?.default_value ? [this.inputData.default_value] : undefined,
+			config: {
+				removeControllerOnDestroy: true,
+			},
+		};
 	}
 
 	addReferenceLimitsControlsToFormGroup(): void {
@@ -1090,12 +1099,18 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	dropDownValueChanged($event: any): void {
 		this.selectedDropDownValue = $event.id;
+		if (this.showDropdownDefaultValueInput) {
+			this.assignDefaultValueDropdownValuesKey();
+		}
+		this.checkCanAcceptCustomValues();
+	}
+
+	assignDefaultValueDropdownValuesKey(): void {
 		this.defaultValueInput = {
 			...this.defaultValueInput,
 			dropdown_values_key: this.selectedDropDownValue,
 		};
 		this.defaultValueKeyReference = Math.random();
-		this.checkCanAcceptCustomValues();
 	}
 
 	initShowFilterAsInput(inputData?: DynamicInput | undefined): void {
