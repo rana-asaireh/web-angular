@@ -1933,7 +1933,8 @@
             "minimum_number_of_references": "الحد الأدنى لعدد المراجع",
             "form_description_ar_label": "وصف النموذج - العربية",
             "form_description_en_label": "وصف النموذج - الإنجليزية",
-            "click_here": "اضغط هنا"
+            "click_here": "اضغط هنا",
+            "default_value": "القيمة الافتراضية"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
