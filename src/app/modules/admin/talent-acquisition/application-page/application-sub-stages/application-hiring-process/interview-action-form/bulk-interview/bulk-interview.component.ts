@@ -1052,7 +1052,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	openInterviewersGroupModal({ index }: { index: number }): void {
-		console.log('before', this.selectedInterviewersObject[index]);
 		this.interviewService.openInterviewersGroupsModal({
 			interviewersGroup: this.selectedInterviewersObject[index],
 			isSubmitted: () => {
@@ -1061,7 +1060,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				}
 			},
 		});
-		console.log('after', this.selectedInterviewersObject[index]);
 	}
 
 	interviewersDropdownChanged(): void {
