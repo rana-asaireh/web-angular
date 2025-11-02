@@ -25,6 +25,8 @@ import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-na
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -77,6 +79,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 	query = this.route.snapshot.queryParams;
 	lang!: string;
 	agencyBackLink: { link: string } = { link: '' };
+	websiteSettings!: WebsiteSettings;
 	getClickableLink = getClickableLink;
 	constructor(
 		private route: ActivatedRoute,
@@ -90,6 +93,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		private translateService: TranslateService,
 		private mainNavService: MainNavMenuService,
 		private socketEventsService: SocketEventsService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		super();
 	}
@@ -118,6 +122,11 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		}
 		this.mainNavService.hideSlider = true;
 		this.subscribeToBannedCandidateEvent();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfile(id: string): void {

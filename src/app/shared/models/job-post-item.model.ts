@@ -218,4 +218,5 @@ export interface BulkFeedbackEvent {
 	cc_stakeholders_roles?: string[];
 	modal_ref?: NgbModalRef;
 	limited_alignment?: boolean;
+	share_rejection_reason?: boolean;
 }

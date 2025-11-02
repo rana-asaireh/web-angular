@@ -378,6 +378,7 @@
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
         },
-        "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح"
+        "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
     }
 }

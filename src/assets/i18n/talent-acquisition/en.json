@@ -920,6 +920,7 @@
         "contact_date": "Contact Date",
         "employer": "Employer",
         "save_reference": "Save Reference",
+        "share_rejection_reason": "Share Rejection Reason with Candidate",
         "candidates_invited_successfully": "Candidates invited successfully",
         "eligible_candidates": "Eligible Candidates"
     }

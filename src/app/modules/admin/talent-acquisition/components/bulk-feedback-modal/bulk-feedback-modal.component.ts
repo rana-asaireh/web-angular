@@ -89,6 +89,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
 	notifyCandidateOnceMoved = false;
+	shareRejectionReasonEnabled = false;
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
 		label: 'talent_acquisition.move_to',
@@ -218,6 +219,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
 		this.canShowNotAllignedCheckbox = websiteSettings.enable_advanced_ai_matching;
+		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
 		if (websiteSettings.matching_score_enabled) {
 			this.filter = {
@@ -395,8 +397,14 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			if (unsuccessfulStage?._id === selectedStage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 				modalReference.componentInstance.stage = unsuccessfulStage;
+				modalReference.componentInstance.shareRejectionReasonEnabled = this.shareRejectionReasonEnabled;
 				modalReference.result.then(
-					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
+					(rejectionReason: {
+						reason?: string;
+						caused_by: string;
+						rejection_reason: string;
+						share_rejection_reason?: boolean;
+					}) => {
 						this.submitForm({ rejectionReason });
 					},
 					() => {},
@@ -452,6 +460,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 			caused_by?: string;
 			rejection_reason?: string;
 			notify_candidate?: boolean;
+			share_rejection_reason?: boolean;
 		};
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;

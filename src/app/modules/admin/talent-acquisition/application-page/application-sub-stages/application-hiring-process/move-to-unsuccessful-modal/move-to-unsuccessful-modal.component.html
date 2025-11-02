@@ -21,6 +21,12 @@
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 			<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
+				<hyr-dynamic-input-painter
+					*ngIf="shareRejectionReasonEnabled"
+					[inputData]="sendRejectionReasonInput"
+					[formGroup]="formGroup"
+				>
+				</hyr-dynamic-input-painter>
 				<hyr-cc-stakeholder
 					*ngIf="stage?.cc_stakeholders"
 					[formGroup]="formGroup"

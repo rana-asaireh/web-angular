@@ -21,6 +21,7 @@ import { StakeholdersService } from '@modules/v2/cc-stakeholder/components/cc-st
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage: Stage | null = null;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
+	@Input() shareRejectionReasonEnabled!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
 	modalSchema!: ModalWrapper;
@@ -75,6 +76,15 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: true,
 
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	sendRejectionReasonInput: DynamicInput = {
+		key: 'share_rejection_reason',
+		label: 'talent_acquisition.share_rejection_reason',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
 		config: {
 			hideTopLabel: true,
 		},

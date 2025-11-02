@@ -1489,7 +1489,8 @@
         "email_trigger_based_on": "Email Trigger Based On",
         "num_of_days": "Number of Days",
         "num_of_hours": "Number of Hours",
-        "configure_timing_for_email": "Configure Timing for Email"
+        "configure_timing_for_email": "Configure Timing for Email",
+        "rejection_reason_prefix": "We’d like to share that this decision was based on:"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
