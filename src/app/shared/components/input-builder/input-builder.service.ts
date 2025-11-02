@@ -152,6 +152,7 @@ export class InputBuilderService {
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
 			maximum_number_of_references: formValues.maximum_number_of_references,
 			minimum_number_of_references: formValues.minimum_number_of_references,
+			default_value: formValues.default_value,
 		};
 	}
 

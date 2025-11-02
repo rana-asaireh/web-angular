@@ -83,6 +83,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() excludedDropdownOptions: string[] = [];
 	@Input() showTranslatedLabels = false;
 	@Input() showVisibilityConfiguration = false;
+	@Input() showDropdownDefaultValueInput = false;
 	availableInputTypesOption: Option[] = [];
 	isSensitiveCheckboxShown = false;
 	isJoiningDateCheckBoxShown = false;
@@ -419,7 +420,14 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		},
 		value: 1,
 	});
+	defaultValueInput: DynamicInput = {
+		key: 'default_value',
+		label: 'settings.form_builder.default_value',
+		placeholder: 'settings.form_builder.default_value',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+	};
 
+	defaultValueKeyReference = 0;
 	joningDateCheckBox?: DynamicInput;
 	joningDateTimeCheckBox?: DynamicInput;
 	useAsVariableCheckbox?: DynamicInput;
@@ -750,6 +758,10 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.minimumNumberOfReferences.value = this.inputData.minimum_number_of_references;
 			this.selectedJoiningDates = this.inputData.selected_joining_dates || [];
 			this.selectedJoiningDays = this.inputData.allowed_joining_days || [];
+			if (this.inputData.default_value) {
+				this.defaultValueInput.answer = [this.inputData.default_value];
+			}
+			this.defaultValueInput.dropdown_values_key = this.selectedDropDownValue;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -1078,6 +1090,11 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	dropDownValueChanged($event: any): void {
 		this.selectedDropDownValue = $event.id;
+		this.defaultValueInput = {
+			...this.defaultValueInput,
+			dropdown_values_key: this.selectedDropDownValue,
+		};
+		this.defaultValueKeyReference = Math.random();
 		this.checkCanAcceptCustomValues();
 	}
 
