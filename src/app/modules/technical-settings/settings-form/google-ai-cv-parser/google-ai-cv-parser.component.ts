@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -9,12 +9,18 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './google-ai-cv-parser.component.html',
 	styleUrls: ['./google-ai-cv-parser.component.scss'],
 })
-export class GoogleAiCvParserComponent implements OnInit {
+export class GoogleAiCvParserComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('google_ai_cv_parser', new FormGroup({ required_fields: new FormGroup({}) }));
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.websiteSettings.currentValue) {
+			this.onEnabledCheckboxUpdated({ value: this.websiteSettings?.google_ai_cv_parser?.enabled });
+		}
 	}
 
 	projectId: DynamicInput = {
@@ -61,9 +67,13 @@ export class GoogleAiCvParserComponent implements OnInit {
 	isGoogleAiPrimary: DynamicInput = {
 		key: 'use_google_ai_as_primary',
 		label: 'technical_settings.use_google_ai_as_primary',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		validations: {
 			exists: true,
+		},
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
 		},
 	};
 
@@ -88,7 +98,9 @@ export class GoogleAiCvParserComponent implements OnInit {
 		return this.formGroup.get('google_ai_cv_parser')?.get('required_fields') as FormGroup;
 	}
 
-	get isGoogleAiCvParserSettingsEnabled(): boolean {
-		return !!this.formGroup.get('google_ai_cv_parser.enabled')?.value;
+	onEnabledCheckboxUpdated({ value }: { value: boolean }): void {
+		value
+			? this.googleAiCvParserSettingsRequiredFieldsFormGroup.enable()
+			: this.googleAiCvParserSettingsRequiredFieldsFormGroup.disable();
 	}
 }
