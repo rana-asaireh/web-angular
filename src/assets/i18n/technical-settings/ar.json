@@ -5,7 +5,7 @@
         "private_key":"المفتاح السري",
         "processor_id":"معرف المعالج",
         "location":"الموقع",
-        "google_ai_cv_parser":"Google AI CV Parser",
+        "google_ai_cv_parser":"محلل السيرة الذاتية لذكاء جوجل الاصطناعي",
         "use_google_ai_as_primary":"استخدام ذكاء جوجل الاصطناعي أولًا",
         "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
         "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
