@@ -22,6 +22,9 @@ export class RejectionFormComponent {
 		validations: {
 			exists: true,
 		},
+		config: {
+			removeControllerOnDestroy: true,
+		},
 	};
 	rejectedBy: DynamicInput = {
 		label: 'talent_acquisition.rejected_by',
@@ -29,6 +32,7 @@ export class RejectionFormComponent {
 		key: 'caused_by',
 		config: {
 			radioListClasses: 'flex-row',
+			removeControllerOnDestroy: true,
 			hideTopLabel: false,
 		},
 		answer: [CAUSED_BY.APPLICANT],
@@ -50,6 +54,9 @@ export class RejectionFormComponent {
 		dropdown_values_key: REJECTION_REASON,
 		validations: {
 			exists: true,
+		},
+		config: {
+			removeControllerOnDestroy: true,
 		},
 	};
 

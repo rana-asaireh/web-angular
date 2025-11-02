@@ -79,9 +79,11 @@ export class CloseJobPostModalComponent {
 			send_email: !!send_email,
 			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
-			rejection_reason,
-			caused_by,
-			reason,
+			...(send_to_unsuccessful && {
+				rejection_reason,
+				caused_by,
+				reason,
+			}),
 		});
 	}
 
