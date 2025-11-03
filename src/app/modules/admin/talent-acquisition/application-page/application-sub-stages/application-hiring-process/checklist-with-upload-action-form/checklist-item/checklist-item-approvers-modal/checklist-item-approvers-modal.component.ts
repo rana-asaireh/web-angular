@@ -67,8 +67,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	 */
 	getApproverHeader(approver: any): string {
 		const waitingText = this.translateService.instant('talent_acquisition.waiting_approver_action');
-		const role = approver.type || (approver.approvers?.length ? approver.approvers[0] : '');
-		return `${waitingText}: ${this.translateService.instant('settings.stages_builder.' + role.toLowerCase())}`;
+		const roles = approver.type || (approver.approvers?.length ? approver.approvers : '');
+		const approvers = roles
+			.map((role: string) => this.translateService.instant('settings.stages_builder.' + role.toLowerCase()))
+			.join(this.translateService.instant('others.comma_v4'));
+		return `${waitingText}: ${approvers}`;
 	}
 
 	/**
