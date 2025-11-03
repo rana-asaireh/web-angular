@@ -25,6 +25,12 @@ export interface OrgStructure {
 	logo: LogoTheme;
 	translations: OrgStructureFieldsTranslations;
 }
+
+export interface StepModel {
+	name?: string;
+	levelName?: string;
+	unitName?: string;
+}
 export interface OrgStructureDocs {
 	docs: OrgStructure[];
 	totalDocs: number;
