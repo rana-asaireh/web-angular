@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { RemindersComponent } from './components/reminders/reminders.component';
-import { ListGuard } from './guards/list.guard';
+import { NewVersionNavigationGuard } from '@modules/admin/settings/theme/guards/new-version-navigation-guard';
 
-const routes: Routes = [{ path: '', component: RemindersComponent, canActivate: [ListGuard] }];
+const routes: Routes = [{ path: '', component: RemindersComponent, canActivate: [NewVersionNavigationGuard] }];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],

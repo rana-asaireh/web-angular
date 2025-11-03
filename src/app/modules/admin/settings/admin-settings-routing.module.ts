@@ -1,12 +1,9 @@
 import { ThemeComponent } from './theme/theme.component';
-import { AccessGuard } from './theme/guards/access.guard';
+import { NewVersionNavigationGuard } from './theme/guards/new-version-navigation-guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { IsNotEmployerSystemGuard } from '../guards/is-not-employer-system.guard';
 
-const routes: Routes = [
-	{ path: 'theme', component: ThemeComponent, canActivate: [AccessGuard, IsNotEmployerSystemGuard] },
-];
+const routes: Routes = [{ path: 'theme', component: ThemeComponent, canActivate: [NewVersionNavigationGuard] }];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
