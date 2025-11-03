@@ -199,14 +199,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 							field: compositeField,
 						});
 					}
-					compositeField.value = this.inputsGenerator.getDynamicInputValue(
+
+					const fieldValue = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
-					compositeField.answer = this.inputsGenerator.getDynamicInputValue(
-						this.profileData[compositeField.key],
-						compositeField,
-					);
+
+					if (compositeField.default_value && !fieldValue && !this.isDraftRegistration) {
+						compositeField.value = compositeField.default_value;
+						compositeField.answer = [compositeField.default_value];
+					} else {
+						compositeField.value = fieldValue;
+						compositeField.answer = fieldValue;
+					}
 				});
 				// will handle field dont have children
 			} else if (field?.config?.is_disabled_from_integration) {
