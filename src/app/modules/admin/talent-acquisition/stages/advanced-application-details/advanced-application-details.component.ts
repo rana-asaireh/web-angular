@@ -104,10 +104,17 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	}
 
 	get canShowResults(): boolean {
-		return !!this.applicantData?.advanced_matching_score;
+		return (
+			this.applicantData?.advanced_matching_score &&
+			this.applicantData?.advanced_matching_score?.total_score !== undefined
+		);
 	}
 
 	get isLimitedAlignment(): boolean {
-		return this.matchingScore !== MATCHING_SCORE_PENDING && this.matchingScore < this.aiMatchingThreshold;
+		return (
+			(this.matchingScore !== MATCHING_SCORE_PENDING && this.matchingScore < this.aiMatchingThreshold) ||
+			(this.applicantData?.advanced_matching_score &&
+				this.applicantData?.advanced_matching_score?.total_score === undefined)
+		);
 	}
 }
