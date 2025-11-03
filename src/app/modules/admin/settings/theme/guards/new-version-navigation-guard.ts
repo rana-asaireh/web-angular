@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { NEW_VERSION_ROUTES } from '@shared/models/routes.constants';
+import { NEW_VERSION_ROUTES_MAPPER } from '@shared/models/routes.constants';
 import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Injectable({
@@ -11,7 +11,7 @@ export class NewVersionNavigationGuard implements CanActivate {
 		const lang = getCurrentLanguage();
 		// For dynamic routes, we expect the full path to be passed in data.fullPath
 		const dynamicRoute = route.data?.fullPath;
-		const newVersionRoute = NEW_VERSION_ROUTES[dynamicRoute];
+		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER[dynamicRoute];
 		if (dynamicRoute) {
 			let newRoute = newVersionRoute;
 			const routeParams = route.params;

@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { SubmitDynamicDocumentComponent } from './submit-dynamic-document/submit-dynamic-document.component';
 import { DynamicDocumentsListComponent } from './dynamic-documents-list/dynamic-documents-list.component';
 import { NewVersionNavigationGuard } from '../settings/theme/guards/new-version-navigation-guard';
+import { NEW_PATHS } from '@shared/models/routes.constants';
 
 const routes: Routes = [
 	{ path: '', canActivate: [NewVersionNavigationGuard], component: DynamicDocumentsListComponent },
@@ -11,7 +12,7 @@ const routes: Routes = [
 		path: 'update/:id',
 		canActivate: [NewVersionNavigationGuard],
 		component: SubmitDynamicDocumentComponent,
-		data: { fullPath: '/admin/dynamic-documents/update/:id' },
+		data: { fullPath: NEW_PATHS.UPDATE_DYNAMIC_DOCUMENT },
 	},
 ];
 

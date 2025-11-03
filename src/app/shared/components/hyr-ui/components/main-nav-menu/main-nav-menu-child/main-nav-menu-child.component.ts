@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { MainNavChild, MainNavItem } from '@shared/models/main-nav.model';
-import { NEW_VERSION_ROUTES } from '@shared/models/routes.constants';
+import { NEW_VERSION_ROUTES_MAPPER } from '@shared/models/routes.constants';
 import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Component({
@@ -68,7 +68,7 @@ export class MainNavMenuChildComponent implements OnInit {
 	}
 
 	getNewVersionRoute(link: string): string | null {
-		const newVersionRoute = NEW_VERSION_ROUTES?.[link];
+		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER?.[link];
 		return newVersionRoute || null;
 	}
 }
