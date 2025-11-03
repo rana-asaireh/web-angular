@@ -112,7 +112,9 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	get isLimitedAlignment(): boolean {
 		return (
-			(this.matchingScore !== MATCHING_SCORE_PENDING && this.matchingScore < this.aiMatchingThreshold) ||
+			(this.matchingScore !== MATCHING_SCORE_PENDING &&
+				this.matchingScore < this.aiMatchingThreshold &&
+				!this.canShowResults) ||
 			(this.applicantData?.advanced_matching_score &&
 				this.applicantData?.advanced_matching_score?.total_score === undefined)
 		);
