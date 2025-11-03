@@ -58,11 +58,12 @@ export class GoogleAiCvParserComponent implements OnInit, OnChanges {
 	privateKey: DynamicInput = {
 		key: 'private_key',
 		label: 'technical_settings.private_key',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
 			exists: true,
 			max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
 		},
+		config: { rows: 5 },
 	};
 	isGoogleAiPrimary: DynamicInput = {
 		key: 'use_google_ai_as_primary',
