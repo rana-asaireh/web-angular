@@ -1980,7 +1980,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_level_approvals,
 				google_ai_cv_parser,
 			} = websiteSettings;
-			let formValue: any = { google_ai_cv_parser: { enabled: true, client_email: 'test' } };
+			let formValue: any = {};
 			this.isMultiEmployerEnable = {
 				key: 'multi_employer_enabled',
 				label: 'technical_settings.multi_employer_enabled',
