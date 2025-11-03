@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
@@ -52,7 +52,7 @@ export class InputDependencyFormComponent implements OnChanges {
 		return this.dependencyArray.controls[index] as FormGroup;
 	}
 
-	constructor(private translate: TranslateService) {}
+	constructor(private translate: TranslateService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
 		// TODO reflect new options to options list
@@ -65,6 +65,7 @@ export class InputDependencyFormComponent implements OnChanges {
 			this.initConditionFieldControl();
 			this.initActionFieldControl();
 			this.initOtherFieldToBeEqualedFieldControl();
+			this.ref.detectChanges();
 			this.initAffectedFieldValueControl();
 		}
 	}
