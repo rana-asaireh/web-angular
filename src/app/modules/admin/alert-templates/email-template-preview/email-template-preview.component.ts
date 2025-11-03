@@ -44,7 +44,7 @@ export class EmailTemplatePreviewComponent implements OnInit {
 		}
 
 		const logoFullPath = apiPaths.files.getFile.replace('{file_key}', this.logoUrl);
-		const logoImgTag = `<img src="${logoFullPath}" alt="company logo"/>`;
+		const logoImgTag = `<img alt='logo' height='auto' src='${logoFullPath}' onerror='this.style.display='none';' class='logo-img' alt='company logo' />`;
 		const year = new Date().getFullYear().toString();
 
 		const result = content
