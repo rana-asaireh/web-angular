@@ -51,7 +51,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	jobseekerId = '';
 	isPopulatingCv = false;
 	isDraftRegistration = false;
-	previousSections: RegistrationFormSection[] = [];
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
