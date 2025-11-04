@@ -1,7 +1,9 @@
 <div *ngIf="section" (click)="clicked.emit()" class="main-nav-menu-child-container">
 	<ng-container *ngFor="let child of section.children">
 		<a
-			[routerLink]="child.children && child.children.length ? null : child.link"
+			[routerLink]="
+				(child.children && child.children.length) || NEW_VERSION_ROUTES_MAPPER?.[child?.link || ''] ? null : child.link
+			"
 			class="w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize text-gray-light2"
 			(click)="toggleChild($event, child)"
 			[ngClass]="[isSubChild ? '' : 'child-item font-weight-bold border-bottom']"
