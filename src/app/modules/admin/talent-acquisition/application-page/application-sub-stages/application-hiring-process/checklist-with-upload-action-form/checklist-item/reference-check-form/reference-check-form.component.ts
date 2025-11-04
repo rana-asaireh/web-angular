@@ -94,6 +94,14 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			exists: true,
 		},
 	};
+	submissionBy: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		key: 'submission_by',
+		label: 'talent_acquisition.submission_by',
+		validations: {
+			exists: true,
+		},
+	};
 	questionInput: DynamicInput = {
 		key: 'question',
 		label: 'talent_acquisition.question',
@@ -208,6 +216,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 				}),
 			),
 		);
+		console.log('referenceCheck', referenceCheck);
 
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
@@ -225,6 +234,9 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 									DEFAULT_DATE_TIME_FORMAT,
 							  )
 							: '',
+					],
+					[this.submissionBy.key]: [
+						referenceCheck?.created_by?.full_name ? referenceCheck.created_by.full_name : '',
 					],
 				}),
 			[this.questionsCounter.key]: [1],
