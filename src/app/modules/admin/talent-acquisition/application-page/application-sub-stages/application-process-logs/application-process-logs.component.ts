@@ -50,6 +50,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private inviewsService: InviewsService,
 		private usersService: UsersService,
+		private localizedDate: LocalizedDatePipe,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -201,6 +202,24 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 						job_title: this.titleJobPost,
 					});
 				});
+
+				if (comment?.interviewer_suggested_dates?.length) {
+					const comma = this.translateService.instant('others.comma_v4');
+					const suggestedDateActionMessage = `${this.translateService.instant(
+						'interview.suggested_dates',
+					)}: `;
+					const suggestedDates = comment.interviewer_suggested_dates.map(
+						({ date: suggestedDate, timezone }) => {
+							return (
+								this.localizedDate.transform(suggestedDate) +
+								comma +
+								' ' +
+								this.translateService.instant('interview.timezone.' + timezone)
+							);
+						},
+					);
+					fullComment = [`${suggestedDateActionMessage} ${suggestedDates}`];
+				}
 
 				if (!!comment?.reason && isUploadedDoc) {
 					filePath = `${apiPaths.files.getFile.replace(
