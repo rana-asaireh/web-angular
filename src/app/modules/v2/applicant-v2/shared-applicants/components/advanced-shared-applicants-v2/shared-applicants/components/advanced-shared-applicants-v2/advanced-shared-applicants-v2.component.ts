@@ -53,6 +53,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
 		config: {
+			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
 				{
