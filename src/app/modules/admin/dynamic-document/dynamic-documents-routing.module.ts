@@ -2,8 +2,8 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { SubmitDynamicDocumentComponent } from './submit-dynamic-document/submit-dynamic-document.component';
 import { DynamicDocumentsListComponent } from './dynamic-documents-list/dynamic-documents-list.component';
-import { NewVersionNavigationGuard } from '../settings/theme/guards/new-version-navigation-guard';
-import { OLD_PATHS } from '@shared/models/routes.constants';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
+import { OLD_PATHS } from '@new-version-app/constants/routes.constants';
 
 const routes: Routes = [
 	{ path: '', canActivate: [NewVersionNavigationGuard], component: DynamicDocumentsListComponent },

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { MainNavChild, MainNavItem } from '@shared/models/main-nav.model';
-import { NEW_VERSION_ROUTES_MAPPER } from '@shared/models/routes.constants';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
 import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Component({

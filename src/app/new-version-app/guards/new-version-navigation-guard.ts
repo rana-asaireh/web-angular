@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { NEW_VERSION_ROUTES_MAPPER } from '@shared/models/routes.constants';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
 import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Injectable({
