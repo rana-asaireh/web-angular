@@ -8,6 +8,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import {
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE,
 	DEFAULT_DATE_FORMAT,
+	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_TIME_FORMAT,
 } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
@@ -208,16 +209,15 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 					const suggestedDateActionMessage = `${this.translateService.instant(
 						'interview.suggested_dates',
 					)}: `;
-					const suggestedDates = comment.interviewer_suggested_dates.map(
-						({ date: suggestedDate, timezone }) => {
-							return (
-								this.localizedDate.transform(suggestedDate) +
-								comma +
-								' ' +
-								this.translateService.instant('interview.timezone.' + timezone)
-							);
-						},
-					);
+					const suggestedDates = comment.interviewer_suggested_dates
+						.map(({ date: suggestedDate, timezone }) => {
+							return `${this.localizedDate.transform(
+								suggestedDate,
+								DEFAULT_DATE_TIME_FORMAT,
+							)}${comma}${this.translateService.instant('interview.timezone.' + timezone)}`;
+						})
+
+						.join(comma);
 					fullComment = [`${suggestedDateActionMessage} ${suggestedDates}`];
 				}
 
