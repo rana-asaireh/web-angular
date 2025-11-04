@@ -47,8 +47,3 @@
 		height: 100%;
 	}
 }
-::ng-deep hyr-form-input.truncate-text label {
-	overflow: hidden;
-	text-overflow: ellipsis;
-	max-width: 100%;
-}

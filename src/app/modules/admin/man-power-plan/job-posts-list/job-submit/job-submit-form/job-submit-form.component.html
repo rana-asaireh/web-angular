@@ -87,11 +87,8 @@
 						class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 					>
 						<div class="d-flex justify-content-between">
-							<div class="d-flex">
-								<hyr-text [text]="schema.label"></hyr-text>
-								<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
-							</div>
-
+							<hyr-text [text]="schema.label"></hyr-text>
+							<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
 							<div
 								*ngIf="enableVisibiltyBoxOrgStructureUnits"
 								class="d-flex mt-1 visibility-input-container"
@@ -105,7 +102,6 @@
 						</div>
 						<hyr-form-input
 							[input]="schema"
-							[ngbTooltip]="(schema.label | viewToolTip) || ''"
 							[form]="orgStructureLevelControlLevels"
 							(dropdownChanged)="
 								selectedOrgStructure &&
