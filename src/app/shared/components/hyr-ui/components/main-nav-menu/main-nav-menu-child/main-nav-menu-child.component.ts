@@ -26,6 +26,8 @@ export class MainNavMenuChildComponent implements OnInit {
 		3: 'bg-primary-30 text-primary',
 	};
 
+	NEW_VERSION_ROUTES_MAPPER = NEW_VERSION_ROUTES_MAPPER;
+
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {
@@ -39,7 +41,7 @@ export class MainNavMenuChildComponent implements OnInit {
 	toggleChild($event: MouseEvent, child: MainNavChild): void {
 		$event.stopPropagation();
 		const link = child.link || '';
-		const newVersionRoute = this.getNewVersionRoute(link);
+		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER?.[link] || null;
 		if (newVersionRoute) {
 			const lang = getCurrentLanguage();
 			window.location.href = `/${lang}${newVersionRoute}`;
@@ -65,10 +67,5 @@ export class MainNavMenuChildComponent implements OnInit {
 		if (activeChild) {
 			activeChild.expanded = true;
 		}
-	}
-
-	getNewVersionRoute(link: string): string | null {
-		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER?.[link];
-		return newVersionRoute || null;
 	}
 }
