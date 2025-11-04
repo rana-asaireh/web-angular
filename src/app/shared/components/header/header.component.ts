@@ -58,7 +58,8 @@ export class HeaderComponent implements OnInit {
 	}
 
 	getOnBehalfUser(): void {
-		this.onBehalfUser = this.currentUserService.getUserData()?.user?.on_behalf;
+		const userData = this.currentUserService.getUserData()?.user;
+		this.onBehalfUser = userData?.delegatee ? userData : undefined;
 	}
 
 	notificationPanelShown(value: boolean): void {

@@ -74,6 +74,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
 		APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
+		APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+		APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
 	];
 	applicantsList!: Applicants;
 	jobId = '';
@@ -580,9 +582,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					isMoveCandidateAction: true,
 				})
 				.subscribe((closeJobFormValues: JobCloseOptions) => {
-					if (closeJobFormValues.isDismissed) {
-						return;
-					}
 					this.executeBulkFeedback({
 						$event,
 						params,
@@ -732,7 +731,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				this.selectedApplicantsIds.push(application._id);
+				if (!this.talentAcquisitionService.isOnHoldApplication({ application })) {
+					this.selectedApplicantsIds.push(application._id);
+				}
 				if (
 					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
 					!application.interview_slot_object
@@ -853,7 +854,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	submitBulkInterview(data: any): void {
 		const { interview_details, applications } = data;
-		const { toDate, toTime, timeZone, interviewTimeType, interviewers, approvers } = interview_details;
+		const {
+			toDate,
+			toTime,
+			timeZone,
+			interviewTimeType,
+			interviewers,
+			approvers,
+			additional_information,
+		} = interview_details;
 
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(toDate.year, toDate.month - 1, toDate.day, toTime.hour, toTime.minute, 0),
@@ -869,6 +878,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		};
 		const body = {
 			applications,
+			additional_information,
 			interview_details: interview,
 		};
 		const params = {

@@ -33,6 +33,7 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 })
 export class ApplicationPageComponent extends BaseSubscriptionComponent implements OnInit, OnDestroy {
 	@Output() stageToViewChange = new EventEmitter();
+	isLoading = true;
 	stageToView: Stage | undefined;
 	applicationId = '';
 	application!: Applicant;
@@ -70,12 +71,13 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+		APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
 	agencyBackLink: { link: string } = { link: '' };
 	getClickableLink = getClickableLink;
-
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -130,6 +132,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 	}
 
 	loadApplication(): void {
+		this.isLoading = true;
 		this.talentAcquisitionService
 			.getApplicationById(this.applicationId, {
 				...this.route.snapshot.queryParams,
@@ -138,17 +141,23 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 				}),
 				with_navigators: true,
 			})
-			.subscribe(data => {
-				this.application = data;
-				// stageToview = current stage after move application to next/previous stage
-				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
-					return stage._id === this.application?.current_stage.stage._id;
-				});
-				this.checklistValues = [];
-				this.checkIfHasNextAndPreviousApplication();
-				this.loadProfile(data.jobseeker._id);
-				this.loadJobPost(data.job_post._id);
-			});
+			.subscribe(
+				data => {
+					this.application = data;
+					// stageToview = current stage after move application to next/previous stage
+					this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+						return stage._id === this.application?.current_stage.stage._id;
+					});
+					this.checklistValues = [];
+					this.checkIfHasNextAndPreviousApplication();
+					this.loadProfile(data.jobseeker._id);
+					this.loadJobPost(data.job_post._id);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	checkIfHasNextAndPreviousApplication(): void {

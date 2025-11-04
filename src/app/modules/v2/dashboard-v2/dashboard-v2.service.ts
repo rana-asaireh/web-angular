@@ -38,6 +38,7 @@ import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { UsersService } from '@modules/admin/users/services/users.service';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
@@ -58,6 +59,7 @@ export class DashboardV2Service {
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private filesService: FilesService,
+		private usersService: UsersService,
 	) {
 		this.loadWebsiteSettings();
 	}
@@ -295,7 +297,8 @@ export class DashboardV2Service {
 		const lastHiringManagersUnit = jobPost?.basic_details?.hiring_managers?.slice(-1)?.[0];
 		const { admins } = lastHiringManagersUnit || {};
 		return (
-			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('other.comma_v4')) || ''
+			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('others.comma_v4')) ||
+			''
 		);
 	}
 
@@ -707,6 +710,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.rejected_by_v2',
 							key: 'rejected_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -725,6 +729,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.accepted_by',
 							key: 'accepted_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -780,6 +785,7 @@ export class DashboardV2Service {
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,
+				joining_date,
 				job_number,
 				translations,
 				country,
@@ -807,8 +813,11 @@ export class DashboardV2Service {
 					: approvers?.action_at;
 				const approverReason = approvers?.reason;
 				const jobseekerReason = approved_by_jobseeker?.reason;
-				const approverFullName = approvers?.action_by?.full_name;
-				const joiningDate = approved_by_jobseeker?.joining_date;
+				const approverFullName = this.usersService.getUserFullNameWithDelegate({
+					user: approvers.action_by,
+					delegatee: approvers?.delegatee,
+				});
+				const joiningDate = joining_date || approved_by_jobseeker?.joining_date;
 
 				return {
 					job_number,

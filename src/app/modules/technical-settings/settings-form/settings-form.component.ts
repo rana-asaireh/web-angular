@@ -999,6 +999,19 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	reShareRejectedOfferCheckbox: DynamicInput = {
+		key: 'rejected_offers_reshare_enabled',
+		label: 'technical_settings.rejected_offers_reshare_enabled',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	enableVisibilityOfOrganizationStructure: DynamicInput = {
 		key: 'show_org_structure_unit',
 		label: 'technical_settings.enable_visibility_of_organization_structure_units',
@@ -1904,6 +1917,7 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_score,
 				translations,
 				enable_salary_range,
+				rejected_offers_reshare_enabled,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				allow_skip_evaluation_question,
@@ -2178,6 +2192,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_name_ar = translations[LANGUAGE.AR.toUpperCase()].company_name;
 			formValue.company_website = company_website;
 			formValue.enable_salary_range = enable_salary_range;
+			formValue.rejected_offers_reshare_enabled = rejected_offers_reshare_enabled;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
@@ -2539,6 +2554,7 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_from_candidate_side,
 				company_website,
 				enable_salary_range,
+				rejected_offers_reshare_enabled,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
 				show_org_structure_unit,
@@ -2801,6 +2817,7 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_from_candidate_side: !!hide_jobs_from_candidate_side,
 				company_website,
 				enable_salary_range,
+				rejected_offers_reshare_enabled,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
 				show_org_structure_unit,

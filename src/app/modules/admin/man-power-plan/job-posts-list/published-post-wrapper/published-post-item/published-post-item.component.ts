@@ -10,6 +10,7 @@ import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { INPUT_ACTION, NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
+import { LINKEDIN_SERVICE_ACTIONS } from '@shared/constants/job-posting-service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -38,6 +39,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	type = JOBS_TABS.PUBLISHED_JOBS;
 	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
+	LINKEDIN_SERVICE_ACTIONS = LINKEDIN_SERVICE_ACTIONS;
 	applicationRatio = 0;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 
@@ -64,7 +66,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.jobPost.currentValue) {
+		if (!!simpleChanges.jobPost?.currentValue) {
 			this.lastStageName = this.getLastStageName(this.jobPost);
 		}
 	}

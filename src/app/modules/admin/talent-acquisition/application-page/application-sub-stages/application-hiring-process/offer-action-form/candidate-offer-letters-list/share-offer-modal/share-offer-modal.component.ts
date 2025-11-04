@@ -30,6 +30,7 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() isApproversFirstFromActiveOffer = false;
 	@Input() stageName = '';
 	@Input() isSubmitting = false;
+	@Input() isReshareOfferWithCandidate = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateApprovers = false;
@@ -249,6 +250,8 @@ export class ShareOfferModalComponent implements OnInit {
 		this.modalSchema = {
 			title: isApproversFirstCondition
 				? 'talent_acquisition.share_with_approvers'
+				: this.isReshareOfferWithCandidate
+				? 'talent_acquisition.re_share_with_candidate'
 				: 'talent_acquisition.share_with_candidate',
 			submitLabel: isUpdateAndShareCondition
 				? 'talent_acquisition.update_and_share_approvers'

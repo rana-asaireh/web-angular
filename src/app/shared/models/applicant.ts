@@ -5,7 +5,7 @@ import { City, Country } from '@shared/models/countries-and-cities.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
-import { JobPostGETModel } from './job-post.model';
+import { Admin, JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
@@ -257,6 +257,7 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	on_hold?: OnHold;
 	advanced_matching_score: AdvancedMatchingScore;
 }
 
@@ -269,6 +270,10 @@ export interface AdvancedMatchingScore {
 	translations?: Translation;
 }
 
+export interface OnHold {
+	active: boolean;
+	reason?: string;
+}
 export interface UploadedBy {
 	user: string;
 	at: Date;
@@ -318,6 +323,7 @@ export interface JobSeekers {
 export interface SelectionAction {
 	key: string;
 	label: string;
+	icon?: string;
 	roles: string[];
 	permissions?: string[];
 	showConfirmationDialog?: boolean;
@@ -388,6 +394,7 @@ export interface SharedStatus {
 	stage: Stage[];
 	reason?: string;
 	by: string;
+	delegatee?: Admin;
 }
 export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'> & {
 	current_stage: Omit<CurrentStage, 'stage'> & { stage: string };
@@ -395,6 +402,7 @@ export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'>
 };
 
 export interface BulkBodyModel {
+	action?: string;
 	currentJobId?: string;
 	company_id?: string;
 	selected_fields?: string[];

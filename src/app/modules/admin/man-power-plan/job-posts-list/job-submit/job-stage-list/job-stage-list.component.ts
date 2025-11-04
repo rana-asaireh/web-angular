@@ -119,13 +119,13 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
-		if (changes?.stageTemplateRetrigger?.currentValue) {
+		if (!!changes?.stageTemplateRetrigger?.currentValue) {
 			this.stageTemplateChanged();
 		}
-		if (changes.stageTemplate?.currentValue) {
+		if (!!changes.stageTemplate?.currentValue) {
 			this.handleStageTemplateChange();
 		}
-		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
+		if (!!changes.stageClone?.currentValue || !!changes.stageList?.currentValue) {
 			this.handleStageCloneOrListChange();
 		}
 		if (changes.numberOfApplications && this.numberOfApplications && !this.isCopy) {

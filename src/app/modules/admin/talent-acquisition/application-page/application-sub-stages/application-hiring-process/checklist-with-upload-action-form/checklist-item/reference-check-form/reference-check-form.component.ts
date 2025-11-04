@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -14,6 +14,7 @@ import { deepEqual } from '@shared/utilities/object';
 import { CHECKLIST_INCHARGE_STATUS } from '@shared/constants/stages';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { IN_CHARGE } from '@shared/constants/users';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -27,6 +28,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
+	@Output() referenceFormSaved: EventEmitter<void> = new EventEmitter();
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'reference_name',
@@ -118,12 +120,14 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	isJobseeker = false;
 	currentInchargeIndex = 0;
 	currentIncharges: string[] = [];
-
 	USER_TYPES = USER_TYPES;
+	isItemSaving = -1;
+
 	constructor(
 		private fb: FormBuilder,
 		private localizedDatePipe: LocalizedDatePipe,
 		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -270,6 +274,32 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 				}),
 			);
 		}
+	}
+
+	saveReference({ referrerForm, index }: { referrerForm: FormGroup; index: number }): void {
+		referrerForm.markAllAsTouched();
+		if (!referrerForm.valid) {
+			return;
+		}
+
+		const { reference_email, reference_feedback } = referrerForm.getRawValue();
+		this.isItemSaving = index;
+		this.talentAcquisitionService
+			.sendReferenceCheckEasyApprovalDetails({
+				applicationId: this.itemValue?.job_application || '',
+				reference_email,
+				reference_feedback,
+				checklist_id: this.itemValue?._id || '',
+			})
+			.subscribe(
+				() => {
+					this.referenceFormSaved.emit();
+					this.isItemSaving = -1;
+				},
+				() => {
+					this.isItemSaving = -1;
+				},
+			);
 	}
 
 	removeFeedbackQuestion({ index }: { index: number }): void {

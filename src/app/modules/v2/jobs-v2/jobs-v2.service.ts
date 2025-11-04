@@ -24,11 +24,14 @@ import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
 	providedIn: 'root',
 })
 export class JobsV2Service {
+	currentUserId = '';
 	constructor(
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
-	) {}
+	) {
+		this.currentUserId = this.currentUserService.getUserId();
+	}
 
 	nominationInputs(): { sectionInputs: InputBase[]; classes?: string }[] {
 		return [
@@ -224,10 +227,7 @@ export class JobsV2Service {
 		approversApprovalStatus: number;
 	}): boolean {
 		return (
-			(current_approver &&
-				current_approver?.some(approver =>
-					this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
-				)) ||
+			(current_approver && current_approver?.some(approver => this.currentUserId === approver)) ||
 			((isSuperAdmin || isSiteEmployer) &&
 				approversApprovalStatus !== SHARED_ITEM_STATUS.ACCEPTED &&
 				approversApprovalStatus !== SHARED_ITEM_STATUS.REJECTED)

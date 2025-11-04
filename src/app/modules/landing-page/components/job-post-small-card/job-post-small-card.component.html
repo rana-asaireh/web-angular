@@ -12,7 +12,7 @@
 		*ngFor="let jobPost of jobPosts?.docs; let index = index"
 	>
 		<div
-			class="p-3 d-md-flex cursor-pointer"
+			class="p-3 d-md-flex cursor-pointer flex-grow-1"
 			[ngClass]="{
 				'flex-column': isFlatCard,
 				'bg-light-job-card': isFlatCard && index % 2 === 0,
@@ -45,7 +45,9 @@
 					{{ jobPost.extra_details?.job_city | joinArray }}{{ 'others.comma_v4' | translate }}
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
-				<div class="text-left"><hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date></div>
+				<div class="text-left" *ngIf="jobPost?.publishing_date as publishDate">
+					<hyr-date [date]="publishDate" formatType="date"></hyr-date>
+				</div>
 				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn && isSignupVisible" class="fs-12 text-left">
 					<hyr-button label="login.sign_up" (click)="navigateToSignup($event)" type="btn-link"></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}

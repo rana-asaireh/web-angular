@@ -73,7 +73,7 @@ export interface StatusHistory {
 	by: Admin;
 	at: Date;
 	reason?: string;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface JobAction {
@@ -82,6 +82,7 @@ export interface JobAction {
 	labelAll: string;
 	roles: string[];
 	confirmationLabel: string;
+	isVisible?: boolean;
 }
 export interface JobPost {
 	views: number;
@@ -146,6 +147,13 @@ export interface JobPost {
 	job_vacancy_approvers?: Approver[];
 	current_job_vacancy_approvers?: Admin[];
 	uploaded_applicants_count?: number;
+	linkedin_integration?: JobPostLinkedInIntegration;
+}
+
+export interface JobPostLinkedInIntegration {
+	job_post: string;
+	status: string;
+	at?: Date;
 }
 
 export interface SuggestedBy {
@@ -178,7 +186,6 @@ export interface JobPostList {
 }
 
 export interface JobCloseOptions {
-	isDismissed?: boolean;
 	closeJob?: boolean;
 	send_email?: boolean;
 	move_to_unsuccessful_stage?: boolean;

@@ -38,7 +38,10 @@
 						<div *ngIf="item.comments.by" class="d-contents color-text font-weight-lighter">
 							<span>{{ 'others.by' | translate }}</span>
 							<span>
-								{{ item.comments.by.first_name + ' ' + item.comments.by.last_name }}
+								<hyr-user-full-name
+									[user]="item?.comments?.by"
+									[delegatee]="item?.comments?.delegatee"
+								></hyr-user-full-name>
 							</span>
 						</div>
 					</div>

@@ -128,16 +128,24 @@ export function removeSpaces(name: string): string {
 // replace all string occurrences
 export function replaceAllTemplateVariablesOccurrences(
 	content: string,
-	stringToBeReplaced: string,
+	stringToBeReplaced: string | RegExp,
 	valueToReplace: any,
 ): string {
 	if (!stringToBeReplaced) {
 		return '';
 	}
 	// Escape any special characters in the stringToBeReplaced to ensure that they are treated as literal characters in the regex.
-	const escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const regex = new RegExp(escapedStringToBeReplaced, 'g');
+	const regex = toGlobalRegex({ regex: stringToBeReplaced });
 	return content.replace(regex, valueToReplace || '');
+}
+
+function toGlobalRegex({ regex, flags = 'g' }: { regex: string | RegExp; flags?: string }): RegExp {
+	if (typeof regex === 'string') {
+		const escapedStringToBeReplaced = regex.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		return new RegExp(escapedStringToBeReplaced, flags);
+	} else {
+		return regex;
+	}
 }
 
 /**

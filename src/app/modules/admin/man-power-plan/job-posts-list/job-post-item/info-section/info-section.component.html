@@ -1,5 +1,5 @@
 <div class="d-flex bg-white justify-content-between flex-wrap text-left">
-	<div class="col-12 col-md-4 col-xl-3">
+	<div class="col-12 col-xl-4">
 		<div class="d-flex flex-column fs-16 mb-3 text-left" *ngIf="jobPost?.basic_details?.requisition_type">
 			<span class="font-weight-bold heading-color">{{ 'man_power_plan.requisition_type' | translate }}</span>
 			<span>{{ 'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate }}</span>
@@ -20,12 +20,13 @@
 		</div>
 	</div>
 
-	<div class="col-12 col-md-8 justify-content-end">
-		<div class="d-flex flex-column justify-content-end align-items-md-end mb-3 mt-2">
+	<div class="col-12 col-xl-8 justify-content-end">
+		<div class="d-flex flex-column justify-content-end align-items-xl-end mb-3 mt-2">
 			<hyr-job-post-status
 				[jobPost]="jobPost"
 				[showStepper]="!!status"
 				[showRequisitionStatusTitle]="true"
+				alignment="justify-content-xl-end"
 			></hyr-job-post-status>
 			<span class="text-danger text-capitalize" *ngIf="!status; else vacancyPending">
 				{{ 'man_power_plan.not_requested' | translate }}
@@ -65,7 +66,7 @@
 			</ng-template>
 			<ng-template #onHold>
 				<div
-					class="d-flex font-italic text-color"
+					class="d-flex flex-wrap justify-content-xl-end font-italic text-color"
 					*ngIf="
 						[JOB_STATUS.REQUESTED_ON_HOLD, JOB_STATUS.PUBLISHED_ON_HOLD].includes(jobPostLatestStatusName);
 						else rejected
@@ -79,7 +80,12 @@
 						></hyr-job-post-pretty-status
 					></span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy"
+						><hyr-user-full-name
+							[user]="jobPostLatestStatusBy"
+							[delegatee]="jobPostLatestStatusDelegatee"
+						></hyr-user-full-name
+					></span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
 						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
@@ -93,7 +99,7 @@
 
 			<ng-template #rejected>
 				<div
-					class="d-flex font-italic text-color"
+					class="d-flex flex-wrap justify-content-xl-end font-italic text-color"
 					*ngIf="
 						[JOB_STATUS.REQUESTED_REJECTED, JOB_STATUS.VACANCY_REQUESTED_REJECTED].includes(
 							jobPostLatestStatusName
@@ -104,7 +110,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.REJECTED"
 						[approver]="jobPostLatestStatusBy"
-						[onBehalf]="jobPostLatestStatusOnBehalf"
+						[delegatee]="jobPostLatestStatusDelegatee"
 					>
 					</hyr-approval-status>
 					<span class="ml-1">
@@ -119,7 +125,7 @@
 			</ng-template>
 			<ng-template #cancelled>
 				<div
-					class="d-flex font-italic text-color"
+					class="d-flex flex-wrap justify-content-xl-end font-italic text-color"
 					*ngIf="
 						[JOB_STATUS.REQUESTED_CANCELLED, JOB_STATUS.PUBLISHED_CANCELLED].includes(
 							jobPostLatestStatusName
@@ -134,7 +140,12 @@
 						></hyr-job-post-pretty-status
 					></span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy"
+						><hyr-user-full-name
+							[user]="jobPostLatestStatusBy"
+							[delegatee]="jobPostLatestStatusDelegatee"
+						></hyr-user-full-name
+					></span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
 						<hyr-date [date]="jobPostLatestStatusAt" formatType="date"></hyr-date>
@@ -147,7 +158,7 @@
 			</ng-template>
 			<ng-template #expired>
 				<div
-					class="d-flex flex-column align-items-md-end font-italic text-color"
+					class="d-flex flex-column align-items-xl-end font-italic text-color"
 					*ngIf="jobPostLatestStatusName === JOB_STATUS.PUBLISHED_EXPIRED; else published"
 				>
 					<div class="d-flex">
@@ -170,12 +181,17 @@
 			</ng-template>
 			<ng-template #published>
 				<div
-					class="d-flex font-italic text-color"
+					class="d-flex flex-wrap justify-content-xl-end font-italic text-color"
 					*ngIf="jobPostLatestStatusName === JOB_STATUS.PUBLISHED_ACTIVE; else approved"
 				>
 					<span class="text-success mr-1">{{ 'talent_acquisition.published' | translate }}</span>
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
-					<span class="ml-1" *ngIf="jobPostLatestStatusBy">{{ jobPostLatestStatusBy | fullName }}</span>
+					<span class="ml-1" *ngIf="jobPostLatestStatusBy"
+						><hyr-user-full-name
+							[user]="jobPostLatestStatusBy"
+							[delegatee]="jobPostLatestStatusDelegatee"
+						></hyr-user-full-name
+					></span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
 						<hyr-date formatType="date" [date]="jobPostLatestStatusAt"></hyr-date>
@@ -187,11 +203,11 @@
 				</div>
 			</ng-template>
 			<ng-template #approved>
-				<div class="d-flex font-italic text-color">
+				<div class="d-flex flex-wrap justify-content-xl-end font-italic text-color">
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.APPROVED"
 						[approver]="jobPostLatestStatusBy"
-						[onBehalf]="jobPostLatestStatusOnBehalf"
+						[delegatee]="jobPostLatestStatusDelegatee"
 					></hyr-approval-status>
 					<span class="ml-1">
 						{{ 'others.on' | translate }}
@@ -211,7 +227,7 @@
 			>
 				{{ 'man_power_plan.view_details' | translate }}
 			</span>
-			<div class="mt-5 d-flex flex-wrap flex-xl-nowrap justify-content-md-end w-100 row-gap-1 no-gutters">
+			<div class="mt-5 d-flex flex-wrap flex-xl-nowrap justify-content-xl-end w-100 row-gap-1 no-gutters">
 				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>

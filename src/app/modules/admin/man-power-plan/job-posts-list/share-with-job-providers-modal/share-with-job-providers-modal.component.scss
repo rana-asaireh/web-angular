@@ -5,6 +5,16 @@
 	height: 40px;
 }
 
+.linkedin-icon-paused {
+	border: none !important;
+
+	margin-top: -17px;
+	.service-image {
+		width: 60px;
+		height: 60px;
+	}
+}
+
 .input-group {
 	align-items: inherit;
 	flex-wrap: nowrap;

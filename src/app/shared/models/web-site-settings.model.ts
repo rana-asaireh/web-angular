@@ -200,6 +200,7 @@ export interface WebsiteSettings {
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	advanced_ai_matching_threshold: string;
+	rejected_offers_reshare_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
