@@ -35,6 +35,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	formSections!: RegistrationFormSection[];
 	stepsCount = 0;
 	activeStepNumber = 1;
+	previousStepNumber = 0;
 	isSubmitDisabled = false;
 	formActionTypes = {
 		next: 'next',
@@ -157,7 +158,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			case back:
 				return currentStep - 1;
 			case next:
-				return completeStep;
+				return currentStep + 1;
 			case draft:
 				return currentStep;
 			default:
@@ -273,7 +274,8 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 						this.isDraftRegistration = true;
 						this.isSubmitDisabled = false;
 					} else {
-						this.activeStepNumber = data.complete_step;
+						this.activeStepNumber =
+							data.complete_step > this.activeStepNumber ? this.activeStepNumber : data.complete_step;
 						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 						this.getRegistrationFormData({ actionType: this.formActionTypes.next });
 					}
