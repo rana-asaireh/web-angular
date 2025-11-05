@@ -178,6 +178,7 @@ export interface WebsiteSettings {
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
 	linkedin_job_posting_settings: ActiveService;
+	google_ai_cv_parser: ActiveService;
 	enable_internal_data_hub: boolean;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_advanced_ai_matching: boolean;

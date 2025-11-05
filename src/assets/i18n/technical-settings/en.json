@@ -1,5 +1,12 @@
 {
     "technical_settings": {
+        "client_email":"Client Email",
+        "project_id":"Project ID",
+        "private_key":"Private Key",
+        "processor_id":"Processor ID",
+        "location":"Location",
+        "google_ai_cv_parser":"Google AI CV Parser",
+        "use_google_ai_as_primary":"Use Google AI as primary",
         "enable_multi_level_approvals" :"Enable Multi-Level Approvals", 
         "enable_multi_level_approvals_hint" :"After enabling multi-level approvals, disabling it later may cause data issues", 
         "preferred_currency":"Preferred Currency",

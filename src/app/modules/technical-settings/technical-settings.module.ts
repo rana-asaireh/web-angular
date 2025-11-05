@@ -28,6 +28,7 @@ import { LinkedinSettingsComponent } from './settings-form/linkedin-settings/lin
 import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
 import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.component';
+import { GoogleAiCvParserComponent } from './settings-form/google-ai-cv-parser/google-ai-cv-parser.component';
 
 @NgModule({
 	declarations: [
@@ -55,6 +56,7 @@ import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.
 		GoogleSettingsComponent,
 		CurrencyExchangeRateComponent,
 		ShlSettingsComponent,
+		GoogleAiCvParserComponent,
 	],
 	imports: [
 		CommonModule,
