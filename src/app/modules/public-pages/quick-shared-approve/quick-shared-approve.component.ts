@@ -33,6 +33,7 @@ import {
 import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
 import { OrgStructureUnitsService } from '@modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { CanAssignRecruitersResponse } from '@shared/models/org-structure';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -60,6 +61,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	underOfferDocuments?: ApplicantDocument[];
 	adminAccessRequest?: AdminAccessRequestItem;
 	offerStage?: Stage;
 	sharedProfileActionModal!: NgbModalRef;
@@ -164,6 +166,17 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						this.offer = data?.offer;
 						this.approver = data?.approver;
 						this.actionType = data?.action;
+						if (data?.selected_offer_documents) {
+							this.underOfferDocuments = data.selected_offer_documents.map(doc => {
+								return {
+									...doc,
+									file: `${apiPaths.files.getFile.replace(
+										'{file_key}',
+										doc.file,
+									)}&public_action_id=${id}`,
+								};
+							});
+						}
 						this.setShowJustLastOrgUnit();
 						this.showPublicAction = !!!data.action_status;
 						this.currentStageName = this.getCurrentStageName();

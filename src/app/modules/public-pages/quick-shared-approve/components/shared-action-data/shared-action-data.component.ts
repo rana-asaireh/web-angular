@@ -28,6 +28,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
+	@Input() underOfferDocuments?: ApplicantDocument[];
 	@Input() adminAccessRequest?: AdminAccessRequestItem;
 	@Input() offerStage?: Stage;
 	@Input() pageActions!: {
