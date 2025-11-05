@@ -11,6 +11,7 @@ export interface ReferenceCheckEasyApprovalDetails {
 	reference_status: string;
 	reference_submission_date: string;
 	feedback_questions: FeedbackQuestion[];
+	reference_submitted: boolean;
 }
 
 export const REFERENCE_CHECK_STATUS = {
