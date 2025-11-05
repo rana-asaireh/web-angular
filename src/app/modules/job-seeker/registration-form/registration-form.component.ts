@@ -284,7 +284,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					userData.user.first_name = data.first_name;
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
-					this.currentUserService.setUserData(userData, true);
+					this.currentUserService.setUserData(userData, true, false);
 					this.onCompleteRegistration();
 				}
 			},
