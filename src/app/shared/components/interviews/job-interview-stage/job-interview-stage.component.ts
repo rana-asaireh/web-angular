@@ -74,7 +74,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
 	@Output() rejectAcceptInterviewDefault: EventEmitter<any> = new EventEmitter();
 	@Output() interviewModalClosed: EventEmitter<void> = new EventEmitter();
-	@Output() disabledInterviewEmit: EventEmitter<boolean> = new EventEmitter<boolean>();
+	@Output() setIsInterviewLoading: EventEmitter<boolean> = new EventEmitter<boolean>();
 	@Output() suggestDatesSubmitted: EventEmitter<void> = new EventEmitter();
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
@@ -223,7 +223,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	loadInterview(jobApplicationId: string): void {
-		this.disabledInterviewEmit.emit(true);
+		this.setIsInterviewLoading.emit(true);
 		this.jobsService
 			.getActiveInterview(jobApplicationId, {
 				active_interview: 'active',
@@ -236,11 +236,11 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					if (this.interview) {
 						this.fillInterviewData();
 					}
-					this.disabledInterviewEmit.emit(false);
+					this.setIsInterviewLoading.emit(false);
 					this.isLoading = false;
 				},
 				error: () => {
-					this.disabledInterviewEmit.emit(false);
+					this.setIsInterviewLoading.emit(false);
 					this.isLoading = false;
 				},
 			});
