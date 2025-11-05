@@ -58,12 +58,7 @@
 			></iframe>
 		</ng-container>
 		<ng-container *ngIf="underOfferDocuments?.length">
-			<ng-container *ngFor="let document of underOfferDocuments">
-				<h5 class="pt-5 text-left font-weight-bold">
-					{{ document.name | translate }}
-				</h5>
-				<ngx-doc-viewer viewer="google" [url]="document.file" style="height: 500px"></ngx-doc-viewer>
-			</ng-container>
+			<hyr-file-viewer *ngFor="let document of underOfferDocuments" [document]="document"></hyr-file-viewer>
 		</ng-container>
 	</div>
 </div>

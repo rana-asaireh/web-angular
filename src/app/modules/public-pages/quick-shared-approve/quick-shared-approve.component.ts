@@ -6,7 +6,7 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
+import { ActionStatus, OfferDocument, PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
@@ -33,7 +33,6 @@ import {
 import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
 import { OrgStructureUnitsService } from '@modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { CanAssignRecruitersResponse } from '@shared/models/org-structure';
-import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -61,7 +60,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
-	underOfferDocuments?: ApplicantDocument[];
+	underOfferDocuments?: OfferDocument[];
 	adminAccessRequest?: AdminAccessRequestItem;
 	offerStage?: Stage;
 	sharedProfileActionModal!: NgbModalRef;
@@ -166,17 +165,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						this.offer = data?.offer;
 						this.approver = data?.approver;
 						this.actionType = data?.action;
-						if (data?.selected_offer_documents) {
-							this.underOfferDocuments = data.selected_offer_documents.map(doc => {
-								return {
-									...doc,
-									file: `${apiPaths.files.getFile.replace(
-										'{file_key}',
-										doc.file,
-									)}&public_action_id=${id}`,
-								};
-							});
-						}
+						this.underOfferDocuments = data?.selected_offer_documents;
 						this.setShowJustLastOrgUnit();
 						this.showPublicAction = !!!data.action_status;
 						this.currentStageName = this.getCurrentStageName();
@@ -184,7 +173,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					this.isLoading = false;
 				}
 			},
-			() => {
+			err => {
+				console.log(err);
 				this.isLoading = false;
 			},
 		);

@@ -1,0 +1,10 @@
+<h5 class="pt-5 text-left font-weight-bold">
+	{{ document.name | translate }}
+</h5>
+<img *ngIf="document.isImg" [src]="document.file" class="mw-100" />
+<ngx-doc-viewer
+	*ngIf="!document.isImg"
+	[viewer]="document.viewer"
+	[url]="document.file"
+	style="height: 500px"
+></ngx-doc-viewer>
