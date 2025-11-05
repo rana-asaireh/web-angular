@@ -52,11 +52,13 @@ export class ProfileSchemaService {
 	getProfileSchema(
 		{
 			isHiringProcessProfile,
+			isInternalCandidateWithHideSalaryField = false,
 			profileData,
 			extendedFields,
 			pipeUtils,
 		}: {
 			isHiringProcessProfile: boolean;
+			isInternalCandidateWithHideSalaryField?: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
@@ -64,6 +66,7 @@ export class ProfileSchemaService {
 			isHiringProcessProfile: false,
 		},
 	): Schema[] {
+		console.log({ isInternalCandidateWithHideSalaryField });
 		const workExperienceEndDateInputGeneratedId = 'end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
@@ -224,35 +227,39 @@ export class ProfileSchemaService {
 						},
 						formatterKey: 'text',
 					},
-					{
-						key: 'expected_monthly_salary',
-						value: '',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.expected_monthly_salary',
-						currency: profileData?.preferred_currency?.abbreviation
-							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
-							: undefined,
+					...(!isInternalCandidateWithHideSalaryField
+						? [
+								{
+									key: 'expected_monthly_salary',
+									value: '',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									label: 'job_seeker.expected_monthly_salary',
+									currency: profileData?.preferred_currency?.abbreviation
+										? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+										: undefined,
 
-						seconderyInputs: canSeeConvertedCurrency
-							? [
-									{
-										key: 'expected_monthly_salary_to_sys_currency',
-										value: '',
-										subLabel: default_currency_obj?.abbreviation,
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										config: { isConvertedCurrency: true },
-										label: 'job_seeker.expected_monthly_salary',
-										formatterKey: 'salary',
+									seconderyInputs: canSeeConvertedCurrency
+										? [
+												{
+													key: 'expected_monthly_salary_to_sys_currency',
+													value: '',
+													subLabel: default_currency_obj?.abbreviation,
+													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+													config: { isConvertedCurrency: true },
+													label: 'job_seeker.expected_monthly_salary',
+													formatterKey: 'salary',
+												},
+										  ]
+										: [],
+									validations: {
+										exists: true,
+										min: 0,
+										max: 9999999999,
 									},
-							  ]
-							: [],
-						validations: {
-							exists: true,
-							min: 0,
-							max: 9999999999,
-						},
-						formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
-					},
+									formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
+								},
+						  ]
+						: []),
 					{
 						key: 'notice_period',
 						value: '',

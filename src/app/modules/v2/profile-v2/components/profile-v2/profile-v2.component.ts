@@ -41,6 +41,7 @@ export class ProfileV2Component implements OnInit {
 	isLoading = false;
 	canEdit = false;
 	canShowInternalDatabaseSection = false;
+	isInternalCandidateWithHideSalaryField = false;
 	schema = this.profileSchemaService.getProfileSchema();
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number;
@@ -136,6 +137,9 @@ export class ProfileV2Component implements OnInit {
 				}
 			});
 			this.profile = { ...JSON.parse(JSON.stringify(data)) };
+			this.isInternalCandidateWithHideSalaryField =
+				!!this.profile?.is_internal &&
+				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
 			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (data.registration_form?.dynamic_registration_form) {
@@ -172,6 +176,9 @@ export class ProfileV2Component implements OnInit {
 			this.canShowInternalDatabaseSection =
 				!!this.websiteSettings.internal_database &&
 				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
+			this.isInternalCandidateWithHideSalaryField =
+				!!this.profile?.is_internal &&
+				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
 		});
 	}
 
@@ -192,6 +199,7 @@ export class ProfileV2Component implements OnInit {
 				profileData: this.profile,
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
+				isInternalCandidateWithHideSalaryField: this.isInternalCandidateWithHideSalaryField,
 			});
 		});
 	}

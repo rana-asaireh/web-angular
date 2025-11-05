@@ -1466,6 +1466,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	hideExpectedMonthlySalaryForInternalCandidates: DynamicInput = {
+		key: 'hide_expected_monthly_salary_for_internal_candidates',
+		label: 'technical_settings.hide_expected_monthly_salary_for_internal_candidates',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	automaticParsingCVInput: DynamicInput = {
 		key: 'automatic_parsing_cv_enabled',
@@ -1951,6 +1961,7 @@ export class SettingsFormComponent implements OnInit {
 				job_post_visibility,
 				delegation_feature,
 				disable_skills_validation,
+				hide_expected_monthly_salary_for_internal_candidates,
 				phone_default_country,
 				company_website,
 				prevent_adding_job_without_recruiter,
@@ -2245,6 +2256,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_post_visibility = job_post_visibility;
 			formValue.delegation_feature = delegation_feature;
 			formValue.disable_skills_validation = disable_skills_validation;
+			formValue.hide_expected_monthly_salary_for_internal_candidates = hide_expected_monthly_salary_for_internal_candidates;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.enable_cv_lookup_auto_population = !!enable_cv_lookup_auto_population;
@@ -2603,6 +2615,7 @@ export class SettingsFormComponent implements OnInit {
 				numberOfPasswords,
 				on_hold_email_enabled,
 				disable_skills_validation,
+				hide_expected_monthly_salary_for_internal_candidates,
 				job_vacancy_approver_cycle_enabled,
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
@@ -2878,6 +2891,7 @@ export class SettingsFormComponent implements OnInit {
 				delegation_feature,
 				on_hold_email_enabled,
 				disable_skills_validation,
+				hide_expected_monthly_salary_for_internal_candidates,
 				job_vacancy_approver_cycle_enabled,
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,

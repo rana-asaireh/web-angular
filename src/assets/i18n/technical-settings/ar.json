@@ -1,7 +1,7 @@
 {
     "technical_settings": {
-        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
-        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -320,6 +320,7 @@
         "show_javascript_editor": "إظهار محرر Javascript",
         "hide_javascript_editor": "إخفاء محرر Javascript",
         "disable_skills_validation": "إيقاف التحقق من عدد المهارات",
+        "hide_expected_monthly_salary_for_internal_candidates": "(للمرشحين الداخليين) إخفاء حقل الراتب الشهري المتوقع",
         "approver_cycle_for_offer_requisition": "دورة الاعتماد لطلب العرض",
         "job_vacancy_approver_cycle_enabled": "دورة الموافقة على الشواغر الوظيفية",
         "enable_share_with_client": "تفعيل خاصية المشاركة مع العميل",
