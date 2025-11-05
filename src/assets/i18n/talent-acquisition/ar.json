@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "ai_analyzing" :"جار التحليل بالذكاء الاصطناعي",
+        "limited_alignment_description" :"استنادًا إلى تحليل المطابقة، لا يتوافق ملف المرشح بشكل قوي مع المتطلبات الأساسية لهذا الدور. النتيجة الإجمالية للتوافق أقل من الحد الأدنى المطلوب، مما يشير إلى وجود فجوات في المهارات أو الخبرة أو المؤهلات الخاصة بالوظيفة. ورغم وجود بعض نقاط التوافق الجزئي، إلا أن الملف لا يفي بشكل كافٍ بالمعايير التي نبحث عنها لهذا المنصب.",
+        "limited_alignment": "المطابقة محدودة",
         "candidate_put_on_hold":"تم وضع المرشح في قائمة التعليق",
         "candidate_release_from_on_hold":"تم إزالة المرشح من قائمة التعليق",
         "on_hold_status" : "قائمة التعليق",
@@ -10,6 +13,13 @@
         "candidate_put_on_hold_successfully" :"تم وضع المرشح في قائمة التعليق بنجاح",
         "candidate_released_from_on_hold_successfully":"تم إزالة المرشح من قائمة التعليق بنجاح",
         "recruitment_team": "فريق التوظيف",
+        "matching_rationale": "سبب المطابقة",
+        "candidate_cv": "السيرة الذاتية للمرشح",
+        "special_matching_score": "درجة المطابقة الخاصة",
+        "work_experience": "الخبرات العملية",
+        "ai_matching_percentage": "نسبة المطابقة بالذكاء الاصطناعي",
+        "education": "الخبرات العلمية",
+        "ai_skills": "المهارات",
         "handled_by_recruitment_team": "تمت المعالجة بواسطة فريق التوظيف",
         "should_be_handled_by_recruitment_team": "يجب أن تتم معالجة هذا العنصر بواسطة فريق التوظيف",
         "download_process_logs": "تنزيل سجلات العمليات",

@@ -243,6 +243,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	advancedAiMatchingEnabled: DynamicInput = {
+		key: 'enable_advanced_ai_matching',
+		label: 'technical_settings.enable_advanced_ai_matching',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	enableToggleUser: DynamicInput = {
 		key: 'jobseeker_view_enabled',
 		label: 'technical_settings.enable_toggle_user',
@@ -1836,6 +1846,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
 				enable_salary_scale_on_shortlist_candidate,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -2077,6 +2088,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_routing_docs = show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage = job_seeker_can_see_current_process_stage;
 			formValue.enable_salary_scale_on_shortlist_candidate = enable_salary_scale_on_shortlist_candidate;
+			formValue.enable_advanced_ai_matching = enable_advanced_ai_matching;
 			formValue.job_seeker_can_reschedule_interview = job_seeker_can_reschedule_interview;
 			formValue.jobseeker_view_enabled = jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = enable_jobseeker_view_as_internal;
@@ -2473,6 +2485,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages,
 				job_seeker_can_see_current_process_stage,
 				enable_salary_scale_on_shortlist_candidate,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -2697,6 +2710,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages: job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage: job_seeker_can_see_current_process_stage || false,
 				enable_salary_scale_on_shortlist_candidate: enable_salary_scale_on_shortlist_candidate || false,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:

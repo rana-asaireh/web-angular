@@ -217,4 +217,5 @@ export interface BulkFeedbackEvent {
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_roles?: string[];
 	modal_ref?: NgbModalRef;
+	limited_alignment?: boolean;
 }
