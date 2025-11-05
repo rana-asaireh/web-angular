@@ -144,6 +144,8 @@ export class ProfileV2Component implements OnInit {
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (data.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(data.registration_form._id);
+			} else {
+				this.profileSchemaService.getProfileSchema();
 			}
 			this.canEdit = true;
 		});
