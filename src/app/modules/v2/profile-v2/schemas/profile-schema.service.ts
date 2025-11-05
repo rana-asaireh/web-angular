@@ -52,13 +52,13 @@ export class ProfileSchemaService {
 	getProfileSchema(
 		{
 			isHiringProcessProfile,
-			isInternalCandidateWithHideSalaryField = false,
+			shouldHideExpectedMonthlySalary = false,
 			profileData,
 			extendedFields,
 			pipeUtils,
 		}: {
 			isHiringProcessProfile: boolean;
-			isInternalCandidateWithHideSalaryField?: boolean;
+			shouldHideExpectedMonthlySalary?: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
@@ -66,7 +66,6 @@ export class ProfileSchemaService {
 			isHiringProcessProfile: false,
 		},
 	): Schema[] {
-		console.log({ isInternalCandidateWithHideSalaryField });
 		const workExperienceEndDateInputGeneratedId = 'end_date';
 		const { default_currency_obj, enable_automatic_years_of_experience_calculation } =
 			this.websiteSettingsService.getWebsiteSettings() || {};
@@ -227,7 +226,7 @@ export class ProfileSchemaService {
 						},
 						formatterKey: 'text',
 					},
-					...(!isInternalCandidateWithHideSalaryField
+					...(!shouldHideExpectedMonthlySalary
 						? [
 								{
 									key: 'expected_monthly_salary',

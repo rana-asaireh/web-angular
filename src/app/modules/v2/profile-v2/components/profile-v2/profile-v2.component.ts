@@ -41,8 +41,8 @@ export class ProfileV2Component implements OnInit {
 	isLoading = false;
 	canEdit = false;
 	canShowInternalDatabaseSection = false;
-	isInternalCandidateWithHideSalaryField = false;
-	schema = this.profileSchemaService.getProfileSchema();
+	shouldHideExpectedMonthlySalary = false;
+	schema: Schema[] = [];
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number;
 	allFieldsArray: any[] = [];
@@ -72,6 +72,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.showBack = window?.history?.state?.navigationId > 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.schemaUtils = {
@@ -124,7 +125,6 @@ export class ProfileV2Component implements OnInit {
 		if (this.action) {
 			this.loadActionDetails();
 		}
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfileData = (): void => {
@@ -137,7 +137,7 @@ export class ProfileV2Component implements OnInit {
 				}
 			});
 			this.profile = { ...JSON.parse(JSON.stringify(data)) };
-			this.isInternalCandidateWithHideSalaryField =
+			this.shouldHideExpectedMonthlySalary =
 				!!this.profile?.is_internal &&
 				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
 			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
@@ -168,17 +168,19 @@ export class ProfileV2Component implements OnInit {
 			this.profile = result;
 			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
 			this.generateTagsName();
+			this.shouldHideExpectedMonthlySalary =
+				!!this.profile?.is_internal &&
+				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (result.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(result.registration_form._id);
+			} else {
+				this.profileSchemaService.getProfileSchema();
 			}
 			this.applicantObject = this.generateApplicantObject(this.profile);
 			this.canShowInternalDatabaseSection =
 				!!this.websiteSettings.internal_database &&
 				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
-			this.isInternalCandidateWithHideSalaryField =
-				!!this.profile?.is_internal &&
-				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
 		});
 	}
 
@@ -199,7 +201,7 @@ export class ProfileV2Component implements OnInit {
 				profileData: this.profile,
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
-				isInternalCandidateWithHideSalaryField: this.isInternalCandidateWithHideSalaryField,
+				shouldHideExpectedMonthlySalary: this.shouldHideExpectedMonthlySalary,
 			});
 		});
 	}
