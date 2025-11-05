@@ -8,7 +8,7 @@
 				(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 				(actionClicked)="closeModal(true)"
 				(interviewModalClosed)="accepting = false; rejecting = false"
-				(disabledEmit)="disabledupdate($event)"
+				(disabledInterviewEmit)="disabledupdate({ event: $event })"
 			>
 			</hyr-job-interview-stage>
 		</div>
@@ -18,14 +18,14 @@
 				label="talent_acquisition.reject"
 				(clicked)="rejectInterview()"
 				type="btn-secondary"
-				[loading]="rejecting || disabled"
-				[disabled]="rejecting || accepting || disabled"
+				[loading]="rejecting"
+				[disabled]="rejecting || accepting || isDisabledInterview"
 			></hyr-button>
 			<hyr-button
 				label="talent_acquisition.accept"
 				(clicked)="acceptInterview()"
-				[loading]="accepting || disabled"
-				[disabled]="rejecting || accepting || disabled"
+				[loading]="accepting"
+				[disabled]="rejecting || accepting || isDisabledInterview"
 			></hyr-button>
 		</ng-template>
 	</ng-template>

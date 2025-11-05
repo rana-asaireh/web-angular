@@ -13,7 +13,7 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	@Input() modalHeader = '';
 	@Input() jobApplication!: Applicant;
 	@Input() interviewSlot = false;
-	disabled = true;
+	isDisabledInterview = false;
 
 	modalSchema: ModalWrapper = {
 		title: '',
@@ -49,7 +49,7 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 		this.accepting = true;
 	}
 
-	disabledupdate(event: boolean): void {
-		this.disabled = event;
+	disabledupdate({ event }: { event: boolean }): void {
+		this.isDisabledInterview = event;
 	}
 }
