@@ -257,8 +257,8 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
-	on_hold?: OnHold;
 	advanced_matching_score: AdvancedMatchingScore;
+	on_hold?: OnHold;
 }
 
 export interface AdvancedMatchingScore {
