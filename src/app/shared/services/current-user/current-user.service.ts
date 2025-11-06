@@ -21,7 +21,7 @@ import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
-import { NextJsIntegrationService } from '../integrations/next-js-integration.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 
 declare global {
 	interface Window {
