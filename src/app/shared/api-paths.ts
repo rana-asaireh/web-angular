@@ -142,12 +142,12 @@ export const apiPaths = {
 			customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			company: {
-				get: environment.apiPath + '/company/{id}?type={type}',
-				list: environment.apiPath + '/company?type={type}',
-				find: environment.apiPath + '/company?type={type}',
-				create: environment.apiPath + '/company?type={type}',
-				delete: environment.apiPath + '/company/{id}?type={type}',
-				update: environment.apiPath + '/company/{id}?type={type}',
+				get: environment.apiPath + '/companies/{id}?type={type}',
+				list: environment.apiPath + '/companies?type={type}',
+				find: environment.apiPath + '/companies?type={type}',
+				create: environment.apiPath + '/companies?type={type}',
+				delete: environment.apiPath + '/companies/{id}?type={type}',
+				update: environment.apiPath + '/companies/{id}?type={type}',
 			},
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
