@@ -14,17 +14,16 @@
 			*ngIf="isIconCard && iconPath"
 		>
 			<img
-				*ngIf="!iconError && icon"
-				(error)="iconError = true"
-				(load)="imageLoaded = true"
-				[hidden]="!imageLoaded"
-				[src]="icon"
+				*ngIf="iconPath | fileUrl | async as iconUrl; else iconPlaceholder"
+				[src]="iconUrl"
 				[alt]="iconPath"
+				(load)="imageLoaded = true"
+				[class.invisible]="!imageLoaded"
 				class="rounded"
 			/>
-			<div *ngIf="iconError || !icon || !imageLoaded">
+			<ng-template #iconPlaceholder>
 				<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-20 text-primary"></i>
-			</div>
+			</ng-template>
 		</div>
 		<div class="d-flex flex-column justify-content-center h-100">
 			<div
