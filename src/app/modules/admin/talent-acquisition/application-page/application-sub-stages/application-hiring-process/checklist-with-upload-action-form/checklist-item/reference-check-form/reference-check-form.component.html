@@ -81,14 +81,20 @@
 			</ng-container>
 		</ng-container>
 		<ng-container *ngIf="(currentInchargeIndex >= 2 || currentInchargeIndex === -1) && !isJobseeker">
-			<hyr-dynamic-input-painter
-				[inputData]="submissionDate"
-				[formGroup]="$any(referrerForm)"
-				[disabled]="true"
-				class="col-lg-6 px-2"
-			></hyr-dynamic-input-painter>
+			<div class="d-flex gap-2 px-2">
+				<hyr-dynamic-input-painter
+					[inputData]="submissionDate"
+					[formGroup]="$any(referrerForm)"
+					[disabled]="true"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="submissionBy"
+					[formGroup]="$any(referrerForm)"
+					[disabled]="true"
+				></hyr-dynamic-input-painter>
+			</div>
 			<div
-				class="col-6 d-flex justify-content-end align-items-end"
+				class="d-flex px-2 justify-content-end align-items-end"
 				*ngIf="
 					!isSecondLevelFeildsDisabled({index}) && editableMode && enabledChecklistItem && (currentInchargeIndex === 2 || currentInchargeIndex === -1)
 				"
