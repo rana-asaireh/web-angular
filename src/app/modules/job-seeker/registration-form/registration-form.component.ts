@@ -35,7 +35,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	formSections!: RegistrationFormSection[];
 	stepsCount = 0;
 	activeStepNumber = 1;
-	previousStepNumber = 0;
 	isSubmitDisabled = false;
 	formActionTypes = {
 		next: 'next',
