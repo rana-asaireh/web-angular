@@ -81,7 +81,6 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 	agencyBackLink: { link: string } = { link: '' };
 	websiteSettings!: WebsiteSettings;
 	getClickableLink = getClickableLink;
-
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,

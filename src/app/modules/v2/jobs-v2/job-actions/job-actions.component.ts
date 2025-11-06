@@ -19,7 +19,7 @@ import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/expiry-date-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { JobAction, JobPost } from '@shared/models/job-post-item.model';
+import { JobAction, JobPost, JobRejectionOptions } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 import { Router } from '@angular/router';
@@ -181,13 +181,31 @@ export class JobActionsComponent implements OnInit {
 		this.jobsV2Service
 			.openCloseJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(formValue => {
-				this.performActionOnJob(
-					JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
-					undefined,
-					formValue,
-					undefined,
-					'man_power_plan.job_closed_successfully',
-				);
+				const {
+					send_email,
+					notify_hiring_managers,
+					move_to_unsuccessful_stage,
+					reason,
+					caused_by,
+					rejection_reason,
+				} = formValue;
+				const params = {
+					send_email,
+					notify_hiring_managers,
+					move_to_unsuccessful_stage,
+				};
+				const bodyOptions = {
+					reason,
+					caused_by,
+					rejection_reason,
+				};
+
+				this.performActionOnJob({
+					action: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
+					params,
+					toastMessage: 'man_power_plan.job_closed_successfully',
+					bodyOptions,
+				});
 			});
 	}
 
@@ -195,28 +213,37 @@ export class JobActionsComponent implements OnInit {
 		this.jobsV2Service
 			.openCancelJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
 			.subscribe(formValue => {
-				this.performActionOnJob(
-					JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
-					undefined,
-					formValue,
-					undefined,
-					'man_power_plan.job_cancelled_successfully',
-				);
+				this.performActionOnJob({
+					action: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+					params: formValue,
+					toastMessage: 'man_power_plan.job_cancelled_successfully',
+				});
 			});
 	}
 	// preform an action on job post like: approve, publish or cancel
-	performActionOnJob(
-		action: string,
-		data?: string,
-		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean },
-		isReloadListOnSuccess?: boolean,
-		toastMessage?: string,
-	): void {
+	performActionOnJob({
+		action,
+		data,
+		params,
+		isReloadListOnSuccess = true,
+		toastMessage,
+		bodyOptions,
+	}: {
+		action: string;
+		data?: string;
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean };
+		isReloadListOnSuccess?: boolean;
+		toastMessage?: string;
+		bodyOptions?: JobRejectionOptions;
+	}): void {
 		let body = {};
 		if ([JOB_POST_ITEM_ACTIONS.REJECT_JOB, JOB_POST_ITEM_ACTIONS.REJECT_VACANCY].includes(action)) {
 			body = { reason: data };
 		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			body = { expiry_date: data };
+		}
+		if (bodyOptions) {
+			body = { ...body, ...bodyOptions };
 		}
 		this.jobPostListService.performAction(this.jobPost._id, action, body, params).subscribe(res => {
 			this.jobPost = res;
@@ -277,8 +304,8 @@ export class JobActionsComponent implements OnInit {
 				(result: { data: { expiryDate: { year: number; month: number; day: number } } }) => {
 					const value = result.data.expiryDate;
 					const date = new Date(value.year, value.month - 1, value.day);
-					const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
-					this.performActionOnJob(JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB, formattedDate);
+					const data = formatDate(date, 'yyyy-MM-dd', 'en-US');
+					this.performActionOnJob({ action: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB, data });
 				},
 				() => {},
 			);
@@ -292,13 +319,12 @@ export class JobActionsComponent implements OnInit {
 			.then(() => {
 				const performedAction = this.actions.find(actionItem => actionItem.key === action);
 				// save button clicked
-				this.performActionOnJob(
+				this.performActionOnJob({
 					action,
-					form.value.reason,
-					undefined,
-					performedAction?.isReloadListOnSuccess,
-					performedAction?.toastMessage,
-				);
+					data: form.value.reason,
+					toastMessage: performedAction?.toastMessage,
+					isReloadListOnSuccess: performedAction?.isReloadListOnSuccess,
+				});
 			})
 			.catch(() => {});
 	}
@@ -349,13 +375,11 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.performActionOnJob(
-					action.key,
-					undefined,
-					undefined,
-					action.isReloadListOnSuccess,
-					action.toastMessage,
-				);
+				this.performActionOnJob({
+					action: action.key,
+					isReloadListOnSuccess: action.isReloadListOnSuccess,
+					toastMessage: action.toastMessage,
+				});
 			})
 			.catch(() => {});
 	}
@@ -452,7 +476,7 @@ export class JobActionsComponent implements OnInit {
 			})
 			.subscribe(({ isSubmitted }) => {
 				if (isSubmitted) {
-					this.performActionOnJob(action.key);
+					this.performActionOnJob({ action: action.key });
 				}
 			});
 	}

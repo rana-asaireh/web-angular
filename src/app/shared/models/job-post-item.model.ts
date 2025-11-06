@@ -185,11 +185,16 @@ export interface JobPostList {
 	totalPages: number;
 }
 
-export interface JobCloseOptions {
+export interface JobCloseOptions extends JobRejectionOptions {
 	closeJob?: boolean;
 	send_email?: boolean;
 	move_to_unsuccessful_stage?: boolean;
 	notify_hiring_managers?: boolean;
+}
+export interface JobRejectionOptions {
+	caused_by?: string;
+	rejection_reason?: string;
+	reason?: string;
 }
 
 export interface CloseJobPost {

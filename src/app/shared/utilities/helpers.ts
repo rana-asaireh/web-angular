@@ -50,3 +50,7 @@ export function isEmptyValue({ value }: { value: any }): boolean {
 
 	return false;
 }
+
+export const isRememberMe = (): boolean => {
+	return !!localStorage.getItem('user');
+};

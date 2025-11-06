@@ -58,16 +58,32 @@ export class CloseJobPostModalComponent {
 	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost({ closeJob }: { closeJob: boolean }): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
 		if (!closeJob) {
 			this.modal.close({ closeJob });
 			return;
 		}
-		const { send_email, send_to_unsuccessful, notify_hiring_managers } = this.formGroup.value;
+		const {
+			send_email,
+			send_to_unsuccessful,
+			notify_hiring_managers,
+			rejection_reason,
+			caused_by,
+			reason,
+		} = this.formGroup.value;
 		this.modal.close({
 			closeJob,
 			send_email: !!send_email,
 			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
+			...(send_to_unsuccessful && {
+				rejection_reason,
+				caused_by,
+				reason,
+			}),
 		});
 	}
 
