@@ -49,6 +49,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 	formGroup: FormGroup = new FormGroup({});

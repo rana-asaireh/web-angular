@@ -54,6 +54,7 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 	modalSchema: ModalWrapper = {
