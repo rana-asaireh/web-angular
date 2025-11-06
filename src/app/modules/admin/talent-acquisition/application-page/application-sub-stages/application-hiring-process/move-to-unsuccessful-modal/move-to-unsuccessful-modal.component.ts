@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
-import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
+import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Stage } from '@shared/models/stages.model';
@@ -21,7 +21,6 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage: Stage | null = null;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	@Input() shareRejectionReasonEnabled!: boolean;
-	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
 	modalSchema!: ModalWrapper;
 	emailTemplate: AlertTemplate = {

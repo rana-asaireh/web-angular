@@ -179,7 +179,10 @@ export class JobActionsComponent implements OnInit {
 
 	openCloseJobPostModal(): void {
 		this.jobsV2Service
-			.openCloseJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
+			.openCloseJobPostModal({
+				hiringManagers: this.jobPost?.basic_details?.hiring_managers,
+				shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
+			})
 			.subscribe(formValue => {
 				const {
 					send_email,
@@ -188,11 +191,13 @@ export class JobActionsComponent implements OnInit {
 					reason,
 					caused_by,
 					rejection_reason,
+					share_rejection_reason,
 				} = formValue;
 				const params = {
 					send_email,
 					notify_hiring_managers,
 					move_to_unsuccessful_stage,
+					share_rejection_reason,
 				};
 				const bodyOptions = {
 					reason,

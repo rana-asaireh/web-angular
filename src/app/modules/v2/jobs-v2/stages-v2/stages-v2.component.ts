@@ -580,6 +580,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
 					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
 					isMoveCandidateAction: true,
+					shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
 				})
 				.subscribe((closeJobFormValues: JobCloseOptions) => {
 					this.executeBulkFeedback({
