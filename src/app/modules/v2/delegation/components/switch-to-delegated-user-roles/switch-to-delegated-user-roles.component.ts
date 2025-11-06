@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../../auth/auth.service';
-import { SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import { SWITCH_TO_DELEGATED_USER_DELAY_ON_ERROR } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-switch-user',
@@ -35,7 +35,7 @@ export class SwitchToDelegatedUserRolesComponent implements OnInit {
 					this.delegationMessage = 'delegation_transactions.access_denied';
 					setTimeout(() => {
 						this.authService.navigateToDefaultPage();
-					}, SWITCH_TO_DELEGATED_USER_DELAY);
+					}, SWITCH_TO_DELEGATED_USER_DELAY_ON_ERROR);
 				},
 			});
 	}

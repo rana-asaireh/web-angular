@@ -27,6 +27,7 @@ export const MAX_DATE = 8640000000000000;
 export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
+export const SWITCH_TO_DELEGATED_USER_DELAY_ON_ERROR = 3000;
 export const LONG_DEBOUNCE_TIME = 800;
 export const NUMBER_ROUND_1_DIGITS = '1.0-0';
 export const NUMBER_ROUND_3_DIGITS = '1.1-2';
