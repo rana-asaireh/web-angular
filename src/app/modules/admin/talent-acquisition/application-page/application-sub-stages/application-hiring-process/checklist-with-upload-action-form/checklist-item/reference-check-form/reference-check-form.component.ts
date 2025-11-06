@@ -216,7 +216,6 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 				}),
 			),
 		);
-		console.log('referenceCheck', referenceCheck);
 
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
