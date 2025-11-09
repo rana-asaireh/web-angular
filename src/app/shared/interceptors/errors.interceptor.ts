@@ -17,9 +17,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
 	isShowErrorMessage = true;
 
-	// used for deduplication (especially 429)
+	// used for preventing duplication (especially 429)
 	showErrors = new Map<string, number>();
-	deduplicationToastWindowTime = 5000; // 5s
+	toastWindowMessageTime = 5000; // 5s
 
 	constructor(
 		private toastService: ToastService,
@@ -74,7 +74,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	private shouldShowError(message: string): boolean {
 		const now = Date.now();
 		const lastShown = this.showErrors.get(message);
-		if (lastShown && now - lastShown < this.deduplicationToastWindowTime) {
+		if (lastShown && now - lastShown < this.toastWindowMessageTime) {
 			return false;
 		}
 		this.showErrors.set(message, now);
@@ -82,6 +82,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	}
 
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+		// do not send suppressErrors param to backend, we need to use it here only
 		let suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 
 		return next.handle(request).pipe(
@@ -113,7 +114,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						return throwError(() => error);
 					}
 
-					const textMessage = error.error?.message || 'Too many requests';
+					const textMessage = error.error?.message || 'others.api_error';
 					this.toastService.show(this.translateService?.instant(textMessage) || textMessage, {
 						classname: 'bg-danger text-light',
 						html: true,
@@ -145,6 +146,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					);
 				}
 
+				// to handle when user session is interrupted or expired system
 				if (
 					[
 						'session_interrupted',
@@ -168,6 +170,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							}),
 						})
 						.then(() => {
+							// because there is a delayed requests and we need to show expired error message one time
 							if (isHandleShowingMultipleErrorMessages) {
 								setTimeout(() => {
 									this.isShowErrorMessage = true;
@@ -176,13 +179,14 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						});
 					this.modalService.dismissAll();
 				}
-
+				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors && error.error?.message !== 'login_account_banned') {
 					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
 					const messageType = error?.error?.message_type;
 
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
+							// limit mat errors to 3 at once
 							if (index <= 1) {
 								errorMessage = this.translateService?.instant(
 									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
