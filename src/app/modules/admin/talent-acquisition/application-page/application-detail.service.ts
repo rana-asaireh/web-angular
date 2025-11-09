@@ -140,6 +140,7 @@ export class ApplicationDetailService {
 		return offerDocuments.map(doc => {
 			return {
 				...doc,
+				fileKey: doc.file,
 				file: `${apiPaths.files.getFile.replace('{file_key}', doc.file)}&public_action_id=${id}`,
 				viewer: [...EXCEL_EXTENSIONS, ...DOC_EXTENSIONS].includes(doc.type) ? 'office' : 'google',
 				isImg: doc.mimetype?.startsWith('image'),

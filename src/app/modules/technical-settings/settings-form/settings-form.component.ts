@@ -1570,6 +1570,7 @@ export class SettingsFormComponent implements OnInit {
 		],
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 		validations: {
 			exists: true,

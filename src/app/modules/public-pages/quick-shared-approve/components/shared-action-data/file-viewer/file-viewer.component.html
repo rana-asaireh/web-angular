@@ -1,7 +1,19 @@
 <h5 class="pt-5 text-left font-weight-bold">
 	{{ document.name | translate }}
 </h5>
-<img *ngIf="document.isImg" [src]="document.file" class="mw-100" />
+<hyr-image
+	*ngIf="document.isImg"
+	[url]="document.fileKey"
+	[withW100]="true"
+	[withH100]="true"
+	[icon]="{
+		value: 'ri-image-line',
+		size: 'fs-40',
+		color: 'text-primary',
+		fontWeight: 'font-weight-bolder',
+		backgroundColor: 'bg-primary-100'
+	}"
+></hyr-image>
 <ngx-doc-viewer
 	*ngIf="!document.isImg"
 	[viewer]="document.viewer"

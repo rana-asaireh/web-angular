@@ -34,6 +34,7 @@ export interface ActionStatus {
 export interface OfferDocument {
 	name: string;
 	file: string;
+	fileKey: string;
 	type: string;
 	mimetype: string;
 	viewer: viewerType;
