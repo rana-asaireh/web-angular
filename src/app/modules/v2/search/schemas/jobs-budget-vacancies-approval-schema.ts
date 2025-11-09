@@ -56,6 +56,13 @@ export const getJobsBudgetVacanciesApprovalSchema = (): FiltersSchema[] => {
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
 					searchable: true,
+					schemaConfig: {
+						useTitleInsteadOfTermInFilter: true,
+						includeQueryParamsInFilter: true,
+						defultOptions: {
+							vacancy_approval: true,
+						},
+					},
 					options: [],
 					answer: [],
 				},

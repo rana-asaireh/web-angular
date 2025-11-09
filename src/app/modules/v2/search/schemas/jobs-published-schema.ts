@@ -3,6 +3,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 export const jobsPublishedSchema: FiltersSchema[] = [
 	{
@@ -47,16 +48,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				schemaConfig: {
 					affectedFiltersToReset: ['contract_period'],
 				},
-			},
-			{
-				config: { hideTopLabel: true, multiple: true },
-				key: 'job_post',
-				label: 'job_title',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
-				searchable: true,
-				options: [],
-				answer: [],
 			},
 			{
 				config: {
@@ -170,6 +161,24 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				key: 'published_date_to',
 				label: 'published_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true, multiple: true },
+				key: 'job_post',
+				label: 'job_title',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
+				searchable: true,
+				schemaConfig: {
+					useTitleInsteadOfTermInFilter: true,
+					includeQueryParamsInFilter: true,
+					defultOptions: {
+						activity_status: JOB_POST_GENERAL.PUBLISHED,
+						sort: JOB_POST_GENERAL.CREATED_AT,
+					},
+				},
+				options: [],
 				answer: [],
 			},
 		] as DynamicInput[],

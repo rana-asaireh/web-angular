@@ -269,6 +269,9 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
+	defultOptions?: Record<string, string[]>;
+	includeQueryParamsInFilter?: boolean;
+	useTitleInsteadOfTermInFilter?: boolean;
 }
 
 export interface DateObjectFormat {
