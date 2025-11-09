@@ -279,16 +279,19 @@ export class JobsV2Service {
 		hiringManagers,
 		confirmationMessage,
 		isMoveCandidateAction = false,
+		shareRejectionReasonEnabled,
 	}: {
 		hiringManagers: JobPostHiringManager[];
 		confirmationMessage?: string;
 		isMoveCandidateAction?: boolean;
+		shareRejectionReasonEnabled?: boolean;
 	}): Observable<JobCloseOptions> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
 			modalReference.componentInstance.confirmationMessage = confirmationMessage ?? '';
 			modalReference.componentInstance.isMoveCandidateAction = isMoveCandidateAction;
+			modalReference.componentInstance.shareRejectionReasonEnabled = shareRejectionReasonEnabled;
 			modalReference.result
 				.then((formValue: JobCloseOptions) => {
 					subscribe.next(formValue);
