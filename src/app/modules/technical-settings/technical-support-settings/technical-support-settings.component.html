@@ -2,7 +2,7 @@
 	<h2 class="fs-20 text-capitalize">{{ 'technical_settings.technical_support_settings' | translate }}</h2>
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
-			<h6 class="p-3 border-bottom">Change Email</h6>
+			<h6 class="p-3 border-bottom">{{ 'technical_settings.change_email' | translate }}</h6>
 			<div class="my-3 d-flex flex-column gap-2 col-8">
 				<hyr-dynamic-input-painter
 					class="col-8 p-0"
@@ -24,7 +24,7 @@
 					(clicked)="changeUserEmail()"
 				></hyr-button>
 			</div>
-			<h6 class="p-3 border-top border-bottom">Delete Queries</h6>
+			<h6 class="p-3 border-top border-bottom">{{ 'technical_settings.delete_records' | translate }}</h6>
 			<div class="my-3 d-flex flex-column gap-2 col-8">
 				<hyr-dynamic-input-painter
 					class="col-8 p-0"
@@ -43,7 +43,7 @@
 					class="col-8 p-0"
 				></hyr-dynamic-input-painter>
 				<hyr-button
-					label="Delete Objects by IDs"
+					label="{{ 'technical_settings.delete_records_by_ids' | translate }}"
 					class="col-2 p-0 pr-3"
 					[block]="true"
 					[disabled]="isSubmittingDeleteQuery"

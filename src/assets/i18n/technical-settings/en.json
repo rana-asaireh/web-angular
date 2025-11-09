@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "delete_records_by_ids" : "Delete Records by IDs",
+        "delete_records" : "Delete Records",
         "ids_deleted_successfully" : "IDs deleted successfully",
         "you_are_about_to_permanently_delete":"You are about to permanently delete items from the system. This action cannot be undone. Please confirm by entering your password below",
         "enable_multi_level_approvals" :"Enable Multi-Level Approvals", 

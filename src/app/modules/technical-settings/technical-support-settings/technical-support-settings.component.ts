@@ -42,7 +42,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		label: 'technical_settings.object_ids',
 		options: [],
 		config: { multiple: true },
-		validations: { exists: true, min: 8 },
+		validations: { exists: true },
 	};
 	keyReference = 0;
 	isLoadingIds = false;
@@ -159,7 +159,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		const passwordInput: DynamicInput = {
 			key: 'password',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			validations: { exists: true, isPassword: true },
+			validations: { exists: true, isPassword: true, min: 8 },
 			label: 'login.password',
 			placeholder: 'login.enter_your_password',
 		};
