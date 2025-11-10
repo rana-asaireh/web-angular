@@ -42,6 +42,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	layoutDirection = 'ltr';
+	isPasswordVisible = false;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -134,6 +135,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 		}
 	};
+	togglePasswordVisibility(): void {
+		this.isPasswordVisible = !this.isPasswordVisible;
+	}
 
 	keypress(event: any): void {
 		this.inputKeypress.emit(event);
