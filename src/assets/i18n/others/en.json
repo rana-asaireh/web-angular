@@ -250,6 +250,12 @@
         "delete_banned_candidate_modal_body":"Are You Sure You Want to Delete This Ban?",
         "candidate_banned_successfully": "Candidate was successfully banned",
         "banned_candidate_updated_successfully": "Ban record updated successfully",
-        "candidate_unbanned_successfully": "Candidate was successfully unbanned"
+        "candidate_unbanned_successfully": "Candidate was successfully unbanned",
+        "user_type":{
+            "Jobseeker": "Jobseeker",
+            "Admin": "Admin",
+            "Agency": "Agency",
+            "SystemUser": "System User"
+        }
     }
 }
