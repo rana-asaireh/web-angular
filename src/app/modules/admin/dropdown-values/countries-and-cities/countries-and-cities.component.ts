@@ -659,7 +659,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				key: this.getNationalityKey({ languageAbbreviation: language.abbreviation }),
 				label: `settings.dropdown_values.nationality_${language.abbreviation}`,
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				answer: answer ? [answer] : [],
+				value: answer,
 				validations: { exists: true },
 			};
 		});
