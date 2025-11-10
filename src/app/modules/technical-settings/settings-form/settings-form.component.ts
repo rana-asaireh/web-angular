@@ -20,7 +20,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { City } from '@shared/models/countries-and-cities.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, DynamicInputConfigs, SelectedDate } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -33,19 +33,22 @@ import {
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
 	HTTPS_URL_REGEX,
+	DAYS_OF_WEEK,
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { URL_REGEX } from '@shared/constants/regex';
+import { generateDateObject, getDateString } from '@shared/utilities/dates';
+import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -1071,6 +1074,44 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	enableReminderWorkingDaysManagement: DynamicInput = {
+		key: 'enable_reminder_working_days_management',
+		label: 'technical_settings.enable_reminder_working_days_management',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	selectSpecificDaysToSkipReminders: DynamicInput = {
+		key: 'select_specific_days_to_skip_reminders',
+		label: 'technical_settings.select_specific_days_to_skip_reminders',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			isSearchable: false,
+			multiple: true,
+		},
+		options: DAYS_OF_WEEK.map((value, index) => ({
+			_id: index.toString(),
+			option: value,
+		})),
+	};
+	selectSpecificDatesToSkipReminders: DynamicInput = {
+		key: 'select_specific_dates_to_skip_reminders',
+		label: 'technical_settings.select_specific_days_to_skip_reminders',
+		type: INPUT_BUILDER_TYPES.DATE,
+		validations: {
+			min: generateDateObject(new Date()),
+		},
+		config: {
+			multiple: true,
+			customDatePicker: true,
+		},
+	};
 	enableVisibilityOfContractType: DynamicInput = {
 		key: 'enable_contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
@@ -1557,6 +1598,7 @@ export class SettingsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
+		private joiningDateFieldService: JoiningDateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -1977,6 +2019,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				reminder_working_days_management,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2264,8 +2307,20 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
+
+			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			formValue.select_specific_days_to_skip_reminders = reminder_working_days_management?.excluded_days?.map(
+				dayIndex => dayIndex?.toString(),
+			);
+			this.updateSelectSpecificDatesConfig({
+				selectedDates: this.joiningDateFieldService.convertFromSelectedDateToSelectedDates({
+					selectedDates: reminder_working_days_management?.excluded_dates as SelectedDate[],
+				}),
+			});
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
+			this.enableReminderWorkingDaysManagementUpdated();
+
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -2628,6 +2683,11 @@ export class SettingsFormComponent implements OnInit {
 			} = this.formGroup.value;
 
 			const {
+				enable_reminder_working_days_management,
+				select_specific_days_to_skip_reminders,
+			} = this.formGroup.getRawValue();
+
+			const {
 				msteams_api_link,
 				msteams_client_id,
 				msteams_authority,
@@ -2897,6 +2957,11 @@ export class SettingsFormComponent implements OnInit {
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
 				linkedin_job_posting_url,
+				reminder_working_days_management: {
+					enabled: enable_reminder_working_days_management,
+					excluded_days: select_specific_days_to_skip_reminders,
+					excluded_dates: Object.values(this.selectSpecificDatesToSkipReminders.config?.selectedDates || {}),
+				},
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3219,6 +3284,36 @@ export class SettingsFormComponent implements OnInit {
 		const hideJobRequestActionControl = this.formGroup.controls?.[this.hideJobRequestAction.key];
 		hiringManagerSuggestedJobValue ? hideJobRequestActionControl.enable() : hideJobRequestActionControl.disable();
 		hideJobRequestActionControl.patchValue(false);
+	}
+
+	enableReminderWorkingDaysManagementUpdated(): void {
+		const specificDaysControl = this.formGroup.get(this.selectSpecificDaysToSkipReminders.key);
+		const isEnabled = this.formGroup.value.enable_reminder_working_days_management;
+		isEnabled ? specificDaysControl?.enable() : specificDaysControl?.disable();
+		this.updateSelectSpecificDatesConfig({
+			markDisabled: () => !isEnabled,
+		});
+	}
+
+	private updateSelectSpecificDatesConfig(configUpdate: DynamicInputConfigs) {
+		this.selectSpecificDatesToSkipReminders = {
+			...this.selectSpecificDatesToSkipReminders,
+			config: {
+				...this.selectSpecificDatesToSkipReminders.config,
+				...configUpdate,
+			},
+		};
+	}
+
+	selectSpecificDatesToSkipRemindersChanged({ date }: { date: NgbDate }) {
+		const dateString = getDateString(date);
+		const selectedDates = { ...this.selectSpecificDatesToSkipReminders.config?.selectedDates };
+		if (selectedDates[dateString]) {
+			delete selectedDates[dateString];
+		} else {
+			selectedDates[dateString] = { ...date } as SelectedDate;
+		}
+		this.updateSelectSpecificDatesConfig({ selectedDates });
 	}
 
 	changeEnableLineScoreValue(): void {

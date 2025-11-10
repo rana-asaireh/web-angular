@@ -1,7 +1,7 @@
 {
     "technical_settings": {
-        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
-        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -143,6 +143,9 @@
         "website_settings": "إعدادات الموقع",
         "edit_landing_page": "تحرير الصفحة الرئيسية",
         "hidden_fields": "الحقول المخفية",
+        "enable_reminder_working_days_management": "تفعيل إدارة أيام العمل للتذكيرات",
+        "select_specific_days_to_skip_reminders": "اختر أياماً محددة لتخطي إرسال التذكيرات",
+        "select_specific_dates_to_skip_reminders": "اختر تواريخ محددة لتخطي إرسال التذكيرات",
         "job_application": "طلب الوظيفة",
         "can_apply_candidate_to_job": "تقديم مرشح للوظيفة",
         "can_click_on_number_of_application": "تفعيل رؤية الوظائف",

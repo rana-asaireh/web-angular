@@ -132,6 +132,7 @@
 			'daypicker-container date': input.config?.days,
 			'custom-ngb-date-picker': input.config?.customDatePicker
 		}"
+		[markDisabled]="input.config?.markDisabled || defaultMarkDisabled"
 		class="multiple-days"
 	>
 	</ngb-datepicker>
