@@ -919,6 +919,7 @@
          "reference_name": "Reference Name",
         "contact_date": "Contact Date",
         "employer": "Employer",
-        "save_reference": "Save Reference"
+        "save_reference": "Save Reference",
+        "share_rejection_reason": "Share Rejection Reason with Candidate"
     }
 }

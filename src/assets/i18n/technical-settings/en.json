@@ -359,6 +359,7 @@
             "score": "Score",
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
-        }
+        },
+        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
     }
 }

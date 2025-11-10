@@ -1833,6 +1833,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	shareRejectionReasonEnabled: DynamicInput = {
+		key: 'share_rejection_reason_enabled',
+		label: 'technical_settings.share_rejection_reason_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1988,6 +1997,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				share_rejection_reason_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2276,6 +2286,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
+			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2638,6 +2649,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				share_rejection_reason_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2911,6 +2923,7 @@ export class SettingsFormComponent implements OnInit {
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
 				linkedin_job_posting_url,
+				share_rejection_reason_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

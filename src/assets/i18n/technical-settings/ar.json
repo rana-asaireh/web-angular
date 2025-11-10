@@ -359,6 +359,7 @@
             "score": "الدرجة",
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
-        }
+        },
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
     }
 }
