@@ -258,6 +258,8 @@
         }
     },
     "dropdown_values": {
+        "nationality_AR":"Nationality in Arabic",
+        "nationality_EN":"Nationality in English",
         "coordinator_name" :"Coordinator’s Name",
         "coordinator_phone_number" :"Coordinator’s Phone Number",
         "logo":"Logo",
