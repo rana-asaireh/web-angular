@@ -129,18 +129,18 @@ jobs:
           echo "=== Recent Events ==="
           kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
           
-      # multiemployer-staging
-      - name: Restart multiemployer-staging web deployment
+      # multiemployer-stg
+      - name: Restart multiemployer-stg web deployment
         run: |
-          kubectl rollout restart deployment/web -n multiemployer-staging
-          kubectl rollout status deployment/web -n multiemployer-staging --timeout=500s
+          kubectl rollout restart deployment/web -n multiemployer-stg
+          kubectl rollout status deployment/web -n multiemployer-stg --timeout=500s
 
       # Verify deployment
       - name: Verify deployment
         run: |
           echo "=== Deployment Status ==="
-          kubectl get deployment web -n multiemployer-staging -o wide
+          kubectl get deployment web -n multiemployer-stg -o wide
           echo "=== Pods Status ==="
-          kubectl get pods -n multiemployer-staging -l app=web
+          kubectl get pods -n multiemployer-stg -l app=web
           echo "=== Recent Events ==="
-          kubectl get events -n multiemployer-staging --sort-by='.lastTimestamp' | tail -10
+          kubectl get events -n multiemployer-stg --sort-by='.lastTimestamp' | tail -10
