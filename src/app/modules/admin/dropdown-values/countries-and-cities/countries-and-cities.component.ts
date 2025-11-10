@@ -286,7 +286,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						fields: translationFields,
 					},
 				],
-				this.getNationalityInputs({ data: {} }),
+				this.getNationalityInputs({}),
 				'others.submit',
 			)
 			.result.then(
@@ -652,9 +652,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 
-	getNationalityInputs({ data }: { data: any }): DynamicInput[] {
+	getNationalityInputs({ data }: { data?: Country }): DynamicInput[] {
 		return this.languages?.map((language: any) => {
-			const answer = data.nationality_translations?.[language.abbreviation] || '';
+			const answer = data?.nationality_translations?.[language.abbreviation]?.[this.type] || '';
 			return {
 				key: this.getNationalityKey({ languageAbbreviation: language.abbreviation }),
 				label: `settings.dropdown_values.nationality_${language.abbreviation}`,

@@ -1341,6 +1341,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value: this.getShortDate({ date: yearMonthDay(new Date()) }),
 			},
 			{
+				name: '${Full_Long_Date}',
+				value: this.formattedDate.transform(
+					yearMonthDay(new Date()),
+					'EEEE, MMMM d, y',
+					undefined,
+					this.LANGUAGE,
+				),
+			},
+			{
+				name: '${Date_Hijri}',
+				value: new Date().toLocaleString('ar-SA-u-ca-islamic-umalqura', {
+					month: 'long',
+					day: 'numeric',
+					year: 'numeric',
+				}),
+			},
+			{
 				name: '${Long_Date}',
 				value: this.formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
 			},
@@ -1376,14 +1393,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Candidate_Nationality}',
 				value:
-					this.application?.jobseeker?.nationality?.translations?.[this.LANGUAGE]?.job_seeker ||
-					this.application?.jobseeker?.nationality?.job_seeker ||
+					this.application?.jobseeker?.nationality?.nationality_translations?.[this.LANGUAGE]?.job_seeker ||
 					'',
 			},
 			{
 				name: '${Candidate_Nationality_Arabic}',
 				value:
-					this.application?.jobseeker?.nationality?.translations?.[arabicLanguageKey]?.job_seeker ||
+					this.application?.jobseeker?.nationality?.nationality_translations?.[arabicLanguageKey]
+						?.job_seeker ||
 					this.application?.jobseeker?.nationality?.job_seeker ||
 					'',
 			},
@@ -1401,6 +1418,21 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				]
 					.filter(Boolean)
 					.join(this.translateService.instant('others.comma_v4')),
+			},
+			{
+				name: '${Candidate_Address_AR}',
+				value: [
+					this.application?.jobseeker?.current_city_of_residence?.translations?.[arabicLanguageKey]
+						?.job_seeker ||
+						this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+						'',
+					this.application?.jobseeker?.current_country_of_residence?.translations?.[arabicLanguageKey]
+						?.job_seeker ||
+						this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+						'',
+				]
+					.filter(Boolean)
+					.join(this.translateService.instant('others.comma_arabic')),
 			},
 			{
 				name: '${Candidate_Phone_Number}',
