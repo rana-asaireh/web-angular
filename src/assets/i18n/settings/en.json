@@ -800,7 +800,7 @@
         "hospitals":"Hospitals",
         "hospitals_list":"Hospital - List",
         "hospital":"Hospital",
-        "hospital_create":"Hospital - Create",
+        "hospitals_create":"Hospital - Create",
         "hospitals_update":"Hospital - Update",
         "hospitals_delete":"Hospital - Delete",
         "stageTemplate_list":"Stage Template - List",
