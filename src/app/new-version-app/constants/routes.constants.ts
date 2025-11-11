@@ -6,6 +6,7 @@ export const OLD_PATHS = {
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
+	ACCESS_REQUESTS: '/admin/access-requests',
 };
 
 export const NEW_PATHS = {
@@ -16,6 +17,7 @@ export const NEW_PATHS = {
 	REMINDERS: '/settings/reminders',
 	ROLES: '/settings/roles',
 	SORTING_CRITERIA: '/settings/sorting-criteria',
+	ACCESS_REQUESTS: '/settings/access-requests',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -26,4 +28,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
 	[OLD_PATHS.ROLES]: NEW_PATHS.ROLES,
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
+	[OLD_PATHS.ACCESS_REQUESTS]: NEW_PATHS.ACCESS_REQUESTS,
 };
