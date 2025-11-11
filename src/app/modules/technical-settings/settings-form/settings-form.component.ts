@@ -2684,7 +2684,6 @@ export class SettingsFormComponent implements OnInit {
 				select_specific_days_to_skip_reminders,
 			} = this.formGroup.value;
 
-			console.log(enable_reminder_working_days_management, select_specific_days_to_skip_reminders);
 			const {
 				msteams_api_link,
 				msteams_client_id,
