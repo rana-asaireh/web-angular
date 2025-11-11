@@ -242,7 +242,7 @@
         "stage_name_accept_offer": "قبول {{stageName}}",
         "offer":"العرض الوظيفي",
         "error_in_jobs_fetching": "خطأ في جلب الوظائف",
-        "years_of_experience_v1": "سنوات الخبرة",
+        "years_of_experience": "سنوات الخبرة",
         "years_of_experience_from": "من",
         "years_of_experience_to": "إلى",
         "monthly_salary_range": "نطاق الراتب الشهري",
