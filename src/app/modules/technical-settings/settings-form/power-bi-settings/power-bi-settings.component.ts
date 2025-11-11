@@ -9,6 +9,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TechnicalSettingsService } from '@modules/technical-settings/services/technical-settings.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-power-bi-settings',
@@ -47,10 +49,28 @@ export class PowerBiSettingsComponent implements OnInit {
 		private technicalSettingsService: TechnicalSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('power_bi_api_key', this.inputsGenerator.generateFormControl(this.powerBiApiKey));
+	}
+	openActionConfirmationModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.componentInstance.body = this.translateService.instant(
+			'technical_settings.power_bi_api_key_generate_confirmation',
+		);
+		modalReference.result
+			.then(() => {
+				this.generateApiKey();
+			})
+			.catch(() => {
+				this.isGenerating = false;
+			});
 	}
 
 	generateApiKey(): void {
