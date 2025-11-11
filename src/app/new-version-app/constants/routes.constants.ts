@@ -7,6 +7,7 @@ export const OLD_PATHS = {
 	ROLES: '/admin/roles',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	ACCESS_REQUESTS: '/admin/access-requests',
+	AUDIT_LOG: '/admin/audit-log',
 };
 
 export const NEW_PATHS = {
@@ -18,6 +19,7 @@ export const NEW_PATHS = {
 	ROLES: '/settings/roles',
 	SORTING_CRITERIA: '/settings/sorting-criteria',
 	ACCESS_REQUESTS: '/settings/access-requests',
+	AUDIT_LOG: '/settings/audit-log',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -29,4 +31,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ROLES]: NEW_PATHS.ROLES,
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
 	[OLD_PATHS.ACCESS_REQUESTS]: NEW_PATHS.ACCESS_REQUESTS,
+	[OLD_PATHS.AUDIT_LOG]: NEW_PATHS.AUDIT_LOG,
 };
