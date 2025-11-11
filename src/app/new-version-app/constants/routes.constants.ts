@@ -9,6 +9,7 @@ export const OLD_PATHS = {
 	ACCESS_REQUESTS: '/admin/access-requests',
 	AUDIT_LOG: '/admin/audit-log',
 	BANNED_CANDIDATES: '/admin/banned-candidates',
+	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 };
 
 export const NEW_PATHS = {
@@ -22,6 +23,7 @@ export const NEW_PATHS = {
 	ACCESS_REQUESTS: '/settings/access-requests',
 	AUDIT_LOG: '/settings/audit-log',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
+	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -35,4 +37,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ACCESS_REQUESTS]: NEW_PATHS.ACCESS_REQUESTS,
 	[OLD_PATHS.AUDIT_LOG]: NEW_PATHS.AUDIT_LOG,
 	[OLD_PATHS.BANNED_CANDIDATES]: NEW_PATHS.BANNED_CANDIDATES,
+	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
 };
