@@ -145,7 +145,7 @@ export class ProfileV2Component implements OnInit {
 			if (data.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(data.registration_form._id);
 			} else {
-				this.profileSchemaService.getProfileSchema();
+				this.schema = this.profileSchemaService.getProfileSchema();
 			}
 			this.canEdit = true;
 		});
@@ -177,7 +177,7 @@ export class ProfileV2Component implements OnInit {
 			if (result.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(result.registration_form._id);
 			} else {
-				this.profileSchemaService.getProfileSchema();
+				this.schema = this.profileSchemaService.getProfileSchema();
 			}
 			this.applicantObject = this.generateApplicantObject(this.profile);
 			this.canShowInternalDatabaseSection =
