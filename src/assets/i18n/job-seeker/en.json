@@ -238,7 +238,7 @@
         "stage_name_accept_offer": "Accept {{stageName}}",
         "offer": "Offer",
         "error_in_jobs_fetching": "Error in jobs fetching",
-        "years_of_experience_v1": "Years of Experience",
+        "years_of_experience": "Years of Experience",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
         "monthly_salary_range": "Monthly Salary Range",
