@@ -1,7 +1,11 @@
 {
     "technical_settings": {
-        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
-        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
+        "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
+        "power_bi": "Power BI",
+        "power_bi_api_key_successfully_generated": "تم إنشاء مفتاح Power BI API بنجاح",
+        "api_key_generated": "إنشاء مفتاح جديد",
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",

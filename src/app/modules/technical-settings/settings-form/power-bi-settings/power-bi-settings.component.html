@@ -8,7 +8,7 @@
 	<div class="d-flex align-items-end d-flex gap-1">
 		<hyr-form-input class="col-4 p-0" [input]="powerBiApiKey" [form]="formGroup"></hyr-form-input>
 		<hyr-button
-			label="generate_api_key"
+			label="technical_settings.api_key_generated"
 			(clicked)="generateApiKey()"
 			[loading]="isGenerating"
 			[disabled]="isGenerating || !formGroup.value.power_bi_enabled"

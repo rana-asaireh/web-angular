@@ -59,7 +59,9 @@ export class PowerBiSettingsComponent implements OnInit {
 			next: (response: any) => {
 				this.formGroup.get('power_bi_api_key')?.setValue(response.key);
 				this.toastService.showToastMessage({
-					message: this.translateService.instant('technical_settings.api_key_generated'),
+					message: this.translateService.instant(
+						'technical_settings.power_bi_api_key_successfully_generated',
+					),
 				});
 				this.isGenerating = false;
 			},
