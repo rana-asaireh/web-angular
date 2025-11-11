@@ -47,7 +47,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { URL_REGEX } from '@shared/constants/regex';
-import { generateDateObject, getDateString } from '@shared/utilities/dates';
+import { getDateString } from '@shared/utilities/dates';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 @Component({
 	selector: 'hyr-settings-form',
@@ -1081,7 +1081,6 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
-			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
 		},
@@ -1091,9 +1090,9 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.select_specific_days_to_skip_reminders',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
-			classes: 'mb-2',
 			isSearchable: false,
 			multiple: true,
+			removeControllerOnDestroy: true,
 		},
 		options: DAYS_OF_WEEK.map((value, index) => ({
 			_id: index.toString(),
@@ -1105,7 +1104,7 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.select_specific_days_to_skip_reminders',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
-			min: generateDateObject(new Date()),
+			min_date: 'now',
 		},
 		config: {
 			multiple: true,
@@ -2307,20 +2306,21 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
-
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
-			formValue.select_specific_days_to_skip_reminders = reminder_working_days_management?.excluded_days?.map(
-				dayIndex => dayIndex?.toString(),
-			);
-			this.updateSelectSpecificDatesConfig({
-				selectedDates: this.joiningDateFieldService.convertFromSelectedDateToSelectedDates({
-					selectedDates: reminder_working_days_management?.excluded_dates as SelectedDate[],
-				}),
-			});
+			if (reminder_working_days_management?.excluded_days?.length) {
+				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
+					dayIndex => dayIndex?.toString(),
+				);
+			}
+			if (reminder_working_days_management?.excluded_dates) {
+				this.updateSelectSpecificDatesConfig({
+					selectedDates: this.joiningDateFieldService.convertFromSelectedDateToSelectedDates({
+						selectedDates: reminder_working_days_management.excluded_dates as SelectedDate[],
+					}),
+				});
+			}
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
-			this.enableReminderWorkingDaysManagementUpdated();
-
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -2680,13 +2680,11 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-			} = this.formGroup.value;
-
-			const {
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
-			} = this.formGroup.getRawValue();
+			} = this.formGroup.value;
 
+			console.log(enable_reminder_working_days_management, select_specific_days_to_skip_reminders);
 			const {
 				msteams_api_link,
 				msteams_client_id,
@@ -3287,12 +3285,13 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	enableReminderWorkingDaysManagementUpdated(): void {
-		const specificDaysControl = this.formGroup.get(this.selectSpecificDaysToSkipReminders.key);
-		const isEnabled = this.formGroup.value.enable_reminder_working_days_management;
-		isEnabled ? specificDaysControl?.enable() : specificDaysControl?.disable();
-		this.updateSelectSpecificDatesConfig({
-			markDisabled: () => !isEnabled,
-		});
+		const isEnabled = this.formGroup.get('enable_reminder_working_days_management')?.value;
+		if (!isEnabled) {
+			this.selectSpecificDaysToSkipReminders.answer = undefined;
+			this.updateSelectSpecificDatesConfig({
+				selectedDates: {},
+			});
+		}
 	}
 
 	private updateSelectSpecificDatesConfig(configUpdate: DynamicInputConfigs) {

@@ -463,14 +463,20 @@
 						>
 						</hyr-dynamic-input-painter>
 					</div>
-					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="selectSpecificDaysToSkipReminders">
-					</hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						[inputData]="selectSpecificDatesToSkipReminders"
-						[formGroup]="formGroup"
-						(dateChanged)="selectSpecificDatesToSkipRemindersChanged({ date: $event.event.date })"
-					>
-					</hyr-dynamic-input-painter>
+					<ng-container *ngIf="formGroup.value.enable_reminder_working_days_management">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectSpecificDaysToSkipReminders"
+						>
+						</hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="selectSpecificDatesToSkipReminders"
+							[formGroup]="formGroup"
+							(dateChanged)="selectSpecificDatesToSkipRemindersChanged({ date: $event.event.date })"
+						>
+						</hyr-dynamic-input-painter>
+					</ng-container>
+
 					<div class="d-flex">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
