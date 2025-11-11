@@ -59,10 +59,10 @@ export class DynamicInputOptionsService {
 		term: string;
 		schemaConfig?: SchemaConfig;
 	}): Observable<DropdownValueOptionsList> {
-		console.log(schemaConfig?.includeQueryParamsInFilter);
+		const { job_post, ...queryParamsWithoutJobPost } = this.route.snapshot.queryParams;
 		const payload = {
-			...(schemaConfig?.includeQueryParamsInFilter ? {} : { ...this.route.snapshot.queryParams }),
 			...(schemaConfig?.useTitleInsteadOfTermInFilter ? { title: term } : { term }),
+			...(schemaConfig?.includeQueryParamsInFilter ? { ...queryParamsWithoutJobPost } : {}),
 			...(schemaConfig?.defultOptions ? schemaConfig.defultOptions : {}),
 		};
 		return this.jobSeekerJobsService.getPublicJobsList(payload).pipe(

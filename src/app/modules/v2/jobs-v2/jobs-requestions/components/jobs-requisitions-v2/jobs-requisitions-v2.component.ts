@@ -246,6 +246,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			};
 		}
 		this.isLoading = true;
+		this.jobPostListService.setJobPostDefaultParams({
+			schema: this.jobsRequestionsSchema,
+			params: this.params,
+		});
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,

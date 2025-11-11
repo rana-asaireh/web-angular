@@ -33,9 +33,7 @@ export const jobsRequisitionsSchema: FiltersSchema[] = [
 					useTitleInsteadOfTermInFilter: true,
 					includeQueryParamsInFilter: true,
 					defultOptions: {
-						requested: true,
 						sort: JOB_POST_GENERAL.CREATED_AT,
-						requisitionType: '',
 					},
 				},
 				options: [],
