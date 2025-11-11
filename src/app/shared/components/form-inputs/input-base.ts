@@ -43,7 +43,7 @@ export interface FormInputConfig<T> {
 	horizontalOn?: breakPoints;
 	isWithTextTruncate?: boolean;
 	clearable?: boolean;
-	schemaConfig?: Record<string, any>;
+	schemaConfig?: Record<string, string | boolean | string[]>;
 }
 
 export class InputBase<T = {}> {
