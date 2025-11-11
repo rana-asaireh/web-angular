@@ -571,15 +571,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			removeControllerOnDestroy: true,
 		},
-		options: Object.values(USER_TYPES)
-			.filter(type => type !== USER_TYPES.OFFICER)
-			.map(type => {
-				return {
-					_id: type,
-					option: type,
-					label: `others.user_type.${type}`,
-				};
-			}),
+		options: this.generateUserTypesOptions(),
 	};
 	multiFactorAuthenticationExcludedUsers = new Dropdown({
 		key: 'multi_factor_authentication_excluded_users',
@@ -3268,5 +3260,17 @@ export class SettingsFormComponent implements OnInit {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
 		}
+	}
+
+	generateUserTypesOptions(): { _id: string; option: string; label: string }[] {
+		return Object.values(USER_TYPES)
+			.filter(type => type !== USER_TYPES.OFFICER)
+			.map(type => {
+				return {
+					_id: type,
+					option: type,
+					label: `others.user_type.${type}`,
+				};
+			});
 	}
 }

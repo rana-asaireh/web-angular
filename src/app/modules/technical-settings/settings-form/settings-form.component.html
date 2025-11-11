@@ -764,10 +764,7 @@
 							(checkboxUpdated)="multiFactorAuthenticationEmailUpdated()"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div
-						class="my-3 ml-4"
-						*ngIf="this.formGroup?.value.enable_multi_factor_authentication_through_email"
-					>
+					<div class="my-3 ml-4" *ngIf="formGroup?.value.enable_multi_factor_authentication_through_email">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="multiFactorAuthenticationUserTypes"
