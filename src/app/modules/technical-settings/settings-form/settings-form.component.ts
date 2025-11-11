@@ -1551,6 +1551,41 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	displaySelectedDocumentsUnderOfferEnabledInput: DynamicInput = {
+		key: 'display_selected_documents_under_offer_enabled',
+		label: 'technical_settings.display_selected_documents_under_offer_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
+	selectedDocumentsUnderOffer: DynamicInput = {
+		key: 'selected_documents_under_offer',
+		label: 'technical_settings.selected_documents_under_offer',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		options: [
+			{
+				_id: 'cv',
+				option: 'cv',
+				label: 'technical_settings.selected_documents.cv',
+			},
+			{
+				_id: 'dynamic_documents',
+				option: 'dynamic_documents',
+				label: 'technical_settings.selected_documents.dynamic_documents',
+			},
+		],
+		config: {
+			hideTopLabel: true,
+			removeControllerOnDestroy: true,
+		},
+		validations: {
+			exists: true,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -2001,6 +2036,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_level_approvals,
 				share_rejection_reason_enabled,
 				google_ai_cv_parser,
+				display_selected_documents_under_offer_enabled,
+				selected_documents_under_offer,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2292,8 +2329,13 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
 			this.setShlSettingsFormValues({ formValue, shlSettings: shl_settings });
+			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
+			this.selectedDocumentsUnderOffer = {
+				...this.selectedDocumentsUnderOffer,
+				answer: selected_documents_under_offer,
+			};
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -2657,6 +2699,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_level_approvals,
 				share_rejection_reason_enabled,
 				google_ai_cv_parser,
+				display_selected_documents_under_offer_enabled,
+				selected_documents_under_offer,
 			} = this.formGroup.value;
 
 			const {
@@ -2942,6 +2986,8 @@ export class SettingsFormComponent implements OnInit {
 				google_ai_cv_parser,
 				linkedin_job_posting_url,
 				share_rejection_reason_enabled,
+				display_selected_documents_under_offer_enabled,
+				selected_documents_under_offer,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

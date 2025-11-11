@@ -6,7 +6,7 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
+import { ActionStatus, OfferDocument, PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
@@ -60,6 +60,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	applicationDocuments?: OfferDocument[];
 	adminAccessRequest?: AdminAccessRequestItem;
 	offerStage?: Stage;
 	sharedProfileActionModal!: NgbModalRef;
@@ -163,6 +164,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						this.offer = data?.offer;
 						this.approver = data?.approver;
 						this.actionType = data?.action;
+						this.applicationDocuments = data?.selected_offer_documents;
 						this.setShowJustLastOrgUnit();
 						this.showPublicAction = !!!data.action_status;
 						this.currentStageName = this.getCurrentStageName();

@@ -366,6 +366,11 @@
         "testing_mode": "Testing Mode",
         "enable_interview_pdf_export": "Enable Interview PDF Export",
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails",
+        "display_selected_documents_under_offer_enabled": "Enable Display of Selected Documents Under Offer",
+        "selected_documents": {
+            "cv": "Show CV Under Offer",
+            "dynamic_documents": "Show Dynamic Document Under Offer"
+        },
         "currency_exchange": {
             "title": "Currency Exchange",
             "from_currency": "Currency from",

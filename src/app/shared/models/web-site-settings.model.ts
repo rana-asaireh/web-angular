@@ -203,6 +203,8 @@ export interface WebsiteSettings {
 	hide_salary_expectations_in_shared_applicants: boolean;
 	rejected_offers_reshare_enabled: boolean;
 	share_rejection_reason_enabled: boolean;
+	display_selected_documents_under_offer_enabled: boolean;
+	selected_documents_under_offer: string[];
 }
 
 export type WebsiteSettingsTranslationsFields = {
