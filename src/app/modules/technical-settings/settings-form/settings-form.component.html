@@ -939,6 +939,9 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="displaySelectedDocumentsUnderOfferEnabledInput"
+							(checkboxUpdated)="
+								documentsUnderOfferEnabledChanged({ value: $event?.event?.control?.value })
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="my-3">

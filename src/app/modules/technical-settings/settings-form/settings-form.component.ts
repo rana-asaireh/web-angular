@@ -2308,6 +2308,7 @@ export class SettingsFormComponent implements OnInit {
 				...this.selectedDocumentsUnderOffer,
 				answer: selected_documents_under_offer,
 			};
+			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -3282,5 +3283,9 @@ export class SettingsFormComponent implements OnInit {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
 		}
+	}
+
+	documentsUnderOfferEnabledChanged({ value }: { value?: boolean }): void {
+		this.formGroup.controls[this.selectedDocumentsUnderOffer.key][value ? 'enable' : 'disable']();
 	}
 }
