@@ -2336,6 +2336,7 @@ export class SettingsFormComponent implements OnInit {
 				...this.selectedDocumentsUnderOffer,
 				answer: selected_documents_under_offer,
 			};
+			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -3334,5 +3335,9 @@ export class SettingsFormComponent implements OnInit {
 		formValue.shl_code = shlSettings?.required_fields?.code;
 		formValue.shl_password = shlSettings?.required_fields?.password;
 		formValue.shl_pushback_base_url = shlSettings?.required_fields?.pushback_base_url;
+	}
+
+	documentsUnderOfferEnabledChanged({ value }: { value?: boolean }): void {
+		this.formGroup.controls[this.selectedDocumentsUnderOffer.key][value ? 'enable' : 'disable']();
 	}
 }
