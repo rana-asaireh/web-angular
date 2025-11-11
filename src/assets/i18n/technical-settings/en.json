@@ -371,6 +371,7 @@
             "cv": "Show CV Under Offer",
             "dynamic_documents": "Show Dynamic Document Under Offer"
         },
+        "apply_to": "Apply To",
         "currency_exchange": {
             "title": "Currency Exchange",
             "from_currency": "Currency from",
