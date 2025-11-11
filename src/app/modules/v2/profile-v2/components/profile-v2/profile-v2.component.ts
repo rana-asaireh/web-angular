@@ -128,27 +128,32 @@ export class ProfileV2Component implements OnInit {
 	}
 
 	loadProfileData = (): void => {
-		this.profileService.profile().subscribe((data: Profile) => {
-			Object.keys(data.custom_fields).forEach(key => {
-				const customFieldValue = data.custom_fields[key];
-				// If field value is array and first item contains job_seeker, then its a multi dropdown list
-				if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
-					data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+		this.profileService.profile().subscribe(
+			(data: Profile) => {
+				Object.keys(data.custom_fields).forEach(key => {
+					const customFieldValue = data.custom_fields[key];
+					// If field value is array and first item contains job_seeker, then its a multi dropdown list
+					if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
+						data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+					}
+				});
+				this.profile = { ...JSON.parse(JSON.stringify(data)) };
+				this.shouldHideExpectedMonthlySalary =
+					!!this.profile?.is_internal &&
+					this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
+				this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+				// call dynamic registration form fields schema just for new dynamic reg forms
+				if (data.registration_form?.dynamic_registration_form) {
+					this.getRegistrationFormDetails(data.registration_form._id);
+				} else {
+					this.schema = this.profileSchemaService.getProfileSchema();
 				}
-			});
-			this.profile = { ...JSON.parse(JSON.stringify(data)) };
-			this.shouldHideExpectedMonthlySalary =
-				!!this.profile?.is_internal &&
-				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
-			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
-			// call dynamic registration form fields schema just for new dynamic reg forms
-			if (data.registration_form?.dynamic_registration_form) {
-				this.getRegistrationFormDetails(data.registration_form._id);
-			} else {
+				this.canEdit = true;
+			},
+			() => {
 				this.schema = this.profileSchemaService.getProfileSchema();
-			}
-			this.canEdit = true;
-		});
+			},
+		);
 	};
 
 	loadActionDetails(): void {
@@ -166,24 +171,29 @@ export class ProfileV2Component implements OnInit {
 	}
 
 	loadCandidateData(id: string): void {
-		this.candidateSearchService.profile(id, this.action).subscribe(result => {
-			this.profile = result;
-			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
-			this.generateTagsName();
-			this.shouldHideExpectedMonthlySalary =
-				!!this.profile?.is_internal &&
-				this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
-			// call dynamic registration form fields schema just for new dynamic reg forms
-			if (result.registration_form?.dynamic_registration_form) {
-				this.getRegistrationFormDetails(result.registration_form._id);
-			} else {
+		this.candidateSearchService.profile(id, this.action).subscribe(
+			result => {
+				this.profile = result;
+				this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+				this.generateTagsName();
+				this.shouldHideExpectedMonthlySalary =
+					!!this.profile?.is_internal &&
+					this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
+				// call dynamic registration form fields schema just for new dynamic reg forms
+				if (result.registration_form?.dynamic_registration_form) {
+					this.getRegistrationFormDetails(result.registration_form._id);
+				} else {
+					this.schema = this.profileSchemaService.getProfileSchema();
+				}
+				this.applicantObject = this.generateApplicantObject(this.profile);
+				this.canShowInternalDatabaseSection =
+					!!this.websiteSettings.internal_database &&
+					this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
+			},
+			() => {
 				this.schema = this.profileSchemaService.getProfileSchema();
-			}
-			this.applicantObject = this.generateApplicantObject(this.profile);
-			this.canShowInternalDatabaseSection =
-				!!this.websiteSettings.internal_database &&
-				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
-		});
+			},
+		);
 	}
 
 	getRegistrationFormDetails(id: string): void {
