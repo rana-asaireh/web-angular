@@ -5,7 +5,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
-	SORTING_CRITERIA: 'admin/sorting-criteria',
+	SORTING_CRITERIA: '/admin/sorting-criteria',
 };
 
 export const NEW_PATHS = {
