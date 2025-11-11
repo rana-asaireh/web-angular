@@ -10,6 +10,7 @@ export const OLD_PATHS = {
 	AUDIT_LOG: '/admin/audit-log',
 	BANNED_CANDIDATES: '/admin/banned-candidates',
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
+	DICTIONARY: '/admin/dictionary',
 };
 
 export const NEW_PATHS = {
@@ -24,6 +25,7 @@ export const NEW_PATHS = {
 	AUDIT_LOG: '/settings/audit-log',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
+	DICTIONARY: '/settings/dictionary',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -38,4 +40,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.AUDIT_LOG]: NEW_PATHS.AUDIT_LOG,
 	[OLD_PATHS.BANNED_CANDIDATES]: NEW_PATHS.BANNED_CANDIDATES,
 	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
+	[OLD_PATHS.DICTIONARY]: NEW_PATHS.DICTIONARY,
 };
