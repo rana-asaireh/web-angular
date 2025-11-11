@@ -1008,6 +1008,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
+	//TODO : need an business discussion and validation for multi incharge users and composite fields
 	requiredChecklistItemsReady(): boolean {
 		return (
 			!this.requiredItems.length ||
@@ -1015,7 +1016,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				return this.checklistValues?.some(
 					checklistValue =>
 						checklistValue.checklist?._id === checklist?._id &&
-						(checklistValue?.actions?.[0]?.input_definition?.answer || checklistValue?.actions?.[0]?.file),
+						this.checklistActionService.checkIfRequiredChecklistItemIsReady({ checklistValue }),
 				);
 			})
 		);
