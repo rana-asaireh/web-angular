@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase, Option as OptionInputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { List } from '@shared/models/dropdown-values.model';
@@ -777,24 +777,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const levels = can_confirm.map((level: any) => {
 			const approveCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)
-				?.email_list?.find(email => email.level === level.order)?.email as AlertTemplate;
+				?.email_list?.find(email => email.level === level.order)?.email;
 			const rejectCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM)
-				?.email_list?.find(email => email.level === level.order)?.email as AlertTemplate;
-			if (approveCustomEmail && this.approveCustomEmail.config?.currentOption) {
-				(this.approveCustomEmail.config.currentOption as OptionInputBase[]).push({
-					id: -1,
-					key: approveCustomEmail._id,
-					value: approveCustomEmail.name,
-				});
-			}
-			if (rejectCustomEmail && this.rejectCustomEmail.config?.currentOption) {
-				(this.rejectCustomEmail.config.currentOption as OptionInputBase[]).push({
-					id: -1,
-					key: rejectCustomEmail._id,
-					value: rejectCustomEmail.name,
-				});
-			}
+				?.email_list?.find(email => email.level === level.order)?.email;
 			return {
 				approvers_custom_email_enabled: !!custom_emails
 					?.find((emailAction: CustomEmail) =>
@@ -803,8 +789,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 						),
 					)
 					?.email_list?.find(email => email.level === level.order),
-				approve_custom_email: approveCustomEmail?._id,
-				reject_custom_email: rejectCustomEmail?._id,
+				approve_custom_email: approveCustomEmail,
+				reject_custom_email: rejectCustomEmail,
 				recruiterCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.RECRUITER)),
 				hiringManagerCanConfirm: !!level.approvers?.find((approver: any) =>
 					approver.includes(IN_CHARGE.HIRING_MANAGER),
@@ -1864,8 +1850,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 
-		const approverEmailsList: { email: string; level: number }[] = [];
-		const rejectEmailsList: { email: string; level: number }[] = [];
+		const approverEmailsList: { email: string[]; level: number }[] = [];
+		const rejectEmailsList: { email: string[]; level: number }[] = [];
 		this.form?.value?.levels.forEach((level: any, index: number) => {
 			if (level?.approvers_custom_email_enabled) {
 				if (level?.approve_custom_email) {

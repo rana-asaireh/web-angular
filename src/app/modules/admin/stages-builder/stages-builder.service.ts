@@ -162,7 +162,7 @@ export class StagesBuilderService {
 		criteriaFields,
 	}: {
 		form: FormGroup;
-		customEmails: { email: string; action: string }[];
+		customEmails: { email: string[]; action: string }[];
 		templateId?: string;
 		joiningDates?: SelectedDate[];
 		criteriaFields?: CriteriaField[][];
@@ -257,7 +257,7 @@ export class StagesBuilderService {
 		};
 	}
 
-	prepareCustomEmailsForPayload(customEmails: { email: string; action: string }[]): CustomEmail[] {
+	prepareCustomEmailsForPayload(customEmails: { email: string[]; action: string }[]): CustomEmail[] {
 		return customEmails.map(customEmail => {
 			return {
 				action: CUSTOM_EMAIL_ACTION[customEmail.action].action,
