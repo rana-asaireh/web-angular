@@ -53,6 +53,8 @@ export const OLD_PATHS = {
 	JOB_POST_HOSPITALS: '/admin/dropdown-values/job-post/hospitals',
 	JOB_POST_CONTRACT_TYPES: '/admin/dropdown-values/job-post/contract-types',
 	JOB_POST_CONTRACT_PERIODS: '/admin/dropdown-values/job-post/contract-periods',
+
+	USERS_GROUP: '/admin/users/group-users',
 };
 
 export const NEW_PATHS = {
@@ -110,6 +112,8 @@ export const NEW_PATHS = {
 	JOB_POST_HOSPITALS: '/settings/lookups/job_post/hospitals',
 	JOB_POST_CONTRACT_TYPES: '/settings/lookups/job_post/contract-types',
 	JOB_POST_CONTRACT_PERIODS: '/settings/lookups/job_post/contract-periods',
+
+	USERS_GROUP: '/settings/users/users-group',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -167,4 +171,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_POST_HOSPITALS]: NEW_PATHS.JOB_POST_HOSPITALS,
 	[OLD_PATHS.JOB_POST_CONTRACT_TYPES]: NEW_PATHS.JOB_POST_CONTRACT_TYPES,
 	[OLD_PATHS.JOB_POST_CONTRACT_PERIODS]: NEW_PATHS.JOB_POST_CONTRACT_PERIODS,
+
+	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 };
