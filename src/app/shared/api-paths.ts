@@ -438,11 +438,7 @@ export const apiPaths = {
 		},
 		exportableFields: {
 			getAll: `${environment.apiPath}/exportable-fields/`,
-			findOne: `${environment.apiPath}/exportable-fields/find-one`,
-			getItem: `${environment.apiPath}/exportable-fields/{id}`,
-			create: `${environment.apiPath}/exportable-fields/`,
 			updateAll: `${environment.apiPath}/exportable-fields`,
-			update: `${environment.apiPath}/exportable-fields/{id}`,
 		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
