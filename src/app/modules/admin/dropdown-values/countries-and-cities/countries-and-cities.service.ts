@@ -78,7 +78,6 @@ export class CountriesAndCitiesService {
 		translations: Translation;
 		nationality_translations: Translation;
 	}): Observable<any> {
-		console.log('here', nationality_translations);
 		return this.http.post(`${apiPaths.admin.dropdownValues.countries.create.replace('{type}', type)}`, {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,

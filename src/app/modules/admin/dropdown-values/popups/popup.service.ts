@@ -26,7 +26,6 @@ export class DropdownValuesPopupService {
 	): NgbModalRef {
 		const modalReference = this.modalService.open(CreatePopupComponent, { centered: true });
 		modalReference.componentInstance.inputs = inputs;
-		console.log('extraFields', extraFields);
 		modalReference.componentInstance.extraFields = extraFields;
 		(modalReference.componentInstance.modalSchema as ModalWrapper) = {
 			title: header,
