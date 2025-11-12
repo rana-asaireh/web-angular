@@ -218,6 +218,8 @@ export class ProfileSchemaService {
 						label: 'job_seeker.last_month_salary',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						validations: {
+							isFloat: true,
+							isInteger: true,
 							exists: true,
 							min: 0,
 							max: 9999999999,
@@ -247,6 +249,8 @@ export class ProfileSchemaService {
 							  ]
 							: [],
 						validations: {
+							isFloat: true,
+							isInteger: true,
 							exists: true,
 							min: 0,
 							max: 9999999999,
