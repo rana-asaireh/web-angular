@@ -31,7 +31,7 @@ import { finalize, Subscription } from 'rxjs';
 
 import { RecaptchaService } from '../recaptcha.service';
 import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
-import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
