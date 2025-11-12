@@ -5,6 +5,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
+	USERS_GROUP: '/admin/users/group-users',
 };
 
 export const NEW_PATHS = {
@@ -14,6 +15,7 @@ export const NEW_PATHS = {
 	BRANDING_THEME: '/settings/branding-theme/logo-and-theme',
 	REMINDERS: '/settings/reminders',
 	ROLES: '/settings/roles',
+	USERS_GROUP: '/settings/users/users-group',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -23,4 +25,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
 	[OLD_PATHS.ROLES]: NEW_PATHS.ROLES,
+	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 };
