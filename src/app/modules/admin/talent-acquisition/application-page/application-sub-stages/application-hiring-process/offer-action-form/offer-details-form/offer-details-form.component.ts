@@ -1008,15 +1008,21 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!salaryPercentageItem || !previousSalaryItem || !totalCurrentSalary) {
 			return offer;
 		}
+
 		const salaryPercentageValue = salaryPercentageItem.textContent;
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
+		console.log(previousSalaryValue);
 
+		if (isNaN(previousSalaryValue) || isNaN(totalCurrentSalary)) {
+			return offer;
+		}
 		salaryPercentageItem.textContent = this.calculatePercentageIncrease(previousSalaryValue, totalCurrentSalary);
 
 		// to avoid scroll issue in ckeditor , in case if there is no edition on previous salary
 		if (salaryPercentageValue === salaryPercentageItem?.textContent) {
 			return offer;
 		}
+		console.log(previousSalaryValue);
 
 		return `${generatedDomElement.head.innerHTML}${generatedDomElement.body.innerHTML}`;
 	}
