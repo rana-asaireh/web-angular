@@ -1253,7 +1253,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			prevent_adding_job_without_recruiter,
 			hiring_program_enabled,
 			enable_multi_level_approvals,
+			hide_salary_scale,
 		} = this.websiteSettings;
+		this.hideSalaryScale = hide_salary_scale;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
 		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
