@@ -1,6 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { JOB_STATUS } from '@shared/constants/jobs';
-import { JobPost, StatusHistory } from '@shared/models/job-post-item.model';
+import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { APPROVAL_STATUS } from '@shared/constants/general';
@@ -10,7 +10,7 @@ import { APPROVAL_STATUS } from '@shared/constants/general';
 	templateUrl: './job-post-approvers.component.html',
 	styleUrls: ['./job-post-approvers.component.scss'],
 })
-export class JobPostApproversComponent implements OnInit {
+export class JobPostApproversComponent {
 	@Input() approvers: Approver[] | undefined;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
@@ -23,19 +23,4 @@ export class JobPostApproversComponent implements OnInit {
 		[JOB_STATUS.VACANCY_REQUESTED_APPROVED]: APPROVAL_STATUS.APPROVED,
 		[JOB_STATUS.VACANCY_REQUESTED_REJECTED]: APPROVAL_STATUS.REJECTED,
 	};
-	lastJobPostApprovalStatus?: StatusHistory;
-
-	ngOnInit() {
-		this.lastJobPostApprovalStatus = this.jobPost?.latest_status;
-	}
-
-	get showLastJobPostApprovalStatus(): boolean {
-		const hasApprovers = this.approvers?.length;
-		const hasFinalApprovers = this.jobPost.basic_details.final_approvers?.length;
-		const hasLastStatus = !!this.lastJobPostApprovalStatus;
-		const isPending =
-			this.jobStatus[this.lastJobPostApprovalStatus?.status?.name || ''] === APPROVAL_STATUS.PENDING;
-
-		return !hasApprovers && !hasFinalApprovers && hasLastStatus && !isPending;
-	}
 }
