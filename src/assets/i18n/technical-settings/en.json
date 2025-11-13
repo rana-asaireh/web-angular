@@ -357,6 +357,19 @@
             "score": "Score",
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
+        },
+        "email_log": {
+            "title": "Email log",
+            "subject": "Subject",
+            "receiver_name": "Receiver name",
+            "email": "Email",
+            "status": "Status",
+            "sent_at": "Sent at",
+            "view": "View",
+            "delivered": "Delivered",
+            "failed": "Failed",
+            "pending": "Pending",
+            "export_to_excel": "Export to Excel"
         }
     }
 }

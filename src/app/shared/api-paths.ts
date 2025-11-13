@@ -1080,6 +1080,11 @@ export const apiPaths = {
 		getById: `${environment.apiPath}/audit/{id}`,
 		getModules: `${environment.apiPath}/audit/modules`,
 	},
+	emailLog: {
+		getAll: `${environment.apiPath}/email-logs`,
+		getById: `${environment.apiPath}/email-logs/{id}`,
+		exportExcel: `${environment.apiPath}/email-logs/export`,
+	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,
 		getById: `${environment.apiPath}/career-fair-events/{id}`,

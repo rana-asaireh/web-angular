@@ -357,6 +357,19 @@
             "score": "الدرجة",
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
+        },
+        "email_log": {
+            "title": "سجل البريد الإلكتروني",
+            "subject": "الموضوع",
+            "receiver_name": "اسم المستلم",
+            "email": "البريد الإلكتروني",
+            "status": "الحالة",
+            "sent_at": "تاريخ الإرسال",
+            "view": "عرض",
+            "delivered": "تم الإرسال",
+            "failed": "فشل الإرسال",
+            "pending": "قيد الانتظار",
+            "export_to_excel": "تصدير إلى اكسل"
         }
     }
 }

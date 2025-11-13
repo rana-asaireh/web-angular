@@ -21,7 +21,7 @@ export class TableComponent<T> {
 	}
 
 	getColumnValue({ col, row }: { col: TableColumnDefinition; row: T }): string {
-		const value = (row[col.key as keyof T] as unknown) as string;
+		const value = typeof col.key === 'function' ? col.key(row) : ((row[col.key as keyof T] as unknown) as string);
 		if (!value) {
 			return col?.placeholder || '-';
 		}

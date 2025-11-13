@@ -367,6 +367,7 @@
         "DOC": "Doc",
         "DOCX": "Docx",
         "IMAGE": "Images",
-        "VIDEO": "Videos"
+        "VIDEO": "Videos",
+        "subject": "الموضوع"
     }
 }
