@@ -80,7 +80,7 @@ export class MainNavMenuService {
 
 				children: [
 					{
-						title: 'fields_list.budget_vacancies',
+						title: 'fields_list.budgeted_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
 						hasPermission: canViewBudgetedVacancies,
 					},
