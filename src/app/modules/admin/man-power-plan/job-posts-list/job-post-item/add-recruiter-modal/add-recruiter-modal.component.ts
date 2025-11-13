@@ -9,7 +9,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { OrgStructure } from '@shared/models/job-post.model';
+import { OrgStructure, RecruiterParam } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -172,20 +172,23 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	getAllRecruitersBasedOnSelectedOrgStructures(): void {
-		const orgStructuresId: string[] = [];
-		this.orgStructureList.forEach(orgStructure => {
-			orgStructuresId.push(orgStructure.orgStructure._id);
-		});
 		if (this.filterByOrg) {
+			const orgStructuresId: string[] = [];
+			this.orgStructureList.forEach(orgStructure => {
+				orgStructuresId.push(orgStructure.orgStructure._id);
+			});
 			this.jobPostListService.getOrgStructuresRecruiters(orgStructuresId).subscribe((allRecruiters: Admin[]) => {
 				this.listOfRecruiters = allRecruiters;
 				this.initRecruitersList();
 			});
 		} else {
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER).subscribe((allRecruiters: AdminsList) => {
-				this.listOfRecruiters = allRecruiters?.docs || [];
-				this.initRecruitersList();
-			});
+			const params = this.buildRecruiterParams();
+			this.usersService
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params)
+				.subscribe((allRecruiters: AdminsList) => {
+					this.listOfRecruiters = allRecruiters?.docs || [];
+					this.initRecruitersList();
+				});
 		}
 	}
 
@@ -226,13 +229,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	setRecruitersInDropdown(): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (!options.length) {
-			const params: { name: string; value: string }[] = [
-				{ name: 'limit', value: '4000' },
-				{ name: 'status', value: 'active' },
-			];
-			if (this.filterByOrg && this.orgStructureId) {
-				params.push({ name: 'org_structures', value: this.orgStructureId });
-			}
+			const params = this.buildRecruiterParams();
 			this.usersService
 				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params)
 				.subscribe((allRecruiters: AdminsList) => {
@@ -243,17 +240,23 @@ export class AddRecruiterModalComponent implements OnInit {
 		}
 	}
 
-	recruitersDropdownSearch(event: SearchEvent): void {
-		if (this.filterByOrg) {
-			return;
-		}
-		const params = [
-			{
-				name: 'status',
-				value: 'active',
-			},
-			{ name: 'name', value: event.data?.term || '' },
+	buildRecruiterParams({ extraParams = [] }: { extraParams?: RecruiterParam[] } = {}): RecruiterParam[] {
+		const params: RecruiterParam[] = [
+			{ name: 'limit', value: '4000' },
+			{ name: 'status', value: 'active' },
 		];
+
+		if (this.filterByOrg && this.orgStructureId) {
+			params.push({ name: 'org_structures', value: this.orgStructureId });
+		}
+
+		return [...params, ...extraParams];
+	}
+
+	recruitersDropdownSearch(event: SearchEvent): void {
+		const params = this.buildRecruiterParams({
+			extraParams: [{ name: 'name', value: event.data?.term || '' }],
+		});
 		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
 			event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
 		});
