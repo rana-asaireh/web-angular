@@ -56,6 +56,9 @@ export const OLD_PATHS = {
 
 	USERS_GROUP: '/admin/users/group-users',
 	VISA_MANAGEMENT: '/admin/visa-management',
+	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_FIXED: '/admin/job-settings/job-vacancy-requisition/fixed',
+	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
 };
 
 export const NEW_PATHS = {
@@ -116,6 +119,9 @@ export const NEW_PATHS = {
 
 	USERS_GROUP: '/settings/users/users-group',
 	VISA_MANAGEMENT: '/settings/visa-management',
+	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
+	JOB_VACANCY_REQUISITION_FIXED: '/settings/job-vacancy-requisition/fixed',
+	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -176,4 +182,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
+	[OLD_PATHS.JOB_VACANCY_REQUISITION]: NEW_PATHS.JOB_VACANCY_REQUISITION,
+	[OLD_PATHS.JOB_VACANCY_REQUISITION_FIXED]: NEW_PATHS.JOB_VACANCY_REQUISITION_FIXED,
+	[OLD_PATHS.JOB_VACANCY_REQUISITION_ORG]: NEW_PATHS.JOB_VACANCY_REQUISITION_ORG,
 };
