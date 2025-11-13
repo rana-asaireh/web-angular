@@ -1,3 +1,5 @@
+import { VISA_MANAGEMENT } from '@shared/constants/inputs';
+
 export const OLD_PATHS = {
 	UPDATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/update/:id',
 	CREATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/create',
@@ -55,6 +57,7 @@ export const OLD_PATHS = {
 	JOB_POST_CONTRACT_PERIODS: '/admin/dropdown-values/job-post/contract-periods',
 
 	USERS_GROUP: '/admin/users/group-users',
+	VISA_MANAGEMENT: '/admin/visa-management',
 };
 
 export const NEW_PATHS = {
@@ -114,6 +117,7 @@ export const NEW_PATHS = {
 	JOB_POST_CONTRACT_PERIODS: '/settings/lookups/job_post/contract-periods',
 
 	USERS_GROUP: '/settings/users/users-group',
+	VISA_MANAGEMENT: '/settings/visa-management',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -173,4 +177,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_POST_CONTRACT_PERIODS]: NEW_PATHS.JOB_POST_CONTRACT_PERIODS,
 
 	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
+	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
 };
