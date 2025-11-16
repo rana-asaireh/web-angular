@@ -55,10 +55,9 @@
 <div class="d-flex flex-wrap flex-lg-nowrap gap-1" *ngIf="buttonsToShow === 'topBarButtons'">
 	<hyr-button
 		*ngIf="
-			true ||
-			(canShowEligibleCandidates &&
-				websiteSettings.hiring_program_enabled &&
-				jobDetails?.extra_details?.hiring_program?._id)
+			canShowEligibleCandidates &&
+			websiteSettings.hiring_program_enabled &&
+			jobDetails?.extra_details?.hiring_program?._id
 		"
 		type="btn-outline-primary"
 		label="talent_acquisition.eligible_candidates"
