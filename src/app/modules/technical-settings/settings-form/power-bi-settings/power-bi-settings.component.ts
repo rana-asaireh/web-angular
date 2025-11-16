@@ -1,11 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TechnicalSettingsService } from '@modules/technical-settings/services/technical-settings.service';
@@ -17,7 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 	templateUrl: './power-bi-settings.component.html',
 	styleUrls: ['./power-bi-settings.component.scss'],
 })
-export class PowerBiSettingsComponent implements OnInit {
+export class PowerBiSettingsComponent {
 	@Input() formGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 	isGenerating = false;
@@ -35,31 +32,27 @@ export class PowerBiSettingsComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	powerBiApiKey: InputBase<string> = new TextBox({
+	powerBiApiKey: DynamicInput = {
 		key: 'power_bi_api_key',
-		type: 'password',
 		label: 'technical_settings.power_bi_api_key',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isPassword: true,
+		},
 		config: {
 			isDisabled: true,
 		},
-	});
+	};
 
 	constructor(
-		private inputsGenerator: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 	) {}
 
-	ngOnInit(): void {
-		this.formGroup.addControl('power_bi_api_key', this.inputsGenerator.generateFormControl(this.powerBiApiKey));
-	}
 	openActionConfirmationModal(): void {
-		const modalReference = this.modalService.open(ModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
+		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.body = this.translateService.instant(
 			'technical_settings.power_bi_api_key_generate_confirmation',
