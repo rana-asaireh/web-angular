@@ -149,7 +149,18 @@
 						<i class="text-success ri-brain-line fs-22 mr-2"></i
 						>{{ 'talent_acquisition.matching_rationale' | translate }}
 					</h6>
-					<p class="fs-15 mb-0 text-muted">
+					<p
+						class="fs-15 mb-0 text-muted rationale-truncate"
+						[ngbPopover]="
+							canShowResults
+								? overallScoreReason
+								: isLimitedAlignment
+								? ('talent_acquisition.limited_alignment_description' | translate)
+								: ''
+						"
+						triggers="mouseenter:mouseleave"
+						popoverClass="popover-tooltip"
+					>
 						<ng-container *ngIf="canShowResults">
 							{{ overallScoreReason }}
 						</ng-container>
