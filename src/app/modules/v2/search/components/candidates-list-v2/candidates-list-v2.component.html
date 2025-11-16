@@ -72,7 +72,7 @@
 	<!-- Search page content -->
 	<div class="no-gutters">
 		<div class="col-12 no-gutters">
-			<ng-container *ngIf="candidates?.docs?.length">
+			<ng-container *ngIf="!isLoading && candidates?.docs?.length">
 				<div class="col-12 d-flex flex-column row-gap-2 no-gutters">
 					<hyr-candidate-card
 						*ngFor="let candidate of candidates?.docs"
