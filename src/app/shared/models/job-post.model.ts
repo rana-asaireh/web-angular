@@ -218,6 +218,11 @@ export interface OrgStructure {
 	translations: OrgStructureFieldsTranslations;
 }
 
+export interface RecruiterParam {
+	name: string;
+	value: string;
+}
+
 export type OrgStructureFieldsTranslations = {
 	[key in string]: { name: string };
 };
