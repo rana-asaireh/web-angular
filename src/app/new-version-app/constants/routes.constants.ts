@@ -1,5 +1,3 @@
-import { VISA_MANAGEMENT } from "@shared/constants/inputs";
-
 export const OLD_PATHS = {
 	UPDATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/update/:id',
 	CREATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/create',
@@ -7,7 +5,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
-	VISA_MANAGEMENT:'/admin/visa-management'
+	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 };
 
 export const NEW_PATHS = {
@@ -17,7 +15,7 @@ export const NEW_PATHS = {
 	BRANDING_THEME: '/settings/branding-theme/logo-and-theme',
 	REMINDERS: '/settings/reminders',
 	ROLES: '/settings/roles',
-	VISA_MANAGEMENT: '/settings/visa-management',
+	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -27,5 +25,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
 	[OLD_PATHS.ROLES]: NEW_PATHS.ROLES,
-	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
+	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
 };
