@@ -60,7 +60,7 @@ export const getJobsBudgetVacanciesApprovalSchema = (): FiltersSchema[] => {
 					schemaConfig: {
 						useTitleInsteadOfTermInFilter: true,
 						includeQueryParamsInFilter: true,
-						defultOptions: {
+						defaultParams: {
 							vacancy_approval: true,
 							sort: JOB_POST_GENERAL.CREATED_AT,
 						},

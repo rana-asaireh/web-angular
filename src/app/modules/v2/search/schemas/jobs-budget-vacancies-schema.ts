@@ -79,7 +79,7 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					schemaConfig: {
 						useTitleInsteadOfTermInFilter: true,
 						includeQueryParamsInFilter: true,
-						defultOptions: {
+						defaultParams: {
 							sort: JOB_POST_GENERAL.CREATED_AT,
 						},
 					},

@@ -63,7 +63,7 @@ export class DynamicInputOptionsService {
 		const payload = {
 			...(schemaConfig?.useTitleInsteadOfTermInFilter ? { title: term } : { term }),
 			...(schemaConfig?.includeQueryParamsInFilter ? { ...queryParamsWithoutJobPost } : {}),
-			...(schemaConfig?.defultOptions ? schemaConfig.defultOptions : {}),
+			...(schemaConfig?.defaultParams ? schemaConfig.defaultParams : {}),
 		};
 		return this.jobSeekerJobsService.getPublicJobsList(payload).pipe(
 			map((data: ElasticResponse) => ({

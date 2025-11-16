@@ -173,7 +173,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				schemaConfig: {
 					useTitleInsteadOfTermInFilter: true,
 					includeQueryParamsInFilter: true,
-					defultOptions: {
+					defaultParams: {
 						activity_status: JOB_POST_GENERAL.PUBLISHED,
 						sort: JOB_POST_GENERAL.CREATED_AT,
 					},

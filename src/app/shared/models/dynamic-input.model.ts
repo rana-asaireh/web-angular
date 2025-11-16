@@ -269,7 +269,7 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
-	defultOptions?: Record<string, string | boolean | string[]>;
+	defaultParams?: Record<string, string | boolean | string[]>;
 	includeQueryParamsInFilter?: boolean;
 	useTitleInsteadOfTermInFilter?: boolean;
 }

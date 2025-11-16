@@ -1225,7 +1225,7 @@ export class JobPostListService {
 	}) {
 		const jobPostInput = schema[0]?.filter_inputs?.find(input => input.key === 'job_post');
 		if (jobPostInput?.schemaConfig) {
-			jobPostInput.schemaConfig.defultOptions = { ...params };
+			jobPostInput.schemaConfig.defaultParams = { ...params };
 		}
 	}
 }
