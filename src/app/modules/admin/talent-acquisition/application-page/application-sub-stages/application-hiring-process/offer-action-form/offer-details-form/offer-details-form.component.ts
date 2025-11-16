@@ -1011,7 +1011,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const salaryPercentageValue = salaryPercentageItem.textContent;
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
-		console.log(previousSalaryValue);
 
 		if (isNaN(previousSalaryValue) || isNaN(totalCurrentSalary)) {
 			return offer;
@@ -1022,7 +1021,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (salaryPercentageValue === salaryPercentageItem?.textContent) {
 			return offer;
 		}
-		console.log(previousSalaryValue);
 
 		return `${generatedDomElement.head.innerHTML}${generatedDomElement.body.innerHTML}`;
 	}
