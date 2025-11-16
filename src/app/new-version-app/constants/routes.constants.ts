@@ -5,6 +5,8 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
+	JOB_POST_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-post',
+	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
 };
 
 export const NEW_PATHS = {
@@ -14,6 +16,8 @@ export const NEW_PATHS = {
 	BRANDING_THEME: '/settings/branding-theme/logo-and-theme',
 	REMINDERS: '/settings/reminders',
 	ROLES: '/settings/roles',
+	JOB_POST_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-post',
+	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -23,4 +27,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
 	[OLD_PATHS.ROLES]: NEW_PATHS.ROLES,
+	[OLD_PATHS.JOB_POST_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_POST_EXPORTABLE_FIELDS,
+	[OLD_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS,
 };
