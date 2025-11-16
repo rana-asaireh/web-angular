@@ -1,3 +1,5 @@
+import { VISA_MANAGEMENT } from "@shared/constants/inputs";
+
 export const OLD_PATHS = {
 	UPDATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/update/:id',
 	CREATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/create',
