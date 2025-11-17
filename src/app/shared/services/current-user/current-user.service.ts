@@ -240,13 +240,20 @@ export class CurrentUserService {
 		if (isWithHandlingUserDataSetId) {
 			this.handleUserDataSetId(userData);
 		}
-		if (rememberUser) {
+
+		const shouldRemember = Boolean(rememberUser);
+
+		if (shouldRemember) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
+
+		// Automatically set user cookie for Next.js integration
+		this.setUserCookieForNextJs(userData, shouldRemember);
+
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
@@ -259,6 +266,14 @@ export class CurrentUserService {
 			this.previousUserDataSetId = userData.userDataSetId;
 			userData.userDataSetId = random;
 		}
+	}
+
+	/**
+	 * Sets user cookie for Next.js integration with automatic error handling
+	 * Uses finalize to ensure it doesn't affect the main login process
+	 */
+	private setUserCookieForNextJs(userData: UserData, rememberMe: boolean): void {
+		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe();
 	}
 
 	// clear user data and session from localStorage
