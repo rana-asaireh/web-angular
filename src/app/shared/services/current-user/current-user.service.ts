@@ -235,7 +235,12 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(userData: UserData, rememberUser: boolean | string, isWithHandlingUserDataSetId = true): void {
+	setUserData(
+		userData: UserData,
+		rememberUser: boolean | string,
+		isWithHandlingUserDataSetId = true,
+		setUserCookie = true,
+	): void {
 		this.clearUserDataAndSessionFromLocalStorage();
 		if (isWithHandlingUserDataSetId) {
 			this.handleUserDataSetId(userData);
@@ -251,8 +256,9 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 
-		// Automatically set user cookie for Next.js integration
-		this.setUserCookieForNextJs(userData, shouldRemember);
+		if (setUserCookie) {
+			this.setUserCookieForNextJs(userData, shouldRemember);
+		}
 
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
