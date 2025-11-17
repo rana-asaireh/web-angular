@@ -38,7 +38,6 @@ export class SocialMediaService {
 			if (sociaMediaInputAnswer) {
 				selectedSocials.push(key);
 			}
-			console.log(PROFILE_SOCIAL_MEDIA, key);
 			return {
 				key,
 				icon,
