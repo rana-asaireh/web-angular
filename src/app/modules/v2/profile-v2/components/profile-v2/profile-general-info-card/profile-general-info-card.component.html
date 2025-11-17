@@ -8,12 +8,17 @@
 			>{{ 'talent_acquisition.reference_id' | translate }}:
 			<span class="text-primary">{{ applicantData?.jssi }}</span></span
 		>
-		<span
-			class="font-weight-bolder text-heading text-truncate-sm-one-line"
-			*ngIf="applicantData?.full_name || (applicantData?.first_name && applicantData?.last_name)"
-		>
-			{{ applicantData?.full_name || applicantData.first_name + ' ' + applicantData.last_name }}
-		</span>
+		<div class="d-flex">
+			<span
+				class="font-weight-bolder text-heading text-truncate-sm-one-line"
+				*ngIf="applicantData?.full_name || (applicantData?.first_name && applicantData?.last_name)"
+			>
+				{{ applicantData?.full_name || applicantData.first_name + ' ' + applicantData.last_name }}
+			</span>
+			<div *ngIf="canShowCv" class="p-2 fs-16 text-primary bg-primary-100">
+				{{ 'man_power_plan.cv' | translate }} <i class="ml-1 ri-link"></i>
+			</div>
+		</div>
 		<span *ngIf="showJobTitle && currentCompany?.job">
 			{{ currentCompany.job }}
 		</span>
@@ -23,26 +28,6 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

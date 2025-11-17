@@ -11,6 +11,7 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 	@Input() applicantData!: JobSeeker;
 	@Input() currentLanguage!: string;
 	@Input() showJobTitle = true;
+	@Input() canShowCv = false;
 	@Input() uploadedByAgency: UploadedByAgency | undefined;
 	currentCompany!: WorkExperience;
 
