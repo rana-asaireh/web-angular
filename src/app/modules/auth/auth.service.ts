@@ -767,7 +767,7 @@ export class AuthService {
 					})
 					.pipe(
 						finalize(() => {
-							this.currentUserService.setUserData(decryptedUserData, rememberMe);
+							this.currentUserService.setUserData(decryptedUserData, true, true, false);
 							this.currentUserService?.setToken(token);
 							location.replace(this.currentUserService.getUserDefaultPage());
 						}),
@@ -964,7 +964,7 @@ export class AuthService {
 						})
 						.pipe(
 							finalize(() => {
-								this.currentUserService.setUserData(decryptedUserData, rememberMe);
+								this.currentUserService.setUserData(decryptedUserData, rememberMe, true, false);
 								this.currentUserService?.setToken(token);
 								const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
 
