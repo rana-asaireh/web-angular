@@ -64,4 +64,8 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 			});
 		}
 	}
+
+	get applicantName(): string {
+		return this.applicantData?.full_name || `${this.applicantData?.first_name} ${this.applicantData?.last_name}`;
+	}
 }
