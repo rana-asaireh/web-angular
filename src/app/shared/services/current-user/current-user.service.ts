@@ -257,7 +257,7 @@ export class CurrentUserService {
 		}
 
 		if (setUserCookie) {
-			this.setUserCookieForNextJs(userData, shouldRemember);
+			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember });
 		}
 
 		this.profilePictureObservable.next(userData.user?.profile_picture);
@@ -278,7 +278,7 @@ export class CurrentUserService {
 	 * Sets user cookie for Next.js integration with automatic error handling
 	 * Uses finalize to ensure it doesn't affect the main login process
 	 */
-	private setUserCookieForNextJs(userData: UserData, rememberMe: boolean): void {
+	private setUserCookieForNextJs({ userData, rememberMe }: { userData: UserData; rememberMe: boolean }): void {
 		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe();
 	}
 

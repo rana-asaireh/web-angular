@@ -763,7 +763,7 @@ export class AuthService {
 					})
 					.pipe(
 						finalize(() => {
-							this.currentUserService.setUserData(decryptedUserData, true, false);
+							this.currentUserService.setUserData(decryptedUserData, true, true, false);
 							this.currentUserService?.setToken(token);
 							location.replace(this.currentUserService.getUserDefaultPage());
 						}),
