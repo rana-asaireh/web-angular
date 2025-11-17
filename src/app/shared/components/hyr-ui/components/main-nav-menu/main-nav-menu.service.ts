@@ -1144,7 +1144,7 @@ export class MainNavMenuService {
 				children: [],
 				link: '/system-admin/email-log',
 				userType: USER_TYPES.SYSTEM,
-				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.isSystemUser(),
 			},
 			{
 				section: 'customization',

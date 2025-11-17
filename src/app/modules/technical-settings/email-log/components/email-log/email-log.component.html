@@ -10,7 +10,7 @@
 	>
 		<ng-template #item>
 			<hyr-button
-				*ngIf="emailLogList?.docs?.length && !isLoading"
+				*ngIf="hasEmailDocs && !isLoading"
 				label="technical_settings.email_log.export_to_excel"
 				icon="ri-file-excel-2-fill"
 				size="btn-lg"
@@ -23,7 +23,7 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 
-	<div class="d-flex flex-column mt-3" *ngIf="emailLogList?.docs?.length && !isLoading">
+	<div class="d-flex flex-column mt-3" *ngIf="hasEmailDocs && !isLoading">
 		<hyr-table
 			[columnDefinitions]="columnDefinitions"
 			[rows]="emailLogList?.docs || []"
@@ -33,8 +33,8 @@
 	</div>
 
 	<hyr-no-results-found
-		*ngIf="!emailLogList?.docs?.length && !isLoading"
-		[noResultsFound]="!emailLogList?.docs?.length && !isLoading"
+		*ngIf="!hasEmailDocs && !isLoading as noDataStatus"
+		[noResultsFound]="noDataStatus"
 	></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="emailLogList"

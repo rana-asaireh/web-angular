@@ -47,6 +47,7 @@ export class EmailLogComponent implements OnInit {
 	emailLogList!: EmailLogList;
 	isLoading = false;
 	isExporting = false;
+	hasEmailDocs = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -77,6 +78,7 @@ export class EmailLogComponent implements OnInit {
 			.subscribe(
 				(data: EmailLogList) => {
 					this.emailLogList = data;
+					this.hasEmailDocs = !!data.docs.length;
 					this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 					this.isLoading = false;
 				},
@@ -104,7 +106,7 @@ export class EmailLogComponent implements OnInit {
 	}
 
 	viewDetails({ row }: { row: EmailLog }): void {
-		this.emailLogService.openLogDetails({
+		this.emailLogService.openLogDetailsModal({
 			emailLog: row,
 		});
 	}

@@ -28,7 +28,7 @@ export class EmailLogService {
 		});
 	}
 
-	openLogDetails({ emailLog }: { emailLog: EmailLog }): void {
+	openLogDetailsModal({ emailLog }: { emailLog: EmailLog }): void {
 		const modal = this.modalService.open(EmailLogDetailsModalComponent, { size: 'xl' });
 		modal.componentInstance.id = emailLog._id;
 	}

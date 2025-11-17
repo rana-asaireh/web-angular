@@ -24,15 +24,12 @@ export class EmailLogDetailsModalComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.emailLogService.getEmailLogById({ id: this.id }).subscribe(
-			data => {
-				this.emailLog = data;
-				this.modalSchema = {
-					...this.modalSchema,
-					title: this.emailLog.subject,
-				};
-			},
-			() => {},
-		);
+		this.emailLogService.getEmailLogById({ id: this.id }).subscribe(data => {
+			this.emailLog = data;
+			this.modalSchema = {
+				...this.modalSchema,
+				title: this.emailLog.subject,
+			};
+		});
 	}
 }
