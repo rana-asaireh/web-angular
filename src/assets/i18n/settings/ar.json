@@ -257,6 +257,8 @@
             }
         },
         "dropdown_values": {
+            "nationality_AR":"الجنسية (العربية)",
+            "nationality_EN":"الجنسية (الإنجليزية)",
             "coordinator_name" :"اسم المُنسّق",
             "coordinator_phone_number" :"رقم هاتف المُنسّق",
             "logo": "الشعار",
