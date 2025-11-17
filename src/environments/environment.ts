@@ -13,11 +13,6 @@ export const environment = {
 	ADVANCED_AI_MATCHING_THRESHOLD: 70,
 	appearInSearchEngine: 'false',
 };
-// uat 6LfxU9wqAAAAAFdIrNjK_VI2eMUd0Ye7s6fG58No
-// staging 6LeezcAqAAAAAOInG7UIVaqpbQgyu27mZN5LZdgh
-// https://uat.hyrddsa.com/api
-// https://staging.hyrddsa.com/api
-// https://multiemployer-staging.hyrddsa.com/api
 
 /*
  * For easier debugging in development mode, you can import the following file
