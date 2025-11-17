@@ -1237,6 +1237,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
+		const arabicComma = this.translateService.instant('others.comma_arabic');
 		const latestWorkExperience = this.usersService.getLatestWorkExperience(
 			this.application?.jobseeker?.work_experiences || [],
 		);
@@ -1432,7 +1433,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						'',
 				]
 					.filter(Boolean)
-					.join(this.translateService.instant('others.comma_arabic')),
+					.join(arabicComma),
 			},
 			{
 				name: '${Candidate_Phone_Number}',

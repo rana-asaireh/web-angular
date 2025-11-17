@@ -653,13 +653,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	getNationalityInputs({ data }: { data?: Country }): DynamicInput[] {
-		return this.languages?.map((language: any) => {
-			const answer = data?.nationality_translations?.[language.abbreviation]?.[this.type] || '';
+		return this.languages?.map(language => {
+			const value = data?.nationality_translations?.[language.abbreviation]?.[this.type] || '';
 			return {
 				key: this.getNationalityKey({ languageAbbreviation: language.abbreviation }),
 				label: `settings.dropdown_values.nationality_${language.abbreviation}`,
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				value: answer,
+				value,
 				validations: { exists: true },
 			};
 		});
