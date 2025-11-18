@@ -274,6 +274,9 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
+	defaultParams?: Record<string, string | boolean | string[]>;
+	includeUrlQueryParams?: boolean;
+	customDropdownSearchKey?: string;
 }
 
 export interface DateObjectFormat {
