@@ -23,7 +23,6 @@ import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputOptionsService } from '../../services/dynamic-input-options/dynamic-input-options.service';
 import { DROPDOWN_VALUES_FUNCTIONS, DROPDOWN_VALUES_KEY_BY_ID } from '@shared/constants/dynamic-input-options';
 import { Subscription } from 'rxjs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
@@ -51,8 +50,8 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 		config: {
 			isDisabled: false,
 		},
+		schemaConfig: {},
 	};
-	@Input() input?: DynamicInput;
 	@Input() optionsExist = false;
 	@Input() size: formInputSize = 'md';
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
@@ -160,10 +159,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					this.setupDropDownOptions(data.docs);
 				});
 			} else if (DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]) {
-				// const schemaConfig = this.input?.schemaConfig || {};
 				this.dynamicInputOptionsService[DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]]({
 					term,
-					schemaConfig: this.input?.schemaConfig,
+					schemaConfig: this.inputSchema?.schemaConfig,
 				}).subscribe((data: any) => {
 					this.setupDropDownOptions(data.docs);
 				});

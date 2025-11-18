@@ -286,6 +286,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isSearchable: true,
 						...this.inputData?.config,
 					},
+					...(this.inputData?.schemaConfig && { schemaConfig: this.inputData.schemaConfig }),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},

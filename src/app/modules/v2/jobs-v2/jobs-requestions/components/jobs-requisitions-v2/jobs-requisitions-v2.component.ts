@@ -249,8 +249,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.jobPostListService.setJobPostDefaultParams({
 			schema: this.jobsRequestionsSchema,
 			params: {
-				...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
-				requested: true,
+				...(this.received ? { received: true } : { sent: true }),
 			},
 		});
 		this.jobSeekerJobsService

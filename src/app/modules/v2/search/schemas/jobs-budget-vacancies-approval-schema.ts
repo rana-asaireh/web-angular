@@ -3,7 +3,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 export const getJobsBudgetVacanciesApprovalSchema = (): FiltersSchema[] => {
 	return [
@@ -62,7 +61,6 @@ export const getJobsBudgetVacanciesApprovalSchema = (): FiltersSchema[] => {
 						includeQueryParamsInFilter: true,
 						defaultParams: {
 							vacancy_approval: true,
-							sort: JOB_POST_GENERAL.CREATED_AT,
 						},
 					},
 					options: [],

@@ -197,7 +197,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.jobPostListService.setJobPostDefaultParams({
 			schema: this.budgetVacanciesSchema,
 			params: {
-				...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 				[this.vacancyType]: true,
 			},
 		});

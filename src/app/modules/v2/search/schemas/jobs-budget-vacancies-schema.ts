@@ -3,7 +3,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobType: boolean }): FiltersSchema[] => {
 	return [
@@ -79,9 +78,7 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					schemaConfig: {
 						useTitleInsteadOfTermInFilter: true,
 						includeQueryParamsInFilter: true,
-						defaultParams: {
-							sort: JOB_POST_GENERAL.CREATED_AT,
-						},
+						defaultParams: {},
 					},
 					options: [],
 					answer: [],

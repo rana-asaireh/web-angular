@@ -175,7 +175,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					includeQueryParamsInFilter: true,
 					defaultParams: {
 						activity_status: JOB_POST_GENERAL.PUBLISHED,
-						sort: JOB_POST_GENERAL.CREATED_AT,
 					},
 				},
 				options: [],

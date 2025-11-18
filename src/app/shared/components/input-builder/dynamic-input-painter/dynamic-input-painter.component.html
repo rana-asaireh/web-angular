@@ -54,7 +54,6 @@
 	[isApiCallDisabled]="isApiCallDisabled"
 	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
-	[input]="inputData"
 ></hyr-dropdown-values-renderer>
 <hyr-input-color
 	*ngIf="inputData?.type === CONTROLLER_TYPES.COLOR_PICKER"
