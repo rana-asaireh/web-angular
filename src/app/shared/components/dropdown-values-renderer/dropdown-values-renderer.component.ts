@@ -164,13 +164,13 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 				const schemaConfig = this.inputSchema?.schemaConfig;
 				const {
 					[this.inputSchema.key]: removedCurrentKey,
-					...queryParamsWithoutJobPost
+					...queryParamsWithoutCurrentKey
 				} = schemaConfig?.includeUrlQueryParams ? this.route.snapshot.queryParams : {};
 				const params = {
 					...(schemaConfig?.customDropdownSearchKey
 						? { [schemaConfig?.customDropdownSearchKey]: term }
 						: { term }),
-					...queryParamsWithoutJobPost,
+					...queryParamsWithoutCurrentKey,
 					...(schemaConfig?.defaultParams ? schemaConfig.defaultParams : {}),
 				};
 				this.dynamicInputOptionsService[DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]]({
