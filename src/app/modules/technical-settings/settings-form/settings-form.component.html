@@ -948,6 +948,7 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="selectedDocumentsUnderOffer"
+							(checkboxUpdated)="selectedDocumentsUnderOfferChanged({ value: $event?.input?.answer })"
 							[disabled]="!formGroup.value[displaySelectedDocumentsUnderOfferEnabledInput.key]"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -957,9 +958,7 @@
 							[inputData]="selectedChecklistItemsUnderOffer"
 							[disabled]="
 								!formGroup.value[displaySelectedDocumentsUnderOfferEnabledInput.key] ||
-								!formGroup.value[selectedDocumentsUnderOffer.key]?.includes(
-									OFFER_DOCUMENT_TYPES.ONBOARDING_DOCUMENTS
-								)
+								!isOnboardingDocumentsSelected
 							"
 							(dropDownSearch)="loadChecklistItems({ term: $event?.data?.term })"
 						></hyr-dynamic-input-painter>

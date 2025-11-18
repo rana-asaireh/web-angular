@@ -1577,6 +1577,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 		options: [],
 	};
+	isOnboardingDocumentsSelected = false;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -2317,6 +2318,7 @@ export class SettingsFormComponent implements OnInit {
 				answer: selected_checklist_items_under_offer,
 			};
 			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
+			this.selectedDocumentsUnderOfferChanged({ value: selected_documents_under_offer });
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -3321,5 +3323,9 @@ export class SettingsFormComponent implements OnInit {
 				}),
 			};
 		});
+	}
+
+	selectedDocumentsUnderOfferChanged({ value }: { value?: string[] }): void {
+		this.isOnboardingDocumentsSelected = !!value?.includes(OFFER_DOCUMENT_TYPES.ONBOARDING_DOCUMENTS);
 	}
 }
