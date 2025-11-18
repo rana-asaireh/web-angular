@@ -131,7 +131,7 @@ export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
 	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
-	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
+	TWITTER: /^(https?:\/\/)?(www\.)?x\.com\/[a-zA-Z0-9_]+\/?$/,
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
