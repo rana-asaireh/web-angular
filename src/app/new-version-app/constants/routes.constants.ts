@@ -61,6 +61,7 @@ export const OLD_PATHS = {
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
 	JOB_POST_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
+	QUESTION_BUILDER: '/admin/job-question-builder',
 };
 
 export const NEW_PATHS = {
@@ -126,6 +127,7 @@ export const NEW_PATHS = {
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
 	JOB_POST_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
+	QUESTION_BUILDER: '/settings/question-builder',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -191,4 +193,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_ORG]: NEW_PATHS.JOB_VACANCY_REQUISITION_ORG,
 	[OLD_PATHS.JOB_POST_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_POST_EXPORTABLE_FIELDS,
 	[OLD_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS,
+	[OLD_PATHS.QUESTION_BUILDER]: NEW_PATHS.QUESTION_BUILDER,
 };
