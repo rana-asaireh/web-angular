@@ -51,12 +51,15 @@
 	z-index: 3;
 }
 .password-input.is-invalid + .password-icon {
-	right: 40px;
+	right: 34px;
 }
 
 :host-context([dir='ltr']) {
 	.password-input {
 		padding-right: 30px;
+	}
+	.password-input.is-invalid {
+		padding-right: 53px !important;
 	}
 }
 :host-context([dir='rtl']) {
@@ -66,7 +69,6 @@
 	}
 	.password-input {
 		padding-left: 30px;
-		//padding-right: auto;
 	}
 	.password-input.is-invalid + .password-icon {
 		right: unset;
