@@ -250,6 +250,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			schema: this.jobsRequestionsSchema,
 			params: {
 				...(this.received ? { received: true } : { sent: true }),
+				requested: true,
 			},
 		});
 		this.jobSeekerJobsService

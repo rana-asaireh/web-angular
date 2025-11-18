@@ -7,8 +7,6 @@ import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
 import { DropdownValueOptionsList } from '@shared/models/dynamic-input-options.model';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
-import { SchemaConfig } from '@shared/models/dynamic-input.model';
-import { ActivatedRoute } from '@angular/router';
 @Injectable({
 	providedIn: 'root',
 })
@@ -20,7 +18,6 @@ export class DynamicInputOptionsService {
 		private currentUserService: CurrentUserService,
 		private getFieldTranslationsPipe: getFieldTranslationPipe,
 		private jobSeekerJobsService: JobSeekerJobsService,
-		private route: ActivatedRoute,
 	) {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -52,20 +49,8 @@ export class DynamicInputOptionsService {
 		);
 	}
 
-	loadJobPosts({
-		term,
-		schemaConfig,
-	}: {
-		term: string;
-		schemaConfig?: SchemaConfig;
-	}): Observable<DropdownValueOptionsList> {
-		const { job_post, ...queryParamsWithoutJobPost } = this.route.snapshot.queryParams;
-		const payload = {
-			...(schemaConfig?.useTitleInsteadOfTermInFilter ? { title: term } : { term }),
-			...(schemaConfig?.includeQueryParamsInFilter ? { ...queryParamsWithoutJobPost } : {}),
-			...(schemaConfig?.defaultParams ? schemaConfig.defaultParams : {}),
-		};
-		return this.jobSeekerJobsService.getPublicJobsList(payload).pipe(
+	loadJobPosts({ params }: { params?: URLSearchParams }): Observable<DropdownValueOptionsList> {
+		return this.jobSeekerJobsService.getPublicJobsList(params).pipe(
 			map((data: ElasticResponse) => ({
 				docs: data?.hits?.hits?.map((job: Hit) => {
 					const defaultTitle = job?._source?.basic_details?.title;

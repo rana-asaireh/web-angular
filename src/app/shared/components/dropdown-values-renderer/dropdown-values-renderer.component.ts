@@ -23,6 +23,7 @@ import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputOptionsService } from '../../services/dynamic-input-options/dynamic-input-options.service';
 import { DROPDOWN_VALUES_FUNCTIONS, DROPDOWN_VALUES_KEY_BY_ID } from '@shared/constants/dynamic-input-options';
 import { Subscription } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
@@ -71,6 +72,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 		private ref: ChangeDetectorRef,
 		private translateService: TranslateService,
 		private dynamicInputOptionsService: DynamicInputOptionsService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -159,9 +161,20 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges, OnDes
 					this.setupDropDownOptions(data.docs);
 				});
 			} else if (DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]) {
+				const schemaConfig = this.inputSchema?.schemaConfig;
+				const {
+					[this.inputSchema.key]: removedCurrentKey,
+					...queryParamsWithoutJobPost
+				} = schemaConfig?.includeUrlQueryParams ? this.route.snapshot.queryParams : {};
+				const params = {
+					...(schemaConfig?.customDropdownSearchKey
+						? { [schemaConfig?.customDropdownSearchKey]: term }
+						: { term }),
+					...queryParamsWithoutJobPost,
+					...(schemaConfig?.defaultParams ? schemaConfig.defaultParams : {}),
+				};
 				this.dynamicInputOptionsService[DROPDOWN_VALUES_FUNCTIONS?.[this.dropdownKey]]({
-					term,
-					schemaConfig: this.inputSchema?.schemaConfig,
+					params,
 				}).subscribe((data: any) => {
 					this.setupDropDownOptions(data.docs);
 				});

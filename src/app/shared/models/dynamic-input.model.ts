@@ -270,8 +270,8 @@ export interface SchemaConfig {
 	action?: string;
 	params?: Params;
 	defaultParams?: Record<string, string | boolean | string[]>;
-	includeQueryParamsInFilter?: boolean;
-	useTitleInsteadOfTermInFilter?: boolean;
+	includeUrlQueryParams?: boolean;
+	customDropdownSearchKey?: string;
 }
 
 export interface DateObjectFormat {

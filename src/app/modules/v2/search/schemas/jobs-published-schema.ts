@@ -171,8 +171,8 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
 				searchable: true,
 				schemaConfig: {
-					useTitleInsteadOfTermInFilter: true,
-					includeQueryParamsInFilter: true,
+					customDropdownSearchKey: 'title',
+					includeUrlQueryParams: true,
 					defaultParams: {
 						activity_status: JOB_POST_GENERAL.PUBLISHED,
 					},
