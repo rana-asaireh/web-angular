@@ -2,7 +2,6 @@ import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 
 export const jobsRequisitionsSchema: FiltersSchema[] = [
 	{
