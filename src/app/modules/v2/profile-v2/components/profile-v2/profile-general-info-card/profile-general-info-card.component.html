@@ -12,7 +12,11 @@
 			<span class="font-weight-bolder text-heading text-truncate-sm-one-line" *ngIf="applicantName">
 				{{ applicantName }}
 			</span>
-			<div *ngIf="canShowCv" class="px-1 fs-16 text-primary bg-primary-100 rounded" (click)="downloadCV($event)">
+			<div
+				*ngIf="canShowCv"
+				class="px-1 fs-16 text-primary bg-primary-100 rounded cursor-pointer"
+				(click)="downloadCV($event)"
+			>
 				{{ 'man_power_plan.cv' | translate }} <i class="ri-link fs-19 ml-1"></i>
 			</div>
 		</div>
@@ -25,6 +29,7 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
+
 
 
 
