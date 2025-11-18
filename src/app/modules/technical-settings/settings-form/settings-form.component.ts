@@ -20,7 +20,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { City } from '@shared/models/countries-and-cities.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -36,7 +36,7 @@ import {
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE, OFFER_DOCUMENT_TYPES } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -46,6 +46,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { URL_REGEX } from '@shared/constants/regex';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -67,6 +68,7 @@ export class SettingsFormComponent implements OnInit {
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
 	evaluationFormScoreNumber = '0';
+	OFFER_DOCUMENT_TYPES = OFFER_DOCUMENT_TYPES;
 	phoneDefaultCountry = new Dropdown({
 		key: 'phone_default_country',
 		value: '',
@@ -1556,18 +1558,7 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.selected_documents_under_offer',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		options: [
-			{
-				_id: 'cv',
-				option: 'cv',
-				label: 'technical_settings.selected_documents.cv',
-			},
-			{
-				_id: 'dynamic_documents',
-				option: 'dynamic_documents',
-				label: 'technical_settings.selected_documents.dynamic_documents',
-			},
-		],
+		options: this.getDocumentsUnderOfferOptions(),
 		config: {
 			hideTopLabel: true,
 			removeControllerOnDestroy: true,
@@ -1575,6 +1566,16 @@ export class SettingsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+	};
+	selectedChecklistItemsUnderOffer: DynamicInput = {
+		key: 'selected_checklist_items_under_offer',
+		label: 'technical_settings.selected_checklist_items_under_offer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+			removeControllerOnDestroy: true,
+		},
+		options: [],
 	};
 
 	constructor(
@@ -1592,12 +1593,14 @@ export class SettingsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
+		private stagesBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initializeForm();
 		this.getWebsiteSettings();
+		this.loadChecklistItems({});
 	}
 
 	initializeForm(): void {
@@ -2014,6 +2017,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_level_approvals,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
+				selected_checklist_items_under_offer,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2307,6 +2311,10 @@ export class SettingsFormComponent implements OnInit {
 			this.selectedDocumentsUnderOffer = {
 				...this.selectedDocumentsUnderOffer,
 				answer: selected_documents_under_offer,
+			};
+			this.selectedChecklistItemsUnderOffer = {
+				...this.selectedChecklistItemsUnderOffer,
+				answer: selected_checklist_items_under_offer,
 			};
 			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
 			this.companyDomain = {
@@ -2670,6 +2678,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_level_approvals,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
+				selected_checklist_items_under_offer,
 			} = this.formGroup.value;
 
 			const {
@@ -2944,6 +2953,7 @@ export class SettingsFormComponent implements OnInit {
 				linkedin_job_posting_url,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
+				selected_checklist_items_under_offer,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3287,5 +3297,29 @@ export class SettingsFormComponent implements OnInit {
 
 	documentsUnderOfferEnabledChanged({ value }: { value?: boolean }): void {
 		this.formGroup.controls[this.selectedDocumentsUnderOffer.key][value ? 'enable' : 'disable']();
+	}
+
+	getDocumentsUnderOfferOptions(): Option[] {
+		return Object.values(OFFER_DOCUMENT_TYPES).map(value => {
+			return {
+				_id: value,
+				option: value,
+				label: `technical_settings.selected_documents.${value}`,
+			};
+		});
+	}
+
+	loadChecklistItems({ term = '' }: { term?: string }): void {
+		this.stagesBuilderService.getDocumentChecklistItems({ term }).subscribe(data => {
+			this.selectedChecklistItemsUnderOffer = {
+				...this.selectedChecklistItemsUnderOffer,
+				options: data.docs?.map(({ _id, name }) => {
+					return {
+						_id,
+						option: name,
+					};
+				}),
+			};
+		});
 	}
 }

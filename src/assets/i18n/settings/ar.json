@@ -705,7 +705,7 @@
             "jobOffer_generate": "إنشاء عرض العمل",
             "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
             "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
-            "jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
+            "jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
             "stageBuilder_create": "منشئ المراحل",
             "jobBenefits": "مزايا/ خصومات الوظيفة",
             "jobBenefits_create": "إنشاء المزايا/ الخصومات للوظيفة",
