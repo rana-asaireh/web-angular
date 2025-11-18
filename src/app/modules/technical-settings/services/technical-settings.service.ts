@@ -105,6 +105,10 @@ export class TechnicalSettingsService {
 			);
 	}
 
+	regeneratePowerBiApiKey(): Observable<{ key: string }> {
+		return this.http.post<{ key: string }>(apiPaths.technical_settings.regeneratePowerBiApiKey, {});
+	}
+
 	changeUserEmail({ body }: { body: { email: string; new_email: string } }): Observable<{}> {
 		return this.http.post(apiPaths.technicalSupport.changeUserEmail, body);
 	}

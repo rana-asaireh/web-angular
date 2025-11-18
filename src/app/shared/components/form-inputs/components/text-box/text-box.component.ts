@@ -45,6 +45,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	layoutDirection = 'ltr';
 	patternRegexOnKyePress?: RegExp;
 
+	isPasswordVisible = false;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -141,9 +142,12 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 		}
 	};
+	togglePasswordVisibility(): void {
+		this.isPasswordVisible = !this.isPasswordVisible;
+	}
 
 	keypress(event: KeyboardEvent): void {
-        if (this.patternRegexOnKyePress) {
+		if (this.patternRegexOnKyePress) {
 			const isValidPattern = this.isKeypressAllowed(event);
 			if (!isValidPattern) {
 				event.preventDefault();

@@ -1,5 +1,11 @@
 {
     "technical_settings": {
+        
+        "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
+        "power_bi": "Power BI",
+        "power_bi_api_key_successfully_generated": "تم إنشاء مفتاح Power BI API بنجاح",
+        "power_bi_api_key_generate_confirmation": "هل أنت متأكد من رغبتك في إنشاء مفتاح API جديد لـ Power BI؟ هذا الإجراء سيقوم بإلغاء صلاحية المفتاح الحالي",
+        "api_key_generated": "إنشاء مفتاح جديد",
         "client_email":"البريد الإلكتروني للعميل",
         "project_id":"معرف المشروع",
         "private_key":"المفتاح السري",
