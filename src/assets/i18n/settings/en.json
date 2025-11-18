@@ -996,7 +996,7 @@
         "companyType_delete":"company Type - delete",
         "companyType_update":"company Type - update",
         "companyType_create":"company Type - create",
-        "jobApplication_bulk_feedback_check_excel_payload":"jobApplication bulk feedback check excel payload",
+        "jobApplication_bulk_feedback_check_excel_payload":"job Application bulk feedback check excel payload",
         "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
         "companyType":"Company Type",
         "companySize":"Company Size",
