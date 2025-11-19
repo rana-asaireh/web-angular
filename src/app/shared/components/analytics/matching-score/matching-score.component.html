@@ -1,0 +1,20 @@
+<div class="p-3 text-center" [ngClass]="{ 'p-3': withPadding }">
+	<hyr-progress-circular-loader
+		*ngIf="score === MATCHING_SCORE_PENDING"
+		[color]="color"
+		label="talent_acquisition.ai_analyzing"
+		size="md"
+	></hyr-progress-circular-loader>
+	<hyr-circle-progress-bar
+		*ngIf="score !== MATCHING_SCORE_PENDING"
+		[value]="score"
+		[color]="color"
+		size="md"
+	></hyr-circle-progress-bar>
+
+	<ng-container>
+		<span class="text-headings" [ngClass]="[fontClasses]">{{
+			'talent_acquisition.matching_score' | translate
+		}}</span>
+	</ng-container>
+</div>

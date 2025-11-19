@@ -1,5 +1,7 @@
-<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
-<div class="text-color mb-3">
-	{{ orgStructure | getFieldTranslation }}
+<div class="text-left">
+	<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
+	<div class="text-color mb-3">
+		{{ orgStructure | getFieldTranslation }}
+	</div>
+	<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>
 </div>
-<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>

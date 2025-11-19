@@ -148,7 +148,13 @@ export class TalentAcquisitionService {
 	 */
 	rejectCandidate(
 		applicationId: string,
-		reason: { reason?: string; caused_by: string; rejection_reason: string; notify_candidate: boolean },
+		reason: {
+			reason?: string;
+			caused_by: string;
+			rejection_reason: string;
+			notify_candidate: boolean;
+			share_rejection_reason?: boolean;
+		},
 	): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
