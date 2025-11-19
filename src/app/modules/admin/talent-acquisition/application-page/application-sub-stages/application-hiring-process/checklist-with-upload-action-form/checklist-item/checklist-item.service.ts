@@ -316,12 +316,14 @@ export class ChecklistItemService {
 		jobPost,
 		checklistValues,
 		withFilteration,
+		isPreFiltered = false,
 	}: {
 		category: ActionCategory;
 		application: Applicant;
 		jobPost: JobPostGETModel;
 		checklistValues: ChecklistResponse[];
 		withFilteration?: boolean;
+		isPreFiltered?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const {
@@ -363,7 +365,9 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-					return this.showChecklistItem({ item, jobPost, application, withFilteration });
+					return isPreFiltered
+						? true
+						: this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
 		};
 		return category;
