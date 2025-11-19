@@ -214,6 +214,7 @@ export interface WebsiteSettings {
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
+	selected_checklist_items_under_offer?: string[];
 }
 
 export type WebsiteSettingsTranslationsFields = {

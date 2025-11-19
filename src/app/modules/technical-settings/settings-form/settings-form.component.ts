@@ -20,7 +20,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { City } from '@shared/models/countries-and-cities.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { DynamicInput, DynamicInputConfigs, SelectedDate } from '@shared/models/dynamic-input.model';
+import { DynamicInput, DynamicInputConfigs, SelectedDate, Option } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -37,7 +37,7 @@ import {
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE, OFFER_DOCUMENT_TYPES } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -51,6 +51,7 @@ import { USER_TYPES } from '@shared/constants/users';
 
 import { getDateString } from '@shared/utilities/dates';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -72,6 +73,7 @@ export class SettingsFormComponent implements OnInit {
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
 	evaluationFormScoreNumber = '0';
+	OFFER_DOCUMENT_TYPES = OFFER_DOCUMENT_TYPES;
 	phoneDefaultCountry = new Dropdown({
 		key: 'phone_default_country',
 		value: '',
@@ -1630,18 +1632,7 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.selected_documents_under_offer',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		options: [
-			{
-				_id: 'cv',
-				option: 'cv',
-				label: 'technical_settings.selected_documents.cv',
-			},
-			{
-				_id: 'dynamic_documents',
-				option: 'dynamic_documents',
-				label: 'technical_settings.selected_documents.dynamic_documents',
-			},
-		],
+		options: this.getDocumentsUnderOfferOptions(),
 		config: {
 			hideTopLabel: true,
 			removeControllerOnDestroy: true,
@@ -1650,6 +1641,17 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	selectedChecklistItemsUnderOffer: DynamicInput = {
+		key: 'selected_checklist_items_under_offer',
+		label: 'technical_settings.selected_checklist_items_under_offer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+			removeControllerOnDestroy: true,
+		},
+		options: [],
+	};
+	isOnboardingDocumentsSelected = false;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1667,12 +1669,14 @@ export class SettingsFormComponent implements OnInit {
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
 		private joiningDateFieldService: JoiningDateFieldService,
+		private stagesBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initializeForm();
 		this.getWebsiteSettings();
+		this.loadChecklistItems({});
 	}
 
 	initializeForm(): void {
@@ -2107,6 +2111,7 @@ export class SettingsFormComponent implements OnInit {
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				reminder_working_days_management,
+				selected_checklist_items_under_offer,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2421,7 +2426,12 @@ export class SettingsFormComponent implements OnInit {
 				...this.selectedDocumentsUnderOffer,
 				answer: selected_documents_under_offer,
 			};
+			this.selectedChecklistItemsUnderOffer = {
+				...this.selectedChecklistItemsUnderOffer,
+				answer: selected_checklist_items_under_offer,
+			};
 			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
+			this.selectedDocumentsUnderOfferChanged({ value: selected_documents_under_offer });
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -2799,6 +2809,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_documents_under_offer,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
+				selected_checklist_items_under_offer,
 			} = this.formGroup.value;
 
 			const {
@@ -3094,6 +3105,7 @@ export class SettingsFormComponent implements OnInit {
 					excluded_days: select_specific_days_to_skip_reminders,
 					excluded_dates: Object.values(this.selectSpecificDatesToSkipReminders.config?.selectedDates || {}),
 				},
+				selected_checklist_items_under_offer,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3487,5 +3499,33 @@ export class SettingsFormComponent implements OnInit {
 					label: `others.user_type.${type}`,
 				};
 			});
+	}
+
+	getDocumentsUnderOfferOptions(): Option[] {
+		return Object.values(OFFER_DOCUMENT_TYPES).map(value => {
+			return {
+				_id: value,
+				option: value,
+				label: `technical_settings.selected_documents.${value}`,
+			};
+		});
+	}
+
+	loadChecklistItems({ term = '' }: { term?: string }): void {
+		this.stagesBuilderService.getDocumentChecklistItems({ term }).subscribe(data => {
+			this.selectedChecklistItemsUnderOffer = {
+				...this.selectedChecklistItemsUnderOffer,
+				options: data.docs?.map(({ _id, name }) => {
+					return {
+						_id,
+						option: name,
+					};
+				}),
+			};
+		});
+	}
+
+	selectedDocumentsUnderOfferChanged({ value }: { value?: string[] }): void {
+		this.isOnboardingDocumentsSelected = !!value?.includes(OFFER_DOCUMENT_TYPES.ONBOARDING_DOCUMENTS);
 	}
 }
