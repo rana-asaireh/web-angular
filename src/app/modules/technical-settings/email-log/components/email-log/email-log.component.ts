@@ -3,13 +3,13 @@ import { TableAction, TableColumnDefinition } from '@shared/components/table/tab
 import { emailLogSchema } from '../../schemas/email-log.schema';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { EmailLogList } from '../../models/email-log-list.model';
+import { EmailLog, EmailLogList } from '../../models/email-log-list.model';
 import { EmailLogService } from '../../services/email-log.service';
 import { ActivatedRoute } from '@angular/router';
-import { EMAIL_LOG_STATUS, EmailLog } from '../../models/email-log.model';
 import { TranslateService } from '@ngx-translate/core';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { EMAIL_LOG_STATUS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-email-log',

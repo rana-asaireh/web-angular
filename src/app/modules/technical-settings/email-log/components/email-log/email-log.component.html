@@ -23,7 +23,7 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 
-	<div class="d-flex flex-column mt-3" *ngIf="hasEmailDocs && !isLoading">
+	<div class="table-responsive mt-3" *ngIf="hasEmailDocs && !isLoading">
 		<hyr-table
 			[columnDefinitions]="columnDefinitions"
 			[rows]="emailLogList?.docs || []"

@@ -1,11 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { EmailLogList } from '../models/email-log-list.model';
-import { EmailLog } from '../models/email-log.model';
+import { EmailLog, EmailLogList } from '../models/email-log-list.model';
 import { Observable } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { EmailLogDetailsModalComponent } from '../components/email-log-details-modal/email-log-details-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -29,7 +28,9 @@ export class EmailLogService {
 	}
 
 	openLogDetailsModal({ emailLog }: { emailLog: EmailLog }): void {
-		const modal = this.modalService.open(EmailLogDetailsModalComponent, { size: 'xl' });
-		modal.componentInstance.id = emailLog._id;
+		const modal = this.modalService.open(ModalComponent, { size: 'xl' });
+		modal.componentInstance.header = emailLog.subject;
+		modal.componentInstance.body = emailLog.template;
+		modal.componentInstance.isSubmitButtonShown = false;
 	}
 }
