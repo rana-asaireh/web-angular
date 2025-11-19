@@ -1,0 +1,61 @@
+name: hyrdd-staging-oci-ci-cd
+on:
+  push:
+    branches:
+      - staging
+      
+jobs:
+  hyrdd-staging-oci-ci:
+    name: hyrdd-web staging oci ci/cd
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Log into Oracle Artifact Registry
+        uses: docker/login-action@v3
+        with:
+          registry: me-riyadh-1.ocir.io
+          username: ${{ secrets.OCI_GITHUB_ACTIONS_USERNAME }}
+          password: ${{ secrets.OCI_GITHUB_ACTIONS_PASSWORD }}
+      
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+        
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+        
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        env:
+          OCI_REGISTRY: me-riyadh-1.ocir.io/axbpquazrhdk
+          REPOSITORY: hyrdd-web
+          IMAGE_TAG: ${{ github.sha }}
+        with:
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:${{ env.IMAGE_TAG }}
+            ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:latest
+          cache-from: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache
+          cache-to: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache,mode=max
+   
+      - name: Notify slack success
+        if: success()
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        uses: voxmedia/github-action-slack-notify-build@v1
+        with:
+          channel: eventafier
+          status: SUCCESS
+          color: good
+
+      - name: Notify slack fail
+        if: failure()
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        uses: voxmedia/github-action-slack-notify-build@v1
+        with:
+          channel: eventafier
+          status: FAILED
+          color: danger 
