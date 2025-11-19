@@ -55,7 +55,7 @@ export interface JobSeeker {
 	facebook_url: string;
 	linkedin_url: string;
 	twitter_url: string;
-	skype_id: string;
+	microsoft_teams_url: string;
 	sector_experience: Item;
 	job_title: string;
 	functional_area: Item;

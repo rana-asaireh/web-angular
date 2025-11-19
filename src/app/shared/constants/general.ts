@@ -130,8 +130,8 @@ export const INPUT_ACTION = {
 export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
-	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
 	TWITTER: /^(https?:\/\/)?(www\.)?x\.com\/[a-zA-Z0-9_]+\/?$/,
+	MICROSOFT_TEAMS: /^(https?:\/\/)?teams\.microsoft\.com\/.*/,
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
@@ -311,7 +311,7 @@ export const PROFILE_SOCIAL_MEDIA = {
 	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
 	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
 	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
-	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
+	MICROSOFT_TEAMS: { key: 'microsoft_teams_url', icon: 'icomoon-microsoftteams' },
 };
 
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
