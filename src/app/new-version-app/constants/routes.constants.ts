@@ -7,6 +7,7 @@ export const OLD_PATHS = {
 	ROLES: '/admin/roles',
 	JOB_POST_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
+	USERS_GROUP: '/admin/users/group-users',
 };
 
 export const NEW_PATHS = {
@@ -18,6 +19,7 @@ export const NEW_PATHS = {
 	ROLES: '/settings/roles',
 	JOB_POST_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
+	USERS_GROUP: '/settings/users/users-group',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -29,4 +31,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ROLES]: NEW_PATHS.ROLES,
 	[OLD_PATHS.JOB_POST_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_POST_EXPORTABLE_FIELDS,
 	[OLD_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS,
+	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 };
