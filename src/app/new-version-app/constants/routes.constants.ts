@@ -9,6 +9,7 @@ export const OLD_PATHS = {
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
 	USERS_GROUP: '/admin/users/group-users',
 	ACCESS_REQUESTS: '/admin/access-requests',
+	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 };
 
 export const NEW_PATHS = {
@@ -22,6 +23,7 @@ export const NEW_PATHS = {
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
 	USERS_GROUP: '/settings/users/users-group',
 	ACCESS_REQUESTS: '/settings/access-requests',
+	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -35,4 +37,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS,
 	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 	[OLD_PATHS.ACCESS_REQUESTS]: NEW_PATHS.ACCESS_REQUESTS,
+	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
 };
