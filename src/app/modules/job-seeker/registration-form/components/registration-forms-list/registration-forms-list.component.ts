@@ -119,13 +119,12 @@ export class RegistrationFormsListComponent implements OnInit {
 			});
 		} else {
 			this.registrationFormService.activateRegistrationForm(form._id).subscribe(() => {
-				// update user data in local storage
-				const userData = JSON.parse(localStorage.getItem('user') as string);
+				const userData = this.currentUserService.getUserData();
 				userData.user.registration_form = {
 					_id: form._id,
 					dynamic_registration_form: form.dynamic_registration_form,
 				};
-				localStorage.setItem('user', JSON.stringify(userData));
+				this.currentUserService.setUserData(userData, true, false);
 				this.router.navigate(['/auth/job-seeker']);
 			});
 		}
