@@ -472,7 +472,10 @@ export class StagesBuilderService {
 		return incharges?.some((incharge: string) => inchargeRoles.includes(incharge));
 	}
 
-	getDocumentChecklistItems(params: { term?: string }): Observable<{ docs: { _id: string; name: string }[] }> {
+	getDocumentChecklistItems(params: {
+		term?: string;
+		ids?: string[];
+	}): Observable<{ docs: { _id: string; name: string }[] }> {
 		return this.http.get<{ docs: { _id: string; name: string }[] }>(
 			apiPaths.admin.stagesBuilder.documentChecklistItems,
 			{

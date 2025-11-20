@@ -14,9 +14,11 @@
 		backgroundColor: 'bg-primary-100'
 	}"
 ></hyr-image>
-<ngx-doc-viewer
-	*ngIf="!document.isImg"
-	[viewer]="document.viewer"
-	[url]="document.file"
-	style="height: 500px"
-></ngx-doc-viewer>
+<div *ngIf="!document.isImg" class="w-100 position-relative" style="height: 500px">
+	<hyr-skeleton-loader minHeight="500px" class="position-absolute top-0 w-100 h-100"></hyr-skeleton-loader>
+	<ngx-doc-viewer
+		[viewer]="document.viewer"
+		[url]="document.file"
+		class="position-absolute top-0 w-100 h-100"
+	></ngx-doc-viewer>
+</div>
