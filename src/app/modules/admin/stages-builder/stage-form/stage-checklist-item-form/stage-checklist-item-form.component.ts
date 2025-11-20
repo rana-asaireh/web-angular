@@ -1708,7 +1708,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		) {
 			const emails = [];
 			if (
-				this.form?.value?.move_next_stage_incharge_custom_email &&
+				this.form?.value?.move_next_stage_incharge_custom_email?.length &&
 				this.form?.value?.incharge_custom_email_enabled &&
 				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) && hasIncharge) ||
 					(this.form?.value?.document &&
@@ -1721,7 +1721,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 			if (
 				this.form?.value?.incharge_level2_custom_email_enabled &&
-				this.form?.value?.move_next_stage_incharge_second_Level_custom_email &&
+				this.form?.value?.move_next_stage_incharge_second_Level_custom_email?.length &&
 				this.form?.value.two_way_upload &&
 				this.form?.value.document &&
 				(this.form.value?.level2_incharge?.includes(IN_CHARGE.RECRUITER) ||
@@ -1745,7 +1745,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(this.form?.value?.document &&
 					this.form?.value?.two_way_upload &&
 					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
-					this.form.value?.move_next_stage_candidate_custom_email) ||
+					this.form.value?.move_next_stage_candidate_custom_email?.length) ||
 				this.selectedInputType === REFERENCE_CHECK)
 		) {
 			customEmail.push({
@@ -1766,7 +1766,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					this.form?.value?.two_way_upload &&
 					(this.form?.value.level2_incharge.includes(IN_CHARGE.AGENCY) ||
 						this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY)))) &&
-			this.form.value.shared_with_agency_custom_email
+			this.form.value.shared_with_agency_custom_email?.length
 		) {
 			let level = 1;
 			if (
@@ -1792,7 +1792,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.value?.inputTypes === DYNAMIC_DOCUMENT &&
 			this.form?.value?.is_hospital
 		) {
-			if (this.form.value?.medical_checkup_hospital_custom_email) {
+			if (this.form.value?.medical_checkup_hospital_custom_email?.length) {
 				customEmail.push({
 					action: EMAIL_ACTION.MEDICAL_CHECKUP,
 					send_to: USER_ACTION.HOSPITAL,
@@ -1803,7 +1803,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					],
 				});
 			}
-			if (this.form.value?.medical_checkup_candidate_custom_email) {
+			if (this.form.value?.medical_checkup_candidate_custom_email?.length) {
 				customEmail.push({
 					action: EMAIL_ACTION.MEDICAL_CHECKUP,
 					send_to: USER_ACTION.CANDIDATE,
@@ -1837,7 +1837,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			!this.form?.value.two_way_upload &&
 			!this.form?.value.document &&
 			this.form?.value.checklist_next_incharge_custom_email_enabled &&
-			this.form?.value.checklist_next_incharge_custom_email
+			this.form?.value.checklist_next_incharge_custom_email?.length
 		) {
 			customEmail.push({
 				action: EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE,
