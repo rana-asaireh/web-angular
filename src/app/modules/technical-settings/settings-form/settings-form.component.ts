@@ -2426,10 +2426,9 @@ export class SettingsFormComponent implements OnInit {
 				...this.selectedDocumentsUnderOffer,
 				answer: selected_documents_under_offer,
 			};
-			this.selectedChecklistItemsUnderOffer = {
-				...this.selectedChecklistItemsUnderOffer,
-				answer: selected_checklist_items_under_offer,
-			};
+			if (selected_checklist_items_under_offer?.length) {
+				this.assignSelectedChecklistItemsOptions({ selected_checklist_items_under_offer });
+			}
 			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
 			this.selectedDocumentsUnderOfferChanged({ value: selected_documents_under_offer });
 			this.companyDomain = {
@@ -3527,5 +3526,30 @@ export class SettingsFormComponent implements OnInit {
 
 	selectedDocumentsUnderOfferChanged({ value }: { value?: string[] }): void {
 		this.isOnboardingDocumentsSelected = !!value?.includes(OFFER_DOCUMENT_TYPES.ONBOARDING_DOCUMENTS);
+	}
+
+	assignSelectedChecklistItemsOptions({
+		selected_checklist_items_under_offer,
+	}: {
+		selected_checklist_items_under_offer: string[];
+	}): void {
+		this.stagesBuilderService
+			.getDocumentChecklistItems({ ids: selected_checklist_items_under_offer })
+			.subscribe(data => {
+				this.selectedChecklistItemsUnderOffer = {
+					...this.selectedChecklistItemsUnderOffer,
+					config: {
+						...this.selectedChecklistItemsUnderOffer.config,
+						currentOption: data.docs?.map(({ _id, name }) => {
+							return {
+								id: -1,
+								key: _id,
+								value: name,
+							};
+						}),
+					},
+					answer: selected_checklist_items_under_offer,
+				};
+			});
 	}
 }
