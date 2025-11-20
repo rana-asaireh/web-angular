@@ -12,6 +12,7 @@ export const OLD_PATHS = {
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 	CRATE_ROLE: '/admin/roles/create',
 	UPDATE_ROLE: '/admin/roles/update/:id',
+	BANNED_CANDIDATES: '/admin/banned-candidates',
 };
 
 export const NEW_PATHS = {
@@ -28,6 +29,7 @@ export const NEW_PATHS = {
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
 	CREATE_ROLE: '/settings/roles/create',
 	UPDATE_ROLE: '/settings/roles/update/:id',
+	BANNED_CANDIDATES: '/settings/banned-candidates',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -44,4 +46,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
 	[OLD_PATHS.CRATE_ROLE]: NEW_PATHS.CREATE_ROLE,
 	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
+	[OLD_PATHS.BANNED_CANDIDATES]: NEW_PATHS.BANNED_CANDIDATES,
 };
