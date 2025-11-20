@@ -148,6 +148,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	canShowQuestionnairesFilters = false;
 	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
+	isBulkFeedbackSubmitting = false;
 	jobTitle = '';
 	jobOrgStructure?: OrgStructure;
 	hasAtleastOneApplicantSelected = false;
@@ -536,7 +537,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return this.stagesList.find(({ _id, order }) => _id === selectedStageId && order === STAGE_ORDER.SUCCESSFUL);
 	}
 
+	bulkFeedbackSubmitStateChanged(isSubmitting: boolean): void {
+		this.isBulkFeedbackSubmitting = isSubmitting;
+	}
+
 	bulkFeedbackSubmitted({ $event }: { $event: BulkFeedbackEvent }): void {
+		this.bulkFeedbackSubmitStateChanged(true);
 		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
 			const modalRef = $event.modal_ref;
 			if (modalRef) {
@@ -561,6 +567,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					classname: 'bg-danger text-light',
 				},
 			);
+			this.bulkFeedbackSubmitStateChanged(false);
 			return;
 		}
 
@@ -575,6 +582,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE) ||
 				this.currentUserService.isRecruiter());
 		if (showCloseJobModal) {
+			console.log('te');
 			this.jobsV2Service
 				.openCloseJobPostModal({
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
@@ -582,15 +590,20 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					isMoveCandidateAction: true,
 					shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
 				})
-				.subscribe((closeJobFormValues: JobCloseOptions) => {
-					this.executeBulkFeedback({
-						$event,
-						params,
-						closeJobOnNoMoreVacancies: 'move_to_unsuccessful_stage' in closeJobFormValues,
-						closeJobFormValues,
-						setModalRefLoading,
-					});
-				});
+				.subscribe(
+					(closeJobFormValues: JobCloseOptions) => {
+						this.executeBulkFeedback({
+							$event,
+							params,
+							closeJobOnNoMoreVacancies: 'move_to_unsuccessful_stage' in closeJobFormValues,
+							closeJobFormValues,
+							setModalRefLoading,
+						});
+					},
+					() => {
+						this.bulkFeedbackSubmitStateChanged(false);
+					},
+				);
 		} else {
 			this.executeBulkFeedback({
 				$event,
@@ -673,7 +686,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				});
 				this.selectedApplicantsIds = [];
 			})
-			.add(() => setModalRefLoading({ isLoading: false }));
+			.add(() => {
+				setModalRefLoading({ isLoading: false });
+				this.bulkFeedbackSubmitStateChanged(false);
+			});
 	}
 	initializeUpdateJobDetailsListener(): void {
 		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {

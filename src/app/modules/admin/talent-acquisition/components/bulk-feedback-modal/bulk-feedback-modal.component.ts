@@ -74,6 +74,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 	@Input() jobPostId = '';
 	@Input() jobDetails?: JobPost | JobPostGETModel;
 	@Input() selectedApplicantsIds: string[] = [];
+	@Input() bulkFeedbackSubmitting = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {

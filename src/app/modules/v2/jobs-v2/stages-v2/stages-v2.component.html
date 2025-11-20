@@ -18,16 +18,18 @@
 				{{ 'man_power_plan.view_job_details' | translate }}
 			</span>
 		</div>
+		{{ isBulkFeedbackSubmitting }}
 		<div class="d-flex flex-wrap w-lg-100 gap-1">
 			<hyr-applicants-top-bar
 				*ngIf="jobDetails"
 				buttonsToShow="besideBackButton"
-				[isLoading]="isLoading"
+				[isLoading]="isLoading || isBulkFeedbackSubmitting"
 				[jobId]="jobId"
 				[jobQuestionnaires]="jobDetails?.questionnaires"
 				[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 				[activeStage]="activeStage"
 				(uploadCandidateCvActionClicked)="handleUploadingCandidateCv()"
+				(bulkFeedbackSubmitStateChanged)="bulkFeedbackSubmitStateChanged($event)"
 				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted({ $event })"
 				(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
 				(sortApplicantsClicked)="sortApplicantsClicked($event)"
@@ -97,7 +99,7 @@
 				>
 					<ng-template #item>
 						<hyr-applicants-top-bar
-							[isLoading]="isLoading"
+							[isLoading]="isLoading || isBulkFeedbackSubmitting"
 							buttonsToShow="besideSearchAndFilter"
 							[jobId]="jobId"
 							[jobQuestionnaires]="jobDetails.questionnaires"
@@ -105,6 +107,7 @@
 							[activeStage]="activeStage"
 							[hasAtleastOneApplicantSelected]="hasAtleastOneApplicantSelected"
 							(uploadCandidateCvActionClicked)="handleUploadingCandidateCv()"
+							(bulkFeedbackSubmitStateChanged)="bulkFeedbackSubmitStateChanged($event)"
 							(bulkFeedbackSubmitted)="bulkFeedbackSubmitted({ $event })"
 							(shareWithClientSubmitted)="shareWithClientSubmitted($event)"
 							(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
@@ -137,9 +140,10 @@
 						(resetValues)="reset()"
 					></hyr-selection-bar>
 				</div>
+
 				<hyr-applicants-top-bar
 					*ngIf="jobDetails"
-					[isLoading]="isLoading"
+					[isLoading]="isLoading || isBulkFeedbackSubmitting"
 					buttonsToShow="topBarButtons"
 					[jobId]="jobId"
 					[jobDetails]="jobDetails"
@@ -147,6 +151,7 @@
 					[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 					[activeStage]="activeStage"
 					(uploadCandidateCvActionClicked)="handleUploadingCandidateCv()"
+					(bulkFeedbackSubmitStateChanged)="bulkFeedbackSubmitStateChanged($event)"
 					(bulkFeedbackSubmitted)="bulkFeedbackSubmitted({ $event })"
 					(questionnaireFilterSubmitted)="questionnairesFilterSubmitted($event)"
 					(sortApplicantsClicked)="sortApplicantsClicked($event)"
