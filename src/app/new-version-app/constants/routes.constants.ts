@@ -10,6 +10,8 @@ export const OLD_PATHS = {
 	USERS_GROUP: '/admin/users/group-users',
 	ACCESS_REQUESTS: '/admin/access-requests',
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
+	CRATE_ROLE: '/admin/roles/create',
+	UPDATE_ROLE: '/admin/roles/update/:id',
 };
 
 export const NEW_PATHS = {
@@ -24,6 +26,8 @@ export const NEW_PATHS = {
 	USERS_GROUP: '/settings/users/users-group',
 	ACCESS_REQUESTS: '/settings/access-requests',
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
+	CREATE_ROLE: '/settings/roles/create',
+	UPDATE_ROLE: '/settings/roles/update/:id',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -38,4 +42,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 	[OLD_PATHS.ACCESS_REQUESTS]: NEW_PATHS.ACCESS_REQUESTS,
 	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
+	[OLD_PATHS.CRATE_ROLE]: NEW_PATHS.CREATE_ROLE,
+	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
 };
