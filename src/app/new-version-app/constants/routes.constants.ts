@@ -14,6 +14,7 @@ export const OLD_PATHS = {
 	UPDATE_ROLE: '/admin/roles/update/:id',
 	BANNED_CANDIDATES: '/admin/banned-candidates',
 	DICTIONARY: '/admin/dictionary',
+	AUDIT_LOG: '/admin/audit-log',
 };
 
 export const NEW_PATHS = {
@@ -32,6 +33,7 @@ export const NEW_PATHS = {
 	UPDATE_ROLE: '/settings/roles/update/:id',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	DICTIONARY: '/settings/dictionary',
+	AUDIT_LOG: '/settings/audit-log',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -50,4 +52,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
 	[OLD_PATHS.BANNED_CANDIDATES]: NEW_PATHS.BANNED_CANDIDATES,
 	[OLD_PATHS.DICTIONARY]: NEW_PATHS.DICTIONARY,
+	[OLD_PATHS.AUDIT_LOG]: NEW_PATHS.AUDIT_LOG,
 };
