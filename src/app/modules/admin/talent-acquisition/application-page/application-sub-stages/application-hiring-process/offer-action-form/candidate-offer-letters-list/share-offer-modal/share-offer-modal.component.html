@@ -55,7 +55,10 @@
 					</ng-container>
 					<div
 						class="d-flex flex-column row-gap-2"
-						[ngClass]="{ 'my-3 border-top pt-3': hasExpirationDateStyles }"
+						[ngClass]="{
+							'my-3 border-top': hasExpirationDateStyles && !this.isSharedWithApprovers,
+							'pt-3': hasExpirationDateStyles || this.isSharedWithApprovers
+						}"
 						*ngIf="shouldDisplayOfferExpirationDate"
 					>
 						<hyr-dynamic-input-painter
