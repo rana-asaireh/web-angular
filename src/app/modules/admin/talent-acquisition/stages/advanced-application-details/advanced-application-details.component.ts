@@ -10,6 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from 'src/environments/environment';
 import { MATCHING_SCORE_PENDING, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-advanced-application-details',
@@ -21,6 +22,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() openApplicationDetails = false;
 	@Input() currentLanguage = '';
 	@Input() defaultCurrency = '';
+	@Input() valueSecondaryLabel = '';
 	@Input() showJobTitle = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() query: any;
@@ -44,6 +46,15 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.aiMatchingThreshold = +environment.ADVANCED_AI_MATCHING_THRESHOLD || 70;
+		this.valueSecondaryLabel = decodeHtmlEntities({
+			str: this.websiteSettings?.default_currency_obj.abbreviation,
+		});
+	}
+
+	get convertedValue(): string {
+		return this.applicantData.jobseeker?.expected_monthly_salary_to_sys_currency
+			? `${this.applicantData.jobseeker.expected_monthly_salary_to_sys_currency} ${this.valueSecondaryLabel}`
+			: '';
 	}
 
 	get isApplicationCardClickable(): boolean {
