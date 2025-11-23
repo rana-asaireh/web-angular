@@ -32,7 +32,7 @@
 <ng-template #dateTemplate let-suggestedDateItem>
 	<div class="d-flex px-3 py-2 fs-14 border-solid-green bg-success-10 text-darker-green rounded">
 		<hyr-date [date]="suggestedDateItem.suggestedDateItem.date" [gmt]="'GMT+'"></hyr-date>
-		<span>{{ 'others.comma_v4' | translate }} </span>
+		<span>{{ 'others.comma_v4' | translate }}</span>
 		<span>{{ 'interview.timezone.' + suggestedDateItem.suggestedDateItem.timezone | translate }}</span>
 	</div>
 </ng-template>
