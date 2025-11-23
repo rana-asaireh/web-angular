@@ -15,7 +15,7 @@
 					</span>
 					<ng-template #elseBlock>{{ 'others.not_found' | translate }}</ng-template>
 				</div>
-				<div *ngIf="type === 'currency'" class="d-flex flex-column w-100 text-color">
+				<div *ngIf="type === 'currency'" class="d-flex flex-column text-color">
 					<span *ngIf="value; else notFound" dir="ltr"> {{ valueSecondaryLabel }} {{ value }} </span>
 					<div
 						*ngIf="valueConverted"
