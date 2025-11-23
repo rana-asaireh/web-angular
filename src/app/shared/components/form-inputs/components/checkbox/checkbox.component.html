@@ -122,13 +122,10 @@
 				) | translate
 			}}
 		</span>
-		<span
-			*ngIf="!input?.config?.translationsPrefix"
-			class="break-word"
-			[ngClass]="[input.config?.filterStyle ? 'max-width-81' : '']"
-		>
-			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
-
+		<span class="max-width-81">
+			<span *ngIf="!input?.config?.translationsPrefix" class="break-word">
+				{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
+			</span>
 			<span class="text-primary px-1" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
 				({{ checkBox.secondary_label | translate }})
 			</span>
