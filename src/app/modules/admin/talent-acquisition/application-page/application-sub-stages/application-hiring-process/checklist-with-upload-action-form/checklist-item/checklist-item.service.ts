@@ -272,7 +272,12 @@ export class ChecklistItemService {
 			if (withFilteration && isRecruiter) {
 				const recruiterKey = IN_CHARGE.RECRUITER;
 				isCurrentUserInchargeOrApprover ||=
-					item?.incharge?.includes(recruiterKey) || item?.current_approver?.approvers?.includes(recruiterKey);
+					this.jobPostListService.isUserCurrentCanConfirm({
+						approvers: item?.can_confirm,
+						currentUserId: this.userId,
+					}) ||
+					item?.incharge?.includes(recruiterKey) ||
+					item?.current_approver?.approvers?.includes(recruiterKey);
 			}
 			// check for agency
 			if (isAgency) {
@@ -290,6 +295,10 @@ export class ChecklistItemService {
 			// check for officer
 			if (isOfficer) {
 				isCurrentUserInchargeOrApprover ||=
+					this.jobPostListService.isUserCurrentCanConfirm({
+						approvers: item?.can_confirm,
+						currentUserId: this.userId,
+					}) ||
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
 						!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
 					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
@@ -301,6 +310,10 @@ export class ChecklistItemService {
 			// check for hiring manager
 			if (isHiringManager) {
 				isCurrentUserInchargeOrApprover ||=
+					this.jobPostListService.isUserCurrentCanConfirm({
+						approvers: item?.can_confirm,
+						currentUserId: this.userId,
+					}) ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
