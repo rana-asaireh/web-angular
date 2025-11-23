@@ -65,6 +65,7 @@ export const OLD_PATHS = {
 	JOB_POST_EXTRA_FIELDS: '/admin/job-extra-fields',
 	CRATE_ROLE: '/admin/roles/create',
 	UPDATE_ROLE: '/admin/roles/update/:id',
+	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 };
 
 export const NEW_PATHS = {
@@ -134,6 +135,7 @@ export const NEW_PATHS = {
 	JOB_POST_EXTRA_FIELDS: '/settings/job-post-extra-fields',
 	CREATE_ROLE: '/settings/roles/create',
 	UPDATE_ROLE: '/settings/roles/update/:id',
+	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -203,4 +205,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_POST_EXTRA_FIELDS]: NEW_PATHS.JOB_POST_EXTRA_FIELDS,
 	[OLD_PATHS.CRATE_ROLE]: NEW_PATHS.CREATE_ROLE,
 	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
+	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 };
