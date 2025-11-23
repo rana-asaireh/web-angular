@@ -5,7 +5,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
-	INTERVIEW_SETTINGS_FACE_TO_FACE: 'admin/extra-fields/face-to-face-interview',
+	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 };
 
 export const NEW_PATHS = {
