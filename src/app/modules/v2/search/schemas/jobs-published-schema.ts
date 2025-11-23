@@ -14,6 +14,22 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
+				key: 'requisition_type',
+				label: 'requisition_type',
+				options: [
+					{ _id: 'new_vacancy', option: 'new_vacancy', label: 'man_power_plan.new_vacancy' },
+					{ _id: 'additional', option: 'additional', label: 'man_power_plan.additional' },
+					{ _id: 'replacement', option: 'replacement', label: 'man_power_plan.replacement' },
+				],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'sector',
 				label: 'sector',
 				options: [],
