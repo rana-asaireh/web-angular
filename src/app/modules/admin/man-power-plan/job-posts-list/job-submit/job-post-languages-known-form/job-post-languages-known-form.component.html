@@ -2,7 +2,11 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex justify-content-between w-100">
 			<span class="font-weight-bolder"> {{ 'man_power_plan.languages_known' | translate }} </span>
-			<hyr-dynamic-input-painter [inputData]="isLanguagesVisible" [formGroup]="formGroup">
+			<hyr-dynamic-input-painter
+				*ngIf="showLanguagesVisible"
+				[inputData]="isLanguagesVisible"
+				[formGroup]="formGroup"
+			>
 			</hyr-dynamic-input-painter>
 		</div>
 	</ng-template>

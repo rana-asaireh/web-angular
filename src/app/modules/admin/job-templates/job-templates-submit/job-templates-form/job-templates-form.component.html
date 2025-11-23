@@ -210,7 +210,11 @@
 	</hyr-primary-card-wrapper>
 
 	<div class="w-100">
-		<hyr-job-post-languages-known-form [formGroup]="formGroup" [languagesKnownData]="formValue?.languages">
+		<hyr-job-post-languages-known-form
+			[showLanguagesVisible]="false"
+			[formGroup]="formGroup"
+			[languagesKnownData]="formValue?.languages"
+		>
 		</hyr-job-post-languages-known-form>
 	</div>
 
