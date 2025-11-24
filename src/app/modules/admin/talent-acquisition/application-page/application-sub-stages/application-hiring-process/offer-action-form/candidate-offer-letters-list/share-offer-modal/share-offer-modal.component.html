@@ -56,8 +56,8 @@
 					<div
 						class="d-flex flex-column row-gap-2"
 						[ngClass]="{
-							'my-3 border-top': hasExpirationDateStyles && !this.isSharedWithApprovers,
-							'pt-3': hasExpirationDateStyles || this.isSharedWithApprovers
+							'my-3 border-top': hasExpirationDateStyles && !isSharedWithApprovers,
+							'pt-3': hasExpirationDateStyles || isSharedWithApprovers
 						}"
 						*ngIf="shouldDisplayOfferExpirationDate"
 					>
