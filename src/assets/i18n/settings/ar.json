@@ -233,6 +233,7 @@
 	            "create_new": "إضافة مجموعة مستخدمين",
 	            "update_group": "تحديث مجموعة المستخدمين",
 	            "delete_group_text_confirm": "هل أنت متأكد أنك تريد حذف {{group}} ؟",
+                "restore_group_text_confirm": "هل أنت متأكد أنك تريد استعادة {{group}} ؟",
 	            "create_success": "تم إنشاء مجموعة المستخدمين بنجاح",
 	            "update_success": "تم تحديث مجموعة المستخدمين بنجاح",
 	            "create_error": "حدث خطأ أثناء إنشاء مجموعة المستخدمين"
