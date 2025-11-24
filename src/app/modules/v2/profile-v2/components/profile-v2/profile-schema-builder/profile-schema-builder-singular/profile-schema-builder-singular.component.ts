@@ -47,8 +47,10 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 
 		if (this.field.formatterKey === 'salary') {
 			const value = this.fields[this.field.key];
-			const currency = this.field.currency || '';
-			this.fieldValue = `${currency} ${value}`;
+
+			const currencyName = this.field.translations?.[this.currentLanguage]?.name || this.field.currency || '';
+
+			this.fieldValue = `${currencyName} ${value}`;
 		} else {
 			this.fieldValue = this.fields?.[this.field.key];
 		}
@@ -57,11 +59,12 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 			input.subLabel = input.subLabel ? ` (${decodeHtmlEntities({ str: input.subLabel })})` : '';
 
 			const value = this.fields[input.key];
-			const currency = input.currency || '';
+
+			const currencyName = input?.translations?.[this.currentLanguage]?.name || input.currency || '';
 
 			const formatted =
 				input?.formatterKey === 'salary'
-					? `${currency} ${value}`
+					? `${currencyName} ${value}`
 					: this.schemaUtils.pipe[input?.formatterKey || 'text'](value);
 
 			this.seconderyInputsValues.push(formatted);
