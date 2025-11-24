@@ -1127,7 +1127,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	selectSpecificDatesToSkipReminders: DynamicInput = {
 		key: 'select_specific_dates_to_skip_reminders',
-		label: 'technical_settings.select_specific_days_to_skip_reminders',
+		label: 'technical_settings.select_specific_dates_to_skip_reminders',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			min_date: 'now',
