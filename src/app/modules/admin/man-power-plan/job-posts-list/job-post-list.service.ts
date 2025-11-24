@@ -713,11 +713,11 @@ export class JobPostListService {
 		return !!approvers?.some(({ _id }) => _id === currentUserId);
 	}
 
-	isUserCurrentCanConfirm({
+	isUserCurrentApproverHasCanConfirm({
 		approvers,
 		currentUserId,
 	}: {
-		approvers: ApproverCheckListItem[];
+		approvers?: ApproverCheckListItem[];
 		currentUserId: string;
 	}): boolean {
 		return !!approvers?.some(({ action_by }) => action_by?._id === currentUserId);
