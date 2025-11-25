@@ -1,4 +1,8 @@
-<div class="d-flex flex-row gap align-items-baseline">
+<div
+	class="d-flex flex-row gap align-items-baseline"
+	[ngClass]="{ 'justify-content-end': isRTL }"
+	[dir]="isRTL ? 'rtl' : 'ltr'"
+>
 	<hyr-dynamic-input-painter
 		*ngIf="hours"
 		[inputData]="hours"
