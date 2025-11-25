@@ -1376,8 +1376,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		const currentStageIds = new Set(currentStages.map(stage => stage._id));
 		const deletedDropdowns = this.inviewsDropdowns?.filter((dropdown: DynamicInput) => {
-			const dropdownStageId = dropdown.key?.replace('inviews_target_profile', '');
-			return !currentStageIds?.has(dropdownStageId);
+			const prefix = 'inviews_target_profile';
+			const dropdownStageId =
+				dropdown.key && dropdown.key.startsWith(prefix) ? dropdown.key.slice(prefix.length) : '';
+			return !currentStageIds.has(dropdownStageId);
 		});
 		deletedDropdowns.forEach((dropdown: DynamicInput) => {
 			if (this.form.value?.[dropdown.key]) {
