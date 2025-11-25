@@ -1370,26 +1370,34 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	private removeInviewsFormControls({ targetProfileKey }: { targetProfileKey: string }): void {
+		const inviewsLanguageKey = targetProfileKey?.replace('inviews_target_profile', 'inviews_language');
+		if (this.form?.contains(targetProfileKey)) {
+			this.form.removeControl(targetProfileKey);
+		}
+		if (this.form?.contains(inviewsLanguageKey)) {
+			this.form.removeControl(inviewsLanguageKey);
+		}
+	}
+
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		//drops downs based on number of inviews stages
 		// dropdown should be filled in order
 		// language should be mandatory
 
-		if (currentStages.length < this.inviewsDropdowns.length) {
-			const deletedDropdowns = this.inviewsDropdowns.filter((dropdown: DynamicInput) => {
-				return !currentStages.some((currentStage: Stage) => {
-					return currentStage._id === dropdown.key.replace('inviews_target_profile', '');
-				});
-			});
-			deletedDropdowns.forEach((dropdown: DynamicInput) => {
-				if (this.form.value?.[dropdown.key]) {
-					this.inviewsDropdownChanged(
-						{ event: { id: this.form.value?.[dropdown.key] }, input: dropdown },
-						true,
-					);
-				}
-			});
-		}
+		const currentStageIds = new Set(currentStages.map(stage => stage._id));
+		const deletedDropdowns = this.inviewsDropdowns?.filter((dropdown: DynamicInput) => {
+			const prefix = 'inviews_target_profile';
+			const dropdownStageId =
+				dropdown.key && dropdown.key.startsWith(prefix) ? dropdown.key.slice(prefix.length) : '';
+			return !currentStageIds.has(dropdownStageId);
+		});
+		deletedDropdowns.forEach((dropdown: DynamicInput) => {
+			if (this.form.value?.[dropdown.key]) {
+				this.inviewsDropdownChanged({ event: { id: this.form.value?.[dropdown.key] }, input: dropdown }, true);
+			}
+			this.removeInviewsFormControls({ targetProfileKey: dropdown.key });
+		});
 		this.inviewsDropdowns = currentStages.map(stage => {
 			const targetProfile = this.selectedInviewsData?.[
 				`inviews_target_profile${stage._id}`
