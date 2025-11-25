@@ -132,9 +132,7 @@
 				[ngClass]="[input.config?.filterStyle ? 'max-width-81' : '']"
 			>
 				{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
-				<span *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0" class="text-primary">
-					<ng-container *ngTemplateOutlet="secondaryLabel; context: { $implicit: checkBox }"></ng-container>
-				</span>
+				<ng-container *ngTemplateOutlet="secondaryLabel; context: { $implicit: checkBox }"></ng-container>
 			</span>
 		</ng-container>
 	</span>
