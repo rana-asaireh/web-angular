@@ -1846,7 +1846,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 		if (this.form.controls.internalHiring) {
 			const internalHiringValue =
-				this.form.value.internalHiring || this.formInitialValue?.internalHiring || 'both';
+				this.form.value?.internalHiring || this.formInitialValue?.internalHiring || 'both';
 			this.form.controls.internalHiring.patchValue(internalHiringValue);
 			if (this.isHiringProgramEnabled) {
 				this.loadHiringPrograms();
