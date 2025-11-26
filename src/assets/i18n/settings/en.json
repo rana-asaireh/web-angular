@@ -31,7 +31,9 @@
         "add_candidate_formula" : "Add Candidate Matching Formula",
         "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
-        "comparison_order": "Allowed Grade Difference"
+        "comparison_order": "Allowed Grade Difference",
+        "job_level_mismatch_comparison_order": "Allowed Grade Difference (job level mismatch)",
+        "is_job_level_related": "Is Job Level Related"
         },
     "sorting_criteria": {
         "skills": "Skills",
@@ -184,6 +186,7 @@
         "users.create_new": "Create New",
         "users.user_details.create": "Create New User",
         "users.user_details.edit": "Update User Details",
+        "users.employee_number": "Employee Number",
         "roles.super_admin": "super admin",
         "roles.restore_text": "are you sure you want to restore {{role}} ?",
         "roles.restore_text_confirm": "Are you sure you want to restore {{role}} ?",
@@ -376,6 +379,7 @@
         "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges",
         "add_new_submit":"Create Now",
+        "job_levels": "Job Levels",
         "company_colors": {
             "heading_background": "Heading Background",
             "content_background_color": "Content Background Color",
@@ -691,8 +695,10 @@
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "jobPost_update_vacancy_approvers": "Create Job Post - Update Vacancy Approvers",
+        "jobPost_cancel_job_during_approval": "Job Post - Cancel Job During Approval",
         "job_request_limitation_title": "Job Post Request is limited within timeframe",
         "jobApplication_stages_control": "Job Application - Stage Control",
+        "jobApplication_can_manage_on_hold": "Job Application - Can Manage On Hold",
         "jobApplication_hiring_process": "Job Application - Hiring Process",
         "jobApplication_skip_bulk_feedback_stage": "Job Applications - Skip Bulk Feedback Stage",
         "jobApplication_view_documents": "Job Applications - View Documents",
@@ -793,7 +799,7 @@
         "hospitals":"Hospitals",
         "hospitals_list":"Hospital - List",
         "hospital":"Hospital",
-        "hospital_create":"Hospital - Create",
+        "hospitals_create":"Hospital - Create",
         "hospitals_update":"Hospital - Update",
         "hospitals_delete":"Hospital - Delete",
         "stageTemplate_list":"Stage Template - List",
@@ -890,6 +896,7 @@
         "candidate_convert_to_internal_data_hub": "Move to Internal Data Hub",
         "visaManagement_suitable_visa": "Visa Management - Suitable Visa",
         "jobPost_suggested_candidates": "Job Post - Suggested Candidates",
+        "jobPost_eligible_candidates": "Job Post - Eligible Candidates",
         "jobPost_analytics": "Job Post - Analytics",
         "jobApplication_upload_cv": "Job Application - Upload CV",
         "jobPost_change_recruiters": "Job Post - Change Recruiters",
@@ -913,7 +920,6 @@
         "noticePeriods_delete": "Notice Periods Delete ",
         "exportableFields": "Exportable Fields",
         "exportableFields_list": "Exportable Fields List",
-        "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
         "jobApplication_share_with_agency":"Job Applications - Share with Agency",
         "jobApplication_team_feeds" : "Job Applications - Team Feeds",
@@ -1482,7 +1488,8 @@
         "email_trigger_based_on": "Email Trigger Based On",
         "num_of_days": "Number of Days",
         "num_of_hours": "Number of Hours",
-        "configure_timing_for_email": "Configure Timing for Email"
+        "configure_timing_for_email": "Configure Timing for Email",
+        "rejection_reason_prefix": "We’d like to share that this decision was based on:"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1526,7 +1533,7 @@
         "number_of_incharge" :"Number of In charge",
         "labels_must_be_unique" : "Labels must be unique",
         "weighted_form_warning_message" : "The highest weight inside the configuration exceeds the weight limit.",
-        "notify_hiring_managers_hint": "Notify the (Hiring Managers, Recruiters, and Officers on the Job Post) via email when a candidate is rejected.",
+        "notify_hiring_manager_hint": "Notify the (Hiring Managers and Recruiters on the Job Post, and the Officer on the item if in the Onboarding stage) via email when a candidate is rejected.",
         "bypass_stage_hint": "Allows this stage to be bypassed if necessary.",
         "notify_candidate_resign_hint": "Notify the candidate to resign from their current position.",
         "use_salary_approvers_hint_v1": "Use approvers defined in the salary scale structure, overriding the standard Offer Requisition Workflow.",
@@ -1650,7 +1657,7 @@
         "cc_email": "CC Email",
         "bcc_stakeholders": "BCC Stakeholders",
         "cc_stakeholders_on_reject_v1": "CC Stakeholders on Reject",
-        "cc_stakeholders_hint": "Allow selecting predefined roles (Hiring Managers, Recruiters, Officers) or adding custom emails to receive stage notifications.",
+        "cc_stakeholder_hint": "Allow selecting predefined roles (Hiring Managers and Recruiters on the Job Post, and the Officer on the item in the Onboarding stage) or adding custom emails to receive stage notifications.",
         "press_enter_to_add_email" :"Press Enter to Add Email",
         "select_or_type_new_mail": "Select or Type New Mail",
         "notifying" :"Notifying",
@@ -1711,7 +1718,8 @@
          "view_calender":"View Calendar",
          "joining_date":"Joining Date",
          "use_as_variable": "Use as Variable",
-         "reference": "Reference"
+         "reference": "Reference",
+         "Officer" : "Officer"
     },
     "job_questions": {
         "name_v1": "Name",
@@ -1738,6 +1746,8 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "hint_ar":"Field Hint in Arabic",
+        "hint_en":"Field Hint in English",
         "internal_data_hub":"Internal Data Hub",
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
@@ -1750,6 +1760,7 @@
         "prefix" : "Prefix",
         "max_number_of_characters_v2" : "Max Number of Characters",
         "use_as_filter": "Use as a filter",
+        "is_disabled_from_integration": "Disable When Filled by Integration",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
         "label_ar": "Label in Arabic",

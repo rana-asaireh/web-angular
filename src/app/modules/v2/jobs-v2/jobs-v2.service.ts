@@ -13,7 +13,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
+import { JobCloseOptions, JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { Observable } from 'rxjs';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
@@ -24,11 +24,14 @@ import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
 	providedIn: 'root',
 })
 export class JobsV2Service {
+	currentUserId = '';
 	constructor(
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
-	) {}
+	) {
+		this.currentUserId = this.currentUserService.getUserId();
+	}
 
 	nominationInputs(): { sectionInputs: InputBase[]; classes?: string }[] {
 		return [
@@ -224,10 +227,7 @@ export class JobsV2Service {
 		approversApprovalStatus: number;
 	}): boolean {
 		return (
-			(current_approver &&
-				current_approver?.some(approver =>
-					this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
-				)) ||
+			(current_approver && current_approver?.some(approver => this.currentUserId === approver)) ||
 			((isSuperAdmin || isSiteEmployer) &&
 				approversApprovalStatus !== SHARED_ITEM_STATUS.ACCEPTED &&
 				approversApprovalStatus !== SHARED_ITEM_STATUS.REJECTED)
@@ -273,23 +273,26 @@ export class JobsV2Service {
 
 	openCloseJobPostModal({
 		hiringManagers,
+		confirmationMessage,
+		isMoveCandidateAction = false,
+		shareRejectionReasonEnabled,
 	}: {
 		hiringManagers: JobPostHiringManager[];
-	}): Observable<{ send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean }> {
+		confirmationMessage?: string;
+		isMoveCandidateAction?: boolean;
+		shareRejectionReasonEnabled?: boolean;
+	}): Observable<JobCloseOptions> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
+			modalReference.componentInstance.confirmationMessage = confirmationMessage ?? '';
+			modalReference.componentInstance.isMoveCandidateAction = isMoveCandidateAction;
+			modalReference.componentInstance.shareRejectionReasonEnabled = shareRejectionReasonEnabled;
 			modalReference.result
-				.then(
-					(formValue: {
-						send_email?: boolean;
-						move_to_unsuccessful_stage?: boolean;
-						notify_hiring_managers?: boolean;
-					}) => {
-						subscribe.next(formValue);
-						subscribe.complete();
-					},
-				)
+				.then((formValue: JobCloseOptions) => {
+					subscribe.next(formValue);
+					subscribe.complete();
+				})
 				.catch(() => subscribe.complete());
 		});
 	}

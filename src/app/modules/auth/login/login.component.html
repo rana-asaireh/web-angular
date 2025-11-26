@@ -126,25 +126,34 @@
 				</span>
 			</div>
 			<div
-				class="social-buttons d-flex justify-content-between mt-5"
+				class="social-buttons d-flex flex-wrap justify-content-between mt-5 row-gap-2"
 				*ngIf="!uaePassAccessToken && loginProviders.length"
 			>
 				<button
 					*ngFor="let loginProvider of loginProviders"
 					[ngClass]="[
-						'btn border social-login-btn  d-flex bg-white align-items-center justify-content-center w-100 ' +
+						'btn border social-login-btn d-flex bg-white align-items-center justify-content-center flex-grow-1 ' +
 							loginProvider.name +
 							' ' +
-							currentLanguage
+							currentLanguage,
+						loginProvider.name === SSO ? 'w-100 order-1' : ''
 					]"
 					(click)="loginByProvider(loginProvider)"
 					type="button"
 				>
-					<img
-						[src]="'assets/images/login/' + loginProvider.name + '1.svg'"
-						style="width: 30px; height: 30px"
-						[alt]="loginProvider.name + ' logo'"
-					/>
+					<div class="d-flex align-items-center gap-1">
+						<label
+							*ngIf="loginProvider.name === SSO"
+							class="cursor-pointer font-weight-bold mb-0"
+							style="color: #00675f"
+							>{{ 'login.login_sso_label' | translate }}</label
+						>
+						<img
+							[src]="'assets/images/login/' + loginProvider.name + '1.svg'"
+							style="width: 30px; height: 30px"
+							[alt]="loginProvider.name + ' logo'"
+						/>
+					</div>
 				</button>
 			</div>
 			<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">

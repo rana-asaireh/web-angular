@@ -198,11 +198,12 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 				return inputType;
 			},
 		);
+		const isHiddenInput = field.config?.is_hidden_for_dependency ?? false;
 		inputConfigModalReference.componentInstance.showPrefix = true;
 		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 
 		// hide fields in composite edit in reg form
-		if (subFieldIndex > -1) {
+		if (subFieldIndex > -1 || isHiddenInput) {
 			inputConfigModalReference.componentInstance.hideMainFields = true;
 		}
 		inputConfigModalReference.componentInstance.formFields = fieldsList;
@@ -210,10 +211,11 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showDependency = true;
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
-		inputConfigModalReference.componentInstance.showWithBar = true;
+		inputConfigModalReference.componentInstance.showWithBar = !isHiddenInput;
+		inputConfigModalReference.componentInstance.showHint = !isHiddenInput;
 		inputConfigModalReference.componentInstance.inputData = objectDeepCopy(field);
-		inputConfigModalReference.componentInstance.showValidations = true;
-		inputConfigModalReference.componentInstance.showVisibilityConfiguration = true;
+		inputConfigModalReference.componentInstance.showValidations = !isHiddenInput;
+		inputConfigModalReference.componentInstance.showVisibilityConfiguration = !isHiddenInput;
 		inputConfigModalReference.componentInstance.showFilterConfig = this.inputBuilderService.canAddCustomValues({
 			inputKey: field.key,
 		});

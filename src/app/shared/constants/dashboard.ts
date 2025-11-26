@@ -5,3 +5,5 @@ export const JOB_SOURCING_DATA = {
 	WHATSAPP: { icon: 'ri-whatsapp-fill', backgroundColor: 'bg-whatsapp' },
 	EMAIL: { icon: 'ri-mail-line', backgroundColor: 'bg-email' },
 };
+
+export const MOBILE_NUMBER = 'mobile_number';

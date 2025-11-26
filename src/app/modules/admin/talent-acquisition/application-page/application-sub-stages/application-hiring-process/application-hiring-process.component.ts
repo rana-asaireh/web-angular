@@ -61,7 +61,7 @@ import {
 	inviewsInvitationStatus,
 } from '@shared/models/inviews.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
-import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
+import { AI_TECHNICAL_INTERVIEW, INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
@@ -69,6 +69,9 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { HrAvatarIntegrationService } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.service';
+import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -80,6 +83,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() isOnHoldApplication!: boolean;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
@@ -138,7 +142,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	canShareInterview = false;
 	cuurentLanguage = '';
 	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
-	inviewsJobDetails: InviewsJobDetails | undefined = { name: '' };
+	inviewsJobDetails: InviewsJobDetails | undefined = { title: '', type: AI_TECHNICAL_INTERVIEW };
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
@@ -153,6 +157,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isHrAvatarStage = false;
+	checkIsStageReadyToClickMainAction = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -173,6 +179,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private inviewsService: InviewsService,
 		private router: Router,
 		private extraFieldsService: ExtraFieldsService,
+		private hrAvatarIntegrationService: HrAvatarIntegrationService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -211,6 +219,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+		this.isHrAvatarIntegrationStage();
 	}
 
 	initRoles() {
@@ -265,9 +274,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
 			if (
-				this.stageToView.order <
+				(this.stageToView.order <
 					(this.jobPost.stages_clone.find(stage => stage._id === currentStage._id)?.order || 0) &&
-				this.stageToView._id !== currentStage._id
+					this.stageToView._id !== currentStage._id) ||
+				this.talentAcquisitionService.isOnHoldApplication({ application: this.application })
 			) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
@@ -373,13 +383,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.stageToView?.currentValue) {
+		if (simpleChanges.stageToView?.currentValue || simpleChanges.onHold) {
 			this.viewStageChange();
 		}
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
 		}
 		this.isCanShowAddSurveysButton = this.canShowAddSurveysButton();
+		this.isHrAvatarIntegrationStage();
 	}
 
 	loadInviewsSubscription(): void {
@@ -472,7 +483,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		this.isInviewsLoading = true;
 		this.inviewsSubscription = undefined;
 		this.inviewsInvitationStatus = { status: '' };
-		this.inviewsJobDetails = { name: '' };
+		this.inviewsJobDetails = { title: '', type: AI_TECHNICAL_INTERVIEW };
 		this.inviewsInterviewResult = undefined;
 		this.currentInviewsInvitation = this.application.inviews_invitations?.find(invitation => {
 			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
@@ -609,6 +620,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		caused_by: string;
 		rejection_reason: string;
 		notify_candidate: boolean;
+		share_rejection_reason?: boolean;
 	}): void {
 		this.isLoading = true;
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(
@@ -681,6 +693,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				nextStageId: string;
 				notifyCandidate: boolean;
 				htmlProfile: string;
+				closeJobFormValues?: JobCloseOptions;
 				check_list_items_approvers: EditApprovalsModalResultData;
 				setModalLoadingFalse?: () => void;
 			}) => {
@@ -698,8 +711,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 								},
 							);
 							this.checkIfStageHasAnyDocuments();
-							modalReference.componentInstance.loading = false;
-							this.modalService.dismissAll();
+							if (
+								result?.closeJobFormValues &&
+								'move_to_unsuccessful_stage' in result.closeJobFormValues
+							) {
+								this.handleCloseJobRequest({ closeJobFormValues: result.closeJobFormValues });
+							} else {
+								this.modalService.dismissAll();
+							}
 						},
 						() => {
 							modalReference.componentInstance.loading = false;
@@ -713,6 +732,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 					});
 			},
 		);
+	}
+
+	handleCloseJobRequest({ closeJobFormValues }: { closeJobFormValues: JobCloseOptions }) {
+		const { move_to_unsuccessful_stage, ...closeParams } = closeJobFormValues;
+
+		this.jobPostListService
+			.closeJobPost({
+				job_post_id: this.jobPost?._id,
+				close_job_params: closeParams,
+				move_to_unsuccessful: move_to_unsuccessful_stage,
+			})
+			.subscribe({
+				next: () => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.job_post_closed_successfully'),
+					});
+					this.modalService.dismissAll();
+				},
+			});
 	}
 
 	checkIfStageHasAnyDocuments(): void {
@@ -730,6 +768,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 						if (
 							response.actions?.length &&
 							!response.actions[0]?.file &&
+							response.actions[0].input_definition?.answer?.length &&
 							response.actions[0].input_definition.type === DYNAMIC_DOCUMENT
 						) {
 							observables.push(this.updateCheckListItem(response));
@@ -1099,16 +1138,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	}
 
 	openMoveToUnsuccessfulModal(): void {
+		const { share_rejection_reason_enabled, notify_candidate } = this.websiteSettings;
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage;
-		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
+		modalReference.componentInstance.notifyCandidateWebsiteSettings = notify_candidate;
+		modalReference.componentInstance.shareRejectionReasonEnabled = share_rejection_reason_enabled;
 		modalReference.result.then(
 			(rejectionReason: {
 				reason?: string;
 				caused_by: string;
 				rejection_reason: string;
 				notify_candidate: boolean;
+				share_rejection_reason?: boolean;
 			}) => {
 				this.moveToUnsuccessful(rejectionReason);
 			},
@@ -1319,6 +1361,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			});
 	}
 
+	isHrAvatarIntegrationStage(): void {
+		this.isHrAvatarStage = this.hrAvatarIntegrationService.isHrAvatarStage({ currentStage: this.currentStage });
+	}
+
+	setCheckIsStageReadyToClickMainAction({ value }: { value: boolean }): void {
+		this.checkIsStageReadyToClickMainAction = value;
+	}
+
 	ngOnDestroy(): void {
 		this.getWeightedFormSubscription.unsubscribe();
 	}
@@ -1355,6 +1405,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 				this.hasActiveInterview) &&
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
+			this.editableMode &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}
@@ -1368,7 +1419,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.unsuccessfulStage &&
 			this.isCurrentUseAJobPostRecruiter() &&
 			!this.application.current_stage.stage.final_stage &&
-			this.editableMode &&
+			(this.editableMode ||
+				(this.stageToView?._id === this.application.current_stage.stage._id &&
+					this.talentAcquisitionService.isOnHoldApplication({ application: this.application }))) &&
 			this.canDoActionOnJobApplication
 		);
 	}

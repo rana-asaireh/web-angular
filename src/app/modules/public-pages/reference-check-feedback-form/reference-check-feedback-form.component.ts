@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms'; // Import FormBuilder and Validators
-import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { REFERENCE_CHECK_STATUS, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 
 @Component({
@@ -17,7 +17,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 	referrerFeedback: DynamicInput = {
 		label: 'talent_acquisition.reference_feedback',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		key: 'reference_feedback',
+		key: 'feedback',
 		validations: {
 			exists: true,
 			min: 10,
@@ -44,13 +44,40 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 		this.getReferenceCheckEasyApprovalDetails();
 	}
 
+	get feedbacksArray(): FormArray {
+		return this.formGroup.get('feedback') as FormArray;
+	}
+
 	initReferenceForm(): void {
 		this.formGroup = this.fb.group({
-			[this.referrerFeedback.key]: [
-				'',
-				[Validators.required, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LONG_LIMIT)],
-			],
+			feedback: this.fb.array([]),
 		});
+	}
+
+	private buildFeedbackControls(): void {
+		this.feedbacksArray.clear();
+		const questions = this.referenceCheckEasyApprovalDetails?.feedback_questions || [];
+		const existingFeedback = this.referenceCheckEasyApprovalDetails?.reference_feedback || [];
+
+		const controls = questions.map(({ order: orderQuestion }) => {
+			const matchedQuestions = existingFeedback.find(({ order }) => order === orderQuestion);
+			return this.fb.group({
+				order: [orderQuestion],
+				feedback: [
+					matchedQuestions?.feedback || '',
+					[
+						Validators.required,
+						Validators.minLength(10),
+						Validators.maxLength(MAX_INPUT_CHARACTERS_LONG_LIMIT),
+					],
+				],
+			});
+		});
+		controls.forEach(control => this.feedbacksArray.push(control));
+
+		if (existingFeedback?.length > 0) {
+			this.formGroup.disable();
+		}
 	}
 
 	getReferenceCheckEasyApprovalDetails() {
@@ -67,17 +94,19 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 						reference_email: this.referenceEmail as string,
 						checklist_id: this.checklistId,
 					})
-					.subscribe(data => {
-						this.referenceCheckEasyApprovalDetails = data;
-						if (this.referenceCheckEasyApprovalDetails?.reference_feedback) {
-							this.formGroup.patchValue({
-								[this.referrerFeedback.key]: this.referenceCheckEasyApprovalDetails.reference_feedback,
-							});
-							this.formGroup.disable();
-						}
-						this.referenceSubmissionDate = this.referenceCheckEasyApprovalDetails?.reference_submission_date;
-						this.isReferenceCheckEasyApprovalDetailsLoading = false;
-					});
+					.subscribe(
+						data => {
+							this.referenceCheckEasyApprovalDetails = data;
+							if (this.referenceCheckEasyApprovalDetails) {
+								this.buildFeedbackControls();
+								this.referenceSubmissionDate = this.referenceCheckEasyApprovalDetails.reference_submission_date;
+							}
+							this.isReferenceCheckEasyApprovalDetailsLoading = false;
+						},
+						() => {
+							this.isReferenceCheckEasyApprovalDetailsLoading = false;
+						},
+					);
 			},
 			() => {
 				this.isReferenceCheckEasyApprovalDetailsLoading = false;
@@ -95,8 +124,9 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 			.sendReferenceCheckEasyApprovalDetails({
 				applicationId: this.applicationId,
 				reference_email: this.referenceEmail,
-				reference_feedback: this.formGroup.value.reference_feedback,
+				reference_feedback: this.feedbacksArray.value,
 				checklist_id: this.checklistId,
+				submitted_by_reference: true,
 			})
 			.subscribe(
 				() => {
@@ -106,13 +136,13 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 							reference_company_name,
 							reference_job_title,
 							reference_phone_number,
-							reference_feedback,
+							feedback,
 						} = this.formGroup.value;
 
 						referenceDetails.reference_company_name = reference_company_name;
 						referenceDetails.job_title = reference_job_title;
 						referenceDetails.reference_phone_number = reference_phone_number;
-						referenceDetails.reference_feedback = reference_feedback;
+						referenceDetails.reference_feedback = feedback;
 						referenceDetails.status = REFERENCE_CHECK_STATUS.ACTIVE;
 					}
 

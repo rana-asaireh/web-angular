@@ -34,9 +34,9 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	@ViewChild(EditorFormComponent) itemTemplateRef!: EditorFormComponent;
 	@ViewChild(SmsEditorFormComponent) smsTemplateRef!: SmsEditorFormComponent;
 	mode = 'edit';
-	smsFormGroup: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplatesList: AlertTemplateGroup = {};
+	layout?: AlertTemplate;
 	isLoading = false;
 	selectedAlertTemplate?: AlertTemplate;
 	selectedAlertTemplateForPreview?: AlertTemplate;
@@ -47,6 +47,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	dictionaryLanguages: DictionaryLanguage[] = [];
 	selectedLanguage = '';
 	logo!: LogoTheme;
+	company_name = '';
 	isCustomTemplates = false;
 	currentSystemLanguage = '';
 	primaryColor = '';
@@ -146,6 +147,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 						(email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted,
 					);
 				}
+				this.layout = this.alertTemplatesList?.general?.find(({ name }) => name === 'layout');
 				this.isLoading = false;
 			},
 			() => {
@@ -159,6 +161,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 		this.smsEnabled = this.websiteSettings.sms_settings?.enabled;
 		this.primaryColor = this.websiteSettings.primary_color;
 		this.logo = this.websiteSettings.logo;
+		this.company_name = this.websiteSettings.company_name;
 		this.isCustomEmailsShown = this.websiteSettings?.custom_email_enabled;
 		if (this.isCustomEmailsShown) {
 			this.getStageActions();
@@ -182,13 +185,9 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 
 	showAlertTemplate(alertTemplate: AlertTemplate): void {
 		this.selectedAlertTemplate = alertTemplate;
-		if (!alertTemplate.name) {
-			this.formGroup.get('name')?.patchValue(undefined);
-		}
+		this.formGroup.get('name')?.patchValue(alertTemplate?.name || undefined);
 
-		if (!alertTemplate.action) {
-			this.formGroup.get('action')?.patchValue(undefined);
-		}
+		this.formGroup.get('action')?.patchValue(alertTemplate?.action || undefined);
 	}
 
 	submitAlertTemplate(alertTemplateData: AlertTemplate, alertType = ALERT_TYPE.EMAIL): void {

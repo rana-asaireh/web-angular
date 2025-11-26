@@ -32,7 +32,9 @@
             "add_candidate_formula" : "إضافة صيغة مطابقة المرشح",
             "job_post_dropdown": "القائمة المنسدلة للوظيفة",
             "salary_scale_level": "مستويات سلم الرواتب",
-            "comparison_order": "الفارق المسموح للدرجة"
+            "comparison_order": "الفارق المسموح للدرجة",
+            "job_level_mismatch_comparison_order": "الفارق المسموح للدرجة (إذا لم يطابق مستوى الوظيفة)",
+            "is_job_level_related": "هل المستوى الوظيفي ذو علاقة"
         },
         "sorting_criteria": {
             "sector": "قطاع",
@@ -184,6 +186,7 @@
             "users.create_new": "انشاء جديد",
             "users.user_details.create": "انشاء مستخدم جديد",
             "users.user_details.edit": "تعديل بيانات المستخدم",
+            "users.employee_number": "الرقم الوظيفي",
             "roles.super_admin": "المشرف العام",
             "roles.restore_text": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
             "roles.restore_text_confirm": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
@@ -377,6 +380,7 @@
             "company_classifications": "اصناف الشركة",
             "expected_monthly_salary_percentage_ranges": "نطاق نسبة الراتب الشهري المتوقع",
             "add_new_submit": "أنشئ الآن",
+            "job_levels": "المستويات الوظيفية",
             "company_colors": {
                 "heading_background": "لون خلفية العنوان",
                 "content_background_color": "لون خلفية المحتوى",
@@ -722,6 +726,8 @@
             "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
             "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
             "jobPost_update_vacancy_approvers": "إنشاء الوظيفة - تحديث المعتمدين على الشواغر",
+            "jobPost_cancel_job_during_approval": "إلغاء الوظيفة أثناء الموافقة",
+            "jobApplication_can_manage_on_hold":"إدارة طلبات التوظيف المعلّقة",
             "jobApplication_stages_control": "التحكم في المراحل في طلبات التوظيف",
             "jobApplication_hiring_process": "عملية التوظيف في طلب التوظيف",
             "job_application_skip_stage": "تخطي المراحل في طلب التوظيف",
@@ -862,7 +868,7 @@
             "hospitals": "المستشفيات",
             "hospital": "مستشفى",
             "hospitals_list": "قائمة المستشفيات",
-            "hospital_create": "انشاء مستشفى",
+            "hospitals_create": "انشاء مستشفى",
             "hospitals_update": "تعديل مستشفى",
             "hospitals_delete": "حذف مستشفى",
             "stageTemplate_list": "قائمة قالب المرحلة",
@@ -913,6 +919,7 @@
             "candidate_convert_to_internal_data_hub": "نقل الى مركز البيانات الداخلي",
             "visaManagement_suitable_visa": "التأشيرة المناسبة من إدارة التأشيرات",
             "jobPost_suggested_candidates": "المرشحون المقترحون لإعلان الوظيفة",
+            "jobPost_eligible_candidates": "المرشحون المؤهلون ﻹعلان الوظيفة",
             "jobPost_analytics": "تحليلات إعلان الوظيفة",
             "jobApplication_upload_cv": "رفع السيرة الذاتية في طلب التوظيف",
             "jobPost_change_recruiters": "تغيير الموظفين في إعلان الوظيفة",
@@ -924,7 +931,6 @@
             "noticePeriods_delete": "حذف فترات الاشعار",
             "exportableFields": "حقول قابلة للتصدير",
             "exportableFields_list": "قائمة الحقول قابلة للتصدير",
-            "exportableFields_create": "انشاء الحقول قابلة للتصدير",
             "exportableFields_update": "تحديث الحقول قابلة للتصدير",
             "jobApplication_share_with_agency": "طلبات التوظيف - شارك مع الوكالة",
             "jobApplication_team_feeds": "طلبات التوظيف - ملاحظات الفريق",
@@ -1485,7 +1491,8 @@
              "email_trigger_based_on": "اختيار النقطة المرجعية",
              "num_of_days": "عدد الأيام",
              "num_of_hours": "عدد الساعات",
-             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني",
+             "rejection_reason_prefix": "نود مشاركة ان هذا القرار كان بسبب:"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1526,7 +1533,7 @@
             "add_e_signature": "إضافة التوقيع الإلكتروني",
             "labels_must_be_unique" : "يجب أن تكون التسميات غير مكررة",
             "weighted_form_warning_message" : "أعلى وزن داخل الإعدادات يتجاوز الحد الأعلى للوزن.",
-            "notify_hiring_managers_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) عبر البريد الإلكتروني عند رفض المرشح.",
+            "notify_hiring_manager_hint": "قم بإشعار (مدير التوظيف ،مسؤول التوظيف والموظف المسؤول عن العنصر في مرحلة الانضمام) عبر البريد الإلكتروني عند رفض المرشح.",
             "bypass_stage_hint": "يسمح بتخطي هذه المرحلة إذا لزم الأمر.",
             "notify_candidate_resign_hint": "إشعار المرشح للاستقالة من وظيفته الحالية.",
             "use_salary_approvers_hint_v1": "استخدام الموافقين المحددين في هيكل سلم الرواتب، متجاوزًا سير عمل طلب العرض القياسي.",
@@ -1647,7 +1654,7 @@
             "cc_stakeholders": "إشعار المعنيين",
             "bcc_stakeholders": "إشعار المعنيين بشكل منفصل",
             "cc_stakeholders_on_reject_v1": "إشعار المعنيين عند الرفض",
-            "cc_stakeholders_hint": "السماح باختيار الأدوار المحددة مسبقًا (مدير التوظيف ،مسؤول التوظيف، اخصائي التهيئة) أو إضافة عناوين بريد إلكتروني مخصصة لتلقي إشعارات المراحل.",
+            "cc_stakeholder_hint": "السماح باختيار الأدوار المحددة مسبقًا (مدير التوظيف ،مسؤول التوظيف والموظف المسؤول عن العنصر في مرحلة الانضمام) أو إضافة عناوين بريد إلكتروني مخصصة لتلقي إشعارات المراحل.",
             "notifying" :"إشعار",
             "press_enter_to_add_email" :"اضغط إدخال لإضافة البريد الالكتروني",
             "select_or_type_new_mail" :"اختر أو اكتب عنوان بريد إلكتروني جديد",
@@ -1709,7 +1716,8 @@
             "select_joining_date": "حدد تاريخ الانضمام",
             "use_as_variable": "استخدم كمتغير",
             "reference": "المرجع",
-            "cc_email": "نسخة إلى"
+            "cc_email": "نسخة إلى",
+            "Officer": "ضابط التهيئة"
         },
         "job_questions": {
             "name_v1": "الاسم",
@@ -1736,6 +1744,8 @@
             "number_of_questions": "عدد الأسئلة"
         },
         "form_builder": {
+            "hint_ar":"تلميح الحقل بالعربية",
+            "hint_en":"تلميح الحقل بالإنجليزية",
             "internal_data_hub":"مركز البيانات الداخلي",
             "visibility" : "الرؤية",
             "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",
@@ -1749,6 +1759,7 @@
             "today": "اليوم",
             "confirmation_body_for_sensitive_data": "هل أنت متأكد أنك تريد تحويل هذه البيانات إلى بيانات حساسة؟",
             "sensitive_data": "بيانات حساسة",
+            "is_disabled_from_integration": "تعطيل عند وجود قيمة من التكامل",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "label": "ملصق",

@@ -20,8 +20,10 @@ export class InputBuilderService {
 		isWithTranslations = false,
 		removeControllerOnDestroy = false,
 		selectedJoiningDate?: SelectedDate[],
+		isWithHint = false,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
+		const { inputHintEN, inputHintAR } = formValues;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key
@@ -103,6 +105,22 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
 				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
+				...(isWithHint && {
+					hint: {
+						name: inputHintEN || inputHintAR || '',
+						translations: {
+							AR: {
+								name: inputHintAR || '',
+							},
+							EN: {
+								name: inputHintEN || '',
+							},
+						},
+					},
+				}),
+				...(isNotNullable(formValues.is_disabled_from_integration) && {
+					is_disabled_from_integration: formValues.is_disabled_from_integration,
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -125,7 +143,9 @@ export class InputBuilderService {
 				is_joining_date_time: !!formValues.is_joining_date_time,
 			}),
 			...((formValues.is_joining_date || formValues.is_joining_date_time) && {
-				allowed_joining_days: formValues?.allowed_joining_days || [],
+				allowed_joining_days: selectedJoiningDate?.length
+					? this.getSelectedDaysFromDates({ selectedDates: selectedJoiningDate })
+					: formValues?.allowed_joining_days || [],
 				selected_joining_dates: selectedJoiningDate,
 			}),
 			add_signature: !!formValues.add_signature,
@@ -133,6 +153,10 @@ export class InputBuilderService {
 			maximum_number_of_references: formValues.maximum_number_of_references,
 			minimum_number_of_references: formValues.minimum_number_of_references,
 		};
+	}
+
+	getSelectedDaysFromDates({ selectedDates }: { selectedDates: SelectedDate[] | undefined }): number[] {
+		return [...new Set(selectedDates?.map(({ day }) => day))];
 	}
 
 	checkIfAllDependenciesAreValid(dependencies: Dependency[]): boolean {

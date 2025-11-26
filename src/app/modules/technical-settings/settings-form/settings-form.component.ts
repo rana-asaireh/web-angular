@@ -243,6 +243,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	advancedAiMatchingEnabled: DynamicInput = {
+		key: 'enable_advanced_ai_matching',
+		label: 'technical_settings.enable_advanced_ai_matching',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	enableToggleUser: DynamicInput = {
 		key: 'jobseeker_view_enabled',
 		label: 'technical_settings.enable_toggle_user',
@@ -514,6 +524,17 @@ export class SettingsFormComponent implements OnInit {
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	hideSalaryExpectationsInSharedApplicants: DynamicInput = {
+		key: 'hide_salary_expectations_in_shared_applicants',
+		label: 'technical_settings.hide_salary_expectations_in_shared_applicants',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
 			hideTopLabel: true,
 			isSwitch: true,
 		},
@@ -974,6 +995,19 @@ export class SettingsFormComponent implements OnInit {
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	reShareRejectedOfferCheckbox: DynamicInput = {
+		key: 'rejected_offers_reshare_enabled',
+		label: 'technical_settings.rejected_offers_reshare_enabled',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
 			hideTopLabel: true,
 			isSwitch: true,
 		},
@@ -1729,6 +1763,18 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	enableMultiLevelApprovals: DynamicInput = {
+		key: 'enable_multi_level_approvals',
+		label: 'technical_settings.enable_multi_level_approvals',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			mainHint: 'technical_settings.enable_multi_level_approvals_hint',
+		},
+	};
 	preventAddingJobWithoutRecruiter: DynamicInput = {
 		key: 'prevent_adding_job_without_recruiter',
 		label: 'technical_settings.prevent_adding_job_without_recruiter',
@@ -1787,6 +1833,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	shareRejectionReasonEnabled: DynamicInput = {
+		key: 'share_rejection_reason_enabled',
+		label: 'technical_settings.share_rejection_reason_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1800,6 +1855,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
 				enable_salary_scale_on_shortlist_candidate,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -1835,6 +1891,7 @@ export class SettingsFormComponent implements OnInit {
 				show_nominee_section,
 				show_full_job_details,
 				hide_salary_scale,
+				hide_salary_expectations_in_shared_applicants,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
 				limited_sessions,
@@ -1869,6 +1926,7 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_score,
 				translations,
 				enable_salary_range,
+				rejected_offers_reshare_enabled,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				allow_skip_evaluation_question,
@@ -1938,6 +1996,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
+				share_rejection_reason_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2038,6 +2098,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_routing_docs = show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage = job_seeker_can_see_current_process_stage;
 			formValue.enable_salary_scale_on_shortlist_candidate = enable_salary_scale_on_shortlist_candidate;
+			formValue.enable_advanced_ai_matching = enable_advanced_ai_matching;
 			formValue.job_seeker_can_reschedule_interview = job_seeker_can_reschedule_interview;
 			formValue.jobseeker_view_enabled = jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = enable_jobseeker_view_as_internal;
@@ -2065,6 +2126,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
 			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
 			formValue.linkedin_job_posting_company_id = linkedin_job_posting_settings?.required_fields?.company_id;
+			formValue.linkedin_job_posting_url = linkedin_job_posting_settings?.required_fields?.url;
 			formValue.google_meet_enabled = !!google_meet_settings?.enabled;
 			formValue.google_meet_client_id = google_meet_settings?.required_fields?.client_id;
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
@@ -2094,6 +2156,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_nominee_section = show_nominee_section;
 			formValue.show_full_job_details = show_full_job_details;
 			formValue.hide_salary_scale = hide_salary_scale;
+			formValue.hide_salary_expectations_in_shared_applicants = !!hide_salary_expectations_in_shared_applicants;
 			formValue.multi_factor_authentication = multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
@@ -2139,6 +2202,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_name_ar = translations[LANGUAGE.AR.toUpperCase()].company_name;
 			formValue.company_website = company_website;
 			formValue.enable_salary_range = enable_salary_range;
+			formValue.rejected_offers_reshare_enabled = rejected_offers_reshare_enabled;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
@@ -2221,6 +2285,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
+			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
+			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -2430,6 +2496,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages,
 				job_seeker_can_see_current_process_stage,
 				enable_salary_scale_on_shortlist_candidate,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview,
 				jobseeker_view_enabled,
 				enable_jobseeker_view_as_internal,
@@ -2498,7 +2565,9 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_from_candidate_side,
 				company_website,
 				enable_salary_range,
+				rejected_offers_reshare_enabled,
 				hide_salary_scale,
+				hide_salary_expectations_in_shared_applicants,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -2579,6 +2648,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
+				share_rejection_reason_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2596,6 +2667,7 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time_excluded_users,
 				multi_factor_authentication_excluded_users,
 				linkedin_job_posting_company_id,
+				linkedin_job_posting_url,
 				google_meet_client_id,
 				google_meet_client_secret,
 			} = this.formGroup.getRawValue();
@@ -2650,6 +2722,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages: job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage: job_seeker_can_see_current_process_stage || false,
 				enable_salary_scale_on_shortlist_candidate: enable_salary_scale_on_shortlist_candidate || false,
+				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:
@@ -2756,7 +2829,9 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_from_candidate_side: !!hide_jobs_from_candidate_side,
 				company_website,
 				enable_salary_range,
+				rejected_offers_reshare_enabled,
 				hide_salary_scale,
+				hide_salary_expectations_in_shared_applicants,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -2846,6 +2921,9 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
+				enable_multi_level_approvals,
+				linkedin_job_posting_url,
+				share_rejection_reason_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

@@ -11,7 +11,8 @@ import { JobPostListService } from '../../job-post-list.service';
 export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() hideTopLabel = false;
-	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
+	@Input() alignment: 'justify-content-start' | 'justify-content-end' | 'justify-content-xl-end' =
+		'justify-content-end';
 	@Input() showStepper = true;
 	@Input() showRequisitionStatusTitle = false;
 	approvers: JobPostStatusApprover[] = [];

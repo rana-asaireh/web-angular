@@ -203,4 +203,8 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.sharedApplication?.shared_status?.reason;
 	}
+
+	get isOnHoldApplication(): boolean {
+		return this.talentAcquisitionService.isOnHoldApplication({ application: this.sharedApplication });
+	}
 }

@@ -6,6 +6,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-org-struct-approvers',
@@ -13,6 +14,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./org-struct-approvers.component.scss'],
 })
 export class OrgUnitExtraApproversComponent {
+	formGroup: FormGroup = new FormGroup({});
 	currentFinalApprovers: FinalApprovers[] = [];
 	orgStructureId: string | '';
 	modal: NgbActiveModal;
@@ -43,6 +45,12 @@ export class OrgUnitExtraApproversComponent {
 	}
 
 	submitExtraApprovers(): void {
+		if (!this.formGroup.valid) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.fill_required_fields'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		this.orgStructureService
 			.patch({ final_approvers: this.currentFinalApprovers }, this.orgStructureId)
 			.subscribe((orgStruct: OrgStructure) => {

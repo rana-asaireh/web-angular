@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -12,6 +12,8 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class CloseJobPostModalComponent {
 	@Input() hiringManagers!: string[];
+	@Input() confirmationMessage?: string;
+	@Input() isMoveCandidateAction = false;
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
@@ -21,11 +23,12 @@ export class CloseJobPostModalComponent {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
+			removeControllerOnDestroy: true,
 		},
 	};
-	preventMoveToUnsuccessfulStageCheckbox: DynamicInput = {
-		key: 'move_to_unsuccessful_stage',
-		label: 'man_power_plan.move_to_unsuccessful_stage',
+	sendToUnsuccessfulToggle: DynamicInput = {
+		key: 'send_to_unsuccessful',
+		label: 'man_power_plan.send_to_unsuccessful',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -43,28 +46,61 @@ export class CloseJobPostModalComponent {
 			isSwitch: true,
 		},
 	};
+	sendRejectionReasonInput: DynamicInput = {
+		key: 'share_rejection_reason',
+		label: 'talent_acquisition.share_rejection_reason',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			removeControllerOnDestroy: true,
+		},
+	};
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.close_job_post_confirmation',
-		submitLabel: 'others.ok',
+		submitLabel: 'man_power_plan.yes',
+		closeLabel: 'man_power_plan.no',
 		scrollable: false,
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
 	};
 
 	constructor(public modal: NgbActiveModal) {}
 
-	closeJobPost(): void {
-		const { send_email, move_to_unsuccessful_stage, notify_hiring_managers } = this.formGroup.value;
+	closeJobPost({ closeJob }: { closeJob: boolean }): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
+		if (!closeJob) {
+			this.modal.close({ closeJob });
+			return;
+		}
+		const {
+			send_email,
+			send_to_unsuccessful,
+			notify_hiring_managers,
+			rejection_reason,
+			caused_by,
+			reason,
+			share_rejection_reason,
+		} = this.formGroup.value;
 		this.modal.close({
+			closeJob,
 			send_email: !!send_email,
-			move_to_unsuccessful_stage: !move_to_unsuccessful_stage,
+			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
+			share_rejection_reason: !!share_rejection_reason,
+			...(send_to_unsuccessful && {
+				rejection_reason,
+				caused_by,
+				reason,
+			}),
 		});
 	}
 
-	updateCheckboxValue(event: { event: { control: FormControl }; input: DynamicInput }): void {
-		if (event?.event?.control?.value) {
-			this.formGroup.controls?.[
-				event.input.key === this.sendEmail.key ? 'move_to_unsuccessful_stage' : 'send_email'
-			].patchValue(false);
-		}
+	closeModal() {
+		this.modal.dismiss();
 	}
 }

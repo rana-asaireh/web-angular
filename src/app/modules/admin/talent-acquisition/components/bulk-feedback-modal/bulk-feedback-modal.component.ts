@@ -12,16 +12,25 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage } from '@shared/models/stages.model';
+import {
+	ActionCategory,
+	BulkFeedbackFileUploadCandidatesEmailListCheck,
+	Stage,
+	StageAction,
+} from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
+import {
+	BULK_FEEDBACK_FILTER_BY,
+	BULK_FEEDBACK_SELECTION_CRITERIA,
+	BULK_FEEDBACK_UPLOAD_SHEET_NAME,
+} from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { CC_STAKEHOLDERS_KEY, BCC_STAKEHOLDERS_KEY, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -36,13 +45,16 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ChecklistItemService } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
 	styleUrls: ['./bulk-feedback-modal.component.scss'],
 })
-export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChanges {
+export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
 		_id: '',
@@ -60,6 +72,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		count: 0,
 	};
 	@Input() jobPostId = '';
+	@Input() jobDetails?: JobPost | JobPostGETModel;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
@@ -75,6 +88,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
+	notifyCandidateOnceMoved = false;
+	shareRejectionReasonEnabled = false;
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
 		label: 'talent_acquisition.move_to',
@@ -146,18 +161,28 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			},
 		],
 	};
+	limitedAlignmentCheckbox: DynamicInput = {
+		key: 'limited_alignment',
+		label: 'talent_acquisition.limited_alignment',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true, removeControllerOnDestroy: true },
+	};
 
 	notifyCandidate: DynamicInput | undefined;
+	ccStakeholders: DynamicInput | undefined;
 	language = '';
 	BULK_FEEDBACK_SELECTION_CRITERIA = BULK_FEEDBACK_SELECTION_CRITERIA;
+	BULK_FEEDBACK_FILTER_BY = BULK_FEEDBACK_FILTER_BY;
 	bulkFileUpload!: FileUpload;
 	isLoading = false;
 	progress = 0;
 	uploadedCandidatesEmailsList: string[] = [];
 	isFileUploadedSuccessfully = false;
 	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
+	canShowNotifyCcStakeHolder: undefined | boolean = false;
 	bccStakeholders: DynamicInput | undefined;
 	canShowNotifyBccStakeholders = false;
+	canShowNotAllignedCheckbox = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -169,6 +194,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private stageBuilderService: StagesBuilderService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -177,12 +203,13 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		this.loadWebsiteSettings();
 		this.setBulkJobPostsInput();
 		this.canShowBccStakeholders();
+		this.canShowNotifyCcStakeHolder = !!this.nextStage?.cc_stakeholders;
 	}
 
 	ngOnChanges(): void {
+		this.canShowNotifyCcStakeHolder = !!this.nextStage?.cc_stakeholders;
 		this.canShowBccStakeholders();
 	}
-
 	ngAfterViewInit(): void {
 		this.selectionCriteriaChanged();
 	}
@@ -190,6 +217,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	loadWebsiteSettings(): void {
 		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
+		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
+		this.canShowNotAllignedCheckbox = websiteSettings?.enable_advanced_ai_matching;
+		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
 		if (websiteSettings.matching_score_enabled) {
 			this.filter = {
@@ -244,30 +274,55 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 		};
 	}
 
+	initCcStakeholdersInput({ ccStakeholderValue }: { ccStakeholderValue: boolean }): void {
+		this.ccStakeholders = {
+			key: CC_STAKEHOLDERS_KEY,
+			value: ccStakeholderValue,
+			label: 'settings.stages_builder.cc_stakeholders',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
+
 	hideNotifyCandidate(): boolean {
-		return !!(
-			!!this.nextStage?.actions?.length &&
-			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
-				this.nextStage?.name === STAGE_ACTIONS.JUNK)
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		const unAllowedActionNames = [STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE];
+		return (
+			(!this.notifyCandidateOnceMoved && unAllowedActionNames?.some(action => action === actionName)) ||
+			this.nextStage?.name === STAGE_ACTIONS.JUNK
 		);
 	}
 
 	stageChanged(event: { id: string; input: InputBase<string> }): void {
 		//hide or show Notify Candidate checkbox depending of the chosen stage
+		this.initCcStakeholdersForOfferStage({ id: event.id });
 		this.showNotifyCandidateInput = !!(
 			(this.nextStage && event.id === this.nextStage?._id && !this.hideNotifyCandidate()) ||
 			(event.id !== this.nextStage?._id && event.id !== this.previousStage._id)
 		);
 	}
 
+	initCcStakeholdersForOfferStage(event: { id: string }): void {
+		const selectedStage = this.stagesList.find(stage => stage._id === event.id);
+		const isOfferStage = selectedStage?.actions?.some(
+			(action: StageAction) => action.name === STAGE_ACTIONS.OFFER_CYCLE,
+		);
+		this.canShowNotifyCcStakeHolder = isOfferStage && !!selectedStage?.cc_stakeholders;
+		if (this.canShowNotifyCcStakeHolder) {
+			this.initCcStakeholdersInput({ ccStakeholderValue: false });
+		}
+	}
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];
 		const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 		if (
-			!this.isSharedStage() &&
-			(!this.activeStage.actions?.length ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))
+			!this.activeStage.actions?.length ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.stagesList[currentStageIndex]?.skippable
 		) {
 			// add next stage as an option
 			this.nextStage = this.stagesList[currentStageIndex + 1];
@@ -330,13 +385,26 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			const selectedStage = this.formGroup.value.stage;
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 			const checklistWithUploadStage = this.getChecklistWithUploadStage({ selectedStage });
+			let categoriesWithChecklist: ActionCategory[] = [];
+			if (checklistWithUploadStage) {
+				categoriesWithChecklist = this.checklistItemService.filterStageCategories({
+					stage: checklistWithUploadStage,
+					jobPost: this.jobDetails as JobPostGETModel,
+				});
+			}
 
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === selectedStage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 				modalReference.componentInstance.stage = unsuccessfulStage;
+				modalReference.componentInstance.shareRejectionReasonEnabled = this.shareRejectionReasonEnabled;
 				modalReference.result.then(
-					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
+					(rejectionReason: {
+						reason?: string;
+						caused_by: string;
+						rejection_reason: string;
+						share_rejection_reason?: boolean;
+					}) => {
 						this.submitForm({ rejectionReason });
 					},
 					() => {},
@@ -356,9 +424,15 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 				});
 			} else if (
 				checklistWithUploadStage &&
+				categoriesWithChecklist?.length &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
 			) {
-				this.openEditApprovalModal({ stage: checklistWithUploadStage });
+				this.openEditApprovalModal({
+					stage: {
+						...checklistWithUploadStage,
+						categories: categoriesWithChecklist,
+					},
+				});
 			} else {
 				this.submitForm();
 			}
@@ -386,30 +460,48 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			caused_by?: string;
 			rejection_reason?: string;
 			notify_candidate?: boolean;
+			share_rejection_reason?: boolean;
 		};
 		checkListItemsApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		const bccStakeholdersEnabled = !!this.formGroup.value?.[BCC_STAKEHOLDERS_KEY];
-		const bccStakeholdersData =
-			bccStakeholdersEnabled && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value);
+		const formValue = this.formGroup.value;
+		const {
+			notify_candidate,
+			bcc_stakeholders,
+			cc_stakeholders,
+			stage,
+			filter,
+			selectionCriteria,
+			limited_alignment,
+		} = formValue;
+		const stakeholderData = notify_candidate
+			? this.stageBuilderService.splitStakeholdersEmailsAndRoles(formValue)
+			: null;
+
 		this.formSubmitted.emit({
-			selectedStage: this.formGroup.value.stage,
-			filter: this.formGroup.value.filter,
+			selected_stage: stage,
+			filter,
 			range: this.sliderRange,
-			selectionCriteria: this.formGroup.value.selectionCriteria,
+			limited_alignment,
+			selection_criteria: selectionCriteria,
 			...(checkListItemsApprovers && { check_list_items_approvers: checkListItemsApprovers }),
-			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
-			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
-			bcc_stakeholders: bccStakeholdersEnabled,
-			...(bccStakeholdersEnabled && {
-				bcc_stakeholders_emails: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_emails : [],
-				bcc_stakeholders_roles: bccStakeholdersData ? bccStakeholdersData?.bcc_stakeholders_roles : [],
+			notify_candidate: this.showNotifyCandidateInput ? notify_candidate : false,
+			bulk_back_to_stage: stage === this.previousStage?._id,
+			cc_stakeholders: cc_stakeholders ?? false,
+			...(cc_stakeholders && {
+				cc_stakeholders_emails: stakeholderData ? stakeholderData?.cc_stakeholders_emails : [],
+				cc_stakeholders_roles: stakeholderData ? stakeholderData?.cc_stakeholders_roles : [],
 			}),
-			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
+			bcc_stakeholders: bcc_stakeholders ?? false,
+			...(bcc_stakeholders && {
+				bcc_stakeholders_emails: stakeholderData ? stakeholderData?.bcc_stakeholders_emails : [],
+				bcc_stakeholders_roles: stakeholderData ? stakeholderData?.bcc_stakeholders_roles : [],
+			}),
+			file_upload_selected_applicants_ids: this.fileUploadCandidatesEmailListCheck?.success.map(
 				item => item.job_application,
 			),
-			modalRef,
+			modal_ref: modalRef,
 			...rejectionReason,
 		});
 	}
@@ -423,10 +515,17 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 	}
 
 	filterChanged(): void {
+		const filterValue = this.formGroup.value.filter;
 		if (this.formGroup.value.filter === 'expected_salary') {
 			this.sliderRangeMax = 50000;
+			this.sliderRange.to = 50000;
 		} else {
 			this.sliderRangeMax = 100;
+			this.sliderRange.to = 100;
+		}
+
+		if (filterValue !== BULK_FEEDBACK_FILTER_BY.MATCHING_SCORE) {
+			this.formGroup.get('limited_alignment')?.setValue(false);
 		}
 	}
 
@@ -537,6 +636,12 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit, OnChan
 			},
 		};
 	}
+
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
+	}
+
 	canShowBccStakeholders(): void {
 		this.canShowNotifyBccStakeholders = !!this.nextStage?.bcc_stakeholders;
 	}

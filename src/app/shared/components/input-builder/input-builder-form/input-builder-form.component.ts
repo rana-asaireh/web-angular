@@ -26,6 +26,7 @@ import {
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
 	EXTENDED_INPUT_BUILDER_TYPES,
+	FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	MAX_FLOAT_LENGTH,
 	REFERENCE_CHECK,
@@ -50,7 +51,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	@Input() showValidations = false;
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
+	@Input() showDisabledFromIntegration = false;
 	@Input() showWithComment = true;
+	@Input() showHint = false;
 	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
@@ -144,16 +147,17 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
 		value: '',
-		options: [
-			{ id: 1, key: 'image/*', value: 'Image' },
-			{ id: 2, key: 'video/*', value: 'Video' },
-			{ id: 3, key: 'application/pdf', value: 'PDF' },
-			{ id: 4, key: 'application/msword', value: 'Doc' },
-			{ id: 5, key: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', value: 'Docx' },
-		],
+		options: Object.keys(FILE_TYPES).map((label: string, index) => {
+			return {
+				id: index,
+				key: FILE_TYPES[label],
+				value: this.translateService.instant(`fields_list.${label}`),
+			};
+		}),
 		config: {
 			multiple: true,
 			isSearchable: true,
+			appendToRelativeWrapper: true,
 		},
 	});
 	inputLabel: InputBase<string> = new TextArea({
@@ -169,6 +173,8 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	});
 	inputLabelAr: DynamicInput | undefined;
 	inputLabelEn: DynamicInput | undefined;
+	inputHintEn?: DynamicInput;
+	inputHintAr?: DynamicInput;
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -228,6 +234,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			switchSize: 'sm',
 		},
 	};
+	isDisabledFromIntegration?: DynamicInput;
 	showFilterAs: undefined | DynamicInput;
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
@@ -396,6 +403,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			required: true,
 		},
 		config: {
+			isDisabled: true,
 			min: 1,
 		},
 		value: 1,
@@ -408,6 +416,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			required: true,
 		},
 		config: {
+			isDisabled: true,
 			min: 1,
 		},
 		value: 1,
@@ -509,6 +518,37 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
+	private createHintInput({ answer = '', key, label }: { key: string; label: string; answer: string }): DynamicInput {
+		return {
+			key,
+			label,
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
+			placeholder: 'others.enter_v2',
+			...(answer && {
+				answer: [answer],
+			}),
+			config: {
+				rows: 4,
+				autoResize: true,
+				maxRows: 5,
+				removeControllerOnDestroy: true,
+			},
+		};
+	}
+
+	generateHintInputs(): void {
+		const { EN = {}, AR = {} } = this.inputData?.config?.hint?.translations ?? {};
+		this.inputHintEn = this.createHintInput({
+			key: 'inputHintEN',
+			label: 'settings.form_builder.hint_en',
+			answer: EN.name || '',
+		});
+		this.inputHintAr = this.createHintInput({
+			key: 'inputHintAR',
+			label: 'settings.form_builder.hint_ar',
+			answer: AR.name || '',
+		});
+	}
 
 	get isJoiningDate(): boolean {
 		return this.formGroup?.value?.is_joining_date;
@@ -550,6 +590,20 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 		});
 	}
 
+	initDisabledFromIntegrationField(): void {
+		this.isDisabledFromIntegration = {
+			key: 'is_disabled_from_integration',
+			label: 'settings.form_builder.is_disabled_from_integration',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: this.inputData?.config?.is_disabled_from_integration,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		};
+	}
 	getAvailableInputTypesAsOptions(): Option[] {
 		return this.availableInputTypes.map((inputType: string, index: number) => {
 			return {
@@ -624,7 +678,6 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			},
 		};
 	}
-
 	initializeForm(): void {
 		this.choice = new TextArea({
 			key: 'choice',
@@ -639,6 +692,13 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
+		if (this.showDisabledFromIntegration) {
+			this.initDisabledFromIntegrationField();
+		}
+
+		if (this.showHint) {
+			this.generateHintInputs();
+		}
 
 		this.initializeJoiningDateCheckBox({
 			value: !!this.inputData?.is_joining_date,
@@ -672,6 +732,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			if (!this.showTranslatedLabels) {
 				this.inputLabel.value = this.inputData.label;
 			}
+
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
 			this.isSearchable.value = this.inputData?.searchable;

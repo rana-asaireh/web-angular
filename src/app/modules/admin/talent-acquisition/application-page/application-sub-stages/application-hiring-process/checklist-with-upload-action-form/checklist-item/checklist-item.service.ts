@@ -1,5 +1,5 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { ActionCategory, Approver, CheckListItem, InchargeLevels } from '@shared/models/stages.model';
+import { ActionCategory, Approver, CheckListItem, InchargeLevels, Stage } from '@shared/models/stages.model';
 import { Injectable } from '@angular/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -19,21 +19,32 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditInchargeModalComponent } from './edit-incharge-modal/edit-incharge-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ChecklistItemService {
 	userId = '';
+	isFilterByOrganizationStructureEnabled = false;
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private usersService: UsersService,
 		private translateService: TranslateService,
 		private http: HttpClient,
 		private modalService: NgbModal,
+		private jobPostListService: JobPostListService,
+		private inputsGeneratorService: InputsGeneratorService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.userId = this.currentUserService.getUserData().user._id;
+		this.isFilterByOrganizationStructureEnabled = this.websiteSettingsService?.getWebsiteSettings()?.filter_by_org;
 	}
 
 	getItemInput(item: CheckListItem): InputBase {
@@ -43,7 +54,10 @@ export class ChecklistItemService {
 				label: 'upload',
 				validation: { required: false },
 				config: {
-					accept: '*',
+					accept: item.accepted_upload_types?.join(',') || '*',
+					extensions: this.inputsGeneratorService.generateFileExtensions({
+						acceptTypes: item.accepted_upload_types,
+					}),
 					hideTopLabel: true,
 					fileUploadType: 'as-button',
 					showPreviewContainer: false,
@@ -63,6 +77,139 @@ export class ChecklistItemService {
 		});
 	}
 
+	checkIfUserInOrganizationStructureAssignedToJobPost({
+		jobPost,
+	}: { jobPost?: JobPostGETModel | null } = {}): boolean {
+		if (!this.isFilterByOrganizationStructureEnabled) {
+			return true;
+		}
+		const userOrgStructures = this.currentUserService?.getUserData()?.user?.admin_org_structures as any;
+		const jobOrgstructure = jobPost?.basic_details?.org_structure?._id || '';
+		const isUserInOrganizationStructureAssignedToJobPost = userOrgStructures?.includes(jobOrgstructure);
+		return isUserInOrganizationStructureAssignedToJobPost;
+	}
+
+	canRecruiterViewChecklistItem({ jobPost }: { jobPost?: JobPostGETModel | null } = {}): boolean {
+		const isRecruiter = this.currentUserService?.hasFixedRole(FIXED_ROLES.recruiter.key);
+		if (!jobPost) {
+			return isRecruiter;
+		}
+		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		const hasJobPostRecruiters = !!jobPost?.basic_details?.recruiters?.length;
+		const isCurrentUserRecruiterInJobPost = jobPost?.basic_details?.recruiters?.some(
+			({ _id }) => _id === currentUserId,
+		);
+		const isRecruiterInOrgStructureAssignedToJobPost =
+			!hasJobPostRecruiters &&
+			this.checkIfUserInOrganizationStructureAssignedToJobPost({
+				jobPost,
+			});
+		return !!(isRecruiter && (isCurrentUserRecruiterInJobPost || isRecruiterInOrgStructureAssignedToJobPost));
+	}
+
+	canHiringManagerViewChecklistItem({ jobPost }: { jobPost?: JobPostGETModel | null } = {}): boolean {
+		const isHiringManager = this.currentUserService?.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+		if (!jobPost) {
+			return isHiringManager;
+		}
+		const currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		const hasJobPostHiringManagers = !!jobPost?.basic_details?.hiring_managers?.length;
+		const isHiringManagerInJobPost = jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
+			admins?.some(admin => admin?._id === currentUserId),
+		);
+		const isHiringManagerInOrgStructureAssignedToJobPost =
+			!hasJobPostHiringManagers &&
+			this.checkIfUserInOrganizationStructureAssignedToJobPost({
+				jobPost,
+			});
+		return !!(isHiringManager && (isHiringManagerInJobPost || isHiringManagerInOrgStructureAssignedToJobPost));
+	}
+
+	filterStageCategories({
+		stage,
+		jobPost,
+		application,
+	}: {
+		stage: Stage;
+		jobPost?: JobPostGETModel;
+		application?: Applicant;
+	}): ActionCategory[] {
+		return (
+			stage?.categories
+				?.map(category => {
+					return {
+						...category,
+						check_list: category?.check_list?.filter(checklistItem =>
+							this.isChecklistItemMatchedWithCandidateAndJobPost({
+								checklistItem,
+								jobPost,
+								application,
+							}),
+						),
+					};
+				})
+				?.filter(category => category.check_list && category.check_list.length > 0) || []
+		);
+	}
+
+	isChecklistItemMatchedWithCandidateAndJobPost({
+		checklistItem,
+		jobPost,
+		application,
+	}: {
+		checklistItem: CheckListItem;
+		jobPost?: JobPostGETModel | null;
+		application?: Applicant;
+	}): boolean {
+		const matchedProjectLocation = checklistItem?.project_locations?.some(
+			(location: any) => location?._id === jobPost?.extra_details?.job_country?._id,
+		);
+		// in case if it was bulk feedback , so we have alot of applications , we consider it as matched
+		const isApplicationMissing = !application;
+
+		// check if candidate nationality matches
+		const candidateNationalityMatched =
+			isApplicationMissing ||
+			checklistItem?.candidate_nationalities?.some(
+				(nationality: any) =>
+					nationality._id ===
+					(application?.jobseeker?.nationality?._id || application?.jobseeker?.nationality),
+			);
+		// check if candidate country of residence matches
+		const candidateCountryOfResidenceMatched =
+			isApplicationMissing ||
+			checklistItem?.countries_of_residence?.some(
+				(country: any) =>
+					country._id ===
+					(application?.jobseeker?.current_country_of_residence?._id ||
+						application?.jobseeker?.current_country_of_residence),
+			);
+
+		return (
+			// if exclude and not match or not exclude and match or no locations selected at all
+			((checklistItem?.exclude_project_locations && !matchedProjectLocation) ||
+				(!checklistItem?.exclude_project_locations && matchedProjectLocation) ||
+				!checklistItem?.project_locations?.length) &&
+			// if exclude and not match or not exclude and match or no nationalities selected at all
+			((checklistItem?.exclude_candidate_nationalities && !candidateNationalityMatched) ||
+				(!checklistItem?.exclude_candidate_nationalities && candidateNationalityMatched) ||
+				!checklistItem?.candidate_nationalities?.length) &&
+			// if exclude and not match or not exclude and match or no countries selected at all
+			((checklistItem?.exclude_countries_of_residence && !candidateCountryOfResidenceMatched) ||
+				(!checklistItem?.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
+				!checklistItem?.countries_of_residence?.length) &&
+			// check if salary scale units in checklist item exact matches salary scale units in jobPost
+			(!checklistItem?.salary_scale_units?.length ||
+				checklistItem?.salary_scale_units?.length ===
+					jobPost?.extra_details.salary_scale_units?.filter(unit =>
+						checklistItem?.salary_scale_units?.some(
+							unitItem =>
+								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
+						),
+					)?.length)
+		);
+	}
+
 	showChecklistItem({
 		item,
 		jobPost,
@@ -77,9 +224,9 @@ export class ChecklistItemService {
 		const hasHiringProcessPermission = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
-		const isRecruiter = this.currentUserService.isRecruiter();
+		const isRecruiter = this.canRecruiterViewChecklistItem({ jobPost });
 		const isOfficer = this.currentUserService.isOnBoarding();
-		const isHiringManager = this.currentUserService.isHiringManager();
+		const isHiringManager = this.canHiringManagerViewChecklistItem({ jobPost });
 		const isAgency = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
 		const isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		const isSuperAdmin = this.currentUserService.isSuperAdmin();
@@ -92,52 +239,19 @@ export class ChecklistItemService {
 		) {
 			return hasHiringProcessPermission || isRecruiter;
 		}
-
-		// check if job post location match
-		const matchedProjectLocation = item?.project_locations?.some(
-			(location: any) => location._id === jobPost?.extra_details?.job_country?._id,
-		);
-		// check if candidate nationality matches
-		const candidateNationalityMatched = item?.candidate_nationalities?.some(
-			(nationality: any) =>
-				nationality._id === (application.jobseeker.nationality?._id || application.jobseeker.nationality),
-		);
-		// check if candidate country of residence matches
-		const candidateCountryOfResidenceMatched = item?.countries_of_residence?.some(
-			(country: any) =>
-				country._id ===
-				(application.jobseeker.current_country_of_residence?._id ||
-					application.jobseeker.current_country_of_residence),
-		);
 		if (item.actions?.[0]?.created_by?._id?._id === this.userId) {
 			return true;
 		}
 
-		if (
-			// if exclude and not match or not exclude and match or no locations selected at all
-			((item.exclude_project_locations && !matchedProjectLocation) ||
-				(!item.exclude_project_locations && matchedProjectLocation) ||
-				!item?.project_locations?.length) &&
-			// if exclude and not match or not exclude and match or no nationalities selected at all
-			((item.exclude_candidate_nationalities && !candidateNationalityMatched) ||
-				(!item.exclude_candidate_nationalities && candidateNationalityMatched) ||
-				!item?.candidate_nationalities?.length) &&
-			// if exclude and not match or not exclude and match or no countries selected at all
-			((item.exclude_countries_of_residence && !candidateCountryOfResidenceMatched) ||
-				(!item.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
-				!item?.countries_of_residence?.length) &&
-			// check if salary scale units in checklist item exact matches salary scale units in jobPost
-			(!item.salary_scale_units?.length ||
-				item.salary_scale_units?.length ===
-					jobPost?.extra_details.salary_scale_units?.filter(unit =>
-						item.salary_scale_units?.some(
-							unitItem =>
-								unitItem?.level === (unit?.level?._id || unit.level) && unitItem._id === unit._id,
-						),
-					)?.length)
-		) {
+		const isChecklistItemMatchedWithCandidateAndJobPost = this.isChecklistItemMatchedWithCandidateAndJobPost({
+			checklistItem: item,
+			jobPost,
+			application,
+		});
+
+		if (isChecklistItemMatchedWithCandidateAndJobPost) {
 			//check if the current incharge user did the action before
-			if (this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true })) {
+			if (this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })) {
 				return true;
 			}
 			// return true if the current user role is listed in the "incharge" roles
@@ -177,13 +291,12 @@ export class ChecklistItemService {
 			if (isOfficer) {
 				isCurrentUserInchargeOrApprover ||=
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.incharge_officers?.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						)) ||
+						!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
 					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.current_approver?.officer_approvers?.some(({ _id }) =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-						));
+						this.jobPostListService.isUserCurrentApprover({
+							approvers: item?.current_approver?.officer_approvers,
+							currentUserId: this.userId,
+						}));
 			}
 			// check for hiring manager
 			if (isHiringManager) {
@@ -257,10 +370,15 @@ export class ChecklistItemService {
 	}
 
 	// return true if the current user role is listed in the "incharge" roles
-	isCurrentUserIncharge(data: { checklistItem: CheckListItem; isCompletedHisAction?: boolean }): boolean {
+	isCurrentUserIncharge(data: {
+		checklistItem: CheckListItem;
+		isCompletedHisAction?: boolean;
+		jobPost?: JobPostGETModel | null;
+	}): boolean {
 		const allowedUsers: string[] = [];
 		// check if recruiter
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
+
+		if (this.canRecruiterViewChecklistItem({ jobPost: data.jobPost })) {
 			allowedUsers.push(IN_CHARGE.RECRUITER);
 		}
 		// check if candidate
@@ -272,7 +390,7 @@ export class ChecklistItemService {
 			allowedUsers.push(IN_CHARGE.AGENCY);
 		}
 		// check if hiring manager
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+		if (this.canHiringManagerViewChecklistItem({ jobPost: data.jobPost })) {
 			allowedUsers.push(IN_CHARGE.HIRING_MANAGER);
 		}
 		if (data?.isCompletedHisAction) {
@@ -285,9 +403,7 @@ export class ChecklistItemService {
 	}
 
 	isCurrentUserInchargeOfficer({ checklistItem }: { checklistItem: CheckListItem }): boolean {
-		return !!checklistItem?.incharge_officers?.some(officer =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officer?._id }),
-		);
+		return !!checklistItem?.incharge_officers?.some(({ _id }) => this.userId === _id);
 	}
 
 	isCurrentUserDidActionOrIncharge({
@@ -303,9 +419,7 @@ export class ChecklistItemService {
 				?.some(
 					level =>
 						level.incharge?.some(inchargeUser => allowedUsers.includes(inchargeUser)) ||
-						level.incharge_officers?.some(officerId =>
-							this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: officerId }),
-						),
+						level.incharge_officers?.some(officerId => this.userId === officerId),
 				) || !!checklistItem.incharge.some((incharge: string) => allowedUsers.includes(incharge))
 		);
 	}
@@ -604,12 +718,15 @@ export class ChecklistItemService {
 
 	getChecklistItemVariables({
 		jobApplicationId,
+		params,
 	}: {
 		jobApplicationId: string;
+		params?: Params;
 	}): Observable<{ name: string; value: string }[]> {
 		return this.http
 			.get<{ name: string; value: string }[]>(
 				apiPaths.admin.talentAcquisition.checklistVariables.replace('{application_id}', jobApplicationId),
+				{ params },
 			)
 			.pipe(
 				map(data => {
@@ -619,5 +736,15 @@ export class ChecklistItemService {
 					}));
 				}),
 			);
+	}
+
+	getReferenceCheckList({
+		jobApplicationId,
+	}: {
+		jobApplicationId: string;
+	}): Observable<ReferenceCheckEasyApprovalDetails[]> {
+		return this.http.get<ReferenceCheckEasyApprovalDetails[]>(
+			apiPaths.admin.talentAcquisition.referenceCheckList.replace('{application_id}', jobApplicationId),
+		);
 	}
 }

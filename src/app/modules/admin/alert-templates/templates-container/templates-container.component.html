@@ -108,7 +108,6 @@
 							<ng-template ngbNavContent>
 								<hyr-sms-template-editor-form
 									[(selectedLanguage)]="selectedLanguage"
-									[formGroup]="smsFormGroup"
 									[smsData]="selectedAlertTemplate"
 									[isLoading]="isLoading"
 									[formGroup]="formGroup"
@@ -142,14 +141,15 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 		<hyr-no-results-found
-			[noResultsFound]="
+			*ngIf="
 				!!(
 					!isLoading &&
+					!selectedAlertTemplate &&
 					isCustomTemplates &&
-					selectedAlertTemplate &&
 					!this.alertTemplatesList?.custom_email?.length
 				)
 			"
+			[noResultsFound]="true"
 			label="settings.email_templates.no_templates_found"
 			class="flex-grow-1"
 		></hyr-no-results-found>
@@ -160,7 +160,9 @@
 			*ngIf="selectedAlertTemplate"
 			[emailTemplateItemDetails]="selectedAlertTemplateForPreview"
 			[selectedLanguage]="selectedLanguage"
+			[layout]="layout"
 			[logo]="logo"
+			[company_name]="company_name"
 			(exitPreviewClicked)="exitPreview()"
 		>
 		</hyr-email-template-preview>

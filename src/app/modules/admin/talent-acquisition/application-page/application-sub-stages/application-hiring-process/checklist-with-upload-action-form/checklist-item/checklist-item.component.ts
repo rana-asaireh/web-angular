@@ -60,6 +60,8 @@ import { JoiningDateFieldService } from '@shared/services/joining-date-field.ser
 import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { SignatureData } from '@shared/models/dynamic-document.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { Admin } from '@shared/models/admin.model';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
 
@@ -137,6 +139,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
+	currentUserId = '';
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
 
@@ -155,10 +158,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private joiningDateInputService: JoiningDateFieldService,
 		private profileSchemaService: ProfileSchemaService,
+		private jobPostListService: JobPostListService,
 		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserId = this.currentUserService.getUserId();
 		setTimeout(() => {
 			this.initializeUserData();
 			this.processInputDefinition();
@@ -185,11 +190,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeUserData(): void {
 		const userService = this.currentUserService;
-		const { current_approver, incharge_officers } = this.item || {};
 		this.currentUserObject = userService.getUserData().user;
 		this.isSuperAdmin = userService.isSuperAdmin();
 		this.isSiteEmployer = userService.isSiteEmployer();
 		this.isCandidate = userService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.checkOfficersActions();
+	}
+
+	checkOfficersActions(): void {
+		const { current_approver, incharge_officers } = this.item || {};
 		this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(current_approver?.officer_approvers || []);
 		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(incharge_officers || []);
 	}
@@ -298,8 +307,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	initializeDateInput({ selectedDate }: { selectedDate?: Date } = {}): void {
 		const inputDefinition = this.item.input_definition;
-		const { allowed_joining_days = [], selected_joining_dates = [], answer } = inputDefinition || {};
-
+		const { answer = [] } = inputDefinition || {};
+		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
@@ -350,14 +359,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return message;
 	}
 
-	checkOfficersCanDoActions(officers: User[]): boolean {
-		return !!officers.some(({ _id }: User) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+	checkOfficersCanDoActions(officers: Admin[]): boolean {
+		return !!officers.some((officer: Admin) => (officer?._id || officer) === this.currentUserObject?._id);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.itemValue?.currentValue) {
+		if (!!changes.itemValue?.currentValue) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
 				// update item answer
@@ -380,10 +387,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.enableDisableUploadFormControl();
 			this.setRecTeamMessageVisibility();
 		}
-		if (changes.item.currentValue) {
+		if (!!changes.item?.currentValue) {
 			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
 				return !!approvers?.approvers?.length;
 			});
+			this.checkOfficersActions();
 		}
 		this.isLoading = false;
 	}
@@ -877,9 +885,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		return (
 			this.jobPost?.basic_details?.hiring_managers?.some(({ admins }) =>
-				admins.some(
-					({ _id }) => _id && this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-				),
+				admins.some(({ _id }) => _id && this.currentUserId === _id),
 			) || false
 		);
 	}
@@ -897,9 +903,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return false;
 		}
 
-		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+		const officerApproversTurn = this.jobPostListService.isUserCurrentApprover({
+			approvers: this.item?.current_approver?.officer_approvers || [],
+			currentUserId: this.currentUserId,
+		});
 
 		const hiringManagerTurns = this.isHiringManagerTurn();
 
@@ -1378,6 +1385,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	showApprovers() {
 		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
 		modal.componentInstance.approvers = this.item.can_confirm || [];
+		modal.componentInstance.recruiters = this.jobPost?.basic_details?.recruiters || [];
+		modal.componentInstance.hiringManagers = this.jobPost?.basic_details?.hiring_managers || [];
 	}
 
 	openReasonModal(): void {
@@ -1483,5 +1492,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			onSubmit: () => this.checklistItemUpdated.emit(),
 		};
 		this.checklistItemService.openEditInchargeModal(modalConfig);
+	}
+
+	referenceFormSaved(): void {
+		this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
+			classname: 'bg-success text-light',
+		});
+		this.checklistItemUpdated.emit();
 	}
 }

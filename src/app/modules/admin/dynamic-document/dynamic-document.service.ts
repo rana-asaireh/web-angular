@@ -125,7 +125,10 @@ export class DynamicDocumentService {
 			const dataLoader = [
 				this.getById(id),
 				this.themeService.themeObservable$,
-				this.checklistItemService.getChecklistItemVariables({ jobApplicationId: application._id }),
+				this.checklistItemService.getChecklistItemVariables({
+					jobApplicationId: application._id,
+					params: { include_joining_time: true },
+				}),
 			];
 			if (hospitalId) {
 				dataLoader.push(
@@ -355,6 +358,14 @@ export class DynamicDocumentService {
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
 							},
+							{
+								name: '${Short_Candidate_Joining_Time}',
+								value:
+									checklistVariables?.find(
+										(variable: { name: string; value: string }) =>
+											variable?.name === '${short_candidate_joining_time}',
+									)?.value || '',
+							},
 							...checklistVariables,
 						];
 						const orgStructureUnits = basic_details?.org_structure_units;
@@ -557,13 +568,13 @@ export class DynamicDocumentService {
 	}
 
 	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
-		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
+		const { facebook_url, twitter_url, linkedin_url, microsoft_teams_url } = jobseeker;
 
 		const socialMediaLinks = [
 			{ label: 'facebook_url', value: facebook_url },
 			{ label: 'twitter_url', value: twitter_url },
 			{ label: 'linkedin_url', value: linkedin_url },
-			{ label: 'skype', value: skype_id },
+			{ label: 'microsoft_teams_url', value: microsoft_teams_url },
 		].filter(({ value }) => value);
 
 		if (!socialMediaLinks.length) {

@@ -43,17 +43,22 @@
 						<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 					</div>
 				</div>
-				<hyr-applicant-actions-list
-					[applicantData]="application"
-					[jobDetails]="jobPost"
-					[checklistValues]="checklistValues"
-					(actionPerformed)="loadApplication()"
-					*ngIf="isAdmin && jobPost"
-					[actions]="actions"
-					(tagsAdded)="addTags($event)"
-					(navigateToAnotherApplication)="loadAnotherApplication($event)"
-					class="col-auto pr-0"
-				></hyr-applicant-actions-list>
+				<div class="col-auto pr-0">
+					<hyr-applicant-actions-list
+						[applicantData]="application"
+						[jobDetails]="jobPost"
+						[checklistValues]="checklistValues"
+						[websiteSettings]="websiteSettings"
+						(actionPerformed)="loadApplication()"
+						*ngIf="isAdmin && jobPost"
+						[actions]="actions"
+						(tagsAdded)="addTags($event)"
+						(navigateToAnotherApplication)="loadAnotherApplication($event)"
+					></hyr-applicant-actions-list>
+					<div *ngIf="application?.on_hold?.active" class="d-flex justify-content-end mt-2">
+						<hyr-on-hold-status [onHold]="application?.on_hold" [withBorder]="false"></hyr-on-hold-status>
+					</div>
+				</div>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -119,43 +124,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -180,6 +148,12 @@
 						<div>
 							<p class="font-weight-bold mb-1">{{ 'talent_acquisition.email' | translate }}</p>
 							<p class="text-color">{{ application?.jobseeker?.email }}</p>
+						</div>
+						<div *ngIf="application?.jobseeker?.mobile_number as mobileNumber">
+							<p class="font-weight-bold mb-1">{{ 'talent_acquisition.mobile_number' | translate }}</p>
+							<div class="mb-3">
+								<hyr-phone-number class="text-color" [value]="mobileNumber"></hyr-phone-number>
+							</div>
 						</div>
 						<div>
 							<p class="font-weight-bold mb-1">
@@ -224,7 +198,6 @@
 										*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
 									>
 										<hyr-skills-languages-form-item
-											*ngIf="field.skill && field.level"
 											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 										>
 										</hyr-skills-languages-form-item>
@@ -240,7 +213,6 @@
 													*ngFor="let field of profile.skills; let last = last"
 												>
 													<hyr-skills-languages-form-item
-														*ngIf="field.skill && field.level"
 														[field]="{
 															primaryLabel: field.skill,
 															secondaryLabel: field.level
@@ -260,6 +232,7 @@
 		</div>
 		<div class="pl-xl-3 w-100">
 			<hyr-application-sub-stages
+				*ngIf="!isLoading"
 				[applicationId]="applicationId"
 				[stageToView]="stageToView"
 				[stages]="stages"

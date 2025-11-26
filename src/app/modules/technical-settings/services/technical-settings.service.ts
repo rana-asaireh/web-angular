@@ -62,15 +62,18 @@ export class TechnicalSettingsService {
 	updateFieldsTemplate({
 		includedList,
 		excludedList,
+		disabledList,
 	}: {
 		includedList: ExportableField[];
 		excludedList: ExportableField[];
+		disabledList?: ExportableField[];
 	}): Observable<IncludedExecludedFieldsList> {
 		return this.http.put<IncludedExecludedFieldsList>(
 			apiPaths.technical_settings.jobFieldsTemplate.updateJobTemplate,
 			{
 				includedList,
 				excludedList,
+				disabledList,
 			},
 		);
 	}
@@ -83,6 +86,18 @@ export class TechnicalSettingsService {
 					params: { type },
 				},
 			)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+
+	getListOfDisabledFields({ type }: { type: string }): Observable<{ [key: string]: boolean }> {
+		return this.http
+			.get<{ [key: string]: boolean }>(apiPaths.technical_settings.jobFieldsTemplate.getListOfDisabledFields, {
+				params: { type },
+			})
 			.pipe(
 				map(data => {
 					return data;
