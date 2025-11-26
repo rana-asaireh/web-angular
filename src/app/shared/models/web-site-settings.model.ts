@@ -202,6 +202,9 @@ export interface WebsiteSettings {
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	display_selected_documents_under_offer_enabled: boolean;
+	selected_documents_under_offer: string[];
+	selected_checklist_items_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
 }
 
