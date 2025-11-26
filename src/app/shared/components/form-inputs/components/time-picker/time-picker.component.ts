@@ -195,6 +195,6 @@ export class TimePickerComponent implements OnInit, OnChanges {
 
 	setLayoutDirection(): void {
 		const currentLang = this.currentUserService.getCurrentLanguage();
-		this.isRTL = currentLang === LANGUAGE.AR ? true : false;
+		this.isRTL = currentLang === LANGUAGE.AR;
 	}
 }
