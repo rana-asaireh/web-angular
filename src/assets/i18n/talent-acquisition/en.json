@@ -29,6 +29,7 @@
         "incharge_defined_successfully" : "Incharge users defined successfully ",
         "education_information" : "Education Information",
         "submission_date" : "Submission Date",
+        "submission_by": "Submission By",
         "schedule_interview" : "Schedule Interview",
         "ai_skills": "Skills",
         "pending_interview_scheduling" : "Pending Interview Scheduling",
