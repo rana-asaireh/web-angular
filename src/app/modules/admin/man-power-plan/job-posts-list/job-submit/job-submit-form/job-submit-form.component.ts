@@ -2624,6 +2624,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		this.inviewsDropdowns = [...this.inviewsDropdowns];
 	}
+
+	resetChildLevelsInOrgStructer({ fromLevel }: { fromLevel: Level }): void {
+		if (!this.selectedOrgStructure?.levels?.length) {
+			return;
+		}
+		const levels = this.selectedOrgStructure.levels;
+		const { getLevelControlName } = this.jobPostSubmitService;
+		const currentIndex = levels.indexOf(fromLevel);
+		levels.slice(currentIndex + 1).forEach((level: Level) => {
+			const key = getLevelControlName('orgStructureLevels', level);
+			this.orgStructureLevelControlLevels.get(key)?.reset();
+			this.resetAndDisableLevelApproversAndHiringManagers(level);
+		});
+	}
+
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
@@ -2632,6 +2647,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
 		});
+		if (this.selectedOrgStructure && !firstCall) {
+			this.resetChildLevelsInOrgStructer({ fromLevel: level });
+		}
 		if (selectedUnit) {
 			const hiringManagerSchema = this.orgStructureLevelHiringManagersSchemas.find(
 				schema =>
