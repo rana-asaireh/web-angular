@@ -41,6 +41,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -1213,5 +1214,18 @@ export class JobPostListService {
 		jobDetails: JobPost | JobPostItem;
 	}): { currentSuccessfulCount: number; totalVacancies: number } {
 		return this.getSuccessfulStageInfo({ jobDetails });
+	}
+
+	setJobPostDefaultParams({
+		schema,
+		params,
+	}: {
+		schema: FiltersSchema[];
+		params: Record<string, string | boolean | string[]>;
+	}) {
+		const jobPostInput = schema[0]?.filter_inputs?.find(input => input.key === 'job_post');
+		if (jobPostInput?.schemaConfig) {
+			jobPostInput.schemaConfig.defaultParams = { ...params };
+		}
 	}
 }
