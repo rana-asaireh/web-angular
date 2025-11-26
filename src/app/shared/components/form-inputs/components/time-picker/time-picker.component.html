@@ -1,34 +1,34 @@
-<div
-	class="d-flex flex-row gap align-items-baseline"
-	[ngClass]="{ 'justify-content-end': isRTL }"
-	[dir]="isRTL ? 'rtl' : 'ltr'"
->
-	<hyr-dynamic-input-painter
-		*ngIf="hours"
-		[inputData]="hours"
-		(textBoxChanged)="timeUpdated('hour')"
-		[formGroup]="timePickerFormGroup"
-		(focusout)="onBlur(hours.key)"
-		[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
-		class="w-100"
-	></hyr-dynamic-input-painter>
-	<div>:</div>
-	<hyr-dynamic-input-painter
-		*ngIf="minutes"
-		[inputData]="minutes"
-		[formGroup]="timePickerFormGroup"
-		(focusout)="onBlur(minutes.key)"
-		(textBoxChanged)="timeUpdated('minute')"
-		[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
-		class="w-100"
-	></hyr-dynamic-input-painter>
-	<div>
-		<hyr-button
-			[label]="!isPM ? 'others.am_v1' : 'others.pm'"
-			type="btn-secondary"
-			size="btn-lg"
-			(clicked)="toggleTime()"
+<div class="d-flex flex-row gap">
+	<div
+		class="d-flex flex-row gap align-items-baseline w-100"
+		[ngClass]="{ 'justify-content-end': isRTL }"
+		[dir]="isRTL ? 'rtl' : 'ltr'"
+	>
+		<hyr-dynamic-input-painter
+			*ngIf="hours"
+			[inputData]="hours"
+			(textBoxChanged)="timeUpdated('hour')"
+			[formGroup]="timePickerFormGroup"
+			(focusout)="onBlur(hours.key)"
 			[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
-		></hyr-button>
+			class="w-100"
+		></hyr-dynamic-input-painter>
+		<div>:</div>
+		<hyr-dynamic-input-painter
+			*ngIf="minutes"
+			[inputData]="minutes"
+			[formGroup]="timePickerFormGroup"
+			(focusout)="onBlur(minutes.key)"
+			(textBoxChanged)="timeUpdated('minute')"
+			[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
+			class="w-100"
+		></hyr-dynamic-input-painter>
 	</div>
+	<hyr-button
+		[label]="!isPM ? 'others.am_v1' : 'others.pm'"
+		type="btn-secondary"
+		size="btn-lg"
+		(clicked)="toggleTime()"
+		[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
+	></hyr-button>
 </div>
