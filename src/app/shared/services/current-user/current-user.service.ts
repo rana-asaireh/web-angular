@@ -532,11 +532,18 @@ export class CurrentUserService {
 	 * set user's multi-factor authentication true or false
 	 * @returns void
 	 */
-	setMultiFactorAuthentication(isMfaEnabled: boolean): void {
+	setMultiFactorAuthentication({
+		isMfaEnabled,
+		isWithHandlingUserDataSetId = true,
+	}: {
+		isMfaEnabled: boolean;
+		isWithHandlingUserDataSetId?: boolean;
+	}): void {
 		const currentUserData = this.getUserData();
 		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe);
+
+		this.setUserData(currentUserData, rememberMe, isWithHandlingUserDataSetId);
 	}
 
 	canDoActionOnJobApplication(): boolean {

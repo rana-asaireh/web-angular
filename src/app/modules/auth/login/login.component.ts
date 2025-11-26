@@ -482,7 +482,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 				if (result) {
 					this.setUserData(data.userData, data.rememberMe);
 					if (!data.userData.user.multi_factor_authentication_enabled) {
-						this.currentUserService.setMultiFactorAuthentication(true);
+						this.currentUserService.setMultiFactorAuthentication({
+							isMfaEnabled: true,
+						});
 					}
 				}
 
