@@ -143,7 +143,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	keypress(event: KeyboardEvent): void {
-        if (this.patternRegexOnKyePress) {
+		if (this.patternRegexOnKyePress) {
 			const isValidPattern = this.isKeypressAllowed(event);
 			if (!isValidPattern) {
 				event.preventDefault();

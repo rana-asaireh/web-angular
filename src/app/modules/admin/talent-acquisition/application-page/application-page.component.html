@@ -122,6 +122,7 @@
 
 
 
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -196,7 +197,6 @@
 										*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
 									>
 										<hyr-skills-languages-form-item
-											*ngIf="field.skill && field.level"
 											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 										>
 										</hyr-skills-languages-form-item>
@@ -212,7 +212,6 @@
 													*ngFor="let field of profile.skills; let last = last"
 												>
 													<hyr-skills-languages-form-item
-														*ngIf="field.skill && field.level"
 														[field]="{
 															primaryLabel: field.skill,
 															secondaryLabel: field.level
