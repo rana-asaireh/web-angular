@@ -27,6 +27,7 @@ import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 import { UserConsentConfirmationComponent } from './components/user-consent-confirmation/user-consent-confirmation.component';
 import { TermsAcceptanceComponent } from './components/terms-acceptance/terms-acceptance.component';
 import { SsoSignupTypeComponent } from './sso-signup-type/sso-signup-type.component';
+import { NafathLoginModalComponent } from './login/nafath-login-modal/nafath-login-modal.component';
 
 @NgModule({
 	declarations: [
@@ -49,6 +50,7 @@ import { SsoSignupTypeComponent } from './sso-signup-type/sso-signup-type.compon
 		UserConsentConfirmationComponent,
 		TermsAcceptanceComponent,
 		SsoSignupTypeComponent,
+		NafathLoginModalComponent,
 	],
 	imports: [
 		CommonModule,

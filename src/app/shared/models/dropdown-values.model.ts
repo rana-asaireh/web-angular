@@ -32,6 +32,7 @@ export interface Item {
 	order?: number;
 	icon: string;
 	imageLoadError?: boolean;
+	imageLoaded?: boolean;
 	translations: any;
 	key?: string;
 	fixed?: boolean;

@@ -19,7 +19,14 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
-import { DEFAULT_DATE_FORMAT, EMPTY_DASH_LABEL, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_DATE_FORMAT,
+	DEFAULT_DATE_TIME_FORMAT,
+	SHARED_ITEM_STATUS,
+	EMPTY_DASH_LABEL,
+	STATUS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -31,6 +38,11 @@ import { JOB_SOURCING_DATA } from '@shared/constants/dashboard';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FilesService } from '@shared/services/files.service';
 import { formatNumberForCurrentLanguage } from '@shared/utilities/convertNumberToWords';
+import { UsersService } from '@modules/admin/users/services/users.service';
+import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { STAGE_ORDER } from '@shared/constants/stages';
+import { Applicant } from '@shared/models/applicant';
+import { TIMEZONE_UTC } from '@shared/constants/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -47,6 +59,7 @@ export class DashboardV2Service {
 		private localizedDatePipe: LocalizedDatePipe,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private filesService: FilesService,
+		private usersService: UsersService,
 	) {
 		this.loadWebsiteSettings();
 	}
@@ -64,11 +77,12 @@ export class DashboardV2Service {
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	numberOfDecimalDigits = 0;
-	openJobApplicationsModal(title: string): NgbModalRef {
+	openJobApplicationsModal({ title, order = -1 }: { title: string; order?: number }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
+		const isSuccessfulStage = order === STAGE_ORDER.SUCCESSFUL;
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
@@ -85,9 +99,51 @@ export class DashboardV2Service {
 				key: 'candidate_email',
 			},
 			{
+				header: 'dashboard.personal_email',
+				key: 'personal_email',
+			},
+			{
 				header: 'dashboard.candidate_joining_date',
 				key: 'joining_date',
 			},
+			{
+				header: 'dashboard.remaining_days',
+				key: 'remaining_days',
+			},
+
+			{
+				header: 'dashboard.induction',
+				key: 'induction',
+			},
+			{
+				header: 'dashboard.unit',
+				key: 'unit',
+			},
+			{
+				header: 'dashboard.grade',
+				key: 'grade',
+			},
+			{
+				header: 'dashboard.company',
+				key: 'company_name',
+			},
+			{
+				header: 'dashboard.direct_manager',
+				key: 'hiring_manager',
+			},
+
+			...(isSuccessfulStage
+				? [
+						{
+							header: 'dashboard.sign_offer_date',
+							key: 'sign_offer_date',
+						},
+						{
+							header: 'dashboard.interview_date',
+							key: 'interview_date',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.years_of_experience',
 				key: 'years_of_experience',
@@ -124,6 +180,14 @@ export class DashboardV2Service {
 				header: 'dashboard.job_id',
 				key: 'job_number',
 			},
+			...(isSuccessfulStage
+				? [
+						{
+							header: 'dashboard.job_code',
+							key: 'job_code',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
@@ -150,18 +214,31 @@ export class DashboardV2Service {
 	}
 
 	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
+		const { company_name } = this.websiteSettingsService.getWebsiteSettings() || {};
 		return applications.hits.hits.map((applicant: Hit) => {
 			const applicantData = applicant?._source;
 			const jobseeker = applicantData?.jobseeker;
 			const jobPost = applicantData?.job_post;
+			const interview = applicantData?.interview;
 			const { current_stage } = applicantData || {};
 			const { stage } = current_stage || {};
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
-
+			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
 				candidate_email: jobseeker?.email,
+				unit:
+					applicantData?.last_level?.last_unit?.translation?.[this.currentLang].name ||
+					applicantData?.last_level?.last_unit?.name ||
+					'',
+				grade: this.getLastSalaryScaleUnit({ jobPost }),
+				induction: this.getInductionDate({ jobApplication: applicantData }),
+				remaining_days: this.getRemainingDaysFromJoiningDate({ jobApplication: applicantData }),
+				personal_email:
+					jobseeker?.internal_database_fields?.additional_info?.employee_email || jobseeker.email || '',
+				hiring_manager: this.getLastHiringManagersUnit({ jobPost }),
+				company_name,
 				years_of_experience: jobseeker?.years_of_experience,
 				nationality: jobseeker?.nationality?.translations?.[this.currentLang]?.job_post,
 				gender: jobseeker?.gender?.translations?.[this.currentLang]?.job_post,
@@ -171,7 +248,14 @@ export class DashboardV2Service {
 				creation_date: this.localizedDatePipe.transform(applicantData?.created_at, DEFAULT_DATE_FORMAT) ?? '',
 				expiration_date:
 					this.localizedDatePipe.transform(jobPost?.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ?? '',
-				joining_date: this.localizedDatePipe.transform(applicantData?.joining_date, DEFAULT_DATE_FORMAT) ?? '',
+				joining_date: this.getApplicantJoiningDate({ applicant: applicantData }) || '',
+				...(isSuccessfulStage && {
+					sign_offer_date: this.getLatestSignedOffer({ applicant: applicantData }) || '',
+					interview_date: interview?.details?.time
+						? this.localizedDatePipe.transform(interview?.details?.time, DEFAULT_DATE_FORMAT) ?? ''
+						: '',
+					job_code: jobPost.job_code || '',
+				}),
 				job_title: jobPost?.translations?.[this.currentLang]?.title || jobPost?.basic_details?.title,
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
@@ -192,6 +276,63 @@ export class DashboardV2Service {
 				},
 			};
 		});
+	}
+
+	getLatestSignedOffer({ applicant }: { applicant: Applicant }): string | null {
+		const signedOffers = applicant.job_offers?.filter(
+			({ approved_by_jobseeker }) => approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED,
+		);
+		const lastSignedOfferDate = signedOffers?.pop()?.approved_by_jobseeker?.action_at;
+
+		return this.localizedDatePipe.transform(lastSignedOfferDate, DEFAULT_DATE_FORMAT);
+	}
+
+	getLastSalaryScaleUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastSalaryScaleUnit = jobPost?.extra_details?.salary_scale_units?.slice(-1)?.[0];
+		const { translations, name } = lastSalaryScaleUnit || {};
+		return translations?.[this.currentLang]?.name || name || '';
+	}
+
+	getLastHiringManagersUnit({ jobPost }: { jobPost: JobPostGETModel }): string {
+		const lastHiringManagersUnit = jobPost?.basic_details?.hiring_managers?.slice(-1)?.[0];
+		const { admins } = lastHiringManagersUnit || {};
+		return (
+			admins?.map(({ full_name }: Admin) => full_name).join(this.translateService.instant('others.comma_v4')) ||
+			''
+		);
+	}
+
+	getInductionDate({ jobApplication }: { jobApplication: Applicant }): string {
+		const applicationJoiningDate = jobApplication?.joining_date;
+		if (applicationJoiningDate) {
+			const joiningDate = new Date(applicationJoiningDate);
+			const inductionDate = new Date(joiningDate.setDate(joiningDate.getDate() + 1));
+			return this.localizedDatePipe.transform(inductionDate, DEFAULT_DATE_FORMAT, TIMEZONE_UTC) ?? '';
+		}
+		return '';
+	}
+
+	getRemainingDaysFromJoiningDate({ jobApplication }: { jobApplication: Applicant }): string {
+		const joiningDateStr = jobApplication?.joining_date;
+		if (!joiningDateStr) {
+			return '';
+		}
+		const joiningDate = new Date(joiningDateStr);
+		const today = new Date();
+		// Reset time for accurate day difference
+		joiningDate.setUTCHours(0, 0, 0, 0);
+		today.setUTCHours(0, 0, 0, 0);
+		const diffTime = joiningDate.getTime() - today.getTime();
+		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+		return diffDays > 0 ? diffDays + '' : '';
+	}
+
+	getApplicantJoiningDate({ applicant }: { applicant: Applicant }): string | null {
+		const joiningDate = applicant?.joining_date;
+		if (joiningDate) {
+			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT, TIMEZONE_UTC);
+		}
+		return '';
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
@@ -439,7 +580,7 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 
 			if (canShowTemplatesList) {
-				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
+				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, { limit: '1000' }, 'template_list');
 			}
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]) {
@@ -569,6 +710,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.rejected_by_v2',
 							key: 'rejected_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -587,6 +729,7 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.accepted_by',
 							key: 'accepted_by',
+							fitContent: true,
 						},
 						{
 							header: 'dashboard.user_type',
@@ -642,6 +785,7 @@ export class DashboardV2Service {
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,
+				joining_date,
 				job_number,
 				translations,
 				country,
@@ -669,8 +813,11 @@ export class DashboardV2Service {
 					: approvers?.action_at;
 				const approverReason = approvers?.reason;
 				const jobseekerReason = approved_by_jobseeker?.reason;
-				const approverFullName = approvers?.action_by?.full_name;
-				const joiningDate = approved_by_jobseeker?.joining_date;
+				const approverFullName = this.usersService.getUserFullNameWithDelegate({
+					user: approvers.action_by,
+					delegatee: approvers?.delegatee,
+				});
+				const joiningDate = joining_date || approved_by_jobseeker?.joining_date;
 
 				return {
 					job_number,

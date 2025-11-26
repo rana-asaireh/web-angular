@@ -105,6 +105,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+	@Output() interviewActionState = new EventEmitter<boolean>();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -389,6 +390,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	showInterviewSetup(): void {
+		this.interviewActionState.emit(false);
 		// load timezones...
 		// if we do not have any interview, then show setup interview form
 		combineLatest([
@@ -415,6 +417,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.prepareInterviewers();
 			}
 			this.formPrepared = true;
+			this.interviewActionState.emit(true);
 		});
 	}
 
@@ -529,6 +532,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
 			placeholder: 'others.enter_v2',
+			config: {
+				isDisabled: !this.editableMode,
+			},
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -1289,5 +1295,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		selectedInterviewerObject: Interviewer | InterviewerSuggestedDatesItem;
 	}) {
 		return 'interviewer_group' in selectedInterviewerObject || 'admins' in selectedInterviewerObject;
+	}
+	get canShowRescheduleRequestButton(): boolean {
+		return (
+			(this.websiteSettings?.job_seeker_can_reschedule_interview ||
+				this.websiteSettings?.enable_candidate_suggested_interview_dates) &&
+			!!this.activeInterview?.reschedule_suggestions &&
+			this.activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
+		);
 	}
 }

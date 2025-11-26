@@ -9,6 +9,7 @@ import {
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	sharedApplicant,
 	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
@@ -70,7 +71,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { ReferenceFeedback, ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
@@ -147,7 +148,13 @@ export class TalentAcquisitionService {
 	 */
 	rejectCandidate(
 		applicationId: string,
-		reason: { reason?: string; caused_by: string; rejection_reason: string; notify_candidate: boolean },
+		reason: {
+			reason?: string;
+			caused_by: string;
+			rejection_reason: string;
+			notify_candidate: boolean;
+			share_rejection_reason?: boolean;
+		},
 	): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
@@ -201,6 +208,21 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	onHoldApplicationAction({
+		applicationId,
+		isOnHold,
+		reason,
+	}: {
+		applicationId: string;
+		isOnHold: boolean;
+		reason?: string;
+	}): Observable<{}> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.onHoldAction.replace('{id}', applicationId)}`, {
+			active: isOnHold,
+			reason,
+		});
 	}
 
 	/**
@@ -1252,14 +1274,16 @@ export class TalentAcquisitionService {
 		reference_company_name,
 		reference_job_title,
 		reference_phone_number,
+		submitted_by_reference = false,
 	}: {
 		applicationId: string;
 		reference_email: string;
-		reference_feedback: string;
+		reference_feedback: ReferenceFeedback;
 		checklist_id: string;
 		reference_company_name?: string;
 		reference_job_title?: string;
 		reference_phone_number?: string;
+		submitted_by_reference?: boolean;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
@@ -1270,6 +1294,7 @@ export class TalentAcquisitionService {
 				reference_job_title,
 				reference_phone_number,
 				reference_feedback,
+				submitted_by_reference,
 			},
 		);
 	}
@@ -1371,5 +1396,9 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
+		return !!application?.on_hold?.active;
 	}
 }

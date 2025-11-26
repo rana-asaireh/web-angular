@@ -180,8 +180,14 @@ import { InterviewDetailsComponent } from '@modules/admin/talent-acquisition/app
 import { PhoneNumberComponent } from './components/hyr-ui/components/phone-number/phone-number.component';
 import { TextComponent } from '@shared/components/hyr-ui/components/text/text.component';
 import { TableComponent } from './components/table/table.component';
+import { UserFullNameComponent } from './components/hyr-ui/components/user-full-name/user-full-name.component';
+import { ApproversNamesComponent } from './components/approvers-names/approvers-names.component';
 import { RegistrationFormNameComponent } from './components/registration-form-name/registration-form-name.component';
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
+import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
+import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
+import { AdminFullNamePipe } from './pipes/admin-full-name';
+import { FileUrlPipe } from './services/cache/file-url.pipe';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -201,6 +207,7 @@ const components = [
 	CheckboxComponent,
 	TextareaComponent,
 	DatepickerComponent,
+	AdminFullNamePipe,
 	TimePickerComponent,
 	ButtonComponent,
 	ToastsContainerComponent,
@@ -352,10 +359,14 @@ const components = [
 	PhoneNumberComponent,
 	TextComponent,
 	SignatureModalComponent,
+	UserFullNameComponent,
+	OnHoldStatusComponent,
+	OrgStructureDetailsComponent,
+	FileUrlPipe,
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, ApproversNamesComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -379,10 +390,12 @@ const components = [
 		NgbAlert,
 		FullNamePipe,
 		ReverseArrayPipe,
+		AdminFullNamePipe,
 		JoinArrayPipe,
 		ConvertScorePipe,
 		getFieldTranslationPipe,
 		DecimalPipe,
+		FileUrlPipe,
 		LocalizedDatePipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],

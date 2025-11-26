@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { AgencyCandidate, Applicant, UploadedBy } from '@shared/models/applicant';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -12,6 +12,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class AgencyApplicationsListItemComponent implements OnInit {
 	@Input() applicant!: Applicant;
 	@Input() isSharedApplication = false;
+	@Input() isCompletedSharedApplicant = false;
+	@Output() onboardingFormClicked = new EventEmitter();
 	isInOnboardingStage = false;
 	currentStageName = '';
 	LANGAUGE = '';

@@ -65,7 +65,7 @@ export interface User {
 	is_delegated: boolean;
 	granted_roles?: GrantedRoles;
 	delegated_users?: DelegatedUser[];
-	on_behalf?: User;
+	delegatee?: User;
 	cvs?: Cv[];
 	certificates?: Certificate[];
 	gender?: DropdownListItem;
@@ -75,7 +75,7 @@ export interface User {
 	is_internal?: boolean;
 }
 
-type DelegatedUser = {
+export type DelegatedUser = {
 	_id: string;
 	user: User;
 	delegation_from: string;
@@ -278,6 +278,7 @@ export interface BulkUserPayload {
 	not_specified?: boolean;
 	delegate_period_from?: string;
 	delegate_period_to?: string;
+	employee_number?: string;
 }
 
 export interface ImportUserError {

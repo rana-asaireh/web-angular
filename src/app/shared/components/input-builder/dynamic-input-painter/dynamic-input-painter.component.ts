@@ -19,7 +19,6 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	EXTENDED_INPUT_BUILDER_TYPES,
-	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
 	TEXT_BOX_INPUT_TYPE,
 	WILD_SLIDER,
@@ -27,6 +26,7 @@ import {
 import { isNotNullable } from '@shared/utilities/object';
 import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
+import { Editor } from '@shared/components/editor/editor';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -354,7 +354,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
-						extensions: this.generateFileExtensions(this.inputData?.validations?.isIn),
+						extensions: this.inputsGenerator.generateFileExtensions({
+							acceptTypes: this.inputData?.validations?.isIn,
+						}),
 						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
@@ -442,6 +444,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						hideTopLabel: true,
 					},
+				});
+				this.addSchemaControl();
+				break;
+			case CONTROLLER_TYPES.EDITOR:
+				this.inputSchema = new Editor({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '',
+					config: {
+						...this.inputData.config,
+					},
+					validation: { ...this.inputData?.validations },
 				});
 				this.addSchemaControl();
 				break;
@@ -537,8 +551,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
 		const item = inputData.options?.find((option: Option) => {
-			return option.option === $event.id;
+			return (
+				option.option === $event.value || // matches on "1st"
+				option._id === $event.key || // matches on db _id
+				option._id === $event.id // matches if dropdown passed numeric id
+			);
 		});
+
 		if (item?.with_comment) {
 			this.addCommentControl();
 		} else {
@@ -604,22 +623,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 		return dateValue;
-	}
-
-	generateFileExtensions(acceptTypes: string[]): string[] {
-		const extensions: string[] = [];
-		if (acceptTypes?.length) {
-			acceptTypes.forEach((type: string) => {
-				if (EXTENSIONS_MAP[type]) {
-					extensions.push(...EXTENSIONS_MAP[type]);
-				}
-			});
-		} else {
-			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
-				extensions.push(...extension);
-			});
-		}
-		return extensions;
 	}
 
 	fileInputupdated(event: any): void {

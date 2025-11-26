@@ -330,6 +330,10 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
+						[inputData]="shareRejectionReasonEnabled"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
 						[inputData]="mustViewProfileBeforeAction"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -346,6 +350,10 @@
 					</div>
 					<hyr-dynamic-input-painter
 						[inputData]="enableAutoBccRecruitersOnCandidateEmails"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="advancedAiMatchingEnabled"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
@@ -395,6 +403,10 @@
 					<hyr-dynamic-input-painter
 						[formGroup]="formGroup"
 						[inputData]="hideSalaryScale"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="hideSalaryExpectationsInSharedApplicants"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						[formGroup]="formGroup"
@@ -880,6 +892,12 @@
 					<div class="my-3">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
+							[inputData]="reShareRejectedOfferCheckbox"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
 							[inputData]="preventSalaryRangeInOffers"
 						></hyr-dynamic-input-painter>
 					</div>
@@ -905,6 +923,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="approverCycleForOfferRequisition"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="enableMultiLevelApprovals"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="my-3">

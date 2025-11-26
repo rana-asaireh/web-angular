@@ -2,7 +2,9 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ExportableField } from '@shared/models/exportable-fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
@@ -15,6 +17,7 @@ export class ExportableFieldCardComponent implements OnInit {
 	@Input() canReorder = false;
 	@Input() type!: string;
 	@Input() index = 0;
+	@Input() showDisableFieldsToggle = false;
 	@Output() moveUp = new EventEmitter();
 	@Output() moveDown = new EventEmitter();
 	@Output() moveFirst = new EventEmitter();
@@ -29,6 +32,15 @@ export class ExportableFieldCardComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	jobFieldEnabled: DynamicInput = {
+		key: 'job_field_enabled',
+		label: '',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	lang!: string;
 	JOP_APPLICATION = 'job-application';
 
@@ -40,9 +52,14 @@ export class ExportableFieldCardComponent implements OnInit {
 	ngOnInit(): void {
 		this.form.addControl('selectCard', this.inputsGeneratorService.generateFormControl(this.selectCard));
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase() || LANGUAGE.EN;
+		this.jobFieldEnabled.value = this.field.disabled;
 	}
 
 	onSelect(event: any): void {
 		this.field.select = event.control.value;
+	}
+
+	onFieldDisabledToggled(value: boolean): void {
+		this.field.disabled = value;
 	}
 }

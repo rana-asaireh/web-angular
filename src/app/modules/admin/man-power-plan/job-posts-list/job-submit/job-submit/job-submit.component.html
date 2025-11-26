@@ -52,6 +52,9 @@
 	[selectedInviewsData]="selectedInviewsData"
 	[isLoading]="isLoading"
 	[visibilityFormStatus]="visibilityFormStatus"
+	[approversLevels]="approversLevels"
+	(approversLevelsChange)="approversLevels = $event"
+	[jobPostTechnicalSettingsDisabledFields]="jobPostTechnicalSettingsDisabledFields"
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields
@@ -67,7 +70,10 @@
 	[visibilityFormStatus]="visibilityFormStatus"
 ></hyr-job-post-translation-fields>
 
-<div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
+<div
+	class="d-flex justify-content-end w-100 mt-4 pb-3"
+	*ngIf="!hideSaveButton && defaultLanguage === selectedLanguage && !isLoading"
+>
 	<hyr-button
 		*ngIf="!isFullDetails && haveOtherThanBasicKeys"
 		type="btn-secondary"

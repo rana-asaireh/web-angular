@@ -18,6 +18,7 @@ export class ApplicationProfileComponent implements OnInit {
 	schema: Schema[] = [];
 	schemaUtils = this.profileService.getProfileSchemaUtils();
 	extendedFields: RegistrationFormExtendedFields = {};
+	customSections: Schema[] = [];
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -44,6 +45,12 @@ export class ApplicationProfileComponent implements OnInit {
 		this.profileService.getProfileSchema(registrationFormId).subscribe(({ steps }) => {
 			this.getExtendedFields({ registrationFormSteps: steps });
 			this.getProfileSchema();
+
+			const { customSteps } = this.profileService.processFormSteps({
+				steps,
+				profile: this.fields,
+			});
+			this.customSections = [].concat.apply([], customSteps as any);
 		});
 	}
 

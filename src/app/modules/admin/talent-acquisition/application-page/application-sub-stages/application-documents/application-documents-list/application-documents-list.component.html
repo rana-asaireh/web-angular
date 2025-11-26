@@ -25,7 +25,12 @@
 		>
 		</ng-container>
 	</div>
-	<hyr-button type="btn-secondary" icon="ri-download-line" (clicked)="downloadFile(document)"> </hyr-button>
+	<hyr-button
+		type="btn-secondary"
+		icon="ri-download-line"
+		(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
+	>
+	</hyr-button>
 </div>
 
 <ng-template #documentDate let-actionDate="actionDate">

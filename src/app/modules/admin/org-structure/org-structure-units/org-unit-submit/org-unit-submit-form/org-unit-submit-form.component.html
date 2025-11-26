@@ -11,30 +11,44 @@
 		</div>
 
 		<hyr-form-input
+			*ngIf="!isSelectedLevelTheTopOne()"
+			class="mb-3"
 			[input]="parent"
 			[form]="form"
-			class="mb-3"
-			*ngIf="!isSelectedLevelTheTopOne()"
 		></hyr-form-input>
 		<hyr-form-input [input]="hiringManagers" [form]="form" class="mb-3"></hyr-form-input>
-		<hyr-form-input [input]="approvers" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-org-unit-approvers-form
+			dropdownTitle="settings.org_structure.unit.approvers"
+			formKey="approvers"
+			[form]="form"
+			[enableMultiLevelApprovals]="enableMultiLevelApprovals"
+			[adminsOptionsList]="adminsOptionsList"
+			[approversObject]="unit?.approvers"
+		></hyr-org-unit-approvers-form>
 		<hyr-form-input
 			*ngIf="enableAssignRecruiter"
 			[input]="canAssignRecruiter"
 			[form]="form"
 			class="mb-3"
 		></hyr-form-input>
-		<hyr-dynamic-input-painter
-			[inputData]="offerRequisitionApprovers"
-			[formGroup]="form"
+		<hyr-org-unit-approvers-form
 			*ngIf="isApproverCycleForOfferRequisitionEnabled"
+			dropdownTitle="man_power_plan.offer_requisition_approvers"
 			class="mb-3"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
+			formKey="offer_requisition_approvers"
+			[form]="form"
+			[enableMultiLevelApprovals]="enableMultiLevelApprovals"
+			[adminsOptionsList]="adminsOptionsList"
+			[approversObject]="unit?.offer_requisition_approvers"
+		></hyr-org-unit-approvers-form>
+		<hyr-org-unit-approvers-form
 			*ngIf="isJobVacancyApproverCycleEnabled"
-			[inputData]="jobVacancyApprovers"
-			[formGroup]="form"
-		>
-		</hyr-dynamic-input-painter>
+			dropdownTitle="settings.org_structure.job_vacancy_approvers"
+			formKey="job_vacancy_approvers"
+			[form]="form"
+			[enableMultiLevelApprovals]="enableMultiLevelApprovals"
+			[adminsOptionsList]="adminsOptionsList"
+			[approversObject]="unit?.job_vacancy_approvers"
+		></hyr-org-unit-approvers-form>
 	</div>
 </form>

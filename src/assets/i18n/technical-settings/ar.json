@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -14,6 +16,8 @@
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
+        "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
+        "advanced_ai_matching_threshold" :"الحد المتقدم لمطابقة الذكاء الاصطناعي",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
@@ -102,6 +106,7 @@
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
+        "rejected_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "fake_emails_restriction": "تقييد نطاقات البريد الإلكتروني الوهمية",
@@ -182,7 +187,10 @@
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
             "app_id_url": "رابط التطبيق",
             "private_key": "المقتاح الخاص",
-            "allowed_user_types": "الأنواع المسموح بها للمستخدمين"
+            "allowed_user_types": "الأنواع المسموح بها للمستخدمين",
+            "allowed_login_user_types": "اﻷنواع المسموح بها لتسجيل الدخول",
+            "allowed_signup_user_types": "اﻷنواع المسموح بها لتسجيل حساب",
+            "access_request_required": "طلب الوصول إجباري"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
@@ -199,7 +207,7 @@
         "acceptance_reason_required": "سبب القبول هو حقل اجباري",
         "sharing_settings": "اعدادت المشاركة",
         "show_facebook_icon": "مشاركة عبر فيسبوك",
-        "show_twitter_icon": "مشاركة عبر تويتر ",
+        "show_twitter_icon": "مشاركة عبر اكس ",
         "show_whatsapp_icon": "مشاركة عبر واتس اب  ",
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",
@@ -234,10 +242,12 @@
         "webex_scope": "مجال ويبيكس",
         "enabled": "مفعل",
         "linkedin_company_id": "رقم لينكد ان للشركة",
+        "linkedin_company_url": "رابط لينكد ان للشركة",
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
+        "hide_salary_expectations_in_shared_applicants": "إخفاء توقعات الراتب في صفحة المتقدمين المُشاركين",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
         "hide_comment_section_in_evaluation_form": "إخفاء قسم التعليق في نموذج التقييم",
@@ -296,6 +306,7 @@
         "suggest_job_post": "اقتراح وظيفة",
         "updated_successfully": "تم التحديث بنجاح",
         "included_fields": "الحقول المدرجة",
+        "disabled": "معطل",
         "all_jobs": "جميع الوظائف",
         "my_jobs": "وظائفي",
         "filter_customization": "مخصص الفلتر",
@@ -338,6 +349,17 @@
             "deleted_successfully" : "تم حذف سعر صرف العملة بنجاح",
             "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
-        }
+        },
+        "hr_avatar_integration": {
+            "list_of_catalog": "قائمة العناصر",
+            "assessment_packages": "حزم التقييم",
+            "submit": "إرسال",
+            "assessment_link": "رابط التقييم",
+            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح",
+            "score": "الدرجة",
+            "complete_percent":"نسبة الاكتمال",
+            "download_report": "تنزيل التقرير"
+        },
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
     }
 }

@@ -12,8 +12,10 @@ import {
 	JobPostStatusApprover,
 	JobPostsTitlesList,
 } from '@shared/models/job-post.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
-import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
+import { JobPostHiringManager, JobPostLinkedInIntegration } from '@shared/models/job-post-item.model';
+import { JobPost as JobPostItem, CloseJobPost } from '@shared/models/job-post-item.model';
+import { Stage } from '@shared/models/stages.model';
+import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -38,11 +40,21 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostListService {
+	cancelApprovalAction: JobPostAction = {
+		key: JOB_POST_ITEM_ACTIONS.CANCEL_APPROVAL,
+		label: 'man_power_plan.cancel_job',
+		icon: 'ri-spam-3-line',
+		confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
+		permission: ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+		roles: [],
+	};
+	currentUserLanguage = '';
 	allJobPostActions: JobPostAction[] = [
 		{
 			key: JOB_POST_ITEM_ACTIONS.PIN,
@@ -197,6 +209,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			permission: ADMIN_ROLES.JOB_POST_UPDATE,
 		},
+		this.cancelApprovalAction,
 	];
 
 	receivedJobActionsArr = [
@@ -253,6 +266,7 @@ export class JobPostListService {
 			toastMessage: 'man_power_plan.vacancy_approved_successfully',
 		},
 	];
+	currentUserId = '';
 
 	jobPostActions = {
 		editJob: (event: JobPostActionClickedEvent) => this.openJobPostSubmit(event),
@@ -269,7 +283,11 @@ export class JobPostListService {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-	) {}
+		private getFieldTranslation: getFieldTranslationPipe,
+	) {
+		this.currentUserId = this.currentUserService.getUserId();
+		this.currentUserLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -348,7 +366,7 @@ export class JobPostListService {
 		id: string,
 		action: string,
 		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
-		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean },
+		params?: { send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean },
 	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
@@ -367,6 +385,19 @@ export class JobPostListService {
 			);
 	}
 
+	closeJobPost({
+		job_post_id,
+		close_job_params,
+		move_to_unsuccessful = true,
+	}: CloseJobPost): Observable<JobPostGETModel> {
+		const finalParams = {
+			...close_job_params,
+			move_to_unsuccessful_stage: move_to_unsuccessful,
+		};
+
+		return this.performAction(job_post_id, JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, finalParams);
+	}
+
 	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body).pipe(
 			map((data: any) => {
@@ -375,7 +406,13 @@ export class JobPostListService {
 		);
 	}
 
-	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+	getAllPendingJobs(body: {
+		ids: string[];
+		lang?: string;
+		reason?: string;
+		fetch_only: boolean;
+		org_structure?: string;
+	}): Observable<any> {
 		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
 			map((data: any) => {
 				return data;
@@ -483,9 +520,9 @@ export class JobPostListService {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ACTIVE) {
@@ -573,17 +610,26 @@ export class JobPostListService {
 		}
 	}
 
-	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
+	getReceivedJobActions(jobPost: JobPostGETModel | JobPostItem): any[] {
 		const superAdmin = this.currentUserService.isSuperAdmin();
 		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const jobPostApproved = this.isJobPostApproved(jobPost);
+		const isJobPostOnHeld = this.isJobPostOnHold(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
+		const isJobPostInRequisition = this.isJobPostInRequisition(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
 			superAdmin ||
 			isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 			this.isCurrentUserActionTurn(jobPost);
+		const canCancelApproval = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+		);
+		const allowedActions: JobPostAction[] = [];
+		if (canCancelApproval && isJobPostInRequisition) {
+			allowedActions.push(this.cancelApprovalAction);
+		}
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
 			!superAdminTookAction &&
@@ -596,13 +642,16 @@ export class JobPostListService {
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
-			return this.receivedJobActionsArr.filter(action => {
-				return (
-					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
-					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB) ||
-					action.key.includes(JOB_POST_ITEM_ACTIONS.DETAILS)
-				);
-			});
+			const approvalActions = [JOB_POST_ITEM_ACTIONS.APPROVE_JOB, JOB_POST_ITEM_ACTIONS.REJECT_JOB];
+
+			allowedActions.push(
+				...this.receivedJobActionsArr.filter(action => {
+					return (
+						(!isJobPostOnHeld && approvalActions.some(key => action.key.includes(key))) ||
+						[JOB_POST_ITEM_ACTIONS.DETAILS].includes(action.key)
+					);
+				}),
+			);
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (
@@ -617,17 +666,27 @@ export class JobPostListService {
 					!jobPost.basic_details.recruiters.length) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH))
 		) {
-			return this.receivedJobActionsArr.filter(action => {
-				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
-			});
+			allowedActions.push(
+				...this.receivedJobActionsArr.filter(action => {
+					return [JOB_POST_ITEM_ACTIONS.PUBLISH_JOB].includes(action.key);
+				}),
+			);
 		}
-		return [];
+		return allowedActions;
 	}
 
 	getBudgetVacancyApprovalActions(jobPost: JobPostGETModel): JobPostAction[] {
-		const defaultActions = this.getActionsByKeys({
-			keys: [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB],
-		});
+		const jobActionKeys = [JOB_POST_ITEM_ACTIONS.MODIFY_JOB, JOB_POST_ITEM_ACTIONS.DELETE_JOB];
+		const defaultActions = this.getActionsBasedOnRole().filter(({ key }) => jobActionKeys.includes(key));
+		const canCancelApproval = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_POST_CANCEL_JOB_DURING_APPROVAL,
+		);
+		const isJobPostInRequisition = this.isJobPostInRequisition(jobPost);
+
+		if (canCancelApproval && isJobPostInRequisition) {
+			defaultActions.push(this.cancelApprovalAction);
+		}
+
 		const latestStatusName = jobPost.latest_status.status.name;
 		if (latestStatusName === JOB_STATUS.VACANCY_REQUESTED_APPROVED) {
 			return [...defaultActions, ...this.getActionsByKeys({ keys: [JOB_POST_ITEM_ACTIONS.REQUEST_JOB] })];
@@ -642,9 +701,10 @@ export class JobPostListService {
 		const currentApprover = jobPost.job_vacancy_approvers?.find(
 			({ status }) => !status || status?.status?.name === JOB_STATUS.VACANCY_REQUESTED_PENDING,
 		);
-		const isCurrentUserTurn = currentApprover?.admins?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+		const isCurrentUserTurn = this.isUserCurrentApprover({
+			approvers: currentApprover?.admins || [],
+			currentUserId: this.currentUserId,
+		});
 
 		const canPerformAction = isCurrentUserTurn || superAdmin || isSiteEmployer;
 		if (canPerformAction) {
@@ -654,15 +714,17 @@ export class JobPostListService {
 		return defaultActions;
 	}
 
+	isUserCurrentApprover({ approvers, currentUserId }: { approvers: Admin[]; currentUserId: string }): boolean {
+		return !!approvers?.some(({ _id }) => _id === currentUserId);
+	}
+
 	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {
 		return this.allJobPostActions.filter(({ key }) => keys.includes(key));
 	}
 
 	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
 		return approvers.some(approver =>
-			approver.admins.some(({ _id }) =>
-				this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-			),
+			this.isUserCurrentApprover({ approvers: approver.admins, currentUserId: this.currentUserId }),
 		);
 	}
 
@@ -670,23 +732,36 @@ export class JobPostListService {
 		return jobPost.status_history.slice(-1).pop();
 	}
 
-	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
-		return jobPost?.current_approvers?.some(({ _id }) =>
-			this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: _id }),
-		);
+	isCurrentUserActionTurn(jobPost: JobPostGETModel | JobPostItem): boolean {
+		return jobPost?.current_approvers?.some(({ _id }) => this.currentUserId === _id);
 	}
 
-	isJobPostApproved(jobPost: JobPostGETModel): boolean {
+	isJobPostApproved(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
+	isJobPostOnHold(jobPost: JobPostGETModel | JobPostItem): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		return latestStatus?.status?.name === JOB_STATUS.PUBLISHED_ON_HOLD;
+	}
 
-	isJobPostRejected(jobPost: JobPostGETModel): boolean {
+	isJobPostRejected(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
-	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {
+	isJobPostInRequisition(jobPost: JobPostGETModel | JobPostItem): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+
+		return [
+			JOB_STATUS.REQUESTED_REJECTED,
+			JOB_STATUS.REQUESTED_APPROVED,
+			JOB_STATUS.REQUESTED_ON_HOLD,
+			JOB_STATUS.REQUESTED_PENDING,
+		].includes(latestStatus?.status?.name);
+	}
+
+	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel | JobPostItem): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus?.by?.roles?.some((role: { name: string }) => role.name === FIXED_ROLES.super_admin.name);
 	}
@@ -734,6 +809,9 @@ export class JobPostListService {
 	getJobPostingProviders(): Observable<JobPostingServiceGetModel[]> {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
+				data.forEach((provider: JobPostingServiceGetModel) => {
+					provider.service_name = this.getFieldTranslation.transform(provider);
+				});
 				return data as JobPostingServiceGetModel[];
 			}),
 		);
@@ -766,12 +844,8 @@ export class JobPostListService {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
-	generateJobReport(id: string): Observable<{ file_key: string }> {
-		return this.http.get(`${apiPaths.admin.jobPosting.jobReport.replace('{id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	generateJobReport(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.jobReport.replace('{id}', id));
 	}
 	canShareJob(actions: JobAction[]): JobAction[] {
 		return actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER);
@@ -1094,5 +1168,56 @@ export class JobPostListService {
 		);
 
 		return modalReference;
+	}
+
+	actionViaLinkedIn({
+		jobPostId,
+		payload,
+	}: {
+		jobPostId: string;
+		payload: JobPostLinkedInIntegration;
+	}): Observable<{}> {
+		return this.http.put<{}>(
+			apiPaths.admin.jobPosting.actionViaLinkedInProvider.replace('{id}', jobPostId),
+			payload,
+		);
+	}
+
+	getSuccessfulStageInfo({
+		jobDetails,
+	}: {
+		jobDetails: JobPost | JobPostGETModel | JobPostItem;
+	}): { currentSuccessfulCount: number; totalVacancies: number } {
+		const { basic_details: { number_of_vacancies: totalVacancies = 0 } = {}, stages_clone = [] } = jobDetails || {};
+		const successfulStage = (stages_clone as Stage[]).find(({ order }) => order === STAGE_ORDER.SUCCESSFUL);
+		const currentSuccessfulCount = successfulStage?.applications_count || 0;
+
+		return { currentSuccessfulCount, totalVacancies };
+	}
+
+	getCurrentSuccessfulCount({
+		jobDetails,
+		nextStage,
+		candidatesToMove = 1,
+	}: {
+		jobDetails: JobPost | JobPostGETModel;
+		nextStage: Stage;
+		candidatesToMove?: number;
+	}): boolean {
+		if (nextStage.order !== STAGE_ORDER.SUCCESSFUL) {
+			return false;
+		}
+
+		const { currentSuccessfulCount, totalVacancies } = this.getSuccessfulStageInfo({ jobDetails });
+
+		return currentSuccessfulCount + candidatesToMove === totalVacancies;
+	}
+
+	getVacancyFulfillmentInfo({
+		jobDetails,
+	}: {
+		jobDetails: JobPost | JobPostItem;
+	}): { currentSuccessfulCount: number; totalVacancies: number } {
+		return this.getSuccessfulStageInfo({ jobDetails });
 	}
 }

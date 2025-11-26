@@ -9,15 +9,20 @@ import {
 	Validators,
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
-import { EMAIL_REGEX } from '@shared/constants/regex';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { cleanHtmlTags, EMAIL_REGEX } from '@shared/constants/regex';
+import { EXTENSIONS_MAP, INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Item } from '@shared/models/dropdown-values.model';
+import { Editor } from '@shared/components/editor/editor';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
 	generateValidators(input: InputBase<any>): ValidatorFn[] {
 		const validators: ValidatorFn[] = [];
+
+		if (input instanceof Editor) {
+			return this.getEditorValidations({ input });
+		}
 
 		if (input?.validation?.required || input?.validation?.exists) {
 			validators.push(Validators.required);
@@ -126,5 +131,36 @@ export class InputsGeneratorService extends InputBase<string> {
 			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
 		}
 		return fieldValue;
+	}
+
+	generateFileExtensions({ acceptTypes }: { acceptTypes?: string[] }): string[] {
+		const extensions: string[] = [];
+		if (acceptTypes?.length) {
+			acceptTypes.forEach((type: string) => {
+				type.split(',').forEach((subType: string) => {
+					if (EXTENSIONS_MAP[subType]) {
+						extensions.push(...EXTENSIONS_MAP[subType]);
+					}
+				});
+			});
+		} else {
+			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
+				extensions.push(...extension);
+			});
+		}
+		return extensions;
+	}
+
+	richTextRequiredValidator(): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			const rawHtml = control.value || '';
+			const plainText = cleanHtmlTags({ htmlContent: rawHtml });
+			return plainText ? null : { required: true };
+		};
+	}
+
+	getEditorValidations({ input }: { input: InputBase }): ValidatorFn[] {
+		// Only add the validator if input.validation.exists is true
+		return input?.validation?.exists ? [this.richTextRequiredValidator()] : [];
 	}
 }

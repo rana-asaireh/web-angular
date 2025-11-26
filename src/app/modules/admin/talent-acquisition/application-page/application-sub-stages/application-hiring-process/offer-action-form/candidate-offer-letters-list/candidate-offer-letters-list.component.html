@@ -30,14 +30,27 @@
 			<hyr-button
 				*ngIf="canShareOfferToApprovers"
 				label="talent_acquisition.share_with_approvers"
-				(clicked)="showShareOfferModal(activeOffer._id, true)"
+				(clicked)="showShareOfferModal({ offerId: activeOffer._id, isApproversFirst: true })"
 				type="btn-secondary"
 				size="btn-lg"
 			></hyr-button>
 			<hyr-button
 				*ngIf="canShareOfferToCandidate"
 				label="talent_acquisition.share_with_candidate"
-				(clicked)="showShareOfferModal(activeOffer._id, false)"
+				(clicked)="showShareOfferModal({ offerId: activeOffer._id, isApproversFirst: false })"
+				type="btn-secondary"
+				size="btn-lg"
+			></hyr-button>
+			<hyr-button
+				*ngIf="canReShareOfferToCandidate"
+				label="talent_acquisition.re_share_with_candidate"
+				(clicked)="
+					showShareOfferModal({
+						offerId: activeOffer._id,
+						isApproversFirst: false,
+						isReshareOfferWithCandidate: true
+					})
+				"
 				type="btn-secondary"
 				size="btn-lg"
 			></hyr-button>

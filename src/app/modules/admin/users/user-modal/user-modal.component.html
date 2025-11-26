@@ -38,6 +38,14 @@
 				</div>
 
 				<div class="mb-3">
+					<hyr-dynamic-input-painter
+						class="w-100"
+						[inputData]="employeeNumber"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
+				</div>
+
+				<div class="mb-3">
 					<hyr-form-input class="w-100" [input]="mobileNumber" [form]="form"></hyr-form-input>
 				</div>
 
@@ -47,7 +55,13 @@
 				</div>
 
 				<div class="mb-3">
-					<hyr-form-input class="w-100" [input]="roles" [form]="form" (dropDownSearch)="rolesSearch($event)">
+					<hyr-form-input
+						class="w-100"
+						[input]="roles"
+						[form]="form"
+						(dropDownSearch)="rolesSearch($event)"
+						(dropdownChanged)="onRoleSelectionChange()"
+					>
 					</hyr-form-input>
 				</div>
 
@@ -55,13 +69,23 @@
 					<hyr-dynamic-input-painter
 						[inputData]="canRequestJob"
 						[formGroup]="form"
-						(checkboxUpdated)="canRequestJobUpdated()"
+						(checkboxUpdated)="
+							ensureAtLeastOneSelected({
+								checkedKey: canRequestJob.key,
+								secondKey: canReceiveApplicant.key
+							})
+						"
 					>
 					</hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						[inputData]="canReceiveApplicant"
 						[formGroup]="form"
-						(checkboxUpdated)="canReceiveApplicantUpdated()"
+						(checkboxUpdated)="
+							ensureAtLeastOneSelected({
+								checkedKey: canReceiveApplicant.key,
+								secondKey: canRequestJob.key
+							})
+						"
 						class="mx-4"
 					>
 					</hyr-dynamic-input-painter>

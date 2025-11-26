@@ -21,7 +21,6 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-questionnaire-modal/job-questionnaire-modal.component';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { FIXED_ROLES } from '@shared/constants/roles';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -83,7 +82,6 @@ export class JobDetailsV2Component implements OnInit {
 	canApply = false;
 	canShare = false;
 	isAllShareOptionsOff = false;
-	stepperOrgStructureLevelsData: { levelName: string; unitName: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	activeStatus: any = {};
@@ -110,6 +108,8 @@ export class JobDetailsV2Component implements OnInit {
 	generalProvisionContent = '';
 	jobDescription = '';
 	jobRequirements = '';
+	isHiringManager = false;
+	isJobPublished = false;
 
 	init(): void {
 		this.setFormattedJobDetails();
@@ -121,8 +121,9 @@ export class JobDetailsV2Component implements OnInit {
 		} = this.websiteSettingsData || {};
 
 		this.isRecruiter = this.currentUserService.isRecruiter();
+		this.isHiringManager = this.currentUserService.isHiringManager();
 		this.canShowDetails =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.isHiringManager ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteManager() ||
 			this.currentUserService.isSiteEmployer() ||
@@ -200,7 +201,6 @@ export class JobDetailsV2Component implements OnInit {
 		this.initRoles();
 		this.findActiveStatus(this.jobDetails);
 		if (this.canShowDetails) {
-			this.fillOrgStructureLevels();
 			this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
 			this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
 		}
@@ -283,14 +283,6 @@ export class JobDetailsV2Component implements OnInit {
 				!this.websiteSettingsService.isHiddenField(field.label) &&
 				(this.canShowDetails || field.visible_to_jobseeker),
 		);
-	}
-
-	fillOrgStructureLevels(): void {
-		const orgStructureUnits: { levelName: string; unitName: string }[] = [];
-		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name, level }) =>
-			orgStructureUnits.push({ levelName: level.name, unitName: name }),
-		);
-		this.stepperOrgStructureLevelsData = [...orgStructureUnits];
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
@@ -507,30 +499,6 @@ export class JobDetailsV2Component implements OnInit {
 	// 		}
 	// 	});
 	// }
-	showValue(value: any): string {
-		if (value?.option) {
-			return value.option;
-		} else if (value?.translations) {
-			value = value.translations?.[this.currentUserLanguage];
-			return value?.job_seeker || value?.job_post;
-		}
-		return value;
-	}
-
-	checkSharingOptions(): void {
-		if (this.websiteSettingsData?.social_media) {
-			const {
-				show_facebook_icon,
-				show_twitter_icon,
-				show_whatsapp_icon,
-				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
-			} = this.websiteSettingsData?.social_media;
-			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
-				// eslint-disable-line  @typescript-eslint/naming-convention
-				this.isAllShareOptionsOff = true;
-			}
-		}
-	}
 
 	openJobPostSubmit(): void {
 		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', this.jobDetails._id]);
@@ -551,6 +519,7 @@ export class JobDetailsV2Component implements OnInit {
 				}
 				this.init();
 				this.statusBackground = this.getStatusBackground();
+				this.isJobPublished = this.jobDetails?.latest_status?.status?.name?.includes('Published');
 			},
 			() => {
 				this.isLoadingData = false;
