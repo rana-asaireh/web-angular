@@ -337,6 +337,7 @@
         "enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
         "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين",
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
+        "apply_to": "تطبيق على",
         "currency_exchange": {
             "title": "صرف العملات",
             "from_currency": "العملة من",

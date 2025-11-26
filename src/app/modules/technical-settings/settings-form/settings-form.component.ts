@@ -46,6 +46,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { URL_REGEX } from '@shared/constants/regex';
+import { USER_TYPES } from '@shared/constants/users';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -568,6 +570,18 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 		},
+	};
+	multiFactorAuthenticationUserTypes: DynamicInput = {
+		key: 'multi_factor_authentication_through_email_user_types',
+		label: 'technical_settings.apply_to',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			removeControllerOnDestroy: true,
+		},
+		options: this.generateUserTypesOptions(),
 	};
 	multiFactorAuthenticationExcludedUsers = new Dropdown({
 		key: 'multi_factor_authentication_excluded_users',
@@ -1904,6 +1918,7 @@ export class SettingsFormComponent implements OnInit {
 				hide_salary_expectations_in_shared_applicants,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
+				multi_factor_authentication_through_email_user_types,
 				limited_sessions,
 				password_life_time_enabled,
 				logo_redirect_url,
@@ -2343,6 +2358,13 @@ export class SettingsFormComponent implements OnInit {
 			if (!hiring_manager_suggesting_job) {
 				this.formGroup.controls?.[this.hideJobRequestAction.key].disable();
 			}
+
+			if (formValue.enable_multi_factor_authentication_through_email) {
+				this.multiFactorAuthenticationUserTypes = {
+					...this.multiFactorAuthenticationUserTypes,
+					answer: multi_factor_authentication_through_email_user_types,
+				};
+			}
 		});
 	}
 
@@ -2542,6 +2564,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
+				multi_factor_authentication_through_email_user_types,
 				limited_sessions,
 				password_life_time_enabled,
 				logo_redirect_url,
@@ -2804,6 +2827,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
+				multi_factor_authentication_through_email_user_types,
 				limited_sessions,
 				password_life_time_enabled,
 				logo_redirect_url,
@@ -3277,5 +3301,17 @@ export class SettingsFormComponent implements OnInit {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
 		}
+	}
+
+	generateUserTypesOptions(): { _id: string; option: string; label: string }[] {
+		return Object.values(USER_TYPES)
+			.filter(type => type !== USER_TYPES.OFFICER)
+			.map(type => {
+				return {
+					_id: type,
+					option: type,
+					label: `others.user_type.${type}`,
+				};
+			});
 	}
 }
