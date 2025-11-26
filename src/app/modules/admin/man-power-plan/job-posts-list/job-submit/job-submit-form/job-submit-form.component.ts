@@ -1343,6 +1343,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsLanguageDropdownChanged({ inputKey, value }: { inputKey: string; value?: string }): void {
 		// store inviews language in selectedInviewsData
 		value ? (this.selectedInviewsData[inputKey] = value) : delete this.selectedInviewsData[inputKey];
+		const currentDropdown = this.inviewsLanguageDropdowns.find(dropdown => dropdown.key === inputKey);
+		if (currentDropdown) {
+			currentDropdown.answer = value ? [value] : [];
+		}
 		const targetProfileKey = inputKey.replace('inviews_language', 'inviews_target_profile');
 
 		// change interview options if language is changed for ai technical interview
