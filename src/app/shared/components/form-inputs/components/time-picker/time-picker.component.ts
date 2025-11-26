@@ -7,7 +7,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { convertTo12HFormat } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-time-picker',
 	templateUrl: './time-picker.component.html',
@@ -52,11 +52,13 @@ export class TimePickerComponent implements OnInit, OnChanges {
 		if (!this.valueIsFromCurrentTime) {
 			this.patchValue();
 		}
+		console.log(this.isRTL);
 		this.setLayoutDirection();
 	}
 
 	ngOnChanges(): void {
 		this.updateTime();
+		this.setLayoutDirection();
 	}
 	updateTime(): void {
 		this.hours = this.initTimeInput({ key: TIME_PICKER_KEYS.HOUR_IN_12H });
@@ -195,6 +197,6 @@ export class TimePickerComponent implements OnInit, OnChanges {
 
 	setLayoutDirection(): void {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
-		this.isRTL = currentLang === LANGUAGE.EN ? true : false;
+		this.isRTL = currentLang === LANGUAGE_UPPER_CASE.AR ? true : false;
 	}
 }

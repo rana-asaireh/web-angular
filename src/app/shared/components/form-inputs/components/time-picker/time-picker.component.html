@@ -1,9 +1,5 @@
-<div class="d-flex flex-row gap">
-	<div
-		class="d-flex flex-row gap align-items-baseline w-100"
-		[ngClass]="{ 'justify-content-end': isRTL }"
-		[dir]="isRTL ? 'rtl' : 'ltr'"
-	>
+<div class="d-flex flex-row gap align-items-baseline">
+	<div class="d-flex flex-row gap align-items-baseline flex-grow-1" [ngClass]="{ 'flex-row-reverse': isRTL }">
 		<hyr-dynamic-input-painter
 			*ngIf="hours"
 			[inputData]="hours"
@@ -24,11 +20,14 @@
 			class="w-100"
 		></hyr-dynamic-input-painter>
 	</div>
-	<hyr-button
-		[label]="!isPM ? 'others.am_v1' : 'others.pm'"
-		type="btn-secondary"
-		size="btn-lg"
-		(clicked)="toggleTime()"
-		[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
-	></hyr-button>
+
+	<div>
+		<hyr-button
+			[label]="!isPM ? 'others.am_v1' : 'others.pm'"
+			type="btn-secondary"
+			size="btn-lg"
+			(clicked)="toggleTime()"
+			[disabled]="this.input.config?.isReadOnly || this.input.config?.isDisabled"
+		></hyr-button>
+	</div>
 </div>
