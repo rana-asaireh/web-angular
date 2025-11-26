@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" class="h-100 text-left">
 	<div class="h-100 no-gutters position-relative primary-scrollbar">
 		<div class="col-12">
-			<hyr-form-input *ngIf="name" [input]="name" [form]="formGroup"></hyr-form-input>
+			<hyr-dynamic-input-painter [inputData]="name" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 		</div>
 
 		<div class="col-12 document-variables-container my-4 pb-4">
@@ -41,14 +41,10 @@
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="my-3">
-				<hyr-editor
-					*ngIf="
-						(offerType === OFFER_LETTER_TYPES.OFFER_LETTER && !formGroup.value?.is_document) ||
-						offerType === OFFER_LETTER_TYPES.ROUTING_DOCS
-					"
-					(changed)="editorInputChanged($event)"
-					[editorData]="offerLetterItemDetails?.content || ''"
-				></hyr-editor>
+				<hyr-dynamic-input-painter
+					[inputData]="editorInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 
@@ -60,7 +56,7 @@
 				label="settings.offer_settings.preview"
 				type="btn-secondary"
 				(clicked)="preview()"
-				[disabled]="!editorContent || isLoading"
+				[disabled]="formGroup?.controls?.content?.invalid || isLoading"
 				class="mx-2"
 			>
 			</hyr-button>
@@ -68,7 +64,7 @@
 			<hyr-button
 				[label]="action === 'create' ? 'others.save' : 'settings.offer_settings.update'"
 				[loading]="isLoading"
-				[disabled]="formGroup.invalid || !editorContent || isLoading"
+				[disabled]="formGroup.invalid || isLoading"
 				(clicked)="onSubmit()"
 			>
 			</hyr-button>
