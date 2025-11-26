@@ -33,13 +33,13 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 			label: 'recruiter_name',
 			filter_inputs: [
 				{
-					config: { hideTopLabel: true, isFilterField: true },
+					config: {
+						hideTopLabel: true,
+					},
 					key: 'job_recruiter',
 					label: 'recruiter_name',
-					dataSource: 'recruiterName',
-					searchable: true,
-					options: [],
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.RECRUITER_NAME,
 					answer: [],
 					schemaConfig: {
 						scrollToEndEnabled: true,
@@ -191,9 +191,9 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					config: { hideTopLabel: true },
 					key: 'org_structure',
 					label: 'org_structure',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.ORG_STRUCTURE,
 					answer: [],
-					dataSource: 'orgStructure',
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,
