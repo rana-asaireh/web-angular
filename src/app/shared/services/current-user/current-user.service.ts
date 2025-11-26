@@ -4,7 +4,7 @@ import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { map } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import {
@@ -20,8 +20,8 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
-import { removeCookie, setCookieValue } from '@shared/utilities/cookies';
 import { ApiResponse } from '@shared/models/api-response';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 
 declare global {
 	interface Window {
@@ -54,6 +54,7 @@ export class CurrentUserService {
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
 		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
 	}
@@ -234,57 +235,33 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(userData: UserData, rememberUser: boolean | string, isWithHandlingUserDataSetId = true): void {
+	setUserData(
+		userData: UserData,
+		rememberUser: boolean | string,
+		isWithHandlingUserDataSetId = true,
+		setUserCookie = true,
+	): void {
 		this.clearUserDataAndSessionFromLocalStorage();
 		if (isWithHandlingUserDataSetId) {
 			this.handleUserDataSetId(userData);
 		}
-		if (rememberUser) {
+
+		const shouldRemember = Boolean(rememberUser);
+
+		if (shouldRemember) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-			this.setUserDataCookie({ userData, noOfDays: 30, rememberMe: true });
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
-			this.setUserDataCookie({ userData, rememberMe: false });
 		}
+
+		if (setUserCookie) {
+			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember });
+		}
+
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
-
-	setUserDataCookie = ({
-		userData,
-		noOfDays,
-		rememberMe,
-	}: {
-		userData: UserData;
-		noOfDays?: number;
-		rememberMe?: boolean;
-	}) => {
-		const {
-			user: { _id: id, email, first_name, last_name, full_name, profile_picture, type },
-			token,
-			refresh_token,
-		} = userData;
-
-		const cookieValue = {
-			_id: id,
-			email,
-			first_name,
-			last_name,
-			full_name,
-			profile_picture,
-			type,
-			accessToken: token,
-			refreshToken: refresh_token,
-			rememberMe,
-		};
-
-		setCookieValue({ cookieName: 'CURRENT_USER', value: JSON.stringify(cookieValue), noOfDays });
-	};
-
-	clearUserDataCookie = () => {
-		removeCookie({ cookieName: 'CURRENT_USER' });
-	};
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
@@ -295,6 +272,14 @@ export class CurrentUserService {
 			this.previousUserDataSetId = userData.userDataSetId;
 			userData.userDataSetId = random;
 		}
+	}
+
+	/**
+	 * Sets user cookie for Next.js integration with automatic error handling
+	 * Uses finalize to ensure it doesn't affect the main login process
+	 */
+	private setUserCookieForNextJs({ userData, rememberMe }: { userData: UserData; rememberMe: boolean }): void {
+		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe();
 	}
 
 	// clear user data and session from localStorage
@@ -383,11 +368,17 @@ export class CurrentUserService {
 		}
 		this.logOutSession({ refresh_token: this.getUserData()?.refresh_token }).subscribe(() => {
 			this.removeUserDataFromLocalStorage();
-			this.clearUserDataCookie();
+			this.nextJsIntegrationService
+				.deleteCookie({ cookieName: 'CURRENT_USER' })
+				.pipe(
+					finalize(() => {
+						if (withNavigationToAuth) {
+							window.location.href = `${window.location.origin}${path}`;
+						}
+					}),
+				)
+				.subscribe();
 			this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
-			if (withNavigationToAuth) {
-				window.location.href = `${window.location.origin}${path}`;
-			}
 		});
 	}
 	logOutSession({

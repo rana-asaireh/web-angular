@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
@@ -31,6 +31,8 @@ import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-plat
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 import { ApiResponse } from '@shared/models/api-response';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
+import { isRememberMe } from '@shared/utilities/helpers';
 
 @Injectable({
 	providedIn: 'root',
@@ -62,6 +64,7 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -750,11 +753,24 @@ export class AuthService {
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
-				userData = this.prepareUserData(userData);
-				this.currentUserService.setUserData(userData, true);
-				this.currentUserService?.setToken(token);
-				location.replace(this.currentUserService.getUserDefaultPage());
-				return { user: userData.user, token, refresh_token };
+				const decryptedUserData = this.prepareUserData(userData);
+				const rememberMe = isRememberMe();
+				// i did finalize to make sure that the current user data is set even if the set cookie request fails
+				this.nextJsIntegrationService
+					.setCurrentUserCookie({
+						userData: { ...decryptedUserData, refresh_token, token },
+						rememberMe,
+					})
+					.pipe(
+						finalize(() => {
+							this.currentUserService.setUserData(decryptedUserData, true, true, false);
+							this.currentUserService?.setToken(token);
+							location.replace(this.currentUserService.getUserDefaultPage());
+						}),
+					)
+					.subscribe();
+
+				return { user: decryptedUserData.user, token, refresh_token };
 			}),
 		);
 	}
@@ -928,19 +944,30 @@ export class AuthService {
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
-				userData = this.prepareUserData(userData);
-				this.currentUserService.setUserData(userData, true);
-				this.currentUserService?.setToken(token);
-				const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
-				if (withDelay) {
-					setTimeout(() => {
-						location.replace(redirectPath);
-					}, SWITCH_TO_DELEGATED_USER_DELAY);
-				} else {
-					location.replace(redirectPath);
-				}
+				const decryptedUserData = this.prepareUserData(userData);
+				const rememberMe = isRememberMe();
+				// i did finalize to make sure that the current user data is set even if the set cookie request fails
+				this.nextJsIntegrationService
+					.setCurrentUserCookie({
+						userData: { ...decryptedUserData, refresh_token, token },
+						rememberMe,
+					})
+					.pipe(
+						finalize(() => {
+							this.currentUserService.setUserData(decryptedUserData, rememberMe, true, false);
+							this.currentUserService?.setToken(token);
+							const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
 
-				return { user: userData.user, token, refresh_token };
+							if (withDelay) {
+								setTimeout(() => location.replace(redirectPath), SWITCH_TO_DELEGATED_USER_DELAY);
+							} else {
+								location.replace(redirectPath);
+							}
+						}),
+					)
+					.subscribe();
+
+				return { user: decryptedUserData.user, token, refresh_token };
 			}),
 		);
 	}

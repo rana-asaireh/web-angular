@@ -50,3 +50,11 @@ export function isEmptyValue({ value }: { value: any }): boolean {
 
 	return false;
 }
+
+export const isRememberMe = (): boolean => {
+	return !!localStorage.getItem('user');
+};
+
+export const getCurrentLanguage = (): string => {
+	return localStorage.getItem('language') || 'en';
+};

@@ -187,6 +187,7 @@ import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html
 import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
 import { AdminFullNamePipe } from './pipes/admin-full-name';
+import { FileUrlPipe } from './services/cache/file-url.pipe';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -361,6 +362,7 @@ const components = [
 	UserFullNameComponent,
 	OnHoldStatusComponent,
 	OrgStructureDetailsComponent,
+	FileUrlPipe,
 ];
 
 @NgModule({
@@ -393,6 +395,7 @@ const components = [
 		ConvertScorePipe,
 		getFieldTranslationPipe,
 		DecimalPipe,
+		FileUrlPipe,
 		LocalizedDatePipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],

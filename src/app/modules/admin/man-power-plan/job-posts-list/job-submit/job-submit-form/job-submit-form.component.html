@@ -789,16 +789,20 @@
 							class="ri-checkbox-circle-fill text-primary align-self-end fs-28 position-absolute"
 						></i>
 
-						<div class="benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
+						<div
+							class="benefit-icon"
+							*ngIf="benefit.icon | fileUrl | async as iconUrl"
+							[class.invisible]="!benefit.imageLoaded"
+						>
 							<img
 								draggable="false"
-								[src]="getBenefitsIconSrc({ fileKey: benefit.icon })"
+								[src]="iconUrl"
 								[alt]="benefitsCheckBoxes[i].label"
-								(error)="benefit.imageLoadError = true"
+								(load)="benefit.imageLoaded = true"
 							/>
 						</div>
 						<div
-							*ngIf="benefit.icon && benefit.imageLoadError"
+							*ngIf="benefit.icon && !benefit.imageLoaded"
 							class="benefit-icon d-flex justify-content-center align-items-center"
 						>
 							<i
