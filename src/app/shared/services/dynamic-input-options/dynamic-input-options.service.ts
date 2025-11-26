@@ -49,10 +49,10 @@ export class DynamicInputOptionsService {
 		);
 	}
 
-	loadJobPosts({ term }: { term: string }): Observable<DropdownValueOptionsList> {
-		return this.jobSeekerJobsService.getPublicJobsList({ term }).pipe(
-			map((data: ElasticResponse) => {
-				const options = data?.hits?.hits?.map((job: Hit) => {
+	loadJobPosts({ params }: { params?: URLSearchParams }): Observable<DropdownValueOptionsList> {
+		return this.jobSeekerJobsService.getPublicJobsList(params).pipe(
+			map((data: ElasticResponse) => ({
+				docs: data?.hits?.hits?.map((job: Hit) => {
 					const defaultTitle = job?._source?.basic_details?.title;
 					return {
 						_id: job._id,
@@ -60,9 +60,8 @@ export class DynamicInputOptionsService {
 							job?._source?.translations?.[this.currentLanguage]?.title || defaultTitle
 						}`,
 					};
-				});
-				return { docs: options };
-			}),
+				}),
+			})),
 		);
 	}
 }

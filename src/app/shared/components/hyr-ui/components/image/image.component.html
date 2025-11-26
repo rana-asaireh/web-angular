@@ -1,7 +1,7 @@
-<div *ngIf="image" [ngStyle]="{ width: width + 'px', height: height + 'px' }">
+<div *ngIf="image" [ngStyle]="{ width: withW100 ? '100%' : width + 'px', height: withH100 ? '100%' : height + 'px' }">
 	<img class="w-100 h-100" [ngClass]="[rounded]" [src]="image" (error)="handleImageError()" alt="" />
 </div>
-<div [ngStyle]="{ width: width + 'px', height: height + 'px' }" *ngIf="isLoading">
+<div [ngStyle]="{ width: withW100 ? '100%' : width + 'px', height: height + 'px' }" *ngIf="isLoading">
 	<hyr-skeleton-loader [minHeight]="height + 'px'" [rounded]="rounded"></hyr-skeleton-loader>
 </div>
 
@@ -11,7 +11,7 @@
 				 rounded,
 				 icon.backgroundColor,
 		 ]"
-	[ngStyle]="{ width: width + 'px', height: height + 'px' }"
+	[ngStyle]="{ width: withW100 ? '100%' : width + 'px', height: height + 'px' }"
 	class="d-flex justify-content-center align-items-center"
 >
 	<i [ngClass]="[icon.value, icon.fontWeight, icon.size, icon.color]"></i>
