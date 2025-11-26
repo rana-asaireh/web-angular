@@ -224,6 +224,7 @@ export class StageFormComponent implements OnInit {
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	isMultiPeriodJoiningDateCalendar = false;
 	isStageTemplateEnabled = false;
+	backUrl = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -248,6 +249,10 @@ export class StageFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
+			this.backUrl = this.isStageTemplateEnabled
+				? `/admin/stages-builder/templates/update/${this.templateId}`
+				: `/admin/stages-builder`;
+
 			// load stage data
 			this.loadStageData();
 		});
@@ -571,11 +576,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	redirectToTemplateDetails(): void {
-		this.router.navigate([
-			this.isStageTemplateEnabled
-				? `/admin/stages-builder/templates/update/${this.templateId}`
-				: `/admin/stages-builder`,
-		]);
+		this.router.navigate([this.backUrl]);
 	}
 
 	createStage(): void {
