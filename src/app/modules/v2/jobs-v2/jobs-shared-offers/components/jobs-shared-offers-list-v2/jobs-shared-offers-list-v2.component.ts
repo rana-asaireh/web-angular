@@ -15,8 +15,8 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
-import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
