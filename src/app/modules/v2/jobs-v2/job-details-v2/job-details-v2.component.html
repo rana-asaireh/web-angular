@@ -71,9 +71,11 @@
 						</span>
 						<span class="text-color">
 							<hyr-user-full-name
+								*ngIf="jobDetails?.created_by"
 								[user]="jobDetails?.created_by"
 								[delegatee]="jobDetails?.created_by?.delegatee"
 							></hyr-user-full-name>
+							<span *ngIf="!jobDetails?.created_by">{{ 'others.not_found' | translate }}</span>
 						</span>
 					</div>
 
