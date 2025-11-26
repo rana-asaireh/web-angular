@@ -1934,7 +1934,8 @@
         "minimum_number_of_references": "Minimum Number Of References",
         "form_description_en_label": "Description - English",
         "form_description_ar_label": "Description - Arabic",
-        "click_here": "Click Here"
+        "click_here": "Click Here",
+        "default_value": "Default Value"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

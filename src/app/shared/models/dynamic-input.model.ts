@@ -67,6 +67,7 @@ export interface DynamicInput {
 	add_signature?: boolean;
 	accepted_upload_types?: string[];
 	sectionKey?: string;
+	default_value?: string;
 }
 
 export interface DynamicInputConfigs {
