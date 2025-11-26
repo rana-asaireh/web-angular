@@ -51,7 +51,7 @@
 								<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
 							</span>
 							<span class="d-flex flex-md-nowrap fs-14 text-color">
-								{{ 'talent_acquisition.created_by' | translate }}:
+								<span class="mr-1">{{ 'talent_acquisition.created_by' | translate }}:</span>
 								<hyr-user-full-name
 									[user]="activeOffer?.created_by"
 									[delegatee]="activeOffer?.created_by?.delegatee"
