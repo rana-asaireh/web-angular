@@ -15,6 +15,7 @@ import { Item } from '@shared/models/dropdown-values.model';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
 import { Role, User } from '@shared/models/user.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -35,8 +36,8 @@ export class DynamicInputOptionsService {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	loadStageTemplates({ term }: { term: string }): Observable<StageTemplateList> {
-		return this.stageTemplateService.getTemplates({ query: term });
+	loadStageTemplates({ params }: { params?: Params }): Observable<StageTemplateList> {
+		return this.stageTemplateService.getTemplates({ query: params?.term });
 	}
 
 	loadStageTemplateById({ id }: { id: string }): Observable<StageTemplate> {
@@ -78,8 +79,8 @@ export class DynamicInputOptionsService {
 		);
 	}
 
-	loadOrgStructures({ term }: { term: string }): Observable<OrgStructureDocs> {
-		const param = { search: term };
+	loadOrgStructures({ params }: { params?: Params }): Observable<OrgStructureDocs> {
+		const param = { search: params?.term };
 		return this.orgStructureService.getCurrentUserOrgStructures(param).pipe(
 			map(data => {
 				return {
@@ -93,8 +94,8 @@ export class DynamicInputOptionsService {
 		);
 	}
 
-	loadUserRoles({ term }: { term: string }): Observable<ElasticResponse> {
-		const param = { name: term };
+	loadUserRoles({ params }: { params?: Params }): Observable<ElasticResponse> {
+		const param = { name: params?.term };
 		return this.rolesService.get(param).pipe(
 			map(data => {
 				return {
@@ -108,8 +109,8 @@ export class DynamicInputOptionsService {
 		);
 	}
 
-	loadRecruiterNames({ term }: { term: string }): Observable<any> {
-		const param = { role_key: 'recruiter', status: 'all', name: term };
+	loadRecruiterNames({ params }: { params?: Params }): Observable<any> {
+		const param = { role_key: 'recruiter', status: 'all', name: params?.term };
 		return this.usersService.getUsersList({ ...param }).pipe(
 			map(usersList => {
 				return {
