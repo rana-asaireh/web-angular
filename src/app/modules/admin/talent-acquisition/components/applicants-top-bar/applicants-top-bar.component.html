@@ -63,6 +63,7 @@
 		label="talent_acquisition.eligible_candidates"
 		[ngbTooltip]="'talent_acquisition.eligible_candidates' | translate"
 		[block]="true"
+		class="w-lg-100"
 		[routerLink]="['/admin/talent-acquisition/eligible-candidates/' + jobId]"
 		[disabled]="isPopulatingCv"
 	></hyr-button>
@@ -153,6 +154,7 @@
 		[stagesList]="stagesList"
 		[activeStage]="activeStage"
 		[jobPostId]="jobId"
+		[jobDetails]="jobDetails"
 		[selectedApplicantsIds]="selectedApplicantsIds"
 		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
 		(closeModal)="closeModal(false)"

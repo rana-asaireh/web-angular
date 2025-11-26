@@ -1,5 +1,7 @@
 <div class="d-flex flex-column w-100">
-	<span class="font-weight-bold">{{ profileFields.by | fullName }}</span>
+	<span class="font-weight-bold"
+		><hyr-user-full-name [user]="profileFields?.by" [delegatee]="profileFields?.delegatee"></hyr-user-full-name
+	></span>
 	<div class="text-body-color" *ngIf="profileFields?.by?.roles?.length">
 		<span *ngFor="let role of profileFields?.by?.roles; let i = index">
 			{{ role?.name }}

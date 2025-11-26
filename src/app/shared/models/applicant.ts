@@ -5,7 +5,7 @@ import { City, Country } from '@shared/models/countries-and-cities.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
-import { JobPostGETModel } from './job-post.model';
+import { Admin, JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
@@ -54,7 +54,7 @@ export interface JobSeeker {
 	facebook_url: string;
 	linkedin_url: string;
 	twitter_url: string;
-	skype_id: string;
+	microsoft_teams_url: string;
 	sector_experience: Item;
 	job_title: string;
 	functional_area: Item;
@@ -257,7 +257,17 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
+}
+
+export interface AdvancedMatchingScore {
+	total_score: number;
+	educations_score: number;
+	work_experiences_score: number;
+	skills_score: number;
+	overall_score_reason: string;
+	translations?: Translation;
 }
 
 export interface OnHold {
@@ -384,6 +394,7 @@ export interface SharedStatus {
 	stage: Stage[];
 	reason?: string;
 	by: string;
+	delegatee?: Admin;
 }
 export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'> & {
 	current_stage: Omit<CurrentStage, 'stage'> & { stage: string };

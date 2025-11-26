@@ -1,5 +1,8 @@
 {
     "talent_acquisition": {
+        "ai_analyzing" :"AI Analyzing",
+        "limited_alignment_description" : "Based on matching analysis, the candidate's profile does not strongly align with the key requirements of this role. The overall compatibility score is below our minimum threshold, indicating gaps in skills, experience, or role-specific qualifications. While there may be partial alignment, the profile does not sufficiently meet the criteria we are seeking for this position.",
+        "limited_alignment": "Limited Alignment",
         "candidate_put_on_hold":"Candidate has been put On Hold",
         "candidate_release_from_on_hold":"Candidate has been released from On Hold",
         "on_hold_status" : "On Hold",
@@ -10,6 +13,12 @@
         "candidate_put_on_hold_successfully": "Candidate has been put on hold successfully.",
         "candidate_released_from_on_hold_successfully": "Candidate has been released from on hold successfully.",
         "recruitment_team": "Recruitment Team",
+        "matching_rationale": "Matching Rationale",
+        "work_experience": "Work Experience",
+        "special_matching_score": "Special Matching Score",
+        "ai_matching_percentage": "AI Matching Percentage",
+        "education": "Education",
+        "candidate_cv": "Candidate CV",
         "handled_by_recruitment_team": "Handled by Recruitment Team",
         "should_be_handled_by_recruitment_team": "This item should be handled by the recruitment team",
         "download_process_logs": "Download Process Logs",
@@ -20,7 +29,9 @@
         "incharge_defined_successfully" : "Incharge users defined successfully ",
         "education_information" : "Education Information",
         "submission_date" : "Submission Date",
+        "submission_by": "Submission By",
         "schedule_interview" : "Schedule Interview",
+        "ai_skills": "Skills",
         "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",
@@ -598,8 +609,8 @@
         "application_ranked_successfully": "Application ranked successfully",
         "applied": "Applied",
         "questionnaires": "Questionnaires",
-        "handled_by": "Handled by {{handledBy}}",
-        "confirmed_by": "Confirmed by {{confirmedBy}}",
+        "handled_by": "Handled by",
+        "confirmed_by": "Confirmed by",
         "waiting_confirmation": "Waiting confirmation",
         "notice_period.1 week": "1 Week",
         "notice_period.2 weeks": "2 Weeks",
@@ -909,6 +920,7 @@
          "reference_name": "Reference Name",
         "contact_date": "Contact Date",
         "employer": "Employer",
-        "save_reference": "Save Reference"
+        "save_reference": "Save Reference",
+        "share_rejection_reason": "Share Rejection Reason with Candidate"
     }
 }

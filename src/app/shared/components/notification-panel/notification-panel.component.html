@@ -24,9 +24,9 @@
 							notification.notification_title
 						}}</b>
 						<hyr-date class="fs-12 mt-1" [date]="notification.created_at"></hyr-date>
-						<span class="d-flex mt-1 fs-12 text-warning" *ngIf="notification.on_behalf">
+						<span class="d-flex mt-1 fs-12 text-warning" *ngIf="notification?.on_behalf as onBehalfUser">
 							<span>{{ 'others.on_behalf' | translate }} </span>
-							<span class="ml-1 text-capitalize"> {{ notification.on_behalf | fullName }}</span>
+							<span class="ml-1 text-capitalize"> {{ onBehalfUser | fullName }}</span>
 						</span>
 					</div>
 				</div>

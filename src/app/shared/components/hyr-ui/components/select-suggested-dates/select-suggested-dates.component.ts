@@ -108,6 +108,11 @@ export class SelectSuggestedDatesComponent implements OnInit {
 	}
 
 	submitButtonClicked(): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
+
 		const formattedDates = this.formGroup?.value?.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };

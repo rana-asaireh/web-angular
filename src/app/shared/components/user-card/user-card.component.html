@@ -92,13 +92,13 @@
 
 <ng-template #defaultImage let-userImageClass="userImageClass">
 	<div class="d-flex align-items-center justify-content-center rounded-circle" [ngClass]="userImageClass">
-		<i class="ri-user-2-fill fs-24 text-primary"></i>
+		<i class="ri-user-3-fill fs-24 text-primary"></i>
 	</div>
 </ng-template>
 <ng-template #userInfo let-containerClass="containerClass" let-nameClass="nameClass" let-roleClass="roleClass">
 	<div [ngClass]="containerClass">
 		<div class="user-role font-weight-bold text-truncate" [ngClass]="nameClass">
-			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name || user?.full_name }}
+			{{ userFullName }}
 		</div>
 		<div class="user-role text-truncate" [ngbTooltip]="userRole" [ngClass]="roleClass">{{ userRole }}</div>
 	</div>
@@ -147,7 +147,7 @@
 		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER && !isJobseekerOnSystemOrRegistration"
 		(click)="redirectUserToDefaultPage()"
 	>
-		<i class="ri-user-2-fill fs-16 px-2" [ngClass]="iconClass"></i>
+		<i class="ri-user-3-fill fs-16 px-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2 font-weight-bold">{{ 'others.profile' | translate }}</span>
 	</button>
 	<button

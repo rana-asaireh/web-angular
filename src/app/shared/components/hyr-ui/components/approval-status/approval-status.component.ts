@@ -12,12 +12,13 @@ import { JoinArrayPipe } from '@shared/pipes/join-array.pipe';
 export class ApprovalStatusComponent implements OnChanges {
 	// TODO:unify user and Admin Types
 	@Input() approver?: Admin[] | Admin | any;
-	@Input() onBehalf?: Admin | any;
+	@Input() delegatee?: Admin | any;
 	@Input() status: APPROVAL_STATUS = APPROVAL_STATUS.PENDING;
 	@Input() isShowLast = false;
 	@Input() approverNameKey = 'full_name';
 	@Input() autoApprove = false;
 	approverName? = '';
+	onBehalfName? = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
@@ -29,11 +30,18 @@ export class ApprovalStatusComponent implements OnChanges {
 	}
 
 	generateApproverName(): void {
-		this.approverName = this.joinArrayPipe.transform(
+		const approversName = this.joinArrayPipe.transform(
 			Array.isArray(this.approver) ? this.approver : [this.approver],
 			this.approverNameKey,
 			this.translateService.instant('others.comma_v4'),
 		);
+
+		if (this.delegatee) {
+			this.approverName = this.delegatee.full_name;
+			this.onBehalfName = approversName;
+		} else {
+			this.approverName = approversName;
+		}
 	}
 
 	get getApprovalStatusKey(): string {
