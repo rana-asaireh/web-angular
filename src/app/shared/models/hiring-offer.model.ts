@@ -15,6 +15,7 @@ export interface CreatedBy {
 	last_name: string;
 	full_name?: string;
 	at?: string;
+	delegatee?: Admin;
 }
 
 export interface Approver {
@@ -28,7 +29,7 @@ export interface Approver {
 	auto_approve: boolean;
 	action_by: string;
 	action_at: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface ApproversData extends WithFullName {
@@ -42,6 +43,7 @@ export interface ApproversData extends WithFullName {
 	order: number;
 	approver: Admin;
 	action_by?: Admin;
+	delegatee?: Admin;
 	action_at?: Date;
 }
 

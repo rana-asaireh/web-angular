@@ -9,6 +9,7 @@ import {
 	InterviewSlot,
 	InterviewSlots,
 	JobSeeker,
+	sharedApplicant,
 	UploadCandidateCVForJobResponse,
 } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
@@ -147,7 +148,13 @@ export class TalentAcquisitionService {
 	 */
 	rejectCandidate(
 		applicationId: string,
-		reason: { reason?: string; caused_by: string; rejection_reason: string; notify_candidate: boolean },
+		reason: {
+			reason?: string;
+			caused_by: string;
+			rejection_reason: string;
+			notify_candidate: boolean;
+			share_rejection_reason?: boolean;
+		},
 	): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
@@ -201,6 +208,21 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	onHoldApplicationAction({
+		applicationId,
+		isOnHold,
+		reason,
+	}: {
+		applicationId: string;
+		isOnHold: boolean;
+		reason?: string;
+	}): Observable<{}> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.onHoldAction.replace('{id}', applicationId)}`, {
+			active: isOnHold,
+			reason,
+		});
 	}
 
 	/**
@@ -1252,6 +1274,7 @@ export class TalentAcquisitionService {
 		reference_company_name,
 		reference_job_title,
 		reference_phone_number,
+		submitted_by_reference = false,
 	}: {
 		applicationId: string;
 		reference_email: string;
@@ -1260,6 +1283,7 @@ export class TalentAcquisitionService {
 		reference_company_name?: string;
 		reference_job_title?: string;
 		reference_phone_number?: string;
+		submitted_by_reference?: boolean;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
@@ -1270,6 +1294,7 @@ export class TalentAcquisitionService {
 				reference_job_title,
 				reference_phone_number,
 				reference_feedback,
+				submitted_by_reference,
 			},
 		);
 	}
@@ -1371,5 +1396,9 @@ export class TalentAcquisitionService {
 					return isEvaluatorPartOfTheGroup && isCurrentUserPartOfTheGroup;
 				}))
 		);
+	}
+
+	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
+		return !!application?.on_hold?.active;
 	}
 }

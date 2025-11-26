@@ -40,18 +40,13 @@
 						[block]="true"
 					></hyr-button>
 					<hyr-button
-						*ngIf="
-							(websiteSettings?.job_seeker_can_reschedule_interview ||
-								websiteSettings?.enable_candidate_suggested_interview_dates) &&
-							activeInterview?.reschedule_suggestions &&
-							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
-						"
+						*ngIf="canShowRescheduleRequestButton"
 						type="btn-secondary"
 						label="talent_acquisition.reschedule_request"
-						[disabled]="isLoading"
 						(clicked)="openRescheduleRequestModal()"
 						icon="ri-restart-line"
 						class="w-lg-100"
+						[disabled]="!editableMode || isLoading"
 						[block]="true"
 					></hyr-button>
 				</div>
@@ -84,6 +79,16 @@
 							icon="ri-chat-history-line"
 							class="col-12 col-sm-auto p-0 ml-sm-auto"
 							blockOn="lg"
+						></hyr-button>
+						<hyr-button
+							*ngIf="canShowRescheduleRequestButton"
+							type="btn-secondary"
+							label="talent_acquisition.reschedule_request"
+							icon="ri-restart-line"
+							class="col-12 col-sm-auto p-0 ml-sm-auto"
+							blockOn="lg"
+							[disabled]="!editableMode || isLoading"
+							(clicked)="openRescheduleRequestModal()"
 						></hyr-button>
 					</div>
 				</div>
@@ -156,7 +161,9 @@
 						</ng-template>
 					</div>
 					<div class="d-flex justify-content-between">
-						<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
+						<div class="col-sm-9">
+							<ng-container [ngTemplateOutlet]="interviewDetailsTemplate"></ng-container>
+						</div>
 					</div>
 					<div class="border-top mt-2 pt-4" *ngIf="canRecruiterAcceptInterview || activeInterviewResponse">
 						<div class="d-flex" *ngIf="activeInterviewResponse">
@@ -622,6 +629,7 @@
 						*ngFor="let additionalInput of interviewAdditionalInputs"
 						[inputData]="additionalInput"
 						[formGroup]="additionalFormGroup"
+						[disabled]="!editableMode"
 						class="mb-3"
 					>
 					</hyr-dynamic-input-painter>
@@ -634,7 +642,11 @@
 	</ng-template>
 </hyr-primary-card-wrapper>
 
-<div id="evaluationResult" *ngIf="activeInterview" class="print-only p-2 text-left">
+<div
+	id="evaluationResult"
+	*ngIf="activeInterview && activeInterviewResponse && isPrintInterviewDetailsEnabled && !editMode"
+	class="print-only p-2 text-left"
+>
 	<div class="d-flex justify-content-center align-items-center border-bottom pb-2">
 		<hyr-logo></hyr-logo>
 	</div>
@@ -653,9 +665,14 @@
 			<span class="text-color"> :{{ activeInterview?.job_application?.job_post?.basic_details?.title }}</span>
 		</p>
 
-		<hyr-interview-details [interview]="activeInterview"></hyr-interview-details>
+		<ng-container [ngTemplateOutlet]="interviewDetailsTemplate"></ng-container>
+
 		<div class="mt-2">
 			<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 		</div>
 	</div>
 </div>
+
+<ng-template #interviewDetailsTemplate>
+	<hyr-interview-details *ngIf="activeInterview" [interview]="activeInterview"></hyr-interview-details>
+</ng-template>

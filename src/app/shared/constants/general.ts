@@ -130,8 +130,8 @@ export const INPUT_ACTION = {
 export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
-	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
-	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
+	MICROSOFT_TEAMS: /^(https?:\/\/)?teams\.microsoft\.com\/.*/,
+	TWITTER: /^(https?:\/\/)?(www\.)?x\.com\/[a-zA-Z0-9_]+\/?$/,
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
@@ -140,6 +140,7 @@ export const HTTPS_URL_REGEX = /^(https?:\/\/)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)
 export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const NUMBERS_REGEX = /^[0-9]+$/;
+export const POSITIVE_NEGATIVE_INTEGER_NUMBER = '^-?[0-9]*$';
 export const FIELD_INDEX_DECIMAL_FORMAT = '2.0';
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
@@ -155,6 +156,13 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILE_UPLOAD: 'file_upload',
 };
 
+export const BULK_FEEDBACK_FILTER_BY = {
+	MATCHING_SCORE: 'matching_score',
+	AGE: 'age',
+	EXPECTED_SALARY: 'expected_salary',
+	YEARS_OF_EXPERIENCE: 'years_of_experience',
+};
+
 // Regex will allow letters numbers and dashes only and up to one space only
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
@@ -162,6 +170,7 @@ export const LOGIN_PROVIDERS = {
 	SSO: 'sso',
 	UAE_PASS: 'uaepass',
 	SAML_SSO: 'saml sso',
+	NAFATH: 'nafath',
 };
 
 export const EXPORTABLE_FIELD_TYPE = {
@@ -302,7 +311,7 @@ export const PROFILE_SOCIAL_MEDIA = {
 	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
 	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
 	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
-	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
+	MICROSOFT_TEAMS: { key: 'microsoft_teams_url', icon: 'icomoon-microsoftteams' },
 };
 
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
@@ -399,3 +408,5 @@ export const TEXT_DIRECTIONS = {
 export const MIME_TYPES = {
 	html: 'text/html',
 };
+
+export const MATCHING_SCORE_PENDING = undefined;

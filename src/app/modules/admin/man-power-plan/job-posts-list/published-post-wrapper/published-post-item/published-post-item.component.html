@@ -17,7 +17,7 @@
 
 			<div class="d-flex col-xl-auto flex-wrap-reverse align-items-center no-gutters justify-content-end gap-1">
 				<hyr-job-post-pretty-status
-					class="d-flex justify-content-end col-12 col-xl-auto"
+					class="d-flex justify-content-end col-12 col-xxl-auto"
 					[status]="jobPost.latest_status.status"
 					[showInRow]="true"
 				></hyr-job-post-pretty-status>
@@ -62,9 +62,11 @@
 
 					<div class="d-flex align-items-center text-capitalize" *ngIf="jobPost?.created_by?.full_name">
 						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
+
 						<hyr-name-container
 							background="bg-gold-100"
-							[names]="[jobPost.created_by.full_name]"
+							[user]="jobPost.created_by"
+							[delegatee]="jobPost.created_by.delegatee"
 						></hyr-name-container>
 					</div>
 
@@ -75,6 +77,12 @@
 					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
+					</div>
+					<div class="mt-1 text-color">
+						{{ 'man_power_plan.visible_to_jobseeker' | translate }}:
+						<span class="text-dark">{{
+							(jobPost?.visible_to_jobseeker ? 'man_power_plan.yes' : 'man_power_plan.no') | translate
+						}}</span>
 					</div>
 				</div>
 				<div>

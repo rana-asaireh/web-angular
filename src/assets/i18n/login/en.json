@@ -67,6 +67,12 @@
     "register": "Sign Up",
     "sso_signup_type_msg": "You don't have an account yet. Please select the type of account you would like to create",
     "sso_not_logged_in": "Please login using SSO first",
-    "sso_request_sent": "Your login request has been sent successfully, Please wait for admin approval so you can login"
+    "sso_request_sent": "Your login request has been sent successfully, Please wait for admin approval so you can login",
+    "login_sso_label": "Sign In Using",
+    "nafath_login": "Nafath Login",
+    "id": "Id",
+    "submit_login_request": "Submit Login Request",
+    "new_user_created_please_confirm": "New user created successfully, Please confirm your email to complete the registration",
+    "new_user_email_needed": "We dont have your account, please enter your email to create a new account"
 }
 }

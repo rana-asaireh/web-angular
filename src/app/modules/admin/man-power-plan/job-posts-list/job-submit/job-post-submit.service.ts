@@ -29,12 +29,13 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
-import { SelectedInviewsData } from '@shared/models/inviews.model';
+import { InviewsTargetedProfileGetModel, InviewsType, SelectedInviewsData } from '@shared/models/inviews.model';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
+import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
 
 @Injectable({
 	providedIn: 'root',
@@ -255,7 +256,7 @@ export class JobPostSubmitService {
 			minimum_education: !!isEducationRequirementVisible,
 			job_type: !!isJobTypeVisible,
 			languages: !!isLanguagesVisible,
-			date_published: !visibilityFormStatus?.publishingDate ? true : !!publishingDate,
+			date_published: !visibilityFormStatus?.publishingDate ? false : !!publishingDate,
 		};
 		const benefits = Object.keys(benefitsFormGroup || {}).filter(key => benefitsFormGroup[key]);
 		if (basicDetailsOnly) {
@@ -383,7 +384,7 @@ export class JobPostSubmitService {
 	generateInviewsJobsData(
 		formData: any,
 		selectedInviewsData: SelectedInviewsData,
-	): { stage_id: string; inviews_job_post: string; target_profile: string }[] {
+	): { stage_id: string; inviews_job_post: string; target_profile?: string }[] {
 		const inviewsStages: string[] = formData.stages?.filter((stage: string) => {
 			return (
 				selectedInviewsData?.[`inviews${stage}`] &&
@@ -391,11 +392,15 @@ export class JobPostSubmitService {
 			);
 		});
 		return inviewsStages?.map(inviewsStage => {
+			const isAiTechnicalInterview =
+				((selectedInviewsData[`inviews_target_profile${inviewsStage}`] as InviewsTargetedProfileGetModel)
+					?.target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW;
 			return {
 				stage_id: inviewsStage,
 				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
 				target_profile: selectedInviewsData[`inviews_target_profile${inviewsStage}`] as string,
 				interview_language: formData[`inviews_language${inviewsStage}`] as string,
+				ai_technical_interview: isAiTechnicalInterview ? (formData.inviews_interview as string) : undefined,
 			};
 		});
 	}
@@ -632,11 +637,14 @@ export class JobPostSubmitService {
 				selectedInviewsData[`inviews${job.stage_id}`] = job.inviews_job_post;
 				selectedInviewsData[`inviews_target_profile${job.stage_id}`] = job.target_profile;
 				selectedInviewsData[`inviews_language${job.stage_id}`] = job.interview_language;
-
 				(jobPostFormModel as any)[`inviews_target_profile${job.stage_id}`] = job.target_profile?._id;
+				const aiTechnicalInterview = job.ai_technical_interview;
+				if (aiTechnicalInterview) {
+					(jobPostFormModel as any).ai_inviews_language = job.interview_language;
+					selectedInviewsData.inviews_interview = aiTechnicalInterview as string;
+				}
 			});
 		}
-
 		return jobPostFormModel;
 	}
 

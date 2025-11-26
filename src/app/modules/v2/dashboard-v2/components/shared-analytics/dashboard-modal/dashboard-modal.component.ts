@@ -10,6 +10,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { TranslateService } from '@ngx-translate/core';
+import { MOBILE_NUMBER } from '@shared/constants/dashboard';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -44,6 +45,7 @@ export class DashboardModalComponent implements OnInit {
 	jobTitle: DynamicInput | undefined;
 	params!: any;
 	modalSchema!: ModalWrapper;
+	MOBILE_NUMBER = MOBILE_NUMBER;
 	sortTypeInput: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'order',
@@ -163,7 +165,7 @@ export class DashboardModalComponent implements OnInit {
 		this.jobListService
 			.getOfferJobTitles({
 				term: event?.data?.term || '',
-				rejected: this.isRejectedOfferType,
+				offer_status: this.isRejectedOfferType ? 0 : 1,
 				...this.activatedRoute.snapshot.queryParams,
 			})
 			.subscribe((data: { docs: { title: string }[] }) => {

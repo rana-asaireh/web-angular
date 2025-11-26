@@ -19,7 +19,6 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	EXTENDED_INPUT_BUILDER_TYPES,
-	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
 	TEXT_BOX_INPUT_TYPE,
 	WILD_SLIDER,
@@ -355,7 +354,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
-						extensions: this.generateFileExtensions(this.inputData?.validations?.isIn),
+						extensions: this.inputsGenerator.generateFileExtensions({
+							acceptTypes: this.inputData?.validations?.isIn,
+						}),
 						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
@@ -550,8 +551,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
 		const item = inputData.options?.find((option: Option) => {
-			return option.option === $event.id;
+			return (
+				option.option === $event.value || // matches on "1st"
+				option._id === $event.key || // matches on db _id
+				option._id === $event.id // matches if dropdown passed numeric id
+			);
 		});
+
 		if (item?.with_comment) {
 			this.addCommentControl();
 		} else {
@@ -617,22 +623,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 		return dateValue;
-	}
-
-	generateFileExtensions(acceptTypes: string[]): string[] {
-		const extensions: string[] = [];
-		if (acceptTypes?.length) {
-			acceptTypes.forEach((type: string) => {
-				if (EXTENSIONS_MAP[type]) {
-					extensions.push(...EXTENSIONS_MAP[type]);
-				}
-			});
-		} else {
-			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
-				extensions.push(...extension);
-			});
-		}
-		return extensions;
 	}
 
 	fileInputupdated(event: any): void {

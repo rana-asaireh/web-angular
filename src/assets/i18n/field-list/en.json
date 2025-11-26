@@ -1,8 +1,12 @@
 {
     "fields_list": {
+        "Is Internal": "Is Internal",
+        "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",
         "internal_data_hub" : "Internal Data Hub",
         "stage_name":"Stage Name",
+        "pending_shared_applicants":"Pending Shared Applicants",
+        "completed_shared_applicants":"Completed Shared Applicants",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
         "start_date_certificate": "Start Date",
@@ -356,6 +360,13 @@
         "country_of_issue": "Country Of Issue",
         "action_type": "Action Type",
         "module": "Module",
-        "budget_vacancy_approval": "Budget Vacancy Approval"
+        "budget_vacancy_approval": "Budget Vacancy Approval",
+        "XLSX": "Xlsx",
+        "XLS": "Xls",
+        "PDF": "Pdf",
+        "DOC": "Doc",
+        "DOCX": "Docx",
+        "IMAGE": "Images",
+        "VIDEO": "Videos"
     }
 }

@@ -16,6 +16,21 @@ import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
 import { AgencyApplicationsListItemsComponent } from '@v2/agency-v2/components/agency-applications-list-items/agency-applications-list-items.component';
 import { AgencyCandidatesComponent } from './agency-candidates/agency-candidates.component';
 import { AgencyCandidateGuard } from './guards/agencyCandidate.guard';
+import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
+
+const sharedApplicationsRoutes = [
+	{
+		path: 'pending',
+		data: { checkListStatus: SHARED_APPLICANTS_STATUS.PENDING },
+		component: AgencyApplicationsListItemsComponent,
+	},
+	{
+		path: 'completed',
+		data: { checkListStatus: SHARED_APPLICANTS_STATUS.COMPLETED },
+		component: AgencyApplicationsListItemsComponent,
+	},
+];
+
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
 	{
@@ -28,7 +43,7 @@ const routes: Routes = [
 			{
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
-				children: [{ path: '', component: AgencyApplicationsListItemsComponent }],
+				children: sharedApplicationsRoutes,
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
@@ -44,7 +59,7 @@ const routes: Routes = [
 			{
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
-				children: [{ path: '', component: AgencyApplicationsListItemsComponent }],
+				children: sharedApplicationsRoutes,
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },

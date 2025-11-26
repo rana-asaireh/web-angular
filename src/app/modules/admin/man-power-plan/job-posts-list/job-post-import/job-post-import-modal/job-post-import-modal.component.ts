@@ -122,49 +122,65 @@ export class JobPostImportModalComponent implements OnInit {
 				// to prevent user from upload a file when the first still uploading
 				this.bulkJobPosts = { ...this.bulkJobPosts, config: { ...this.bulkJobPosts?.config, disabled: true } };
 				const rows: any[] = [];
-				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
-					let header: Excel.Row;
-					sheet?.eachRow((row, index) => {
-						if (index > 1) {
-							try {
-								const rowObject = this.jobPostImportService.parseRow(row, header, this.websiteSettings);
-								this.progress = index;
-								rows.push(rowObject);
-							} catch (e: any) {
-								this.toastService.show(
-									this.translateService.instant(`${e?.message} at row: ${index}`),
-									{
-										classname: 'bg-danger text-light',
-									},
-								);
-								this.loading = false;
+				wb.xlsx
+					.load(buffer as any)
+					.then(workbook => {
+						const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
+						let header: Excel.Row;
+						sheet?.eachRow((row, index) => {
+							if (index > 1) {
+								try {
+									const rowObject = this.jobPostImportService.parseRow(
+										row,
+										header,
+										this.websiteSettings,
+									);
+									this.progress = index;
+									rows.push(rowObject);
+								} catch (e: any) {
+									this.toastService.show(
+										this.translateService.instant(`${e?.message} at row: ${index}`),
+										{
+											classname: 'bg-danger text-light',
+										},
+									);
+									this.loading = false;
+								}
+							} else {
+								header = row;
 							}
-						} else {
-							header = row;
-						}
-						this.bulkJobPosts = {
-							...this.bulkJobPosts,
-							config: { ...this.bulkJobPosts?.config, disabled: false },
-						};
-					});
-					if (rows.length) {
-						this.jobsList = rows;
-					}
-					if (this.progress === sheet?.rowCount) {
-						setTimeout(() => {
-							this.loading = false;
-						}, 1000);
-					}
-					if (!sheet) {
-						this.toastService.show(this.translateService.instant('man_power_plan.wrong_template'), {
-							classname: 'bg-danger text-light',
+							this.bulkJobPosts = {
+								...this.bulkJobPosts,
+								config: { ...this.bulkJobPosts?.config, disabled: false },
+							};
 						});
-						this.loading = false;
-					}
-				});
+						if (rows.length) {
+							this.jobsList = rows;
+						}
+						if (this.progress === sheet?.rowCount) {
+							setTimeout(() => {
+								this.loading = false;
+							}, 1000);
+						}
+						if (!sheet) {
+							this.toastService.show(this.translateService.instant('man_power_plan.wrong_template'), {
+								classname: 'bg-danger text-light',
+							});
+							this.resetFile();
+						}
+					})
+					.catch(() => {
+						this.resetFile();
+					});
 			}
 		};
 		return subject.asObservable();
+	}
+	resetFile(): void {
+		this.loading = false;
+		this.bulkJobPosts = {
+			...this.bulkJobPosts,
+			config: { ...this.bulkJobPosts?.config, disabled: false },
+		};
 	}
 }

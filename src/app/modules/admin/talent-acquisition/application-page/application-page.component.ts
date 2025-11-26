@@ -25,6 +25,8 @@ import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-na
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -33,6 +35,7 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 })
 export class ApplicationPageComponent extends BaseSubscriptionComponent implements OnInit, OnDestroy {
 	@Output() stageToViewChange = new EventEmitter();
+	isLoading = true;
 	stageToView: Stage | undefined;
 	applicationId = '';
 	application!: Applicant;
@@ -70,12 +73,14 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+		APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
 	agencyBackLink: { link: string } = { link: '' };
+	websiteSettings!: WebsiteSettings;
 	getClickableLink = getClickableLink;
-
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -88,6 +93,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		private translateService: TranslateService,
 		private mainNavService: MainNavMenuService,
 		private socketEventsService: SocketEventsService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		super();
 	}
@@ -116,6 +122,11 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		}
 		this.mainNavService.hideSlider = true;
 		this.subscribeToBannedCandidateEvent();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfile(id: string): void {
@@ -130,25 +141,32 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 	}
 
 	loadApplication(): void {
+		this.isLoading = true;
 		this.talentAcquisitionService
 			.getApplicationById(this.applicationId, {
 				...this.route.snapshot.queryParams,
 				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
-					stage: this.route.snapshot.queryParams?.['selected-stage'],
+					stages: this.route.snapshot.queryParams?.['selected-stage'],
 				}),
 				with_navigators: true,
 			})
-			.subscribe(data => {
-				this.application = data;
-				// stageToview = current stage after move application to next/previous stage
-				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
-					return stage._id === this.application?.current_stage.stage._id;
-				});
-				this.checklistValues = [];
-				this.checkIfHasNextAndPreviousApplication();
-				this.loadProfile(data.jobseeker._id);
-				this.loadJobPost(data.job_post._id);
-			});
+			.subscribe(
+				data => {
+					this.application = data;
+					// stageToview = current stage after move application to next/previous stage
+					this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+						return stage._id === this.application?.current_stage.stage._id;
+					});
+					this.checklistValues = [];
+					this.checkIfHasNextAndPreviousApplication();
+					this.loadProfile(data.jobseeker._id);
+					this.loadJobPost(data.job_post._id);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	checkIfHasNextAndPreviousApplication(): void {
@@ -246,9 +264,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		this.talentAcquisitionService
 			.getNextApplication(this.applicationId, {
 				...this.route.snapshot.queryParams,
-				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
-					stages: this.route.snapshot.queryParams?.['selected-stage'],
-				}),
+				stages: this.application?.current_stage?.stage?._id,
 				job_post: this.application.job_post._id,
 				navigator: navigatorDirection,
 			})

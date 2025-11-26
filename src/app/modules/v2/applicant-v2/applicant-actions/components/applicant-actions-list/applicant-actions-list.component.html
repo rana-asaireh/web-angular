@@ -11,7 +11,11 @@
 				*ngIf="action.isAllowed"
 				[ngClass]="primaryActionKeys.includes(action.key) ? '' : 'd-none d-' + showOn + '-block'"
 				[icon]="action.icon"
-				[disabled]="!action.isAllowed || (action.actionName === 'shareToAgency' && !!applicantData.shared_with)"
+				[disabled]="
+					!action.isAllowed ||
+					(action.actionName === 'shareToAgency' && !!applicantData.shared_with) ||
+					!!action?.disabled
+				"
 				(clicked)="action.type !== 'custom' ? showModal(action) : action?.action()"
 				type="btn-outline-dark-primary"
 				[ngbTooltip]="action!.label ? (action.label | translate) : ('man_power_plan.actions' | translate)"

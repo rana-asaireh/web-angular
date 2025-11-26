@@ -1,0 +1,14 @@
+<div class="d-flex flex-column gap-2 m-0 form-group">
+	<hyr-dynamic-input-painter [inputData]="rejectedBy" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	<hr class="w-100 m-0" />
+	<hyr-dynamic-input-painter
+		[inputData]="rejectionReason"
+		[formGroup]="formGroup"
+		(dropDownChanged)="rejectionReasonChanged()"
+	></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		[inputData]="reason"
+		[formGroup]="formGroup"
+		*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
+	></hyr-dynamic-input-painter>
+</div>

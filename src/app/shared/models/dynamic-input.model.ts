@@ -65,10 +65,13 @@ export interface DynamicInput {
 	minimum_number_of_references?: number;
 	is_joining_date_time?: boolean;
 	add_signature?: boolean;
+	accepted_upload_types?: string[];
+	sectionKey?: string;
 }
 
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
+	is_hidden_for_dependency?: boolean;
 	prefix?: string;
 	hint?: FieldHint;
 	mainHint?: string;
@@ -84,6 +87,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	is_disabled_from_integration?: boolean;
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
