@@ -19,7 +19,7 @@ import { Item } from './dropdown-values.model';
 import { User } from './user.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
-import { ApproversData } from '@shared/models/hiring-offer.model';
+import { ApproversData, OnsiteInvitationModel } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
@@ -210,6 +210,7 @@ export interface JobOffer {
 	stage: string;
 	salary_to_be_offered?: number;
 	approvers?: ApproversData[];
+	onsite_invitation?: OnsiteInvitationModel;
 }
 
 export interface Applicant {

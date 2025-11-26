@@ -182,4 +182,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		this.closeModal();
 		this.rejectOffer(event);
 	}
+	shouldShowOnsiteInvitation(): boolean {
+		return !!(this.websiteSettings?.enable_onsite_offer_invitation && this.activeOffer?.onsite_invitation);
+	}
 }
