@@ -158,6 +158,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isHrAvatarStage = false;
+	checkIsStageReadyToClickMainAction = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -619,6 +620,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		caused_by: string;
 		rejection_reason: string;
 		notify_candidate: boolean;
+		share_rejection_reason?: boolean;
 	}): void {
 		this.isLoading = true;
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(
@@ -1136,16 +1138,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	}
 
 	openMoveToUnsuccessfulModal(): void {
+		const { share_rejection_reason_enabled, notify_candidate } = this.websiteSettings;
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage;
-		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
+		modalReference.componentInstance.notifyCandidateWebsiteSettings = notify_candidate;
+		modalReference.componentInstance.shareRejectionReasonEnabled = share_rejection_reason_enabled;
 		modalReference.result.then(
 			(rejectionReason: {
 				reason?: string;
 				caused_by: string;
 				rejection_reason: string;
 				notify_candidate: boolean;
+				share_rejection_reason?: boolean;
 			}) => {
 				this.moveToUnsuccessful(rejectionReason);
 			},
@@ -1358,6 +1363,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 	isHrAvatarIntegrationStage(): void {
 		this.isHrAvatarStage = this.hrAvatarIntegrationService.isHrAvatarStage({ currentStage: this.currentStage });
+	}
+
+	setCheckIsStageReadyToClickMainAction({ value }: { value: boolean }): void {
+		this.checkIsStageReadyToClickMainAction = value;
 	}
 
 	ngOnDestroy(): void {

@@ -24,6 +24,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
+import { Approver as ApproverCheckListItem } from '@shared/models/stages.model';
 import { Admin } from '@shared/models/admin.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
@@ -406,7 +407,13 @@ export class JobPostListService {
 		);
 	}
 
-	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+	getAllPendingJobs(body: {
+		ids: string[];
+		lang?: string;
+		reason?: string;
+		fetch_only: boolean;
+		org_structure?: string;
+	}): Observable<any> {
 		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
 			map((data: any) => {
 				return data;
@@ -710,6 +717,16 @@ export class JobPostListService {
 
 	isUserCurrentApprover({ approvers, currentUserId }: { approvers: Admin[]; currentUserId: string }): boolean {
 		return !!approvers?.some(({ _id }) => _id === currentUserId);
+	}
+
+	isUserCurrentApproverHasCanConfirm({
+		approvers,
+		currentUserId,
+	}: {
+		approvers?: ApproverCheckListItem[];
+		currentUserId: string;
+	}): boolean {
+		return !!approvers?.some(({ action_by }) => action_by?._id === currentUserId);
 	}
 
 	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {

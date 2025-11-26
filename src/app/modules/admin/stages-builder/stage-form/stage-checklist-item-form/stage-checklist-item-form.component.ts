@@ -1108,8 +1108,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 	documentUploadUpdated({ checked }: { checked: boolean }): void {
 		const allowedUploadTypesFormControl = this.form?.get(this.allowedUploadTypesInput.key);
 		if (checked) {
-			// by default its disabled, it will be enabled if its available for jobseeker.
-			this.enableDisableControl(this.candidateCanConfirm.key, false);
 			// incase of editMode, we need to handle previous selected data if DYNAMIC
 			this.inputTypeChanged({ id: this.itemObject?.input_definition?.type });
 			this.showCanApprove = true;
@@ -1279,10 +1277,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					//If the Recruiter is selected as in charge and the "Available for Jobseeker" checkbox is disabled, then both the Candidate and Recruiter should be disabled as approvers.
 					if (!candidateIncharageValue) {
 						this.approversList.forEach(key => {
-							this.enableDisableControl(
-								key,
-								!['recruiterCanConfirm', 'candidateCanConfirm'].includes(key),
-							);
+							this.enableDisableControl(key, !['recruiterCanConfirm'].includes(key));
 						});
 					} else {
 						// If it is disabled and both the candidate and the recruiter are in charge, the system should allow me to add the recruiter as an approver
@@ -1329,7 +1324,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(
 						this.candidateCanConfirm.key,
-						!formValue[this.uploadFromCandidate.key] && lastInchargeLevel?.[this.availableForJobSeeker.key],
+						!lastInchargeLevel?.[this.uploadFromCandidate.key],
 					);
 					this.enableDisableCanApprovers({
 						key: this.officerCanConfirm.key,

@@ -182,6 +182,7 @@ export interface WebsiteSettings {
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
+	enable_advanced_ai_matching: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	weighted_form_enabled: boolean;
@@ -199,6 +200,7 @@ export interface WebsiteSettings {
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	share_rejection_reason_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {

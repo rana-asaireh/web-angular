@@ -49,6 +49,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	canShowNotifyBccStakeHolder = false;
 	shouldCloseJob = false;
 	closeJobFormValues?: JobCloseOptions;
+	shareRejectionReasonEnabled?: boolean;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -155,6 +156,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
 				confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
 				isMoveCandidateAction: true,
+				shareRejectionReasonEnabled: this.shareRejectionReasonEnabled,
 			})
 			.subscribe(
 				(formValue: JobCloseOptions) => {
@@ -280,5 +282,11 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initNotifyCandidateInput(!websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
+		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
+	}
+
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 }

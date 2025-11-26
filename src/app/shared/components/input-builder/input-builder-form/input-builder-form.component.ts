@@ -403,6 +403,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			required: true,
 		},
 		config: {
+			isDisabled: true,
 			min: 1,
 		},
 		value: 1,
@@ -415,6 +416,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			required: true,
 		},
 		config: {
+			isDisabled: true,
 			min: 1,
 		},
 		value: 1,

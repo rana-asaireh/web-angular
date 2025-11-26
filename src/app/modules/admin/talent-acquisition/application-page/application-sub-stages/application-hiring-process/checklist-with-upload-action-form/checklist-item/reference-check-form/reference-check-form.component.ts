@@ -94,6 +94,14 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			exists: true,
 		},
 	};
+	submissionBy: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		key: 'submission_by',
+		label: 'talent_acquisition.submission_by',
+		validations: {
+			exists: true,
+		},
+	};
 	questionInput: DynamicInput = {
 		key: 'question',
 		label: 'talent_acquisition.question',
@@ -226,6 +234,9 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 							  )
 							: '',
 					],
+					[this.submissionBy.key]: [
+						referenceCheck?.created_by?.full_name ? referenceCheck.created_by.full_name : '',
+					],
 				}),
 			[this.questionsCounter.key]: [1],
 			...(this.canShowFeedbackSection && {
@@ -254,7 +265,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	}
 
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
-		return !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
+		return !this.editableMode || !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
 	}
 
 	addFeedbackQuestion({ index }: { index: number }): void {

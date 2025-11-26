@@ -100,7 +100,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
-			this.selectedOrgStructId = this.queryParams?.org;
+			this.selectedOrgStructId = this.queryParams?.org_structure;
 			this.received = !(this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT);
 			this.form.controls?.jobRequisitionType.setValue(
 				this.queryParams.requisitionType || JOB_POST_GENERAL.RECEIVED,
@@ -229,6 +229,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.selectedJobs = [];
+		this.selectedJobPostList = [];
+		this.selectAllJobs = false;
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
@@ -348,6 +351,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			.getAllPendingJobs({
 				ids: [],
 				fetch_only: true,
+				...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			})
 			.subscribe(
 				pedningJobs => {
