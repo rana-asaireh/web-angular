@@ -312,7 +312,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
 			answer: selectedDate || answer,
-			validations: { ...inputDefinition?.validations, min: generateDateObject(new Date()) },
+			validations: {
+				...inputDefinition?.validations,
+				exists: this.item.required_field,
+				min: generateDateObject(new Date()),
+			},
 			config: {
 				...inputDefinition?.config,
 				...((inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) && {
