@@ -692,6 +692,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		caused_by: string;
 		reason?: string;
 		notify_candidate: boolean;
+		share_rejection_reason?: boolean;
 	}): void {
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
@@ -970,6 +971,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	openRejectCandidateModal(): void {
 		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		ref.componentInstance.enableNotifyCandidate = true;
+		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);

@@ -65,7 +65,7 @@
 							[ngbTooltip]="
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_reviewed_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -73,7 +73,7 @@
 							{{
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_reviewed_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -90,7 +90,7 @@
 							[ngbTooltip]="
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_rejected_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -98,7 +98,7 @@
 							{{
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_rejected_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -114,7 +114,7 @@
 							[ngbTooltip]="
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -122,7 +122,7 @@
 							{{
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -150,7 +150,7 @@
 									'talent_acquisition.candidate_has_been_sent_to' | translate,
 									translateField(stage.stage),
 									'talent_acquisition.by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 						>
@@ -159,7 +159,7 @@
 									'talent_acquisition.candidate_has_been_sent_to' | translate,
 									translateField(stage.stage),
 									'talent_acquisition.by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -234,7 +234,7 @@
 			</span>
 			<span class="text-capitalize font-weight-bold" *ngIf="comment?.by?.full_name as userFullName">
 				<span>{{ 'others.by' | translate }}</span>
-				{{ userFullName }}
+				<hyr-user-full-name [user]="comment?.by" [delegatee]="comment?.delegatee"></hyr-user-full-name>
 			</span>
 
 			<p

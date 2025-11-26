@@ -246,6 +246,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										this.isLoading = false;
 									},
 								);
+						} else {
+							setTimeout(() => {
+								this.isLoading = false;
+							}, 2000);
 						}
 						this.isHiringManagerComment = !!response.comment;
 						this.languagesKnownData = this.jobPost?.preferable?.languages?.map(({ language, level }) => ({
@@ -1081,7 +1085,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	onRegistrationFormValueExists({ value }: { value: boolean }): void {
-		this.registrationFormIncludesMissingValues = value;
+		// if user cleared the registration form, then force "false"
+		const hasSelectedForms = this.formInitialValue.jobseeker_registration_form?.length > 0;
+		this.registrationFormIncludesMissingValues = value && !hasSelectedForms;
 	}
 
 	ngOnDestroy(): void {

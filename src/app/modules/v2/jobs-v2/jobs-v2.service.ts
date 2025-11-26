@@ -151,8 +151,9 @@ export class JobsV2Service {
 		isCandidateStatusesNotFound: boolean;
 		isCanAcceptRejectOffer: boolean;
 		isAcceptedByApprovers: boolean;
+		isOfferApproverStatusPending: boolean;
 	} {
-		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
+		const { approved_by_jobseeker, approved_by_approvers, current_approver, approvers } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
 		const approversApprovalStatus = approved_by_approvers;
 
@@ -172,6 +173,7 @@ export class JobsV2Service {
 		let isCandidateStatusRejected = false;
 		let isCandidateStatusAccepted = false;
 		let isCandidateStatusPending = false;
+		let isOfferApproverStatusPending = false;
 		let isCandidateOfferStatusExpired = false;
 		let isCandidateStatusesNotFound = false;
 		let isCanAcceptRejectOffer = false;
@@ -192,6 +194,7 @@ export class JobsV2Service {
 			isCandidateStatusRejected = isRejectedByJobseeker;
 			isCandidateStatusAccepted = isAcceptedByJobseeker;
 			isCandidateStatusPending = isPendingByJobseeker;
+			isOfferApproverStatusPending = isPendingByApprovers && !!approvers?.length;
 			isCandidateOfferStatusExpired = isExpiredByJobseeker;
 		}
 		isCandidateStatusesNotFound =
@@ -208,6 +211,7 @@ export class JobsV2Service {
 			isCandidateStatusRejected,
 			isCandidateStatusAccepted,
 			isCandidateStatusPending,
+			isOfferApproverStatusPending,
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
@@ -275,16 +279,19 @@ export class JobsV2Service {
 		hiringManagers,
 		confirmationMessage,
 		isMoveCandidateAction = false,
+		shareRejectionReasonEnabled,
 	}: {
 		hiringManagers: JobPostHiringManager[];
 		confirmationMessage?: string;
 		isMoveCandidateAction?: boolean;
+		shareRejectionReasonEnabled?: boolean;
 	}): Observable<JobCloseOptions> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
 			modalReference.componentInstance.confirmationMessage = confirmationMessage ?? '';
 			modalReference.componentInstance.isMoveCandidateAction = isMoveCandidateAction;
+			modalReference.componentInstance.shareRejectionReasonEnabled = shareRejectionReasonEnabled;
 			modalReference.result
 				.then((formValue: JobCloseOptions) => {
 					subscribe.next(formValue);

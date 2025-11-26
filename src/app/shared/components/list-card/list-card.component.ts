@@ -1,13 +1,11 @@
-import { Component, Input, OnInit, Output, EventEmitter, ContentChild, TemplateRef } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { Component, Input, Output, EventEmitter, ContentChild, TemplateRef } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { FilesService } from '@shared/services/files.service';
 @Component({
 	selector: 'hyr-list-card',
 	templateUrl: './list-card.component.html',
 	styleUrls: ['./list-card.component.scss'],
 })
-export class ListCardComponent implements OnInit {
+export class ListCardComponent {
 	@ContentChild('actionsTemplate') actionsTemplateRef!: TemplateRef<any>;
 	@Input() id?: any = null;
 	@Input() label: any = null;
@@ -33,13 +31,4 @@ export class ListCardComponent implements OnInit {
 	iconError = false;
 	icon = '';
 	imageLoaded = false;
-
-	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
-
-	ngOnInit(): void {
-		this.filesService.getFile(this.iconPath).subscribe(res => {
-			const objectURL = URL.createObjectURL(res);
-			this.icon = this.sanitizer.bypassSecurityTrustUrl(objectURL) as string;
-		});
-	}
 }
