@@ -1,4 +1,7 @@
-<h6 class="font-weight-bold mb-2">{{ 'talent_acquisition.reference_check' | translate }}</h6>
+<h6 class="font-weight-bold mb-2">
+	{{ 'talent_acquisition.reference_check' | translate }}
+	<hyr-required-field-indicator *ngIf="item?.required_field"></hyr-required-field-indicator>
+</h6>
 <h6 class="text-color fs-12 font-italic">
 	{{ 'settings.form_builder.minimum_number_of_references' | translate }}: {{ minimumNumberOfReferences }}
 </h6>
