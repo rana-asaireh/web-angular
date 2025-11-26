@@ -133,7 +133,7 @@ export class ProfileSchemaService {
 					{
 						key: 'years_of_experience',
 						value: '',
-						label: 'job_seeker.years_of_experience_v1',
+						label: 'job_seeker.years_of_experience',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						validations: {
 							exists: true,
@@ -278,6 +278,12 @@ export class ProfileSchemaService {
 									},
 									dropdown_values_key: DROPDOWN_VALUES.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+									schemaConfig: {
+										dependsOnWebsiteSettingKeys: [
+											'upload_cv_expected_salary_percentage_range_enabled',
+										],
+										fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									},
 									formatterKey: 'text',
 								},
 						  ]
