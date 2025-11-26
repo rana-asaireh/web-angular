@@ -86,12 +86,11 @@
 						*ngFor="let schema of orgStructureLevelSchemas; index as i"
 						class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 					>
-						<div *ngIf="enableVisibiltyBoxOrgStructureUnits" class="d-flex justify-content-between">
-							<label>
-								{{ schema.label | translate
-								}}<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
-							</label>
+						<div class="d-flex justify-content-between">
+							<hyr-text [text]="schema.label"></hyr-text>
+							<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
 							<div
+								*ngIf="enableVisibiltyBoxOrgStructureUnits"
 								class="d-flex mt-1 visibility-input-container"
 								[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
 							>
@@ -256,9 +255,9 @@
 								class="w-100 col-lg-4 col-xxl-3 px-2"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
-								<label class="mb-2">
-									{{ level.name }}
-								</label>
+								<div class="mb-2">
+									<hyr-text [text]="level.name"></hyr-text>
+								</div>
 								<div>
 									<hyr-form-input
 										[input]="orgStructureLevelHiringManagersSchemas[i]"
@@ -335,9 +334,7 @@
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
 								<div class="d-flex justify-content-between align-items-center pb-2">
-									<span>
-										{{ level.name }}
-									</span>
+									<hyr-text [text]="level.name"></hyr-text>
 									<hyr-button
 										*ngIf="jobPostSubmitService.canEditApprovers && !checkIfCantEditBeforePublish()"
 										type="btn-outline-dark"

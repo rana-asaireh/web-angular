@@ -2479,7 +2479,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						required: index === 0,
 					},
 					config: {
-						hideTopLabel: this.enableVisibiltyBoxOrgStructureUnits,
+						hideTopLabel: true,
 					},
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
