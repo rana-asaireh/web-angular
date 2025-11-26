@@ -522,10 +522,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
-		this.onOrgStructureChangeObservable(event).subscribe(() => {});
+		this.onOrgStructureChangeObservable(event, true).subscribe(() => {});
 	}
 
-	onOrgStructureChangeObservable(event: { id: string; input?: Input }): Observable<void> {
+	onOrgStructureChangeObservable(
+		event: { id: string; input?: Input },
+		isOnOrgStructerDropDownChange = false,
+	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure = this.orgStructureList.find(
 				(orgStructure: OrgStructure) => orgStructure._id === event.id,
@@ -603,7 +606,16 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.recruiters = {
 						...this.recruiters,
 						options: recruiters,
+						config: {
+							...this.recruiters.config,
+							...(isOnOrgStructerDropDownChange && {
+								currentOption: [],
+							}),
+						},
 					};
+					if (isOnOrgStructerDropDownChange) {
+						this.formGroup.get('recruiters')?.reset();
+					}
 					subscriber.next();
 				});
 				const levelsFormControlsGroup = this.fb.group(formGroup);
@@ -910,9 +922,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			{ name: 'name', value: event.data?.term || '' },
 		];
 		if (
-			this.filterByOrg || this.websiteSettings?.multi_employer_enabled
-				? !this.currentUserService.isSiteEmployer
-				: !this.currentUserService.isSuperAdmin()
+			(this.filterByOrg || this.websiteSettings?.multi_employer_enabled
+				? !this.currentUserService.isSiteEmployer()
+				: !this.currentUserService.isSuperAdmin()) &&
+			this.selectedOrgStructure?._id
 		) {
 			params.push({
 				name: 'org_structures',

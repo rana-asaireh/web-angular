@@ -1,7 +1,7 @@
 {
     "technical_settings": {
-        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
-        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -207,7 +207,7 @@
         "acceptance_reason_required": "سبب القبول هو حقل اجباري",
         "sharing_settings": "اعدادت المشاركة",
         "show_facebook_icon": "مشاركة عبر فيسبوك",
-        "show_twitter_icon": "مشاركة عبر تويتر ",
+        "show_twitter_icon": "مشاركة عبر اكس ",
         "show_whatsapp_icon": "مشاركة عبر واتس اب  ",
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",

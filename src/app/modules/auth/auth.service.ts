@@ -31,7 +31,7 @@ import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-plat
 import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 import { ApiResponse } from '@shared/models/api-response';
-import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { isRememberMe } from '@shared/utilities/helpers';
 
 @Injectable({
@@ -763,7 +763,7 @@ export class AuthService {
 					})
 					.pipe(
 						finalize(() => {
-							this.currentUserService.setUserData(decryptedUserData, rememberMe);
+							this.currentUserService.setUserData(decryptedUserData, true, true, false);
 							this.currentUserService?.setToken(token);
 							location.replace(this.currentUserService.getUserDefaultPage());
 						}),
@@ -954,7 +954,7 @@ export class AuthService {
 					})
 					.pipe(
 						finalize(() => {
-							this.currentUserService.setUserData(decryptedUserData, rememberMe);
+							this.currentUserService.setUserData(decryptedUserData, rememberMe, true, false);
 							this.currentUserService?.setToken(token);
 							const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
 
