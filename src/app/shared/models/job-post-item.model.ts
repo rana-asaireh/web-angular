@@ -185,11 +185,17 @@ export interface JobPostList {
 	totalPages: number;
 }
 
-export interface JobCloseOptions {
+export interface JobCloseOptions extends JobRejectionOptions {
 	closeJob?: boolean;
 	send_email?: boolean;
 	move_to_unsuccessful_stage?: boolean;
 	notify_hiring_managers?: boolean;
+	share_rejection_reason: boolean;
+}
+export interface JobRejectionOptions {
+	caused_by?: string;
+	rejection_reason?: string;
+	reason?: string;
 }
 
 export interface CloseJobPost {
@@ -217,4 +223,6 @@ export interface BulkFeedbackEvent {
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_roles?: string[];
 	modal_ref?: NgbModalRef;
+	limited_alignment?: boolean;
+	share_rejection_reason?: boolean;
 }

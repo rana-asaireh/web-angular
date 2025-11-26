@@ -16,6 +16,8 @@
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
+        "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
+        "advanced_ai_matching_threshold" :"الحد المتقدم لمطابقة الذكاء الاصطناعي",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
@@ -363,6 +365,7 @@
             "score": "الدرجة",
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
-        }
+        },
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
     }
 }

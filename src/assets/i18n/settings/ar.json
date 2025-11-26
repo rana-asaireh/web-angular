@@ -869,7 +869,7 @@
             "hospitals": "المستشفيات",
             "hospital": "مستشفى",
             "hospitals_list": "قائمة المستشفيات",
-            "hospital_create": "انشاء مستشفى",
+            "hospitals_create": "انشاء مستشفى",
             "hospitals_update": "تعديل مستشفى",
             "hospitals_delete": "حذف مستشفى",
             "stageTemplate_list": "قائمة قالب المرحلة",
@@ -1493,7 +1493,8 @@
              "email_trigger_based_on": "اختيار النقطة المرجعية",
              "num_of_days": "عدد الأيام",
              "num_of_hours": "عدد الساعات",
-             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني"
+             "configure_timing_for_email": "إعداد وقت إرسال البريد الإلكتروني",
+             "rejection_reason_prefix": "نود مشاركة ان هذا القرار كان بسبب:"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
