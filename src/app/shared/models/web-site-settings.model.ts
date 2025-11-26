@@ -170,6 +170,7 @@ export interface WebsiteSettings {
 	approver_cycle_for_offer_requisition: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
 	disable_skills_validation: boolean;
+	hide_expected_monthly_salary_for_internal_candidates: boolean;
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
