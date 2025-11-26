@@ -131,6 +131,7 @@ export class InterviewItemComponent implements OnInit {
 		[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
 	};
 	currentUserId = '';
+	stageName = '';
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -168,6 +169,7 @@ export class InterviewItemComponent implements OnInit {
 		if (this.interview.additional_information) {
 			this.formatExtraFieldValues();
 		}
+		this.getMatchingStageName();
 	}
 
 	generateInterviewJobTitle() {
@@ -195,6 +197,16 @@ export class InterviewItemComponent implements OnInit {
 			}
 		});
 	}
+
+	getMatchingStageName(): void {
+		const stageId = this.interview?.stage;
+		const stages = this.interview?.job_application?.stages ?? [];
+
+		const matchedStage = stages.find(stage => stage.stage._id === stageId);
+		this.stageName =
+			matchedStage?.stage.translations?.[this.currentUserLanguage]?.name ?? matchedStage?.stage.name ?? '';
+	}
+
 	loadInterviewActions(): void {
 		this.interviewActions = [
 			{

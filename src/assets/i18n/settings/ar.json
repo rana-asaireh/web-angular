@@ -257,6 +257,8 @@
             }
         },
         "dropdown_values": {
+            "nationality_AR":"الجنسية (العربية)",
+            "nationality_EN":"الجنسية (الإنجليزية)",
             "coordinator_name" :"اسم المُنسّق",
             "coordinator_phone_number" :"رقم هاتف المُنسّق",
             "logo": "الشعار",
@@ -705,6 +707,7 @@
             "jobOffer_generate": "إنشاء عرض العمل",
             "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
             "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
+            "jobOffer_show_hiring_process_documents_under_offer": "عرض المستندات أسفل العرض الوظيفي",
             "stageBuilder_create": "منشئ المراحل",
             "jobBenefits": "مزايا/ خصومات الوظيفة",
             "jobBenefits_create": "إنشاء المزايا/ الخصومات للوظيفة",
@@ -1932,7 +1935,8 @@
             "minimum_number_of_references": "الحد الأدنى لعدد المراجع",
             "form_description_ar_label": "وصف النموذج - العربية",
             "form_description_en_label": "وصف النموذج - الإنجليزية",
-            "click_here": "اضغط هنا"
+            "click_here": "اضغط هنا",
+            "default_value": "القيمة الافتراضية"
         },
         "dictionary": {
             "Multi employer": "أرباب العمل",
