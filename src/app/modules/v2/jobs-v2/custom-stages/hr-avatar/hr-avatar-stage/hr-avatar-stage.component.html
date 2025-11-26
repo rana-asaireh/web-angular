@@ -8,6 +8,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="assessmentPackages"
 					[formGroup]="formGroup"
+					[disabled]="!editableMode"
 					class="col-12 col-md-10 p-0 pr-2"
 				></hyr-dynamic-input-painter>
 				<hyr-button
@@ -16,7 +17,7 @@
 					size="btn-lg"
 					[block]="true"
 					[loading]="isLoading"
-					[disabled]="!getSelectedAssessmentValue()"
+					[disabled]="!editableMode || !getSelectedAssessmentValue()"
 					(clicked)="submitAssessment()"
 				></hyr-button>
 			</div>

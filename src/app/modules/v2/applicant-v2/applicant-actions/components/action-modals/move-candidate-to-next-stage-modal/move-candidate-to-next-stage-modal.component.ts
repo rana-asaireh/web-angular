@@ -22,6 +22,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
 import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { ChecklistItemService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -48,6 +49,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	canShowNotifyBccStakeHolder = false;
 	shouldCloseJob = false;
 	closeJobFormValues?: JobCloseOptions;
+	shareRejectionReasonEnabled?: boolean;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -60,6 +62,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private jobPostListService: JobPostListService,
 		private jobsV2Service: JobsV2Service,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -153,12 +156,10 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
 				confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
 				isMoveCandidateAction: true,
+				shareRejectionReasonEnabled: this.shareRejectionReasonEnabled,
 			})
 			.subscribe(
 				(formValue: JobCloseOptions) => {
-					if (formValue?.isDismissed) {
-						return;
-					}
 					this.onCloseJobModalResultUpdated({ formValue });
 				},
 				() => this.onCloseJobModalResultUpdated(),
@@ -185,13 +186,14 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 		showCloseJobModal ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}
-	private getCategoriesWithChecklist(): ActionCategory[] {
-		return this.nextStage?.categories?.filter(category => category.check_list?.length) || [];
-	}
 
 	private handleNextStageActions(): void {
 		const nextStageActions = this.nextStage?.actions || [];
-		const categoriesWithChecklist = this.getCategoriesWithChecklist();
+		const categoriesWithChecklist = this.checklistItemService.filterStageCategories({
+			stage: this.nextStage,
+			jobPost: this.jobDetails as JobPostGETModel,
+			application: this.applicantData,
+		});
 
 		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
 			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
@@ -280,5 +282,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initNotifyCandidateInput(!websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
+		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 	}
 }

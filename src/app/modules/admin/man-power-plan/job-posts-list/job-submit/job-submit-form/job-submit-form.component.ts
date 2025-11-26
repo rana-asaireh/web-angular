@@ -72,7 +72,7 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { isNotNullable, objectDeepCopy } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
-import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
+import { InviewsTargetedProfileGetModel, InviewsType, SelectedInviewsData } from '@shared/models/inviews.model';
 import { ActivatedRoute } from '@angular/router';
 import { SalaryRangeService } from 'src/app/modules/admin/offer-settings/salary-scale/salary-range/salary-range.service';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
@@ -85,6 +85,7 @@ import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
 import { isEmptyValue } from '@shared/utilities/helpers';
+import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -131,6 +132,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter<any>();
 	@Output() registrationFormIncludesMissingValues: EventEmitter<boolean> = new EventEmitter<boolean>();
+	AI_TECHNICAL_INTERVIEW = AI_TECHNICAL_INTERVIEW;
 	stageTemplateRetrigger = 0;
 	hiringProgramsList: HiringProgramModel[] = [];
 	isHiringProgramEnabled = false;
@@ -255,7 +257,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	isPublishDateVisible: InputBase<string | boolean> = new Checkbox({
 		key: 'isPublishDateVisible',
 		label: 'publish_date_visibility',
-		value: true,
+		value: false,
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
@@ -831,7 +833,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-12 mb-3',
 			key: 'publishingDate',
 			label: 'publish_date_visibility',
-			value: true,
+			value: false,
 			configs: {
 				hideTopLabel: true,
 				isSwitch: true,
@@ -1158,7 +1160,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	encodeURIComponent = encodeURIComponent;
 	inviewsDropdowns: DynamicInput[] = [];
 	inviewsLanguageDropdowns: DynamicInput[] = [];
+	inviewsInterviewDropdown: DynamicInput = {
+		key: 'inviews_interview',
+		label: 'man_power_plan.inviews_interview',
+		options: [],
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: { exists: true },
+		config: { removeControllerOnDestroy: true },
+	};
 	inviewsLanguages: DynamicOption[] = [];
+	inviewsInterviewsOptions: DynamicOption[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1225,6 +1236,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.websiteSettings?.inviews_settings?.enabled) {
 			this.loadInviewsJobs();
 			this.loadInviewsLanguages();
+			this.loadInviewsInterviews();
 		}
 	}
 
@@ -1293,6 +1305,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return {
 						_id: language.key || '',
 						option: language.name,
+						details: language,
 					};
 				});
 				// if inviewsLanguageDropdowns initialized before initializing options
@@ -1303,6 +1316,51 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.keyReference = Math.random();
 				}
 			});
+	}
+
+	loadInviewsInterviews(): void {
+		this.inviewsService
+			.getInterviews({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.api_link })
+			.subscribe(data => {
+				this.inviewsInterviewsOptions = data.map(interview => {
+					return {
+						_id: interview._id || '',
+						option: interview.name,
+						details: interview,
+					};
+				});
+				const aiInviewsLanguage = this?.formInitialValue?.ai_inviews_language;
+				if (aiInviewsLanguage) {
+					this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
+						language: aiInviewsLanguage,
+					});
+					this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
+				}
+			});
+	}
+
+	inviewsLanguageDropdownChanged({ inputKey, value }: { inputKey: string; value?: string }): void {
+		// store inviews language in selectedInviewsData
+		value ? (this.selectedInviewsData[inputKey] = value) : delete this.selectedInviewsData[inputKey];
+		const targetProfileKey = inputKey.replace('inviews_language', 'inviews_target_profile');
+
+		// change interview options if language is changed for ai technical interview
+		if (this.isAiTechnicalInterviewSelected({ dropdownKey: targetProfileKey })) {
+			this.inviewsInterviewDropdown = {
+				...this.inviewsInterviewDropdown,
+				options: value ? this.getInviewsInterviewsBasedOnLanguage({ language: value }) : [],
+				answer: [],
+			};
+			delete this.selectedInviewsData.inviews_interview;
+			this.form.patchValue({ inviews_interview: undefined });
+		}
+	}
+
+	getInviewsInterviewsBasedOnLanguage({ language = '' }: { language?: string }): DynamicOption[] {
+		const languageName = this.inviewsLanguages.find(({ _id }) => _id === language)?.details.name as string;
+		return this.inviewsInterviewsOptions.filter(interviewOption => {
+			return interviewOption.details.language === languageName;
+		});
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
@@ -1322,18 +1380,35 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 		this.inviewsDropdowns = currentStages.map(stage => {
-			const stageValue = this.form?.value?.[`inviews_target_profile${stage._id}`];
-
-			if (stageValue) {
-				this.modifyInviewsJobsOption(stageValue, true);
+			const targetProfile = this.selectedInviewsData?.[
+				`inviews_target_profile${stage._id}`
+			] as InviewsTargetedProfileGetModel;
+			const { _id: targetProfileId, name: targetProfileName, target_profile_type } = targetProfile || {};
+			if ((target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW) {
+				const language = (this.selectedInviewsData?.[`inviews_language${stage._id}`] as string) || '';
+				const aiInviewsInterview = this.selectedInviewsData?.inviews_interview as string;
+				this.inviewsInterviewDropdown = {
+					...this.inviewsInterviewDropdown,
+					answer: [aiInviewsInterview],
+					options: this.getInviewsInterviewsBasedOnLanguage({ language }),
+				};
 			}
+			if (targetProfile) {
+				this.modifyInviewsJobsOption(targetProfileId, true);
+			}
+
 			return {
 				key: `inviews_target_profile${stage._id}`,
-				answer: [stageValue],
+				answer: targetProfileId ? [targetProfileId] : [],
 				label: stage.translations?.[this.language].name || stage.name,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+
 				options: this.inviewsOptions,
-				config: {},
+				config: {
+					currentOption: targetProfile
+						? { id: -1, key: targetProfileId, value: targetProfileName }
+						: undefined,
+				},
 			} as DynamicInput;
 		});
 		this.inviewsLanguageDropdowns = currentStages.map(stage => {
@@ -1344,9 +1419,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				label: 'inviews.interview_language',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: this.inviewsLanguages,
-				validations: { exists: !!this.form?.value?.[`inviews_target_profile${stage._id}`] },
+				validations: { exists: !!this.selectedInviewsData?.[`inviews_target_profile${stage._id}`] },
 			} as DynamicInput;
 		});
+
 		this.initializeInviewsData();
 	}
 
@@ -2300,10 +2376,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
-		this.updateOrgStructureRelatedData(event).subscribe(() => {});
+		this.updateOrgStructureRelatedData(event, false, true).subscribe(() => {});
 	}
 
-	updateOrgStructureRelatedData(event: { id: string; input?: Input }, fromTemplate = false): Observable<void> {
+	updateOrgStructureRelatedData(
+		event: { id: string; input?: Input },
+		fromTemplate = false,
+		isOnOrgStructerDropDownChange = false,
+	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure =
 				this.orgStructureList.find(orgStructure => {
@@ -2339,7 +2419,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
 					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
-						this.setRecruitersInDropdown(fromTemplate);
+						this.setRecruitersInDropdown(fromTemplate, isOnOrgStructerDropDownChange);
 					}
 					this.addLevelHiringManagersFormGroup();
 					if (this.isDisabled) {
@@ -2785,7 +2865,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	setRecruitersInDropdown(fromTemplate: boolean): void {
+	setRecruitersInDropdown(fromTemplate: boolean, isOnOrgStructerDropDownChange = false): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (
 			!options.length &&
@@ -2793,40 +2873,55 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.isSiteEmployer ||
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
+			const params: { name: string; value: string }[] = [{ name: 'status', value: 'active' }];
+
+			if (this.selectedOrgStructure?._id) {
+				params.push({
+					name: 'org_structures',
+					value: this.selectedOrgStructure._id,
+				});
+			}
+
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'status', value: 'active' }])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params)
 				.subscribe((allRecruitres: AdminsList) => {
-					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs), fromTemplate);
+					this.prepareRecruitersInput(
+						this.convertAdminsToOptions(allRecruitres.docs),
+						fromTemplate,
+						isOnOrgStructerDropDownChange,
+					);
 				});
 		} else {
-			this.prepareRecruitersInput(options, fromTemplate);
+			this.prepareRecruitersInput(options, fromTemplate, isOnOrgStructerDropDownChange);
 		}
 	}
 
 	/**
 	 * Prepares the recruiters input
 	 */
-	prepareRecruitersInput(options: Option[], fromTemplate: boolean): void {
+	prepareRecruitersInput(options: Option[], fromTemplate: boolean, isOnOrgStructerDropDownChange = false): void {
 		const currentOption: Option[] = [];
-		if (fromTemplate) {
-			this.jobRecruiters.forEach((admin: Admin) => {
-				currentOption.push({
-					id: 0,
-					key: admin._id,
-					value: admin.full_name,
-				});
-			});
-		} else {
-			this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
-				const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
-				if (!exists) {
+		if (!isOnOrgStructerDropDownChange) {
+			if (fromTemplate) {
+				this.jobRecruiters.forEach((admin: Admin) => {
 					currentOption.push({
-						id: options.length + index,
-						key: recruiterItem._id,
-						value: recruiterItem.full_name || '',
+						id: 0,
+						key: admin._id,
+						value: admin.full_name,
 					});
-				}
-			});
+				});
+			} else {
+				this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
+					const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
+					if (!exists) {
+						currentOption.push({
+							id: options.length + index,
+							key: recruiterItem._id,
+							value: recruiterItem.full_name || '',
+						});
+					}
+				});
+			}
 		}
 		this.recruiters = new Dropdown({
 			key: 'recruiters',
@@ -2844,9 +2939,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
-		const recruiters =
-			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : this.formInitialValue?.recruiters) ||
-			[];
+		const recruiters = isOnOrgStructerDropDownChange
+			? undefined
+			: (fromTemplate
+					? this.jobRecruiters?.map((admin: Admin) => admin._id)
+					: this.formInitialValue?.recruiters) || [];
+
 		this.ref.detectChanges();
 		this.form.patchValue({
 			recruiters,
@@ -3034,6 +3132,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
 			});
 	}
+
 	loadContractPeriods(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
 			.getList(
@@ -3173,6 +3272,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const restoredOption = (this.selectedInviewsData?.[`${event?.input?.key}`] as InviewsTargetedProfileGetModel)
 			?._id;
 		const inviewsLanguageKey = event.input.key.replace('inviews_target_profile', 'inviews_language');
+		const selectedTargetedProfile = event.event.id;
 		const inviewsLanguage = this.inviewsLanguageDropdowns.find(input => {
 			return input.key === inviewsLanguageKey;
 		}) as DynamicInput;
@@ -3185,16 +3285,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			inviewsLanguage.validations = { exists: false };
 			this.form.get(event.input.key)?.patchValue(undefined);
 			delete this.selectedInviewsData[event?.input?.key];
+			delete this.selectedInviewsData[inviewsLanguageKey];
 		} else {
 			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
-				option => option._id === event.event.id,
+				option => option._id === selectedTargetedProfile,
 			)?.details;
 			this.form.get(inviewsLanguageKey)?.setValidators(Validators.required);
 			inviewsLanguage.validations = { exists: true };
-			this.modifyInviewsJobsOption(event.event.id, true);
+			this.modifyInviewsJobsOption(selectedTargetedProfile, true);
+		}
+		const selectedTargetedProfileKey = ((this.selectedInviewsData?.[
+			event?.input?.key
+		] as InviewsTargetedProfileGetModel)?.target_profile_type as InviewsType)?.key;
+		if (selectedTargetedProfileKey === AI_TECHNICAL_INTERVIEW) {
+			const inviewsLanguageValue = this.form.value?.[inviewsLanguageKey];
+			this.inviewsLanguageDropdownChanged({ inputKey: inviewsLanguageKey, value: inviewsLanguageValue });
 		}
 		this.form.get(inviewsLanguageKey)?.updateValueAndValidity();
 		this.refreshInviewsDropdownsOptions(false);
+	}
+
+	inviewsInterviewDropdownChanged({ value }: { value: string }): void {
+		this.selectedInviewsData.inviews_interview = value;
 	}
 
 	get benefitsFormGroup(): FormGroup {
@@ -3600,6 +3712,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			{ name: 'name', value: event.data?.term || '' },
 		];
+		if (this.filterByOrg && this.selectedOrgStructure?._id) {
+			params.push({
+				name: 'org_structures',
+				value: this.selectedOrgStructure?._id || '',
+			});
+		}
 		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
 			event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
 		});
@@ -3674,7 +3792,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.orgStructureService
 			.getAll({ name: $event?.data?.term || '' })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures?.docs?.map((orgStructure: OrgStructure, index: number) => {
+				$event.input.options = orgStructures?.docs.map((orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
 						key: orgStructure._id,
@@ -3839,6 +3957,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			.forEach(controlName => {
 				this.form.get(controlName)?.disable({ emitEvent: false });
 			});
+	}
+
+	isAiTechnicalInterviewSelected({ dropdownKey }: { dropdownKey: string }): boolean {
+		return (
+			((this.selectedInviewsData[dropdownKey] as InviewsTargetedProfileGetModel)
+				?.target_profile_type as InviewsType)?.key === AI_TECHNICAL_INTERVIEW
+		);
+	}
+
+	get isInviewsDropdownsDisabled(): boolean {
+		return (
+			!this.canEditInviewsJobs ||
+			(!!this.numberOfApplications && !this.isCopy) ||
+			this.isDisabled ||
+			(this.isPublish && !this.canEditOnPublish)
+		);
 	}
 
 	openApproversModal({ orgStructureLevel }: { orgStructureLevel: Level }): void {

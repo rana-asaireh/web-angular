@@ -38,6 +38,7 @@ export class UserCardComponent implements OnInit {
 	isAdminOnSystem = false;
 	isJobseekerOnSystemOrRegistration = false;
 	isUserOnSettingsPage = false;
+	userFullName = '';
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -56,6 +57,7 @@ export class UserCardComponent implements OnInit {
 		if (userData) {
 			this.user = userData.user;
 			this.userRole = this.rolesService.getRoleNameByLanguage({ roles: this.user.roles });
+			this.setUserFullName();
 		}
 		this.currentUserService.userData$.subscribe(data => {
 			if (data && data.user) {
@@ -85,6 +87,11 @@ export class UserCardComponent implements OnInit {
 		this.router.events.subscribe(() => {
 			this.checkCurrentUserPath();
 		});
+	}
+
+	setUserFullName(): void {
+		const { full_name, type, name, delegatee } = this.user || {};
+		this.userFullName = delegatee?.full_name ?? (type === USER_TYPES.AGENCY ? name ?? full_name : full_name) ?? '';
 	}
 
 	checkCurrentUserPath(): void {

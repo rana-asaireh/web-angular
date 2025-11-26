@@ -74,6 +74,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
 		APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
+		APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+		APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
 	];
 	applicantsList!: Applicants;
 	jobId = '';
@@ -578,11 +580,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
 					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
 					isMoveCandidateAction: true,
+					shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
 				})
 				.subscribe((closeJobFormValues: JobCloseOptions) => {
-					if (closeJobFormValues.isDismissed) {
-						return;
-					}
 					this.executeBulkFeedback({
 						$event,
 						params,
@@ -633,11 +633,14 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					: this.selectedApplicantsIds,
 			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
-			rejection_reason: $event.rejection_reason,
-			reason: $event.reason,
+			reason: {
+				rejection_reason: $event.rejection_reason,
+				reason: $event.reason,
+			},
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
+			limited_alignment: $event.limited_alignment,
 			check_list_items_approvers: $event.check_list_items_approvers,
 			cc_stakeholders: $event.cc_stakeholders ?? false,
 			...($event?.cc_stakeholders && {
@@ -651,6 +654,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
 				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
 			}),
+			share_rejection_reason: $event.share_rejection_reason,
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService
@@ -731,7 +735,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				this.selectedApplicantsIds.push(application._id);
+				if (!this.talentAcquisitionService.isOnHoldApplication({ application })) {
+					this.selectedApplicantsIds.push(application._id);
+				}
 				if (
 					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
 					!application.interview_slot_object
@@ -814,6 +820,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		actionModalInstance.bulkInterview = true;
 		actionModalInstance.fullWidth = true;
 		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.viewInterviewersCalendarClicked.subscribe((interviewers: string[]) => {
+			this.interviewService.openCalenderModal({ interviewers });
+		});
 		actionModalInstance.submitInterviewSlots = ({
 			interviewData,
 		}: {
@@ -852,7 +861,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	submitBulkInterview(data: any): void {
 		const { interview_details, applications } = data;
-		const { toDate, toTime, timeZone, interviewTimeType, interviewers, approvers } = interview_details;
+		const {
+			toDate,
+			toTime,
+			timeZone,
+			interviewTimeType,
+			interviewers,
+			approvers,
+			additional_information,
+		} = interview_details;
 
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(toDate.year, toDate.month - 1, toDate.day, toTime.hour, toTime.minute, 0),
@@ -868,6 +885,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		};
 		const body = {
 			applications,
+			additional_information,
 			interview_details: interview,
 		};
 		const params = {

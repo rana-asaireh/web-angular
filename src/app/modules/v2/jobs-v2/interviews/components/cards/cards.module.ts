@@ -5,11 +5,14 @@ import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { SharedModule } from '@shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
+import { SharedJobseekerCardComponent } from './components/shared-jobseeker-card/shared-jobseeker-card.component';
+import { AdvancedApplicationDetailsComponent } from '@modules/admin/talent-acquisition/stages/advanced-application-details/advanced-application-details.component';
 
+const components = [ApplicationCardComponent, SharedJobseekerCardComponent, AdvancedApplicationDetailsComponent];
 @NgModule({
-	declarations: [ApplicationCardComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		AnalyticsModule,
@@ -18,7 +21,8 @@ import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/appli
 		TranslateModule,
 		NgbTooltipModule,
 		ApplicantActionsModule,
+		NgbModule,
 	],
-	exports: [ApplicationCardComponent],
+	exports: [components],
 })
 export class SharedCardsModule {}

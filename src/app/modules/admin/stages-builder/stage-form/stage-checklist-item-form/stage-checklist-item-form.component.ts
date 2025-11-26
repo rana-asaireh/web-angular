@@ -52,6 +52,7 @@ import { SalaryRangeService } from '../../../offer-settings/salary-scale/salary-
 import { InchargeFormModel } from '@shared/models/checklist.mode';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Admin } from '@shared/models/admin.model';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -516,6 +517,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
 	selectedCountryOfResidence: any[] = [];
+	isMultiPeriodJoiningDateCalendar = false;
 	additionalInputOptions = [
 		{
 			key: VISA_MANAGEMENT,
@@ -644,6 +646,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		});
 		this.buildForm();
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isMultiPeriodJoiningDateCalendar = websiteSettings.enable_multi_period_joining_date_calendar;
 		if (websiteSettings.bayanati_settings?.enabled) {
 			this.additionalInputOptions.push({
 				key: BAYANATI_GRADE,
@@ -765,10 +768,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const { is_joining_date, is_joining_date_time, selected_joining_dates, allowed_joining_days } =
 			input_definition || {};
 		if (is_joining_date || is_joining_date_time) {
-			this.joiningDates = selected_joining_dates || [];
+			if (this.isMultiPeriodJoiningDateCalendar) {
+				this.joiningDates = selected_joining_dates || [];
+			}
 		}
 		const inchargeOfficers: string[] =
-			incharge_officers?.map((officer: User) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
+			incharge_officers?.map((officer: Admin) => officer?._id ?? officer.toString())?.filter(Boolean) || [];
 		const levels = can_confirm.map((level: any) => {
 			const approveCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)
@@ -1103,8 +1108,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 	documentUploadUpdated({ checked }: { checked: boolean }): void {
 		const allowedUploadTypesFormControl = this.form?.get(this.allowedUploadTypesInput.key);
 		if (checked) {
-			// by default its disabled, it will be enabled if its available for jobseeker.
-			this.enableDisableControl(this.candidateCanConfirm.key, false);
 			// incase of editMode, we need to handle previous selected data if DYNAMIC
 			this.inputTypeChanged({ id: this.itemObject?.input_definition?.type });
 			this.showCanApprove = true;
@@ -1274,10 +1277,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					//If the Recruiter is selected as in charge and the "Available for Jobseeker" checkbox is disabled, then both the Candidate and Recruiter should be disabled as approvers.
 					if (!candidateIncharageValue) {
 						this.approversList.forEach(key => {
-							this.enableDisableControl(
-								key,
-								!['recruiterCanConfirm', 'candidateCanConfirm'].includes(key),
-							);
+							this.enableDisableControl(key, !['recruiterCanConfirm'].includes(key));
 						});
 					} else {
 						// If it is disabled and both the candidate and the recruiter are in charge, the system should allow me to add the recruiter as an approver
@@ -1304,7 +1304,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(this.uploadFromOfficer.key, true);
 					this.enableDisableControl(this.officerCanConfirm.key, true);
-					this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+					this.enableDisableControl(
+						this.hiringManagerCanConfirm.key,
+						!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+					);
 
 					this.enableDisableControl(
 						this.uploadFromRecruiter.key,
@@ -1321,7 +1324,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					);
 					this.enableDisableControl(
 						this.candidateCanConfirm.key,
-						!formValue[this.uploadFromCandidate.key] && lastInchargeLevel?.[this.availableForJobSeeker.key],
+						!lastInchargeLevel?.[this.uploadFromCandidate.key],
 					);
 					this.enableDisableCanApprovers({
 						key: this.officerCanConfirm.key,
@@ -1360,7 +1363,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.enableDisableControl(this.agencyCanConfirm.key, !lastInchargeLevel?.[this.uploadFromAgency.key]);
 			this.enableDisableControl(this.candidateCanConfirm.key, !lastInchargeLevel?.[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);
-			this.enableDisableControl(this.hiringManagerCanConfirm.key, true);
+			this.enableDisableControl(
+				this.hiringManagerCanConfirm.key,
+				!lastInchargeLevel?.[this.uploadFromHiringManager.key],
+			);
 
 			if (
 				!lastInchargeLevel?.[this.uploadFromRecruiter.key] &&
@@ -1404,10 +1410,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	enableDisableInchargeLevels(): void {
+		const isReferenceCheck = this.selectedInputType === REFERENCE_CHECK;
 		this.stagesBuilderService.enableDisableInchargeLevels({
 			inchargeLevels: this.inchargeLevels,
 			inchargeArray: [
-				this.uploadFromRecruiter.key,
+				...(isReferenceCheck ? [] : [this.uploadFromRecruiter.key]),
 				this.uploadFromHiringManager.key,
 				this.uploadFromCandidate.key,
 				this.uploadFromAgency.key,
@@ -1880,7 +1887,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (rejectEmailsList.length) {
 			customEmail.push({
 				action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-				send_to: USER_ACTION.CREATOR,
+				send_to: USER_ACTION.INCHARGE,
 				email_list: rejectEmailsList,
 			});
 		}

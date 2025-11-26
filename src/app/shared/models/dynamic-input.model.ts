@@ -71,6 +71,7 @@ export interface DynamicInput {
 
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
+	is_hidden_for_dependency?: boolean;
 	prefix?: string;
 	hint?: FieldHint;
 	mainHint?: string;
@@ -86,6 +87,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	is_disabled_from_integration?: boolean;
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;

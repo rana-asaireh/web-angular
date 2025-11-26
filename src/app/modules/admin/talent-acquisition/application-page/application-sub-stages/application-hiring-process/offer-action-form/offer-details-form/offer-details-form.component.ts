@@ -261,9 +261,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
-		if (this.editableMode === false) {
-			this.setupOfferFormForView();
-		}
 		if (this.application) {
 			this.currencySwitchToggle = {
 				[JOB_CURRENCY.JOB_POST_CURRENCY]: {
@@ -326,30 +323,47 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	setupOfferFormForView(): void {
+		const isReadOnly = !this.editableMode;
 		if (this.generateInCandidateCurrency.config) {
-			this.generateInCandidateCurrency.config.isReadOnly = true;
+			this.generateInCandidateCurrency.config.isReadOnly = isReadOnly;
 		}
 		if (this.showYearlyBenefits.config) {
-			this.showYearlyBenefits.config.isReadOnly = true;
+			this.showYearlyBenefits.config.isReadOnly = isReadOnly;
 		}
 		if (this.benefitsInput.config) {
-			this.benefitsInput.config.isReadOnly = true;
+			this.benefitsInput.config.isReadOnly = isReadOnly;
 		}
 		if (this.salaryToBeOffer.config) {
-			this.salaryToBeOffer.config.isReadOnly = true;
+			this.salaryToBeOffer.config.isReadOnly = isReadOnly;
 		}
 		if (this.routingDocInput.config) {
-			this.routingDocInput.config.isReadOnly = true;
+			this.routingDocInput.config.isReadOnly = isReadOnly;
 		}
 		if (this.offerLettersInput.config) {
-			this.offerLettersInput.config.isReadOnly = true;
+			this.offerLettersInput.config.isReadOnly = isReadOnly;
 		}
-		this.editorConfig.readOnly = true;
+
+		this.salaryScaleLevelsSchemas = this.salaryScaleLevelsSchemas.map(level => {
+			const controlValue = this.formGroup.get('salaryScaleLevels')?.get(level.key)?.value;
+			return {
+				...level,
+				answer: controlValue ? [controlValue] : [],
+				config: {
+					...level.config,
+					isReadOnly,
+				},
+			};
+		});
+
+		this.editorConfig.readOnly = isReadOnly;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.reinitializeDocuments(changes);
 		this.isOfferWithRoutingDoc();
+		if (changes.editableMode) {
+			this.setupOfferFormForView();
+		}
 		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
 			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
 				this.getRoutingDocs();
@@ -360,7 +374,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	reinitializeDocuments(changes: SimpleChanges): void {
-		const { currentValue, previousValue } = changes.application;
+		const { currentValue, previousValue } = changes?.application || {};
 		const currentStageId = currentValue?.current_stage?.stage?._id;
 		const previousStageId = previousValue?.current_stage?.stage?._id;
 		if (currentStageId !== previousStageId) {
@@ -1182,6 +1196,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getMatchedBenefits(): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
 		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		this.calculateSalaryPosition();
 	}
@@ -1372,16 +1390,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
-				value: `${
+				value: [
 					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
-					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
-					''
-				}, ${
+						this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+						'',
 					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
 						?.job_seeker ||
-					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
-					''
-				}`,
+						this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+						'',
+				]
+					.filter(Boolean)
+					.join(this.translateService.instant('others.comma_v4')),
 			},
 			{
 				name: '${Candidate_Phone_Number}',

@@ -4,4 +4,5 @@ export const SOCKET_CHANNELS = {
 	QUEUE: 'queue',
 	MAINTENANCE: 'maintenance',
 	BANNED_CANDIDATE: 'banned_candidate',
+	NAFATH_UPDATE_STATUS: 'nafath_update_status',
 };

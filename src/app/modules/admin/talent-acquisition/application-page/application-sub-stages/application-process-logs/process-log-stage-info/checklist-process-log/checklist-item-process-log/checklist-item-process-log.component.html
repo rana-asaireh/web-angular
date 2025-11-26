@@ -8,7 +8,11 @@
 						{{ checklistValue }}
 					</a>
 					<span class="my-1">
-						{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
+						{{ 'talent_acquisition.by' | translate }}:
+						<hyr-user-full-name
+							[user]="lastAction?.created_by"
+							[delegatee]="lastAction?.created_by?.delegatee"
+						></hyr-user-full-name>
 					</span>
 					<hyr-date class="font-italic" [date]="lastAction?.created_by?.at"></hyr-date>
 				</span>
@@ -18,7 +22,11 @@
 						{{ beforeLastAction.file }}
 					</a>
 					<span class="my-1">
-						{{ 'talent_acquisition.by' | translate }}: {{ beforeLastAction?.created_by?.full_name }}
+						{{ 'talent_acquisition.by' | translate }}:
+						<hyr-user-full-name
+							[user]="beforeLastAction?.created_by"
+							[delegatee]="beforeLastAction?.created_by?.delegatee"
+						></hyr-user-full-name>
 					</span>
 
 					<hyr-date class="font-italic" [date]="beforeLastAction?.created_by?.at"></hyr-date>
@@ -55,7 +63,11 @@
 				>
 					{{ checklistValue }}
 				</a>
-				{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
+				{{ 'talent_acquisition.by' | translate }}:
+				<hyr-user-full-name
+					[user]="lastAction?.created_by"
+					[delegatee]="lastAction?.created_by?.delegatee"
+				></hyr-user-full-name>
 				<hyr-date class="font-italic" [date]="lastAction?.created_by?.at"></hyr-date>
 			</span>
 		</span>
@@ -85,7 +97,11 @@
 			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING && lastAction?.response?.by"
 			class="fs-14 text-color mb-1"
 		>
-			{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.response?.by?.name }}
+			{{ 'talent_acquisition.by' | translate }}:
+			<hyr-user-full-name
+				[user]="lastAction?.response?.by"
+				[delegatee]="lastAction?.response?.delegatee"
+			></hyr-user-full-name>
 		</span>
 		<hyr-date
 			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING"

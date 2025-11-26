@@ -39,6 +39,7 @@ export class FieldsBuilderService {
 			query?: string;
 			filter?: FilterStatusOptions;
 			with_upload?: boolean;
+			with_hidden?: boolean;
 		} = {},
 	): Observable<JobSeekerDynamicField> {
 		return this.http
@@ -48,7 +49,7 @@ export class FieldsBuilderService {
 				}&limit=${payload.limit ? payload.limit : 10}&name=${
 					payload.query ? decodeURIComponent(payload.query) : ''
 				}&status=${payload.filter ? payload.filter : FilterStatusOptions.ACTIVE}`,
-				{ params: { with_upload: payload.with_upload ?? true } },
+				{ params: { with_upload: payload.with_upload ?? true, with_hidden: !!payload.with_hidden } },
 			)
 			.pipe(
 				map((data: any) => {

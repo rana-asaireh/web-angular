@@ -130,7 +130,7 @@ export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
 	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
-	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
+	TWITTER: /^(https?:\/\/)?(www\.)?x\.com\/[a-zA-Z0-9_]+\/?$/,
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
@@ -154,6 +154,13 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILE_UPLOAD: 'file_upload',
 };
 
+export const BULK_FEEDBACK_FILTER_BY = {
+	MATCHING_SCORE: 'matching_score',
+	AGE: 'age',
+	EXPECTED_SALARY: 'expected_salary',
+	YEARS_OF_EXPERIENCE: 'years_of_experience',
+};
+
 // Regex will allow letters numbers and dashes only and up to one space only
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
@@ -161,6 +168,7 @@ export const LOGIN_PROVIDERS = {
 	SSO: 'sso',
 	UAE_PASS: 'uaepass',
 	SAML_SSO: 'saml sso',
+	NAFATH: 'nafath',
 };
 
 export const EXPORTABLE_FIELD_TYPE = {
@@ -398,3 +406,5 @@ export const TEXT_DIRECTIONS = {
 export const MIME_TYPES = {
 	html: 'text/html',
 };
+
+export const MATCHING_SCORE_PENDING = undefined;
