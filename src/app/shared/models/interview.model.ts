@@ -25,6 +25,7 @@ export interface Response {
 	created_at: Date;
 	updated_at: Date;
 	by?: InterviewByResponse;
+	delegatee: Admin;
 }
 export interface InterviewByResponse {
 	at: Date;
@@ -95,7 +96,7 @@ export interface InterviewApprover {
 	status: number;
 	reason?: string;
 	at?: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface InterviewActionFormDetails {
@@ -120,7 +121,7 @@ export interface InterviewGETModel extends InterviewSlotGET {
 	stage: string;
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
-	evaluation_version?: { by: string; version: number }[];
+	evaluation_version?: { by: string; version: number; delegatee: Admin }[];
 	reminder?: string;
 	updated_at?: string;
 	additional_information?: ExtraFieldValue[];

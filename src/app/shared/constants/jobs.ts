@@ -79,6 +79,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	UNPIN: 'unpin',
 	APPROVE_VACANCY: 'approve_vacancy',
 	REJECT_VACANCY: 'reject_vacancy',
+	CANCEL_APPROVAL: 'cancel_approval',
 };
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',

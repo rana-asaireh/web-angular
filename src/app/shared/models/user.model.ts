@@ -65,7 +65,7 @@ export interface User {
 	is_delegated: boolean;
 	granted_roles?: GrantedRoles;
 	delegated_users?: DelegatedUser[];
-	on_behalf?: User;
+	delegatee?: User;
 	cvs?: Cv[];
 	certificates?: Certificate[];
 	gender?: DropdownListItem;
@@ -75,7 +75,7 @@ export interface User {
 	is_internal?: boolean;
 }
 
-type DelegatedUser = {
+export type DelegatedUser = {
 	_id: string;
 	user: User;
 	delegation_from: string;

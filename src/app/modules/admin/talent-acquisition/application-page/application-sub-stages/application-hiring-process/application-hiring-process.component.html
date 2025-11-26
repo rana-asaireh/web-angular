@@ -52,6 +52,7 @@
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
+		(interviewActionState)="setCheckIsStageReadyToClickMainAction({ value: $event })"
 		class="h-100"
 	>
 	</hyr-bulk-interview>
@@ -142,7 +143,12 @@
 	>
 	</hyr-shared-action>
 
-	<hyr-hr-avatar-stage *ngIf="isHrAvatarStage" [applicantId]="application._id" [stageId]="stageToView?._id || ''">
+	<hyr-hr-avatar-stage
+		*ngIf="isHrAvatarStage"
+		[editableMode]="editableMode"
+		[applicantId]="application._id"
+		[stageId]="stageToView?._id || ''"
+	>
 	</hyr-hr-avatar-stage>
 
 	<hyr-primary-card-wrapper
@@ -188,7 +194,7 @@
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
-							[disabled]="isLoading || inviteBtnDisabled"
+							[disabled]="isLoading || inviteBtnDisabled || !checkIsStageReadyToClickMainAction"
 							[label]="
 								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview

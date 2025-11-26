@@ -8,7 +8,7 @@
 							<hyr-approval-status
 								[status]="APPROVAL_STATUS.REJECTED"
 								[approver]="approver?.action_by"
-								[onBehalf]="approver?.on_behalf"
+								[delegatee]="approver?.delegatee"
 							>
 							</hyr-approval-status>
 							<p
@@ -23,7 +23,7 @@
 							<hyr-approval-status
 								[status]="APPROVAL_STATUS.APPROVED"
 								[approver]="approver?.action_by"
-								[onBehalf]="approver?.on_behalf"
+								[delegatee]="approver?.delegatee"
 							>
 							</hyr-approval-status>
 							<p
@@ -35,20 +35,15 @@
 							</p>
 						</div>
 						<div
-							class="d-flex align-items-center text-warning flex-wrap"
+							class="d-flex flex-column flex-wrap"
 							*ngIf="approver.approved === CHECKLIST_STATUS_CODE.PENDING"
 						>
-							<span class="font-weight-bold fs-16">
-								{{ 'talent_acquisition.waiting_approver_action' | translate }}
-							</span>
 							<ng-container *ngIf="approver?.approvers?.length">
-								<span class="mr-1">:</span>
-								<span
-									class="font-weight-bold"
-									*ngFor="let approver of approver?.approvers; let last = last"
-								>
-									{{ 'settings.roles.' + approver | translate
-									}}<span *ngIf="!last" class="mr-1">{{ 'others.comma_v4' | translate }}</span>
+								<span class="font-weight-bold mb-1 text-warning">
+									{{ getApproverHeader(approver) }}
+								</span>
+								<span class="font-weight-bold text-primary">
+									{{ getApproverNames(approver) }}
 								</span>
 							</ng-container>
 						</div>

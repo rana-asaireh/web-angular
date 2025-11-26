@@ -1,8 +1,12 @@
 {
     "fields_list": {
+        "Is Internal": "مرشح داخلي",
+        "on_hold":"قائمة التعليق",
         "from_internal_data_hub" : "من مركز البيانات الداخلي",
         "internal_data_hub" : "مركز البيانات الداخلي",
         "stage_name":"اسم المرحلة",
+        "pending_shared_applicants":"المتقدمون المشاركون قيد الانتظار",
+        "completed_shared_applicants":"المتقدمون المشاركون المكتملون",
         "acceptance_date_from":"تاريخ القبول من",
         "acceptance_date_to":"تاريخ القبول إلى",
         "start_date_certificate": "تاريخ البدء",
@@ -356,6 +360,13 @@
         "country_of_issue": "بلد الاصدار",
         "action_type": "نوع اﻹجراء",
         "module": "الوحدة",
-        "budget_vacancy_approval": "الموافقة على الوظائف الشاغرة"
+        "budget_vacancy_approval": "الموافقة على الوظائف الشاغرة",
+        "XLSX": "Xlsx",
+        "XLS": "Xls",
+        "PDF": "Pdf",
+        "DOC": "Doc",
+        "DOCX": "Docx",
+        "IMAGE": "Images",
+        "VIDEO": "Videos"
     }
 }

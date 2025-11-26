@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { ListService } from '../../admin/dropdown-values/list/list.service';
-
 @Component({
 	selector: 'hyr-job-post-dropdown-values-card',
 	templateUrl: './job-post-dropdown-values-card.component.html',
