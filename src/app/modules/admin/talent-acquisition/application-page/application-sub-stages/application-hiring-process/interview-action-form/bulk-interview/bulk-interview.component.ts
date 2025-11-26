@@ -105,6 +105,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+	@Output() interviewActionState = new EventEmitter<boolean>();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -389,6 +390,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	showInterviewSetup(): void {
+		this.interviewActionState.emit(false);
 		// load timezones...
 		// if we do not have any interview, then show setup interview form
 		combineLatest([
@@ -415,6 +417,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.prepareInterviewers();
 			}
 			this.formPrepared = true;
+			this.interviewActionState.emit(true);
 		});
 	}
 

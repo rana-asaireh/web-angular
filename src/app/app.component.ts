@@ -13,7 +13,7 @@ import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
-import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 
 @Component({
 	selector: 'hyr-root',
