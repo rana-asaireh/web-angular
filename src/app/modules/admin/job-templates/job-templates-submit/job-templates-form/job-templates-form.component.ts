@@ -207,6 +207,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.functionalArea.config &&
 			this.education.config
 		) {
+			this.isLoading = true;
 			if (changes.formValue.currentValue.sector) {
 				this.sector = this.setupCurrentOption(
 					{
@@ -250,21 +251,30 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				);
 			}
 
-			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
-				this.orgStructureList = currentUserOrgStructures?.docs;
-				const optionExists = this.orgStructureList.some(
-					orgStructure => orgStructure._id === changes.formValue.currentValue.org_structure,
-				);
-				if (optionExists || !changes.formValue.currentValue.org_structure) {
-					this.updateOrgStructure(changes);
-				} else {
-					this.orgStructureService
-						.getItem(changes?.formValue?.currentValue?.org_structure)
-						.subscribe((orgStructure: OrgStructure) => {
-							this.orgStructureList.push(orgStructure);
-							this.updateOrgStructure(changes);
+			this.orgStructureService.getCurrentUserOrgStructures().subscribe({
+				next: (currentUserOrgStructures: any) => {
+					this.orgStructureList = currentUserOrgStructures?.docs;
+					const optionExists = this.orgStructureList.some(
+						orgStructure => orgStructure._id === changes.formValue.currentValue.org_structure,
+					);
+
+					if (optionExists || !changes.formValue.currentValue.org_structure) {
+						this.updateOrgStructure(changes);
+					} else {
+						this.orgStructureService.getItem(changes?.formValue?.currentValue?.org_structure).subscribe({
+							next: (orgStructure: OrgStructure) => {
+								this.orgStructureList.push(orgStructure);
+								this.updateOrgStructure(changes);
+							},
+							error: () => {
+								this.isLoading = false;
+							},
 						});
-				}
+					}
+				},
+				error: () => {
+					this.isLoading = false;
+				},
 			});
 			this.label = 'settings.admin.forms.edit';
 		} else if (!this.isUpdateMode) {
@@ -329,8 +339,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	updateOrgStructure(changes: SimpleChanges): void {
 		this.setupDropDownOptions(this.orgStructureList, this.orgStructure);
-		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }, true).subscribe(
-			() => {
+		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }).subscribe({
+			next: () => {
 				this.ref.detectChanges();
 				const orgStructureLevels = {};
 
@@ -367,6 +377,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_requirements ||
 						changes.formValue.currentValue?.job_requirements,
 				});
+
 				this.recruiters = {
 					...this.recruiters,
 					config: {
@@ -382,7 +393,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				};
 				const hiringManagers = {};
 				const approvers = {};
-
 				this.selectedOrgStructure?.levels.forEach((level, index) => {
 					this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });
 					hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
@@ -421,8 +431,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					hiring_managers: hiringManagers,
 					approvers,
 				});
+				this.isLoading = false;
 			},
-		);
+			error: () => {
+				this.isLoading = false;
+			},
+		});
 	}
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
