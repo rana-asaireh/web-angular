@@ -47,7 +47,7 @@
 							{{ 'fields_list.' + field.label | translate }}:
 						</span>
 						<span class="text-color fs-14" [attr.dir]="field.label === 'mobile_number' ? 'ltr' : null">
-							{{ field.value }}
+							{{ field.value || 'others.not_found' | translate }}
 						</span>
 					</p>
 					<p class="mb-0">
