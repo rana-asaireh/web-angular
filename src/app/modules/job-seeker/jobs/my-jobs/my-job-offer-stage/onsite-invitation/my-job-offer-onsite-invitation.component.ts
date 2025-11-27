@@ -40,7 +40,6 @@ export class MyJobOfferOnsiteInvitationComponent implements OnInit {
 		});
 		modalReference.componentInstance.formSubmitted.subscribe(
 			({ reason = '' }: { reason: string }) => {
-				console.log('zx', reason);
 				modalReference.componentInstance.isSubmitting = true;
 				this.executeOnsiteInvitationAction({ action, reason, modalReference });
 			},
@@ -70,18 +69,12 @@ export class MyJobOfferOnsiteInvitationComponent implements OnInit {
 			})
 			.subscribe(
 				() => {
-					console.log('123');
 					this.offerOnsiteInvitationUpdated.emit();
-					this.toastService.show(
-						this.translateService.instant(
-							`talent_acquisition.invitation_${
-								action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
-							}_successfully`,
-						),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
+					this.toastService.showToastMessage({
+						message: `talent_acquisition.invitation_${
+							action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
+						}_successfully`,
+					});
 					this.modalService.dismissAll();
 				},
 				() => {
