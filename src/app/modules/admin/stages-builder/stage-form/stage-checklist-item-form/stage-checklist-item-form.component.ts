@@ -2246,16 +2246,24 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	/**
-	 * Disables the level 2 Approvers, as they are not allowed to approve the document in two way upload
+	 * Disables the level 2 Approvers, as they are not allowed to approve the document in two way upload, except when role-specific rules allow them.
 	 */
 	disableLevel2Approvers(): void {
-		Object.keys(this.approversInputMap).forEach((key: string) => {
-			this.enableDisableControl(
-				this.approversInputMap[key].key,
-				!this.form?.value?.level2_incharge?.includes(key),
-			);
+		const level2Incharge = this.form?.value?.level2_incharge || [];
+		Object.entries(this.approversInputMap).forEach(([role, inputDefinition]) => {
+			const shouldDisable = level2Incharge.includes(role) && !this.shouldAllowLevel2RoleAsApprover({ role });
+			this.enableDisableControl(inputDefinition.key, !shouldDisable);
 		});
 		this.ref.detectChanges();
+	}
+
+	private shouldAllowLevel2RoleAsApprover({ role }: { role: string }): boolean {
+		const formValue = this.form?.value;
+		const isTwoWayUpload = formValue?.document && formValue?.two_way_upload;
+		if (!isTwoWayUpload) {
+			return false;
+		}
+		return role === IN_CHARGE.OFFICER;
 	}
 
 	get hasInchargeRecruiter(): boolean {
