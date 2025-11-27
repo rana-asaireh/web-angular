@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
-import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormGroup, Validators } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -147,13 +147,19 @@ export class EditInchargeModalComponent implements OnInit {
 	}
 
 	createInchargesListFormArray() {
-		this.formGroup.addControl(
-			'inchargesList',
-			this.checklistItemService.createInchargesListFormArray({
-				checklistItem: this.checklistItem,
-				twoWayUpload: this.checklistItem.two_way_upload,
-			}),
-		);
+		const formArray = this.checklistItemService.createInchargesListFormArray({
+			checklistItem: this.checklistItem,
+			twoWayUpload: this.checklistItem.two_way_upload,
+		});
+
+		formArray.controls.forEach((group: AbstractControl) => {
+			const officersControl = group.get('incharge_officers');
+			if (officersControl) {
+				officersControl.setValidators(Validators.required);
+			}
+		});
+
+		this.formGroup.addControl('inchargesList', formArray);
 	}
 
 	submitForm(): void {
@@ -161,7 +167,6 @@ export class EditInchargeModalComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
-
 		this.formSubmitted.emit(this.inchargesListFormArray.value);
 	}
 
