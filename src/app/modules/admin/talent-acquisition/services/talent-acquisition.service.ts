@@ -944,7 +944,7 @@ export class TalentAcquisitionService {
 
 	acceptRejectInterview(
 		id: string,
-		data: { status: number; reason: string; approver?: string },
+		data: { status: number; reason?: string; approver?: string },
 	): Observable<InterviewGETModel> {
 		return this.http.put<InterviewGETModel>(
 			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),

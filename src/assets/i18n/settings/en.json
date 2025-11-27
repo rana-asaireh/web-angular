@@ -258,6 +258,8 @@
         }
     },
     "dropdown_values": {
+        "nationality_AR":"Nationality (Arabic)",
+        "nationality_EN":"Nationality (English)",
         "coordinator_name" :"Coordinator’s Name",
         "coordinator_phone_number" :"Coordinator’s Phone Number",
         "logo":"Logo",
@@ -673,6 +675,7 @@
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
+        "jobOffer_show_hiring_process_documents_under_offer": "View Documents Under Offer",
         "stageBuilder_create": "Stage Builder - Create",
         "stageBuilder_forJobPost": "Stage Builder - List for Job Post",
         "stageBuilder_manage_cc_stakeholder": "Stage Builder - Manage CC Stakeholders",
@@ -993,7 +996,7 @@
         "companyType_delete":"company Type - delete",
         "companyType_update":"company Type - update",
         "companyType_create":"company Type - create",
-        "jobApplication_bulk_feedback_check_excel_payload":"jobApplication bulk feedback check excel payload",
+        "jobApplication_bulk_feedback_check_excel_payload":"job Application bulk feedback check excel payload",
         "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
         "companyType":"Company Type",
         "companySize":"Company Size",
@@ -1932,7 +1935,8 @@
         "minimum_number_of_references": "Minimum Number Of References",
         "form_description_en_label": "Description - English",
         "form_description_ar_label": "Description - Arabic",
-        "click_here": "Click Here"
+        "click_here": "Click Here",
+        "default_value": "Default Value"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

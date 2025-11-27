@@ -265,7 +265,10 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	}
 
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
-		return !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
+		return !this.editableMode || !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
+	}
+	get showQuestionInput(): boolean {
+		return !this.enabledChecklistItem || this.currentInchargeIndex !== 1;
 	}
 
 	addFeedbackQuestion({ index }: { index: number }): void {
@@ -327,5 +330,11 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 
 	get canShowFeedbackSection(): boolean {
 		return (this.currentInchargeIndex >= 1 || this.currentInchargeIndex === -1) && this.canCandidateViewFeedback;
+	}
+	canShowFeedbackQuestions({ index }: { index: number }): boolean {
+		const hasQuestions = this.getFeedbackQuestionsFormArray(index)?.controls.some(
+			questionControl => !!questionControl.value?.question,
+		);
+		return hasQuestions || !this.showQuestionInput;
 	}
 }

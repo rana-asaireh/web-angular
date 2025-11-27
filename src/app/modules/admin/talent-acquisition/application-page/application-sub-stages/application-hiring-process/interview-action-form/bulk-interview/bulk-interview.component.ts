@@ -411,9 +411,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.locationList = locationList;
 			this.timezones = timezones;
 			this.interviewersSuggestedDatesList = interviewersSuggestedDatesList;
-			this.assignSelectedInterviewersObject({ data: interviewersSuggestedDatesList });
 			this.prepareInterViewForm();
 			if (this.isInterviewersSuggestedDatesEnabled) {
+				this.assignSelectedInterviewersObject({ data: interviewersSuggestedDatesList });
 				this.prepareInterviewers();
 			}
 			this.formPrepared = true;

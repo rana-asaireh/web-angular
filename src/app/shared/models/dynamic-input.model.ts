@@ -67,6 +67,7 @@ export interface DynamicInput {
 	add_signature?: boolean;
 	accepted_upload_types?: string[];
 	sectionKey?: string;
+	default_value?: string;
 }
 
 export interface DynamicInputConfigs {
@@ -269,6 +270,9 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
+	defaultParams?: Record<string, string | boolean | string[]>;
+	includeUrlQueryParams?: boolean;
+	customDropdownSearchKey?: string;
 }
 
 export interface DateObjectFormat {

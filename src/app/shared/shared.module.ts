@@ -399,6 +399,6 @@ const components = [
 		LocalizedDatePipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
-	exports: [...components, TranslateModule, SafeHtmlPipe],
+	exports: [...components, TranslateModule, SafeHtmlPipe, NgxDocViewerModule],
 })
 export class SharedModule {}

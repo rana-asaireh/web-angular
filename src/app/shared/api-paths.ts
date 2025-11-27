@@ -138,6 +138,7 @@ export const apiPaths = {
 		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			customGetItemById: `${environment.apiPath}/multi-model-search/{modal}`,
 			customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			company: {
@@ -690,6 +691,7 @@ export const apiPaths = {
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
+			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,

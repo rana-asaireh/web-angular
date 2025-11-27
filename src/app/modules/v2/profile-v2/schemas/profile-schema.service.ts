@@ -52,11 +52,13 @@ export class ProfileSchemaService {
 	getProfileSchema(
 		{
 			isHiringProcessProfile,
+			shouldHideExpectedMonthlySalary = false,
 			profileData,
 			extendedFields,
 			pipeUtils,
 		}: {
 			isHiringProcessProfile: boolean;
+			shouldHideExpectedMonthlySalary?: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
@@ -226,37 +228,41 @@ export class ProfileSchemaService {
 						},
 						formatterKey: 'text',
 					},
-					{
-						key: 'expected_monthly_salary',
-						value: '',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.expected_monthly_salary',
-						currency: profileData?.preferred_currency?.abbreviation
-							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
-							: undefined,
+					...(!shouldHideExpectedMonthlySalary
+						? [
+								{
+									key: 'expected_monthly_salary',
+									value: '',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									label: 'job_seeker.expected_monthly_salary',
+									currency: profileData?.preferred_currency?.abbreviation
+										? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+										: undefined,
 
-						seconderyInputs: canSeeConvertedCurrency
-							? [
-									{
-										key: 'expected_monthly_salary_to_sys_currency',
-										value: '',
-										subLabel: default_currency_obj?.abbreviation,
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										config: { isConvertedCurrency: true },
-										label: 'job_seeker.expected_monthly_salary',
-										formatterKey: 'salary',
+									seconderyInputs: canSeeConvertedCurrency
+										? [
+												{
+													key: 'expected_monthly_salary_to_sys_currency',
+													value: '',
+													subLabel: default_currency_obj?.abbreviation,
+													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+													config: { isConvertedCurrency: true },
+													label: 'job_seeker.expected_monthly_salary',
+													formatterKey: 'salary',
+												},
+										  ]
+										: [],
+									validations: {
+										isFloat: true,
+										isInteger: true,
+										exists: true,
+										min: 0,
+										max: 9999999999,
 									},
-							  ]
-							: [],
-						validations: {
-							isFloat: true,
-							isInteger: true,
-							exists: true,
-							min: 0,
-							max: 9999999999,
-						},
-						formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
-					},
+									formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
+								},
+						  ]
+						: []),
 					{
 						key: 'notice_period',
 						value: '',

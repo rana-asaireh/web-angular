@@ -80,12 +80,12 @@ export class MainNavMenuService {
 
 				children: [
 					{
-						title: 'fields_list.budget_vacancies',
+						title: 'fields_list.budgeted_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
 						hasPermission: canViewBudgetedVacancies,
 					},
 					{
-						title: 'fields_list.budget_vacancy_approval',
+						title: 'fields_list.budgeted_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
 						hasPermission:
 							websiteSettings.job_vacancy_approver_cycle_enabled &&

@@ -5,15 +5,12 @@ import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUE
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { OrgStructure } from '@shared/models/org-structure';
-import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { Role, UsersList, User } from '@shared/models/user.model';
+import { UsersList, User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { RolesService } from 'src/app/modules/admin/roles/services/roles.service';
 import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
@@ -21,7 +18,6 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
-import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
 
@@ -69,16 +65,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
-		private orgStructureService: OrgStructureService,
 		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
-		private rolesService: RolesService,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private translateService: TranslateService,
 		private usersService: UsersService,
 		private jobPostListService: JobPostListService,
-		private getFieldTranslation: getFieldTranslationPipe,
 		private auditLogService: AuditLogService,
 	) {}
 
@@ -293,29 +286,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
 		const loadData = {
-			orgStructure: () => {
-				const param = { search: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
-
-				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
-					const filterOptions = filterInput.options;
-					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
-						return {
-							_id: orgStructure._id,
-							label: orgStructure.name,
-							option: this.getFieldTranslation.transform(orgStructure),
-						};
-					});
-					this.loadDataOnScroll({
-						filterInput,
-						page: param.page,
-						loadMoreContent,
-						nextPage: data.nextPage,
-						filterOptions,
-					});
-					filterInput.keyReference = Math.random();
-				});
-			},
-
 			interviewJobTitle: () => {
 				return this.jobListService
 					.getInterviewJobTitles({
@@ -398,38 +368,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
-			userRole: () => {
-				const param = {
-					...filterInput.schemaConfig?.params,
-					name,
-					page: this.getPageForScroll(filterInput, loadMoreContent),
-				};
-
-				return this.rolesService.get(param).subscribe(data => {
-					const filterOptions = filterInput.options;
-					filterInput.options = data.docs?.map((role: Role) => {
-						return {
-							_id: role._id,
-							option:
-								role?.fixed && role?.translations
-									? role.translations?.[this.userLanguage]?.name
-									: role.name,
-							label:
-								role?.fixed && role?.translations
-									? role.translations?.[this.userLanguage]?.name
-									: role.name,
-						};
-					});
-					this.loadDataOnScroll({
-						filterInput,
-						page: param.page,
-						loadMoreContent,
-						nextPage: data.nextPage,
-						filterOptions,
-					});
-					filterInput.keyReference = Math.random();
-				});
-			},
 			// userOrganizationStructure: () => {
 			// 	return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
 			// 		(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
@@ -452,29 +390,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					});
 					filterInput.keyReference = Math.random();
 				});
-			},
-			recruiterName: () => {
-				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
-				return this.usersService
-					.getUsersList({ role_key: 'recruiter', status: 'all', ...param })
-					.subscribe((usersList: UsersList) => {
-						const filterOptions = filterInput.options;
-						filterInput.options = usersList?.docs?.map((user: User) => {
-							return {
-								_id: user._id,
-								option: user.full_name || '',
-								label: user.full_name,
-							};
-						});
-						this.loadDataOnScroll({
-							filterInput,
-							page: param.page,
-							loadMoreContent,
-							nextPage: usersList.nextPage,
-							filterOptions,
-						});
-						filterInput.keyReference = Math.random();
-					});
 			},
 			jobStatus: () => {
 				return this.jobPostListService.getStatuses().subscribe(data => {

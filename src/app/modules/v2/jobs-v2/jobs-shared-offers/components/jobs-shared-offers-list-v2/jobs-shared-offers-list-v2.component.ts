@@ -16,6 +16,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
@@ -28,7 +29,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	currentUserId = '';
 	offerIdToBeAcceptedOrRejected = '';
 	OfferStatus = SHARED_ITEM_STATUS;
-	jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({});
+	jobsSharedOffersSchema!: FiltersSchema[];
 	searchInputValue = '';
 	canExportToExcel = false;
 
@@ -67,6 +68,9 @@ export class JobsSharedOffersListV2Component implements OnInit {
 					this.paginationService.pagination.page = +(params.get('page') || '1');
 					this.isSharedWithCandidate = this.route.snapshot.url[0].path === 'with-candidates';
 					this.getSharedOffersList(this.paginationService.pagination.page);
+					this.jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({
+						isSharedWithCandidate: this.isSharedWithCandidate,
+					});
 				});
 			});
 	}

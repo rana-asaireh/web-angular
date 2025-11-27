@@ -41,7 +41,8 @@ export class ProfileV2Component implements OnInit {
 	isLoading = false;
 	canEdit = false;
 	canShowInternalDatabaseSection = false;
-	schema = this.profileSchemaService.getProfileSchema();
+	shouldHideExpectedMonthlySalary = false;
+	schema: Schema[] = [];
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number;
 	allFieldsArray: any[] = [];
@@ -71,6 +72,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.showBack = window?.history?.state?.navigationId > 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.schemaUtils = {
@@ -123,26 +125,35 @@ export class ProfileV2Component implements OnInit {
 		if (this.action) {
 			this.loadActionDetails();
 		}
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfileData = (): void => {
-		this.profileService.profile().subscribe((data: Profile) => {
-			Object.keys(data.custom_fields).forEach(key => {
-				const customFieldValue = data.custom_fields[key];
-				// If field value is array and first item contains job_seeker, then its a multi dropdown list
-				if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
-					data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+		this.profileService.profile().subscribe(
+			(data: Profile) => {
+				Object.keys(data.custom_fields).forEach(key => {
+					const customFieldValue = data.custom_fields[key];
+					// If field value is array and first item contains job_seeker, then its a multi dropdown list
+					if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
+						data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+					}
+				});
+				this.profile = { ...JSON.parse(JSON.stringify(data)) };
+				this.shouldHideExpectedMonthlySalary =
+					!!this.profile?.is_internal &&
+					this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
+				this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+				// call dynamic registration form fields schema just for new dynamic reg forms
+				if (data.registration_form?.dynamic_registration_form) {
+					this.getRegistrationFormDetails(data.registration_form._id);
+				} else {
+					this.schema = this.profileSchemaService.getProfileSchema();
 				}
-			});
-			this.profile = { ...JSON.parse(JSON.stringify(data)) };
-			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
-			// call dynamic registration form fields schema just for new dynamic reg forms
-			if (data.registration_form?.dynamic_registration_form) {
-				this.getRegistrationFormDetails(data.registration_form._id);
-			}
-			this.canEdit = true;
-		});
+				this.canEdit = true;
+			},
+			() => {
+				this.schema = this.profileSchemaService.getProfileSchema();
+			},
+		);
 	};
 
 	loadActionDetails(): void {
@@ -160,19 +171,29 @@ export class ProfileV2Component implements OnInit {
 	}
 
 	loadCandidateData(id: string): void {
-		this.candidateSearchService.profile(id, this.action).subscribe(result => {
-			this.profile = result;
-			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
-			this.generateTagsName();
-			// call dynamic registration form fields schema just for new dynamic reg forms
-			if (result.registration_form?.dynamic_registration_form) {
-				this.getRegistrationFormDetails(result.registration_form._id);
-			}
-			this.applicantObject = this.generateApplicantObject(this.profile);
-			this.canShowInternalDatabaseSection =
-				!!this.websiteSettings.internal_database &&
-				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
-		});
+		this.candidateSearchService.profile(id, this.action).subscribe(
+			result => {
+				this.profile = result;
+				this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+				this.generateTagsName();
+				this.shouldHideExpectedMonthlySalary =
+					!!this.profile?.is_internal &&
+					this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
+				// call dynamic registration form fields schema just for new dynamic reg forms
+				if (result.registration_form?.dynamic_registration_form) {
+					this.getRegistrationFormDetails(result.registration_form._id);
+				} else {
+					this.schema = this.profileSchemaService.getProfileSchema();
+				}
+				this.applicantObject = this.generateApplicantObject(this.profile);
+				this.canShowInternalDatabaseSection =
+					!!this.websiteSettings.internal_database &&
+					this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
+			},
+			() => {
+				this.schema = this.profileSchemaService.getProfileSchema();
+			},
+		);
 	}
 
 	getRegistrationFormDetails(id: string): void {
@@ -192,6 +213,7 @@ export class ProfileV2Component implements OnInit {
 				profileData: this.profile,
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
+				shouldHideExpectedMonthlySalary: this.shouldHideExpectedMonthlySalary,
 			});
 		});
 	}
