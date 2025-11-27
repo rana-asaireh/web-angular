@@ -70,10 +70,13 @@ export class MyJobOfferOnsiteInvitationComponent implements OnInit {
 			.subscribe(
 				() => {
 					this.offerOnsiteInvitationUpdated.emit();
-					this.toastService.showToastMessage({
-						message: `talent_acquisition.invitation_${
+					const message = this.translateService.instant(
+						`talent_acquisition.invitation_${
 							action === OFFER_INVITATION_STATUS.ACCEPTED ? 'accepted' : 'rejected'
 						}_successfully`,
+					);
+					this.toastService.showToastMessage({
+						message,
 					});
 					this.modalService.dismissAll();
 				},
