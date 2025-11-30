@@ -9,8 +9,8 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { JOBS_TABS, JOB_STATUS, JOB_STATUS_LAN } from '@shared/constants/jobs';
+import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
@@ -23,6 +23,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -79,7 +80,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	isCurrentPageSelected = false;
 	selectedJobPostList: JobPost[] = [];
 	allPendingJobs: JobPost[] = [];
-
+	showViewAllJobs = false;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -265,6 +266,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			.subscribe(
 				(data: any) => {
 					this.searchData = data;
+					this.updatePendingAllJobsCheckbox({ status: JOB_STATUS.REQUESTED_PENDING });
 					this.filtersV2Service.allAggregations = data?.all_aggregations;
 					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
 					this.createPendingJobsCheckboxes();
@@ -369,6 +371,26 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.isLoading = false;
 				},
 			);
+	}
+
+	updatePendingAllJobsCheckbox({ status }: { status: string }): void {
+		const targetStatus =
+			this.currentUserLanguage === LANGUAGE_UPPER_CASE.EN ? status : JOB_STATUS_LAN[status] || '';
+		let requestedPendingDocCount = 0;
+		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
+		availabilityStatus?.buckets?.some(({ value }: AggregationBucket) => {
+			const valueBuctets = value?.buckets;
+
+			if (valueBuctets?.length) {
+				const { doc_count: docCount } = valueBuctets?.find(({ key }) => key === targetStatus) || {};
+				if (docCount) {
+					requestedPendingDocCount = docCount;
+					return true;
+				}
+			}
+			return false;
+		});
+		this.showViewAllJobs = !!requestedPendingDocCount;
 	}
 
 	onSelectFirstPage(event: boolean): void {
