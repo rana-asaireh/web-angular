@@ -11,6 +11,7 @@ export const OLD_PATHS = {
 	BANNED_CANDIDATES: '/admin/banned-candidates',
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 	DICTIONARY: '/admin/dictionary',
+	INVIEWS: '/admin/inviews',
 
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/admin/dropdown-values/job-seeker/sectors',
@@ -67,7 +68,6 @@ export const OLD_PATHS = {
 	UPDATE_ROLE: '/admin/roles/update/:id',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/admin/extra-fields/interview-form',
-	INVIEWS: '/admin/inviews',
 };
 
 export const NEW_PATHS = {
