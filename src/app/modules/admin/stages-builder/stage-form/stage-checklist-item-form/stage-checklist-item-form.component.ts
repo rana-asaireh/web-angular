@@ -2251,19 +2251,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 	disableLevel2Approvers(): void {
 		const level2Incharge = this.form?.value?.level2_incharge || [];
 		Object.entries(this.approversInputMap).forEach(([role, inputDefinition]) => {
-			const shouldDisable = level2Incharge.includes(role) && !this.shouldAllowLevel2RoleAsApprover({ role });
+			const shouldDisable = level2Incharge.includes(role) && role === IN_CHARGE.OFFICER;
 			this.enableDisableControl(inputDefinition.key, !shouldDisable);
 		});
 		this.ref.detectChanges();
-	}
-
-	private shouldAllowLevel2RoleAsApprover({ role }: { role: string }): boolean {
-		const formValue = this.form?.value;
-		const isTwoWayUpload = formValue?.document && formValue?.two_way_upload;
-		if (!isTwoWayUpload) {
-			return false;
-		}
-		return role === IN_CHARGE.OFFICER;
 	}
 
 	get hasInchargeRecruiter(): boolean {
