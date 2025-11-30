@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FilesService } from '@shared/services/files.service';
 import { ActivatedRoute } from '@angular/router';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-career-fair-event-candidate-item',
@@ -75,9 +76,11 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 						({ field_of_study: fieldOfStudy, career_fair_event: careerFairEventId }: CareerFairEvents) =>
 							fieldOfStudy && careerFairEventId === this.careerFairEventId,
 					)
-					?.map((careerFairEvents: CareerFairEvents) => {
-						return this.jobSeekerJobsService.getTranslatedJobSeekerValue(careerFairEvents?.field_of_study);
-					})
+					?.map((careerFairEvents: CareerFairEvents) =>
+						this.jobSeekerJobsService.getTranslatedJobSeekerValue(
+							careerFairEvents.field_of_study as DropdownListItem,
+						),
+					)
 					.join(this.translateService.instant('others.comma_v4')),
 			},
 		];
