@@ -67,8 +67,6 @@ export const OLD_PATHS = {
 	UPDATE_ROLE: '/admin/roles/update/:id',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/admin/extra-fields/interview-form',
-
-	//Offer Settings
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
 	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
@@ -143,11 +141,10 @@ export const NEW_PATHS = {
 	UPDATE_ROLE: '/settings/roles/update/:id',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/settings/interview-settings/customizing-interview-fields',
-
-	// offer Settings
 	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs/list',
 	ROUTING_DOCS_CREATE: '/settings/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/settings/offer-settings/routing-docs/update/:id',
+	INVIEWS: '/settings/inviews',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -205,7 +202,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_POST_HOSPITALS]: NEW_PATHS.JOB_POST_HOSPITALS,
 	[OLD_PATHS.JOB_POST_CONTRACT_TYPES]: NEW_PATHS.JOB_POST_CONTRACT_TYPES,
 	[OLD_PATHS.JOB_POST_CONTRACT_PERIODS]: NEW_PATHS.JOB_POST_CONTRACT_PERIODS,
-
 	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
 	[OLD_PATHS.JOB_VACANCY_REQUISITION]: NEW_PATHS.JOB_VACANCY_REQUISITION,
@@ -219,9 +215,8 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
 	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 	[OLD_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS]: NEW_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS,
-
-	// offer Settings
 	[OLD_PATHS.ROUTING_DOCS_LIST]: NEW_PATHS.ROUTING_DOCS_LIST,
 	[OLD_PATHS.ROUTING_DOCS_CREATE]: NEW_PATHS.ROUTING_DOCS_CREATE,
 	[OLD_PATHS.ROUTING_DOCS_UPDATE]: NEW_PATHS.ROUTING_DOCS_UPDATE,
+	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
 };
