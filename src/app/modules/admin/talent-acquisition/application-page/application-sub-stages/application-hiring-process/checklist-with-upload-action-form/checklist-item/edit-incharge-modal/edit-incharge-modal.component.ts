@@ -161,6 +161,7 @@ export class EditInchargeModalComponent implements OnInit {
 		if (!this.formGroup.valid) {
 			return;
 		}
+
 		this.formSubmitted.emit(this.inchargesListFormArray.value);
 	}
 
