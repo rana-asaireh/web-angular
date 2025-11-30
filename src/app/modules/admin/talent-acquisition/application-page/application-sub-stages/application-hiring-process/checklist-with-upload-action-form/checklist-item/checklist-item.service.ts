@@ -592,15 +592,10 @@ export class ChecklistItemService {
 		return new FormArray(
 			levels.map(({ incharge, incharge_officers }) => {
 				const inchargeControl = new FormControl(incharge || [], Validators.required);
-				const officersControl = new FormControl(incharge_officers || []);
-				inchargeControl.valueChanges.subscribe(selecteIncharges => {
-					officersControl.setValidators(
-						selecteIncharges?.includes(IN_CHARGE.OFFICER) ? [Validators.required] : null,
-					);
-				});
+				const officersControl = new FormControl(incharge_officers || [], [Validators.required]);
 				return new FormGroup({
 					incharge: inchargeControl,
-					incharge_officers: officersControl,
+					...(incharge_officers.length && { incharge_officers: officersControl }),
 				});
 			}),
 		);
