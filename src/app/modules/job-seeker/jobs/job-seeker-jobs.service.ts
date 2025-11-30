@@ -126,7 +126,7 @@ export class JobSeekerJobsService {
 	getTranslatedValue(data: DropdownListItem): string {
 		return data?.translations?.[this.currentLanguage]?.job_post || data?.job_post;
 	}
-	getTranslatedJobSeekerValue(data: DropdownListItem): string {
+	getTranslatedJobSeekerValue(data?: DropdownListItem): string {
 		return data?.translations?.[this.currentLanguage]?.job_seeker || data?.job_seeker || '';
 	}
 

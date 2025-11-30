@@ -76,10 +76,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 							fieldOfStudy && careerFairEventId === this.careerFairEventId,
 					)
 					?.map((careerFairEvents: CareerFairEvents) => {
-						if (!careerFairEvents?.field_of_study) {
-							return;
-						}
-						return this.jobSeekerJobsService.getTranslatedJobSeekerValue(careerFairEvents.field_of_study);
+						return this.jobSeekerJobsService.getTranslatedJobSeekerValue(careerFairEvents?.field_of_study);
 					})
 					.join(this.translateService.instant('others.comma_v4')),
 			},
