@@ -11,6 +11,7 @@ export const OLD_PATHS = {
 	BANNED_CANDIDATES: '/admin/banned-candidates',
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 	DICTIONARY: '/admin/dictionary',
+	INVIEWS: '/admin/inviews',
 
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/admin/dropdown-values/job-seeker/sectors',
@@ -70,6 +71,7 @@ export const OLD_PATHS = {
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
 	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
+
 };
 
 export const NEW_PATHS = {
