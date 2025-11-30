@@ -31,6 +31,7 @@ import { Subscription } from 'rxjs';
 
 import { RecaptchaService } from '../recaptcha.service';
 import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
+import { GlobalSyncService } from '@shared/services/global-sync.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -97,6 +98,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private ngZone: NgZone,
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
+		private globalSync: GlobalSyncService,
 	) {}
 
 	ngOnInit(): void {
@@ -519,6 +521,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.currentUserService.setUserData(data, rememberMe);
 		this.currentUserService.pushLoginEventToDataLayer();
 		this.authService.onLoginPassed(this.returnUrl);
+		this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 	}
 
 	onResetLinkClicked(event: string): void {

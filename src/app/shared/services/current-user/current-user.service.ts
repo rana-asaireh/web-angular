@@ -22,6 +22,7 @@ import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
+import { GlobalSyncService } from '../global-sync.service';
 
 declare global {
 	interface Window {
@@ -55,6 +56,7 @@ export class CurrentUserService {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
+		private globalSync: GlobalSyncService,
 	) {
 		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
 	}
@@ -81,7 +83,6 @@ export class CurrentUserService {
 	private updateUserSession(): void {
 		const currentUserData = this.getUserData();
 		if (currentUserData) {
-			this.handleUserDataSetId(currentUserData);
 			const rememberMe = !!localStorage.getItem('user');
 			if (rememberMe) {
 				this.localStorageService.setLocalStorageItem('user', JSON.stringify(currentUserData));
@@ -91,27 +92,46 @@ export class CurrentUserService {
 		}
 	}
 	// TODO: we should receive language object not just string
-	async switchLanguage(lang: string): Promise<void> {
+	async switchLanguage(
+		lang: string,
+		options?: {
+			sync?: boolean;
+		},
+	): Promise<void> {
+		const shouldSync = options?.sync ?? true;
+		const currentLang = this.getCurrentLanguage();
+
 		// i think here we need to reload the page
-		if (lang !== this.getCurrentLanguage()) {
-			if (this.isCurrentUserLoggedIn()) {
-				await this.switchPreferredLanguage(lang);
+		// If same language, just apply locally without reload / sync
+		if (lang === currentLang) {
+			this.localStorageService.setLocalStorageItem('language', lang);
+			this.currentLanguage.next(lang);
+			this.translationService = this.injector.get(TranslateService);
+			this.translationService?.use(lang);
+
+			if (this.getCurrentLanguage() === LANGUAGE.AR) {
+				this.addRTL();
 			} else {
-				this.onSwitchPreferredLanguage(lang);
+				this.removeRTL();
 			}
-			this.updateUserSession();
 			return;
 		}
-		this.localStorageService.setLocalStorageItem('language', lang);
-		this.currentLanguage.next(lang);
-		this.translationService = this.injector.get(TranslateService);
-		this.translationService?.use(lang);
-		// TODO: we need check direction property in language object not the language itself
-		if (this.getCurrentLanguage() === LANGUAGE.AR) {
-			this.addRTL();
-		} else {
-			this.removeRTL();
+
+		// Only here we sync across tabs
+		if (shouldSync) {
+			this.globalSync.broadcast('locale-change', {
+				newLocale: lang,
+			});
 		}
+
+		// Same logic as before
+		if (this.isCurrentUserLoggedIn()) {
+			await this.switchPreferredLanguage(lang);
+		} else {
+			this.onSwitchPreferredLanguage(lang);
+		}
+
+		this.updateUserSession();
 	}
 
 	addRTL(): void {
