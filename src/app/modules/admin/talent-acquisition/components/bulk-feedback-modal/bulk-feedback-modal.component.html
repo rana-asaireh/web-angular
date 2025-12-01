@@ -91,6 +91,7 @@
 								[itemDetails]="nextStage"
 								[isDropdownWithFullWidth]="true"
 								[showMainHint]="false"
+								[showOfficerOption]="isNextStageOnboardingStage"
 							></hyr-cc-stakeholder>
 						</div>
 						<div *ngIf="canShowNotifyBccStakeholders">
@@ -98,6 +99,7 @@
 								[formGroup]="formGroup"
 								[itemDetails]="nextStage"
 								[isDropdownWithFullWidth]="true"
+								[showOfficerOption]="isNextStageOnboardingStage"
 								[showMainHint]="false"
 							></hyr-bcc-stakeholder>
 						</div>

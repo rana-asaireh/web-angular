@@ -162,7 +162,7 @@ export class StagesBuilderService {
 		criteriaFields,
 	}: {
 		form: FormGroup;
-		customEmails: { email: string; action: string }[];
+		customEmails: { email: string[]; action: string }[];
 		templateId?: string;
 		joiningDates?: SelectedDate[];
 		criteriaFields?: CriteriaField[][];
@@ -257,7 +257,7 @@ export class StagesBuilderService {
 		};
 	}
 
-	prepareCustomEmailsForPayload(customEmails: { email: string; action: string }[]): CustomEmail[] {
+	prepareCustomEmailsForPayload(customEmails: { email: string[]; action: string }[]): CustomEmail[] {
 		return customEmails.map(customEmail => {
 			return {
 				action: CUSTOM_EMAIL_ACTION[customEmail.action].action,
@@ -470,5 +470,17 @@ export class StagesBuilderService {
 	isInchargeHasValidUsers({ incharges }: { incharges: string[] }): boolean {
 		const inchargeRoles = Object.values(IN_CHARGE);
 		return incharges?.some((incharge: string) => inchargeRoles.includes(incharge));
+	}
+
+	getDocumentChecklistItems(params: {
+		term?: string;
+		ids?: string[];
+	}): Observable<{ docs: { _id: string; name: string }[] }> {
+		return this.http.get<{ docs: { _id: string; name: string }[] }>(
+			apiPaths.admin.stagesBuilder.documentChecklistItems,
+			{
+				params,
+			},
+		);
 	}
 }

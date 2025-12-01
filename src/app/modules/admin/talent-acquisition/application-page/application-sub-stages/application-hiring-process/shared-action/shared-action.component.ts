@@ -24,6 +24,7 @@ import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { APPROVAL_STATUS } from '@shared/constants/general';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
+import { Translation } from '@shared/models/translations.model';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -63,6 +64,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	sharedProfileAction = '';
 	APPROVAL_STATUS = APPROVAL_STATUS;
 	isLoading = false;
+	commaTranslate = '';
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -73,9 +75,12 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private processFilterService: ProcessFiltersService,
-	) {}
+	) {
+		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+	}
 
 	ngOnInit(): void {
+		this.commaTranslate = this.translateService.instant('others.comma_v4');
 		if (this.application) {
 			this.getActiveInterview(this.application?._id).subscribe(data => {
 				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
@@ -87,7 +92,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				}
 			});
 		}
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 		this.getActiveLayout();
 		this.checkIfReasonRequired();
 		this.getStageToView();
@@ -123,6 +127,15 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
 			);
 		}
+	}
+	getRolesByString({ index }: { index: number }): string {
+		const rolesData = this.sharedWithHiringManager[index]?.roles || [];
+		return rolesData
+			.map(
+				(role: { translations: Translation; name: string }) =>
+					role?.translations?.[this.currentLang.toUpperCase()].name || role.name,
+			)
+			.join(this.commaTranslate);
 	}
 
 	getActiveLayout(): void {

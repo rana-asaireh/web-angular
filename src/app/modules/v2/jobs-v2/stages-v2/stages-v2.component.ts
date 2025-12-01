@@ -580,6 +580,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
 					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
 					isMoveCandidateAction: true,
+					shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
 				})
 				.subscribe((closeJobFormValues: JobCloseOptions) => {
 					this.executeBulkFeedback({
@@ -632,8 +633,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					: this.selectedApplicantsIds,
 			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
-			rejection_reason: $event.rejection_reason,
-			reason: $event.reason,
+			reason: {
+				rejection_reason: $event.rejection_reason,
+				reason: $event.reason,
+			},
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
@@ -651,6 +654,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
 				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
 			}),
+			share_rejection_reason: $event.share_rejection_reason,
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService
@@ -816,6 +820,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		actionModalInstance.bulkInterview = true;
 		actionModalInstance.fullWidth = true;
 		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.viewInterviewersCalendarClicked.subscribe((interviewers: string[]) => {
+			this.interviewService.openCalenderModal({ interviewers });
+		});
 		actionModalInstance.submitInterviewSlots = ({
 			interviewData,
 		}: {

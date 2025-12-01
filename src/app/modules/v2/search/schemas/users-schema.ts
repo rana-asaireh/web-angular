@@ -1,3 +1,4 @@
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 import { INPUT_BUILDER_TYPES, SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -25,9 +26,9 @@ export const getUsersSchema = ({
 					},
 					key: 'roles',
 					label: 'role',
-					dataSource: 'userRole',
 					options: [],
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.USER_ROLE,
 					answer: [],
 				},
 				{
@@ -42,9 +43,9 @@ export const getUsersSchema = ({
 					},
 					key: 'org_structures',
 					label: 'organization_structure',
-					dataSource: 'orgStructure',
 					options: [],
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.ORG_STRUCTURE,
 					answer: [],
 				},
 				...(!isGrantedUsersListType

@@ -7,6 +7,7 @@
 		"action":"Action",
         "on_behalf_of":"on Behalf of",
         "switching":"Switching to {{user_name}}'s Account. Please wait...",
+        "access_denied":"Access denied: The delegation for this action has expired. You will be redirected shortly.",
         "users_delegations":"Users Delegations"
     }
 }

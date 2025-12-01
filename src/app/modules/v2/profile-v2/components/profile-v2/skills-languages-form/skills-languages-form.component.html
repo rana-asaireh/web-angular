@@ -12,7 +12,6 @@
 		</div>
 		<div *ngFor="let field of profile?.skills" class="mb-4">
 			<hyr-skills-languages-form-item
-				*ngIf="field.skill && field.level"
 				[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 			></hyr-skills-languages-form-item>
 		</div>

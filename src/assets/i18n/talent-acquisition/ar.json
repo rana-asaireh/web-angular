@@ -30,6 +30,7 @@
         "education_information" : "معلومات التعليم",
         "define_incharges" : "تحديد المسؤولين",
         "submission_date" : "تاريخ الإرسال",
+        "submission_by": "تم الإرسال بواسطة",
         "schedule_interview" : "جدولة مقابلة",
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
         "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
@@ -180,7 +181,7 @@
         "end_date": "تاريخ الانتهاء",
         "s": "",
         "location": "موقع",
-        "active": "نشيط",
+        "active": "نشط",
         "professional_information": "معلومات مهنية",
         "educational_information": "معلومات التعليم",
         "demographically_information": "المعلومات الديموغرافية",
@@ -908,6 +909,7 @@
         "download_user_template": "تحميل نموذج المستخدمين",
         "feedback_questions": "أسئلة التغذية الراجعة",
         "question": "سؤال",
+        "feedback": "التغذية الراجعة",
         "candidates_invited_successfully": "تم دعوة المرشحين",
         "eligible_candidates": "المشرحون المؤهلون",
         "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟",
@@ -916,6 +918,7 @@
           "reference_name": "اسم المرجع",
         "contact_date": "تاريخ التواصل",
         "employer": "جهة العمل",
-        "save_reference": "حفظ الملاحظات"
+        "save_reference": "حفظ الملاحظات",
+        "share_rejection_reason": "تضمين سبب الرفض في البريد الإلكتروني"
     }
 }

@@ -11,6 +11,8 @@ import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { ExtraFieldsServiceInterface } from '@v2/extra-fields-v2/services/extra-fields-interface.service';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
+import { SystemLanguage } from '@shared/models/system-languages.model';
+import { DictionaryLanguagesService } from '@modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Component({
 	selector: 'hyr-extra-field-submission-form',
@@ -62,6 +64,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 	extraField?: ExtraField;
 	isLoading = true;
 	group?: string;
+	defaultLanguage = '';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -70,6 +73,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private router: Router,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
 	ngOnInit(): void {
@@ -79,6 +83,7 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 			this.removeControllerOnDestroy = this.group === EXTRA_FIELD_GROUP.INTERVIEW_FORM;
 			this.extraFieldItemId ? this.getExtraFieldItem() : (this.isLoading = false);
 		});
+		this.getSystemDefaultLanguage();
 	}
 
 	getExtraFieldItem(): void {
@@ -93,12 +98,21 @@ export class ExtraFieldSubmissionFormComponent implements OnInit {
 		);
 	}
 
+	getSystemDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toLowerCase();
+		});
+	}
+
 	generateJobExtraFieldPayload(): ExtraField {
 		const inputBuilderData = this.inputBuilderService.formatPayLoad(
 			this.formGroup,
 			this.extraField,
 			this.showTranslatedLabels,
 			this.removeControllerOnDestroy,
+			undefined,
+			false,
+			this.defaultLanguage,
 		);
 		if (!this.showExtraInputs) {
 			return inputBuilderData;
