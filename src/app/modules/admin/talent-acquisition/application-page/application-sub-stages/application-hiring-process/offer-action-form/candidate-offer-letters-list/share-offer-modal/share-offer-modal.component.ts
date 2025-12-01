@@ -31,6 +31,7 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() stageName = '';
 	@Input() isSubmitting = false;
 	@Input() isReshareOfferWithCandidate = false;
+	@Input() isSharedWithApprovers = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateApprovers = false;
