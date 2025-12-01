@@ -39,6 +39,117 @@ jobs:
             ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:latest
           cache-from: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache
           cache-to: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache,mode=max
+      
+      # VPN Connection Step (remains the same)
+      - name: Connect to Pritunl VPN
+        uses: nathanielvarona/pritunl-client-github-action@v1
+        with:
+          profile-file: ${{ secrets.PRITUNL_PROFILE_FILE_HYRDD_WEB_OCI }}
+          profile-pin: ${{ secrets.PRITUNL_PROFILE_PIN }}
+          vpn-mode: "ovpn"
+          client-version: "1.3.3883.60"
+          
+      # Setup OCI CLI
+      - name: Setup OCI CLI
+        uses: oracle-actions/configure-oci-cli@v1
+        with:
+          # You'll need these secrets configured in GitHub
+          user-ocid: ${{ secrets.DEPLOYMENT_USER_OCID }}
+          tenancy-ocid: ${{ secrets.DEPLOYMENT_TENANCY_OCID }}
+          region: "me-riyadh-1"
+          fingerprint: ${{ secrets.DEPLOYMENT_USER_FINGERPRINT }}
+          private-key: ${{ secrets.DEPLOYMENT_USER_PRIVATE_KEY }}
+      
+      # Install kubectl (if not already available)
+      - name: Install kubectl
+        run: |
+          curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod +x kubectl
+          sudo mv kubectl /usr/local/bin/
+          
+      # Get OKE cluster details and configure kubectl
+      - name: Configure kubectl for OKE
+        run: |
+          # Get the cluster OCID from your OKE cluster
+          CLUSTER_ID="${{ secrets.DEPLOYMENT_CLUSTER_OCID }}"
+          
+          # Generate kubeconfig for OKE cluster
+          oci ce cluster create-kubeconfig \
+            --cluster-id ${CLUSTER_ID} \
+            --file $HOME/.kube/config \
+            --region me-riyadh-1 \
+            --token-version 2.0.0 \
+            --kube-endpoint PRIVATE_ENDPOINT
+          
+          # Verify kubectl can connect
+          kubectl version --short
+          
+      # Add route to OKE API endpoint (if using private endpoint)
+      - name: Ensure route to OKE API
+        run: |
+          set -euo pipefail
+          
+          # Extract the API endpoint from kubeconfig
+          API_ENDPOINT=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}' | sed 's|https://||' | cut -d':' -f1)
+          
+          # Find VPN interface
+          IFACE=$(ip -o link | awk -F': ' '/tun|tap|wg/ {print $2; exit}')
+          
+          echo "API_ENDPOINT=${API_ENDPOINT}  IFACE=${IFACE}"
+          
+          # Add route
+          sudo ip route add ${API_ENDPOINT}/32 dev ${IFACE} || true
+          
+          # Test connectivity
+          timeout 5 bash -lc "cat </dev/null >/dev/tcp/${API_ENDPOINT}/6443" && echo "OKE API reachable"
+          
+      # hyrdd-staging
+      - name: Restart hyrdd-staging web deployment
+        run: |
+          kubectl rollout restart deployment/web -n hyrdd
+          kubectl rollout status deployment/web -n hyrdd --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n hyrdd -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n hyrdd -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n hyrdd --sort-by='.lastTimestamp' | tail -10
+          
+      # staging-stc
+      - name: Restart staging-stc web deployment
+        run: |
+          kubectl rollout restart deployment/web -n staging-stc
+          kubectl rollout status deployment/web -n staging-stc --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n staging-stc -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n staging-stc -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
+          
+      # multiemployer-stg
+      - name: Restart multiemployer-stg web deployment
+        run: |
+          kubectl rollout restart deployment/web -n multiemployer-stg
+          kubectl rollout status deployment/web -n multiemployer-stg --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n multiemployer-stg -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n multiemployer-stg -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n multiemployer-stg --sort-by='.lastTimestamp' | tail -10
    
       - name: Notify slack success
         if: success()
