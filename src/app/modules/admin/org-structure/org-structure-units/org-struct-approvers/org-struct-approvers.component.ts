@@ -22,7 +22,7 @@ export class OrgUnitExtraApproversComponent {
 		title: !this.currentFinalApprovers.length
 			? 'settings.org_structure.unit.add_extra_approvers'
 			: 'settings.org_structure.unit.edit_extra_approvers',
-		submitLabel: 'others.add_now',
+		submitLabel: 'others.update',
 		scrollable: false,
 	};
 

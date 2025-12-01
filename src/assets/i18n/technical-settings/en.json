@@ -10,6 +10,8 @@
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
+        "enable_advanced_ai_matching" : "Enable Advanced AI Matching",
+        "advanced_ai_matching_threshold" :"Advanced AI Matching Threshold",
         "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
@@ -207,7 +209,7 @@
         "privacy_settings": "Privacy Settings",
         "sharing_settings": "Sharing Settings",
         "show_facebook_icon": "Share through Facebook ",
-        "show_twitter_icon": "Share through Twitter ",
+        "show_twitter_icon": "Share through X ",
         "show_whatsapp_icon": "Share through Whatsapp ",
         "show_linkedIn_icon": "Share through Linkedin ",
         "show_email_icon": "Share through Email ",
@@ -321,6 +323,7 @@
         "show_javascript_editor": "Show Javascript Editor",
         "hide_javascript_editor": "Hide Javascript Editor",
         "disable_skills_validation": "Disable Skills Validation",
+        "hide_expected_monthly_salary_for_internal_candidates": "Hide Expected Monthly Salary Field (Internal Candidates)",
         "approver_cycle_for_offer_requisition": "Approver Cycle for offer requisition",
         "job_vacancy_approver_cycle_enabled": "Approver Cycle for Job Vacancy",
         "enable_share_with_client": "Enable share with Client Feature",
@@ -334,6 +337,13 @@
         "testing_mode": "Testing Mode",
         "enable_interview_pdf_export": "Enable Interview PDF Export",
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails",
+        "display_selected_documents_under_offer_enabled": "Enable Display of Selected Documents Under Offer",
+        "selected_checklist_items_under_offer": "Checklist Items",
+        "selected_documents": {
+            "cv": "Show CV Under Offer",
+            "onboarding_documents": "Show Hiring process Documents Under Offer"
+        },
+        "apply_to": "Apply To",
         "currency_exchange": {
             "title": "Currency Exchange",
             "from_currency": "Currency from",
@@ -360,6 +370,7 @@
             "score": "Score",
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
-        }
+        },
+        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
     }
 }

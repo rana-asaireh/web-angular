@@ -128,8 +128,15 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 			});
 	}
 
-	truncate(str: string, num: number): string {
-		return str.length > num ? str.slice(0, num - 1) : str;
+	truncate({ str, num, withDots = false }: { str: string; num: number; withDots?: boolean }): string {
+		if (str.length > num) {
+			const truncated = str.slice(0, num - 1);
+			if (withDots) {
+				return truncated.slice(0, -3) + '...';
+			}
+			return truncated;
+		}
+		return str;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

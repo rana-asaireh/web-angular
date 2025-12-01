@@ -258,6 +258,8 @@
         }
     },
     "dropdown_values": {
+        "nationality_AR":"Nationality (Arabic)",
+        "nationality_EN":"Nationality (English)",
         "coordinator_name" :"Coordinator’s Name",
         "coordinator_phone_number" :"Coordinator’s Phone Number",
         "logo":"Logo",
@@ -673,6 +675,7 @@
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
+        "jobOffer_show_hiring_process_documents_under_offer": "View Documents Under Offer",
         "stageBuilder_create": "Stage Builder - Create",
         "stageBuilder_forJobPost": "Stage Builder - List for Job Post",
         "stageBuilder_manage_cc_stakeholder": "Stage Builder - Manage CC Stakeholders",
@@ -799,7 +802,7 @@
         "hospitals":"Hospitals",
         "hospitals_list":"Hospital - List",
         "hospital":"Hospital",
-        "hospital_create":"Hospital - Create",
+        "hospitals_create":"Hospital - Create",
         "hospitals_update":"Hospital - Update",
         "hospitals_delete":"Hospital - Delete",
         "stageTemplate_list":"Stage Template - List",
@@ -920,7 +923,6 @@
         "noticePeriods_delete": "Notice Periods Delete ",
         "exportableFields": "Exportable Fields",
         "exportableFields_list": "Exportable Fields List",
-        "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
         "jobApplication_share_with_agency":"Job Applications - Share with Agency",
         "jobApplication_team_feeds" : "Job Applications - Team Feeds",
@@ -994,7 +996,7 @@
         "companyType_delete":"company Type - delete",
         "companyType_update":"company Type - update",
         "companyType_create":"company Type - create",
-        "jobApplication_bulk_feedback_check_excel_payload":"jobApplication bulk feedback check excel payload",
+        "jobApplication_bulk_feedback_check_excel_payload":"job Application bulk feedback check excel payload",
         "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
         "companyType":"Company Type",
         "companySize":"Company Size",
@@ -1489,7 +1491,8 @@
         "email_trigger_based_on": "Email Trigger Based On",
         "num_of_days": "Number of Days",
         "num_of_hours": "Number of Hours",
-        "configure_timing_for_email": "Configure Timing for Email"
+        "configure_timing_for_email": "Configure Timing for Email",
+        "rejection_reason_prefix": "We’d like to share that this decision was based on:"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1932,7 +1935,8 @@
         "minimum_number_of_references": "Minimum Number Of References",
         "form_description_en_label": "Description - English",
         "form_description_ar_label": "Description - Arabic",
-        "click_here": "Click Here"
+        "click_here": "Click Here",
+        "default_value": "Default Value"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",
