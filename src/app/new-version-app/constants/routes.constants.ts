@@ -142,7 +142,7 @@ export const NEW_PATHS = {
 	UPDATE_ROLE: '/settings/roles/update/:id',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/settings/interview-settings/customizing-interview-fields',
-	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs/list',
+	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs',
 	ROUTING_DOCS_CREATE: '/settings/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/settings/offer-settings/routing-docs/update/:id',
 	INVIEWS: '/settings/inviews',
