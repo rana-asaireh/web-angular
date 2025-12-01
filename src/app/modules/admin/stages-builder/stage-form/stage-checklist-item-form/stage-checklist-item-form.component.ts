@@ -2251,8 +2251,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 	disableLevel2Approvers(): void {
 		const level2Incharge = this.form?.value?.level2_incharge || [];
 		Object.entries(this.approversInputMap).forEach(([role, inputDefinition]) => {
-			const shouldDisable = role === IN_CHARGE.OFFICER && level2Incharge.includes(role);
-			this.enableDisableControl(inputDefinition.key, !shouldDisable);
+			const isDisabled = level2Incharge.includes(role) && role !== IN_CHARGE.OFFICER;
+			this.enableDisableControl(inputDefinition.key, !isDisabled);
 		});
 		this.ref.detectChanges();
 	}
