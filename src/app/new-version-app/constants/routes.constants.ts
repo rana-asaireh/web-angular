@@ -71,7 +71,6 @@ export const OLD_PATHS = {
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
 	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
-
 };
 
 export const NEW_PATHS = {

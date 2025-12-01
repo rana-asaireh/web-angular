@@ -32,7 +32,7 @@ jobs:
         env:
           OCI_REGISTRY: me-riyadh-1.ocir.io/axbpquazrhdk
           REPOSITORY: hyrdd-web-production
-          IMAGE_TAG: ${{ github.sha }}
+          IMAGE_TAG: ${{ github.event.release.tag_name }}
         with:
           platforms: linux/amd64
           push: true
