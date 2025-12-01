@@ -74,18 +74,16 @@
 						>
 							<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
 							<div class="d-flex flex-wrap">
-								<div
+								<span
 									class="mr-1 text-color"
 									*ngFor="
 										let unit of jobApplication?.job_post?.basic_details?.org_structure_units;
 										let isLast = last
 									"
 								>
-									<hyr-text
-										[text]="unit?.translations?.[currentLang]?.name  ||  unit?.name"
-									></hyr-text>
+									{{ unit?.translations?.[currentLang]?.name  ||  unit?.name }}
 									<span *ngIf="!isLast">{{ 'others.comma_v4' | translate }}</span>
-								</div>
+								</span>
 							</div>
 						</div>
 						<div
