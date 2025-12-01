@@ -81,8 +81,8 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 		const roles = [approver?.type, ...(approver?.approvers || [])].filter(Boolean);
 
 		return roles
-			.map(role => this.processApproverRole(role, approver))
-			.filter(role => !!role)
+			?.map(role => this.processApproverRole(role, approver))
+			?.filter(role => !!role)
 			.join(this.translateService.instant('others.comma_v4'));
 	}
 	private processApproverRole(role: string, approver: any): string {
