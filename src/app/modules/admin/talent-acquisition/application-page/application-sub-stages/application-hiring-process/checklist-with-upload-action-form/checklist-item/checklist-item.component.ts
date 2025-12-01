@@ -481,7 +481,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			) {
 				this.time = {
 					...this.time,
-					key: `${this.item.input_definition.label}_time`,
+					key: `${this.item?.input_definition?.label}_time`,
 					answer: this.item?.input_definition?.answer,
 				};
 			}
