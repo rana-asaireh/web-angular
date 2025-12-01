@@ -40,7 +40,7 @@ export class ProfileSchemaService {
 	}): ProfileSchemaBuilderCustomViewFields[] {
 		const customViewItems = extendedFields?.map(({ label, key, type }) => {
 			return {
-				title: label,
+				title: `fields_list.${label}`,
 				fields: [key],
 				formatterKey: pipeUtils?.[type] ? `${type}` : 'text',
 				type,
