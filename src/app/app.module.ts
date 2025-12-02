@@ -24,6 +24,7 @@ import { GlobalErrorHandlerService } from '@shared/services/error-handler/global
 import { environment } from 'src/environments/environment';
 import { GoogleTagManagerModule } from 'angular-google-tag-manager';
 import { CachingInterceptor } from '@shared/interceptors/caching.interceptor';
+import { CancelRequestsInterceptor } from '@shared/interceptors/cancel-requests.interceptor';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -33,6 +34,7 @@ const interceptors = [
 	{ provide: HTTP_INTERCEPTORS, useClass: ErrorsInterceptor, multi: true },
 	{ provide: HTTP_INTERCEPTORS, useClass: DefaultParamsInterceptor, multi: true },
 	{ provide: HTTP_INTERCEPTORS, useClass: CachingInterceptor, multi: true },
+	{ provide: HTTP_INTERCEPTORS, useClass: CancelRequestsInterceptor, multi: true },
 ];
 
 @NgModule({
