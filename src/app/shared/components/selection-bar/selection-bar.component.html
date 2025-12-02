@@ -10,7 +10,6 @@
 				[input]="selectFirstPage"
 				[form]="form"
 				*ngIf="showSelectFirstPage"
-				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
 			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || numberOfSelectedItems)">
