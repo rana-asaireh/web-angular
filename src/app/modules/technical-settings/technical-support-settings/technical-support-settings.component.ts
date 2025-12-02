@@ -34,6 +34,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 			isEmail: true,
 			exists: true,
 		},
+		config: { dropdownPosition: 'auto' },
 	};
 	modelsDropdown!: DynamicInput;
 	idsDropdown: DynamicInput = {
@@ -41,7 +42,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'technical_settings.object_ids',
 		options: [],
-		config: { multiple: true },
+		config: { multiple: true, dropdownPosition: 'auto' },
 		validations: { exists: true },
 	};
 	keyReference = 0;
