@@ -376,21 +376,16 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	updatePendingAllJobsCheckbox({ status }: { status: string }): void {
 		const targetStatus =
 			this.currentUserLanguage === LANGUAGE_UPPER_CASE.EN ? status : JOB_STATUS_LAN[status] || '';
-		let requestedPendingDocCount = 0;
 		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
-		availabilityStatus?.buckets?.some(({ value }: AggregationBucket) => {
-			const valueBuctets = value?.buckets;
-
-			if (valueBuctets?.length) {
-				const { doc_count: docCount } = valueBuctets?.find(({ key }) => key === targetStatus) || {};
-				if (docCount) {
-					requestedPendingDocCount = docCount;
-					return true;
+		this.showViewAllJobs =
+			availabilityStatus?.buckets?.some(({ value }: AggregationBucket) => {
+				const valueBuckets = value?.buckets;
+				if (!valueBuckets?.length) {
+					return false;
 				}
-			}
-			return false;
-		});
-		this.showViewAllJobs = !!requestedPendingDocCount;
+				const bucket = valueBuckets.find(({ key }) => key === targetStatus);
+				return bucket?.doc_count;
+			}) || false;
 	}
 
 	onSelectFirstPage(event: boolean): void {
