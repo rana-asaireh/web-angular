@@ -112,6 +112,13 @@ export interface JobSeeker {
 	account_deleted: boolean;
 	joining_date: Date;
 	is_internal?: boolean;
+	career_fair_events?: CareerFairEvents[];
+}
+
+export interface CareerFairEvents {
+	_id?: string;
+	career_fair_event?: string;
+	field_of_study?: DropdownListItem;
 }
 
 export interface AgencyCandidate extends JobSeeker {
