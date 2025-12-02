@@ -208,13 +208,13 @@ export interface WebsiteSettings {
 	rejected_offers_reshare_enabled: boolean;
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
+	selected_checklist_items_under_offer?: string[];
+	share_rejection_reason_enabled: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
-	selected_checklist_items_under_offer?: string[];
-	share_rejection_reason_enabled: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
