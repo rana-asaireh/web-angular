@@ -31,7 +31,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Input() selectedJobPostList: JobPost[] = [];
 	@Input() received = false;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() showViewAllJobs = false;
+	@Input() showViewAllJobsCheckbox = false;
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
 	@Output() selectAllPages = new EventEmitter();
 	@Output() dataReseted = new EventEmitter();

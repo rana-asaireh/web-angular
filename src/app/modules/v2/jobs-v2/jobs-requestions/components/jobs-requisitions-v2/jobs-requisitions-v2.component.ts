@@ -80,7 +80,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	isCurrentPageSelected = false;
 	selectedJobPostList: JobPost[] = [];
 	allPendingJobs: JobPost[] = [];
-	showViewAllJobs = false;
+	showViewAllJobsCheckbox = false;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -377,7 +377,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		const targetStatus =
 			this.currentUserLanguage === LANGUAGE_UPPER_CASE.EN ? status : JOB_STATUS_LAN[status] || '';
 		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
-		this.showViewAllJobs =
+		this.showViewAllJobsCheckbox =
 			availabilityStatus?.buckets?.some(({ value }: AggregationBucket) => {
 				const valueBuckets = value?.buckets;
 				if (!valueBuckets?.length) {
