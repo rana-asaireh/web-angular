@@ -49,12 +49,14 @@ export class MyJobOfferStageComponent implements OnInit {
 		},
 	};
 	isActionButtonDisabled = false;
+	isShowOnsiteInvitation = false;
 
 	ngOnInit(): void {
 		if (this.jobItem.job_offers) {
 			this.activeOffer = this.jobItem.job_offers.find((offer: JobOffer) => {
 				return offer.active_offer && offer.stage === this.currentStage?._id;
 			});
+			this.isShowOnsiteInvitation = this.shouldShowOnsiteInvitation();
 		}
 		this.stageName =
 			this.currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
