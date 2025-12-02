@@ -1,15 +1,18 @@
-<ng-container *ngIf="actor" class="d-contents name-container ml-1">
-	<hyr-text
-		[text]="(actor.name || (actor | fullName)) + (delegatee ? ('others.comma_v4' | translate) : '')"
-		[capitalize]="true"
-	>
-	</hyr-text>
-</ng-container>
+<div class="d-flex">
+	<ng-container *ngIf="actor">
+		<hyr-text
+			class="d-contents name-container ml-1"
+			[text]="(actor.name || (actor | fullName)) + (delegatee ? ('others.comma_v4' | translate) : '')"
+			[capitalize]="true"
+		>
+		</hyr-text>
+	</ng-container>
 
-<ng-container *ngIf="delegatee" class="d-contents name-container ml-1">
-	<span>
-		{{ 'others.on_behalf' | translate }}
-	</span>
-	<hyr-text [text]="user.name || (user | fullName)" [capitalize]="true" class="d-contents name-container ml-1">
-	</hyr-text>
-</ng-container>
+	<ng-container *ngIf="delegatee">
+		<span class="ml-1">
+			{{ 'others.on_behalf' | translate }}
+		</span>
+
+		<hyr-text [text]="user.name || (user | fullName)" [capitalize]="true" class="name-container ml-1"> </hyr-text>
+	</ng-container>
+</div>
