@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class CancelRequestsService {
@@ -9,7 +9,7 @@ export class CancelRequestsService {
 		this.cancelPending$.next();
 	}
 
-	onCancel() {
+	onCancel(): Observable<void> {
 		return this.cancelPending$.asObservable();
 	}
 }
