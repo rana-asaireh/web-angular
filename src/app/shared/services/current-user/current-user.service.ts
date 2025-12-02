@@ -419,6 +419,13 @@ export class CurrentUserService {
 		);
 	}
 
+	resolvePath(path: string | ((locale: string) => string)): string {
+		if (typeof path === 'function') {
+			return path(this.getCurrentLanguage());
+		}
+		return path;
+	}
+
 	getUserDefaultPage(switchToClassicUi = false): string {
 		const userData = this.getUserData()?.user;
 		switch (this.getUserType()) {
@@ -454,20 +461,23 @@ export class CurrentUserService {
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
 				} else {
-					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
-						this.hasPermission(role[0]),
-					)?.[1];
-					if (path) {
-						return path;
+					const rawPath = Object.entries(ROLES_NAVIGATIONS).find(role => this.hasPermission(role[0]))?.[1];
+
+					if (rawPath) {
+						return typeof rawPath === 'function'
+							? rawPath({ locale: this.getCurrentLanguage() }) // pass locale here
+							: rawPath; // static path
 					} else {
-						const link: string | undefined = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
+						const link = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
 							role =>
 								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
 								this.hasPermission(role[0]),
 						)?.[1].link;
+
 						return link || 'admin/no-permission';
 					}
 				}
+
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';

@@ -485,7 +485,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.AGENCY_LIST]: '/admin/agency/list',
 	[ADMIN_ROLES.CANDIDATE_SEARCH_LIST]: '/admin/talent-acquisition/candidate-search',
 	[ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST]: '/admin/career-fair-events',
-	[ADMIN_ROLES.ROLES_LIST]: '/admin/roles',
+	[ADMIN_ROLES.ROLES_LIST]: ({ locale }: { locale: string }) => `/${locale}/settings/roles`,
 	[ADMIN_ROLES.ADMINS_LIST]: '/admin/users',
 	[ADMIN_ROLES.ORG_STRUCTURE_LIST]: '/admin/org-structure',
 	[ADMIN_ROLES.OFFER_LETTER_LIST]: '/admin/offer-settings/offer-letter',
