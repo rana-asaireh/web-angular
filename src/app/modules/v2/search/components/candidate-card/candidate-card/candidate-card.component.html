@@ -165,6 +165,16 @@
 										class="font-weight-bold text-heading text-right"
 									>
 										{{ currency }} {{ profile?.expected_monthly_salary }}
+										<span
+											*ngIf="
+												profile?.expected_monthly_salary_to_sys_currency &&
+												currency !== defaultCurrency
+											"
+											class="font-weight-bold text-heading text-color fs-13 font-italic"
+										>
+											({{ profile?.expected_monthly_salary_to_sys_currency }}
+											{{ defaultCurrency }})
+										</span>
 									</span>
 									<span *ngIf="!profile?.expected_monthly_salary">-</span>
 								</div>
@@ -173,17 +183,7 @@
 									*ngIf="
 										profile?.expected_monthly_salary_to_sys_currency && currency !== defaultCurrency
 									"
-								>
-									<span class="text-color"
-										>{{ 'talent_acquisition.salary_expectations' | translate }} ({{
-											defaultCurrency
-										}})</span
-									>
-									<span class="font-weight-bold text-heading text-color">
-										{{ profile?.expected_monthly_salary_to_sys_currency }}
-										{{ defaultCurrency }}
-									</span>
-								</div>
+								></div>
 							</div>
 						</ng-template>
 					</hyr-fade-card-wrapper>

@@ -99,6 +99,24 @@ export class ProfileSchemaService {
 				},
 			});
 		}
+		const salaryCurrencyConfig = {
+			currency: profileData?.preferred_currency?.abbreviation
+				? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+				: undefined,
+			seconderyInputs: canSeeConvertedCurrency
+				? [
+						{
+							key: 'expected_monthly_salary_to_sys_currency',
+							value: '',
+							subLabel: default_currency_obj?.abbreviation,
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							config: { isConvertedCurrency: true },
+							label: 'job_seeker.expected_monthly_salary',
+							formatterKey: 'salary',
+						},
+				  ]
+				: [],
+		};
 		return [
 			{
 				title: 'job_seeker.professional_experience',
@@ -222,22 +240,7 @@ export class ProfileSchemaService {
 							min: 0,
 							max: 9999999999,
 						},
-						currency: profileData?.preferred_currency?.abbreviation
-							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
-							: undefined,
-						seconderyInputs: canSeeConvertedCurrency
-							? [
-									{
-										key: 'expected_monthly_salary_to_sys_currency',
-										value: '',
-										subLabel: default_currency_obj?.abbreviation,
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										config: { isConvertedCurrency: true },
-										label: 'job_seeker.expected_monthly_salary',
-										formatterKey: 'salary',
-									},
-							  ]
-							: [],
+						...salaryCurrencyConfig,
 						formatterKey: 'text',
 					},
 					{
@@ -245,23 +248,7 @@ export class ProfileSchemaService {
 						value: '',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						label: 'job_seeker.expected_monthly_salary',
-						currency: profileData?.preferred_currency?.abbreviation
-							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
-							: undefined,
-
-						seconderyInputs: canSeeConvertedCurrency
-							? [
-									{
-										key: 'expected_monthly_salary_to_sys_currency',
-										value: '',
-										subLabel: default_currency_obj?.abbreviation,
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										config: { isConvertedCurrency: true },
-										label: 'job_seeker.expected_monthly_salary',
-										formatterKey: 'salary',
-									},
-							  ]
-							: [],
+						...salaryCurrencyConfig,
 						validations: {
 							exists: true,
 							min: 0,
