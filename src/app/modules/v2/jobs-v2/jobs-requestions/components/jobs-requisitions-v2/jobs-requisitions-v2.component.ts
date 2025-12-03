@@ -23,6 +23,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { AggregationBucket } from '@shared/models/elastic.model';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -344,10 +345,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.selectedJobs = [];
 		this.selectedJobPostList = [];
 		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
-		availabilityStatus?.buckets?.forEach((bucket: any) => {
-			const valueBuckets = bucket?.value?.buckets;
+		availabilityStatus?.buckets?.forEach(({ value }: AggregationBucket) => {
+			const valueBuckets = value?.buckets;
 			if (valueBuckets?.length) {
-				const targetBucket = valueBuckets.find((b: any) => b.key === JOB_STATUS.REQUESTED_PENDING);
+				const targetBucket = valueBuckets.find(({ key }) => key === JOB_STATUS.REQUESTED_PENDING);
 				if (targetBucket?.doc_count) {
 					this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
 					this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) => this.selectedJobs.includes(_id));
