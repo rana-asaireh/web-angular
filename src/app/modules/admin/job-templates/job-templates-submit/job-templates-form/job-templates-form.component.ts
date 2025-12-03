@@ -860,129 +860,40 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	resetExperienceValidators({
-		yearsOfExperienceFromControl,
-		yearsOfExperienceToControl,
-	}: {
-		yearsOfExperienceFromControl: AbstractControl | null;
-		yearsOfExperienceToControl: AbstractControl | null;
-	}): void {
-		yearsOfExperienceFromControl?.clearValidators();
-		yearsOfExperienceFromControl?.setValidators([Validators.min(0)]);
-
-		yearsOfExperienceToControl?.clearValidators();
-		yearsOfExperienceToControl?.setValidators([Validators.min(0)]);
-
-		if (this.yearsOfExperienceFrom.validation) {
-			this.yearsOfExperienceFrom.validation.required = false;
-		}
-		if (this.yearsOfExperienceTo.validation) {
-			this.yearsOfExperienceTo.validation.required = false;
-		}
-	}
-
-	setYearsOfExperienceFromOnlyValidators({
-		yearsOfExperienceToControl,
-		yearsOfExperienceFromValue,
-	}: {
-		yearsOfExperienceToControl: AbstractControl | null;
-		yearsOfExperienceFromValue: number;
-	}): void {
-		yearsOfExperienceToControl?.setValidators([
-			Validators.required,
-			Validators.min(yearsOfExperienceFromValue + 1),
-		]);
-
-		if (this.yearsOfExperienceTo.validation) {
-			this.yearsOfExperienceTo.validation.required = true;
-			this.yearsOfExperienceTo.validation.min = yearsOfExperienceFromValue + 1;
-		}
-	}
-	setYearsOfExperienceToOnlyValidators({
-		yearsOfExperienceFromControl,
-		yearsOfExperienceToValue,
-	}: {
-		yearsOfExperienceFromControl: AbstractControl | null;
-		yearsOfExperienceToValue: number;
-	}): void {
-		yearsOfExperienceFromControl?.setValidators([
-			Validators.required,
-			Validators.min(0),
-			Validators.max(yearsOfExperienceToValue - 1),
-		]);
-
-		if (this.yearsOfExperienceTo.validation) {
-			this.yearsOfExperienceTo.validation.required = true;
-		}
-	}
-
-	setYearsOfExperienceBothValidators({
-		yearsOfExperienceFromControl,
-		yearsOfExperienceToControl,
-		yearsOfExperienceFromValue,
-		yearsOfExperienceToValue,
-	}: {
-		yearsOfExperienceFromControl: AbstractControl | null;
-		yearsOfExperienceToControl: AbstractControl | null;
-		yearsOfExperienceFromValue: number;
-		yearsOfExperienceToValue: number;
-	}): void {
-		yearsOfExperienceFromControl?.setValidators([
-			Validators.required,
-			Validators.min(0),
-			Validators.max(yearsOfExperienceToValue - 1),
-		]);
-
-		yearsOfExperienceToControl?.setValidators([
-			Validators.required,
-			Validators.min(yearsOfExperienceFromValue + 1),
-		]);
-
-		if (this.yearsOfExperienceFrom.validation) {
-			this.yearsOfExperienceFrom.validation.required = true;
-		}
-
-		if (this.yearsOfExperienceTo.validation) {
-			this.yearsOfExperienceTo.validation.required = true;
-			this.yearsOfExperienceTo.validation.min = yearsOfExperienceFromValue + 1;
-		}
-	}
-
-	yearsOfExperienceUpdated({ event }: { event: any }): void {
+	yearsOfExperienceUpdated(event: any): void {
 		const inputObj = event.input || event.event.input;
-		const yearsOfExperienceFromControl = this.formGroup.get('years_of_experience_from');
-		const yearsOfExperienceToControl = this.formGroup.get('years_of_experience_to');
-		const yearsOfExperienceFromValue = Number(yearsOfExperienceFromControl?.value ?? null);
-		const yearsOfExperienceToValue = Number(yearsOfExperienceToControl?.value ?? null);
-		if (!yearsOfExperienceFromValue && !yearsOfExperienceToValue) {
-			return this.resetExperienceValidators({
-				yearsOfExperienceFromControl,
-				yearsOfExperienceToControl,
-			});
-		} else if (yearsOfExperienceFromValue && !yearsOfExperienceToValue) {
-			if (inputObj.key === this.yearsOfExperienceFrom.key) {
-				this.setYearsOfExperienceFromOnlyValidators({
-					yearsOfExperienceToControl,
-					yearsOfExperienceFromValue,
-				});
-			}
-		} else if (!yearsOfExperienceFromValue && yearsOfExperienceToValue) {
-			if (inputObj.key === this.yearsOfExperienceTo.key) {
-				this.setYearsOfExperienceToOnlyValidators({
-					yearsOfExperienceFromControl,
-					yearsOfExperienceToValue,
-				});
-			}
-		} else if (yearsOfExperienceFromValue && yearsOfExperienceToValue) {
-			this.setYearsOfExperienceBothValidators({
-				yearsOfExperienceFromControl,
-				yearsOfExperienceToControl,
-				yearsOfExperienceFromValue,
-				yearsOfExperienceToValue,
-			});
+		const value = event.control ? event.control.value : event.event.control.value;
+		const yearsOfExperienceFromValue = this.formGroup.value.years_of_experience_from;
+		const yearsOfExperienceToValue = this.formGroup.value.years_of_experience_to;
+		if (!this.formGroup.value.years_of_experience_from && !this.formGroup.value.years_of_experience_to) {
+			this.formGroup.get('years_of_experience_from')?.clearValidators();
+			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
+			this.formGroup.get('years_of_experience_to')?.clearValidators();
+			this.formGroup.get('years_of_experience_to')?.updateValueAndValidity();
+			(this.yearsOfExperienceFrom.validation || {}).required = false;
+			(this.yearsOfExperienceTo.validation || {}).required = false;
+		} else if (inputObj.key === 'years_of_experience_from' && this.yearsOfExperienceTo.validation) {
+			this.formGroup.get('years_of_experience_to')?.setValidators(Validators.required);
+			this.formGroup.get('years_of_experience_to')?.updateValueAndValidity();
+			this.yearsOfExperienceTo.validation.required = true;
+			this.yearsOfExperienceTo.validation.min = Number(value) + 1;
+		} else if (inputObj.key === 'years_of_experience_to') {
+			this.formGroup.get('years_of_experience_from')?.setValidators(Validators.required);
+			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
+			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
-		yearsOfExperienceFromControl?.updateValueAndValidity({ emitEvent: false });
-		yearsOfExperienceToControl?.updateValueAndValidity({ emitEvent: false });
+		if (yearsOfExperienceFromValue && yearsOfExperienceToValue) {
+			if (this.yearsOfExperienceTo.validation) {
+				this.yearsOfExperienceTo.validation.min = Number(yearsOfExperienceFromValue) + 1;
+			}
+			if (this.yearsOfExperienceFrom.validation) {
+				this.yearsOfExperienceFrom.validation.max = Number(yearsOfExperienceToValue) - 1;
+			}
+			if (Number(yearsOfExperienceFromValue) < Number(yearsOfExperienceToValue)) {
+				this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
+				this.formGroup.get('years_of_experience_to')?.updateValueAndValidity();
+			}
+		}
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
