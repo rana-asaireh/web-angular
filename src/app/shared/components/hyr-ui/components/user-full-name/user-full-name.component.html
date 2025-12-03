@@ -1,14 +1,14 @@
-<span class="d-contents name-container ml-1" *ngIf="actor">
-	<hyr-text
-		[capitalize]="true"
-		[text]="
-			(actor.name || (actor | fullName)) +
-			(delegatee
-				? ('others.comma_v4' | translate) +
-				  ('others.on_behalf' | translate) +
-				  ' ' +
-				  (user.name || (user | fullName))
-				: '')
-		"
-	></hyr-text
-></span>
+<hyr-text
+	*ngIf="actor"
+	class="d-contents name-container ml-1"
+	[capitalize]="true"
+	[text]="
+		(actor.name || (actor | fullName)) +
+		(delegatee
+			? ('others.comma_v4' | translate) +
+			  ('others.on_behalf' | translate) +
+			  ' ' +
+			  (user.name || (user | fullName))
+			: '')
+	"
+></hyr-text>
