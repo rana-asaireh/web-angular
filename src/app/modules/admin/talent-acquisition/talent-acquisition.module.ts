@@ -240,7 +240,12 @@ const declarations = [
 		HrAvatarIntegrationModule,
 		SharedCardsModule,
 	],
-	exports: [declarations, InterviewSuggestedDatesComponent, RejectionFormComponent],
+	exports: [
+		declarations,
+		InterviewSuggestedDatesComponent,
+		RejectionFormComponent,
+		OnsiteInvitationOfferStatusComponent,
+	],
 	providers: [DatePipe],
 })
 export class TalentAcquisitionModule {}
