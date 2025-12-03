@@ -40,19 +40,13 @@
 						[block]="true"
 					></hyr-button>
 					<hyr-button
-						*ngIf="
-							(websiteSettings?.job_seeker_can_reschedule_interview ||
-								websiteSettings?.enable_candidate_suggested_interview_dates) &&
-							activeInterview?.reschedule_suggestions &&
-							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
-						"
+						*ngIf="canShowRescheduleRequestButton"
 						type="btn-secondary"
 						label="talent_acquisition.reschedule_request"
-						[disabled]="isLoading"
 						(clicked)="openRescheduleRequestModal()"
 						icon="ri-restart-line"
 						class="w-lg-100"
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isLoading"
 						[block]="true"
 					></hyr-button>
 				</div>
@@ -85,6 +79,16 @@
 							icon="ri-chat-history-line"
 							class="col-12 col-sm-auto p-0 ml-sm-auto"
 							blockOn="lg"
+						></hyr-button>
+						<hyr-button
+							*ngIf="canShowRescheduleRequestButton"
+							type="btn-secondary"
+							label="talent_acquisition.reschedule_request"
+							icon="ri-restart-line"
+							class="col-12 col-sm-auto p-0 ml-sm-auto"
+							blockOn="lg"
+							[disabled]="!editableMode || isLoading"
+							(clicked)="openRescheduleRequestModal()"
 						></hyr-button>
 					</div>
 				</div>

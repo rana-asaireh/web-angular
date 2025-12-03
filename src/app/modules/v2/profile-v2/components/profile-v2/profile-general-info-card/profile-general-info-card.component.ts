@@ -1,6 +1,9 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { JobSeeker, UploadedByAgency } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
+import { FilesService } from '@shared/services/files.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-profile-general-info-card',
@@ -11,8 +14,15 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 	@Input() applicantData!: JobSeeker;
 	@Input() currentLanguage!: string;
 	@Input() showJobTitle = true;
+	@Input() canShowCv = false;
 	@Input() uploadedByAgency: UploadedByAgency | undefined;
 	currentCompany!: WorkExperience;
+
+	constructor(
+		private filesService: FilesService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
@@ -36,5 +46,26 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 
 		// or return no company
 		return {};
+	}
+
+	downloadCV($event: MouseEvent): void {
+		$event.stopPropagation();
+
+		const cvFile = this.applicantData?.cvs.find(cv => cv.default);
+		if (cvFile) {
+			this.filesService.downloadFile({
+				fileKey: encodeURIComponent(cvFile?.file),
+				fileName: cvFile?.file_name,
+			});
+		} else {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
+				isWarning: true,
+			});
+		}
+	}
+
+	get applicantName(): string {
+		return this.applicantData?.full_name || `${this.applicantData?.first_name} ${this.applicantData?.last_name}`;
 	}
 }

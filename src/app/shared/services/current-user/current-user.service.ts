@@ -235,18 +235,31 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(userData: UserData, rememberUser: boolean | string, isWithHandlingUserDataSetId = true): void {
+	setUserData(
+		userData: UserData,
+		rememberUser: boolean | string,
+		isWithHandlingUserDataSetId = true,
+		setUserCookie = true,
+	): void {
 		this.clearUserDataAndSessionFromLocalStorage();
 		if (isWithHandlingUserDataSetId) {
 			this.handleUserDataSetId(userData);
 		}
-		if (rememberUser) {
+
+		const shouldRemember = Boolean(rememberUser);
+
+		if (shouldRemember) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
 		} else {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
+
+		if (setUserCookie) {
+			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember });
+		}
+
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
@@ -259,6 +272,14 @@ export class CurrentUserService {
 			this.previousUserDataSetId = userData.userDataSetId;
 			userData.userDataSetId = random;
 		}
+	}
+
+	/**
+	 * Sets user cookie for Next.js integration with automatic error handling
+	 * Uses finalize to ensure it doesn't affect the main login process
+	 */
+	private setUserCookieForNextJs({ userData, rememberMe }: { userData: UserData; rememberMe: boolean }): void {
+		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe();
 	}
 
 	// clear user data and session from localStorage
@@ -399,6 +420,7 @@ export class CurrentUserService {
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {
+		const userData = this.getUserData()?.user;
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (
@@ -417,7 +439,11 @@ export class CurrentUserService {
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					return 'admin/man-power-plan/shared-profiles';
+					if (userData?.can_receive_applicant) {
+						return 'admin/man-power-plan/shared-profiles';
+					} else {
+						return '/admin/man-power-plan/jobs-requisitions';
+					}
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
@@ -443,7 +469,6 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.JOB_SEEKER:
-				const userData = this.getUserData().user;
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
 				} else if (userData.completed) {
@@ -511,11 +536,18 @@ export class CurrentUserService {
 	 * set user's multi-factor authentication true or false
 	 * @returns void
 	 */
-	setMultiFactorAuthentication(isMfaEnabled: boolean): void {
+	setMultiFactorAuthentication({
+		isMfaEnabled,
+		isWithHandlingUserDataSetId = true,
+	}: {
+		isMfaEnabled: boolean;
+		isWithHandlingUserDataSetId?: boolean;
+	}): void {
 		const currentUserData = this.getUserData();
 		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe);
+
+		this.setUserData(currentUserData, rememberMe, isWithHandlingUserDataSetId);
 	}
 
 	canDoActionOnJobApplication(): boolean {

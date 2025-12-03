@@ -19,6 +19,7 @@ export class DelegateUserRoleFormModalComponent {
 		title: 'settings.admin.edit_user_delegation',
 		submitLabel: 'others.update',
 		type: 'submit',
+		scrollable: false,
 	};
 	isLoading = false;
 	delegateUserFormGroup: FormGroup = new FormGroup({});

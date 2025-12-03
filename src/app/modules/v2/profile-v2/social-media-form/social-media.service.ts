@@ -21,9 +21,9 @@ export class SocialMediaService {
 			label: 'job_seeker.twitter_url',
 			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
 		},
-		skype_id: {
-			label: 'job_seeker.skype',
-			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
+		microsoft_teams_url: {
+			label: 'job_seeker.microsoft_teams_url',
+			pattern: SOCIAL_MEDIA_REGEX.MICROSOFT_TEAMS,
 		},
 	};
 

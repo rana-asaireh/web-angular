@@ -25,6 +25,7 @@ import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-
 import { EducationInformationEasyApprovalSchemaComponent } from './quick-shared-approve/components/easy-approval-education-information/education-information-easy-approval-schema.component';
 import { AdminAccessRequestInfoComponent } from '../v2/admin-access-requests/components/admin-access-request-info/admin-access-request-info.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FileViewerComponent } from './quick-shared-approve/components/shared-action-data/file-viewer/file-viewer.component';
 
 @NgModule({
 	declarations: [
@@ -43,6 +44,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 		ReferenceCheckFeedbackFormComponent,
 		EducationInformationEasyApprovalSchemaComponent,
 		AdminAccessRequestInfoComponent,
+		FileViewerComponent,
 	],
 	imports: [
 		CommonModule,
