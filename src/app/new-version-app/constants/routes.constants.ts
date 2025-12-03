@@ -71,6 +71,7 @@ export const OLD_PATHS = {
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
 	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
+	USERS_LIST: '/admin/users/list',
 };
 
 export const NEW_PATHS = {
@@ -146,6 +147,7 @@ export const NEW_PATHS = {
 	ROUTING_DOCS_CREATE: '/settings/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/settings/offer-settings/routing-docs/update/:id',
 	INVIEWS: '/settings/inviews',
+	USERS_LIST: '/settings/users/list',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -220,4 +222,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ROUTING_DOCS_CREATE]: NEW_PATHS.ROUTING_DOCS_CREATE,
 	[OLD_PATHS.ROUTING_DOCS_UPDATE]: NEW_PATHS.ROUTING_DOCS_UPDATE,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
+	[OLD_PATHS.USERS_LIST]: NEW_PATHS.USERS_LIST,
 };
