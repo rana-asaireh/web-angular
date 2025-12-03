@@ -382,7 +382,7 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-2-line',
-				link: `/settings/${this.currentUserLanguage}/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
+				link: `/${this.currentUserLanguage}/settings/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
