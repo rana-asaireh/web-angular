@@ -46,9 +46,12 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.aiMatchingThreshold = +environment.ADVANCED_AI_MATCHING_THRESHOLD || 70;
-		this.valueSecondaryLabel = decodeHtmlEntities({
-			str: this.websiteSettings?.default_currency_obj.abbreviation,
-		});
+		const abbreviation = this.websiteSettings?.default_currency_obj.abbreviation;
+		this.valueSecondaryLabel = abbreviation
+			? decodeHtmlEntities({
+					str: abbreviation,
+			  })
+			: '';
 	}
 
 	get convertedValue(): string {
