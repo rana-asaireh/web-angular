@@ -342,11 +342,16 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {
 		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
-		this.setAllSelectedPendingJobs({ isSelected });
-		this.jobPostList?.docs.forEach((job: JobPost) => {
-			if (isSelected && job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
-				this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
-				this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) => this.selectedJobs.includes(_id));
+		this.selectedJobPostList = [];
+		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
+		availabilityStatus?.buckets?.forEach((bucket: any) => {
+			const valueBuckets = bucket?.value?.buckets;
+			if (valueBuckets?.length) {
+				const targetBucket = valueBuckets.find((b: any) => b.key === JOB_STATUS.REQUESTED_PENDING);
+				if (targetBucket?.doc_count) {
+					this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
+					this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) => this.selectedJobs.includes(_id));
+				}
 			}
 		});
 		if (!isSelected) {
