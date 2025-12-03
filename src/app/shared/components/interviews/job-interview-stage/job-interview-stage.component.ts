@@ -37,7 +37,6 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
-import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -247,9 +246,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	fillInterviewData(): void {
-		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
-		this.timeZoneOffset =
-			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+		this.timeZoneOffset = this.timeZoneService.getTimezoneOffset(this.interview.details.timezone);
 		this.interviewEndTime = new Date(this.interview.details.time);
 		this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
 		this.slots = this.interview.slots.sort(
