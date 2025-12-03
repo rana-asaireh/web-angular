@@ -65,6 +65,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
 			canShowJobType: this.jobPermissions.canSuggest || this.jobPermissions.canSeeVacancyDropDown,
 		});
+		this.loadPosts();
 	}
 
 	getWebsiteSettings(): void {
