@@ -52,6 +52,10 @@ export const SALARY_BENEFITS_TYPES = {
 	PERCENTAGE: 'percentage',
 };
 
+export const SHARED_OFFERS_TYPES = {
+	OFFER_REQUISITION: 'offer-requisitions',
+	WITH_CANDIDATE: 'with-candidates',
+};
 export const SALARY_BENEFITS_VALUES = {
 	PERCENTAGE: 1,
 	AMOUNT: 2,
