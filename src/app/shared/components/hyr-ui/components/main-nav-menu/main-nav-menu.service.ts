@@ -1203,7 +1203,7 @@ export class MainNavMenuService {
 		) {
 			return budgetVacanciesPage;
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
-			return '/admin/man-power-plan/shared-applicants/pending';
+			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
 		}
