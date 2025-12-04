@@ -37,7 +37,7 @@ export class InviewsSettingsComponent implements OnChanges {
 	};
 	inviewsPublicLink: DynamicInput = {
 		key: 'inviews_public_link',
-		label: 'technical_settings.inviews.api_link_v1',
+		label: 'technical_settings.inviews.inviews_public_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
