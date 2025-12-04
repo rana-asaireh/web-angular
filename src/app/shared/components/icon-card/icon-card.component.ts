@@ -13,4 +13,5 @@ export class IconCardComponent {
 	@Input() valueSecondaryLabel = '';
 	@Input() icon = '';
 	@Input() hint = '';
+	@Input() currency = '';
 }
