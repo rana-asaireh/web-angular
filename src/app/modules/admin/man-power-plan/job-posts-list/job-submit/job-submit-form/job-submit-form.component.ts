@@ -152,7 +152,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	citizenResidencyStatusId = '';
 	inviewsOptions: DynamicOption[] | undefined;
-	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
 	disabledSectionFromIntegrationAndTechnicalSettings: { [key: string]: boolean } = {
@@ -1249,7 +1248,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			stage_templates_enabled,
 			show_org_structure_unit,
 			number_of_vacancies,
-			inviews_settings,
 			prevent_adding_job_without_recruiter,
 			hiring_program_enabled,
 			enable_multi_level_approvals,
@@ -1263,7 +1261,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
 		this.isHiringProgramEnabled = hiring_program_enabled;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
-		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
 		this.isMultiLevelApproval = enable_multi_level_approvals;
 	}
 
@@ -1302,7 +1299,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadInviewsLanguages(): void {
 		this.inviewsService
-			.getLanguages({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.api_link })
+			.getLanguages({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.public_link })
 			.subscribe(data => {
 				this.inviewsLanguages = data.map(language => {
 					return {
@@ -1322,24 +1319,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadInviewsInterviews(): void {
-		this.inviewsService
-			.getInterviews({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.api_link })
-			.subscribe(data => {
-				this.inviewsInterviewsOptions = data.map(interview => {
-					return {
-						_id: interview._id || '',
-						option: interview.name,
-						details: interview,
-					};
-				});
-				const aiInviewsLanguage = this?.formInitialValue?.ai_inviews_language;
-				if (aiInviewsLanguage) {
-					this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
-						language: aiInviewsLanguage,
-					});
-					this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
-				}
+		this.inviewsService.getInterviews().subscribe(data => {
+			this.inviewsInterviewsOptions = data.map(interview => {
+				return {
+					_id: interview._id || '',
+					option: interview.name,
+					details: interview,
+				};
 			});
+			const aiInviewsLanguage = this?.formInitialValue?.ai_inviews_language;
+			if (aiInviewsLanguage) {
+				this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
+					language: aiInviewsLanguage,
+				});
+				this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
+			}
+		});
 	}
 
 	inviewsLanguageDropdownChanged({ inputKey, value }: { inputKey: string; value?: string }): void {
