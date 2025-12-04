@@ -62,6 +62,12 @@ export const OLD_PATHS = {
 	JOB_VACANCY_REQUISITION_FIXED: '/admin/job-settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
+
+	//Offer Settings
+
+	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
+	OFFER_LETTERS_CREATE: `/admin/offer-settings/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: '/admin/offer-settings/offer-letter/update/:id',
 };
 
 export const NEW_PATHS = {
@@ -127,6 +133,11 @@ export const NEW_PATHS = {
 	JOB_VACANCY_REQUISITION_FIXED: '/settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/settings/sorting-criteria',
+
+	//Offer Settings
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -192,4 +203,9 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_FIXED]: NEW_PATHS.JOB_VACANCY_REQUISITION_FIXED,
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_ORG]: NEW_PATHS.JOB_VACANCY_REQUISITION_ORG,
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
+
+	//Offer Settings
+	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
+	[OLD_PATHS.OFFER_LETTERS_CREATE]: NEW_PATHS.OFFER_LETTERS_CREATE,
+	[OLD_PATHS.OFFER_LETTERS_UPDATE]: NEW_PATHS.OFFER_LETTERS_UPDATE,
 };
