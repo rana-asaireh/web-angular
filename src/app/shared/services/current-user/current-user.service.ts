@@ -462,7 +462,7 @@ export class CurrentUserService {
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
 				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
-					return 'admin/man-power-plan/shared-applicants';
+					return 'admin/man-power-plan/shared-applicants/pending';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
 				} else {
