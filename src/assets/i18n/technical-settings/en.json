@@ -302,7 +302,8 @@
         "inviews": {
             "title": "Inviews Integration",
             "api_link_v1": "API Link",
-            "secret_key": "Secret Key"
+            "secret_key": "Secret Key",
+            "inviews_public_link": "Public API Link"
         },
         "shl": {
             "title": "SHL Integration",

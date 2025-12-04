@@ -309,7 +309,8 @@
         "inviews": {
             "title": "إنفيوز",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
-            "secret_key": "المفتاح السري"
+            "secret_key": "المفتاح السري",
+            "inviews_public_link": "رابط واجهة برمجة التطبيقات العامة"
         },
         "shl": {
             "title": "SHL",
