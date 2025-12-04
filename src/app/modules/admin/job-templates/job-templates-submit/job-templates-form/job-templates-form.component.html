@@ -62,15 +62,15 @@
 							class="col-6 pr-2"
 							[input]="yearsOfExperienceFrom"
 							[form]="formGroup"
-							(textBoxUpdated)="yearsOfExperienceUpdated({ event: $event })"
-							(textBoxChange)="yearsOfExperienceUpdated({ event: $event })"
+							(textBoxUpdated)="yearsOfExperienceUpdated($event)"
+							(textBoxChange)="yearsOfExperienceUpdated($event)"
 						></hyr-form-input>
 						<hyr-form-input
 							class="col-6 pl-2"
 							[input]="yearsOfExperienceTo"
 							[form]="formGroup"
-							(textBoxUpdated)="yearsOfExperienceUpdated({ event: $event })"
-							(textBoxChange)="yearsOfExperienceUpdated({ event: $event })"
+							(textBoxUpdated)="yearsOfExperienceUpdated($event)"
+							(textBoxChange)="yearsOfExperienceUpdated($event)"
 						></hyr-form-input>
 					</div>
 				</div>

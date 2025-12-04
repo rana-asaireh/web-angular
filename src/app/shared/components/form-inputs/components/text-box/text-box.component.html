@@ -27,7 +27,6 @@
 					: (input['label'] | translate)
 			"
 			aria-label="text-box"
-			(input)="this.input?.type === 'number' ? inputChanged({ event: $event }) : null"
 			(keydown)="keyDown($event)"
 			(keypress)="keypress($event)"
 			(keyup)="keyup()"

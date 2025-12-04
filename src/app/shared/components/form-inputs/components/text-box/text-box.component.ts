@@ -284,12 +284,4 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
-
-	inputChanged({ event }: { event: Event }): void {
-		this.inputUpdated.emit({
-			input: this.input,
-			control: this.form.controls[this.input.key],
-			event,
-		});
-	}
 }
