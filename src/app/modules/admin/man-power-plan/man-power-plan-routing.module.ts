@@ -78,10 +78,12 @@ const routes: Routes = [
 					{
 						path: 'offer-requisitions',
 						component: JobsSharedOffersListV2Component,
+						data: { sharedType: 'offer-requisitions' },
 					},
 					{
 						path: 'with-candidates',
 						component: JobsSharedOffersListV2Component,
+						data: { sharedType: 'with-candidates' },
 					},
 				],
 			},
