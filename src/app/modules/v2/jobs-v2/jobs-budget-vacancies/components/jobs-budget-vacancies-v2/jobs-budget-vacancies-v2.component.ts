@@ -60,12 +60,11 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
 			canShowJobType: this.jobPermissions.canSuggest || this.jobPermissions.canSeeVacancyDropDown,
 		});
-		this.loadPosts();
+		this.getWebsiteSettings();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getWebsiteSettings(): void {
