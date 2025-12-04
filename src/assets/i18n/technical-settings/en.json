@@ -284,7 +284,7 @@
             "title": "Inviews Integration",
             "api_link_v1": "API Link",
             "secret_key": "Secret Key",
-            "inviews_public_link": "Inviews Public API Link"
+            "inviews_public_link": "Public API Link"
         },
         "hide_question_weight": "Hide question weight",
         "multi_employer_enabled": "Multi employer enabled",
