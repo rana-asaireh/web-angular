@@ -211,6 +211,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.loadChecklistValues();
 		}
 		this.initRoles();
+		this.setIsSHlStage();
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
