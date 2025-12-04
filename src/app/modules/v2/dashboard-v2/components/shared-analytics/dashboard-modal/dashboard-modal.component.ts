@@ -161,8 +161,10 @@ export class DashboardModalComponent implements OnInit {
 		this.searchButtonClicked.emit(searchParams);
 	}
 	inputsFilterCheckboxUpdated() {
-		this.formGroup.get('job_title')?.reset();
-		this.jobTitleList();
+		if (this.isShowJobTitleInput && this.jobTitle) {
+			this.formGroup.get('job_title')?.reset();
+			this.jobTitleList();
+		}
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
