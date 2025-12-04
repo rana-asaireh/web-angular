@@ -193,4 +193,11 @@ export class DashboardModalComponent implements OnInit {
 				};
 			});
 	}
+	reset() {
+		this.formGroup.reset();
+		this.searchClicked(true);
+		if (this.isShowJobTitleInput && this.jobTitle) {
+			this.jobTitleList();
+		}
+	}
 }
