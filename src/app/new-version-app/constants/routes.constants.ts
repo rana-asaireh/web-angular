@@ -72,6 +72,12 @@ export const OLD_PATHS = {
 	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
 	USERS_LIST: '/admin/users/list',
+
+	//Offer Settings
+
+	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
+	OFFER_LETTERS_CREATE: `/admin/offer-settings/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: '/admin/offer-settings/offer-letter/update/:id',
 };
 
 export const NEW_PATHS = {
@@ -148,6 +154,11 @@ export const NEW_PATHS = {
 	ROUTING_DOCS_UPDATE: '/settings/offer-settings/routing-docs/update/:id',
 	INVIEWS: '/settings/inviews',
 	USERS_LIST: '/settings/users/list',
+
+	//Offer Settings
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -223,4 +234,9 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ROUTING_DOCS_UPDATE]: NEW_PATHS.ROUTING_DOCS_UPDATE,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
 	[OLD_PATHS.USERS_LIST]: NEW_PATHS.USERS_LIST,
+
+	//Offer Settings
+	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
+	[OLD_PATHS.OFFER_LETTERS_CREATE]: NEW_PATHS.OFFER_LETTERS_CREATE,
+	[OLD_PATHS.OFFER_LETTERS_UPDATE]: NEW_PATHS.OFFER_LETTERS_UPDATE,
 };
