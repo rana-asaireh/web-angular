@@ -854,8 +854,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	updateYearsOfExperienceValidation() {
-		const yearsOfExperienceFromValue = this.formGroup.value.years_of_experience_from;
-		const yearsOfExperienceToValue = this.formGroup.value.years_of_experience_to;
+		const {
+			years_of_experience_from: yearsOfExperienceFromValue,
+			years_of_experience_to: yearsOfExperienceToValue,
+		} = this.formGroup.value;
 		if (yearsOfExperienceFromValue || yearsOfExperienceToValue) {
 			if (this.yearsOfExperienceTo.validation) {
 				this.yearsOfExperienceTo.validation.min = Number(yearsOfExperienceFromValue) + 1;
