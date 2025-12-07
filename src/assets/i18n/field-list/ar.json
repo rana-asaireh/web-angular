@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "stage_template": "قالب المراحل",
+        "last_stage": "آخر مرحلة",
         "Is Internal": "مرشح داخلي",
         "on_hold":"قائمة التعليق",
         "from_internal_data_hub" : "من مركز البيانات الداخلي",

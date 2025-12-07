@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "stage_template": "Stage Template",
+        "last_stage": "Last Stage",
         "Is Internal": "Is Internal",
         "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",
