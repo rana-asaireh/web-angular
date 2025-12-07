@@ -8,6 +8,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { BREAK_POINTS } from '@shared/constants/general';
 
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
@@ -26,6 +28,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 	isMenuToggleButtonShown = false;
 	sidebarCanExpand = false;
 	websiteSettings!: WebsiteSettings;
+	NEW_VERSION_ROUTES_MAPPER = NEW_VERSION_ROUTES_MAPPER;
 
 	constructor(
 		public mainNavService: MainNavMenuService,
@@ -154,6 +157,11 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 
 	isSomeChildrenHavePermission({ section }: { section: MainNavItem }) {
 		return section?.children?.length > 0 ? section.children.some(childItem => childItem.hasPermission) : true;
+	}
+
+	toggleChild(link?: string): void {
+		const lang = getCurrentLanguage();
+		window.location.href = `/${lang}${link}`;
 	}
 
 	ngOnDestroy(): void {
