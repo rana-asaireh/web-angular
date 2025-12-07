@@ -289,7 +289,8 @@
         "inviews": {
             "title": "إنفيوز",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
-            "secret_key": "المفتاح السري"
+            "secret_key": "المفتاح السري",
+            "inviews_public_link": "رابط واجهة برمجة التطبيقات العامة"
         },
         "hide_question_weight": "إخفاء وزن السؤال",
         "upload_cv_educational_qualification_required": " تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",
