@@ -175,7 +175,6 @@
         "profile_grade": "الدرجة: {{grade}} من {{grading_system}}",
         "general_information": "معلومات عامة",
         "contact_information_key": "معلومات الاتصال",
-        "ai_powered_cv_download": "تنزيل السيرة الذاتية المدعمة بالذكاء الاصطناعي",
         "ai_powered_cv_generate": "انشاء السيرة الذاتية المدعمة بالذكاء الاصطناعي",
         "registration_date": "تاريخ التسجيل",
         "last_seen_v1": "آخر ظهور",
