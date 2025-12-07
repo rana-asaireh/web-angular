@@ -24,6 +24,7 @@ export class MainNavMenuService {
 	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
 
 	dictionaryCategories: string[] = [];
+
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		const { delegation_feature } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
