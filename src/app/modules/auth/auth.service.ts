@@ -28,7 +28,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
-import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import {
+	REGISTRARTION_REDIRECT_ROUTE,
+	SUPPRESS_ERRORS_FLAG,
+	SWITCH_TO_DELEGATED_USER_DELAY,
+} from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
@@ -763,7 +767,7 @@ export class AuthService {
 					})
 					.pipe(
 						finalize(() => {
-							this.currentUserService.setUserData(decryptedUserData, rememberMe);
+							this.currentUserService.setUserData(decryptedUserData, true, true, false);
 							this.currentUserService?.setToken(token);
 							location.replace(this.currentUserService.getUserDefaultPage());
 						}),
@@ -934,42 +938,48 @@ export class AuthService {
 		delegation_user,
 		redirect,
 		withDelay = false,
+		suppressError = false,
 	}: {
 		delegation_user?: string;
 		redirect?: string;
 		withDelay?: boolean;
+		suppressError?: boolean;
 	}): Observable<UserData> {
 		const requestPayload = delegation_user ? { delegation_user } : {};
-		return this.http.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload).pipe(
-			map((userData: EncryptedUserData | UserData) => {
-				const token = userData.token;
-				const refresh_token = userData.refresh_token;
-				const decryptedUserData = this.prepareUserData(userData);
-				const rememberMe = isRememberMe();
-				// i did finalize to make sure that the current user data is set even if the set cookie request fails
-				this.nextJsIntegrationService
-					.setCurrentUserCookie({
-						userData: { ...decryptedUserData, refresh_token, token },
-						rememberMe,
-					})
-					.pipe(
-						finalize(() => {
-							this.currentUserService.setUserData(decryptedUserData, rememberMe);
-							this.currentUserService?.setToken(token);
-							const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+		return this.http
+			.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload, {
+				params: { [SUPPRESS_ERRORS_FLAG]: suppressError },
+			})
+			.pipe(
+				map((userData: EncryptedUserData | UserData) => {
+					const token = userData.token;
+					const refresh_token = userData.refresh_token;
+					const decryptedUserData = this.prepareUserData(userData);
+					const rememberMe = isRememberMe();
+					// i did finalize to make sure that the current user data is set even if the set cookie request fails
+					this.nextJsIntegrationService
+						.setCurrentUserCookie({
+							userData: { ...decryptedUserData, refresh_token, token },
+							rememberMe,
+						})
+						.pipe(
+							finalize(() => {
+								this.currentUserService.setUserData(decryptedUserData, rememberMe, true, false);
+								this.currentUserService?.setToken(token);
+								const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
 
-							if (withDelay) {
-								setTimeout(() => location.replace(redirectPath), SWITCH_TO_DELEGATED_USER_DELAY);
-							} else {
-								location.replace(redirectPath);
-							}
-						}),
-					)
-					.subscribe();
+								if (withDelay) {
+									setTimeout(() => location.replace(redirectPath), SWITCH_TO_DELEGATED_USER_DELAY);
+								} else {
+									location.replace(redirectPath);
+								}
+							}),
+						)
+						.subscribe();
 
-				return { user: decryptedUserData.user, token, refresh_token };
-			}),
-		);
+					return { user: decryptedUserData.user, token, refresh_token };
+				}),
+			);
 	}
 
 	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup

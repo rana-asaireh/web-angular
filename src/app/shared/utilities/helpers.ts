@@ -56,5 +56,5 @@ export const isRememberMe = (): boolean => {
 };
 
 export const getCurrentLanguage = (): string => {
-	return localStorage.getItem('lang') || 'en';
+	return localStorage.getItem('language') || 'en';
 };

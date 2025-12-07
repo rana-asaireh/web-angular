@@ -50,7 +50,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	jobseekerId = '';
 	isPopulatingCv = false;
 	isDraftRegistration = false;
-	previousSections: RegistrationFormSection[] = [];
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -157,7 +156,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			case back:
 				return currentStep - 1;
 			case next:
-				return completeStep;
+				return currentStep + 1;
 			case draft:
 				return currentStep;
 			default:
@@ -273,7 +272,8 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 						this.isDraftRegistration = true;
 						this.isSubmitDisabled = false;
 					} else {
-						this.activeStepNumber = data.complete_step;
+						this.activeStepNumber =
+							data.complete_step > this.activeStepNumber ? this.activeStepNumber : data.complete_step;
 						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 						this.getRegistrationFormData({ actionType: this.formActionTypes.next });
 					}
@@ -284,7 +284,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					userData.user.first_name = data.first_name;
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
-					this.currentUserService.setUserData(userData, true);
+					this.currentUserService.setUserData(userData, true, false);
 					this.onCompleteRegistration();
 				}
 			},

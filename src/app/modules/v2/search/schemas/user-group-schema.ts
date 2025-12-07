@@ -1,3 +1,4 @@
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
@@ -19,10 +20,9 @@ export const usersGroupSchema: FiltersSchema[] = [
 				},
 				key: 'roles',
 				label: 'role',
-				dataSource: 'userRole',
-
 				options: [],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				dropdown_values_key: DROPDOWN_VALUES_KEYS.USER_ROLE,
 				answer: [],
 			},
 		],
