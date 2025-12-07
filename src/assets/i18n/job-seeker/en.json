@@ -174,8 +174,6 @@
         "profile_grade": "Grade: {{grade}} out of {{grading_system}}",
         "general_information": "General Information",
         "contact_information_key": "Contact Information",
-        "ai_powered_cv_download": "Download AI Powered CV",
-        "ai_powered_cv_generate": "Generate AI Powered CV",
         "registration_date_key": "Registration Date",
         "last_seen_v1": "Last Seen",
         "reference": "Reference Id:",
