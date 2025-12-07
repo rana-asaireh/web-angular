@@ -71,6 +71,7 @@ export const OLD_PATHS = {
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
 	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
 	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
+	USERS: '/admin/users',
 	USERS_LIST: '/admin/users/list',
 
 	//Offer Settings
@@ -233,6 +234,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ROUTING_DOCS_CREATE]: NEW_PATHS.ROUTING_DOCS_CREATE,
 	[OLD_PATHS.ROUTING_DOCS_UPDATE]: NEW_PATHS.ROUTING_DOCS_UPDATE,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
+	[OLD_PATHS.USERS]: NEW_PATHS.USERS_LIST,
 	[OLD_PATHS.USERS_LIST]: NEW_PATHS.USERS_LIST,
 
 	//Offer Settings
