@@ -219,6 +219,8 @@
         "city_name": "اسم المدينة",
         "filled_vacancies_v1": "الشواغر المشغولة",
         "unfilled_vacancies": "الوظائف الشاغرة",
+        "status":"الحالة",
+        "expired_jobs": "الوظائف منتهية الصلاحية",
         "male": "ذكر",
         "female": "انثى",
         "by_gender": "حسب الجنس",
