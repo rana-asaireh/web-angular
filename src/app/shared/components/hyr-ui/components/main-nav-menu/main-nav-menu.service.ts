@@ -10,7 +10,6 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES, ROUTES_JOBS } from '@shared/con
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
-import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,7 +24,6 @@ export class MainNavMenuService {
 	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
 
 	dictionaryCategories: string[] = [];
-	currentUserLanguage = getCurrentLanguage();
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		const { delegation_feature } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
@@ -382,7 +380,7 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-2-line',
-				link: `/${this.currentUserLanguage}/settings/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
+				link: `/admin/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
