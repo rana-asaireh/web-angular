@@ -5,12 +5,13 @@ import { AssessmentsListComponent } from './assessments-list/assessments-list.co
 import { CreateGuard } from './guards/create.guard';
 import { ListGuard } from './guards/list.guard';
 import { UpdateGuard } from './guards/update.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
 		path: '',
 		component: AssessmentsListComponent,
-		canActivate: [ListGuard],
+		canActivate: [ListGuard, NewVersionNavigationGuard],
 	},
 	{
 		path: 'create',
