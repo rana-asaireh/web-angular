@@ -426,6 +426,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					};
 				});
 				this.ref.detectChanges();
+				this.updateYearsOfExperienceValidation();
 				this.formGroup.patchValue({
 					hiring_managers: hiringManagers,
 					approvers,
@@ -851,7 +852,21 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	yearsOfExperienceUpdated(event: any): void {
+	updateYearsOfExperienceValidation() {
+		const {
+			years_of_experience_from: yearsOfExperienceFromValue,
+			years_of_experience_to: yearsOfExperienceToValue,
+		} = this.formGroup.value;
+		if (yearsOfExperienceFromValue || yearsOfExperienceToValue) {
+			if (this.yearsOfExperienceTo.validation) {
+				this.yearsOfExperienceTo.validation.min = Number(yearsOfExperienceFromValue) + 1;
+			}
+			if (this.yearsOfExperienceFrom.validation) {
+				this.yearsOfExperienceFrom.validation.max = Number(yearsOfExperienceToValue) - 1;
+			}
+		}
+	}
+	yearsOfExperienceUpdated(event?: any): void {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (!this.formGroup.value.years_of_experience_from && !this.formGroup.value.years_of_experience_to) {
@@ -871,6 +886,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
 			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
+		this.updateYearsOfExperienceValidation();
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
