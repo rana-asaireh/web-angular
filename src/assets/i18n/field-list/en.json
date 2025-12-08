@@ -284,6 +284,7 @@
         "scheduled_interviews":"Scheduled Interviews",
         "completed_interviews":"Completed Interviews",
         "cancelled_interviews":"Cancelled Interviews",
+        "requisition_type": "Requisition Type",
         "offer_requisitions":"Offer Requisitions",
         "offers_shared_with_candidates":"Offers shared with candidates",
         "term":"term",
