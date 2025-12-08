@@ -2242,6 +2242,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
+			formValue.inviews_public_link = inviews_settings?.required_fields?.public_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = default_currency_obj?._id;
 			formValue.company_domain = company_domain || [];
@@ -2808,6 +2809,7 @@ export class SettingsFormComponent implements OnInit {
 				zoom_client_id,
 				zoom_client_secret,
 				inviews_api_link,
+				inviews_public_link,
 				inviews_secret_key,
 				company_domain,
 				user_domain_restriction,
@@ -2890,6 +2892,7 @@ export class SettingsFormComponent implements OnInit {
 				zoom_client_secret,
 				inviews_enabled,
 				inviews_api_link,
+				inviews_public_link,
 				inviews_secret_key,
 				default_currency,
 				linkedin_job_posting_enabled,
