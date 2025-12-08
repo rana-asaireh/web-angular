@@ -1003,6 +1003,10 @@ export class DashboardV2Service {
 				key: 'referred_by',
 			},
 			{
+				header: 'dashboard.applied_date',
+				key: 'creation_date',
+			},
+			{
 				header: 'dashboard.job_title',
 				key: 'job_title',
 			},
