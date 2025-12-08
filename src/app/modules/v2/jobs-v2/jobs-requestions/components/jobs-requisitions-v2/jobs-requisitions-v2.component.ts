@@ -344,6 +344,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
 		this.selectedJobPostList = [];
+		this.setAllSelectedPendingJobs({ isSelected });
 		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
 		availabilityStatus?.buckets?.forEach(({ value }: AggregationBucket) => {
 			const valueBuckets = value?.buckets;
