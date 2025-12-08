@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 	providedIn: 'root',
 })
 export class GlobalSyncService {
-	private channel: BroadcastChannel = new BroadcastChannel('app-sync');
+	private channel: BroadcastChannel = new BroadcastChannel('app-broadcast');
 
 	broadcast(type: string, payload?: any) {
 		this.channel.postMessage({ type, payload });
