@@ -43,7 +43,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				key: 'stage_templates',
 				label: 'stage_templates',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['stage_templates_enabled'],
@@ -59,7 +59,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				key: 'last_stage',
 				label: 'last_stage',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
