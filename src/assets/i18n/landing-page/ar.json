@@ -99,12 +99,12 @@
     "join_now": "انضم الآن",
     "apply_now": "قدّم الآن",
     "career_path": "المسار الوظيفي",
-    "job_title_junior_account_management_associate_gdp": "مساعد إدارة حسابات – مبتدئ (برنامج خُطى كابي)",
-    "job_title_junior_ui_ux_designer_gdp": "مصمم واجهات وتجربة مستخدم – مبتدئ (برنامج خُطى كابي)",
-    "job_title_junior_social_media_specialist_gdp": "أخصائي وسائل التواصل الاجتماعي – مبتدئ (برنامج خُطى كابي)",
-    "job_title_junior_product_associate_gdp": "مساعد إدارة منتج – مبتدئ (برنامج خُطى كابي)",
-    "job_title_junior_client_success_specialist_gdp": "أخصائي نجاح العملاء – مبتدئ (برنامج خُطى كابي)",
-    "job_title_junior_tech_sales_associate_gdp": "مساعد مبيعات تقنية – مبتدئ (برنامج خُطى كابي)"
+    "job_title_junior_account_management_associate": "مساعد إدارة حسابات – مبتدئ",
+    "job_title_junior_ui_ux_designer": "مصمم واجهات وتجربة مستخدم – مبتدئ",
+    "job_title_junior_social_media_specialist": "أخصائي وسائل التواصل الاجتماعي – مبتدئ",
+    "job_title_junior_product_associate": "مساعد إدارة منتج – مبتدئ",
+    "job_title_junior_client_success_specialist": "أخصائي نجاح العملاء – مبتدئ",
+    "job_title_junior_tech_sales_associate": "مساعد مبيعات تقنية – مبتدئ"
 
     }
 }
