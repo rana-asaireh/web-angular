@@ -99,12 +99,12 @@
     "join_now": "Join Now",
     "apply_now": "Apply Now",
     "career_path": "Career Path",
-     "job_title_junior_account_management_associate_gdp": "Junior Account Management Associate",
-    "job_title_junior_ui_ux_designer_gdp": "Junior UI/UX Designer",
-    "job_title_junior_social_media_specialist_gdp": "Junior Social Media Specialist",
-    "job_title_junior_product_associate_gdp": "Junior Product Associate",
-    "job_title_junior_client_success_specialist_gdp": "Junior Client Success Specialist",
-    "job_title_junior_tech_sales_associate_gdp": "Junior Tech Sales Associate"
+     "job_title_junior_account_management_associate": "Junior Account Management Associate",
+    "job_title_junior_ui_ux_designer": "Junior UI/UX Designer",
+    "job_title_junior_social_media_specialist": "Junior Social Media Specialist",
+    "job_title_junior_product_associate": "Junior Product Associate",
+    "job_title_junior_client_success_specialist": "Junior Client Success Specialist",
+    "job_title_junior_tech_sales_associate": "Junior Tech Sales Associate"
  
     }
 }
