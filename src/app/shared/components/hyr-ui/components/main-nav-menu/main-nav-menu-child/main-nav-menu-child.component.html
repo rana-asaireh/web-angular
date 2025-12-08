@@ -10,8 +10,9 @@
 			*ngIf="child.hasPermission"
 		>
 			<div
-				class="d-flex w-100 justify-content-between py-3 pr-3 cursor-pointer align-items-center text-left child-item-content"
+				class="d-flex w-100 justify-content-between py-3 pr-3 cursor-pointer align-items-center text-left"
 				[ngClass]="[
+					isSubChild ? '':'child-item-content',
 					itemClassesDependingOnLevelNumber[levelNumber],
 					isActiveChild(child) ? activeItemClassesDependingOnLevelNumber[levelNumber]  : 'bg-primary-10-hover text-primary-hover',
 				]"

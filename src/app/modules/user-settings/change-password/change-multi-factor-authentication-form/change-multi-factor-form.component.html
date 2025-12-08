@@ -10,6 +10,7 @@
 			label="user_settings.multi_factor_authentication_enable_button_label"
 			(clicked)="enableMultiFactorAuthentication()"
 			[loading]="isLoading"
+			[disabled]="isLoading"
 		>
 		</hyr-button>
 	</div>
@@ -25,6 +26,7 @@
 			"
 			(clicked)="disableMultiFactorAuthentication()"
 			[loading]="isLoading"
+			[disabled]="isLoading"
 		>
 		</hyr-button>
 	</div>

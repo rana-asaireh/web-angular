@@ -21,12 +21,8 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<div class="d-flex bg-white justify-content-between flex-wrap text-left no-gutters">
-				<div class="col-12 col-xl-3">
-					<hyr-org-structure-info
-						showAs="list"
-						[jobPost]="jobPost"
-						[lang]="currentUserLanguage"
-					></hyr-org-structure-info>
+				<div class="col-12 col-xl-4">
+					<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
 				</div>
 
 				<div class="col-12 col-xl-7 justify-content-end">

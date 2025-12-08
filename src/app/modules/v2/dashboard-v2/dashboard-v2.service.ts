@@ -580,7 +580,7 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 
 			if (canShowTemplatesList) {
-				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
+				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, { limit: '1000' }, 'template_list');
 			}
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]) {

@@ -944,7 +944,7 @@ export class TalentAcquisitionService {
 
 	acceptRejectInterview(
 		id: string,
-		data: { status: number; reason: string; approver?: string },
+		data: { status: number; reason?: string; approver?: string },
 	): Observable<InterviewGETModel> {
 		return this.http.put<InterviewGETModel>(
 			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),
@@ -1274,6 +1274,7 @@ export class TalentAcquisitionService {
 		reference_company_name,
 		reference_job_title,
 		reference_phone_number,
+		submitted_by_reference = false,
 	}: {
 		applicationId: string;
 		reference_email: string;
@@ -1282,6 +1283,7 @@ export class TalentAcquisitionService {
 		reference_company_name?: string;
 		reference_job_title?: string;
 		reference_phone_number?: string;
+		submitted_by_reference?: boolean;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
@@ -1292,6 +1294,7 @@ export class TalentAcquisitionService {
 				reference_job_title,
 				reference_phone_number,
 				reference_feedback,
+				submitted_by_reference,
 			},
 		);
 	}

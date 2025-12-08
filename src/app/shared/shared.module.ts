@@ -186,6 +186,7 @@ import { RegistrationFormNameComponent } from './components/registration-form-na
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
+import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
 
 const components = [
@@ -206,6 +207,7 @@ const components = [
 	CheckboxComponent,
 	TextareaComponent,
 	DatepickerComponent,
+	AdminFullNamePipe,
 	TimePickerComponent,
 	ButtonComponent,
 	ToastsContainerComponent,
@@ -388,6 +390,7 @@ const components = [
 		NgbAlert,
 		FullNamePipe,
 		ReverseArrayPipe,
+		AdminFullNamePipe,
 		JoinArrayPipe,
 		ConvertScorePipe,
 		getFieldTranslationPipe,
@@ -396,6 +399,6 @@ const components = [
 		LocalizedDatePipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
-	exports: [...components, TranslateModule, SafeHtmlPipe],
+	exports: [...components, TranslateModule, SafeHtmlPipe, NgxDocViewerModule],
 })
 export class SharedModule {}

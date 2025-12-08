@@ -253,12 +253,7 @@
 						[inputData]="isSensitiveDataCheckbox"
 						[formGroup]="form"
 					></hyr-dynamic-input-painter>
-					<hyr-form-input
-						*ngIf="![REFERENCE_CHECK].includes(selectedInputType)"
-						class="text-capitalize"
-						[input]="requiredField"
-						[form]="form"
-					></hyr-form-input>
+					<ng-container [ngTemplateOutlet]="requiredFieldInput"></ng-container>
 					<div
 						class="fit-width-content"
 						*ngIf="
@@ -314,6 +309,11 @@
 					(fileRemoved)="isUploading = false"
 					class="col-12 col-lg-6"
 				></hyr-dynamic-input-painter>
+			</div>
+			<div class="row border-top py-4 px-2" *ngIf="[REFERENCE_CHECK].includes(selectedInputType)">
+				<div class="col-12">
+					<ng-container [ngTemplateOutlet]="requiredFieldInput"></ng-container>
+				</div>
 			</div>
 		</div>
 		<div
@@ -553,3 +553,7 @@
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
+
+<ng-template #requiredFieldInput>
+	<hyr-form-input *ngIf="form" [input]="requiredField" [form]="form"></hyr-form-input>
+</ng-template>

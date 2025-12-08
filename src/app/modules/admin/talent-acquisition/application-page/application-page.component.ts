@@ -146,7 +146,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 			.getApplicationById(this.applicationId, {
 				...this.route.snapshot.queryParams,
 				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
-					stage: this.route.snapshot.queryParams?.['selected-stage'],
+					stages: this.route.snapshot.queryParams?.['selected-stage'],
 				}),
 				with_navigators: true,
 			})
@@ -264,9 +264,7 @@ export class ApplicationPageComponent extends BaseSubscriptionComponent implemen
 		this.talentAcquisitionService
 			.getNextApplication(this.applicationId, {
 				...this.route.snapshot.queryParams,
-				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
-					stages: this.route.snapshot.queryParams?.['selected-stage'],
-				}),
+				stages: this.application?.current_stage?.stage?._id,
 				job_post: this.application.job_post._id,
 				navigator: navigatorDirection,
 			})

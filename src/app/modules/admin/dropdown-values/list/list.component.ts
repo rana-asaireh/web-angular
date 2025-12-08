@@ -113,12 +113,12 @@ export class ListComponent implements OnInit, OnChanges {
 			// as it is has it is own route
 			([{}, params]) => {
 				const { dropdownType = this.dropdownType || '' } = this.activatedRoute.snapshot.params;
+				const queryParams = this.activatedRoute.snapshot.queryParams;
 				if (dropdownType) {
 					this.list = null;
-					this.startWith = '';
+					this.startWith = queryParams?.start_with || '';
 					this.initializeData({ dropdownType });
 				}
-				const queryParams = this.activatedRoute.snapshot.queryParams;
 				this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 				this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
 				this.searchInputValue = queryParams?.term || '';
@@ -543,8 +543,11 @@ export class ListComponent implements OnInit, OnChanges {
 
 	letterSelected(letter: string): void {
 		this.startWith = letter;
-		this.paginationService.pagination.page = 1;
-		this.loadItems();
+		this.route.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { start_with: this.startWith, page: 1 },
+			queryParamsHandling: 'merge',
+		});
 	}
 
 	reset($event: FormGroup): void {
