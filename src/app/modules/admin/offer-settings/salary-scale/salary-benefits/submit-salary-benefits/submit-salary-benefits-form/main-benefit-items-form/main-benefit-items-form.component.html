@@ -48,7 +48,7 @@
 							<span class="d-inline d-xl-none"
 								>{{ 'settings.offer_settings.benefit_name' | translate }}:
 							</span>
-							<hyr-text [text]="benefit.name"></hyr-text>
+							<hyr-text [text]="benefit.name" [withTruncate]="true"></hyr-text>
 						</p>
 					</div>
 					<div class="col-12 col-lg-6">
@@ -56,7 +56,7 @@
 							<span class="d-inline d-xl-none"
 								>{{ 'settings.offer_settings.variable_name_v1' | translate }}:
 							</span>
-							<hyr-text [text]="benefit.variable"></hyr-text>
+							<hyr-text [text]="benefit.variable" [withTruncate]="true"></hyr-text>
 						</p>
 					</div>
 				</div>

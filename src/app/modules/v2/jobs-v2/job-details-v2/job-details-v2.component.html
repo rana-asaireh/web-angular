@@ -361,7 +361,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-lg-3 p-2" *ngIf="!canShowDetails && jobDetails?.hidden_fields?.sector">
+		<div class="col-12 col-lg-3 p-2" *ngIf="true || (!canShowDetails && jobDetails?.hidden_fields?.sector)">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -371,7 +371,7 @@
 						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
-								<hyr-text *ngIf="jobSector" [text]="jobSector"></hyr-text>
+								<hyr-text *ngIf="jobSector" [text]="jobSector" [withTruncate]="true"></hyr-text>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span *ngIf="!jobSector && !isLoadingData">{{ 'others.not_found' | translate }}</span>
 							</div>
@@ -426,7 +426,8 @@
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters_v2' | translate }}</div>
 					<div *ngIf="recruiters?.length">
-						<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
+						<hyr-name-container background="bg-primary-100" [names]="recruiters" [withTruncate]="true">
+						</hyr-name-container>
 					</div>
 					<p *ngIf="!recruiters?.length" class="py-2 m-0 text-color">
 						{{ 'man_power_plan.no_ recruiter_for_job' | translate }}
@@ -441,7 +442,8 @@
 						{{ 'man_power_plan.hiring_managers_v2' | translate }}
 					</div>
 					<div *ngIf="hiringManagers?.length" class="py-1">
-						<hyr-name-container background="bg-success-100" [names]="hiringManagers"> </hyr-name-container>
+						<hyr-name-container background="bg-success-100" [names]="hiringManagers" [withTruncate]="true">
+						</hyr-name-container>
 					</div>
 					<p *ngIf="!hiringManagers?.length" class="py-2 m-0">
 						{{ 'man_power_plan.no_hiring_manager_for_job' | translate }}
@@ -641,7 +643,7 @@
 									class="text-capitalize"
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 								>
-									<hyr-text [text]="item.value"></hyr-text>
+									ss<hyr-text [text]="item.value" [withTruncate]="true"></hyr-text>ss
 								</span>
 								<div *ngIf="item.label === 'joining_date'" class="text-color">
 									<span *ngIf="item.value; else elseBlock">

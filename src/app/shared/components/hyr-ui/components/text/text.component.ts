@@ -6,7 +6,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./text.component.scss'],
 })
 export class TextComponent implements OnInit {
-	@Input() withTruncate = true;
+	@Input() withTruncate = false;
 	@Input() text = '';
 	@Input() bold = false;
 	@Input() capitalize = false;

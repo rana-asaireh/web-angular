@@ -14,4 +14,5 @@ export class NameContainerComponent {
 	@Input() size = 'fs-16';
 	@Input() user: Admin | any;
 	@Input() delegatee: Admin | any;
+	@Input() withTruncate = false;
 }

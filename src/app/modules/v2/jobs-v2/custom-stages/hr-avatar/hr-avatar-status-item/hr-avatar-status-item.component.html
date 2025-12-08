@@ -6,6 +6,7 @@
 		<hyr-text
 			[text]="hrAvatarStatusItem?.assessment_name || hrAvatarStatusItemName || ''"
 			[bold]="true"
+			[withTruncate]="true"
 			class="col-12 col-md-6 p-0"
 		></hyr-text>
 		<div class="d-flex gap-1 flex-wrap pt-3 pt-md-0">
@@ -34,6 +35,7 @@
 					? ('technical_settings.hr_avatar_integration.score' | translate)
 					: ('technical_settings.hr_avatar_integration.complete_percent' | translate)
 			"
+			[withTruncate]="true"
 		></hyr-text>
 		<hyr-text
 			[text]="
@@ -43,6 +45,7 @@
 			"
 			[bold]="true"
 			class="text-primary"
+			[withTruncate]="true"
 		></hyr-text>
 	</div>
 </div>
