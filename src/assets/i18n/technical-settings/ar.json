@@ -126,7 +126,7 @@
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
-        "rejected_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة",
+        "rejected_and_expired_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة والمنتهية",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "fake_emails_restriction": "تقييد نطاقات البريد الإلكتروني الوهمية",
