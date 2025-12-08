@@ -511,6 +511,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		} else if (loginProvider.name === LOGIN_PROVIDERS.NAFATH) {
 			this.loginWithNafath();
 		}
+		this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 	}
 
 	loginWithNafath(): void {
@@ -518,10 +519,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 
 	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUserService.setUserData(data, rememberMe);
-		this.currentUserService.pushLoginEventToDataLayer();
-		this.authService.onLoginPassed(this.returnUrl);
-		this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
+		this.currentUserService.setUserData(data, rememberMe, true, true, () => {
+			this.currentUserService.pushLoginEventToDataLayer();
+			this.authService.onLoginPassed(this.returnUrl);
+			this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
+		});
 	}
 
 	onResetLinkClicked(event: string): void {

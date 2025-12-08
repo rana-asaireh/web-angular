@@ -6,6 +6,7 @@ import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { SelectedDate } from '@shared/models/dynamic-input.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -206,6 +207,11 @@ export interface WebsiteSettings {
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	reminder_working_days_management: {
+		enabled: boolean;
+		excluded_days: number[];
+		excluded_dates: SelectedDate[];
+	};
 }
 
 export type WebsiteSettingsTranslationsFields = {
