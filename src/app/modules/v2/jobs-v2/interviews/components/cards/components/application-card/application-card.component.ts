@@ -14,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
+import { AllApplicantsWeightedScoreModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -33,6 +34,7 @@ export class ApplicationCardComponent implements OnInit {
 	BREAKING_SPACE = BREAKING_SPACE;
 	currentStage?: Stage;
 	weightedFormTotalScore = '';
+	hasWeightedFormStage = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -48,6 +50,9 @@ export class ApplicationCardComponent implements OnInit {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
 		this.generateSharedApplicantActions();
+		this.hasWeightedFormStage = this.talentAcquisitionService.hasWeightedFormStage({
+			jobPost: this.applicantData.job_post,
+		});
 	}
 	generateSharedApplicantActions(): void {
 		this.actions = [
@@ -96,8 +101,19 @@ export class ApplicationCardComponent implements OnInit {
 		);
 	}
 
+	openApplicantsWeightedScoreModal({ applicantData }: { applicantData: Applicant }): void {
+		const modal = this.modalService.open(AllApplicantsWeightedScoreModalComponent, {
+			size: 'xl',
+		});
+		modal.componentInstance.jobPostId = applicantData.job_post._id;
+	}
+
 	get isOnHoldApplication(): boolean {
 		return !!this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
+	}
+
+	get canShowApplicationsScoresButton(): boolean {
+		return this.websiteSettings.weighted_form_enabled && this.hasWeightedFormStage;
 	}
 
 	setWeightedFormTotalScore(): void {

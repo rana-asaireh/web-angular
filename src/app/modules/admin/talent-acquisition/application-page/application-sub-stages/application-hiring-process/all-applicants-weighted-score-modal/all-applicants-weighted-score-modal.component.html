@@ -1,0 +1,8 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-no-results-found
+			[noResultsFound]="!applicantsList?.totalDocs"
+			wraperClasses="min-vh-50"
+		></hyr-no-results-found>
+	</ng-template>
+</hyr-modal-wrapper>
