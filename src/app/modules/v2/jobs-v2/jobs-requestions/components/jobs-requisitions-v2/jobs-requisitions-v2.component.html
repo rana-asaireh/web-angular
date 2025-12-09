@@ -154,6 +154,7 @@
 	<hyr-spinner></hyr-spinner>
 </div>
 <hyr-pagination
+	*ngIf="jobPostList?.docs?.length"
 	(valueChange)="changePage($event)"
 	[page]="paginationService.pagination.page"
 	[collectionSize]="paginationService.pagination.collectionSize"
