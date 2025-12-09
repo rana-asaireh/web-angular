@@ -63,7 +63,7 @@ export const OLD_PATHS = {
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	USERS_LIST: '/admin/users/list',
-	USERS:'/admin/users'
+	USERS: '/admin/users',
 };
 
 export const NEW_PATHS = {
@@ -129,7 +129,7 @@ export const NEW_PATHS = {
 	JOB_VACANCY_REQUISITION_FIXED: '/settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/settings/sorting-criteria',
-	USERS_LIST: '/settings/users/list'
+	USERS_LIST: '/settings/users/list',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -196,5 +196,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_ORG]: NEW_PATHS.JOB_VACANCY_REQUISITION_ORG,
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
 	[OLD_PATHS.USERS_LIST]: NEW_PATHS.USERS_LIST,
-	[OLD_PATHS.USERS]: NEW_PATHS.USERS_LIST
+	[OLD_PATHS.USERS]: NEW_PATHS.USERS_LIST,
 };
