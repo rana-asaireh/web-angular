@@ -56,7 +56,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	get convertedValue(): string {
 		return this.applicantData.jobseeker?.expected_monthly_salary_to_sys_currency
-			? `${this.valueSecondaryLabel} ${this.applicantData.jobseeker.expected_monthly_salary_to_sys_currency}`
+			? `(${this.valueSecondaryLabel})${this.applicantData.jobseeker.expected_monthly_salary_to_sys_currency}`
 			: '';
 	}
 

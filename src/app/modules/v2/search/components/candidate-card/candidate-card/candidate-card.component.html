@@ -173,8 +173,9 @@
 											"
 											class="font-weight-bold text-heading text-color fs-13 font-italic"
 										>
-											{{ profile?.expected_monthly_salary_to_sys_currency }}
-											({{ defaultCurrency }})
+											({{ defaultCurrency }}){{
+												profile?.expected_monthly_salary_to_sys_currency
+											}}
 										</span>
 									</span>
 									<span *ngIf="!profile?.expected_monthly_salary">-</span>

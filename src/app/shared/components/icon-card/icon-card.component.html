@@ -18,8 +18,8 @@
 				<div *ngIf="type === 'currency'" class="d-flex flex-column text-color">
 					<span *ngIf="value; else notFound" dir="ltr">
 						{{ valueSecondaryLabel }} {{ value }}
-						<ng-container *ngIf="currency !== valueSecondaryLabel"
-							><span class="fs-13 font-italic"> ({{ hint }})</span></ng-container
+						<ng-container *ngIf="hint"
+							><span class="fs-13 font-italic"> {{ hint }}</span></ng-container
 						>
 					</span>
 				</div>
