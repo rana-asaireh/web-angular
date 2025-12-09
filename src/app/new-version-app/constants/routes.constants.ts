@@ -80,7 +80,6 @@ export const OLD_PATHS = {
 	OFFER_LETTERS_CREATE: `/admin/offer-settings/offer-letter/create`,
 	OFFER_LETTERS_UPDATE: '/admin/offer-settings/offer-letter/update/:id',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
-	INVIEWS: '/admin/inviews',
 };
 
 export const NEW_PATHS = {
@@ -163,7 +162,6 @@ export const NEW_PATHS = {
 	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
 	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]',
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
-	INVIEWS: '/settings/inviews',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
