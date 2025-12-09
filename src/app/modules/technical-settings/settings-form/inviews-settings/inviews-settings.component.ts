@@ -35,6 +35,14 @@ export class InviewsSettingsComponent implements OnChanges {
 			exists: true,
 		},
 	};
+	inviewsPublicLink: DynamicInput = {
+		key: 'inviews_public_link',
+		label: 'technical_settings.inviews.inviews_public_link',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
 
 	inviewsClientId: DynamicInput = {
 		key: 'inviews_secret_key',
@@ -53,12 +61,15 @@ export class InviewsSettingsComponent implements OnChanges {
 
 	inviewsEnabledChanged(value: boolean): void {
 		const inviewsApiLink = this.formGroup.controls[this.inviewsApiLink.key];
+		const inviewsPublicLink = this.formGroup.controls[this.inviewsPublicLink.key];
 		const inviewsClientId = this.formGroup.controls[this.inviewsClientId.key];
 		if (value) {
 			inviewsApiLink?.enable();
+			inviewsPublicLink?.enable();
 			inviewsClientId?.enable();
 		} else {
 			inviewsApiLink?.disable();
+			inviewsPublicLink?.disable();
 			inviewsClientId?.disable();
 		}
 	}
