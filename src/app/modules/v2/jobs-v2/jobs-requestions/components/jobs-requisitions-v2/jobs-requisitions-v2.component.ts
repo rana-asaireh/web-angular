@@ -345,18 +345,21 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.selectedJobs = [];
 		this.selectedJobPostList = [];
 		this.setAllSelectedPendingJobs({ isSelected });
-		const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
-		availabilityStatus?.buckets?.forEach(({ value }: AggregationBucket) => {
-			const valueBuckets = value?.buckets;
-			if (valueBuckets?.length) {
-				const targetBucket = valueBuckets.find(({ key }) => key === JOB_STATUS.REQUESTED_PENDING);
-				if (targetBucket?.doc_count) {
-					this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
-					this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) => this.selectedJobs.includes(_id));
+		if (isSelected) {
+			const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
+			availabilityStatus?.buckets?.forEach(({ value }: AggregationBucket) => {
+				const valueBuckets = value?.buckets;
+				if (valueBuckets?.length) {
+					const targetBucket = valueBuckets.find(({ key }) => key === JOB_STATUS.REQUESTED_PENDING);
+					if (targetBucket?.doc_count) {
+						this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
+						this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) =>
+							this.selectedJobs.includes(_id),
+						);
+					}
 				}
-			}
-		});
-		if (!isSelected) {
+			});
+		} else {
 			this.selectedJobs = [];
 			this.selectedJobPostList = [];
 		}

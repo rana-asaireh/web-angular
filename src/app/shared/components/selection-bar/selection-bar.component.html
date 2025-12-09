@@ -25,10 +25,7 @@
 				[form]="form"
 			>
 			</hyr-form-input>
-			<span
-				class="font-weight-bold"
-				*ngIf="allSelected"
-				[ngbTooltip]="canShowTooltip ? ('man_power_plan.all_pages_selected_tooltip' | translate) : ''"
+			<span class="font-weight-bold" *ngIf="allSelected"
 				>( {{ 'man_power_plan.all_pages_selected' | translate }} )</span
 			>
 		</div>
