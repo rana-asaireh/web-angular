@@ -341,8 +341,9 @@ export class AuthService {
 		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
 			map((userData: UserData) => {
 				userData = this.prepareUserData(userData);
-				this.currentUser.setUserData(userData, true);
-				this.currentUser.pushLoginEventToDataLayer();
+				this.currentUser.setUserData(userData, true, true, true, () =>
+					this.currentUser.pushLoginEventToDataLayer(),
+				);
 				return userData;
 			}),
 		);
@@ -387,8 +388,9 @@ export class AuthService {
 			map((userData: UserData) => {
 				userData = this.prepareUserData(userData);
 				if (userData.user.confirmed) {
-					this.currentUser.setUserData(userData, true);
-					this.currentUser.pushLoginEventToDataLayer();
+					this.currentUser.setUserData(userData, true, true, true, () =>
+						this.currentUser.pushLoginEventToDataLayer(),
+					);
 				}
 				return userData;
 			}),
@@ -460,8 +462,9 @@ export class AuthService {
 				map((prepareUserData: UserData) => {
 					if (prepareUserData?.token) {
 						prepareUserData = this.prepareUserData(prepareUserData);
-						this.currentUser.setUserData(prepareUserData, true);
-						this.currentUser.pushLoginEventToDataLayer();
+						this.currentUser.setUserData(prepareUserData, true, true, true, () =>
+							this.currentUser.pushLoginEventToDataLayer(),
+						);
 					}
 					return prepareUserData;
 				}),
@@ -678,9 +681,9 @@ export class AuthService {
 				map((encryptedUserData?: EncryptedUserData | UaePassUser) => {
 					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
 						const userData = this.prepareUserData(encryptedUserData);
-						this.currentUser.setUserData(userData, true);
-						this.currentUser.pushLoginEventToDataLayer();
-
+						this.currentUser.setUserData(userData, true, true, true, () =>
+							this.currentUser.pushLoginEventToDataLayer(),
+						);
 						return userData;
 					} else {
 						return encryptedUserData as UaePassUser;
@@ -840,9 +843,9 @@ export class AuthService {
 				map((encryptedUserData?: EncryptedUserData) => {
 					if (encryptedUserData?.token) {
 						const userData = this.prepareUserData(encryptedUserData);
-						this.currentUser.setUserData(userData, true);
-						this.currentUser.pushLoginEventToDataLayer();
-
+						this.currentUser.setUserData(userData, true, true, true, () =>
+							this.currentUser.pushLoginEventToDataLayer(),
+						);
 						return userData;
 					}
 
@@ -1031,8 +1034,9 @@ export class AuthService {
 
 	handleLoginSuccess({ userData }: { userData: UserData }): void {
 		const preparedUserData = this.prepareUserData(userData);
-		this.currentUserService.setUserData(preparedUserData, true);
-		this.currentUserService.pushLoginEventToDataLayer();
-		this.onLoginPassed();
+		this.currentUser.setUserData(preparedUserData, true, true, true, () => {
+			this.currentUser.pushLoginEventToDataLayer();
+			this.onLoginPassed();
+		});
 	}
 }

@@ -5,9 +5,10 @@ import { DynamicDocumentsListComponent } from './dynamic-documents-list/dynamic-
 import { ListGuard } from './guards/list.guard';
 import { CreateGuard } from './guards/create.guard';
 import { UpdateGuard } from './guards/update.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
-	{ path: '', canActivate: [ListGuard], component: DynamicDocumentsListComponent },
+	{ path: '', canActivate: [ListGuard, NewVersionNavigationGuard], component: DynamicDocumentsListComponent },
 	{ path: 'create', canActivate: [CreateGuard], component: SubmitDynamicDocumentComponent },
 	{ path: 'update/:id', canActivate: [UpdateGuard], component: SubmitDynamicDocumentComponent },
 ];

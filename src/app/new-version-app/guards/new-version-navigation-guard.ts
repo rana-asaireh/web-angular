@@ -8,9 +8,12 @@ import { getCurrentLanguage } from '@shared/utilities/helpers';
 })
 export class NewVersionNavigationGuard implements CanActivate {
 	canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+		if (route.queryParams.system === 'legacy') {
+			return true;
+		}
 		const lang = getCurrentLanguage();
 		// For dynamic routes, we expect the full path to be passed in data.fullPath
-		const dynamicRoute = route.data?.fullPath;
+		const dynamicRoute = route.data?.fullPath; //TODO: to be handle the create/edit guards with this guard
 		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER[dynamicRoute];
 		if (dynamicRoute) {
 			let newRoute = newVersionRoute;
@@ -22,7 +25,11 @@ export class NewVersionNavigationGuard implements CanActivate {
 			return false;
 		}
 		// If we reach here, it means we have a non-dynamic route
-		window.location.href = `/${lang}${state.url}`;
+		const newVersionRouteForStatic = NEW_VERSION_ROUTES_MAPPER[state.url];
+		if (newVersionRouteForStatic) {
+			window.location.href = `/${lang}${newVersionRouteForStatic}`;
+			return false;
+		}
 		return false;
 	}
 }
