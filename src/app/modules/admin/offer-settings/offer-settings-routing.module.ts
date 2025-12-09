@@ -26,24 +26,25 @@ import { RoutingDocListGuard } from './routing-docs/guards/list.guard';
 import { RoutingDocCreateGuard } from './routing-docs/guards/routing-doc-create.guard';
 import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.guard';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
 		path: 'offer-letter',
 		component: OfferLettersListComponent,
-		canActivate: [OfferLetterListGuard],
+		canActivate: [OfferLetterListGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
 		path: 'offer-letter/create',
 		component: SubmitOfferLetterComponent,
-		canActivate: [CreateGuard],
+		canActivate: [CreateGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
 		path: 'offer-letter/update/:id',
 		component: SubmitOfferLetterComponent,
-		canActivate: [UpdateGuard],
+		canActivate: [UpdateGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
