@@ -9,16 +9,7 @@
 					else elseBlock
 				"
 			>
-				<div class="d-flex flex-column mb-3">
-					<hyr-date [date]="sharedWithHiringManager[0].at" class="fs-12 text-color mb-1"></hyr-date>
-					<div>
-						<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[0].by | fullName }}</span>
-						<span class="text-color">({{ 'talent_acquisition.hiring_manager' | translate }})</span>
-					</div>
-					<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
-						{{ 'talent_acquisition.profile_has_been_shared' | translate }}
-					</div>
-				</div>
+				<ng-container *ngTemplateOutlet="sharedInfoTemplate"></ng-container>
 				<div class="d-md-flex flex-md-column align-items-end w-md-25" *ngIf="editableMode">
 					<div class="d-flex justify-content-md-end gap-1">
 						<hyr-button
@@ -38,32 +29,12 @@
 				</div>
 			</div>
 			<ng-template #elseBlock>
-				<div class="d-flex flex-column">
-					<hyr-date [date]="sharedWithHiringManager[0].at" class="fs-12 text-color mb-1"></hyr-date>
-					<div>
-						<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[0].by | fullName }}</span>
-						<span class="text-color">({{ 'talent_acquisition.recruiter' | translate }})</span>
-					</div>
-					<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
-						<span *ngIf="hiringManagersList?.length">
-							{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }} ({{
-								hiringManagersList
-							}})
-						</span>
-						<span *ngIf="!hiringManagersList?.length" class="text-capitalize">
-							{{ 'talent_acquisition.profile_shared' | translate }}
-						</span>
-					</div>
-				</div>
+				<ng-container *ngTemplateOutlet="sharedInfoTemplate"></ng-container>
 			</ng-template>
 		</div>
 		<div *ngIf="sharedWithHiringManager[1]" class="d-flex justify-content-between p-4">
 			<div class="d-flex flex-column">
-				<hyr-date [date]="sharedWithHiringManager[1].at" class="fs-12 text-color mb-1"></hyr-date>
-				<div>
-					<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[1].by | fullName }}</span>
-					<span class="text-color">({{ 'talent_acquisition.hiring_manager' | translate }})</span>
-				</div>
+				<ng-container *ngTemplateOutlet="sharedByTemplate; context: { index: 1 }"></ng-container>
 				<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
 					<hyr-approval-status
 						[status]="
@@ -111,4 +82,30 @@
 		(closeModal)="closeModal()"
 		[loading]="isLoading"
 	></hyr-reason-input-modal>
+</ng-template>
+
+<ng-template #sharedInfoTemplate>
+	<div class="d-flex flex-column">
+		<ng-container *ngTemplateOutlet="sharedByTemplate; context: { index: 0 }"></ng-container>
+		<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
+			<span *ngIf="hiringManagersList?.length">
+				{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }} ({{ hiringManagersList }})
+			</span>
+			<span *ngIf="!hiringManagersList?.length" class="text-capitalize">
+				{{ 'talent_acquisition.profile_shared' | translate }}
+			</span>
+		</div>
+	</div>
+</ng-template>
+
+<ng-template #sharedByTemplate let-index="index">
+	<hyr-date [date]="sharedWithHiringManager[index].at" class="fs-12 text-color mb-1"></hyr-date>
+	<div class="row m-0">
+		<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[index].by | fullName }}</span>
+		<span class="d-flex p-0 text-color">
+			<span>(</span>
+			<hyr-text style="max-width: 200px" [text]="getRolesByString({ index: index })"></hyr-text>
+			<span>)</span>
+		</span>
+	</div>
 </ng-template>

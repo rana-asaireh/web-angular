@@ -80,12 +80,12 @@ export class MainNavMenuService {
 
 				children: [
 					{
-						title: 'fields_list.budget_vacancies',
+						title: 'fields_list.budgeted_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
 						hasPermission: canViewBudgetedVacancies,
 					},
 					{
-						title: 'fields_list.budget_vacancy_approval',
+						title: 'fields_list.budgeted_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
 						hasPermission:
 							websiteSettings.job_vacancy_approver_cycle_enabled &&
@@ -977,7 +977,7 @@ export class MainNavMenuService {
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
-						link: '/admin/exportable-fields/',
+						link: '',
 						children: [
 							{
 								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
@@ -1189,7 +1189,10 @@ export class MainNavMenuService {
 
 	//TODO: to try unify with getUserDefaultPage function
 	getJobsDefaultPage(): string {
-		if (
+		const budgetVacanciesPage = `/admin/man-power-plan/budget-vacancies`;
+		if (this.currentUserService.isSuperAdmin()) {
+			return budgetVacanciesPage;
+		} else if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
 		) {
@@ -1198,13 +1201,13 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
-			return '/admin/man-power-plan/budget-vacancies';
+			return budgetVacanciesPage;
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
 			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
 		}
-		return '/admin/man-power-plan/budget-vacancies';
+		return budgetVacanciesPage;
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {

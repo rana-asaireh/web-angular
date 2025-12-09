@@ -13,6 +13,8 @@ export class ImageComponent implements OnInit, OnChanges {
 	@Input() url?: string = '';
 	@Input() height?: number = 160;
 	@Input() width?: number = 160;
+	@Input() withW100?: boolean;
+	@Input() withH100?: boolean;
 	@Input() rounded?: rounded = 'rounded-lg';
 	@Input() icon: { value?: string; size: string; color: string; fontWeight: string; backgroundColor: string } = {
 		value: 'ri-user-2-fill',

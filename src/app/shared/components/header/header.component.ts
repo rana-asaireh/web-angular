@@ -22,8 +22,6 @@ export class HeaderComponent implements OnInit {
 	isNotificationPanelShown = false;
 	isHelpPanelShown = false;
 	unseenNotificationsCount = 0;
-	isShowSystemExpirationDateMsg = false;
-	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
@@ -100,7 +98,6 @@ export class HeaderComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		const settings = this.websiteSettingsService.getWebsiteSettings();
-		this.systemRemainingDays = settings.system_remaining_days;
 		this.isJobseekerViewShown =
 			settings?.jobseeker_view_enabled &&
 			!(
@@ -109,12 +106,6 @@ export class HeaderComponent implements OnInit {
 				(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
 					!this.currentUserService?.getUserData().user.is_user_switched)
 			);
-		this.isShowSystemExpirationDateMsg =
-			settings.enable_expired_system &&
-			settings.system_remaining_days <= 14 &&
-			this.isAuthenticated &&
-			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
-			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
 		this.isDelegationFeatureEnabled = settings.delegation_feature;
 	}
 

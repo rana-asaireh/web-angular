@@ -1,4 +1,7 @@
-<h6 class="font-weight-bold mb-2">{{ 'talent_acquisition.reference_check' | translate }}</h6>
+<h6 class="font-weight-bold mb-2">
+	{{ 'talent_acquisition.reference_check' | translate }}
+	<hyr-required-field-indicator *ngIf="item?.required_field"></hyr-required-field-indicator>
+</h6>
 <h6 class="text-color fs-12 font-italic">
 	{{ 'settings.form_builder.minimum_number_of_references' | translate }}: {{ minimumNumberOfReferences }}
 </h6>
@@ -15,39 +18,40 @@
 			"
 			(clicked)="removeReferrer({index})"
 			class="d-flex justify-content-end col-12"
+			[disabled]="!editableMode"
 		></hyr-button>
 
 		<hyr-dynamic-input-painter
 			[inputData]="referrerName"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
+			[disabled]="!editableMode || !enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="referrerEmail"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
+			[disabled]="!editableMode || !enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="companyNameInputData"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
+			[disabled]="!editableMode || !enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="jobTitleInputData"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
+			[disabled]="!editableMode || !enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
 			[inputData]="mobileNumberInputData"
 			[formGroup]="$any(referrerForm)"
-			[disabled]="!enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
+			[disabled]="!editableMode || !enabledChecklistItem || currentInchargeIndex > 1 || completedForms[index]"
 			class="col-lg-6 px-2"
 		></hyr-dynamic-input-painter>
-		<ng-container *ngIf="canShowFeedbackSection">
+		<ng-container *ngIf="canShowFeedbackSection && canShowFeedbackQuestions({index})">
 			<div class="col-12 px-2 mb-2 d-flex justify-content-between align-items-center">
 				<h6 class="font-weight-bold mb-0">{{ 'talent_acquisition.feedback_questions' | translate }}</h6>
 				<hyr-form-input
@@ -56,6 +60,7 @@
 					(increment)="addFeedbackQuestion({index})"
 					[form]="$any(referrerForm)"
 					*ngIf="enabledChecklistItem && currentInchargeIndex === 1"
+					[disabled]="!!editableMode"
 				>
 				</hyr-form-input>
 			</div>
@@ -63,9 +68,10 @@
 				*ngFor="let questionForm of getFeedbackQuestionsFormArray(index)?.controls; let questionIndex = index"
 			>
 				<hyr-dynamic-input-painter
+					*ngIf="!showQuestionInput || $any(questionForm).value?.question"
 					[inputData]="questionInput"
 					[formGroup]="$any(questionForm)"
-					[disabled]="!enabledChecklistItem || currentInchargeIndex !== 1"
+					[disabled]="!editableMode || showQuestionInput"
 					class="col-12 px-2"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
@@ -78,14 +84,20 @@
 			</ng-container>
 		</ng-container>
 		<ng-container *ngIf="(currentInchargeIndex >= 2 || currentInchargeIndex === -1) && !isJobseeker">
-			<hyr-dynamic-input-painter
-				[inputData]="submissionDate"
-				[formGroup]="$any(referrerForm)"
-				[disabled]="true"
-				class="col-lg-6 px-2"
-			></hyr-dynamic-input-painter>
+			<div class="d-flex gap-2 px-2">
+				<hyr-dynamic-input-painter
+					[inputData]="submissionDate"
+					[formGroup]="$any(referrerForm)"
+					[disabled]="true"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="submissionBy"
+					[formGroup]="$any(referrerForm)"
+					[disabled]="true"
+				></hyr-dynamic-input-painter>
+			</div>
 			<div
-				class="col-6 d-flex justify-content-end align-items-end"
+				class="d-flex px-2 justify-content-end align-items-end"
 				*ngIf="
 					!isSecondLevelFeildsDisabled({index}) && editableMode && enabledChecklistItem && (currentInchargeIndex === 2 || currentInchargeIndex === -1)
 				"
@@ -93,7 +105,7 @@
 				<hyr-button
 					label="talent_acquisition.save_reference"
 					[loading]="isItemSaving === index"
-					[disabled]="isItemSaving !== -1"
+					[disabled]="!editableMode || isItemSaving !== -1"
 					(clicked)="saveReference({ referrerForm: $any(referrerForm), index })"
 				></hyr-button>
 			</div>
