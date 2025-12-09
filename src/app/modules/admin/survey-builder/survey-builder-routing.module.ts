@@ -10,6 +10,7 @@ import { StandardSurveyComponent } from './standard-survey/standard-survey.compo
 import { SurveyLayoutEditorComponent } from './survey-builder-layout-list/survey-layout-editor/survey-layout-editor.component';
 import { SurveyLayoutCreateGuard } from './guards/survey-layout-create.guard';
 import { SurveyThemeSubmitComponent } from './survey-theme/survey-theme-submit/survey-theme-submit.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{ path: 'survey-builder-list/create', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
@@ -19,7 +20,7 @@ const routes: Routes = [
 			{
 				path: 'survey-builder-list',
 				component: SurveyBuilderListComponent,
-				canActivate: [SurveyListGuard],
+				canActivate: [SurveyListGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'layout',
