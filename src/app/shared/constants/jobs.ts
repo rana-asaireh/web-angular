@@ -116,6 +116,11 @@ export const DASHBOARD_JOB_STATUS = {
 	BALANCE: 'balance',
 	PUBLISHED_ACTIVE: 'published-active',
 	REFERRED_CANDIDATES: 'referred-candidates',
+	EXPIRED: 'expired',
+};
+
+export const DASHBOARD_JOB_SECTIONS = {
+	JOB_VACANCY_STATS: 'job_vacancy_stats',
 };
 
 export const SHARED_OFFERS_ACTIONS = {
