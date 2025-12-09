@@ -80,6 +80,7 @@ export const OLD_PATHS = {
 	OFFER_LETTERS_CREATE: `/admin/offer-settings/offer-letter/create`,
 	OFFER_LETTERS_UPDATE: '/admin/offer-settings/offer-letter/update/:id',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
+	GRANTED_USERS: '/admin/users/granted-users',
 };
 
 export const NEW_PATHS = {
@@ -162,6 +163,7 @@ export const NEW_PATHS = {
 	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
 	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]',
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
+	GRANTED_USERS: '/settings/users/granted-users',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -245,4 +247,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.OFFER_LETTERS_UPDATE]: NEW_PATHS.OFFER_LETTERS_UPDATE,
 	[OLD_PATHS.ASSESSMENT_BUILDER]: NEW_PATHS.ASSESSMENT_BUILDER,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
+	[OLD_PATHS.GRANTED_USERS]: NEW_PATHS.GRANTED_USERS,
 };

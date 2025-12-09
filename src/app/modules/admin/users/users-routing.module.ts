@@ -5,6 +5,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { GrantedAdminsListGuard } from './guards/granted-admins-.guard';
 import { UsersGroupListComponent } from './users-group-list/users-group-list.component';
 import { UserGroupsListGuard } from './guards/user-groups.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -19,7 +20,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'granted-users',
-		canActivate: [GrantedAdminsListGuard],
+		canActivate: [GrantedAdminsListGuard, NewVersionNavigationGuard],
 		component: UsersListComponent,
 		data: { isGrantedUsersListType: true },
 	},
