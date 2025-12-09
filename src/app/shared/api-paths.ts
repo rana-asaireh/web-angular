@@ -138,15 +138,16 @@ export const apiPaths = {
 		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			customGetItemById: `${environment.apiPath}/multi-model-search/{modal}`,
 			customDropdown: `${environment.apiPath}/drop-downs/custom-dropdowns`,
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			company: {
-				get: environment.apiPath + '/company/{id}?type={type}',
-				list: environment.apiPath + '/company?type={type}',
-				find: environment.apiPath + '/company?type={type}',
-				create: environment.apiPath + '/company?type={type}',
-				delete: environment.apiPath + '/company/{id}?type={type}',
-				update: environment.apiPath + '/company/{id}?type={type}',
+				get: environment.apiPath + '/companies/{id}?type={type}',
+				list: environment.apiPath + '/companies?type={type}',
+				find: environment.apiPath + '/companies?type={type}',
+				create: environment.apiPath + '/companies?type={type}',
+				delete: environment.apiPath + '/companies/{id}?type={type}',
+				update: environment.apiPath + '/companies/{id}?type={type}',
 			},
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
@@ -213,12 +214,12 @@ export const apiPaths = {
 				delete: environment.apiPath + '/experience-levels/{id}?type={type}',
 			},
 			genders: {
-				get: environment.apiPath + '/gender/{id}?type={type}',
-				list: environment.apiPath + '/gender?type={type}',
-				find: environment.apiPath + '/gender?type={type}',
-				create: environment.apiPath + '/gender?type={type}',
-				update: environment.apiPath + '/gender/{id}?type={type}',
-				delete: environment.apiPath + '/gender/{id}?type={type}',
+				get: environment.apiPath + '/genders/{id}?type={type}',
+				list: environment.apiPath + '/genders?type={type}',
+				find: environment.apiPath + '/genders?type={type}',
+				create: environment.apiPath + '/genders?type={type}',
+				update: environment.apiPath + '/genders/{id}?type={type}',
+				delete: environment.apiPath + '/genders/{id}?type={type}',
 			},
 			maritalStatuses: {
 				get: environment.apiPath + '/marital-statuses/{id}?type={type}',
@@ -437,11 +438,7 @@ export const apiPaths = {
 		},
 		exportableFields: {
 			getAll: `${environment.apiPath}/exportable-fields/`,
-			findOne: `${environment.apiPath}/exportable-fields/find-one`,
-			getItem: `${environment.apiPath}/exportable-fields/{id}`,
-			create: `${environment.apiPath}/exportable-fields/`,
 			updateAll: `${environment.apiPath}/exportable-fields`,
-			update: `${environment.apiPath}/exportable-fields/{id}`,
 		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
@@ -694,6 +691,7 @@ export const apiPaths = {
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
+			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,

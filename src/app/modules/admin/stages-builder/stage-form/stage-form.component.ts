@@ -32,7 +32,6 @@ import { OfferLetterService } from '../../offer-settings/offer-letter/service/of
 import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
-import { AlertTemplate } from '@shared/models/templates';
 import { SalaryScaleService } from '../../offer-settings/salary-scale/service/salary-scale.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
@@ -220,10 +219,11 @@ export class StageFormComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-	customEmails: { email: string; action: string; name: string }[] = [];
+	customEmails: { email: string[]; action: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	isMultiPeriodJoiningDateCalendar = false;
 	isStageTemplateEnabled = false;
+	backUrl = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -248,6 +248,10 @@ export class StageFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
+			this.backUrl = this.isStageTemplateEnabled
+				? `/admin/stages-builder/templates/update/${this.templateId}`
+				: `/admin/stages-builder`;
+
 			// load stage data
 			this.loadStageData();
 		});
@@ -410,12 +414,11 @@ export class StageFormComponent implements OnInit {
 		]);
 	}
 
-	prepareCustomEmails(customEmails: CustomEmail[]): { email: string; action: string; name: string }[] {
+	prepareCustomEmails(customEmails: CustomEmail[]): { email: string[]; action: string }[] {
 		return customEmails.map(customEmail => {
 			return {
-				email: (customEmail?.email_list?.[0].email as AlertTemplate)?._id || '',
+				email: customEmail?.email_list?.[0]?.email || [],
 				action: customEmail.action + (customEmail.send_to ? ` - ${customEmail.send_to}` : ''),
-				name: (customEmail?.email_list?.[0].email as AlertTemplate)?.name,
 			};
 		});
 	}
@@ -571,11 +574,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	redirectToTemplateDetails(): void {
-		this.router.navigate([
-			this.isStageTemplateEnabled
-				? `/admin/stages-builder/templates/update/${this.templateId}`
-				: `/admin/stages-builder`,
-		]);
+		this.router.navigate([this.backUrl]);
 	}
 
 	createStage(): void {
@@ -981,7 +980,7 @@ export class StageFormComponent implements OnInit {
 			keyboard: false,
 		});
 		modalReference.componentInstance.customEmails = this.customEmails;
-		modalReference.result.then((customEmails: { email: string; action: string; name: string }[]) => {
+		modalReference.result.then((customEmails: { email: string[]; action: string; name: string }[]) => {
 			this.customEmails = customEmails;
 		});
 	}

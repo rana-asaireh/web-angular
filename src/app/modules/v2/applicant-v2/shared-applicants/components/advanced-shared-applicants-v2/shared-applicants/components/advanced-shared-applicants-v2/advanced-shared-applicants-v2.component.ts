@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Applicant, Applicants } from '@shared/models/applicant';
+import { Applicants } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { getSharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
@@ -19,7 +19,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { Stage } from '@shared/models/stages.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
@@ -48,11 +47,13 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	sharedApplicantsSchema: FiltersSchema[] = [];
 	websiteSettings!: WebsiteSettings;
 	numberOfSharedOffer = 0;
+	showSort = false;
 	sortInput: DynamicInput = {
 		key: 'shared_date',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
 		config: {
+			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
 				{
@@ -80,7 +81,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private translateService: TranslateService,
-		private router: Router,
 		private orgStructureService: OrgStructureService,
 	) {}
 
@@ -122,6 +122,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			this.searchData = data;
 			this.numberOfSharedOffer = data?.hits?.total?.value;
+			this.showSort = this.numberOfSharedOffer > 1;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.fillHiringManagers();
@@ -151,15 +152,5 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		if (!this.filtersV2Service.checkIsRouteHasQueryParams()) {
 			this.getApplicantsList();
 		}
-	}
-
-	getCurrentStage(applicantData: Applicant): Stage | undefined {
-		return applicantData?.job_post?.stages_clone?.find(
-			(stage: Stage) => stage?._id === applicantData?.current_stage.stage?._id,
-		);
-	}
-
-	viewJobDetails(applicantData: Applicant) {
-		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${applicantData.job_post._id}`);
 	}
 }

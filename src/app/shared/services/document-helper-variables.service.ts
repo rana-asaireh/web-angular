@@ -213,13 +213,32 @@ export class DocumentHelperVariablesService {
 	}
 
 	generateReferenceRow({ reference }: { reference: ReferenceCheckEasyApprovalDetails }): string {
-		const { reference_name, reference_job_title, reference_submission_date, reference_company_name } = reference;
-		return `<tr><td ${this.cellBorder}>${reference_name}</td><td ${
+		const {
+			reference_name,
+			reference_job_title,
+			reference_submission_date,
+			reference_company_name,
+			feedback_questions,
+			reference_feedback,
+		} = reference;
+		let referenceRow = `<tr><td ${this.cellBorder}>${reference_name}</td><td ${
 			this.cellBorder
 		}>${reference_job_title}</td><td ${this.cellBorder}>${this.localizedDatePipe.transform(
 			reference_submission_date,
 			DEFAULT_DATE_FORMAT,
 		)}</td><td ${this.cellBorder}>${reference_company_name}</td></tr>`;
+
+		feedback_questions.forEach(({ question, order }, index: number) => {
+			const feedbackRow = reference_feedback.find(feedback => feedback.order === order);
+			referenceRow += `<tr><td ${this.cellBorder}>${this.translateService.instant(
+				'talent_acquisition.question',
+			)} ${index + 1}:</td><td ${this.cellBorder} colspan='3'>${question}</td></tr>`;
+			referenceRow += `<tr><td ${this.cellBorder}>${this.translateService.instant(
+				'talent_acquisition.feedback',
+			)}</td><td ${this.cellBorder} colspan='3'>${feedbackRow?.feedback || ''}</td></tr>`;
+		});
+
+		return referenceRow;
 	}
 
 	/**

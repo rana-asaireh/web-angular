@@ -4,10 +4,15 @@ import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
+import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Injectable({ providedIn: 'root' })
 export class OfferDetailsFormService {
-	constructor(private translateService: TranslateService, private websiteSettingsService: WebsiteSettingsService) {}
+	constructor(
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private usersService: UsersService,
+	) {}
 
 	generateRoleDescription({ roleDescription }: { roleDescription: string }): string {
 		const domParser = new DOMParser();
@@ -86,7 +91,11 @@ export class OfferDetailsFormService {
 
 	private generateInterviewerRow({ evaluationData }: { evaluationData: Evaluation }): string {
 		const evaluationScore = this.websiteSettingsService?.getWebsiteSettings()?.evaluation_form_score;
-		const fullName = evaluationData?.by?.full_name || this.translateService.instant('others.not_found');
+		const fullName =
+			this.usersService.getUserFullNameWithDelegate({
+				user: evaluationData?.by,
+				delegatee: evaluationData?.delegatee,
+			}) || this.translateService.instant('others.not_found');
 
 		const score = convertEvaluationScoreFrom100({
 			score: evaluationData?.score ?? 0,

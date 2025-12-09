@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
@@ -52,16 +52,20 @@ export class InputDependencyFormComponent implements OnChanges {
 		return this.dependencyArray.controls[index] as FormGroup;
 	}
 
-	constructor(private translate: TranslateService) {}
+	constructor(private translate: TranslateService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
 		// TODO reflect new options to options list
 		if (this.formFields) {
 			this.initAffectingFieldControl();
-			this.initAffectedFieldControl();
+			const { action } = this.dependencyGroup(this.dependencyIndex).value;
+			if (action) {
+				this.onActionChanged({ action });
+			}
 			this.initConditionFieldControl();
 			this.initActionFieldControl();
 			this.initOtherFieldToBeEqualedFieldControl();
+			this.ref.detectChanges();
 			this.initAffectedFieldValueControl();
 		}
 	}
@@ -322,13 +326,13 @@ export class InputDependencyFormComponent implements OnChanges {
 		});
 	}
 
-	onActionChanged($event: any): void {
+	onActionChanged({ action }: { action: string }): void {
 		const dependencyControl: FormArray = this.formGroup.get('dependency') as FormArray;
 
 		// Update/exclude affected field options according to selected action type
 		if (this.formFields) {
 			dependencyControl.controls[this.dependencyIndex].patchValue({ affected_field: null });
-			switch ($event.event.id) {
+			switch (action) {
 				case 'optional':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {

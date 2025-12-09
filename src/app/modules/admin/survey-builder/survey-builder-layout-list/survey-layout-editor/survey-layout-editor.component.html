@@ -41,10 +41,10 @@
 							{{ 'settings.survey.survey_layout_theme' | translate }}
 						</h4>
 						<div>
-							<hyr-editor
-								(changed)="editorInputChanged($event)"
-								[editorData]="editorContent"
-							></hyr-editor>
+							<hyr-dynamic-input-painter
+								[inputData]="editorInput"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
 						</div>
 					</div>
 				</div>
