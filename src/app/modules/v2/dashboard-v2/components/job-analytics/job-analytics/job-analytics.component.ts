@@ -864,7 +864,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	submitExportRequest(stageTemplates?: string[]): void {
-		let params = this.route.snapshot.queryParams;
+		let params = { ...this.route.snapshot.queryParams };
+		params = this.generateDataAnalyticsParams({ params });
 		if (stageTemplates?.length) {
 			params = { ...params, stage_templates: stageTemplates };
 		}
