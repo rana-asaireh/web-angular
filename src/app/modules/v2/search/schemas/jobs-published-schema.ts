@@ -49,6 +49,32 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'stage_templates',
+				label: 'stage_templates',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['stage_templates_enabled'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+			{
+				config: {
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'last_stage',
+				label: 'last_stage',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
+			},
+			{
+				config: {
 					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,

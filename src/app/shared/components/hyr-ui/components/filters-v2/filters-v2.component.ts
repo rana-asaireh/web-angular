@@ -53,7 +53,7 @@ export class FiltersV2Component implements OnInit {
 	// TODO:check calling deleteQueryParameterFromCurrentRoute method inside submitSearch,because both of them has navigate
 	dropDownUpdated($event: any): void {
 		const { input, event } = $event;
-		this.setLatestActiveFilter(event.input.key);
+		this.setLatestActiveFilter(event.id ? event.input.key : '');
 		this.filtersV2Service.submitSearch(
 			{
 				key: event.input.key,
