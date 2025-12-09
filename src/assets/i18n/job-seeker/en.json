@@ -337,7 +337,6 @@
         "month": "Month",
         "assessment_form": "Assessment Form",
         "fill_assessment_form_tool_tip": "You can fill the assessment form on start time.",
-        "your_download_will_start_in_a_few_seconds": "Your download will start in few seconds",
         "name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)",
         "job_by_title_hint": "Must only contain alphabetical characters, numbers, spaces and hyphens (-)",
         "job_hint": "Must only contain alphabetical characters and numbers",
