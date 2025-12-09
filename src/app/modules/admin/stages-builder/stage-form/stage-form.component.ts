@@ -189,6 +189,20 @@ export class StageFormComponent implements OnInit {
 			mainHint: 'settings.stages_builder.all_approvers_signatures_hint',
 		},
 	};
+	numberOfLastApproversSignaturesRequired: DynamicInput = {
+		key: 'number_of_last_approvers_signature_required',
+		label: 'settings.stages_builder.number_of_last_approvers_signature_required',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 1,
+		},
+		config: {
+			mainHint: 'settings.stages_builder.number_of_last_approvers_signatures_hint',
+			removeControllerOnDestroy: true,
+		},
+	};
 	salaryToBeOffered: DynamicInput = {
 		key: 'salary_to_be_offered',
 		label: 'settings.stages_builder.salary_to_be_offered_v2',
@@ -321,6 +335,10 @@ export class StageFormComponent implements OnInit {
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
 			this.loadofferLetters();
 		}
+		const numberOfLastApproversSignaturesRequiredValue = stageDetails.number_of_last_approvers_signature_required?.toString();
+		this.numberOfLastApproversSignaturesRequired.answer = numberOfLastApproversSignaturesRequiredValue
+			? [numberOfLastApproversSignaturesRequiredValue]
+			: [];
 		this.ref.detectChanges();
 		this.offerLetters.config = {
 			...this.offerLetters.config,
@@ -383,6 +401,12 @@ export class StageFormComponent implements OnInit {
 		}
 		if (this.stageDetails) {
 			this.fillCategories();
+		}
+	}
+
+	allApproversSignatureUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.numberOfLastApproversSignaturesRequired.answer = [];
 		}
 	}
 

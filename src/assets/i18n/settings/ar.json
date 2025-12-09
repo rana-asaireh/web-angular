@@ -1598,6 +1598,7 @@
             "final_approver_signature_required_v3": "توقيع الموافقة النهائية على طلب العرض مطلوب فقط",
             "initial_signature_v3": "التوقيع الأولي على خطاب العرض مطلوب من قبل الشخص المعين",
             "all_approvers_signature_required_v3": "توقيع جميع المعتمدين على طلب العرض مطلوب",
+            "number_of_last_approvers_signature_required": "عدد المُوافقين المطلوب توقيعهم",
             "skip_candidate_action_v2": "تخطي إجراء المرشح (لا يلزم أي إجراء من المرشحين)",
             "salary_to_be_offered_v2": "استخدام الراتب الأساسي المقدم في المرحلة السابقة",
             "salary_scale_approvers_v2": "استخدام الموافقات حسب سلم الرواتب (سيتم تجاوز سير عمل طلب العرض)",
