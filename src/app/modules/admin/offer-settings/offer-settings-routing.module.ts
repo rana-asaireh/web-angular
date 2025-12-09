@@ -26,6 +26,7 @@ import { RoutingDocListGuard } from './routing-docs/guards/list.guard';
 import { RoutingDocCreateGuard } from './routing-docs/guards/routing-doc-create.guard';
 import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.guard';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -71,7 +72,11 @@ const routes: Routes = [
 		component: InternalBenchmarkingComponent,
 		canActivate: [InternalBenchmarkListGuard],
 	},
-	{ path: 'salary-scale/salary-range', component: SalaryRangeComponent, canActivate: [SalaryRangeListGuard] },
+	{
+		path: 'salary-scale/salary-range',
+		component: SalaryRangeComponent,
+		canActivate: [SalaryRangeListGuard, NewVersionNavigationGuard],
+	},
 	{ path: 'salary-scale/benefits', component: SalaryBenefitsListComponent, canActivate: [SalaryBenefitsListGuard] },
 	{
 		path: 'salary-scale/benefits/submit',
