@@ -669,8 +669,27 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.initApplications();
 			return;
 		}
-		this.modal = this.dashboardV2Service.openJobDetailsModal({ title: status, section });
+		this.modal = this.dashboardV2Service.openJobDetailsModal({
+			title: this.getTitleJobDetailsModal({ status, section }),
+			section,
+		});
 		this.initJobDetails({ status, section });
+	}
+	getTitleJobDetailsModal({ status, section }: { status: string; section?: string }): string {
+		const defaultTitle = `dashboard.${status}_jobs${status === 'canceled' ? '_v1' : ''}`;
+		if (section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS) {
+			switch (status) {
+				case DASHBOARD_JOB_STATUS.PUBLISHED:
+					return 'dashboard.published_jobs_breakdown';
+				case DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE:
+					return 'dashboard.active_vacancies_breakdown_v2';
+				case DASHBOARD_JOB_STATUS.EXPIRED:
+					return 'dashboard.expired_vacancies_title';
+				default:
+					return defaultTitle;
+			}
+		}
+		return defaultTitle;
 	}
 
 	initApplications(): void {
