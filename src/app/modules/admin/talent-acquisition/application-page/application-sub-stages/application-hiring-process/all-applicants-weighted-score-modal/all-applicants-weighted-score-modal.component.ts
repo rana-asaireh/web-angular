@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { FiltersV2Service } from '@modules/v2/search/services/filters-v2.service';
-import { Applicants } from '@shared/models/applicant';
+import { ApplicantsWeightedForm } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -18,9 +18,9 @@ export class AllApplicantsWeightedScoreModalComponent implements OnInit {
 	};
 	queryParams = {
 		page: 1,
-		sort: '',
+		sort: 'total_score:desc',
 	};
-	applicantsList!: Applicants;
+	applicantsList!: ApplicantsWeightedForm;
 	currentUserLanguage = '';
 
 	constructor(
@@ -37,10 +37,15 @@ export class AllApplicantsWeightedScoreModalComponent implements OnInit {
 	loadAllApplicantsScores(): void {
 		this.isLoading = true;
 		this.talentAcquisitionService
-			.getApplicantsWeightedFormsScores({ job_post: this.jobPostId })
+			.getApplicantsWeightedFormsScores({ job_post: this.jobPostId, ...this.queryParams })
 			.subscribe(response => {
 				this.isLoading = false;
 				this.applicantsList = response;
 			});
+	}
+
+	changePage(page: number): void {
+		this.queryParams.page = page;
+		this.loadAllApplicantsScores();
 	}
 }

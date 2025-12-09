@@ -8,10 +8,17 @@
 			wraperClasses="min-vh-50"
 		></hyr-no-results-found>
 
-		<div *ngFor="let item of applicantsList?.docs">
-			<div class="d-flex flex-wrap">
-				<hyr-internal-applicant-card [applicantData]="item.jobseeker"></hyr-internal-applicant-card>
+		<div *ngFor="let item of applicantsList?.docs; let last = last">
+			<div class="py-3" [ngClass]="{ 'border-bottom': !last }">
+				<hyr-internal-applicant-card [applicantData]="item"></hyr-internal-applicant-card>
 			</div>
 		</div>
+		<hyr-pagination
+			[page]="queryParams.page"
+			[pageSize]="applicantsList.limit"
+			[collectionSize]="applicantsList.totalDocs"
+			(valueChange)="changePage($event)"
+			classes="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
+		></hyr-pagination>
 	</ng-template>
 </hyr-modal-wrapper>

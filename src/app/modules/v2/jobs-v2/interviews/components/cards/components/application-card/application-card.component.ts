@@ -103,7 +103,7 @@ export class ApplicationCardComponent implements OnInit {
 
 	openApplicantsWeightedScoreModal({ applicantData }: { applicantData: Applicant }): void {
 		const modal = this.modalService.open(AllApplicantsWeightedScoreModalComponent, {
-			size: 'xl',
+			size: 'lg',
 		});
 		modal.componentInstance.jobPostId = applicantData.job_post._id;
 	}

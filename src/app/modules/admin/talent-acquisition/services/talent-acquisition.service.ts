@@ -4,6 +4,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
+	ApplicantsWeightedForm,
 	BULK_SHORTLIST_PAGES_TYPE,
 	BulkBodyModel,
 	InterviewSlot,
@@ -77,6 +78,7 @@ import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -129,8 +131,8 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	getApplicantsWeightedFormsScores(params: any = {}): Observable<Applicants> {
-		return this.http.get<Applicants>(
+	getApplicantsWeightedFormsScores(params: Params = {}): Observable<ApplicantsWeightedForm> {
+		return this.http.get<ApplicantsWeightedForm>(
 			apiPaths.admin.talentAcquisition.applicantsWeightedFormsScores.replace('{id}', params.job_post),
 			{
 				params: {
