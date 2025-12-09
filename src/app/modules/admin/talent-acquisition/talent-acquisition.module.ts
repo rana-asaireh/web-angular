@@ -113,6 +113,7 @@ import { ChecklistWithUploadCategoriesHistoryComponent } from './application-pag
 import { RejectionFormComponent } from './application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/rejection-form/rejection-form.component';
 import { SuggestedDateItemComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/suggested-date-item/suggested-date-item.component';
 import { AllApplicantsWeightedScoreModalComponent } from './application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
+import { InternalApplicantCardComponent } from './application-page/application-sub-stages/application-hiring-process/internal-applicant-card/internal-applicant-card.component';
 
 const declarations = [
 	StagesListComponent,
@@ -214,6 +215,7 @@ const declarations = [
 		RejectionFormComponent,
 		SuggestedDateItemComponent,
 		AllApplicantsWeightedScoreModalComponent,
+		InternalApplicantCardComponent,
 	],
 	imports: [
 		CommonModule,

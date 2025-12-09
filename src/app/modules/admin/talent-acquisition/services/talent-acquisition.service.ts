@@ -129,8 +129,8 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	getApplicantsWeightedFormsScores(params: any = {}): Observable<ElasticResponse> {
-		return this.http.get<ElasticResponse>(
+	getApplicantsWeightedFormsScores(params: any = {}): Observable<Applicants> {
+		return this.http.get<Applicants>(
 			apiPaths.admin.talentAcquisition.applicantsWeightedFormsScores.replace('{id}', params.job_post),
 			{
 				params: {

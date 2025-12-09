@@ -1,0 +1,29 @@
+<div class="d-flex flex-column flex-md-row row-gap-2 align-items-md-center">
+	<div class="mr-3 align-self-start fit-height-content">
+		<hyr-image [url]="this.applicantData?.profile_picture"></hyr-image>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<span
+			>{{ 'job_seeker.employee_id' | translate }}:
+			<span class="text-primary">{{ applicantData?.employee_id }}</span></span
+		>
+		<span
+			class="font-weight-bolder text-heading text-truncate-sm-one-line"
+			*ngIf="applicantData.full_name as applicantName"
+		>
+			{{ applicantName }}
+		</span>
+		<span *ngIf="applicantData?.sector_experience">
+			{{ applicantData?.sector_experience?.translations?.[currentUserLanguage]?.job_post || applicantData?.sector_experience?.name}}
+		</span>
+		<span>
+			{{applicantData.current_city_of_residence?.translations?.[currentUserLanguage]?.job_post ||
+            applicantData.current_city_of_residence?.job_post}}
+			<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
+				>{{ 'others.comma_v4' | translate }} </span
+			>{{ applicantData.current_country_of_residence?.translations?.[currentUserLanguage]?.job_post
+            ||applicantData.current_country_of_residence?.job_post }}
+		</span>
+	</div>
+</div>
