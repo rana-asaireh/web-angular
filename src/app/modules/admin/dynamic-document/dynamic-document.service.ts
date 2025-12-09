@@ -568,13 +568,13 @@ export class DynamicDocumentService {
 	}
 
 	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
-		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
+		const { facebook_url, twitter_url, linkedin_url, microsoft_teams_url } = jobseeker;
 
 		const socialMediaLinks = [
 			{ label: 'facebook_url', value: facebook_url },
 			{ label: 'twitter_url', value: twitter_url },
 			{ label: 'linkedin_url', value: linkedin_url },
-			{ label: 'skype', value: skype_id },
+			{ label: 'microsoft_teams_url', value: microsoft_teams_url },
 		].filter(({ value }) => value);
 
 		if (!socialMediaLinks.length) {

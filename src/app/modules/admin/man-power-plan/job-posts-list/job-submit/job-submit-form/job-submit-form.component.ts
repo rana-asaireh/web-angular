@@ -152,7 +152,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	citizenResidencyStatusId = '';
 	inviewsOptions: DynamicOption[] | undefined;
-	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	jobId = '';
 	disabledSectionFromIntegrationAndTechnicalSettings: { [key: string]: boolean } = {
@@ -1170,6 +1169,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	inviewsLanguages: DynamicOption[] = [];
 	inviewsInterviewsOptions: DynamicOption[] = [];
+	isEmptyValue = isEmptyValue;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1248,11 +1248,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			stage_templates_enabled,
 			show_org_structure_unit,
 			number_of_vacancies,
-			inviews_settings,
 			prevent_adding_job_without_recruiter,
 			hiring_program_enabled,
 			enable_multi_level_approvals,
+			hide_salary_scale,
 		} = this.websiteSettings;
+		this.hideSalaryScale = hide_salary_scale;
 		this.isRecruiterDropdownRequired = prevent_adding_job_without_recruiter;
 		this.filterByOrg = filter_by_org;
 		this.targetedOrgStructureEnabled = targeted_org_structure_enabled;
@@ -1260,7 +1261,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.enableVisibiltyBoxOrgStructureUnits = show_org_structure_unit;
 		this.isHiringProgramEnabled = hiring_program_enabled;
 		this.form.controls.numberOfVacancies?.patchValue(number_of_vacancies);
-		this.inviewsApiLink = inviews_settings?.required_fields?.api_link;
 		this.isMultiLevelApproval = enable_multi_level_approvals;
 	}
 
@@ -1299,7 +1299,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadInviewsLanguages(): void {
 		this.inviewsService
-			.getLanguages({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.api_link })
+			.getLanguages({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.public_link })
 			.subscribe(data => {
 				this.inviewsLanguages = data.map(language => {
 					return {
@@ -1319,29 +1319,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadInviewsInterviews(): void {
-		this.inviewsService
-			.getInterviews({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.api_link })
-			.subscribe(data => {
-				this.inviewsInterviewsOptions = data.map(interview => {
-					return {
-						_id: interview._id || '',
-						option: interview.name,
-						details: interview,
-					};
-				});
-				const aiInviewsLanguage = this?.formInitialValue?.ai_inviews_language;
-				if (aiInviewsLanguage) {
-					this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
-						language: aiInviewsLanguage,
-					});
-					this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
-				}
+		this.inviewsService.getInterviews().subscribe(data => {
+			this.inviewsInterviewsOptions = data.map(interview => {
+				return {
+					_id: interview._id || '',
+					option: interview.name,
+					details: interview,
+				};
 			});
+			const aiInviewsLanguage = this?.formInitialValue?.ai_inviews_language;
+			if (aiInviewsLanguage) {
+				this.inviewsInterviewDropdown.options = this.getInviewsInterviewsBasedOnLanguage({
+					language: aiInviewsLanguage,
+				});
+				this.inviewsInterviewDropdown = { ...this.inviewsInterviewDropdown };
+			}
+		});
 	}
 
 	inviewsLanguageDropdownChanged({ inputKey, value }: { inputKey: string; value?: string }): void {
 		// store inviews language in selectedInviewsData
 		value ? (this.selectedInviewsData[inputKey] = value) : delete this.selectedInviewsData[inputKey];
+		const currentDropdown = this.inviewsLanguageDropdowns.find(dropdown => dropdown.key === inputKey);
+		if (currentDropdown) {
+			currentDropdown.answer = value ? [value] : [];
+		}
 		const targetProfileKey = inputKey.replace('inviews_language', 'inviews_target_profile');
 
 		// change interview options if language is changed for ai technical interview
@@ -2376,10 +2378,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
-		this.updateOrgStructureRelatedData(event).subscribe(() => {});
+		this.updateOrgStructureRelatedData(event, false, true).subscribe(() => {});
 	}
 
-	updateOrgStructureRelatedData(event: { id: string; input?: Input }, fromTemplate = false): Observable<void> {
+	updateOrgStructureRelatedData(
+		event: { id: string; input?: Input },
+		fromTemplate = false,
+		isOnOrgStructerDropDownChange = false,
+	): Observable<void> {
 		return new Observable(subscriber => {
 			this.selectedOrgStructure =
 				this.orgStructureList.find(orgStructure => {
@@ -2415,7 +2421,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.recruitersList = recruiters;
 					this.addLevelApproversFormGroup();
 					if (!this.suggestedJob || this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
-						this.setRecruitersInDropdown(fromTemplate);
+						this.setRecruitersInDropdown(fromTemplate, isOnOrgStructerDropDownChange);
 					}
 					this.addLevelHiringManagersFormGroup();
 					if (this.isDisabled) {
@@ -2470,7 +2476,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						required: index === 0,
 					},
 					config: {
-						hideTopLabel: this.enableVisibiltyBoxOrgStructureUnits,
+						hideTopLabel: true,
 					},
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
@@ -2619,6 +2625,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		this.inviewsDropdowns = [...this.inviewsDropdowns];
 	}
+
+	resetChildLevelsInOrgStructer({ fromLevel }: { fromLevel: Level }): void {
+		if (!this.selectedOrgStructure?.levels?.length) {
+			return;
+		}
+		const levels = this.selectedOrgStructure.levels;
+		const { getLevelControlName } = this.jobPostSubmitService;
+		const currentIndex = levels.indexOf(fromLevel);
+		levels.slice(currentIndex + 1).forEach((level: Level) => {
+			const key = getLevelControlName('orgStructureLevels', level);
+			this.orgStructureLevelControlLevels.get(key)?.reset();
+			this.resetAndDisableLevelApproversAndHiringManagers(level);
+		});
+	}
+
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
@@ -2627,6 +2648,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
 		});
+		if (this.selectedOrgStructure && !firstCall) {
+			this.resetChildLevelsInOrgStructer({ fromLevel: level });
+		}
 		if (selectedUnit) {
 			const hiringManagerSchema = this.orgStructureLevelHiringManagersSchemas.find(
 				schema =>
@@ -2861,7 +2885,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	setRecruitersInDropdown(fromTemplate: boolean): void {
+	setRecruitersInDropdown(fromTemplate: boolean, isOnOrgStructerDropDownChange = false): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (
 			!options.length &&
@@ -2869,40 +2893,55 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.isSiteEmployer ||
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
+			const params: { name: string; value: string }[] = [{ name: 'status', value: 'active' }];
+
+			if (this.selectedOrgStructure?._id) {
+				params.push({
+					name: 'org_structures',
+					value: this.selectedOrgStructure._id,
+				});
+			}
+
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'status', value: 'active' }])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params)
 				.subscribe((allRecruitres: AdminsList) => {
-					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs), fromTemplate);
+					this.prepareRecruitersInput(
+						this.convertAdminsToOptions(allRecruitres.docs),
+						fromTemplate,
+						isOnOrgStructerDropDownChange,
+					);
 				});
 		} else {
-			this.prepareRecruitersInput(options, fromTemplate);
+			this.prepareRecruitersInput(options, fromTemplate, isOnOrgStructerDropDownChange);
 		}
 	}
 
 	/**
 	 * Prepares the recruiters input
 	 */
-	prepareRecruitersInput(options: Option[], fromTemplate: boolean): void {
+	prepareRecruitersInput(options: Option[], fromTemplate: boolean, isOnOrgStructerDropDownChange = false): void {
 		const currentOption: Option[] = [];
-		if (fromTemplate) {
-			this.jobRecruiters.forEach((admin: Admin) => {
-				currentOption.push({
-					id: 0,
-					key: admin._id,
-					value: admin.full_name,
-				});
-			});
-		} else {
-			this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
-				const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
-				if (!exists) {
+		if (!isOnOrgStructerDropDownChange) {
+			if (fromTemplate) {
+				this.jobRecruiters.forEach((admin: Admin) => {
 					currentOption.push({
-						id: options.length + index,
-						key: recruiterItem._id,
-						value: recruiterItem.full_name || '',
+						id: 0,
+						key: admin._id,
+						value: admin.full_name,
 					});
-				}
-			});
+				});
+			} else {
+				this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
+					const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
+					if (!exists) {
+						currentOption.push({
+							id: options.length + index,
+							key: recruiterItem._id,
+							value: recruiterItem.full_name || '',
+						});
+					}
+				});
+			}
 		}
 		this.recruiters = new Dropdown({
 			key: 'recruiters',
@@ -2920,9 +2959,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
-		const recruiters =
-			(fromTemplate ? this.jobRecruiters?.map((admin: Admin) => admin._id) : this.formInitialValue?.recruiters) ||
-			[];
+		const recruiters = isOnOrgStructerDropDownChange
+			? undefined
+			: (fromTemplate
+					? this.jobRecruiters?.map((admin: Admin) => admin._id)
+					: this.formInitialValue?.recruiters) || [];
+
 		this.ref.detectChanges();
 		this.form.patchValue({
 			recruiters,
@@ -3690,6 +3732,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			{ name: 'name', value: event.data?.term || '' },
 		];
+		if (this.filterByOrg && this.selectedOrgStructure?._id) {
+			params.push({
+				name: 'org_structures',
+				value: this.selectedOrgStructure?._id || '',
+			});
+		}
 		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
 			event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
 		});
@@ -3764,7 +3812,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.orgStructureService
 			.getAll({ name: $event?.data?.term || '' })
 			.subscribe((orgStructures: OrgStructureDocs) => {
-				$event.input.options = orgStructures?.docs?.map((orgStructure: OrgStructure, index: number) => {
+				$event.input.options = orgStructures?.docs.map((orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
 						key: orgStructure._id,

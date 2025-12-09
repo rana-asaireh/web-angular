@@ -820,6 +820,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		actionModalInstance.bulkInterview = true;
 		actionModalInstance.fullWidth = true;
 		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.viewInterviewersCalendarClicked.subscribe((interviewers: string[]) => {
+			this.interviewService.openCalenderModal({ interviewers });
+		});
 		actionModalInstance.submitInterviewSlots = ({
 			interviewData,
 		}: {

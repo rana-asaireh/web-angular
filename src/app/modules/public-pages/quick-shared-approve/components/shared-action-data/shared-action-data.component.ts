@@ -6,6 +6,7 @@ import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { EducationInformation } from '@shared/models/profile.model';
+import { OfferDocument } from '@shared/models/public-action-modal';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -28,6 +29,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
+	@Input() applicationDocuments?: OfferDocument[];
 	@Input() adminAccessRequest?: AdminAccessRequestItem;
 	@Input() offerStage?: Stage;
 	@Input() pageActions!: {

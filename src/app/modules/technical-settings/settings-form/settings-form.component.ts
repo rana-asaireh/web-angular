@@ -20,7 +20,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { City } from '@shared/models/countries-and-cities.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, DynamicInputConfigs, SelectedDate } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -33,19 +33,25 @@ import {
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
 	HTTPS_URL_REGEX,
+	DAYS_OF_WEEK,
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE } from '@shared/constants/website-settings';
+import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE, OFFER_DOCUMENT_TYPES } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { URL_REGEX } from '@shared/constants/regex';
+import { getDateString } from '@shared/utilities/dates';
+import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { USER_TYPES } from '@shared/constants/users';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -67,6 +73,7 @@ export class SettingsFormComponent implements OnInit {
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
 	evaluationFormScoreNumber = '0';
+	OFFER_DOCUMENT_TYPES = OFFER_DOCUMENT_TYPES;
 	phoneDefaultCountry = new Dropdown({
 		key: 'phone_default_country',
 		value: '',
@@ -568,6 +575,18 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 		},
+	};
+	multiFactorAuthenticationUserTypes: DynamicInput = {
+		key: 'multi_factor_authentication_through_email_user_types',
+		label: 'technical_settings.apply_to',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			removeControllerOnDestroy: true,
+		},
+		options: this.generateUserTypesOptions(),
 	};
 	multiFactorAuthenticationExcludedUsers = new Dropdown({
 		key: 'multi_factor_authentication_excluded_users',
@@ -1081,6 +1100,43 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	enableReminderWorkingDaysManagement: DynamicInput = {
+		key: 'enable_reminder_working_days_management',
+		label: 'technical_settings.enable_reminder_working_days_management',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	selectSpecificDaysToSkipReminders: DynamicInput = {
+		key: 'select_specific_days_to_skip_reminders',
+		label: 'technical_settings.select_specific_days_to_skip_reminders',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			isSearchable: false,
+			multiple: true,
+			removeControllerOnDestroy: true,
+		},
+		options: DAYS_OF_WEEK.map((value, index) => ({
+			_id: index.toString(),
+			option: value,
+		})),
+	};
+	selectSpecificDatesToSkipReminders: DynamicInput = {
+		key: 'select_specific_dates_to_skip_reminders',
+		label: 'technical_settings.select_specific_dates_to_skip_reminders',
+		type: INPUT_BUILDER_TYPES.DATE,
+		validations: {
+			min_date: 'now',
+		},
+		config: {
+			multiple: true,
+			customDatePicker: true,
+		},
+	};
 	enableVisibilityOfContractType: DynamicInput = {
 		key: 'enable_contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
@@ -1476,6 +1532,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	hideExpectedMonthlySalaryForInternalCandidates: DynamicInput = {
+		key: 'hide_expected_monthly_salary_for_internal_candidates',
+		label: 'technical_settings.hide_expected_monthly_salary_for_internal_candidates',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	automaticParsingCVInput: DynamicInput = {
 		key: 'automatic_parsing_cv_enabled',
@@ -1551,6 +1617,41 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	displaySelectedDocumentsUnderOfferEnabledInput: DynamicInput = {
+		key: 'display_selected_documents_under_offer_enabled',
+		label: 'technical_settings.display_selected_documents_under_offer_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
+	selectedDocumentsUnderOffer: DynamicInput = {
+		key: 'selected_documents_under_offer',
+		label: 'technical_settings.selected_documents_under_offer',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		options: this.getDocumentsUnderOfferOptions(),
+		config: {
+			hideTopLabel: true,
+			removeControllerOnDestroy: true,
+		},
+		validations: {
+			exists: true,
+		},
+	};
+	selectedChecklistItemsUnderOffer: DynamicInput = {
+		key: 'selected_checklist_items_under_offer',
+		label: 'technical_settings.selected_checklist_items_under_offer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+			removeControllerOnDestroy: true,
+		},
+		options: [],
+	};
+	isOnboardingDocumentsSelected = false;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1567,12 +1668,15 @@ export class SettingsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
+		private stagesBuilderService: StagesBuilderService,
+		private joiningDateFieldService: JoiningDateFieldService,
 	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initializeForm();
 		this.getWebsiteSettings();
+		this.loadChecklistItems({});
 	}
 
 	initializeForm(): void {
@@ -1894,6 +1998,7 @@ export class SettingsFormComponent implements OnInit {
 				hide_salary_expectations_in_shared_applicants,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
+				multi_factor_authentication_through_email_user_types,
 				limited_sessions,
 				password_life_time_enabled,
 				logo_redirect_url,
@@ -1971,6 +2076,7 @@ export class SettingsFormComponent implements OnInit {
 				job_post_visibility,
 				delegation_feature,
 				disable_skills_validation,
+				hide_expected_monthly_salary_for_internal_candidates,
 				phone_default_country,
 				company_website,
 				prevent_adding_job_without_recruiter,
@@ -1997,7 +2103,11 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				display_selected_documents_under_offer_enabled,
+				selected_documents_under_offer,
+				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
+				reminder_working_days_management,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2132,6 +2242,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
+			formValue.inviews_public_link = inviews_settings?.required_fields?.public_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = default_currency_obj?._id;
 			formValue.company_domain = company_domain || [];
@@ -2267,6 +2378,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_post_visibility = job_post_visibility;
 			formValue.delegation_feature = delegation_feature;
 			formValue.disable_skills_validation = disable_skills_validation;
+			formValue.hide_expected_monthly_salary_for_internal_candidates = hide_expected_monthly_salary_for_internal_candidates;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
 			formValue.automatic_parsing_cv_enabled = automatic_parsing_cv_enabled;
 			formValue.enable_cv_lookup_auto_population = !!enable_cv_lookup_auto_population;
@@ -2286,9 +2398,32 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_testing_mode = enable_testing_mode;
 			formValue.show_referred_candidates_from_candidate_side = show_referred_candidates_from_candidate_side;
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
+			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
+			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			if (reminder_working_days_management?.excluded_days?.length) {
+				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
+					dayIndex => dayIndex?.toString(),
+				);
+			}
+			if (reminder_working_days_management?.excluded_dates) {
+				this.updateSelectSpecificDatesConfig({
+					selectedDates: this.joiningDateFieldService.convertFromSelectedDateToSelectedDates({
+						selectedDates: reminder_working_days_management.excluded_dates as SelectedDate[],
+					}),
+				});
+			}
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
+			this.selectedDocumentsUnderOffer = {
+				...this.selectedDocumentsUnderOffer,
+				answer: selected_documents_under_offer,
+			};
+			if (selected_checklist_items_under_offer?.length) {
+				this.assignSelectedChecklistItemsOptions({ selected_checklist_items_under_offer });
+			}
+			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
+			this.selectedDocumentsUnderOfferChanged({ value: selected_documents_under_offer });
 			this.companyDomain = {
 				...this.companyDomain,
 				options: company_domain?.map(domain => {
@@ -2330,6 +2465,13 @@ export class SettingsFormComponent implements OnInit {
 			}
 			if (!hiring_manager_suggesting_job) {
 				this.formGroup.controls?.[this.hideJobRequestAction.key].disable();
+			}
+
+			if (formValue.enable_multi_factor_authentication_through_email) {
+				this.multiFactorAuthenticationUserTypes = {
+					...this.multiFactorAuthenticationUserTypes,
+					answer: multi_factor_authentication_through_email_user_types,
+				};
 			}
 		});
 	}
@@ -2530,6 +2672,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
+				multi_factor_authentication_through_email_user_types,
 				limited_sessions,
 				password_life_time_enabled,
 				logo_redirect_url,
@@ -2627,6 +2770,7 @@ export class SettingsFormComponent implements OnInit {
 				numberOfPasswords,
 				on_hold_email_enabled,
 				disable_skills_validation,
+				hide_expected_monthly_salary_for_internal_candidates,
 				job_vacancy_approver_cycle_enabled,
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
@@ -2649,7 +2793,12 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				display_selected_documents_under_offer_enabled,
+				selected_documents_under_offer,
+				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
+				enable_reminder_working_days_management,
+				select_specific_days_to_skip_reminders,
 			} = this.formGroup.value;
 
 			const {
@@ -2660,6 +2809,7 @@ export class SettingsFormComponent implements OnInit {
 				zoom_client_id,
 				zoom_client_secret,
 				inviews_api_link,
+				inviews_public_link,
 				inviews_secret_key,
 				company_domain,
 				user_domain_restriction,
@@ -2742,6 +2892,7 @@ export class SettingsFormComponent implements OnInit {
 				zoom_client_secret,
 				inviews_enabled,
 				inviews_api_link,
+				inviews_public_link,
 				inviews_secret_key,
 				default_currency,
 				linkedin_job_posting_enabled,
@@ -2791,6 +2942,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
+				multi_factor_authentication_through_email_user_types,
 				limited_sessions,
 				password_life_time_enabled,
 				logo_redirect_url,
@@ -2904,6 +3056,7 @@ export class SettingsFormComponent implements OnInit {
 				delegation_feature,
 				on_hold_email_enabled,
 				disable_skills_validation,
+				hide_expected_monthly_salary_for_internal_candidates,
 				job_vacancy_approver_cycle_enabled,
 				prevent_adding_job_without_recruiter,
 				approver_cycle_for_offer_requisition,
@@ -2923,7 +3076,15 @@ export class SettingsFormComponent implements OnInit {
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
 				linkedin_job_posting_url,
+				display_selected_documents_under_offer_enabled,
+				selected_documents_under_offer,
+				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
+				reminder_working_days_management: {
+					enabled: enable_reminder_working_days_management,
+					excluded_days: select_specific_days_to_skip_reminders,
+					excluded_dates: Object.values(this.selectSpecificDatesToSkipReminders.config?.selectedDates || {}),
+				},
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3248,6 +3409,37 @@ export class SettingsFormComponent implements OnInit {
 		hideJobRequestActionControl.patchValue(false);
 	}
 
+	enableReminderWorkingDaysManagementUpdated(): void {
+		const isEnabled = this.formGroup.get('enable_reminder_working_days_management')?.value;
+		if (!isEnabled) {
+			this.selectSpecificDaysToSkipReminders.answer = undefined;
+			this.updateSelectSpecificDatesConfig({
+				selectedDates: {},
+			});
+		}
+	}
+
+	private updateSelectSpecificDatesConfig(configUpdate: DynamicInputConfigs) {
+		this.selectSpecificDatesToSkipReminders = {
+			...this.selectSpecificDatesToSkipReminders,
+			config: {
+				...this.selectSpecificDatesToSkipReminders.config,
+				...configUpdate,
+			},
+		};
+	}
+
+	selectSpecificDatesToSkipRemindersChanged({ date }: { date: NgbDate }) {
+		const dateString = getDateString(date);
+		const selectedDates = { ...this.selectSpecificDatesToSkipReminders.config?.selectedDates };
+		if (selectedDates[dateString]) {
+			delete selectedDates[dateString];
+		} else {
+			selectedDates[dateString] = { ...date } as SelectedDate;
+		}
+		this.updateSelectSpecificDatesConfig({ selectedDates });
+	}
+
 	changeEnableLineScoreValue(): void {
 		const formControl = this.formGroup.controls?.[this.enableFivePointsEvaluationQuestionFields.key];
 		formControl.patchValue(!!!formControl.value);
@@ -3263,5 +3455,74 @@ export class SettingsFormComponent implements OnInit {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
 		}
+	}
+
+	documentsUnderOfferEnabledChanged({ value }: { value?: boolean }): void {
+		this.formGroup.controls[this.selectedDocumentsUnderOffer.key][value ? 'enable' : 'disable']();
+	}
+
+	getDocumentsUnderOfferOptions(): Option[] {
+		return Object.values(OFFER_DOCUMENT_TYPES).map(value => {
+			return {
+				_id: value,
+				option: value,
+				label: `technical_settings.selected_documents.${value}`,
+			};
+		});
+	}
+
+	loadChecklistItems({ term = '' }: { term?: string }): void {
+		this.stagesBuilderService.getDocumentChecklistItems({ term }).subscribe(data => {
+			this.selectedChecklistItemsUnderOffer = {
+				...this.selectedChecklistItemsUnderOffer,
+				options: data.docs?.map(({ _id, name }) => {
+					return {
+						_id,
+						option: name,
+					};
+				}),
+			};
+		});
+	}
+
+	selectedDocumentsUnderOfferChanged({ value }: { value?: string[] }): void {
+		this.isOnboardingDocumentsSelected = !!value?.includes(OFFER_DOCUMENT_TYPES.ONBOARDING_DOCUMENTS);
+	}
+
+	assignSelectedChecklistItemsOptions({
+		selected_checklist_items_under_offer,
+	}: {
+		selected_checklist_items_under_offer: string[];
+	}): void {
+		this.stagesBuilderService
+			.getDocumentChecklistItems({ ids: selected_checklist_items_under_offer })
+			.subscribe(data => {
+				this.selectedChecklistItemsUnderOffer = {
+					...this.selectedChecklistItemsUnderOffer,
+					config: {
+						...this.selectedChecklistItemsUnderOffer.config,
+						currentOption: data.docs?.map(({ _id, name }) => {
+							return {
+								id: -1,
+								key: _id,
+								value: name,
+							};
+						}),
+					},
+					answer: selected_checklist_items_under_offer,
+				};
+			});
+	}
+
+	generateUserTypesOptions(): { _id: string; option: string; label: string }[] {
+		return Object.values(USER_TYPES)
+			.filter(type => type !== USER_TYPES.OFFICER)
+			.map(type => {
+				return {
+					_id: type,
+					option: type,
+					label: `others.user_type.${type}`,
+				};
+			});
 	}
 }
