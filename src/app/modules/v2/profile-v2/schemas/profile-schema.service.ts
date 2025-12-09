@@ -21,6 +21,7 @@ import { NOW } from '@shared/constants/general';
 import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { decodeHtmlEntities } from '@shared/utilities/string';
+import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 @Injectable({
 	providedIn: 'root',
 })
@@ -117,9 +118,6 @@ export class ProfileSchemaService {
 				  ]
 				: [],
 		};
-
-		const salaryCurrencyConfigClone = JSON.parse(JSON.stringify(salaryCurrencyConfig));
-
 		return [
 			{
 				title: 'job_seeker.professional_experience',
@@ -251,12 +249,12 @@ export class ProfileSchemaService {
 						value: '',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						label: 'job_seeker.expected_monthly_salary',
-						...salaryCurrencyConfigClone,
-                        validations: {
-                            exists: true,
-                            min: 0,
-                            max: 9999999999,
-                        },
+						...cloneTemplateDataObject(salaryCurrencyConfig),
+						validations: {
+							exists: true,
+							min: 0,
+							max: 9999999999,
+						},
 						formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
 					},
 					{
