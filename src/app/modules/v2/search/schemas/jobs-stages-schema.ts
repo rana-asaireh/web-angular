@@ -97,6 +97,25 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					translationsPrefix: 'fields_list',
+				},
+				key: 'limited_alignment',
+				label: 'limited_alignment',
+				options: [
+					{
+						_id: '1',
+						option: true,
+						label: 'limited_alignment',
+					},
+				],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
 				},
 				key: 'sector',
 				label: 'sector',
