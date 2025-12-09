@@ -5,12 +5,13 @@ import { RolesSubmitComponent } from './roles-submit/roles-submit.component';
 import { UpdateGuard } from './guards/update.guard';
 import { CreateGuard } from './guards/create.guard';
 import { NgModule } from '@angular/core';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
 		path: '',
 		component: RolesListComponent,
-		canActivate: [ListGuard],
+		canActivate: [ListGuard, NewVersionNavigationGuard],
 	},
 	{
 		path: 'create',
