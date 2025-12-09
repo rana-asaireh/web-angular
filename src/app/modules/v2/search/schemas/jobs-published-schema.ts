@@ -36,7 +36,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
@@ -52,7 +51,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
