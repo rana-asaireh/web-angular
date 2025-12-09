@@ -1,4 +1,5 @@
 export const OLD_PATHS = {
+	QUESTION_BUILDER: '/admin/job-question-builder',
 	UPDATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/update/:id',
 	CREATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/create',
 	LIST_DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
@@ -83,6 +84,7 @@ export const OLD_PATHS = {
 };
 
 export const NEW_PATHS = {
+	QUESTION_BUILDER: '/settings/question-builder',
 	UPDATE_DYNAMIC_DOCUMENT: '/settings/dynamic-documents/update/:id',
 	CREATE_DYNAMIC_DOCUMENT: '/settings/dynamic-documents/create',
 	LIST_DYNAMIC_DOCUMENTS: '/settings/dynamic-documents/list',
@@ -165,6 +167,7 @@ export const NEW_PATHS = {
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.QUESTION_BUILDER]: NEW_PATHS.QUESTION_BUILDER,
 	[OLD_PATHS.UPDATE_DYNAMIC_DOCUMENT]: NEW_PATHS.UPDATE_DYNAMIC_DOCUMENT,
 	[OLD_PATHS.CREATE_DYNAMIC_DOCUMENT]: NEW_PATHS.CREATE_DYNAMIC_DOCUMENT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
