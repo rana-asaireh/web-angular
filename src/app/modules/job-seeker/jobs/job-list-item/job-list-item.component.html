@@ -36,11 +36,12 @@
 					</span>
 
 					<span class="fs-14 text-color mt-1">
-						{{ jobPost?.extra_details?.job_city | joinArray
-						}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{
-							'others.comma_v4' | translate
-						}}</span
-						>{{ jobPost?.extra_details?.job_country?.job_post }}
+						{{
+							jobPost?.extra_details?.job_city?.length
+								? (jobPost?.extra_details?.job_city | joinArray) + ('others.comma_v4' | translate)
+								: ''
+						}}
+						{{ jobPost?.extra_details?.job_country?.job_post }}
 					</span>
 
 					<span class="fs-14 text-color mt-1" *ngIf="jobPost?.publishing_date">

@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase, Option as OptionInputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { List } from '@shared/models/dropdown-values.model';
@@ -425,14 +425,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'approve_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.approve_custom_email_v1',
-		config: { currentOption: [] },
+		config: { currentOption: [], multiple: true },
 		options: this.customEmailsOptions,
 	};
 	rejectCustomEmail: DynamicInput = {
 		key: 'reject_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.reject_custom_email',
-		config: { currentOption: [] },
+		config: { currentOption: [], multiple: true },
 		options: this.customEmailsOptions,
 	};
 	isExportableCheckbox: DynamicInput = {
@@ -777,24 +777,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		const levels = can_confirm.map((level: any) => {
 			const approveCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)
-				?.email_list?.find(email => email.level === level.order)?.email as AlertTemplate;
+				?.email_list?.find(email => email.level === level.order)?.email;
 			const rejectCustomEmail = custom_emails
 				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM)
-				?.email_list?.find(email => email.level === level.order)?.email as AlertTemplate;
-			if (approveCustomEmail && this.approveCustomEmail.config?.currentOption) {
-				(this.approveCustomEmail.config.currentOption as OptionInputBase[]).push({
-					id: -1,
-					key: approveCustomEmail._id,
-					value: approveCustomEmail.name,
-				});
-			}
-			if (rejectCustomEmail && this.rejectCustomEmail.config?.currentOption) {
-				(this.rejectCustomEmail.config.currentOption as OptionInputBase[]).push({
-					id: -1,
-					key: rejectCustomEmail._id,
-					value: rejectCustomEmail.name,
-				});
-			}
+				?.email_list?.find(email => email.level === level.order)?.email;
 			return {
 				approvers_custom_email_enabled: !!custom_emails
 					?.find((emailAction: CustomEmail) =>
@@ -803,8 +789,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 						),
 					)
 					?.email_list?.find(email => email.level === level.order),
-				approve_custom_email: approveCustomEmail?._id,
-				reject_custom_email: rejectCustomEmail?._id,
+				approve_custom_email: approveCustomEmail,
+				reject_custom_email: rejectCustomEmail,
 				recruiterCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.RECRUITER)),
 				hiringManagerCanConfirm: !!level.approvers?.find((approver: any) =>
 					approver.includes(IN_CHARGE.HIRING_MANAGER),
@@ -1717,7 +1703,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		) {
 			const emails = [];
 			if (
-				this.form?.value?.move_next_stage_incharge_custom_email &&
+				this.form?.value?.move_next_stage_incharge_custom_email?.length &&
 				this.form?.value?.incharge_custom_email_enabled &&
 				(((!this.form?.value?.document || !this.form?.value?.two_way_upload) && hasIncharge) ||
 					(this.form?.value?.document &&
@@ -1730,7 +1716,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 			if (
 				this.form?.value?.incharge_level2_custom_email_enabled &&
-				this.form?.value?.move_next_stage_incharge_second_Level_custom_email &&
+				this.form?.value?.move_next_stage_incharge_second_Level_custom_email?.length &&
 				this.form?.value.two_way_upload &&
 				this.form?.value.document &&
 				(this.form.value?.level2_incharge?.includes(IN_CHARGE.RECRUITER) ||
@@ -1754,7 +1740,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				(this.form?.value?.document &&
 					this.form?.value?.two_way_upload &&
 					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
-					this.form.value?.move_next_stage_candidate_custom_email) ||
+					this.form.value?.move_next_stage_candidate_custom_email?.length) ||
 				this.selectedInputType === REFERENCE_CHECK)
 		) {
 			customEmail.push({
@@ -1775,7 +1761,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					this.form?.value?.two_way_upload &&
 					(this.form?.value.level2_incharge.includes(IN_CHARGE.AGENCY) ||
 						this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY)))) &&
-			this.form.value.shared_with_agency_custom_email
+			this.form.value.shared_with_agency_custom_email?.length
 		) {
 			let level = 1;
 			if (
@@ -1801,7 +1787,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.value?.inputTypes === DYNAMIC_DOCUMENT &&
 			this.form?.value?.is_hospital
 		) {
-			if (this.form.value?.medical_checkup_hospital_custom_email) {
+			if (this.form.value?.medical_checkup_hospital_custom_email?.length) {
 				customEmail.push({
 					action: EMAIL_ACTION.MEDICAL_CHECKUP,
 					send_to: USER_ACTION.HOSPITAL,
@@ -1812,7 +1798,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					],
 				});
 			}
-			if (this.form.value?.medical_checkup_candidate_custom_email) {
+			if (this.form.value?.medical_checkup_candidate_custom_email?.length) {
 				customEmail.push({
 					action: EMAIL_ACTION.MEDICAL_CHECKUP,
 					send_to: USER_ACTION.CANDIDATE,
@@ -1846,7 +1832,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			!this.form?.value.two_way_upload &&
 			!this.form?.value.document &&
 			this.form?.value.checklist_next_incharge_custom_email_enabled &&
-			this.form?.value.checklist_next_incharge_custom_email
+			this.form?.value.checklist_next_incharge_custom_email?.length
 		) {
 			customEmail.push({
 				action: EMAIL_ACTION.CHECKLIST_NEXT_INCHARGE,
@@ -1859,8 +1845,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 
-		const approverEmailsList: { email: string; level: number }[] = [];
-		const rejectEmailsList: { email: string; level: number }[] = [];
+		const approverEmailsList: { email: string[]; level: number }[] = [];
+		const rejectEmailsList: { email: string[]; level: number }[] = [];
 		this.form?.value?.levels.forEach((level: any, index: number) => {
 			if (level?.approvers_custom_email_enabled) {
 				if (level?.approve_custom_email) {

@@ -6,6 +6,7 @@ import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { SelectedDate } from '@shared/models/dynamic-input.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -118,6 +119,7 @@ export interface WebsiteSettings {
 	enable_onsite_offer_invitation: boolean;
 	prevent_adding_job_without_recruiter: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
+	multi_factor_authentication_through_email_user_types?: string[];
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
@@ -170,6 +172,7 @@ export interface WebsiteSettings {
 	approver_cycle_for_offer_requisition: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
 	disable_skills_validation: boolean;
+	hide_expected_monthly_salary_for_internal_candidates: boolean;
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
@@ -200,7 +203,15 @@ export interface WebsiteSettings {
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	display_selected_documents_under_offer_enabled: boolean;
+	selected_documents_under_offer: string[];
+	selected_checklist_items_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	reminder_working_days_management: {
+		enabled: boolean;
+		excluded_days: number[];
+		excluded_dates: SelectedDate[];
+	};
 }
 
 export type WebsiteSettingsTranslationsFields = {

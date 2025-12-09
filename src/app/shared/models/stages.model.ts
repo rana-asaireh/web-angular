@@ -2,7 +2,6 @@ import { DynamicInput, SelectedDate } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
-import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Admin } from './admin.model';
@@ -54,7 +53,7 @@ export interface Stage {
 export interface CustomEmail {
 	action: string;
 	send_to: string;
-	email_list?: { email: string | AlertTemplate; level?: number }[];
+	email_list?: { email: string[]; level?: number }[];
 }
 
 export interface StagesList {
