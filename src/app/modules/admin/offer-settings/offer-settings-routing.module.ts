@@ -26,6 +26,7 @@ import { RoutingDocListGuard } from './routing-docs/guards/list.guard';
 import { RoutingDocCreateGuard } from './routing-docs/guards/routing-doc-create.guard';
 import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.guard';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -49,19 +50,19 @@ const routes: Routes = [
 	{
 		path: 'routing-docs',
 		component: OfferLettersListComponent,
-		canActivate: [RoutingDocListGuard],
+		canActivate: [RoutingDocListGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
 	{
 		path: 'routing-docs/create',
 		component: SubmitOfferLetterComponent,
-		canActivate: [RoutingDocCreateGuard],
+		canActivate: [RoutingDocCreateGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
 	{
 		path: 'routing-docs/update/:id',
 		component: SubmitOfferLetterComponent,
-		canActivate: [RoutingDocUpdateGuard],
+		canActivate: [RoutingDocUpdateGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
 	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
