@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { Applicant } from '@shared/models/applicant';
 import { BREAKING_SPACE } from '@shared/constants/unicodes';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
@@ -113,7 +113,11 @@ export class ApplicationCardComponent implements OnInit {
 	}
 
 	get canShowApplicationsScoresButton(): boolean {
-		return this.websiteSettings.weighted_form_enabled && this.hasWeightedFormStage;
+		return (
+			this.websiteSettings.weighted_form_enabled &&
+			this.hasWeightedFormStage &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES)
+		);
 	}
 
 	setWeightedFormTotalScore(): void {

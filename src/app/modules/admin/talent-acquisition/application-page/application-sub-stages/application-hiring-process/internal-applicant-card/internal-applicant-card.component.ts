@@ -23,34 +23,16 @@ export class InternalApplicantCardComponent implements OnInit {
 
 	prepareOrgStructureLevelsData(): void {
 		const { sector, division, department, section } = this.applicantData;
+		const levels = [
+			{ key: 'fields_list.Sector', value: sector },
+			{ key: 'fields_list.Division', value: division },
+			{ key: 'fields_list.Department', value: department },
+			{ key: 'fields_list.Section', value: section },
+		];
 
-		if (!sector) {
-			return;
-		}
-		this.stepperOrgStructureLevelsData.push({
-			levelName: this.translateService.instant('fields_list.Sector'),
-			unitName: sector,
-		});
-		if (!division) {
-			return;
-		}
-		this.stepperOrgStructureLevelsData.push({
-			levelName: this.translateService.instant('fields_list.Division'),
-			unitName: division,
-		});
-		if (!department) {
-			return;
-		}
-		this.stepperOrgStructureLevelsData.push({
-			levelName: this.translateService.instant('fields_list.Department'),
-			unitName: department,
-		});
-		if (!section) {
-			return;
-		}
-		this.stepperOrgStructureLevelsData.push({
-			levelName: this.translateService.instant('fields_list.Section'),
-			unitName: section,
-		});
+		this.stepperOrgStructureLevelsData = levels.map(({ key, value }) => ({
+			levelName: this.translateService.instant(key),
+			unitName: value || '-',
+		}));
 	}
 }
