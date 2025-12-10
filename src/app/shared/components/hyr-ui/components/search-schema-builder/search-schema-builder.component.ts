@@ -100,6 +100,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				filterInput?.children?.forEach(childInput => {
+					this.filtersV2Service.fillFilterAnswers(childInput, this.route, filter);
+				});
 				filterInput.config
 					? (filterInput.config.isFilterField = true)
 					: (filterInput.config = { isFilterField: true });

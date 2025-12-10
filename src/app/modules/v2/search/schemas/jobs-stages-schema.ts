@@ -91,25 +91,25 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
-			},
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-					translationsPrefix: 'fields_list',
-				},
-				key: 'limited_alignment',
-				label: 'limited_alignment',
-				options: [
+				children: [
 					{
-						_id: '1',
-						option: true,
-						label: 'limited_alignment',
+						config: {
+							hideTopLabel: true,
+							translationsPrefix: 'fields_list',
+						},
+						key: 'limited_alignment',
+						label: '',
+						options: [
+							{
+								_id: 'limited_alignment',
+								option: 'true',
+								label: 'limited_alignment',
+							},
+						],
+						type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+						answer: [],
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
 			},
 			{
 				config: {

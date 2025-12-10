@@ -28,6 +28,7 @@ export class FiltersV2Component implements OnInit {
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
 	DEBOUNCE_TIME = DEBOUNCE_TIME;
 	searchDataConfig?: DynamicInputConfigs;
+	isShouldHideParentFilter = false;
 
 	constructor(private filtersV2Service: FiltersV2Service, private route: ActivatedRoute) {}
 
@@ -43,6 +44,10 @@ export class FiltersV2Component implements OnInit {
 			this.searchData.config.vertical = true;
 		}
 		this.searchDataConfig = this.searchData.config;
+
+		if (this.searchData?.children?.length) {
+			this.handleChildDependency({ childInput: this.searchData?.children?.[0] });
+		}
 	}
 	dateUpdated($event: any): void {
 		const { input, event } = $event;
@@ -70,11 +75,26 @@ export class FiltersV2Component implements OnInit {
 	checkboxUpdated($event: any): void {
 		const { input, event } = $event;
 		this.setLatestActiveFilter(input.answer.length ? event.input.key : '');
+		this.handleChildDependency({ childInput: input });
 		this.filtersV2Service.submitSearch({
 			key: event.input.key,
 			value: event?.value ? event?.value : event.control.value,
 		});
 	}
+
+	handleChildDependency({ childInput }: { childInput: DynamicInput }): void {
+		// Parent stored as searchData (your root input)
+		const parent = this.searchData;
+
+		// Check if this child belongs to this parent
+		if (!parent.children?.length) {
+			return;
+		}
+
+		// If the child has any selection → disable parent
+		this.isShouldHideParentFilter = !!childInput.answer?.length;
+	}
+
 	dropDownSearched($event: any): void {
 		this.filterDropDownSearched.emit($event);
 	}
