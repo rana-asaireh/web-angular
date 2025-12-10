@@ -441,7 +441,7 @@
 						{{ 'man_power_plan.hiring_managers_v2' | translate }}
 					</div>
 					<div *ngIf="hiringManagers?.length" class="py-1">
-						<hyr-name-container background="bg-success-100" [names]="hiringManagers"></hyr-name-container>
+						<hyr-name-container background="bg-success-100" [names]="hiringManagers"> </hyr-name-container>
 					</div>
 					<p *ngIf="!hiringManagers?.length" class="py-2 m-0">
 						{{ 'man_power_plan.no_hiring_manager_for_job' | translate }}
