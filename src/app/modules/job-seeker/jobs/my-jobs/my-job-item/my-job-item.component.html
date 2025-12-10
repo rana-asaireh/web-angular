@@ -1,7 +1,7 @@
 <hyr-primary-card-wrapper [withPadding]="false" class="text-left">
 	<ng-template #itemTemplate>
 		<div class="text-left p-3">
-			<hyr-text [text]="jobPostTitle" [bold]="true" [capitalize]="true" [withTruncate]="true"> </hyr-text>
+			<hyr-text [text]="jobPostTitle" [bold]="true" [capitalize]="true"> </hyr-text>
 			<p class="text-primary font-weight-bold mb-0">
 				{{ jobItem?.job_post?.basic_details?.org_structure | getFieldTranslation }}
 			</p>
