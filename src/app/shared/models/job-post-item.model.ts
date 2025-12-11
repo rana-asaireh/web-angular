@@ -226,3 +226,21 @@ export interface BulkFeedbackEvent {
 	limited_alignment?: boolean;
 	share_rejection_reason?: boolean;
 }
+
+export interface SearchQuery {
+	page: number;
+	limit: number;
+	job_post: string | number;
+	stages?: string;
+	stage_action?: string;
+	selected_stage?: string;
+	[key: string]: any;
+}
+
+export interface BulkCvDownloadPayload {
+	current_application_stage?: string;
+	job_post: string | number;
+	selected_applications: string[];
+	all_applications: boolean;
+	search_query: SearchQuery;
+}

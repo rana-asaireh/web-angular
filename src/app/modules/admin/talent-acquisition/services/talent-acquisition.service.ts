@@ -67,7 +67,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { BulkCvDownloadPayload, JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -1400,5 +1400,13 @@ export class TalentAcquisitionService {
 
 	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
 		return !!application?.on_hold?.active;
+	}
+
+	downloadBulkCvs({ payload }: { payload: BulkCvDownloadPayload }) {
+		this.http.post(apiPaths.admin.talentAcquisition.cvdownload, payload).subscribe(() => {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('man_power_plan.generating_report'),
+			});
+		});
 	}
 }

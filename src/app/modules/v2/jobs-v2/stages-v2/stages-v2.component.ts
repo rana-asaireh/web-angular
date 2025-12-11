@@ -153,6 +153,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	hasAtleastOneApplicantSelected = false;
 	selectionActions: SelectionAction[] = [];
 	actionModalRef?: NgbModalRef;
+	isAllPagesSelected = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -953,5 +954,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	get showSelectionBar(): boolean {
 		const { _id: activeStageId = '', name = '' } = this.activeStage;
 		return !!((this.selectionActions?.length || activeStageId) && name !== APPLICATION_STAGES.APPLICATION);
+	}
+
+	onAllPagesCheckboxChanged({ isChecked }: { isChecked: boolean }): void {
+		this.isAllPagesSelected = isChecked;
 	}
 }

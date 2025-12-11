@@ -28,6 +28,8 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
 	@Input() activeStage!: Stage;
+	@Output() allPagesCheckboxChanged = new EventEmitter<boolean>();
+
 	allSelected = false;
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
@@ -117,6 +119,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.numberOfSelectedItems = 0;
 		this.allSelected = false;
 		this.resetValues.emit();
+		this.allPagesCheckboxChanged.emit(false);
 	}
 
 	openActionConfirmationModal(action: SelectionAction): void {
@@ -157,6 +160,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 			this.selectAllPagesInput.value = false;
 			this.form.controls.selectAllPagesInput.setValue(false);
 		}
+		this.allPagesCheckboxChanged.emit(checked);
 	}
 
 	selectAllCheckboxUpdated(event: any): void {

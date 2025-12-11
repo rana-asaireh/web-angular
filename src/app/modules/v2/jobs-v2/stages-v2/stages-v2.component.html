@@ -115,6 +115,7 @@
 							[selectedApplicantsIds]="selectedApplicantsIds"
 							[isPopulatingCv]="isPopulatingCv"
 							[questionnairesFilters]="questionnairesFilters"
+							[isAllPagesSelected]="isAllPagesSelected"
 							*ngIf="jobDetails"
 							class="w-100"
 						></hyr-applicants-top-bar>
@@ -135,6 +136,7 @@
 						(selectAllPages)="onSelectAllPages($event)"
 						(actionSubmit)="selectionActionSubmit($event)"
 						(resetValues)="reset()"
+						(allPagesCheckboxChanged)="onAllPagesCheckboxChanged({ isChecked: $event })"
 					></hyr-selection-bar>
 				</div>
 				<hyr-applicants-top-bar
