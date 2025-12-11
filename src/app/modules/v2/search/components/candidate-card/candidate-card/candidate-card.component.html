@@ -167,8 +167,7 @@
 										{{ currency }} {{ profile?.expected_monthly_salary }}
 										<span
 											*ngIf="
-												(isConvertedMonthlySalaryShown ||
-													profile?.expected_monthly_salary_to_sys_currency) &&
+												profile?.expected_monthly_salary_to_sys_currency &&
 												currency !== defaultCurrency
 											"
 											class="font-weight-bold text-heading text-color fs-13 font-italic"

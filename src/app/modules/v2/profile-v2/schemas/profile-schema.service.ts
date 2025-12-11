@@ -21,7 +21,6 @@ import { NOW } from '@shared/constants/general';
 import { PipeUtilsSchema, ProfileSchemaBuilderCustomViewFields } from '@shared/models/profile-schema-builder.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { decodeHtmlEntities } from '@shared/utilities/string';
-import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 @Injectable({
 	providedIn: 'root',
 })
@@ -100,24 +99,7 @@ export class ProfileSchemaService {
 				},
 			});
 		}
-		const salaryCurrencyConfig = {
-			currency: profileData?.preferred_currency?.abbreviation
-				? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
-				: undefined,
-			seconderyInputs: canSeeConvertedCurrency
-				? [
-						{
-							key: 'expected_monthly_salary_to_sys_currency',
-							value: '',
-							subLabel: default_currency_obj?.abbreviation,
-							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-							config: { isConvertedCurrency: true },
-							label: 'job_seeker.expected_monthly_salary',
-							formatterKey: 'salary',
-						},
-				  ]
-				: [],
-		};
+
 		return [
 			{
 				title: 'job_seeker.professional_experience',
@@ -241,7 +223,23 @@ export class ProfileSchemaService {
 							min: 0,
 							max: 9999999999,
 						},
-						...salaryCurrencyConfig,
+						currency: profileData?.preferred_currency?.abbreviation
+							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+							: undefined,
+
+						seconderyInputs: canSeeConvertedCurrency
+							? [
+									{
+										key: 'last_month_salary_to_sys_currency',
+										value: '',
+										subLabel: default_currency_obj?.abbreviation,
+										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+										config: { isConvertedCurrency: true },
+										label: 'job_seeker.last_month_salary',
+										formatterKey: 'salary',
+									},
+							  ]
+							: [],
 						formatterKey: 'text',
 					},
 					{
@@ -249,7 +247,23 @@ export class ProfileSchemaService {
 						value: '',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						label: 'job_seeker.expected_monthly_salary',
-						...cloneTemplateDataObject(salaryCurrencyConfig),
+						currency: profileData?.preferred_currency?.abbreviation
+							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+							: undefined,
+
+						seconderyInputs: canSeeConvertedCurrency
+							? [
+									{
+										key: 'expected_monthly_salary_to_sys_currency',
+										value: '',
+										subLabel: default_currency_obj?.abbreviation,
+										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+										config: { isConvertedCurrency: true },
+										label: 'job_seeker.expected_monthly_salary',
+										formatterKey: 'salary',
+									},
+							  ]
+							: [],
 						validations: {
 							exists: true,
 							min: 0,
