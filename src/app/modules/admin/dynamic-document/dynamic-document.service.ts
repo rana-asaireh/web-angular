@@ -39,6 +39,7 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -60,6 +61,7 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private safeHtmlPipe: SafeHtmlPipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -664,7 +666,7 @@ export class DynamicDocumentService {
 									input.setAttribute('checked', 'checked');
 								}
 							} else if (input.tagName === 'TEXTAREA') {
-								input.innerHTML = answer[0][key];
+								input.innerHTML = this.safeHtmlPipe.transform(answer[0][key]) || '';
 							} else {
 								input.setAttribute('value', answer[0][key]);
 							}
@@ -672,7 +674,7 @@ export class DynamicDocumentService {
 					}
 				});
 			}
-			return doc.documentElement.innerHTML;
+			return this.safeHtmlPipe.transform(doc.documentElement.innerHTML);
 		}
 
 		return documentContent;
@@ -855,7 +857,7 @@ export class DynamicDocumentService {
 	}): void {
 		const imageLink = firstAnswer?.[imageContainer.id];
 		if (imageLink) {
-			imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
+			imageContainer.innerHTML = this.safeHtmlPipe.transform(this.generateImageElement({ fileKey: imageLink }));
 			input.value = imageLink;
 		} else {
 			const imageElement = imageContainer.querySelector('img');
@@ -901,9 +903,11 @@ export class DynamicDocumentService {
 							(result: { status: UploadStatus; body: { file_key: string } }) => {
 								if (result?.status === UploadStatus.UPLOADED) {
 									input.value = result.body.file_key;
-									imageContainer.innerHTML = this.generateImageElement({
-										fileKey: result.body.file_key,
-									});
+									imageContainer.innerHTML = this.safeHtmlPipe.transform(
+										this.generateImageElement({
+											fileKey: result.body.file_key,
+										}),
+									);
 									this.createCancelButton({ input, imageContainer });
 									uploadInput.value = '';
 								}

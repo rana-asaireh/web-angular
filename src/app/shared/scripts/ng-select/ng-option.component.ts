@@ -8,6 +8,7 @@ import {
 	OnDestroy,
 	SimpleChanges,
 } from '@angular/core';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 import { Subject } from 'rxjs';
 
 @Component({
@@ -30,7 +31,7 @@ export class NgOptionComponent implements OnChanges, AfterViewChecked, OnDestroy
 	private _disabled = false;
 	private _previousLabel: any;
 
-	constructor(public elementRef: ElementRef<HTMLElement>) {}
+	constructor(public elementRef: ElementRef<HTMLElement>, private safeHtmlPipe: SafeHtmlPipe) {}
 
 	get label(): string {
 		return (this.elementRef.nativeElement.textContent || '').trim();
@@ -51,7 +52,7 @@ export class NgOptionComponent implements OnChanges, AfterViewChecked, OnDestroy
 			this.stateChange$.next({
 				value: this.value,
 				disabled: this._disabled,
-				label: this.elementRef.nativeElement.innerHTML,
+				label: this.safeHtmlPipe.transform(this.elementRef.nativeElement.innerHTML),
 			});
 		}
 	}

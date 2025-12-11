@@ -1,15 +1,18 @@
 import { Directive, ElementRef, Input, OnChanges, TemplateRef } from '@angular/core';
 import { escapeHTML } from './value-utils';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 /* eslint @angular-eslint/directive-selector: 0 */
 @Directive({ selector: '[ngItemLabel]' })
 export class NgItemLabelDirective implements OnChanges {
 	@Input() ngItemLabel: any;
 	@Input() escape = true;
 
-	constructor(private element: ElementRef<HTMLElement>) {}
+	constructor(private element: ElementRef<HTMLElement>, private safeHtmlPipe: SafeHtmlPipe) {}
 
 	ngOnChanges() {
-		this.element.nativeElement.innerHTML = this.escape ? escapeHTML(this.ngItemLabel) : this.ngItemLabel;
+		const rawValue = this.escape ? escapeHTML(this.ngItemLabel) : this.ngItemLabel;
+		const sanitized = this.safeHtmlPipe.transform(rawValue);
+		this.element.nativeElement.innerHTML = sanitized;
 	}
 }
 

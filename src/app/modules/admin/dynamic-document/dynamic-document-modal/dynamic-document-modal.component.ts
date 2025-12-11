@@ -9,6 +9,7 @@ import { DynamicDocument, SignatureData } from '@shared/models/dynamic-document.
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 
@@ -40,6 +41,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		private toastService: ToastService,
 		private translationService: TranslateService,
 		private modalService: NgbModal,
+		private safeHtmlPipe: SafeHtmlPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -117,7 +119,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 			img.removeAttribute('style');
 		});
 
-		return parsedDocument.documentElement.innerHTML;
+		return this.safeHtmlPipe.transform(parsedDocument.documentElement.innerHTML) || '';
 	}
 
 	openSignatureModal(): NgbModalRef {
@@ -144,9 +146,11 @@ export class DynamicDocumentModalComponent implements OnInit {
 				return;
 			}
 			result.document_content = this.dynamicDocumentService.fillInputsWithValues(
-				`<div id='dynamic-document'>${
-					(document.querySelector('hyr-html-preview')?.shadowRoot as any)?.innerHTML || ''
-				}</div>`,
+				this.safeHtmlPipe.transform(
+					`<div id='dynamic-document'>${
+						(document.querySelector('hyr-html-preview')?.shadowRoot as any)?.innerHTML || ''
+					}</div>`,
+				),
 				[value],
 			);
 			if (this.addSignature) {

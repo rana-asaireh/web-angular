@@ -169,6 +169,7 @@
 		}}
 		<span class="text-primary" *ngIf="option.secondary_label">({{ option.secondary_label }})</span></span
 	>
-	<div *ngIf="option.html" [innerHTML]="option.value"></div>
+	<hyr-html-preview *ngIf="option.html" [HTML]="option.value"></hyr-html-preview>
+
 	<img *ngIf="option.imgSrc" src="" width="20px" height="20px" />
 </ng-template>

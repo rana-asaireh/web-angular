@@ -1,4 +1,11 @@
+import { inject } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
+
 export function print(params: { areaIdName: string }): void {
+	const sanitizer = inject(DomSanitizer);
+	const safeHtmlPipe = new SafeHtmlPipe(sanitizer);
+
 	if (params.areaIdName) {
 		const form = document.getElementById(params.areaIdName)?.cloneNode(true) as HTMLElement;
 		if (form) {
@@ -13,7 +20,7 @@ export function print(params: { areaIdName: string }): void {
 				form.querySelectorAll('textarea').forEach(textarea => {
 					if (textarea.value) {
 						const newDiv = document.createElement('pre');
-						newDiv.innerHTML = textarea.value;
+						newDiv.innerHTML = safeHtmlPipe.transform(textarea.value);
 						newDiv.style.height =
 							parseInt(textarea.style.height.replace('px', ''), 10) <= 187 ? '187px' : '100%';
 						newDiv.style.wordBreak = 'break-word';
