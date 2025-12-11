@@ -109,6 +109,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	searchQuery: any;
 	canBulkCvDownload = false;
 	allSelected = false;
+	APPLICATION_STAGES = APPLICATION_STAGES;
+
 	constructor(
 		public modalService: NgbModal,
 		private translate: TranslateService,
@@ -326,7 +328,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		}
 	}
 	get isSuccessfulStage(): boolean {
-		return this.activeStage?.name === APPLICATION_STAGES.SUCCESSFUL || this.canBulkCvDownload;
+		return this.hasAtleastOneApplicantSelected && this.activeStage?.name === APPLICATION_STAGES.SUCCESSFUL;
 	}
 
 	generateSearchQuery(): SearchQuery {
