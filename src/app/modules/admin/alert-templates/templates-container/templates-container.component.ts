@@ -147,7 +147,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 						(email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted,
 					);
 				}
-				this.layout = this.alertTemplatesList?.general.find(({ name }) => name === 'layout');
+				this.layout = this.alertTemplatesList?.general?.find(({ name }) => name === 'layout');
 				this.isLoading = false;
 			},
 			() => {

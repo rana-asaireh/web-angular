@@ -20,7 +20,7 @@
 				{{ title | translate }}
 			</span>
 
-			<ng-container *ngTemplateOutlet="orgStructureDetails; context: { name: step.levelName, title: title }">
+			<ng-container *ngTemplateOutlet="orgStructureDetails; context: { name: step.levelName || step.name }">
 			</ng-container>
 
 			<ng-container *ngIf="step?.unitName">

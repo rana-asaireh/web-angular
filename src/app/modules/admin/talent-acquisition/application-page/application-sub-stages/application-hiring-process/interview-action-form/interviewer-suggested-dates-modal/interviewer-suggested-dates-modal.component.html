@@ -2,9 +2,8 @@
 	<ng-template #itemTemplate>
 		<div *ngFor="let entry of interviewersSuggestedDateEntries">
 			<h6 class="my-2">{{ entry[1]?.[0]?.interviewer?.interviewer?.full_name }}:</h6>
-
-			<div class="d-flex flex-wrap mx-n1 row-gap-1">
-				<div *ngFor="let suggestedDateItem of entry[1]" class="px-1">
+			<div class="d-flex flex-column row-gap-1">
+				<div *ngFor="let suggestedDateItem of entry[1]">
 					<ng-container
 						[ngTemplateOutlet]="dateTemplate"
 						[ngTemplateOutletContext]="{$implicit:{
@@ -16,8 +15,8 @@
 			</div>
 		</div>
 
-		<div class="d-flex flex-wrap mx-n1 row-gap-1" *ngIf="!interviewerSuggestedDatesItem?.interviewer_group">
-			<div *ngFor="let suggestedDateItem of interviewerSuggestedDatesItem?.suggested_dates" class="px-1">
+		<div class="d-flex flex-column row-gap-1" *ngIf="!interviewerSuggestedDatesItem?.interviewer_group">
+			<div *ngFor="let suggestedDateItem of interviewerSuggestedDatesItem?.suggested_dates">
 				<ng-container
 					[ngTemplateOutlet]="dateTemplate"
 					[ngTemplateOutletContext]="{$implicit:{

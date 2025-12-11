@@ -284,4 +284,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
 		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 	}
+
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
+	}
 }
