@@ -116,7 +116,8 @@ export class ApplicationCardComponent implements OnInit {
 		return (
 			this.websiteSettings.weighted_form_enabled &&
 			this.hasWeightedFormStage &&
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES)
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES) &&
+			this.websiteSettings.enable_all_applicants_score_view
 		);
 	}
 
