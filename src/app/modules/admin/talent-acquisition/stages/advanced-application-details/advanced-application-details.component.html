@@ -136,6 +136,7 @@
 					[value]="applicantData.jobseeker?.expected_monthly_salary"
 					[withShadow]="true"
 					type="currency"
+					[hint]="defaultCurrency !== valueSecondaryLabel ? convertedValue : ''"
 					[valueSecondaryLabel]="defaultCurrency"
 				></hyr-icon-card>
 			</div>
