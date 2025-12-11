@@ -9,6 +9,7 @@ import { Admin } from '@shared/models/admin.model';
 export class UserFullNameComponent implements OnChanges {
 	@Input() user: Admin | any;
 	@Input() delegatee: Admin | any;
+	@Input() withTruncate = false;
 	actor?: Admin;
 
 	ngOnChanges(): void {

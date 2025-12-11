@@ -2,6 +2,7 @@
 	*ngIf="actor"
 	class="d-contents name-container ml-1"
 	[capitalize]="true"
+	[withTruncate]="withTruncate"
 	[text]="
 		(actor.name || (actor | fullName)) +
 		(delegatee
