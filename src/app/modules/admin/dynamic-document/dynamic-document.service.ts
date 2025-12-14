@@ -61,7 +61,6 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
-		private safeHtmlPipe: SafeHtmlPipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -666,7 +665,8 @@ export class DynamicDocumentService {
 									input.setAttribute('checked', 'checked');
 								}
 							} else if (input.tagName === 'TEXTAREA') {
-								input.innerHTML = this.safeHtmlPipe.transform(answer[0][key]) || '';
+								const safeHtmlPipe = new SafeHtmlPipe();
+								input.innerHTML = safeHtmlPipe.transform(answer[0][key]) || '';
 							} else {
 								input.setAttribute('value', answer[0][key]);
 							}
@@ -674,7 +674,7 @@ export class DynamicDocumentService {
 					}
 				});
 			}
-			return this.safeHtmlPipe.transform(doc.documentElement.innerHTML);
+			return doc.documentElement.innerHTML;
 		}
 
 		return documentContent;
@@ -857,7 +857,8 @@ export class DynamicDocumentService {
 	}): void {
 		const imageLink = firstAnswer?.[imageContainer.id];
 		if (imageLink) {
-			imageContainer.innerHTML = this.safeHtmlPipe.transform(this.generateImageElement({ fileKey: imageLink }));
+			const safeHtmlPipe = new SafeHtmlPipe();
+			imageContainer.innerHTML = safeHtmlPipe.transform(this.generateImageElement({ fileKey: imageLink }));
 			input.value = imageLink;
 		} else {
 			const imageElement = imageContainer.querySelector('img');
@@ -903,7 +904,8 @@ export class DynamicDocumentService {
 							(result: { status: UploadStatus; body: { file_key: string } }) => {
 								if (result?.status === UploadStatus.UPLOADED) {
 									input.value = result.body.file_key;
-									imageContainer.innerHTML = this.safeHtmlPipe.transform(
+									const safeHtmlPipe = new SafeHtmlPipe();
+									imageContainer.innerHTML = safeHtmlPipe.transform(
 										this.generateImageElement({
 											fileKey: result.body.file_key,
 										}),

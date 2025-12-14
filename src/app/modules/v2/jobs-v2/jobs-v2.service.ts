@@ -19,7 +19,6 @@ import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.comp
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
-import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,7 +29,6 @@ export class JobsV2Service {
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
-		private safeHtmlPipe: SafeHtmlPipe,
 	) {
 		this.currentUserId = this.currentUserService.getUserId();
 	}
@@ -337,6 +335,6 @@ export class JobsV2Service {
 		listElements.forEach(list => {
 			list.setAttribute('dir', list.firstElementChild?.hasAttribute('dir') ? RTL : LTR);
 		});
-		return this.safeHtmlPipe.transform(document?.body?.innerHTML ?? '');
+		return document?.body?.innerHTML ?? '';
 	}
 }

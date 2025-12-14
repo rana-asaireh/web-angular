@@ -13,7 +13,6 @@ export class OfferDetailsFormService {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private usersService: UsersService,
-		private safeHtmlPipe: SafeHtmlPipe,
 	) {}
 
 	generateRoleDescription({ roleDescription }: { roleDescription: string }): string {
@@ -21,7 +20,8 @@ export class OfferDetailsFormService {
 		const roleDocument = domParser.parseFromString(roleDescription, 'text/html');
 
 		const wrapperDiv = document.createElement('div');
-		wrapperDiv.innerHTML = this.safeHtmlPipe.transform(roleDocument.body.innerHTML) || '';
+		const safeHtmlPipe = new SafeHtmlPipe();
+		wrapperDiv.innerHTML = safeHtmlPipe.transform(roleDocument.body.innerHTML) || '';
 		wrapperDiv.setAttribute('dir', document.dir);
 
 		return wrapperDiv.outerHTML;
