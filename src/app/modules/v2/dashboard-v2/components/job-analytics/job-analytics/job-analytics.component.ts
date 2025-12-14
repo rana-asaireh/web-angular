@@ -671,6 +671,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		}
 		this.modal = this.dashboardV2Service.openJobDetailsModal({
 			title: this.getTitleJobDetailsModal({ status, section }),
+			status,
 			section,
 		});
 		this.initJobDetails({ status, section });
