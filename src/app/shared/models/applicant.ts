@@ -295,17 +295,8 @@ export interface Applicants {
 	nextPage?: any;
 }
 
-export interface ApplicantsWeightedForm {
+export interface ApplicantsWeightedForm extends PaginatedResponse {
 	docs: ApplicantWeightedForm[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter?: number;
-	hasPrevPage?: boolean;
-	hasNextPage?: boolean;
-	prevPage?: any;
-	nextPage?: any;
 }
 
 export interface AgencyCandidates {
@@ -438,30 +429,20 @@ export type UploadCandidateCVForJobResponse = { jobseeker: string; job_applicati
 
 export interface ApplicantWeightedForm {
 	_id: string;
-	jobseeker: Jobseeker;
+	jobseeker: JobSeeker;
 	sector: string;
 	department: string;
 	section: string;
 	division: string;
-	weighted_form_fields: WeightedFormFields;
+	weighted_form_fields: WeightedFormFieldsItem;
 	total_score: number;
 }
 
-export interface Jobseeker {
-	full_name: string;
-	current_country_of_residence: DropdownListItem;
-	current_city_of_residence: DropdownListItem;
-	employee_id: string;
-	sector_experience: DropdownListItem;
-	profile_picture: string;
-}
-
-export interface WeightedFormFields {
+export interface WeightedFormFieldsItem {
 	_id: string;
 	job_application: string;
 	stage: string;
 	weighted_form_fields: WeightedFormField[];
 	created_at: string;
 	updated_at: string;
-	__v: number;
 }

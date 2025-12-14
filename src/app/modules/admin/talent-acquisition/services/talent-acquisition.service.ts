@@ -135,9 +135,7 @@ export class TalentAcquisitionService {
 		return this.http.get<ApplicantsWeightedForm>(
 			apiPaths.admin.talentAcquisition.applicantsWeightedFormsScores.replace('{id}', params.job_post),
 			{
-				params: {
-					...params,
-				},
+				params,
 			},
 		);
 	}

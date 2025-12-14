@@ -141,9 +141,8 @@
 				<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
 			</span>
 		</div>
-		<div class="mt-3">
+		<div class="mt-3" *ngIf="canShowApplicationsScoresButton">
 			<hyr-button
-				*ngIf="canShowApplicationsScoresButton"
 				label="talent_acquisition.all_applicants_scores"
 				type="btn-outline-primary"
 				(clicked)="openApplicantsWeightedScoreModal({applicantData})"

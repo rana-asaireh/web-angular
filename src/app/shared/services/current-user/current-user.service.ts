@@ -291,12 +291,11 @@ export class CurrentUserService {
 		rememberMe: boolean;
 		callback?: () => void;
 	}): void {
-		this.nextJsIntegrationService
-			.setCurrentUserCookie({ userData, rememberMe })
-			.subscribe(() => {})
-			.add(() => {
-				callback?.();
-			});
+		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe(() => {
+			if (callback) {
+				callback();
+			}
+		});
 	}
 
 	// clear user data and session from localStorage
