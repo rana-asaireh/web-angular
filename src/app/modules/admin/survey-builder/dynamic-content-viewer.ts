@@ -47,7 +47,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	private buildComponents(content: any): void {
-		this.hostElement.innerHTML = this.safeHtmlPipe.transform(content.content) || '';
+		this.hostElement.innerHTML = this.safeHtmlPipe.transform(content.content, false) || '';
 		if (!content || !content.content) {
 			return;
 		}

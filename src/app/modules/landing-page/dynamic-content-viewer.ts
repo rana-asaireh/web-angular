@@ -72,7 +72,7 @@ export class DynamicPageContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	private buildComponents(content: any): void {
-		this.hostElement.innerHTML = this.safeHtmlPipe.transform(content) || '';
+		this.hostElement.innerHTML = this.safeHtmlPipe.transform(content, false) || '';
 		if (!content) {
 			return;
 		}

@@ -1,10 +1,9 @@
-import { inject } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+// import { inject } from '@angular/core';
+// import { DomSanitizer } from '@angular/platform-browser';
 import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 export function print(params: { areaIdName: string }): void {
-	const sanitizer = inject(DomSanitizer);
-	const safeHtmlPipe = new SafeHtmlPipe(sanitizer);
+	const safeHtmlPipe = new SafeHtmlPipe();
 
 	if (params.areaIdName) {
 		const form = document.getElementById(params.areaIdName)?.cloneNode(true) as HTMLElement;

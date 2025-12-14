@@ -1,12 +1,25 @@
+import { Pipe, PipeTransform } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { PipeTransform, Pipe, SecurityContext } from '@angular/core';
+import DOMPurify from 'dompurify';
 
 @Pipe({ name: 'safeHtml' })
 export class SafeHtmlPipe implements PipeTransform {
-	constructor(private sanitizer: DomSanitizer) {}
+	constructor(private sanitizer?: DomSanitizer) {}
 
-	// enable inline styles in html for innerHtml
-	transform(value: any): any {
-		return this.sanitizer.sanitize(SecurityContext.HTML, value) ?? '';
+	transform(value: string, withSanitizer = true): string {
+		if (!value) {
+			return '';
+		}
+		let clean = value;
+
+		if (withSanitizer) {
+			clean = DOMPurify.sanitize(value, {
+				WHOLE_DOCUMENT: true,
+			});
+		} else {
+			clean = this.sanitizer?.bypassSecurityTrustHtml(value) as string;
+		}
+
+		return clean;
 	}
 }
