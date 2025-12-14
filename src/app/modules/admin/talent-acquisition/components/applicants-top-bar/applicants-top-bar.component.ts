@@ -48,7 +48,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() isPopulatingCv = false;
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() selectedAllPages = false;
 	@Input() jobQuestionnaires: JobQuestionsGroup[] | undefined;
 	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
@@ -106,10 +105,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 	applicationsLimits = DEFAULT_LIST_LIMIT;
-	searchQuery: any;
+	searchQuery?: SearchQuery;
 	canBulkCvDownload = false;
-	allSelected = false;
-	APPLICATION_STAGES = APPLICATION_STAGES;
 
 	constructor(
 		public modalService: NgbModal,
