@@ -328,7 +328,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		}
 	}
 	get isSuccessfulStage(): boolean {
-		return this.hasAtleastOneApplicantSelected && this.activeStage?.name === APPLICATION_STAGES.SUCCESSFUL;
+		return (
+			this.hasAtleastOneApplicantSelected &&
+			this.activeStage?.name === APPLICATION_STAGES.SUCCESSFUL &&
+			this.canBulkCvDownload
+		);
 	}
 
 	generateSearchQuery(): SearchQuery {
