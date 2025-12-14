@@ -341,7 +341,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			limit: this.applicationsLimits,
 			job_post: this.jobId,
 			...this.route.snapshot.queryParams,
-			...(stageId ? { stages: stageId, stage_action: stageName } : {}), // إضافة stage فقط إذا موجود
+			...(stageId ? { stages: stageId, stage_action: stageName } : {}),
 		};
 
 		return searchQuery;
