@@ -197,6 +197,7 @@
         "save": "حفظ",
         "yes": "نعم",
         "no": "لا",
+        "generate_accepted_applicants_report": "اصدار تقرير المتقدّمين المقبولين",
         "delete_job_post_confirmation_title": "حذف إعلان الوظيفة",
         "delete_job_post_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا المنشور الوظيفي؟",
         "deleted_successfully": "حذف بنجاح",
