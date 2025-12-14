@@ -117,6 +117,7 @@ export interface Profile {
 	type: string;
 	_id: string;
 	draft_registration: DraftRegistrationStep[];
+	ai_parsed_data?: DraftRegistrationProfile;
 	first_name: string;
 	last_name: string;
 	full_name: string;
