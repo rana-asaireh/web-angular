@@ -360,16 +360,6 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	aiPoweredCvDownload: DynamicInput = {
-		key: 'ai_powered_cv_download',
-		label: 'technical_settings.ai_powered_cv_download',
-		value: false,
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-		},
-	};
 	canApplyCandidate = new Checkbox({
 		key: 'can_apply_candidate_to_job',
 		label: 'technical_settings.can_apply_candidate_to_job',
@@ -2018,7 +2008,6 @@ export class SettingsFormComponent implements OnInit {
 				suggest_interview_date,
 				interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled,
-				ai_powered_cv_download,
 				can_fill_evaluation_before_time,
 				enable_interviewer_suggested_dates,
 				enable_automatic_detection_timezone,
@@ -2300,7 +2289,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.suggest_interview_date = suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = interview_evaluation_approval_enabled;
 			formValue.evaluation_form_refill_enabled = evaluation_form_refill_enabled;
-			formValue.ai_powered_cv_download = ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = can_fill_evaluation_before_time;
 			formValue.enable_interviewer_suggested_dates = enable_interviewer_suggested_dates;
 			formValue.enable_automatic_detection_timezone = enable_automatic_detection_timezone;
@@ -2696,7 +2684,6 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
 				hide_my_jobs_from_candidate_side,
-				ai_powered_cv_download,
 				suggest_interview_date,
 				interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled,
@@ -2975,7 +2962,6 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
 				hide_my_jobs_from_candidate_side: !!hide_my_jobs_from_candidate_side,
-				ai_powered_cv_download,
 				suggest_interview_date,
 				interview_evaluation_approval_enabled: !!interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled:
