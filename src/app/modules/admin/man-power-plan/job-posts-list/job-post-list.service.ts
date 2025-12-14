@@ -131,6 +131,13 @@ export class JobPostListService {
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
+			key: JOB_POST_ITEM_ACTIONS.GENERATE_FILE,
+			label: 'man_power_plan.generate_accepted_applicants_report',
+			roles: [FIXED_ROLES.super_admin.key],
+			icon: 'ri-file-download-line',
+			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT_APPLICANTS_REPORT,
+		},
+		{
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
 			label: 'man_power_plan.export_applications',
 			roles: [FIXED_ROLES.recruiter.key],
@@ -211,13 +218,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			permission: ADMIN_ROLES.JOB_POST_UPDATE,
 		},
-		{
-			key: JOB_POST_ITEM_ACTIONS.GENERATE_FILE,
-			label: 'man_power_plan.generate_accepted_applicants_report',
-			roles: [FIXED_ROLES.super_admin.key],
-			icon: 'ri-file-download-line',
-			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT_APPLICANTS_REPORT,
-		},
+
 		this.cancelApprovalAction,
 	];
 
