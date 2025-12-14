@@ -1,5 +1,3 @@
-// import { inject } from '@angular/core';
-// import { DomSanitizer } from '@angular/platform-browser';
 import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 export function print(params: { areaIdName: string }): void {
