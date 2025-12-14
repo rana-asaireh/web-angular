@@ -1403,6 +1403,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableAllApplicantsScoreView: DynamicInput = {
+		key: 'enable_all_applicants_score_view',
+		label: 'technical_settings.enable_all_applicants_score_view',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -1998,6 +2008,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_all_applicants_score_view,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
 				attach_inviews_report_to_regret_email,
@@ -2209,6 +2220,11 @@ export class SettingsFormComponent implements OnInit {
 			this.enableJobseekerViewAsInternal = {
 				...this.enableJobseekerViewAsInternal,
 				value: enable_jobseeker_view_as_internal,
+			};
+			formValue.enable_all_applicants_score_view = enable_all_applicants_score_view;
+			this.enableAllApplicantsScoreView = {
+				...this.enableAllApplicantsScoreView,
+				value: enable_all_applicants_score_view,
 			};
 			formValue.can_recruiter_accept_interview = can_recruiter_accept_interview;
 			formValue.on_hold_email_enabled = on_hold_email_enabled;
@@ -2781,6 +2797,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
+				enable_all_applicants_score_view,
 				enable_candidate_suggested_interview_dates,
 				enable_print_interview_details,
 				enable_salary_position,
@@ -2877,6 +2894,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
+				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,
@@ -3471,6 +3489,12 @@ export class SettingsFormComponent implements OnInit {
 		formValue.shl_code = shlSettings?.required_fields?.code;
 		formValue.shl_password = shlSettings?.required_fields?.password;
 		formValue.shl_pushback_base_url = shlSettings?.required_fields?.pushback_base_url;
+	}
+
+	weightedFormUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.formGroup.get('enable_all_applicants_score_view')?.patchValue(false);
+		}
 	}
 
 	documentsUnderOfferEnabledChanged({ value }: { value?: boolean }): void {

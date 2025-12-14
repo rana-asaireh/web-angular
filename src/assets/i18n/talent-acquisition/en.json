@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "all_applicants_scores": "All Applicants Scores",
         "ai_analyzing" :"AI Analyzing",
         "limited_alignment_description" : "Based on matching analysis, the candidate's profile does not strongly align with the key requirements of this role. The overall compatibility score is below our minimum threshold, indicating gaps in skills, experience, or role-specific qualifications. While there may be partial alignment, the profile does not sufficiently meet the criteria we are seeking for this position.",
         "limited_alignment": "Limited Alignment",
