@@ -663,7 +663,7 @@ export class DynamicDocumentService {
 									input.setAttribute('checked', 'checked');
 								}
 							} else if (input.tagName === 'TEXTAREA') {
-								input.innerHTML = answer[0][key] || '';
+								input.innerHTML = answer[0][key];
 							} else {
 								input.setAttribute('value', answer[0][key]);
 							}

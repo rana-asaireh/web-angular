@@ -14,7 +14,6 @@ import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-c
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
 import { JobPostApplicationStatsComponent } from '@modules/landing-page/components/job-post-application-stats/job-post-application-stats.component';
 import { DynamicViewerModalComponent } from '@modules/landing-page/components/dynamic-viewer-modal/dynamic-viewer-modal.component';
-import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @NgModule({
 	declarations: [
@@ -39,6 +38,5 @@ import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 		NgbTooltipModule,
 	],
 	exports: [DynamicPageContentViewerComponent, DynamicViewerModalComponent],
-	providers: [SafeHtmlPipe],
 })
 export class LandingPageModule {}

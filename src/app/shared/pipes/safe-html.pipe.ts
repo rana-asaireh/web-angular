@@ -6,18 +6,14 @@ import DOMPurify from 'dompurify';
 export class SafeHtmlPipe implements PipeTransform {
 	constructor(private sanitizer?: DomSanitizer) {}
 
-	transform(value: string, withSanitizer = true): any {
+	transform(value: string): any {
 		if (!value) {
 			return '';
 		}
 
-		if (!withSanitizer) {
-			return value;
-		}
-
 		return this.sanitizer?.bypassSecurityTrustHtml(
 			DOMPurify.sanitize(value, {
-				WHOLE_DOCUMENT: true,
+				USE_PROFILES: { html: true },
 				ADD_ATTR: ['target', 'rel'],
 			}),
 		);

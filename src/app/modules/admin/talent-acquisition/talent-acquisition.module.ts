@@ -112,7 +112,6 @@ import { ChecklistWithUploadActionHistoryModalComponent } from './application-pa
 import { ChecklistWithUploadCategoriesHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-history-modal/checklist-with-upload-categories-history/checklist-with-upload-categories-history.component';
 import { RejectionFormComponent } from './application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/rejection-form/rejection-form.component';
 import { SuggestedDateItemComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/suggested-date-item/suggested-date-item.component';
-import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 const declarations = [
 	StagesListComponent,
@@ -240,6 +239,6 @@ const declarations = [
 		SharedCardsModule,
 	],
 	exports: [declarations, InterviewSuggestedDatesComponent, RejectionFormComponent],
-	providers: [DatePipe, SafeHtmlPipe],
+	providers: [DatePipe],
 })
 export class TalentAcquisitionModule {}

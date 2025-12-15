@@ -12,8 +12,6 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { StandardSurveyFormComponent } from './standard-survey/standard-survey-form/standard-survey-form.component';
-import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
-
 @Component({
 	selector: 'hyr-content-viewer',
 	template: '',
@@ -29,7 +27,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		elementRef: ElementRef,
 		private injector: Injector,
 		public translate: TranslateService,
-		private safeHtmlPipe: SafeHtmlPipe,
 	) {
 		this.hostElement = elementRef.nativeElement;
 		this.componentsList.forEach((component: any) => {
@@ -47,7 +44,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	private buildComponents(content: any): void {
-		this.hostElement.innerHTML = this.safeHtmlPipe.transform(content.content, false) || '';
+		this.hostElement.innerHTML = content.content || '';
 		if (!content || !content.content) {
 			return;
 		}

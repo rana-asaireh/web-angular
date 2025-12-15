@@ -23,8 +23,6 @@ import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-c
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
 import { JobPostApplicationStatsComponent } from '@modules/landing-page/components/job-post-application-stats/job-post-application-stats.component';
-import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
-
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
 	template: '',
@@ -54,7 +52,6 @@ export class DynamicPageContentViewerComponent implements OnDestroy, DoCheck {
 		elementRef: ElementRef,
 		private injector: Injector,
 		public translate: TranslateService,
-		private safeHtmlPipe: SafeHtmlPipe,
 	) {
 		this.hostElement = elementRef.nativeElement;
 		this.componentsList.forEach((component: any) => {
@@ -72,7 +69,7 @@ export class DynamicPageContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	private buildComponents(content: any): void {
-		this.hostElement.innerHTML = this.safeHtmlPipe.transform(content, false) || '';
+		this.hostElement.innerHTML = content || '';
 		if (!content) {
 			return;
 		}
@@ -102,9 +99,7 @@ export class DynamicPageContentViewerComponent implements OnDestroy, DoCheck {
 
 	compileCustomJavascript(): void {
 		const newScript = document?.createElement('script');
-		const scriptContents = document?.createTextNode(
-			this.safeHtmlPipe.transform(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML),
-		);
+		const scriptContents = document?.createTextNode(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
 		if (scriptContents) {
 			newScript.appendChild(scriptContents);
 			document.body.appendChild(newScript);
