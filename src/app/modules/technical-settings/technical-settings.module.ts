@@ -27,6 +27,7 @@ import { TechnicalSupportSettingsComponent } from './technical-support-settings/
 import { LinkedinSettingsComponent } from './settings-form/linkedin-settings/linkedin-settings.component';
 import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @NgModule({
 	declarations: [
@@ -62,5 +63,6 @@ import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange
 		NgbCollapseModule,
 		NgbNavModule,
 	],
+	providers: [SafeHtmlPipe],
 })
 export class TechnicalSettingsModule {}

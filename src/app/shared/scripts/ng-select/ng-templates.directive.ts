@@ -11,7 +11,7 @@ export class NgItemLabelDirective implements OnChanges {
 
 	ngOnChanges() {
 		const rawValue = this.escape ? escapeHTML(this.ngItemLabel) : this.ngItemLabel;
-		const sanitized = this.safeHtmlPipe.transform(rawValue);
+		const sanitized = this.safeHtmlPipe.transform(rawValue, false);
 		this.element.nativeElement.innerHTML = sanitized;
 	}
 }

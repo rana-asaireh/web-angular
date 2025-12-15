@@ -18,6 +18,7 @@ import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency
 import { AgencyDocumentModalComponent } from './agency-shared-documents/agency-document-modal/agency-document-modal.component';
 import { CertificatesModalComponent } from './shared-jobs-list/shared-job-item/certificates-modal/certificates-modal.component';
 import { CertificateEditDeleteContainerComponent } from './shared-jobs-list/shared-job-item/certificates/certificate-edit-delete-container/certificate-edit-delete-container.component';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 @NgModule({
 	declarations: [
 		SharedJobItemComponent,
@@ -44,5 +45,6 @@ import { CertificateEditDeleteContainerComponent } from './shared-jobs-list/shar
 		AgencyEmployeesComponent,
 		AgencySharedDocumentsComponent,
 	],
+	providers: [SafeHtmlPipe],
 })
 export class AgencyModule {}
