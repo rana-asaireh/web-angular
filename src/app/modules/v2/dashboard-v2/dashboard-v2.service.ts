@@ -415,7 +415,7 @@ export class DashboardV2Service {
 		});
 	}
 
-	openJobDetailsModal({ title, section }: { title: string; section?: string }): NgbModalRef {
+	openJobDetailsModal({ title, section, status }: { title: string; section?: string; status: string }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
@@ -448,7 +448,7 @@ export class DashboardV2Service {
 				key: 'number_of_vacancies',
 			},
 			...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS &&
-			(title === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || title === DASHBOARD_JOB_STATUS.EXPIRED)
+			(status === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || status === DASHBOARD_JOB_STATUS.EXPIRED)
 				? [
 						{
 							header: 'dashboard.filled_vacancies_v1',
@@ -463,7 +463,7 @@ export class DashboardV2Service {
 
 			...(section !== DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS
 				? [
-						...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === title
+						...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === status
 							? [
 									{
 										header: 'dashboard.number_of_open_vacancies',
@@ -487,7 +487,7 @@ export class DashboardV2Service {
 				header: 'dashboard.job_expiration_date',
 				key: 'expiration_date',
 			},
-			...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS && title === DASHBOARD_JOB_STATUS.PUBLISHED
+			...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS && status === DASHBOARD_JOB_STATUS.PUBLISHED
 				? [
 						{
 							header: 'dashboard.status',
