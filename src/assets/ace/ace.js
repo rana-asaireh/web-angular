@@ -10251,7 +10251,7 @@ ace.define(
 		var config = require('./config');
 		var EventEmitter = require('./lib/event_emitter').EventEmitter;
 		var Selection = require('./selection').Selection;
-		var TextMode = require('./mode/text').Mode;
+		var TextMode = require('./ace/mode/text').Mode;
 		var Range = require('./range').Range;
 		var Document = require('./document').Document;
 		var BackgroundTokenizer = require('./background_tokenizer').BackgroundTokenizer;
@@ -22386,8 +22386,8 @@ ace.define(
 		require('./keyboard/hash_handler');
 		require('./placeholder');
 		require('./multi_select');
-		require('./mode/folding/fold_mode');
-		require('./theme/textmate');
+		require('./ace/mode/folding/fold_mode');
+		require('./ace/theme/textmate');
 		require('./ext/error_marker');
 
 		exports.config = require('./config');
