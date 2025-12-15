@@ -22,7 +22,7 @@ import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 import { SliderRangeService } from '@shared/components/slider-range/slider-range.service';
-import DOMPurify from 'dompurify';
+import { stripHtmlTags } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -266,7 +266,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			});
 
 			if (typeof control.value === 'string' && !this.input?.config?.pattern) {
-				control.setValue(DOMPurify.sanitize(control.value), { emitEvent: false });
+				control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
 			}
 		}
 

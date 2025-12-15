@@ -2,7 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild }
 import { InputBase } from '../../input-base';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
-import DOMPurify from 'dompurify';
+import { stripHtmlTags } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-textarea',
@@ -83,7 +83,7 @@ export class TextareaComponent implements OnInit {
 				inputKey: this.input.key,
 			});
 
-			control.setValue(DOMPurify.sanitize(control.value), { emitEvent: false });
+			control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
 		}
 
 		this.inputBlur.emit({
