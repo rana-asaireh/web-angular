@@ -1,6 +1,9 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div *ngIf="isLoading" class="d-flex justify-content-center min-vh-50">
+		<div
+			*ngIf="!applicantsList?.totalDocs && isLoading"
+			class="d-flex justify-content-center align-items-center min-vh-50"
+		>
 			<hyr-loader-spinner size="md"></hyr-loader-spinner>
 		</div>
 		<hyr-no-results-found
@@ -14,6 +17,7 @@
 			</div>
 		</div>
 		<hyr-pagination
+			*ngIf="applicantsList"
 			[page]="queryParams.page"
 			[pageSize]="applicantsList.limit"
 			[collectionSize]="applicantsList.totalDocs"
