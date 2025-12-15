@@ -170,7 +170,7 @@ export class JobActionsComponent implements OnInit {
 			next: () => {
 				this.toastService.showToastMessage({
 					message: this.translate.instant(
-						'man_power_plan.the_applicant_status_report_will_be_sent_to_your_email',
+						'man_power_plan.the_accepted_applicants_report_will_be_sent_to_your_email',
 					),
 				});
 			},
