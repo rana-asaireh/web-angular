@@ -121,10 +121,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
 				} else {
-					const aggregation = this.searchData?.aggregations[filterInput.key] || { buckets: [] };
+					const aggregation = this.searchData?.aggregations[filterInput.key];
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
-					if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
-						this.handleFilterOptionsTypes(aggregation, filterInput);
+					// added isAggregationInput to schemaConfig to reset options , if it were not sent from the api
+					if (
+						(aggregation || filterInput?.schemaConfig?.isAggregationInput) &&
+						filterInput.key !== this.filtersV2Service.latestActiveFilter
+					) {
+						this.handleFilterOptionsTypes(aggregation || { buckets: [] }, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
 				}
@@ -152,6 +156,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		});
 	}
 
+	// this function is same as ngif condition in the html to check if the field is visible
 	isInputFieldVisible({ filterInput }: { filterInput: DynamicInput }): boolean {
 		return (
 			!(

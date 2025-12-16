@@ -11,9 +11,10 @@
 	</div>
 	<form [formGroup]="schemaBuilderFormGroup">
 		<div *ngFor="let filter of searchSchema">
-			<ng-container *ngIf="!filter.config?.isOnePanel">
+			<ng-container *ngIf="!filter.config?.isPanelGroup">
 				<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 					<!-- TODO:move this code to a separate component to unify checks  -->
+					<!-- ngIf condition is same as isInputFieldVisible function -->
 					<ngb-accordion
 						*ngIf="
 						section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
@@ -70,7 +71,7 @@
 					</ngb-accordion>
 				</ng-container>
 			</ng-container>
-			<ng-container *ngIf="filter.config?.isOnePanel">
+			<ng-container *ngIf="filter.config?.isPanelGroup">
 				<ngb-accordion [activeIds]="expandedPanelsIds">
 					<ngb-panel [id]="filter.key">
 						<ng-template ngbPanelHeader let-opened="opened">
@@ -88,6 +89,7 @@
 						</ng-template>
 						<ng-template ngbPanelContent>
 							<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+								<!-- ngIf condition is same as isInputFieldVisible function -->
 								<ng-container
 									*ngIf="
 						section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)

@@ -6,6 +6,6 @@ export interface FiltersSchema {
 	isDateRangeSchema?: boolean;
 	filter_inputs: DynamicInput[];
 	config?: {
-		isOnePanel?: boolean;
+		isPanelGroup?: boolean;
 	};
 }

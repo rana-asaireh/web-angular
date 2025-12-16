@@ -46,6 +46,7 @@ export const jobsPublishedSchema = ({
 			label: 'last_stage',
 			filter_inputs: [
 				{
+					config: { cachedOptions: [] },
 					key: 'stage_templates',
 					label: 'fields_list.stage_templates',
 					options: [],
@@ -59,6 +60,7 @@ export const jobsPublishedSchema = ({
 				},
 				{
 					config: {
+						cachedOptions: [],
 						hideTopLabel: !isStageTemplatesEnabled,
 					},
 					key: 'last_stage',
@@ -69,11 +71,12 @@ export const jobsPublishedSchema = ({
 					schemaConfig: {
 						...(isStageTemplatesEnabled && {
 							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+							isAggregationInput: true,
 						}),
 					},
 				},
 			] as DynamicInput[],
-			config: { isOnePanel: isStageTemplatesEnabled },
+			config: { isPanelGroup: isStageTemplatesEnabled },
 		},
 		{
 			key: 'job_details',
