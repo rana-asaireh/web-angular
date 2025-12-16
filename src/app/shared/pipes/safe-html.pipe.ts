@@ -13,7 +13,7 @@ export class SafeHtmlPipe implements PipeTransform {
 
 		return this.sanitizer?.bypassSecurityTrustHtml(
 			DOMPurify.sanitize(value, {
-				USE_PROFILES: { html: true },
+				WHOLE_DOCUMENT: true,
 				ADD_ATTR: ['target', 'rel'],
 			}),
 		);
