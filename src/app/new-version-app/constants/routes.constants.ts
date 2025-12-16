@@ -82,6 +82,7 @@ export const OLD_PATHS = {
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	GRANTED_USERS: '/admin/users/granted-users',
 	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
+	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
 };
 
 export const NEW_PATHS = {
@@ -166,6 +167,7 @@ export const NEW_PATHS = {
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
 	GRANTED_USERS: '/settings/users/granted-users',
 	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
+	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -251,4 +253,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
 	[OLD_PATHS.GRANTED_USERS]: NEW_PATHS.GRANTED_USERS,
 	[OLD_PATHS.OFFER_REQUISITION]: NEW_PATHS.OFFER_REQUISITION,
+	[OLD_PATHS.SURVEY_BUILDER_LAYOUT]: NEW_PATHS.SURVEY_BUILDER_LAYOUT,
 };
