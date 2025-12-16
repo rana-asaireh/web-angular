@@ -312,8 +312,9 @@
 						#benefitsEditor
 						class="p-3 primary-border primary-radius benefits-area word-break-all"
 						contenteditable
-						[innerHTML]="benefits.value | safeHtml"
-					></div>
+					>
+						<hyr-html-preview [HTML]="benefits.value"></hyr-html-preview>
+					</div>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>

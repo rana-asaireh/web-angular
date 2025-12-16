@@ -23,7 +23,6 @@ import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-c
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
 import { JobPostsSliderComponent } from './components/job-posts-slider/job-posts-slider.component';
 import { JobPostApplicationStatsComponent } from '@modules/landing-page/components/job-post-application-stats/job-post-application-stats.component';
-
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
 	template: '',

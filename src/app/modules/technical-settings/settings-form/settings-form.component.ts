@@ -403,6 +403,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	bodyScriptsTextArea = new TextArea({
@@ -411,6 +412,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	hiddenFields: InputBase<string> = new Dropdown({

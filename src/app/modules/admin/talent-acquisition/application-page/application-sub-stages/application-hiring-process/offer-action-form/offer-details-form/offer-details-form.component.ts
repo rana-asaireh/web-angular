@@ -57,6 +57,7 @@ import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -80,6 +81,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private offerDetailsFormService: OfferDetailsFormService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private safeHtmlPipe: SafeHtmlPipe,
 	) {}
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
@@ -985,11 +987,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (classNames.includes('arabic-words') && classNames.includes('english-words')) {
 				// added this condition because the old benefits list was accepting style
 				if (classNames.length === 2) {
-					return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
+					return this.safeHtmlPipe.transform(
+						generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML,
+					);
 				}
-				return generatedDomElement.body.innerHTML;
+				return this.safeHtmlPipe.transform(generatedDomElement.body.innerHTML);
 			} else {
-				return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
+				return this.safeHtmlPipe.transform(
+					generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML,
+				);
 			}
 		}
 
@@ -1018,7 +1024,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 
-		return `${generatedDomElement.head.innerHTML}${generatedDomElement.body.innerHTML}`;
+		return this.safeHtmlPipe.transform(
+			`${generatedDomElement.head.innerHTML}${generatedDomElement.body.innerHTML}`,
+		);
 	}
 
 	get benefits(): FormControl {

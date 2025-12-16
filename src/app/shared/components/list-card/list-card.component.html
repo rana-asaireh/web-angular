@@ -29,8 +29,9 @@
 			<div
 				[ngbTooltip]="label"
 				class="label-width font-weight-bold word-break-all text-truncate-lg-one-line tooltip-lg-none"
-				[innerHTML]="label"
-			></div>
+			>
+				<hyr-html-preview [HTML]="label"></hyr-html-preview>
+			</div>
 			<div class="fs-14 text-color pt-1" *ngIf="createdOn">
 				{{ 'settings.created_on' | translate }}
 				<hyr-date [date]="createdOn" formatType="date"></hyr-date>

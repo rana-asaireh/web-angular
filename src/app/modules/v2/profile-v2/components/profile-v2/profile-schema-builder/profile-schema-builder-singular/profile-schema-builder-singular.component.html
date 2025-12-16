@@ -95,11 +95,11 @@
 	<span *ngIf="fieldValue === '-' && schema.fullWidth && checkIfVideo(fieldValue)"></span>
 
 	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
-		<span
-			[innerHTML]="
+		<hyr-html-preview
+			[HTML]="
 				(field?.config?.isConvertedCurrency ? decodeHtmlEntities('' + fieldValue) : '' + fieldValue) | translate
 			"
-		></span>
+		></hyr-html-preview>
 	</span>
 	<video controls class="w-100 h-100" *ngIf="checkIfVideo(fieldValue)" [src]="getProfileVideo(fieldValue)"></video>
 	<hyr-no-data-available
