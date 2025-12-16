@@ -265,7 +265,11 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 				inputKey: this.input.key,
 			});
 
-			if (typeof control.value === 'string' && !this.input?.config?.pattern) {
+			if (
+				typeof control.value === 'string' &&
+				!this.input?.config?.pattern &&
+				!this.input?.config?.acceptHtmlTags
+			) {
 				control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
 			}
 		}

@@ -82,8 +82,9 @@ export class TextareaComponent implements OnInit {
 				form: this.form,
 				inputKey: this.input.key,
 			});
-
-			control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
+			if (!this.input?.config?.acceptHtmlTags) {
+				control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
+			}
 		}
 
 		this.inputBlur.emit({
