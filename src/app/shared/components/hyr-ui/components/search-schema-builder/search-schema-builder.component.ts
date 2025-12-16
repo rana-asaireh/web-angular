@@ -121,9 +121,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
 				} else {
-					const aggregation = this.searchData?.aggregations[filterInput.key];
+					const aggregation = this.searchData?.aggregations[filterInput.key] || { buckets: [] };
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
-					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
+					if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
@@ -136,7 +136,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.updateRelatedSliderFilter(filter, filterInput.config.relatedRangeFilterKey, filterInput);
 				}
 				/*for resitting affected filters on case of hide condition*/
-				if (!filterInput.answer?.length && filterInput?.schemaConfig?.affectedFiltersToReset?.length) {
+				if (
+					this.isInputFieldVisible({ filterInput }) &&
+					!filterInput.answer?.length &&
+					filterInput?.schemaConfig?.affectedFiltersToReset?.length
+				) {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
 						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
 							filterName: filterKey,
@@ -146,6 +150,21 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 			});
 		});
+	}
+
+	isInputFieldVisible({ filterInput }: { filterInput: DynamicInput }): boolean {
+		return (
+			!(
+				filterInput?.schemaConfig?.fieldVisibilityDependsOn ||
+				(this.customizedFilter && this.listOfCustomizedFilters)
+			) ||
+			this.filtersV2Service.canShowSectionFilter({
+				fieldVisibilityDependsOn: filterInput.schemaConfig?.fieldVisibilityDependsOn,
+				websiteSettings: this.websiteSettings,
+				section: filterInput,
+				listOfCustomizedFilters: this.listOfCustomizedFilters,
+			})
+		);
 	}
 
 	handleFilterOptionsTypes(aggregation: Aggregations, filterInput: DynamicInput): void {
