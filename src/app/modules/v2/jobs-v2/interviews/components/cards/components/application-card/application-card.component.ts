@@ -117,8 +117,13 @@ export class ApplicationCardComponent implements OnInit {
 			this.websiteSettings.weighted_form_enabled &&
 			this.hasWeightedFormStage &&
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES) &&
-			this.websiteSettings.enable_all_applicants_score_view
+			this.websiteSettings.enable_all_applicants_score_view &&
+			this.isOnboardingStage
 		);
+	}
+
+	get isOnboardingStage(): boolean {
+		return this.currentStage?.actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 
 	setWeightedFormTotalScore(): void {

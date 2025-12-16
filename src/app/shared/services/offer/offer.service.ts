@@ -65,10 +65,14 @@ export class OfferService {
 
 	checkIfCanReShareOfferToCandidate({ activeOffer }: { activeOffer: HiringOfferModel | SharedOffersModel }): boolean {
 		const isOfferRejectedByCandidate = activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
+		const isOfferAcceptedByCandidate = activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED;
 		const todayDate = new Date();
 		todayDate.setHours(0, 0, 0, 0);
 		const isOfferExpired =
 			!!activeOffer.expiry_date && new Date(activeOffer.expiry_date).getTime() < todayDate.getTime();
-		return this.reShareOfferTechnicalSettingEnabled && (isOfferRejectedByCandidate || isOfferExpired);
+		return (
+			this.reShareOfferTechnicalSettingEnabled &&
+			(isOfferRejectedByCandidate || (isOfferExpired && !isOfferAcceptedByCandidate))
+		);
 	}
 }
