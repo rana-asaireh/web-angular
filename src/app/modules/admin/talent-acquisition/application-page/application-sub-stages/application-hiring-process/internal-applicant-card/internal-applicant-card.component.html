@@ -6,7 +6,7 @@
 
 		<div class="d-flex flex-column align-self-start row-gap-1 fs-16">
 			<span *ngIf="applicantData?.jobseeker?.employee_id as employeeId">
-				{{ 'job_seeker.employee_id' | translate }}: <span class="text-primary">{{ employeeId }}</span></span
+				{{ 'job_seeker.employee_number' | translate }}: <span class="text-primary">{{ employeeId }}</span></span
 			>
 			<span
 				class="font-weight-bolder text-heading text-truncate-sm-one-line"
@@ -19,6 +19,7 @@
 			</span>
 			<span
 				>{{applicantData?.jobseeker?.current_city_of_residence?.translations?.[currentUserLanguage]?.job_post
+
 
 
 
