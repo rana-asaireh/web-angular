@@ -2,8 +2,6 @@ import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
 import { AlertTemplate } from '@shared/models/templates';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { apiPaths } from '@shared/api-paths';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser'; // Import DomSanitizer and SafeHtml
-
 @Component({
 	selector: 'hyr-email-template-preview',
 	templateUrl: './email-template-preview.component.html',
@@ -24,9 +22,9 @@ export class EmailTemplatePreviewComponent implements OnInit {
 		translations: {},
 	};
 	logoUrl = '';
-	sanitizedContent: SafeHtml = '';
+	sanitizedContent = '';
 
-	constructor(private sanitizer: DomSanitizer) {}
+	constructor() {}
 	ngOnInit(): void {
 		this.updateContent();
 	}
@@ -51,7 +49,7 @@ export class EmailTemplatePreviewComponent implements OnInit {
 			.replace(/\${company_name}/g, this.company_name)
 			.replace(/\${year}/g, year);
 
-		this.sanitizedContent = this.sanitizer.bypassSecurityTrustHtml(result);
+		this.sanitizedContent = result;
 	}
 
 	exitPreview(): void {

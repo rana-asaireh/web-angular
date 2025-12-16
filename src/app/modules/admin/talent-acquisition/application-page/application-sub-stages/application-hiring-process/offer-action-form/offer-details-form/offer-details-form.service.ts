@@ -5,6 +5,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
 import { UsersService } from '@modules/admin/users/services/users.service';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @Injectable({ providedIn: 'root' })
 export class OfferDetailsFormService {
@@ -19,7 +20,8 @@ export class OfferDetailsFormService {
 		const roleDocument = domParser.parseFromString(roleDescription, 'text/html');
 
 		const wrapperDiv = document.createElement('div');
-		wrapperDiv.innerHTML = roleDocument.body.innerHTML;
+		const safeHtmlPipe = new SafeHtmlPipe();
+		wrapperDiv.innerHTML = safeHtmlPipe.transform(roleDocument.body.innerHTML) || '';
 		wrapperDiv.setAttribute('dir', document.dir);
 
 		return wrapperDiv.outerHTML;
