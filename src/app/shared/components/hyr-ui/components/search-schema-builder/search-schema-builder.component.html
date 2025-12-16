@@ -99,12 +99,9 @@
 							  })
 							: true
 					"
-								>
-									<ng-container
-										[ngTemplateOutlet]="filterContent"
-										[ngTemplateOutletContext]="{ section: section, filter: filter }"
-									></ng-container>
-								</ng-container>
+									[ngTemplateOutlet]="filterContent"
+									[ngTemplateOutletContext]="{ section: section, filter: filter }"
+								></ng-container>
 							</ng-container>
 						</ng-template>
 					</ngb-panel>
