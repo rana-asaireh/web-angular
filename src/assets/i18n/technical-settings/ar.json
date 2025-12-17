@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_all_applicants_score_view" :"تفعيل عرض درجات جميع المتقدمين",
         "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
         "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",

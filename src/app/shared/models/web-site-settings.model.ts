@@ -184,6 +184,7 @@ export interface WebsiteSettings {
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
+	enable_all_applicants_score_view: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_advanced_ai_matching: boolean;
 	hiring_program_enabled: boolean;

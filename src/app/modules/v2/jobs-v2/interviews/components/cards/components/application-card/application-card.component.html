@@ -88,10 +88,7 @@
 
 <ng-template #header let-applicantData let-currentStage="currentStage">
 	<div class="d-flex flex-column flex-wrap align-items-end align-self-start w-md-100">
-		<div
-			class="d-flex gap-1 mb-3"
-			*ngIf="currentStage?.actions?.[0]?.name===STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD || isCompletedSharedApplicant"
-		>
+		<div class="d-flex gap-1 mb-3" *ngIf="isOnboardingStage || isCompletedSharedApplicant">
 			<hyr-button
 				[label]="
 					isCompletedSharedApplicant
@@ -140,6 +137,13 @@
 				{{ 'settings.stages_builder.calculated_score' | translate }}:
 				<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
 			</span>
+		</div>
+		<div class="mt-3" *ngIf="canShowApplicationsScoresButton">
+			<hyr-button
+				label="talent_acquisition.all_applicants_scores"
+				type="btn-outline-primary"
+				(clicked)="openApplicantsWeightedScoreModal({applicantData})"
+			></hyr-button>
 		</div>
 	</div>
 </ng-template>

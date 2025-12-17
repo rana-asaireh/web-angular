@@ -753,6 +753,13 @@
 					<hyr-dynamic-input-painter
 						[inputData]="weightedForm"
 						[formGroup]="formGroup"
+						(checkboxUpdated)="weightedFormUpdated({ value: $event?.event?.control?.value })"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="w-100 my-3" *ngIf="formGroup?.value?.weighted_form_enabled">
+					<hyr-dynamic-input-painter
+						[inputData]="enableAllApplicantsScoreView"
+						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
 				<div class="my-3">
