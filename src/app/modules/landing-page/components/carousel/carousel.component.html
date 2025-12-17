@@ -8,8 +8,8 @@
 				<div class="p-5 testimonial-content">
 					<hyr-html-preview [HTML]="data.title || ''"></hyr-html-preview>
 					<hyr-html-preview *ngIf="data.subTitle" [HTML]="data?.subTitle || ''"></hyr-html-preview>
-					<div *ngIf="data.desc" class="font-italic fs-16">
-						<hyr-html-preview [HTML]="data.desc"></hyr-html-preview>
+					<div *ngIf="data.desc">
+						<hyr-html-preview [HTML]="data.desc" classes="font-italic fs-16"></hyr-html-preview>
 					</div>
 				</div>
 			</div>
