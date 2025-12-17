@@ -24,6 +24,7 @@ import { AllApplicantsWeightedScoreModalComponent } from '@modules/admin/talent-
 export class ApplicationCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() isCompletedSharedApplicant = false;
+	@Input() isSharedApplicant = false;
 	@Input() numberOfSkillsToShow = 5;
 	@Input() showOrgStructureDetails = false;
 	@Output() actionPerformed = new EventEmitter();
@@ -118,7 +119,7 @@ export class ApplicationCardComponent implements OnInit {
 			this.hasWeightedFormStage &&
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES) &&
 			this.websiteSettings.enable_all_applicants_score_view &&
-			this.isOnboardingStage
+			this.isSharedApplicant
 		);
 	}
 
