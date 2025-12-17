@@ -273,6 +273,7 @@ export interface SchemaConfig {
 	defaultParams?: Record<string, string | boolean | string[]>;
 	includeUrlQueryParams?: boolean;
 	customDropdownSearchKey?: string;
+	isAggregationInput?: boolean;
 }
 
 export interface DateObjectFormat {
