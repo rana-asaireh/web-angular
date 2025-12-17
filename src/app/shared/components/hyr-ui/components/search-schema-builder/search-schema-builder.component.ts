@@ -100,9 +100,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
-				filterInput?.children?.forEach(childInput => {
-					this.filtersV2Service.fillFilterAnswers(childInput, this.route, filter);
-				});
 				filterInput.config
 					? (filterInput.config.isFilterField = true)
 					: (filterInput.config = { isFilterField: true });
@@ -154,8 +151,45 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						});
 					});
 				}
+				if (filterInput.schemaConfig?.hidesAndResetsFiltersWhenHasValue?.length) {
+					this.handleDynamicFilterDependencies({ filter, filterInput });
+				}
 				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 			});
+		});
+	}
+
+	handleDynamicFilterDependencies({
+		filter,
+		filterInput,
+	}: {
+		filter: FiltersSchema;
+		filterInput: DynamicInput;
+	}): void {
+		const hasValue = !!filterInput.answer?.length;
+		const affectedFilters = filterInput.schemaConfig?.hidesAndResetsFiltersWhenHasValue;
+
+		if (!affectedFilters?.length) {
+			return;
+		}
+
+		filter.filter_inputs.forEach(targetInput => {
+			if (!affectedFilters.includes(targetInput.key)) {
+				return;
+			}
+
+			targetInput.schemaConfig = {
+				...targetInput.schemaConfig,
+				hideFilterSection: hasValue,
+			};
+
+			if (hasValue) {
+				this.filtersV2Service.deleteMultipleQueryParameters({
+					filterNames: [targetInput.key, `${targetInput.key}_from`, `${targetInput.key}_to`],
+				});
+
+				targetInput.answer = [];
+			}
 		});
 	}
 
@@ -535,7 +569,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		const filterAnswer = filterInput.answer;
 
 		if (filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
-			affectedFilterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]);
+			affectedFilterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]) || 100;
 			filterInput.answer = [filterAnswer?.[filterAnswer?.length - 1]];
 		} else if (!filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
 			affectedFilterSection.config.max = 100;

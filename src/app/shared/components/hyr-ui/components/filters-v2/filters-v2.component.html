@@ -1,17 +1,6 @@
 <div class="section-body" [ngClass]="[withPadding ? 'pt-3 pb-2 pl-1' : '']" class="d-flex flex-column gap-2">
-	<div *ngIf="!!searchData.children?.length">
-		<hyr-dynamic-input-painter
-			*ngFor="let child of searchData?.children"
-			[formGroup]="formGroup"
-			[inputData]="child"
-			(checkboxUpdated)="checkboxUpdated($event)"
-			[keyReference]="searchData.keyReference"
-			size="lg"
-		></hyr-dynamic-input-painter>
-	</div>
-
 	<hyr-dynamic-input-painter
-		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER && !isShouldHideParentFilter"
+		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER"
 		[formGroup]="formGroup"
 		[inputData]="searchData"
 		(dropDownSearch)="dropDownSearched($event)"
@@ -33,7 +22,7 @@
 		"
 	></hyr-dynamic-input-painter>
 
-	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER && !isShouldHideParentFilter">
+	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">
 		<hyr-slider-range
 			[fromValue]="searchData.schemaConfig?.min"
 			[from]="searchDataConfig?.min"

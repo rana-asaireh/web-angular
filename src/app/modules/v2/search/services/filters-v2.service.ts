@@ -468,6 +468,30 @@ export class FiltersV2Service {
 		}
 	}
 
+	deleteMultipleQueryParameters({ filterNames }: { filterNames: string[] }): void {
+		if (!filterNames?.length) {
+			return;
+		}
+
+		const params = { ...this.route.snapshot.queryParams };
+		let updated = false;
+
+		filterNames.forEach(name => {
+			if (params[name] !== undefined) {
+				delete params[name];
+				updated = true;
+			}
+		});
+
+		if (updated) {
+			this.router.navigate([], {
+				queryParams: params,
+				skipLocationChange: false,
+				replaceUrl: false,
+			});
+		}
+	}
+
 	deleteParams({ input }: { input: DynamicInput }): { manipulatedParams: Params; isUpdated: boolean } {
 		let isUpdated = false;
 		const params = { ...this.route.snapshot.queryParams };

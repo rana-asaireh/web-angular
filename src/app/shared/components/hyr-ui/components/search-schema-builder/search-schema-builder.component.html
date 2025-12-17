@@ -93,13 +93,13 @@
 								<ng-container
 									*ngIf="
 						section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
-							? filtersV2Service.canShowSectionFilter({
+							? !section?.schemaConfig?.hideFilterSection && filtersV2Service.canShowSectionFilter({
 									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibilityDependsOn,
 									websiteSettings: this.websiteSettings,
 									section,
 									listOfCustomizedFilters
 							  })
-							: true
+							: !section?.schemaConfig?.hideFilterSection ?? true
 					"
 									[ngTemplateOutlet]="filterContent"
 									[ngTemplateOutletContext]="{ section: section, filter: filter }"
@@ -129,7 +129,14 @@
 						: ''
 				"
 			></hyr-filters-v2>
-			<div class="d-flex gap-1 mb-3">
+			<div
+				class="d-flex gap-1 mb-3"
+				*ngIf="
+					(section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+						section.type === INPUTS_TYPES.MULTIPLE_CHOICES) ||
+					section?.schemaConfig?.abilityToShowDeletedItems
+				"
+			>
 				<p
 					*ngIf="
 						section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
