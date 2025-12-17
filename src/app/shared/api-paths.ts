@@ -714,12 +714,12 @@ export const apiPaths = {
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
-			create: `${environment.apiPath}/evaluation-from-layouts`,
-			getAll: `${environment.apiPath}/evaluation-from-layouts`,
-			delete: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
+			create: `${environment.apiPath}/evaluation-form-layouts`,
+			getAll: `${environment.apiPath}/evaluation-form-layouts`,
+			delete: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			update: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			getItem: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			getActiveLayout: `${environment.apiPath}/evaluation-form-layouts/active-layout`,
 		},
 		evaluationFormThemes: {
 			create: `${environment.apiPath}/evaluation-form-themes`,
