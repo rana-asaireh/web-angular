@@ -11,6 +11,7 @@ import { CreatedBy } from './created-by.model';
 import { JobQuestionsGroup } from './job-questions.model';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { Params } from '@angular/router';
 
 export interface Recruiter {
 	roles: string[];
@@ -227,20 +228,10 @@ export interface BulkFeedbackEvent {
 	share_rejection_reason?: boolean;
 }
 
-export interface SearchQuery {
-	page: number;
-	limit: number;
-	job_post: string | number;
-	stages?: string;
-	stage_action?: string;
-	selected_stage?: string;
-	[key: string]: any;
-}
-
 export interface BulkCvDownloadPayload {
 	current_application_stage?: string;
 	job_post: string | number;
 	selected_applications: string[];
 	all_applications: boolean;
-	search_query: SearchQuery;
+	search_query: Params;
 }

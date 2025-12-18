@@ -1403,7 +1403,7 @@ export class TalentAcquisitionService {
 	}
 
 	downloadBulkCvs({ payload }: { payload: BulkCvDownloadPayload }) {
-		this.http.post(apiPaths.admin.talentAcquisition.cvdownload, payload).subscribe(() => {
+		this.http.post(apiPaths.admin.talentAcquisition.bulkCvDownload, payload).subscribe(() => {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('man_power_plan.generating_report'),
 			});

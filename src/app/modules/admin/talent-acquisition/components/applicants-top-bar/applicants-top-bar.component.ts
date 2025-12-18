@@ -14,9 +14,11 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
-import { JobPost, SearchQuery } from '@shared/models/job-post-item.model';
+import { JobPost } from '@shared/models/job-post-item.model';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { Params } from '@angular/router';
+
 @Component({
 	selector: 'hyr-applicants-top-bar',
 	templateUrl: './applicants-top-bar.component.html',
@@ -24,6 +26,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 })
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() isAllPagesSelected = false;
+	@Input() applicationsLimits = DEFAULT_LIST_LIMIT;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() jobDetails?: JobPost;
@@ -104,8 +107,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	};
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	applicationsLimits = DEFAULT_LIST_LIMIT;
-	searchQuery?: SearchQuery;
 	canBulkCvDownload = false;
 
 	constructor(
@@ -332,11 +333,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		);
 	}
 
-	generateSearchQuery(): SearchQuery {
+	generateSearchQuery(): Params {
 		const { pagination } = this.paginationService;
 		const { _id: stageId, name: stageName } = this.activeStage || {};
 
-		const searchQuery: SearchQuery = {
+		const searchQuery: Params = {
 			page: pagination.page || 1,
 			limit: this.applicationsLimits,
 			job_post: this.jobId,
