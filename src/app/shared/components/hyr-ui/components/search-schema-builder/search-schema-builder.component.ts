@@ -184,11 +184,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			};
 
 			if (hasValue) {
-				const paramsToDelete = [targetInput.key];
+				const paramsToDelete = [];
 
 				// only delete range params if slider
 				if (targetInput.type === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
 					paramsToDelete.push(`${targetInput.key}_from`, `${targetInput.key}_to`);
+				} else {
+					paramsToDelete.push(targetInput.key);
 				}
 
 				this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
