@@ -523,8 +523,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_FILE
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.REQUESTED_CANCELLED) {
