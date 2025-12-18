@@ -230,7 +230,7 @@ export interface BulkFeedbackEvent {
 
 export interface BulkCvDownloadPayload {
 	current_application_stage?: string;
-	job_post: string | number;
+	job_post: string;
 	selected_applications: string[];
 	all_applications: boolean;
 	search_query: Params;
