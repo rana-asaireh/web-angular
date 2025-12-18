@@ -131,7 +131,7 @@ export class JobPostListService {
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
-			key: JOB_POST_ITEM_ACTIONS.GENERATE_FILE,
+			key: JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT,
 			label: 'man_power_plan.generate_accepted_applicants_report',
 			roles: [FIXED_ROLES.super_admin.key],
 			icon: 'ri-file-download-line',
@@ -548,7 +548,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_FILE ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT ||
 					(jobPost?.is_pinned
 						? action.key === JOB_POST_ITEM_ACTIONS.UNPIN
 						: action.key === JOB_POST_ITEM_ACTIONS.PIN)
@@ -564,7 +564,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_FILE
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
@@ -577,7 +577,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_FILE
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
@@ -588,7 +588,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_FILE
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.SUGGESTED_JOB) {
@@ -868,8 +868,8 @@ export class JobPostListService {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
-	generateJobFile({ id }: { id: string }): Observable<any> {
-		return this.http.get(apiPaths.admin.jobPosting.jobFile.replace('{id}', id));
+	generateAcceptedApplicantsReport({ id }: { id: string }): Observable<object> {
+		return this.http.get(apiPaths.admin.jobPosting.generateAcceptedApplicantsReportFile.replace('{id}', id));
 	}
 	generateJobReport(id: string): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.jobReport.replace('{id}', id));

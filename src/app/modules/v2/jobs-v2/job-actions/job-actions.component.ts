@@ -165,8 +165,8 @@ export class JobActionsComponent implements OnInit {
 		);
 	}
 
-	generateFile(): void {
-		this.jobPostListService.generateJobFile({ id: this.jobPost._id }).subscribe({
+	generateAcceptedApplicantsReport(): void {
+		this.jobPostListService.generateAcceptedApplicantsReport({ id: this.jobPost._id }).subscribe({
 			next: () => {
 				this.toastService.showToastMessage({
 					message: this.translate.instant(
@@ -450,8 +450,8 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
 			this.exportApplications();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_FILE) {
-			this.generateFile();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT) {
+			this.generateAcceptedApplicantsReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
 			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
