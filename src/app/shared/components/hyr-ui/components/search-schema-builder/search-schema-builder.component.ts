@@ -147,7 +147,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				) {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
 						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-							filterName: filterKey,
+							filterNames: [filterKey],
 						});
 					});
 				}
@@ -184,8 +184,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			};
 
 			if (hasValue) {
-				this.filtersV2Service.deleteMultipleQueryParameters({
-					filterNames: [targetInput.key, `${targetInput.key}_from`, `${targetInput.key}_to`],
+				const paramsToDelete = [targetInput.key];
+
+				// only delete range params if slider
+				if (targetInput.type === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+					paramsToDelete.push(`${targetInput.key}_from`, `${targetInput.key}_to`);
+				}
+
+				this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+					filterNames: paramsToDelete,
 				});
 
 				targetInput.answer = [];
@@ -569,7 +576,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		const filterAnswer = filterInput.answer;
 
 		if (filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
-			affectedFilterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]) || 100;
+			affectedFilterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]);
 			filterInput.answer = [filterAnswer?.[filterAnswer?.length - 1]];
 		} else if (!filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
 			affectedFilterSection.config.max = 100;

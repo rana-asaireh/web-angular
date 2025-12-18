@@ -454,41 +454,22 @@ export class FiltersV2Service {
 		};
 	}
 
-	deleteQueryParameterFromCurrentRoute({ filterName }: { filterName: string }): void {
-		let updated = false;
-		const params = { ...this.route.snapshot.queryParams };
-
-		if (params?.[filterName]) {
-			delete params?.[filterName];
-			updated = true;
-		}
-
-		if (updated) {
-			this.router.navigate([], { queryParams: params });
-		}
-	}
-
-	deleteMultipleQueryParameters({ filterNames }: { filterNames: string[] }): void {
+	deleteQueryParameterFromCurrentRoute({ filterNames }: { filterNames: string[] }): void {
 		if (!filterNames?.length) {
 			return;
 		}
-
-		const params = { ...this.route.snapshot.queryParams };
 		let updated = false;
+		const params = { ...this.route.snapshot.queryParams };
 
 		filterNames.forEach(name => {
-			if (params[name] !== undefined) {
-				delete params[name];
+			if (params?.[name]) {
+				delete params?.[name];
 				updated = true;
 			}
 		});
 
 		if (updated) {
-			this.router.navigate([], {
-				queryParams: params,
-				skipLocationChange: false,
-				replaceUrl: false,
-			});
+			this.router.navigate([], { queryParams: params });
 		}
 	}
 
