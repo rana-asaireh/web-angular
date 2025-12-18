@@ -278,6 +278,8 @@ export interface SchemaConfig {
 	includeUrlQueryParams?: boolean;
 	customDropdownSearchKey?: string;
 	isAggregationInput?: boolean;
+	hideFilterSection?: boolean;
+	hidesAndResetsFiltersWhenHasValue?: string[];
 }
 
 export interface DateObjectFormat {
