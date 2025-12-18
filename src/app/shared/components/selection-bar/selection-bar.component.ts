@@ -27,6 +27,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
 	@Input() activeStage!: Stage;
+
 	allSelected = false;
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
