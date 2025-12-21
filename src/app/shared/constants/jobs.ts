@@ -84,6 +84,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	APPROVE_VACANCY: 'approve_vacancy',
 	REJECT_VACANCY: 'reject_vacancy',
 	CANCEL_APPROVAL: 'cancel_approval',
+	GENERATE_ACCEPTED_APPLICANTS_REPORT: 'generate_accepted_applicants_report',
 };
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',

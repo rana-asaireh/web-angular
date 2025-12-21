@@ -131,6 +131,13 @@ export class JobPostListService {
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
+			key: JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT,
+			label: 'man_power_plan.generate_accepted_applicants_report',
+			roles: [FIXED_ROLES.super_admin.key],
+			icon: 'ri-file-download-line',
+			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT_APPLICANTS_REPORT,
+		},
+		{
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
 			label: 'man_power_plan.export_applications',
 			roles: [FIXED_ROLES.recruiter.key],
@@ -211,6 +218,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			permission: ADMIN_ROLES.JOB_POST_UPDATE,
 		},
+
 		this.cancelApprovalAction,
 	];
 
@@ -540,6 +548,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT ||
 					(jobPost?.is_pinned
 						? action.key === JOB_POST_ITEM_ACTIONS.UNPIN
 						: action.key === JOB_POST_ITEM_ACTIONS.PIN)
@@ -554,7 +563,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
@@ -566,7 +576,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
@@ -576,7 +587,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.SUGGESTED_JOB) {
@@ -856,6 +868,9 @@ export class JobPostListService {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
+	generateAcceptedApplicantsReport({ id }: { id: string }): Observable<object> {
+		return this.http.get(apiPaths.admin.jobPosting.generateAcceptedApplicantsReportFile.replace('{id}', id));
+	}
 	generateJobReport(id: string): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.jobReport.replace('{id}', id));
 	}

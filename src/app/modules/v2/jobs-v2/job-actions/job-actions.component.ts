@@ -165,6 +165,18 @@ export class JobActionsComponent implements OnInit {
 		);
 	}
 
+	generateAcceptedApplicantsReport(): void {
+		this.jobPostListService.generateAcceptedApplicantsReport({ id: this.jobPost._id }).subscribe({
+			next: () => {
+				this.toastService.showToastMessage({
+					message: this.translate.instant(
+						'man_power_plan.the_accepted_applicants_report_will_be_sent_to_your_email',
+					),
+				});
+			},
+		});
+	}
+
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe({
 			next: () => {
@@ -438,8 +450,8 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
 			this.exportApplications();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
-			this.generateReport();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT) {
+			this.generateAcceptedApplicantsReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
 			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
