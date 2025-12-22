@@ -88,8 +88,10 @@
 						class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 					>
 						<div class="d-flex justify-content-between">
-							<hyr-text [text]="schema.label"></hyr-text>
-							<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
+							<div class="d-flex">
+								<hyr-text [text]="schema.label"></hyr-text>
+								<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
+							</div>
 							<div
 								*ngIf="enableVisibiltyBoxOrgStructureUnits"
 								class="d-flex mt-1 visibility-input-container"
