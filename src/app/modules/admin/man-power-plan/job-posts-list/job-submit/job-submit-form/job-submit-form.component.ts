@@ -2852,7 +2852,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (businessPartnerSchema) {
 				businessPartnerSchema.options = this.convertAdminsToOptions(this.businessPartnersList?.docs || []);
 				if (!firstCall) {
-					this.assignDefaultBusinessPartners(level);
+					this.assignDefaultBusinessPartners({ level });
 				}
 			}
 
@@ -2932,7 +2932,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	assignDefaultBusinessPartners(level: Level): void {
+	assignDefaultBusinessPartners({ level }: { level: Level }): void {
 		const businessPartnerSchema = this.orgStructureLevelBusinessPartnersSchemas.find(
 			({ key }) =>
 				key === this.jobPostSubmitService.getLevelControlName('orgStructureLevelBusinessPartners', level),

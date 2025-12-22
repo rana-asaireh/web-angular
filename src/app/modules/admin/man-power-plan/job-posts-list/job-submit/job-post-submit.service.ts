@@ -35,7 +35,6 @@ import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
-import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -52,7 +51,6 @@ export class JobPostSubmitService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
-		private translateService: TranslateService,
 	) {}
 
 	initPermissions(): void {
@@ -101,27 +99,6 @@ export class JobPostSubmitService {
 				})
 				.join(', ');
 		}
-	}
-
-	getLevelSelectedUnitBusinessPartners(
-		selectedUnitId: string,
-		level: Level,
-		jobBusinessPartners?: UnitApprover[],
-	): string {
-		if (jobBusinessPartners) {
-			const businessPartner = jobBusinessPartners.find(partner => partner.unit_id === selectedUnitId);
-			return this.joinNames((businessPartner?.admins as User[]) || []);
-		}
-		const unit = (level.units as Array<Unit>).find(u => {
-			return u._id === selectedUnitId;
-		});
-		return this.joinNames((unit?.business_partners as Admin[]) || []);
-	}
-
-	joinNames(users: Array<User | Admin>): string {
-		return users
-			.map(user => this.fullNamePipe.transform(user))
-			.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	getLevelSelectedUnitApproves(selectedUnitId: string, level: Level, jobApprovers?: Approver[]): string {
@@ -484,7 +461,7 @@ export class JobPostSubmitService {
 		const businessPartnersFormGroup = {};
 		jobPost?.basic_details?.business_partners?.forEach(businessPartner => {
 			const businessPartnerUnit = jobPost.basic_details.org_structure_units?.find(
-				unit => unit._id === businessPartner.unit_id,
+				({ _id }) => _id === businessPartner.unit_id,
 			);
 			if (!businessPartnerUnit?.level) {
 				return;
@@ -616,7 +593,6 @@ export class JobPostSubmitService {
 			...(jobRequestLimited && {
 				jobRequestEndDate: generateDateObject(jobPost.basic_details.job_request_limited.to),
 				businessPartners: jobPost.basic_details.business_partners?.map((unit: any) => unit._id),
-				businessPartnersItem: jobPost.basic_details.business_partners,
 			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,

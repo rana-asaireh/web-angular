@@ -35,7 +35,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
-	@Input() businessPartnersList: any | null = null;
+	@Input() businessPartnersList?: AdminsList;
 	@Input() adminsList!: AdminsList;
 	@Input() availableLanguages: Language[] = [];
 	@Output() formSubmitted = new EventEmitter();
