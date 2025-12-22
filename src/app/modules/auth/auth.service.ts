@@ -37,6 +37,7 @@ import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/const
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { isRememberMe } from '@shared/utilities/helpers';
+import { GlobalSyncService } from '@shared/services/global-sync.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -69,6 +70,7 @@ export class AuthService {
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
 		private nextJsIntegrationService: NextJsIntegrationService,
+		private globalSync: GlobalSyncService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -715,6 +717,9 @@ export class AuthService {
 					this.inactivityService.tabChangeRevalidation({
 						expiredTokenTime,
 						isHandleTokenRefresh,
+					});
+					this.globalSync.broadcast('auth-change', {
+						redirectTo: this.currentUserService.getUserDefaultPage(),
 					});
 					this.showLoginSuccessMessage();
 					if (returnUrl) {
