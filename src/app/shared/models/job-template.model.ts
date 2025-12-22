@@ -2,7 +2,7 @@ import { PaginatedResponse } from './paginated.model';
 import { Sector } from './sectors.model';
 import { FunctionalArea } from './functional-areas.model';
 import { DropdownListItem } from './dropdown-list-item.model';
-import { ExcelOrgStructureAdminsUnit, HiringManager } from './job-post.model';
+import { ExcelOrgStructureAdminsUnit, HiringManager, UnitApprover } from './job-post.model';
 import { Approver } from './approver.model';
 import { Admin } from './admin.model';
 import { CreatedBy } from './hiring-offer.model';
@@ -33,6 +33,7 @@ export interface JobTemplate {
 	recruiters?: Admin[];
 	approvers?: Approver[];
 	hiring_managers?: HiringManager[];
+	business_partners?: UnitApprover[];
 	created_by?: CreatedBy;
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; job_title: string };
@@ -75,4 +76,5 @@ export interface BulkJobTemplateObject {
 	job_code?: string;
 	job_title?: string;
 	translations: BulkJobTemplateFieldsTranslations;
+	business_partners?: ExcelOrgStructureAdminsUnit[];
 }

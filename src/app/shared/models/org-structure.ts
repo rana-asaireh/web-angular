@@ -71,6 +71,7 @@ export interface HiringManager {
 export interface Unit {
 	approvers?: any;
 	hiring_managers?: Admin[];
+	business_partners?: Admin[];
 	level?: { name: string; _id: string };
 	parent?: string;
 	name?: string;

@@ -12,6 +12,7 @@ export class JobTabsGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||

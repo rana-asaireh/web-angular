@@ -141,6 +141,7 @@ export class JobTemplateService {
 			orgStructureUnits,
 			approversOrgStructureUnits,
 			hiringManagersOrgStructureUnits,
+			businessPartnersOrgStructureUnits,
 		} = this.jobPostImportService.fillUnitsData(orgStructureUnitsData);
 		const [
 			title,
@@ -190,6 +191,7 @@ export class JobTemplateService {
 			job_code: jobCode,
 			job_title: jobTitle,
 			translations: generateTranslationsFromImports({ headers, values }),
+			business_partners: businessPartnersOrgStructureUnits.length ? businessPartnersOrgStructureUnits : undefined,
 		};
 	}
 
@@ -213,7 +215,7 @@ export class JobTemplateService {
 				 <span class="fs-14 font-weight-normal  text-danger">${message}</span>`;
 			}
 		});
-		modal.componentInstance.body = `<div class='d-flex flex-column'> 
+		modal.componentInstance.body = `<div class='d-flex flex-column'>
 			<i class="ri-error-warning-fill text-danger align-self-center fs-25"></i>
             ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
 				return acc + errorMsg + '</div>';
@@ -227,21 +229,5 @@ export class JobTemplateService {
 		return this.http.post(apiPaths.admin.jobTemplates.bulkUploadJobTemplate, cvs, {
 			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
 		});
-	}
-	getCellValue(data: any): string {
-		if (data?.richText) {
-			data = data.richText
-				?.map((obj: any) => obj?.text?.trim())
-				?.filter((item: any) => item)
-				?.join('');
-		} else if (data?.formula) {
-			data = data.formula === 'TRUE()' ? true : false;
-		}
-		if (data === 'TRUE') {
-			data = true;
-		} else if (data === 'FALSE') {
-			data = false;
-		}
-		return data;
 	}
 }

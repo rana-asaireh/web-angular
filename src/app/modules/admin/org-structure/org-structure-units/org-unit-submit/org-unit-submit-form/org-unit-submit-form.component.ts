@@ -35,6 +35,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
+	@Input() businessPartnersList: any | null = null;
 	@Input() adminsList!: AdminsList;
 	@Input() availableLanguages: Language[] = [];
 	@Output() formSubmitted = new EventEmitter();
@@ -65,6 +66,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
+		placeholder: 'others.select',
+		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
+		config: {
+			multiple: true,
+			isSearchable: true,
+		},
+	});
+	BusinessPartner: InputBase<string[]> = new Dropdown({
+		key: 'business_partners',
+		label: 'settings.org_structure.unit.BusinessPartner',
 		placeholder: 'others.select',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
@@ -129,14 +140,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 
 	initializeForm(): void {
-		const { level, parent, can_assign_recruiter, hiring_managers } = this.unit || {};
+		const { level, parent, can_assign_recruiter, hiring_managers, business_partners } = this.unit || {};
 		this.level.value = (level as any) || '';
 		this.parent.value = (parent as any) || '';
+		this.BusinessPartner.value = business_partners?.map(({ _id }) => _id) || [];
 		this.canAssignRecruiter.value = can_assign_recruiter || false;
 		this.hiringManagers.value = hiring_managers?.map(({ _id }) => _id) || [];
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.level,
 			this.parent,
+			this.BusinessPartner,
 			this.hiringManagers,
 			this.canAssignRecruiter,
 		]);
@@ -250,6 +263,9 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		}
 		if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
 			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+		}
+		if (changes.businessPartnersList && this.businessPartnersList?.docs?.length) {
+			this.BusinessPartner.options = this.mapHiringMangersToDropOptions(this.businessPartnersList.docs);
 		}
 		const admins = this.adminsList?.docs;
 		if (changes.adminsList) {

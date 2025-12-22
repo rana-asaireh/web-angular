@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Admin } from '@shared/models/admin.model';
@@ -36,12 +35,14 @@ import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
+	canEditBusinessPartners = false;
 	canEditApprovers = false;
 	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
@@ -52,6 +53,7 @@ export class JobPostSubmitService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
+		private translateService: TranslateService,
 	) {}
 
 	initPermissions(): void {
@@ -60,6 +62,7 @@ export class JobPostSubmitService {
 		this.canEditHiringManagers =
 			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);
+		this.canEditBusinessPartners = this.canEditHiringManagers;
 		this.canEditApprovers =
 			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_APPROVERS);
@@ -76,10 +79,6 @@ export class JobPostSubmitService {
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level?.name) + level?.order;
-	}
-
-	getLevelSelectedUint(form: FormGroup, level: Level): any {
-		return form.get('orgStructureLevels')?.get(this.getLevelControlName('orgStructureLevels', level))?.value;
 	}
 
 	getLevelSelectedUnitHiringManagers(
@@ -104,6 +103,27 @@ export class JobPostSubmitService {
 				})
 				.join(', ');
 		}
+	}
+
+	getLevelSelectedUnitBusinessPartners(
+		selectedUnitId: string,
+		level: Level,
+		jobBusinessPartners?: UnitApprover[],
+	): string {
+		if (jobBusinessPartners) {
+			const businessPartner = jobBusinessPartners.find(partner => partner.unit_id === selectedUnitId);
+			return this.joinNames((businessPartner?.admins as User[]) || []);
+		}
+		const unit = (level.units as Array<Unit>).find(u => {
+			return u._id === selectedUnitId;
+		});
+		return this.joinNames((unit?.business_partners as Admin[]) || []);
+	}
+
+	joinNames(users: Array<User | Admin>): string {
+		return users
+			.map(user => this.fullNamePipe.transform(user))
+			.join(this.translateService.instant('others.comma_v4'));
 	}
 
 	getLevelSelectedUnitApproves(selectedUnitId: string, level: Level, jobApprovers?: Approver[]): string {
@@ -220,6 +240,7 @@ export class JobPostSubmitService {
 			stage_template,
 			publishingDate,
 			hiring_program,
+			businessPartners,
 		} = formData;
 
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -234,6 +255,7 @@ export class JobPostSubmitService {
 			budgeted: !!budgeted,
 			number_of_vacancies: numberOfVacancies,
 			hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+			business_partners: businessPartners?.length ? businessPartners : undefined,
 			...(jobRequestLimited && {
 				job_request_limited: {
 					from: yearMonthDay(jobRequestStartDate),
@@ -461,6 +483,25 @@ export class JobPostSubmitService {
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
 		});
+		const businessPartnersFormGroup = {};
+		jobPost?.basic_details?.business_partners?.forEach(businessPartner => {
+			const businessPartnerUnit = jobPost.basic_details.org_structure_units?.find(
+				unit => unit._id === businessPartner.unit_id,
+			);
+			if (!businessPartnerUnit?.level) {
+				return;
+			}
+			const unitBusinessPartners =
+				businessPartnersFormGroup[
+					this.getLevelControlName('orgStructureLevelBusinessPartners', businessPartnerUnit.level as Level)
+				] || [];
+			businessPartner.admins.forEach(admin => {
+				unitBusinessPartners.push(admin._id);
+			});
+			businessPartnersFormGroup[
+				this.getLevelControlName('orgStructureLevelBusinessPartners', businessPartnerUnit.level as Level)
+			] = unitBusinessPartners;
+		});
 		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
@@ -566,6 +607,7 @@ export class JobPostSubmitService {
 			levelsApprovers: jobPost.basic_details.approvers?.map((unit: any) => unit._id),
 			orgStructureLevelApprovers: approversFormGroup,
 			orgStructureLevelHiringManagers: hiringManagersFormGroup,
+			orgStructureLevelBusinessPartners: businessPartnersFormGroup,
 			levelsApproversItem: jobPost.basic_details.approvers,
 			budgeted: jobPost.basic_details.budgeted,
 			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
@@ -575,6 +617,8 @@ export class JobPostSubmitService {
 			}),
 			...(jobRequestLimited && {
 				jobRequestEndDate: generateDateObject(jobPost.basic_details.job_request_limited.to),
+				businessPartners: jobPost.basic_details.business_partners?.map((unit: any) => unit._id),
+				businessPartnersItem: jobPost.basic_details.business_partners,
 			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,

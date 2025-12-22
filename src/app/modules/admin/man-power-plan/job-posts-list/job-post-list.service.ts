@@ -79,7 +79,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
 			label: 'man_power_plan.generate_report',
-			roles: [],
+			roles: [FIXED_ROLES.business_partner.key],
 			permission: [ADMIN_ROLES.JOB_POST_REPORT],
 			confirmationLabel: 'man_power_plan.generate_report',
 			icon: 'ri-file-list-line',

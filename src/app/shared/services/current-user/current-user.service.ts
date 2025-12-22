@@ -470,6 +470,8 @@ export class CurrentUserService {
 					return 'admin/man-power-plan/shared-applicants';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
+				} else if (this.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+					return 'admin/man-power-plan/published-jobs';
 				} else {
 					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
 						this.hasPermission(role[0]),

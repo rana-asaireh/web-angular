@@ -75,7 +75,7 @@ export class TreeViewChildComponent implements OnInit {
 			this.toggleBtnClicked.emit({ item, expand: true });
 		}
 	}
-	getHiringApproversNames(list: Admin[]): string[] {
+	getUsersFullNames(list: Admin[]): string[] {
 		return list.map(item => {
 			return item.full_name;
 		});

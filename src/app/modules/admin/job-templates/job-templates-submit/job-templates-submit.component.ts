@@ -100,6 +100,12 @@ export class JobTemplatesSubmitComponent implements OnInit {
 					admins: event.hiring_managers[levelId],
 				};
 			}),
+			business_partners: Object.keys(event.business_partners).map(levelId => {
+				return {
+					unit_id: event.org_structure_units[levelId],
+					admins: event.business_partners[levelId],
+				};
+			}),
 			approvers: Object.keys(event.approvers).map(levelId => {
 				return {
 					unit_id: event.org_structure_units[levelId],
