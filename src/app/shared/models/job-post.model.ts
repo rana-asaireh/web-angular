@@ -257,9 +257,9 @@ export interface HiringManager {
 }
 
 export interface BuisnessPartner {
-	admins: AdminUser[];
-	_id: string;
-	unit_id: string;
+	admins?: AdminUser[];
+	_id?: string;
+	unit_id?: string;
 }
 
 export interface BasicDetailsPopulated {

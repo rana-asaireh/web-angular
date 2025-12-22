@@ -85,6 +85,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
 import { isEmptyValue } from '@shared/utilities/helpers';
 import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
+import { Params } from '@angular/router';
+import { BuisnessPartner } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -104,7 +106,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() jobHiringManagers: HiringManager[] | undefined;
-	@Input() jobBusinessPartners: UnitApprover[] | undefined;
+	@Input() jobBusinessPartners?: BuisnessPartner[];
 	@Input() jobApprovers: Approver[] | undefined;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;
@@ -1006,7 +1008,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobJoiningDateSchema: InputBase | undefined;
 	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
-	businessPartnersOptions: any[] = [];
+	businessPartnersOptions: Option[] = [];
 	orgStructureLevelsObj: any = {};
 	stageList: Stage[] = [];
 	registrationForms: RegistrationForm[] = [];
@@ -1153,7 +1155,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructureEnabled = false;
 	stageTemplatesEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
-	filteredBusinessPartners: { [param: string]: string } = {};
+	filteredBusinessPartners: Params = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
 	isNomineeShown = true;

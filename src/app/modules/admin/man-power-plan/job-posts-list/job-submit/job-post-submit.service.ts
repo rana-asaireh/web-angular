@@ -470,7 +470,7 @@ export class JobPostSubmitService {
 				businessPartnersFormGroup[
 					this.getLevelControlName('orgStructureLevelBusinessPartners', businessPartnerUnit.level as Level)
 				] || [];
-			businessPartner.admins.forEach(admin => {
+			businessPartner?.admins?.forEach(admin => {
 				unitBusinessPartners.push(admin._id);
 			});
 			businessPartnersFormGroup[
