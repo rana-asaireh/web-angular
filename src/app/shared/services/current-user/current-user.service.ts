@@ -80,17 +80,7 @@ export class CurrentUserService {
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
-	private updateUserSession(): void {
-		const currentUserData = this.getUserData();
-		if (currentUserData) {
-			const rememberMe = !!localStorage.getItem('user');
-			if (rememberMe) {
-				this.localStorageService.setLocalStorageItem('user', JSON.stringify(currentUserData));
-			} else {
-				this.localStorageService.setSessionStorageItem('user', JSON.stringify(currentUserData));
-			}
-		}
-	}
+
 	// TODO: we should receive language object not just string
 	async switchLanguage(
 		lang: string,
@@ -130,8 +120,6 @@ export class CurrentUserService {
 		} else {
 			this.onSwitchPreferredLanguage(lang);
 		}
-
-		this.updateUserSession();
 	}
 
 	addRTL(): void {
@@ -255,19 +243,10 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(
-		userData: UserData,
-		rememberUser: boolean | string,
-		isWithHandlingUserDataSetId = true,
-		setUserCookie = true,
-		callback?: () => void,
-	): void {
+	setUserData(userData: UserData, rememberUser: boolean | string, setUserCookie = true, callback?: () => void): void {
 		const shouldRemember = Boolean(rememberUser);
 		const handleUserDataProcess = () => {
 			this.clearUserDataAndSessionFromLocalStorage();
-			if (isWithHandlingUserDataSetId) {
-				this.handleUserDataSetId(userData);
-			}
 
 			if (shouldRemember) {
 				this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
@@ -285,17 +264,6 @@ export class CurrentUserService {
 		}
 
 		this.profilePictureObservable.next(userData.user?.profile_picture);
-	}
-
-	handleUserDataSetId(userData: UserData): void {
-		const random = Math.random();
-		if (!this.previousUserDataSetId) {
-			this.previousUserDataSetId = random;
-			userData.userDataSetId = random;
-		} else {
-			this.previousUserDataSetId = userData.userDataSetId;
-			userData.userDataSetId = random;
-		}
 	}
 
 	/**
@@ -357,9 +325,7 @@ export class CurrentUserService {
 		const currentUserData = this.getUserData();
 		currentUserData.user.profile_picture = profilePicture;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe, false, true, () =>
-			this.profilePictureObservable.next(profilePicture),
-		);
+		this.setUserData(currentUserData, rememberMe, true, () => this.profilePictureObservable.next(profilePicture));
 	}
 
 	// publish user data to subscribers
@@ -575,18 +541,12 @@ export class CurrentUserService {
 	 * set user's multi-factor authentication true or false
 	 * @returns void
 	 */
-	setMultiFactorAuthentication({
-		isMfaEnabled,
-		isWithHandlingUserDataSetId = true,
-	}: {
-		isMfaEnabled: boolean;
-		isWithHandlingUserDataSetId?: boolean;
-	}): void {
+	setMultiFactorAuthentication({ isMfaEnabled }: { isMfaEnabled: boolean }): void {
 		const currentUserData = this.getUserData();
 		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
 
-		this.setUserData(currentUserData, rememberMe, isWithHandlingUserDataSetId);
+		this.setUserData(currentUserData, rememberMe);
 	}
 
 	canDoActionOnJobApplication(): boolean {

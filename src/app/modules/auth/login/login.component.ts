@@ -429,6 +429,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 					});
 				}
 				this.isLoading = false;
+				this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 			},
 			error => {
 				this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
@@ -511,7 +512,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 		} else if (loginProvider.name === LOGIN_PROVIDERS.NAFATH) {
 			this.loginWithNafath();
 		}
-		this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 	}
 
 	loginWithNafath(): void {
@@ -519,7 +519,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 
 	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUserService.setUserData(data, rememberMe, true, true, () => {
+		this.currentUserService.setUserData(data, rememberMe, true, () => {
 			this.currentUserService.pushLoginEventToDataLayer();
 			this.authService.onLoginPassed(this.returnUrl);
 			this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });

@@ -11,6 +11,7 @@ import { User } from '@shared/models/user.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { RecaptchaService } from 'src/app/modules/auth/recaptcha.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { GlobalSyncService } from '@shared/services/global-sync.service';
 
 @Component({
 	selector: 'hyr-change-multi-factor-form',
@@ -29,6 +30,7 @@ export class ChangeMultiFactorFormComponent implements OnInit, OnDestroy {
 		private authService: AuthService,
 		private recaptchaService: RecaptchaService,
 		private usersService: UsersService,
+		private globalSync: GlobalSyncService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,9 +44,9 @@ export class ChangeMultiFactorFormComponent implements OnInit, OnDestroy {
 			this.user = user;
 			this.currentUserService.setMultiFactorAuthentication({
 				isMfaEnabled: this.user.multi_factor_authentication_enabled,
-				isWithHandlingUserDataSetId: false,
 			});
 		});
+		this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 	}
 
 	enableMultiFactorAuthentication(): void {

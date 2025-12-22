@@ -5,7 +5,6 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
-import { GlobalSyncService } from '@shared/services/global-sync.service';
 
 @Component({
 	selector: 'hyr-login-activity-list',
@@ -21,7 +20,6 @@ export class LoginActivityListComponent implements OnInit {
 		public paginationService: PaginationService,
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
-		private globalSync: GlobalSyncService,
 	) {}
 
 	ngOnInit(): void {
@@ -52,7 +50,6 @@ export class LoginActivityListComponent implements OnInit {
 		this.currentUserService.logOutSession({ sessionId: session?._id }).subscribe({
 			next: () => {
 				this.getLoginActivityList({ page: this.paginationService.pagination.page });
-				this.globalSync.broadcast('auth-change', { redirectTo: '/auth' });
 			},
 		});
 	}
