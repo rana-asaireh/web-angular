@@ -361,6 +361,19 @@ export class FiltersV2Service {
 		};
 	}
 
+	// for handle filter options count
+	filterOptionsCountController(filterInput: DynamicInput): void {
+		if (filterInput.config?.cachedOptions) {
+			filterInput.config.cachedOptions = filterInput.options;
+		}
+		if (filterInput.options) {
+			filterInput.options =
+				filterInput.options.length > this.OPTIONS_LIMIT
+					? filterInput.options?.slice(0, this.OPTIONS_LIMIT)
+					: filterInput.options?.slice(0, filterInput.options?.length);
+		}
+	}
+
 	submitSearch(
 		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
 		input?: DynamicInput,
