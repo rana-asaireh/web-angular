@@ -280,32 +280,8 @@
 						</span>
 
 						<div
-							class="w-100 d-md-flex flex-md-wrap align-items-stretch px-2 row-gap-1"
-							*ngIf="!jobPostSubmitService.canEditBusinessPartners"
-						>
-							<div
-								class="w-100 col-lg-4 col-xxl-3 px-2"
-								*ngFor="let level of selectedOrgStructure.levels; index as i"
-							>
-								<div
-									class="d-flex badge-pill rounded text-primary primary-border text-capitalize bg-primary-100 p-2"
-								>
-									<div class="py-1">
-										<span>{{ level.name }}</span>
-										<span
-											*ngIf="orgStructureLevelsObj[level._id].businessPartner as businessPartner"
-											class="text-black"
-										>
-											<span class="mx-1">:</span>
-											{{ businessPartner }}
-										</span>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div
 							class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2"
-							*ngIf="jobPostSubmitService.canEditBusinessPartners"
+							*ngIf="visibilityFormStatus?.org_structure"
 						>
 							<div
 								class="w-100 col-lg-4 col-xxl-3 px-2"

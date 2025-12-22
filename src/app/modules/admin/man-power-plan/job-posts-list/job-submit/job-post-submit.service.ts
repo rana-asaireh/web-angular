@@ -42,7 +42,6 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
-	canEditBusinessPartners = false;
 	canEditApprovers = false;
 	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
@@ -62,7 +61,6 @@ export class JobPostSubmitService {
 		this.canEditHiringManagers =
 			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);
-		this.canEditBusinessPartners = this.canEditHiringManagers;
 		this.canEditApprovers =
 			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_APPROVERS);

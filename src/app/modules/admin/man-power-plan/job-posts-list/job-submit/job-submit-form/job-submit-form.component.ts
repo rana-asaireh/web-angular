@@ -2892,15 +2892,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					firstCall ? this.jobHiringManagers : undefined,
 				);
 			}
-			if (!this.jobPostSubmitService.canEditBusinessPartners) {
-				this.orgStructureLevelsObj[
-					level._id
-				].businessPartner = this.jobPostSubmitService.getLevelSelectedUnitBusinessPartners(
-					selectedUnitId,
-					level,
-					firstCall ? this.jobBusinessPartners : undefined,
-				);
-			}
+
 			if (!this.jobPostSubmitService.canEditApprovers) {
 				this.orgStructureLevelsObj[level._id].approver = this.jobPostSubmitService.getLevelSelectedUnitApproves(
 					selectedUnitId,
