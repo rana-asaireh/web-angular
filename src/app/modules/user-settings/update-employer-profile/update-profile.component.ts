@@ -117,7 +117,6 @@ export class UpdateEmployerProfileComponent implements OnInit {
 						},
 						true,
 						true,
-						true,
 						() => {
 							this.toastService.show(
 								this.translateService.instant('multi_employer.profile_updated_successfully'),

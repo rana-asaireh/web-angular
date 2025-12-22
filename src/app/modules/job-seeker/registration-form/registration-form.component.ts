@@ -109,7 +109,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	}): void {
 		const currentUserData = this.currentUserService.getUserData();
 		currentUserData.user = { ...currentUserData.user, ...queueCvPopulatingMessageContent.jobseeker };
-		this.currentUserService.setUserData(currentUserData, true, true, true, () => location.reload());
+		this.currentUserService.setUserData(currentUserData, true, true, () => location.reload());
 	}
 
 	navigateToProfile(): void {
@@ -289,9 +289,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					userData.user.first_name = data.first_name;
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
-					this.currentUserService.setUserData(userData, true, false, true, () =>
-						this.onCompleteRegistration(),
-					);
+					this.currentUserService.setUserData(userData, true, true, () => this.onCompleteRegistration());
 				}
 			},
 			() => {
