@@ -4,7 +4,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ALL_OPTIONS_ID_CANCELLATION_REASONS } from '@shared/constants/general';
+import { OTHER_ID_CANCELLATION_REASONS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-cancel-job-post-modal',
@@ -17,7 +17,7 @@ export class CancelJobPostModalComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() hasHiringManagers = false;
 	@Output() formSubmitted = new EventEmitter();
-	ALL_OPTIONS_ID_CANCELLATION_REASONS = ALL_OPTIONS_ID_CANCELLATION_REASONS;
+	OTHER_ID_CANCELLATION_REASONS = OTHER_ID_CANCELLATION_REASONS;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 	cancellationReasons: DynamicInput = {

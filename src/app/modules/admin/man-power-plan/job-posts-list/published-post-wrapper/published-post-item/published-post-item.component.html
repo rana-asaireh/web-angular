@@ -20,8 +20,7 @@
 					class="d-flex justify-content-end col-12 col-xxl-auto"
 					[status]="jobPost.latest_status.status"
 					[showInRow]="true"
-				></hyr-job-post-pretty-status
-				>zxcz
+				></hyr-job-post-pretty-status>
 				<div
 					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xl-auto no-gutters font-weight-bold fs-16 justify-content-end"
 					*ngIf="jobPost.last_stage"
@@ -33,10 +32,10 @@
 						>{{ lastStageName }}</span
 					>
 				</div>
-				<div *ngIf="jobPost?.latest_status?.cancellation_reason">
+				<div *ngIf="cancellationReasonValue as cancellationReasonLabel">
 					<i
 						class="ri-information-line info-icon fs-27 cursor-pointer text-secondary"
-						[ngbPopover]="cancellationReasonValue"
+						[ngbPopover]="cancellationReasonLabel"
 						triggers="mouseenter:mouseleave"
 						popoverClass="popover-sm"
 					></i>

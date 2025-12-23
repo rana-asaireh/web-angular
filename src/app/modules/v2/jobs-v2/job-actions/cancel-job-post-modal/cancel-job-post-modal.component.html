@@ -5,7 +5,7 @@
 			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="cancellationReasons">
 			</hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
-				*ngIf="formGroup.value.cancellation_reason === ALL_OPTIONS_ID_CANCELLATION_REASONS"
+				*ngIf="formGroup.value.cancellation_reason === OTHER_ID_CANCELLATION_REASONS"
 				[formGroup]="formGroup"
 				[inputData]="reason"
 			>
