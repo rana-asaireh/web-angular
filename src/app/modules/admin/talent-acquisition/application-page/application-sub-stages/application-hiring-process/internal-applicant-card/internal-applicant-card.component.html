@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap justify-content-between">
+<div class="d-flex justify-content-between">
 	<div class="d-flex flex-column flex-md-row row-gap-2 align-items-md-center">
 		<div class="mr-3 align-self-start fit-height-content">
 			<hyr-image [width]="100" [height]="100" [url]="this.applicantData?.jobseeker?.profile_picture"></hyr-image>
@@ -8,7 +8,7 @@
 			<span *ngIf="applicantData?.jobseeker?.employee_id as employeeId">
 				{{ 'job_seeker.employee_number' | translate }}: <span class="text-primary">{{ employeeId }}</span></span
 			>
-			<div class="d-flex">
+			<div class="d-flex flex-wrap">
 				<span
 					class="font-weight-bolder text-heading text-truncate-sm-one-line"
 					*ngIf="applicantData?.jobseeker?.full_name as applicantName"
@@ -24,6 +24,7 @@
 			</span>
 			<span
 				>{{applicantData?.jobseeker?.current_city_of_residence?.translations?.[currentUserLanguage]?.job_post
+
 
 
 
