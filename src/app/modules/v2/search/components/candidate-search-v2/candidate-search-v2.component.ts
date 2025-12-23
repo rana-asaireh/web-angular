@@ -29,7 +29,7 @@ export class CandidateSearchV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	limit = DEFAULT_LIST_LIMIT;
 	candidateSearchSchema = [...candidateSearchSchema];
-	withDynamicFilter = false;
+	withDynamicFilter = true;
 	isEmployerSystem = false;
 	employerUserAbilityToSearchJobSeekers = false;
 	isLoading = false;
