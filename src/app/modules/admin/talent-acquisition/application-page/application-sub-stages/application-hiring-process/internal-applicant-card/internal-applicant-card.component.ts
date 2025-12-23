@@ -21,6 +21,10 @@ export class InternalApplicantCardComponent implements OnInit {
 		this.prepareOrgStructureLevelsData();
 	}
 
+	redirectToProfile(): void {
+		window.open('/admin/talent-acquisition/candidate-search/profile/' + this.applicantData.jobseeker._id, '_blank');
+	}
+
 	prepareOrgStructureLevelsData(): void {
 		const { sector, division, department, section } = this.applicantData;
 		const levels = [
