@@ -619,12 +619,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						});
 						this.businessPartnerInputs.push({
 							key: level._id,
-							label: '',
+							label: level.name,
 							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 							options: this.businessPartners,
 							config: {
 								multiple: true,
-								hideTopLabel: true,
 							},
 						});
 						this.approverInputs.push({
