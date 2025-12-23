@@ -1,6 +1,4 @@
 export const OLD_PATHS = {
-	UPDATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/update/:id',
-	CREATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/create',
 	LIST_DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
@@ -10,8 +8,6 @@ export const OLD_PATHS = {
 	USERS_GROUP: '/admin/users/group-users',
 	ACCESS_REQUESTS: '/admin/access-requests',
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
-	CRATE_ROLE: '/admin/roles/create',
-	UPDATE_ROLE: '/admin/roles/update/:id',
 	BANNED_CANDIDATES: '/admin/banned-candidates',
 	DICTIONARY: '/admin/dictionary',
 	AUDIT_LOG: '/admin/audit-log',
@@ -63,13 +59,9 @@ export const OLD_PATHS = {
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
-	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
-	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
 };
 
 export const NEW_PATHS = {
-	UPDATE_DYNAMIC_DOCUMENT: '/settings/dynamic-documents/update/:id',
-	CREATE_DYNAMIC_DOCUMENT: '/settings/dynamic-documents/create',
 	LIST_DYNAMIC_DOCUMENTS: '/settings/dynamic-documents/list',
 	BRANDING_THEME: '/settings/branding-theme/logo-and-theme',
 	REMINDERS: '/settings/reminders',
@@ -79,8 +71,6 @@ export const NEW_PATHS = {
 	USERS_GROUP: '/settings/users/users-group',
 	ACCESS_REQUESTS: '/settings/access-requests',
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
-	CREATE_ROLE: '/settings/roles/create',
-	UPDATE_ROLE: '/settings/roles/update/:id',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	DICTIONARY: '/settings/dictionary',
 	AUDIT_LOG: '/settings/audit-log',
@@ -131,13 +121,9 @@ export const NEW_PATHS = {
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/settings/sorting-criteria',
 	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs',
-	ROUTING_DOCS_CREATE: '/settings/offer-settings/routing-docs/create',
-	ROUTING_DOCS_UPDATE: '/settings/offer-settings/routing-docs/update/:id',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
-	[OLD_PATHS.UPDATE_DYNAMIC_DOCUMENT]: NEW_PATHS.UPDATE_DYNAMIC_DOCUMENT,
-	[OLD_PATHS.CREATE_DYNAMIC_DOCUMENT]: NEW_PATHS.CREATE_DYNAMIC_DOCUMENT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
@@ -147,8 +133,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.USERS_GROUP]: NEW_PATHS.USERS_GROUP,
 	[OLD_PATHS.ACCESS_REQUESTS]: NEW_PATHS.ACCESS_REQUESTS,
 	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
-	[OLD_PATHS.CRATE_ROLE]: NEW_PATHS.CREATE_ROLE,
-	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
 	[OLD_PATHS.BANNED_CANDIDATES]: NEW_PATHS.BANNED_CANDIDATES,
 	[OLD_PATHS.DICTIONARY]: NEW_PATHS.DICTIONARY,
 	[OLD_PATHS.AUDIT_LOG]: NEW_PATHS.AUDIT_LOG,
@@ -199,6 +183,4 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_ORG]: NEW_PATHS.JOB_VACANCY_REQUISITION_ORG,
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
 	[OLD_PATHS.ROUTING_DOCS_LIST]: NEW_PATHS.ROUTING_DOCS_LIST,
-	[OLD_PATHS.ROUTING_DOCS_CREATE]: NEW_PATHS.ROUTING_DOCS_CREATE,
-	[OLD_PATHS.ROUTING_DOCS_UPDATE]: NEW_PATHS.ROUTING_DOCS_UPDATE,
 };

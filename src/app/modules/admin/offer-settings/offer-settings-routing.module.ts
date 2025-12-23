@@ -56,13 +56,13 @@ const routes: Routes = [
 	{
 		path: 'routing-docs/create',
 		component: SubmitOfferLetterComponent,
-		canActivate: [RoutingDocCreateGuard, NewVersionNavigationGuard],
+		canActivate: [RoutingDocCreateGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
 	{
 		path: 'routing-docs/update/:id',
 		component: SubmitOfferLetterComponent,
-		canActivate: [RoutingDocUpdateGuard, NewVersionNavigationGuard],
+		canActivate: [RoutingDocUpdateGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
 	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
