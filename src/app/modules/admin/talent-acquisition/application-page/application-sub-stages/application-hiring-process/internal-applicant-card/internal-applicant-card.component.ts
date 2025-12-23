@@ -1,4 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ApplicantWeightedForm } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -14,11 +16,21 @@ export class InternalApplicantCardComponent implements OnInit {
 	isCollapsed = true;
 
 	currentUserLanguage = '';
-	constructor(private currentUserService: CurrentUserService, private translateService: TranslateService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+		private router: Router,
+		private ngbModalService: NgbActiveModal,
+	) {}
 
 	ngOnInit(): void {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.prepareOrgStructureLevelsData();
+	}
+
+	redirectToProfile(): void {
+		this.ngbModalService.close();
+		this.router.navigate(['admin/talent-acquisition/candidate-search/profile/' + this.applicantData.jobseeker._id]);
 	}
 
 	prepareOrgStructureLevelsData(): void {

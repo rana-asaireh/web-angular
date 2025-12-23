@@ -8,17 +8,23 @@
 			<span *ngIf="applicantData?.jobseeker?.employee_id as employeeId">
 				{{ 'job_seeker.employee_number' | translate }}: <span class="text-primary">{{ employeeId }}</span></span
 			>
-			<span
-				class="font-weight-bolder text-heading text-truncate-sm-one-line"
-				*ngIf="applicantData?.jobseeker?.full_name as applicantName"
-			>
-				{{ applicantName }}
-			</span>
+			<div class="d-flex">
+				<span
+					class="font-weight-bolder text-heading text-truncate-sm-one-line"
+					*ngIf="applicantData?.jobseeker?.full_name as applicantName"
+				>
+					{{ applicantName }}
+				</span>
+				<span (click)="redirectToProfile()" class="ml-1 text-primary text-underlined cursor-pointer">{{
+					'talent_acquisition.view_profile' | translate
+				}}</span>
+			</div>
 			<span *ngIf="applicantData?.jobseeker?.sector_experience">
 				{{ applicantData?.jobseeker?.sector_experience?.translations?.[currentUserLanguage]?.job_post}}
 			</span>
 			<span
 				>{{applicantData?.jobseeker?.current_city_of_residence?.translations?.[currentUserLanguage]?.job_post
+
 
 
 
