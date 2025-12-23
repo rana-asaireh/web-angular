@@ -65,7 +65,7 @@
 
 		<ng-container *ngSwitchCase="CONTROLLER_TYPES.DROPDOWN">
 			<hyr-dropdown
-				*ngIf="!input.config?.isFilterField"
+				*ngIf="!input.config?.isStandalone"
 				[input]="input"
 				[form]="form"
 				[size]="size"
@@ -81,8 +81,8 @@
 				(dropdownScrolled)="dropdownScrolled.emit($event)"
 			>
 			</hyr-dropdown>
-			<hyr-dropdown-filter
-				*ngIf="input.config?.isFilterField"
+			<hyr-dropdown-standalone
+				*ngIf="input.config?.isStandalone"
 				[input]="input"
 				[form]="form"
 				[size]="size"
@@ -97,7 +97,7 @@
 				(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
 				(dropdownScrolled)="dropdownScrolled.emit($event)"
 			>
-			</hyr-dropdown-filter>
+			</hyr-dropdown-standalone>
 		</ng-container>
 
 		<hyr-checkbox

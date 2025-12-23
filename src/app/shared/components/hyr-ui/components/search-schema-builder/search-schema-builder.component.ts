@@ -100,9 +100,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
-				filterInput.config
-					? (filterInput.config.isFilterField = true)
-					: (filterInput.config = { isFilterField: true });
+				filterInput.config = {
+					...filterInput.config,
+					isFilterField: true,
+					...(filterInput.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && { isStandalone: true }),
+				};
 				filterInput.keyReference = Math.random();
 				// to hide deleted items on reset
 				if (
@@ -256,7 +258,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					hideTopLabel: true,
 					custom_hint: '',
 					custom_hint_variable: '',
-					isFilterField: true,
 				};
 
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);

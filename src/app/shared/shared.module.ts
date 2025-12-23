@@ -29,6 +29,7 @@ import {
 	RadioComponent,
 	TextareaComponent,
 	TextBoxComponent,
+	DropdownStandaloneComponent,
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
@@ -188,7 +189,6 @@ import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-statu
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
-import { DropdownFilterComponent } from './components/form-inputs/components/dropdown-filter';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -204,7 +204,7 @@ const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
 	DropdownComponent,
-	DropdownFilterComponent,
+	DropdownStandaloneComponent,
 	RadioComponent,
 	CheckboxComponent,
 	TextareaComponent,

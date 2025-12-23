@@ -41,7 +41,6 @@ export const jobsRequisitionsSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 					multiple: true,
 					disableAddTag: true,
-					isFilterField: true,
 				},
 				key: 'availability_status',
 				label: 'status',

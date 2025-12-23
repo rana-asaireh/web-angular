@@ -81,12 +81,6 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		// scroll all the way up before firing the dropdownSearch event
 		const scrollContainer = this.select?.element?.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
-
-		if (this.searchChanged.observers.length === 0) {
-			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
-				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
-			});
-		}
 		this.term = event.term;
 		this.searchChanged.next(event.term);
 	}
@@ -188,6 +182,14 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	ngOnInit(): void {
+		if (this.input?.config?.isSearchable) {
+			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
+				if (this.input?.config?.isFilterField) {
+					this.select.filter(filterQuery);
+				}
+				this.dropdownSearch.emit({ data: { term: filterQuery }, input: this.input });
+			});
+		}
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
@@ -234,7 +236,8 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	searchInputUpdated(event: any): void {
-		this.select.filter(event.target.value);
+		const value = event.target.value;
+		this.input?.config?.isFilterField ? this.searchChanged.next(value) : this.select.filter(value);
 	}
 
 	/**
