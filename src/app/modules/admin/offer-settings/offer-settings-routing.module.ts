@@ -50,7 +50,7 @@ const routes: Routes = [
 	{
 		path: 'routing-docs',
 		component: OfferLettersListComponent,
-		canActivate: [RoutingDocListGuard],
+		canActivate: [RoutingDocListGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
 	{

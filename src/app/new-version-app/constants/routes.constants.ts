@@ -1,6 +1,4 @@
 export const OLD_PATHS = {
-	UPDATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/update/:id',
-	CREATE_DYNAMIC_DOCUMENT: '/admin/dynamic-documents/create',
 	LIST_DYNAMIC_DOCUMENTS: '/admin/dynamic-documents',
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
@@ -64,13 +62,9 @@ export const OLD_PATHS = {
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
 	QUESTION_BUILDER: '/admin/job-question-builder',
 	JOB_POST_EXTRA_FIELDS: '/admin/job-extra-fields',
-	CRATE_ROLE: '/admin/roles/create',
-	UPDATE_ROLE: '/admin/roles/update/:id',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/admin/extra-fields/interview-form',
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
-	ROUTING_DOCS_CREATE: '/admin/offer-settings/routing-docs/create',
-	ROUTING_DOCS_UPDATE: '/admin/offer-settings/routing-docs/update/:id',
 	USERS: '/admin/users',
 	USERS_LIST: '/admin/users/list',
 
@@ -86,8 +80,6 @@ export const OLD_PATHS = {
 };
 
 export const NEW_PATHS = {
-	UPDATE_DYNAMIC_DOCUMENT: '/settings/dynamic-documents/update/:id',
-	CREATE_DYNAMIC_DOCUMENT: '/settings/dynamic-documents/create',
 	LIST_DYNAMIC_DOCUMENTS: '/settings/dynamic-documents/list',
 	BRANDING_THEME: '/settings/branding-theme/logo-and-theme',
 	REMINDERS: '/settings/reminders',
@@ -150,13 +142,9 @@ export const NEW_PATHS = {
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
 	QUESTION_BUILDER: '/settings/question-builder',
 	JOB_POST_EXTRA_FIELDS: '/settings/job-post-extra-fields',
-	CREATE_ROLE: '/settings/roles/create',
-	UPDATE_ROLE: '/settings/roles/update/:id',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/settings/interview-settings/customizing-interview-fields',
 	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs',
-	ROUTING_DOCS_CREATE: '/settings/offer-settings/routing-docs/create',
-	ROUTING_DOCS_UPDATE: '/settings/offer-settings/routing-docs/update/:id',
 	INVIEWS: '/settings/inviews',
 	USERS_LIST: '/settings/users/list',
 
@@ -171,8 +159,6 @@ export const NEW_PATHS = {
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
-	[OLD_PATHS.UPDATE_DYNAMIC_DOCUMENT]: NEW_PATHS.UPDATE_DYNAMIC_DOCUMENT,
-	[OLD_PATHS.CREATE_DYNAMIC_DOCUMENT]: NEW_PATHS.CREATE_DYNAMIC_DOCUMENT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
@@ -234,13 +220,9 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS]: NEW_PATHS.JOB_APPLICATION_EXPORTABLE_FIELDS,
 	[OLD_PATHS.QUESTION_BUILDER]: NEW_PATHS.QUESTION_BUILDER,
 	[OLD_PATHS.JOB_POST_EXTRA_FIELDS]: NEW_PATHS.JOB_POST_EXTRA_FIELDS,
-	[OLD_PATHS.CRATE_ROLE]: NEW_PATHS.CREATE_ROLE,
-	[OLD_PATHS.UPDATE_ROLE]: NEW_PATHS.UPDATE_ROLE,
 	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 	[OLD_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS]: NEW_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS,
 	[OLD_PATHS.ROUTING_DOCS_LIST]: NEW_PATHS.ROUTING_DOCS_LIST,
-	[OLD_PATHS.ROUTING_DOCS_CREATE]: NEW_PATHS.ROUTING_DOCS_CREATE,
-	[OLD_PATHS.ROUTING_DOCS_UPDATE]: NEW_PATHS.ROUTING_DOCS_UPDATE,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
 	[OLD_PATHS.USERS]: NEW_PATHS.USERS_LIST,
 	[OLD_PATHS.USERS_LIST]: NEW_PATHS.USERS_LIST,
