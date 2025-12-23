@@ -20,6 +20,7 @@ import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offers-v2.module';
 import { AiCvParsingModule } from '@v2/ai-cv-parsing/ai-cv-parsing.module';
 import { ReferredCandidatesComponent } from '@modules/job-seeker/jobs/referred-candidates/referred-candidates.component';
+import { CancelJobPostModalComponent } from './job-actions/cancel-job-post-modal/cancel-job-post-modal.component';
 
 @NgModule({
 	declarations: [
@@ -28,6 +29,7 @@ import { ReferredCandidatesComponent } from '@modules/job-seeker/jobs/referred-c
 		AllJobsV2Component,
 		MyJobsV2Component,
 		ReferredCandidatesComponent,
+		CancelJobPostModalComponent,
 	],
 	imports: [
 		CommonModule,

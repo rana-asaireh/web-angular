@@ -20,7 +20,8 @@
 					class="d-flex justify-content-end col-12 col-xxl-auto"
 					[status]="jobPost.latest_status.status"
 					[showInRow]="true"
-				></hyr-job-post-pretty-status>
+				></hyr-job-post-pretty-status
+				>zxcz
 				<div
 					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xl-auto no-gutters font-weight-bold fs-16 justify-content-end"
 					*ngIf="jobPost.last_stage"
@@ -32,6 +33,15 @@
 						>{{ lastStageName }}</span
 					>
 				</div>
+				<div *ngIf="jobPost?.latest_status?.cancellation_reason">
+					<i
+						class="ri-information-line info-icon fs-27 cursor-pointer text-secondary"
+						[ngbPopover]="cancellationReasonValue"
+						triggers="mouseenter:mouseleave"
+						popoverClass="popover-sm"
+					></i>
+				</div>
+
 				<hyr-job-actions
 					class="col-auto"
 					[jobPost]="jobPost"
