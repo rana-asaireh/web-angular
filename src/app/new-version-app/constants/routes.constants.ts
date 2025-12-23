@@ -71,8 +71,6 @@ export const OLD_PATHS = {
 	//Offer Settings
 
 	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
-	OFFER_LETTERS_CREATE: `/admin/offer-settings/offer-letter/create`,
-	OFFER_LETTERS_UPDATE: '/admin/offer-settings/offer-letter/update/:id',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	GRANTED_USERS: '/admin/users/granted-users',
 	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
@@ -150,8 +148,6 @@ export const NEW_PATHS = {
 
 	//Offer Settings
 	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
-	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
-	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]',
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
 	GRANTED_USERS: '/settings/users/granted-users',
 	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
@@ -229,8 +225,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	//Offer Settings
 	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
-	[OLD_PATHS.OFFER_LETTERS_CREATE]: NEW_PATHS.OFFER_LETTERS_CREATE,
-	[OLD_PATHS.OFFER_LETTERS_UPDATE]: NEW_PATHS.OFFER_LETTERS_UPDATE,
 	[OLD_PATHS.ASSESSMENT_BUILDER]: NEW_PATHS.ASSESSMENT_BUILDER,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
 	[OLD_PATHS.GRANTED_USERS]: NEW_PATHS.GRANTED_USERS,
