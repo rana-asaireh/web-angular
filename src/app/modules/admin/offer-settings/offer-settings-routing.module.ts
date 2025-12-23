@@ -38,13 +38,13 @@ const routes: Routes = [
 	{
 		path: 'offer-letter/create',
 		component: SubmitOfferLetterComponent,
-		canActivate: [CreateGuard, NewVersionNavigationGuard],
+		canActivate: [CreateGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
 		path: 'offer-letter/update/:id',
 		component: SubmitOfferLetterComponent,
-		canActivate: [UpdateGuard, NewVersionNavigationGuard],
+		canActivate: [UpdateGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
