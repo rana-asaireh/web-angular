@@ -26,9 +26,21 @@ export class ExtraFieldsComponent implements OnInit {
 		this.initRoles();
 	}
 
+	checkPermissions(): Record<string, string> {
+		const permissionName =
+			this.group === 'interview-form' ? 'INTERVIEW_EXTRA_FIELDS_' : 'FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_';
+		const roles = ADMIN_ROLES as Record<string, string>;
+		return {
+			create: roles[permissionName + 'CREATE'],
+			update: roles[permissionName + 'UPDATE'],
+			delete: roles[permissionName + 'DELETE'],
+		};
+	}
+
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(this.group + ADMIN_ROLES.EXTRA_FIELDS_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(this.group + ADMIN_ROLES.EXTRA_FIELDS_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(this.group + ADMIN_ROLES.EXTRA_FIELDS_DELETE);
+		const permissions = this.checkPermissions();
+		this.canCreate = this.currentUserService.hasPermission(permissions.create);
+		this.canUpdate = this.currentUserService.hasPermission(permissions.update);
+		this.canDelete = this.currentUserService.hasPermission(permissions.delete);
 	}
 }
