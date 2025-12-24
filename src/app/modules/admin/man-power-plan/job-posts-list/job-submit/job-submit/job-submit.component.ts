@@ -12,7 +12,7 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
-	BuisnessPartner,
+	BusinessPartner,
 	FieldsTranslations,
 	FinalApprovers,
 	HiringManager,
@@ -78,7 +78,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 	jobHiringManagers: HiringManager[] | undefined;
-	jobBusinessPartners?: BuisnessPartner[];
+	jobBusinessPartners?: BusinessPartner[];
 	jobApprovers: Approver[] | undefined;
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;

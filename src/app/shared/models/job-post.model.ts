@@ -66,7 +66,7 @@ export interface BasicDetails {
 	approvers?: UnitApprover[];
 	final_approvers?: FinalApprovers[];
 	hiring_managers?: string[];
-	business_partners?: BuisnessPartner[];
+	business_partners?: BusinessPartner[];
 	budgeted: boolean;
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
@@ -256,7 +256,7 @@ export interface HiringManager {
 	unit_id: string;
 }
 
-export interface BuisnessPartner {
+export interface BusinessPartner {
 	admins?: AdminUser[];
 	_id?: string;
 	unit_id?: string;
@@ -268,7 +268,7 @@ export interface BasicDetailsPopulated {
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: HiringManager[];
-	business_partners?: BuisnessPartner[];
+	business_partners?: BusinessPartner[];
 	title: string;
 	org_structure: OrgStructure;
 	budgeted: boolean;

@@ -86,7 +86,7 @@ import { OrgStructureApproversModalComponent } from '@modules/admin/org-structur
 import { isEmptyValue } from '@shared/utilities/helpers';
 import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
 import { Params } from '@angular/router';
-import { BuisnessPartner } from '@shared/models/job-post.model';
+import { BusinessPartner } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -106,7 +106,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() jobHiringManagers: HiringManager[] | undefined;
-	@Input() jobBusinessPartners?: BuisnessPartner[];
+	@Input() jobBusinessPartners?: BusinessPartner[];
 	@Input() jobApprovers: Approver[] | undefined;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;

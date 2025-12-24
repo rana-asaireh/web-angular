@@ -227,7 +227,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapHiringMangersToDropOptions(
+	mapHiringManagersToDropOptions(
 		hiringMangers: any[],
 	): {
 		id: number;
@@ -262,14 +262,14 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			}
 		}
 		if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
-			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+			this.hiringManagers.options = this.mapHiringManagersToDropOptions(this.hiringManagersList.docs);
 		}
 		if (changes.businessPartnersList && this.businessPartnersList?.docs?.length) {
-			this.BusinessPartner.options = this.mapHiringMangersToDropOptions(this.businessPartnersList.docs);
+			this.BusinessPartner.options = this.mapHiringManagersToDropOptions(this.businessPartnersList.docs);
 		}
 		const admins = this.adminsList?.docs;
 		if (changes.adminsList) {
-			this.approvers.options = this.mapHiringMangersToDropOptions([...admins]);
+			this.approvers.options = this.mapHiringManagersToDropOptions([...admins]);
 			this.adminsOptionsList = this.usersService.mapUsersToOptions(admins);
 		}
 	}

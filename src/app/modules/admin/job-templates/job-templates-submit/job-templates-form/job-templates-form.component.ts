@@ -359,7 +359,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				if (salaryScaleUnitsChanges) {
 					this.addSalaryScaleLevels({ salaryScaleUnits: salaryScaleUnitsChanges });
 				}
-
 				this.ref.detectChanges();
 				this.formGroup.patchValue({
 					...changes.formValue.currentValue,
@@ -401,13 +400,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				const businessPartners = {};
 				const approvers = {};
 				this.selectedOrgStructure?.levels.forEach((level, index) => {
+					const businessPartnerAdmins = this.formValue.business_partners?.[index]?.admins || [];
 					this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });
 					hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
 						(admin: Admin) => admin._id,
 					);
-					businessPartners[level._id] = this.formValue.business_partners?.[index]?.admins.map(
-						({ _id }: Admin) => _id,
-					);
+					businessPartners[level._id] = businessPartnerAdmins?.map(({ _id }: Admin) => _id);
 					approvers[level._id] = this.formValue.approvers[index]?.admins.map((admin: Admin) => admin._id);
 					this.approverInputs[index] = {
 						...this.approverInputs[index],
@@ -439,13 +437,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						...this.businessPartnerInputs[index],
 						config: {
 							...this.businessPartnerInputs[index].config,
-							currentOption: this.formValue.business_partners?.[index]?.admins.map(
-								({ _id, full_name }: Admin) => ({
-									id: 0,
-									key: _id,
-									value: full_name,
-								}),
-							),
+							currentOption: businessPartnerAdmins?.map(({ _id, full_name }: Admin) => ({
+								id: 0,
+								key: _id,
+								value: full_name,
+							})),
 						},
 					};
 				});
