@@ -11,7 +11,6 @@ export const pendingSchedulingInterviewsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'job_by_title',
 				label: 'job_title',
@@ -23,7 +22,6 @@ export const pendingSchedulingInterviewsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'stages',
 				label: 'stage_name',

@@ -11,7 +11,6 @@ export const myJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'country',
 				label: 'Country',
@@ -23,7 +22,6 @@ export const myJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'city',
 				label: 'City',
@@ -41,7 +39,6 @@ export const myJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'sector',
 				label: 'sector',
@@ -53,7 +50,6 @@ export const myJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
@@ -65,7 +61,6 @@ export const myJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'experience_level',
 				label: 'Experience Level',

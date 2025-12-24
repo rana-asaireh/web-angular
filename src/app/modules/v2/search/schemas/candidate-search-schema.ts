@@ -13,11 +13,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
-				multiple: true,
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
@@ -32,7 +30,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'referred_by',
 				label: 'referred_by',
@@ -54,7 +51,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'country',
 				label: 'Country',
@@ -66,7 +62,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'city',
 				label: 'City',
@@ -84,7 +79,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'job_by_title',
 				label: 'job_title',
@@ -108,7 +102,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'sector',
 				label: 'sector',
@@ -120,7 +113,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
@@ -139,7 +131,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'experience_level',
 				label: 'Experience Level',
@@ -151,7 +142,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
@@ -163,7 +153,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'candidate_type',
 				label: 'candidate_type',
@@ -191,7 +180,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'notice_period',
 				label: 'notice_period',
@@ -209,7 +197,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'education',
 				label: 'Highest Education',
@@ -221,7 +208,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'university',
 				label: 'universities',
@@ -233,7 +219,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
@@ -245,7 +230,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'language',
 				label: 'Languages',
@@ -312,7 +296,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'nationality',
 				label: 'Nationality',
@@ -324,7 +307,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'visa_status',
 				label: 'Visa Status',
@@ -336,7 +318,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'gender',
 				label: 'Gender',
@@ -355,7 +336,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'marital_status',
 				label: 'Marital Status',
@@ -733,7 +713,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'agency',
 				label: 'agencies',

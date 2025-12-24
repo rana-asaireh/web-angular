@@ -40,7 +40,6 @@ export const jobsRequisitionsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'availability_status',
 				label: 'status',

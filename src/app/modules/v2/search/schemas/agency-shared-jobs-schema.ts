@@ -11,7 +11,6 @@ export const agencySharedJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'sector',
 				label: 'sector',
@@ -23,7 +22,6 @@ export const agencySharedJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
@@ -35,7 +33,6 @@ export const agencySharedJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'job_type',
 				label: 'job_type',

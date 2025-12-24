@@ -11,7 +11,6 @@ export const referredCandidatesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'job_title',
 				label: 'job_title',

@@ -14,7 +14,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'sector',
 				label: 'sector',
@@ -26,7 +25,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
@@ -38,7 +36,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'job_type',
 				label: 'job_type',
@@ -53,7 +50,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -68,7 +64,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'by_user',
 				label: 'by_users',
@@ -80,7 +75,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'org_structure',
 				label: 'org_structure',
@@ -97,7 +91,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -114,7 +107,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -130,7 +122,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'contract_type',
 				label: 'contract_type',
@@ -190,7 +181,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'availability_status',
 				label: 'status',

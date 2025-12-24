@@ -11,7 +11,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'country',
 				label: 'Country',
@@ -23,7 +22,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'city',
 				label: 'City',

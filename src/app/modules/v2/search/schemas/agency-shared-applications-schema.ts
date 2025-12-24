@@ -11,7 +11,6 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
@@ -30,7 +29,6 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'country',
 				label: 'Country',
@@ -42,7 +40,6 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'city',
 				label: 'City',
@@ -92,7 +89,6 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'gender',
 				label: 'gender',

@@ -16,7 +16,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
@@ -35,7 +34,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'org_structure',
 				label: 'org_structure',
@@ -47,7 +45,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'country',
 				label: 'Country',
@@ -59,7 +56,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'city',
 				label: 'City',
@@ -71,7 +67,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'stages',
 				label: 'stage_name',
@@ -97,7 +92,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'sector',
 				label: 'sector',
@@ -109,7 +103,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
@@ -128,7 +121,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'experience_level',
 				label: 'Experience Level',
@@ -140,7 +132,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
@@ -172,7 +163,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'notice_period',
 				label: 'notice_period',
@@ -190,7 +180,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'education',
 				label: 'Highest Education',
@@ -202,7 +191,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
@@ -214,7 +202,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'language',
 				label: 'Languages',
@@ -273,7 +260,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'nationality',
 				label: 'Nationality',
@@ -285,7 +271,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'visa_status',
 				label: 'Visa Status',
@@ -297,7 +282,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'gender',
 				label: 'Gender',
@@ -316,7 +300,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'marital_status',
 				label: 'Marital Status',
@@ -425,7 +408,6 @@ export const getSharedApplicantsSchema = ({
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'agency',
 				label: 'agencies',

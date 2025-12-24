@@ -12,7 +12,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
@@ -31,7 +30,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'country',
 				label: 'Country',
@@ -43,7 +41,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'city',
 				label: 'City',
@@ -61,7 +58,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'job_by_title',
 				label: 'job_title',
@@ -96,7 +92,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'sector',
 				label: 'sector',
@@ -108,7 +103,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
@@ -127,7 +121,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'experience_level',
 				label: 'Experience Level',
@@ -139,7 +132,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
@@ -151,7 +143,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'candidate_type',
 				label: 'candidate_type',
@@ -179,7 +170,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'notice_period',
 				label: 'notice_period',
@@ -197,7 +187,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'education',
 				label: 'Highest Education',
@@ -209,7 +198,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'university',
 				label: 'universities',
@@ -221,7 +209,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
@@ -233,7 +220,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'language',
 				label: 'Languages',
@@ -292,7 +278,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'application_status',
 				label: 'stage_status',
@@ -310,7 +295,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'nationality',
 				label: 'Nationality',
@@ -322,7 +306,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'visa_status',
 				label: 'Visa Status',
@@ -334,7 +317,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'gender',
 				label: 'Gender',
@@ -353,7 +335,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					disableAddTag: true,
 				},
 				key: 'marital_status',
 				label: 'Marital Status',
@@ -678,8 +659,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					appendToRelativeWrapper: true,
-					dropdownPosition: 'auto',
 				},
 				key: 'agency',
 				label: 'agencies',
