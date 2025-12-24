@@ -13,18 +13,25 @@ import { ErrorResponse } from '@shared/models/errors.model';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { JobPostImportService } from '../../man-power-plan/job-posts-list/job-post-import/job-post-import.service';
 import { generateTranslationsFromImports } from '@shared/utilities/generate-translations-from-imports';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobTemplateService {
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private http: HttpClient,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private jobPostImportService: JobPostImportService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	// get all list
 	get(filter = {}): Observable<any> {
@@ -191,9 +198,10 @@ export class JobTemplateService {
 			job_code: jobCode,
 			job_title: jobTitle,
 			translations: generateTranslationsFromImports({ headers, values }),
-			...(businessPartnersOrgStructureUnits?.length
-				? { business_partners: businessPartnersOrgStructureUnits }
-				: {}),
+			business_partners:
+				this.websiteSettings?.enable_business_partner && businessPartnersOrgStructureUnits.length
+					? businessPartnersOrgStructureUnits
+					: undefined,
 		};
 	}
 

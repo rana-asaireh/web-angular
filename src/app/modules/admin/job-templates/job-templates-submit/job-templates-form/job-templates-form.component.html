@@ -134,7 +134,10 @@
 				</div>
 			</div>
 
-			<div *ngIf="orgStructureLevelSchemas?.length" class="d-flex flex-column border-bottom mb-4 px-2 pb-4">
+			<div
+				*ngIf="orgStructureLevelSchemas?.length && websiteSettings.enable_business_partner"
+				class="d-flex flex-column border-bottom mb-4 px-2 pb-4"
+			>
 				<span class="text-capitalize font-weight-bolder px-2 w-100">
 					{{ 'man_power_plan.business_partners' | translate }}
 				</span>

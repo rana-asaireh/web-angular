@@ -35,6 +35,7 @@ import { FinalApprovers } from '@shared/models/offer-requisition.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { JOB_POST_CONTRACT_TYPE } from '@shared/constants/jobs';
 import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -46,12 +47,16 @@ export class JobPostSubmitService {
 	canEditJobRequestTimeFrame = false;
 	isCreate = false;
 	isEditOnBudgetedVacancies = false;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	initPermissions(): void {
 		const isSuperAdminOrIsSiteEmployer =
@@ -230,7 +235,7 @@ export class JobPostSubmitService {
 			budgeted: !!budgeted,
 			number_of_vacancies: numberOfVacancies,
 			hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
-			business_partners: businessPartners?.length ? businessPartners : undefined,
+			business_partners: businessPartners.length ? businessPartners : undefined,
 			...(jobRequestLimited && {
 				job_request_limited: {
 					from: yearMonthDay(jobRequestStartDate),
@@ -592,7 +597,9 @@ export class JobPostSubmitService {
 			}),
 			...(jobRequestLimited && {
 				jobRequestEndDate: generateDateObject(jobPost.basic_details.job_request_limited.to),
-				businessPartners: jobPost.basic_details.business_partners?.map((unit: any) => unit._id),
+				businessPartners: websiteSettings.enable_business_partner
+					? jobPost.basic_details.business_partners?.map((unit: any) => unit._id)
+					: [],
 			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,

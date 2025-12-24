@@ -24,6 +24,7 @@ import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AdminsList } from '@shared/models/admin.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -123,6 +124,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	currentLanguage = '';
 	isApproverCycleForOfferRequisitionEnabled!: boolean;
 	isJobVacancyApproverCycleEnabled!: boolean;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -134,6 +136,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.initializeForm();
