@@ -191,7 +191,9 @@ export class JobTemplateService {
 			job_code: jobCode,
 			job_title: jobTitle,
 			translations: generateTranslationsFromImports({ headers, values }),
-			business_partners: businessPartnersOrgStructureUnits.length ? businessPartnersOrgStructureUnits : undefined,
+			...(businessPartnersOrgStructureUnits?.length
+				? { business_partners: businessPartnersOrgStructureUnits }
+				: {}),
 		};
 	}
 

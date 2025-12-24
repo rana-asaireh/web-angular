@@ -148,10 +148,11 @@ export class JobPostImportService {
 				hiring_managers: hiringManagersOrgStructureUnits.length ? hiringManagersOrgStructureUnits : undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
-				business_partners: businessPartnersOrgStructureUnits.length
-					? businessPartnersOrgStructureUnits
-					: undefined,
+				...(businessPartnersOrgStructureUnits?.length
+					? { business_partners: businessPartnersOrgStructureUnits }
+					: {}),
 			},
+
 			extra_details: {
 				job_type: jobType,
 				job_country: jobCountry,
