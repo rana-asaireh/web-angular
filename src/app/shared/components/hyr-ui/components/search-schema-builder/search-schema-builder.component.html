@@ -94,10 +94,7 @@
 									></i>
 								</p>
 								<p
-									*ngIf="
-										section?.schemaConfig?.abilityToShowDeletedItems &&
-										section.type === INPUTS_TYPES.MULTIPLE_CHOICES
-									"
+									*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
 									(click)="showDeletedFilterOptions(section, filter)"
 									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
 								>

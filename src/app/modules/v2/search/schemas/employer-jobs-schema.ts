@@ -120,8 +120,6 @@ export const employerJobsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					multiple: true,
-					appendToRelativeWrapper: true,
-					dropdownPosition: 'auto',
 				},
 				key: 'site_manager_approval',
 				label: 'site_manager_approval',
