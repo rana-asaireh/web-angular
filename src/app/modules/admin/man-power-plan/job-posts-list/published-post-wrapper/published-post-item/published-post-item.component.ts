@@ -9,8 +9,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { INPUT_ACTION, NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
+import { OTHER_ID_CANCELLATION_REASONS, INPUT_ACTION, NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 import { LINKEDIN_SERVICE_ACTIONS } from '@shared/constants/job-posting-service';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -42,11 +43,12 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	applicationRatio = 0;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
 	LINKEDIN_SERVICE_ACTIONS = LINKEDIN_SERVICE_ACTIONS;
-
+	OTHER_ID_CANCELLATION_REASONS = OTHER_ID_CANCELLATION_REASONS;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
+		private getFieldTranslation: getFieldTranslationPipe,
 	) {}
 
 	ngOnInit(): void {
@@ -159,5 +161,12 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		if (result?.action === INPUT_ACTION.UPDATE) {
 			this.loadJobPost();
 		}
+	}
+	get cancellationReasonValue(): string {
+		const status = this.jobPost.latest_status;
+		if (status?.reason && status.cancellation_reason?._id === OTHER_ID_CANCELLATION_REASONS) {
+			return status.reason;
+		}
+		return this.getFieldTranslation.transform(status.cancellation_reason);
 	}
 }

@@ -12,6 +12,7 @@ import { JobQuestionsGroup } from './job-questions.model';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { Params } from '@angular/router';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -71,6 +72,7 @@ export interface Status {
 export interface StatusHistory {
 	_id: string;
 	status: Status;
+	cancellation_reason?: DropdownItem;
 	by: Admin;
 	at: Date;
 	reason?: string;
@@ -196,6 +198,7 @@ export interface JobCloseOptions extends JobRejectionOptions {
 export interface JobRejectionOptions {
 	caused_by?: string;
 	rejection_reason?: string;
+	cancellation_reason?: string;
 	reason?: string;
 }
 

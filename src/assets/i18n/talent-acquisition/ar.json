@@ -665,6 +665,7 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "سبب الرفض",
+        "cancellation_reason": "سبب الالغاء",
         "caused_by": "تمت بسبب",
         "on_site_candidate_signature_v2":"التوقيع في الموقع مطلوب",
         "disclaimer": "إخلاء مسؤولية",

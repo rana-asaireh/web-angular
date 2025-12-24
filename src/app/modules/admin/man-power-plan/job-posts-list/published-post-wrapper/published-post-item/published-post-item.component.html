@@ -16,11 +16,21 @@
 			</div>
 
 			<div class="d-flex col-xl-auto flex-wrap-reverse align-items-center no-gutters justify-content-end gap-1">
-				<hyr-job-post-pretty-status
-					class="d-flex justify-content-end col-12 col-xxl-auto"
-					[status]="jobPost.latest_status.status"
-					[showInRow]="true"
-				></hyr-job-post-pretty-status>
+				<div class="d-flex flex-row justify-content-end flex-nowrap align-items-center no-gutters gap-1">
+					<hyr-job-post-pretty-status
+						class="d-flex justify-content-end col-12 col-xxl-auto"
+						[status]="jobPost.latest_status.status"
+						[showInRow]="true"
+					></hyr-job-post-pretty-status>
+					<ng-container *ngIf="cancellationReasonValue as cancellationReasonLabel">
+						<i
+							class="mx-n1 ri-information-line info-icon fs-27 cursor-pointer text-secondary"
+							[ngbPopover]="cancellationReasonLabel"
+							triggers="mouseenter:mouseleave"
+							popoverClass="popover-sm"
+						></i>
+					</ng-container>
+				</div>
 				<div
 					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xl-auto no-gutters font-weight-bold fs-16 justify-content-end"
 					*ngIf="jobPost.last_stage"
