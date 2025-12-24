@@ -82,7 +82,6 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		// scroll all the way up before firing the dropdownSearch event
 		const scrollContainer = this.select?.element?.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
-
 		if (this.searchChanged.observers.length === 0) {
 			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });

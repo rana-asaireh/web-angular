@@ -9,14 +9,13 @@ export const employerJobsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'employer',
 				label: 'employer',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		],
@@ -27,50 +26,46 @@ export const employerJobsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'country',
 				label: 'country',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'city',
 				label: 'city',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'sector',
 				label: 'sector',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -112,26 +107,24 @@ export const employerJobsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'availability_status',
 				label: 'job_status',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'site_manager_approval',
 				label: 'site_manager_approval',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],

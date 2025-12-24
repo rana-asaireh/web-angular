@@ -9,15 +9,14 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
 				multiple: true,
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -28,26 +27,24 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'country',
 				label: 'Country',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'city',
 				label: 'City',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -90,15 +87,14 @@ export const agencySharedApplicationsSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'gender',
 				label: 'gender',
 				multiple: true,
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],

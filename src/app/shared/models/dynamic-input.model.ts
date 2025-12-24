@@ -141,6 +141,7 @@ export interface DynamicInputConfigs {
 	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
+	isStandalone?: boolean;
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
