@@ -1,10 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" *ngIf="dynamicDocument">
 	<ng-template #itemTemplate>
 		<div class="w-100 p-4 overflow-x-auto">
-			<hyr-html-preview
-				id="dynamic-document"
-				[HTML]="dynamicDocument?.content || '' | safeHtml"
-			></hyr-html-preview>
+			<hyr-html-preview id="dynamic-document" [HTML]="dynamicDocument?.content || ''"></hyr-html-preview>
 		</div>
 
 		<ng-template #buttonsTemplate>

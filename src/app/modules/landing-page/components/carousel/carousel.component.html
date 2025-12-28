@@ -6,9 +6,11 @@
 			</div>
 			<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center caption-container">
 				<div class="p-5 testimonial-content">
-					<div [innerHTML]="data.title"></div>
-					<div *ngIf="data.subTitle" [innerHTML]="data?.subTitle"></div>
-					<div *ngIf="data.desc" class="font-italic fs-16" [innerHTML]="data.desc"></div>
+					<hyr-html-preview [HTML]="data.title || ''"></hyr-html-preview>
+					<hyr-html-preview *ngIf="data.subTitle" [HTML]="data?.subTitle || ''"></hyr-html-preview>
+					<div *ngIf="data.desc">
+						<hyr-html-preview [HTML]="data.desc" classes="font-italic fs-16"></hyr-html-preview>
+					</div>
 				</div>
 			</div>
 		</div>

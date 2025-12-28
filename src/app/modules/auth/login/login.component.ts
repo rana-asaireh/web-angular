@@ -319,9 +319,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.errorMsg = '';
 		loginData.uae_pass_token = this.uaePassAccessToken;
 		this.authService[this.adminView ? 'adminLogin' : 'login'](loginData).subscribe(
-			(data: { userData: any; rememberMe: boolean }) => {
+			(data: { userData: UserData; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
+					// Cookie setting is now handled automatically by CurrentUserService
 					this.setUserData(data.userData, data.rememberMe);
 				}
 			},
@@ -481,7 +482,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 				if (result) {
 					this.setUserData(data.userData, data.rememberMe);
 					if (!data.userData.user.multi_factor_authentication_enabled) {
-						this.currentUserService.setMultiFactorAuthentication(true);
+						this.currentUserService.setMultiFactorAuthentication({
+							isMfaEnabled: true,
+						});
 					}
 				}
 
@@ -513,9 +516,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 
 	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUserService.setUserData(data, rememberMe);
-		this.currentUserService.pushLoginEventToDataLayer();
-		this.authService.onLoginPassed(this.returnUrl);
+		this.currentUserService.setUserData(data, rememberMe, true, true, () => {
+			this.currentUserService.pushLoginEventToDataLayer();
+			this.authService.onLoginPassed(this.returnUrl);
+		});
 	}
 
 	onResetLinkClicked(event: string): void {

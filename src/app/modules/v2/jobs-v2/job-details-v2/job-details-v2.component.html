@@ -53,11 +53,16 @@
 					>
 						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
 
-						<span class="text-color ml-1">{{
-							(jobDetails?.extra_details?.job_city?.length
-								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma_v4' | translate)
-								: '') + jobDetails?.extra_details?.job_country?.job_post
-						}}</span>
+						<span class="text-color ml-1">
+							{{
+								jobDetails?.extra_details?.job_city?.length
+									? (jobDetails?.extra_details?.job_city | joinArray) +
+									  ('others.comma_v4' | translate) +
+									  (jobDetails?.extra_details?.job_country?.job_post || '')
+									: jobDetails?.extra_details?.job_country?.job_post ||
+									  ('others.not_found' | translate)
+							}}
+						</span>
 					</div>
 					<div *ngIf="canShowDetails" class="d-flex mt-2">
 						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
@@ -66,9 +71,11 @@
 						</span>
 						<span class="text-color">
 							<hyr-user-full-name
+								*ngIf="jobDetails?.created_by"
 								[user]="jobDetails?.created_by"
 								[delegatee]="jobDetails?.created_by?.delegatee"
 							></hyr-user-full-name>
+							<span *ngIf="!jobDetails?.created_by">{{ 'others.not_found' | translate }}</span>
 						</span>
 					</div>
 
@@ -487,14 +494,20 @@
 								{{ 'man_power_plan.job_description' | translate }}
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-							<div class="text-color paragraph-container text-start" [innerHTML]="jobDescription"></div>
+							<hyr-html-preview
+								[HTML]="jobDescription"
+								classes="text-color paragraph-container text-start"
+							></hyr-html-preview>
 						</div>
 						<div class="pb-4 mb-3 border-bottom">
 							<div class="mb-4 font-weight-bolder">
 								{{ 'man_power_plan.job_requirements' | translate }}
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-							<div class="text-color paragraph-container text-start" [innerHTML]="jobRequirements"></div>
+							<hyr-html-preview
+								[HTML]="jobRequirements"
+								classes="text-color paragraph-container text-start"
+							></hyr-html-preview>
 						</div>
 
 						<div class="pb-4 mb-4 border-bottom" *ngIf="jobDetails?.preferable?.skills?.length">

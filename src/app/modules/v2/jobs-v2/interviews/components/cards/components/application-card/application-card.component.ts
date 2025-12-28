@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { Applicant } from '@shared/models/applicant';
 import { BREAKING_SPACE } from '@shared/constants/unicodes';
 import { ChecklistWithUploadModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
@@ -14,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
+import { AllApplicantsWeightedScoreModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -23,6 +24,7 @@ import { SharedApplicationService } from '@shared/services/shared-application/sh
 export class ApplicationCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() isCompletedSharedApplicant = false;
+	@Input() isSharedApplicant = false;
 	@Input() numberOfSkillsToShow = 5;
 	@Input() showOrgStructureDetails = false;
 	@Output() actionPerformed = new EventEmitter();
@@ -33,6 +35,7 @@ export class ApplicationCardComponent implements OnInit {
 	BREAKING_SPACE = BREAKING_SPACE;
 	currentStage?: Stage;
 	weightedFormTotalScore = '';
+	hasWeightedFormStage = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -48,6 +51,9 @@ export class ApplicationCardComponent implements OnInit {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
 		this.generateSharedApplicantActions();
+		this.hasWeightedFormStage = this.talentAcquisitionService.hasWeightedFormStage({
+			jobPost: this.applicantData.job_post,
+		});
 	}
 	generateSharedApplicantActions(): void {
 		this.actions = [
@@ -96,8 +102,29 @@ export class ApplicationCardComponent implements OnInit {
 		);
 	}
 
+	openApplicantsWeightedScoreModal({ applicantData }: { applicantData: Applicant }): void {
+		const modal = this.modalService.open(AllApplicantsWeightedScoreModalComponent, {
+			size: 'lg',
+		});
+		modal.componentInstance.jobPostId = applicantData.job_post._id;
+	}
+
 	get isOnHoldApplication(): boolean {
 		return !!this.talentAcquisitionService.isOnHoldApplication({ application: this.applicantData });
+	}
+
+	get canShowApplicationsScoresButton(): boolean {
+		return (
+			this.websiteSettings.weighted_form_enabled &&
+			this.hasWeightedFormStage &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES) &&
+			this.websiteSettings.enable_all_applicants_score_view &&
+			this.isSharedApplicant
+		);
+	}
+
+	get isOnboardingStage(): boolean {
+		return this.currentStage?.actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 
 	setWeightedFormTotalScore(): void {
