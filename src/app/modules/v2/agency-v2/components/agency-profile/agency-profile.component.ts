@@ -14,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
+import { AuthService } from '@modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-agency-profile',
@@ -36,6 +37,7 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 		private agencyService: AgencyService,
 		private route: ActivatedRoute,
 		public modalService: NgbModal,
+		private authService: AuthService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private router: Router,
@@ -48,13 +50,7 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 			this.getAgencyStatistics(this.agencyId);
 			// if user type is agency then get the agency from active user data
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				const user = this.currentUserService.getUserData().user;
-				if (user.parent) {
-					this.agency = user.parent;
-					this.isAgencyAdmin = false;
-				} else {
-					this.agency = (user as any) as Agency;
-				}
+				this.getCurrentAgencyDetails();
 			}
 			// if admin then get it from details api
 			else {
@@ -88,6 +84,22 @@ export class AgencyProfileComponent implements OnInit, OnDestroy {
 				translateDropDownField(data.city);
 			}
 			this.agency = data;
+		});
+	}
+	getCurrentAgencyDetails(): void {
+		this.currentUserService.getCurrentUserDataAPI().subscribe(({ user }) => {
+			const userCode = this.authService.decrypt(user);
+			const userJson = JSON.parse(userCode);
+			if (userJson.parent) {
+				this.agency = userJson.parent;
+				this.isAgencyAdmin = false;
+			} else {
+				this.agency = userJson as Agency;
+			}
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				translateDropDownField(this.agency.country);
+				translateDropDownField(this.agency.city);
+			}
 		});
 	}
 

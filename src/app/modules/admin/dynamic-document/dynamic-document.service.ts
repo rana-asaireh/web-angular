@@ -39,7 +39,6 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
-
 @Injectable({
 	providedIn: 'root',
 })
@@ -568,13 +567,13 @@ export class DynamicDocumentService {
 	}
 
 	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
-		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
+		const { facebook_url, twitter_url, linkedin_url, microsoft_teams_url } = jobseeker;
 
 		const socialMediaLinks = [
 			{ label: 'facebook_url', value: facebook_url },
 			{ label: 'twitter_url', value: twitter_url },
 			{ label: 'linkedin_url', value: linkedin_url },
-			{ label: 'skype', value: skype_id },
+			{ label: 'microsoft_teams_url', value: microsoft_teams_url },
 		].filter(({ value }) => value);
 
 		if (!socialMediaLinks.length) {
@@ -856,6 +855,7 @@ export class DynamicDocumentService {
 		const imageLink = firstAnswer?.[imageContainer.id];
 		if (imageLink) {
 			imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
+
 			input.value = imageLink;
 		} else {
 			const imageElement = imageContainer.querySelector('img');

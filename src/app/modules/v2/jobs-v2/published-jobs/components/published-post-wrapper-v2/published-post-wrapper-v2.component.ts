@@ -15,6 +15,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Component({
 	selector: 'hyr-published-post-wrapper-v2',
@@ -28,7 +29,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	params = [];
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsPublishedSchema = [...jobsPublishedSchema];
+	jobsPublishedSchema: FiltersSchema[] = [];
 	searchInputValue = '';
 
 	constructor(
@@ -47,6 +48,10 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	ngOnInit(): void {
 		this.usersService.loginCheck().subscribe(() => {
 			this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+			this.jobsPublishedSchema = [
+				...jobsPublishedSchema({ isStageTemplatesEnabled: this.websiteSettings?.stage_templates_enabled }),
+			];
+
 			this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 				this.paginationService.pagination.page = +(params.get('page') || '1');
 				this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';

@@ -10,6 +10,7 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { stripHtmlTags } from '@shared/utilities/string';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 
 @Component({
@@ -131,7 +132,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		if (form) {
 			const formData: any = new FormData(form);
 			for (const record of formData.entries()) {
-				value[record[0]] = record[1];
+				value[record[0]] = stripHtmlTags({ value: record[1] });
 			}
 		}
 

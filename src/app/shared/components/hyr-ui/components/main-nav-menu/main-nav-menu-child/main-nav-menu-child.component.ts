@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { MainNavChild, MainNavItem } from '@shared/models/main-nav.model';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-main-nav-menu-child',
@@ -24,6 +26,8 @@ export class MainNavMenuChildComponent implements OnInit {
 		3: 'bg-primary-30 text-primary',
 	};
 
+	NEW_VERSION_ROUTES_MAPPER = NEW_VERSION_ROUTES_MAPPER;
+
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {
@@ -36,6 +40,13 @@ export class MainNavMenuChildComponent implements OnInit {
 	}
 	toggleChild($event: MouseEvent, child: MainNavChild): void {
 		$event.stopPropagation();
+		const link = child.link || '';
+		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER?.[link] || null;
+		if (newVersionRoute) {
+			const lang = getCurrentLanguage();
+			window.location.href = `/${lang}${newVersionRoute}`;
+			return;
+		}
 		this.activeChild = child;
 		if (child.children && child.children.length) {
 			$event.preventDefault();
