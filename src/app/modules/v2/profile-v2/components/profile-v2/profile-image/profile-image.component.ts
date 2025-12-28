@@ -10,7 +10,7 @@ import { FilesService } from '@shared/services/files.service';
 export class ProfileImageComponent implements OnChanges {
 	@Input() profileLink: string | undefined;
 	@Input() height = 40;
-	@Input() objectFit = 'object-fit-cover' || '';
+	@Input() objectFit: 'object-fit-cover' | '' = '';
 	@Input() width = 40;
 	@Input() defaultUserImageFont = 18;
 	profileImageError = false;
