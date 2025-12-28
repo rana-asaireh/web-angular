@@ -4,7 +4,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({ providedIn: 'root' })
-export class BusinessPartnerJobsGuard implements CanActivate {
+export class PublishedJobsGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 
 	canActivate(): boolean | UrlTree {
