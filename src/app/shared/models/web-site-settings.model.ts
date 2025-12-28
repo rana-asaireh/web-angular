@@ -6,6 +6,7 @@ import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { SelectedDate } from '@shared/models/dynamic-input.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -118,6 +119,7 @@ export interface WebsiteSettings {
 	enable_onsite_offer_invitation: boolean;
 	prevent_adding_job_without_recruiter: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
+	multi_factor_authentication_through_email_user_types?: string[];
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
@@ -134,15 +136,16 @@ export interface WebsiteSettings {
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
 	internal_candidates_as_admin_users: boolean;
+	attach_inviews_report_to_regret_email: boolean;
 	custom_email_enabled: boolean;
 	hide_jobs_filter_from_candidate_side: boolean;
 	hide_jobs_from_candidate_side: boolean;
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
 	show_referred_candidates_from_candidate_side: boolean;
+	enable_multi_level_approvals: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
-	ai_powered_cv_download: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
@@ -168,6 +171,7 @@ export interface WebsiteSettings {
 	approver_cycle_for_offer_requisition: boolean;
 	restrict_job_post_visibility_by_registration_form: boolean;
 	disable_skills_validation: boolean;
+	hide_expected_monthly_salary_for_internal_candidates: boolean;
 	job_vacancy_approver_cycle_enabled: boolean;
 	automatic_parsing_cv_enabled: boolean;
 	[ENABLE_SHARE_WTIH_CLIENT_KEY]: boolean;
@@ -176,10 +180,13 @@ export interface WebsiteSettings {
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
 	linkedin_job_posting_settings: ActiveService;
+	google_ai_cv_parser: ActiveService;
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
+	enable_all_applicants_score_view: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
+	enable_advanced_ai_matching: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	weighted_form_enabled: boolean;
@@ -194,6 +201,18 @@ export interface WebsiteSettings {
 	sso_enabled: boolean;
 	enable_cv_confirmation_on_apply: boolean;
 	enable_banned_candidate_screen: boolean;
+	enable_cv_lookup_auto_population: boolean;
+	hide_salary_expectations_in_shared_applicants: boolean;
+	rejected_offers_reshare_enabled: boolean;
+	display_selected_documents_under_offer_enabled: boolean;
+	selected_documents_under_offer: string[];
+	selected_checklist_items_under_offer?: string[];
+	share_rejection_reason_enabled: boolean;
+	reminder_working_days_management: {
+		enabled: boolean;
+		excluded_days: number[];
+		excluded_dates: SelectedDate[];
+	};
 	shl_settings: ActiveService;
 }
 

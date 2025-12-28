@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { AbstractControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { EditorConfig } from '@shared/models/editor.model';
 
 @Component({
 	selector: 'hyr-job-post-translation-fields',
@@ -18,7 +17,6 @@ export class JobPostTranslationFieldsComponent {
 	@Input() selectedLanguage = '';
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
-
 	@Output() changeLanguage = new EventEmitter<any>();
 
 	title: InputBase<string> = new TextBox({
@@ -29,23 +27,4 @@ export class JobPostTranslationFieldsComponent {
 			labelSize: 'fs-15',
 		},
 	});
-
-	editorConfig: EditorConfig = {
-		excludedButtons: ['code'],
-	};
-
-	get jobDescription(): AbstractControl {
-		return this.form.controls.jobDescription;
-	}
-
-	get jobRequirements(): AbstractControl {
-		return this.form.controls.jobRequirements;
-	}
-
-	jobRequirementsChanged(event: string): void {
-		this.jobRequirements.setValue(event);
-	}
-	jobDescriptionChanged(event: string): void {
-		this.jobDescription.setValue(event);
-	}
 }

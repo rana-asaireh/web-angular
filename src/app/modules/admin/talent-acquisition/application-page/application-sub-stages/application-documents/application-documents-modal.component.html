@@ -27,10 +27,7 @@
 			<hyr-scrollable-container-wrapper [withPadding]="false" *ngIf="documents?.length && !isLoading">
 				<ng-template #itemTemplate>
 					<div class="px-4 pt-3 documents-container">
-						<hyr-application-documents-list
-							[documents]="documents"
-							[token]="token"
-						></hyr-application-documents-list>
+						<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
 					</div>
 				</ng-template>
 			</hyr-scrollable-container-wrapper>

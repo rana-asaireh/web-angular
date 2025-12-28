@@ -8,6 +8,7 @@ import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { Translation } from '@shared/models/translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -64,7 +65,19 @@ export class CountriesAndCitiesService {
 		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${id}`);
 	}
 
-	createCountry(name: string, type: string, order: number, translations: any): Observable<any> {
+	createCountry({
+		name,
+		type,
+		order,
+		translations,
+		nationality_translations,
+	}: {
+		name: string;
+		type: string;
+		order: number;
+		translations: Translation;
+		nationality_translations: Translation;
+	}): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.countries.create.replace('{type}', type)}`, {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
@@ -72,12 +85,27 @@ export class CountriesAndCitiesService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			translations,
+			nationality_translations,
 		});
 	}
-	updateCountry(id: string, name: string, type: string, order: number, translations: any): Observable<any> {
+	updateCountry({
+		id,
+		name,
+		type,
+		order,
+		translations,
+		nationality_translations,
+	}: {
+		id: string;
+		name: string;
+		type: string;
+		order: number;
+		translations: Translation;
+		nationality_translations: Translation;
+	}): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.countries.update.replace('{id}', id).replace('{type}', type)}`,
-			{ name, type, order, translations },
+			{ name, type, order, translations, nationality_translations },
 		);
 	}
 

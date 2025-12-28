@@ -1,0 +1,9 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-weighted-action-form
+			[editableMode]="false"
+			[weightedFormActionFieldsData]="weightedActionFormData"
+			[canShowSaveButton]="false"
+		></hyr-weighted-action-form>
+	</ng-template>
+</hyr-modal-wrapper>

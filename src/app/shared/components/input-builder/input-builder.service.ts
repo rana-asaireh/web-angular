@@ -8,28 +8,39 @@ import { NOW } from '@shared/constants/general';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InputBuilderService {
 	constructor(private http: HttpClient) {}
+
 	formatPayLoad(
 		formGroup: FormGroup,
 		inputData: DynamicInput | null = null,
 		isWithTranslations = false,
 		removeControllerOnDestroy = false,
 		selectedJoiningDate?: SelectedDate[],
+		isWithHint = false,
+		defaultLanguage = LANGUAGE.EN,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
+		const { inputHintEN, inputHintAR } = formValues;
+		const label = isWithTranslations
+			? defaultLanguage === LANGUAGE.EN
+				? formValues.inputLabelEN
+				: formValues.inputLabelAR
+			: formValues.inputLabel;
+
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key
 				? inputData?.key
-				: formValues.inputLabel
+				: label
 				? snakeCase(
 						' ' +
-							formValues.inputLabel +
+							label +
 							' ' +
 							formValues.inputTypes +
 							(formValues.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && formValues.isFloat
@@ -40,7 +51,7 @@ export class InputBuilderService {
 										: '')),
 				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
-			label: formValues.inputLabel,
+			label,
 			...(isWithTranslations && {
 				translations: {
 					AR: {
@@ -103,6 +114,22 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(removeControllerOnDestroy && { removeControllerOnDestroy }),
 				...(formValues.is_secondary_email && { is_secondary_email: formValues.is_secondary_email }),
+				...(isWithHint && {
+					hint: {
+						name: inputHintEN || inputHintAR || '',
+						translations: {
+							AR: {
+								name: inputHintAR || '',
+							},
+							EN: {
+								name: inputHintEN || '',
+							},
+						},
+					},
+				}),
+				...(isNotNullable(formValues.is_disabled_from_integration) && {
+					is_disabled_from_integration: formValues.is_disabled_from_integration,
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -118,19 +145,28 @@ export class InputBuilderService {
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
 			is_sensitive_data: !!formValues.is_sensitive_data,
-			...(isNotNullable(formValues.is_joining_date) && {
+			...(formValues.is_joining_date && {
 				is_joining_date: !!formValues.is_joining_date,
 			}),
-			...(isNotNullable(formValues.is_joining_date_time) && {
+			...(formValues.is_joining_date_time && {
 				is_joining_date_time: !!formValues.is_joining_date_time,
-				allowed_joining_days: formValues.allowed_joining_days,
+			}),
+			...((formValues.is_joining_date || formValues.is_joining_date_time) && {
+				allowed_joining_days: selectedJoiningDate?.length
+					? this.getSelectedDaysFromDates({ selectedDates: selectedJoiningDate })
+					: formValues?.allowed_joining_days || [],
 				selected_joining_dates: selectedJoiningDate,
 			}),
 			add_signature: !!formValues.add_signature,
 			visible_to_internal_data_hub_view: !!formValues?.visible_to_internal_data_hub_view,
 			maximum_number_of_references: formValues.maximum_number_of_references,
 			minimum_number_of_references: formValues.minimum_number_of_references,
+			default_value: formValues.default_value,
 		};
+	}
+
+	getSelectedDaysFromDates({ selectedDates }: { selectedDates: SelectedDate[] | undefined }): number[] {
+		return [...new Set(selectedDates?.map(({ day }) => day))];
 	}
 
 	checkIfAllDependenciesAreValid(dependencies: Dependency[]): boolean {

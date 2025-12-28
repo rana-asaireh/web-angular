@@ -1,6 +1,6 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CheckListItem } from '@shared/models/stages.model';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
@@ -11,6 +11,10 @@ import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-chec
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { deepEqual } from '@shared/utilities/object';
+import { CHECKLIST_INCHARGE_STATUS } from '@shared/constants/stages';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { IN_CHARGE } from '@shared/constants/users';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-reference-check-form',
@@ -24,6 +28,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() itemValue?: ChecklistResponse;
 	@Input() lastAction?: ChecklistAction;
+	@Output() referenceFormSaved: EventEmitter<void> = new EventEmitter();
 	referrerName: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'reference_name',
@@ -44,16 +49,17 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	};
 	referrerFeedback: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		key: 'reference_feedback',
+		key: 'feedback',
 		label: 'talent_acquisition.reference_feedback',
 		validations: {
 			exists: true,
 			min: 10,
-			max: 256,
+			max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
 		},
 		config: {
 			removeControllerOnDestroy: true,
 			autoResize: true,
+			maxRows: 100, // TODO: to be removed, this config added , to allow copy paste for long texts (HYR-5885 )
 		},
 	};
 	companyNameInputData: DynamicInput = {
@@ -88,19 +94,48 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			exists: true,
 		},
 	};
+	submissionBy: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		key: 'submission_by',
+		label: 'talent_acquisition.submission_by',
+		validations: {
+			exists: true,
+		},
+	};
+	questionInput: DynamicInput = {
+		key: 'question',
+		label: 'talent_acquisition.question',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		validations: {
+			exists: true,
+		},
+	};
+	questionsCounter = new Counter({
+		key: 'questionsCounter',
+		value: 1,
+		label: '',
+		config: {
+			isDisabled: true,
+			hideTopLabel: true,
+			min: 1,
+		},
+		validation: { min: 1 },
+	});
 
 	maximumNumberOfReferences = 1;
 	minimumNumberOfReferences = 1;
-	isFirstLevelInCharge = false;
-	isSecondLevelInCharge = false;
 	completedForms: boolean[] = [];
 	isJobseeker = false;
-
+	currentInchargeIndex = 0;
+	currentIncharges: string[] = [];
 	USER_TYPES = USER_TYPES;
+	isItemSaving = -1;
+
 	constructor(
 		private fb: FormBuilder,
 		private localizedDatePipe: LocalizedDatePipe,
 		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -111,8 +146,17 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		this.setReferenceLimits();
 	}
 	ngOnChanges(changes: SimpleChanges) {
-		this.isFirstLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[0]?.incharge?.[0] || '');
-		this.isSecondLevelInCharge = this.item.incharge.includes(this.item.incharge_levels?.[1]?.incharge?.[0] || '');
+		this.currentInchargeIndex = 0;
+
+		if (this.itemValue?.checklist?.incharge_levels) {
+			this.currentInchargeIndex =
+				this.itemValue?.checklist?.incharge_levels?.findIndex(
+					level => level.status === CHECKLIST_INCHARGE_STATUS.PENDING,
+				) || 0;
+			this.currentIncharges =
+				this.itemValue?.checklist?.incharge_levels?.[this.currentInchargeIndex]?.incharge || [];
+		}
+
 		if (changes?.lastAction && !deepEqual(changes?.lastAction?.previousValue, changes?.lastAction?.currentValue)) {
 			if (this.formGroup.get('referrersFormArray')) {
 				this.completedForms = [];
@@ -134,7 +178,7 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 			this.addFormArrayToFormGroup();
 		} else {
 			referenceCheck.forEach(reference => {
-				if (reference.reference_feedback || reference.reference_status) {
+				if (reference.reference_feedback?.length || reference.reference_status) {
 					this.completedForms.push(true);
 				} else {
 					this.completedForms.push(false);
@@ -146,26 +190,57 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 	}
 
 	addFormArrayToFormGroup(referenceCheck?: ReferenceCheckEasyApprovalDetails) {
-		const requiredValidation = this.isSecondLevelInCharge ? Validators.required : Validators.nullValidator;
+		const { feedback_questions, reference_feedback } = referenceCheck || {};
+		const questions = feedback_questions?.length ? feedback_questions : [{ question: '', order: 0 }];
+		const referenceFeedbackArray = this.fb.array(
+			questions.map(({ order: orderQuestion }) => {
+				const feedback = reference_feedback?.find(({ order }) => order === orderQuestion)?.feedback ?? '';
+				return this.fb.group({
+					order: orderQuestion,
+					[this.referrerFeedback.key]: [
+						feedback,
+						[
+							Validators.required,
+							Validators.minLength(10),
+							Validators.maxLength(MAX_INPUT_CHARACTERS_LONG_LIMIT),
+						],
+					],
+				});
+			}),
+		);
+		const feedbackQuestionsArray = this.fb.array(
+			questions.map(({ question, order }) =>
+				this.fb.group({
+					order,
+					[this.questionInput.key]: [question, Validators.required],
+				}),
+			),
+		);
+
 		const formToAdd = this.fb.group({
 			[this.referrerName.key]: [referenceCheck?.reference_name ?? '', Validators.required],
 			[this.referrerEmail.key]: [referenceCheck?.reference_email ?? '', [Validators.required, Validators.email]],
-			...(!this.isJobseeker && {
-				[this.referrerFeedback.key]: [
-					referenceCheck?.reference_feedback ?? '',
-					[requiredValidation, Validators.minLength(10), Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)],
-				],
-				[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', requiredValidation],
-				[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', requiredValidation],
-				[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', requiredValidation],
-				[this.submissionDate.key]: [
-					referenceCheck?.reference_submission_date
-						? this.localizedDatePipe.transform(
-								referenceCheck?.reference_submission_date,
-								DEFAULT_DATE_TIME_FORMAT,
-						  )
-						: '',
-				],
+			[this.companyNameInputData.key]: [referenceCheck?.reference_company_name ?? '', Validators.required],
+			[this.jobTitleInputData.key]: [referenceCheck?.reference_job_title ?? '', Validators.required],
+			[this.mobileNumberInputData.key]: [referenceCheck?.reference_phone_number ?? '', Validators.required],
+			...(this.canCandidateViewFeedback &&
+				(this.currentInchargeIndex === 2 || this.currentInchargeIndex === -1) && {
+					reference_feedback: referenceFeedbackArray,
+					[this.submissionDate.key]: [
+						referenceCheck?.reference_submission_date
+							? this.localizedDatePipe.transform(
+									referenceCheck?.reference_submission_date,
+									DEFAULT_DATE_TIME_FORMAT,
+							  )
+							: '',
+					],
+					[this.submissionBy.key]: [
+						referenceCheck?.created_by?.full_name ? referenceCheck.created_by.full_name : '',
+					],
+				}),
+			[this.questionsCounter.key]: [1],
+			...(this.canShowFeedbackSection && {
+				feedback_questions: feedbackQuestionsArray,
 			}),
 		});
 
@@ -181,9 +256,85 @@ export class ReferenceCheckFormComponent implements OnInit, OnChanges {
 		return this.formGroup.controls.referrersFormArray as FormArray;
 	}
 
+	getFeedbackQuestionsFormArray(index: number): FormArray {
+		return (this.referrerFormArray.at(index) as FormGroup).controls.feedback_questions as FormArray;
+	}
+
+	getReferenceFeedbackFormArray(index: number): FormArray {
+		return (this.referrerFormArray.at(index) as FormGroup).controls.reference_feedback as FormArray;
+	}
+
 	isSecondLevelFeildsDisabled({ index }: { index: number }): boolean {
-		return (
-			!this.enabledChecklistItem || this.isFirstLevelInCharge || !this.lastAction || this.completedForms[index]
+		return !this.editableMode || !this.enabledChecklistItem || !this.lastAction || this.completedForms[index];
+	}
+	get showQuestionInput(): boolean {
+		return !this.enabledChecklistItem || this.currentInchargeIndex !== 1;
+	}
+
+	addFeedbackQuestion({ index }: { index: number }): void {
+		const feedbackQuestionsArray = this.getFeedbackQuestionsFormArray(index);
+		const newOrder = feedbackQuestionsArray?.length;
+		feedbackQuestionsArray.push(
+			this.fb.group({
+				order: newOrder,
+				[this.questionInput.key]: ['', Validators.required],
+			}),
 		);
+		if (this.canCandidateViewFeedback && (this.currentInchargeIndex === 2 || this.currentInchargeIndex === -1)) {
+			this.getReferenceFeedbackFormArray(index).push(
+				this.fb.group({
+					order: 0,
+					[this.referrerFeedback.key]: [''],
+				}),
+			);
+		}
+	}
+
+	saveReference({ referrerForm, index }: { referrerForm: FormGroup; index: number }): void {
+		referrerForm.markAllAsTouched();
+		if (!referrerForm.valid) {
+			return;
+		}
+
+		const { reference_email, reference_feedback } = referrerForm.getRawValue();
+		this.isItemSaving = index;
+		this.talentAcquisitionService
+			.sendReferenceCheckEasyApprovalDetails({
+				applicationId: this.itemValue?.job_application || '',
+				reference_email,
+				reference_feedback,
+				checklist_id: this.itemValue?._id || '',
+			})
+			.subscribe(
+				() => {
+					this.referenceFormSaved.emit();
+					this.isItemSaving = -1;
+				},
+				() => {
+					this.isItemSaving = -1;
+				},
+			);
+	}
+
+	removeFeedbackQuestion({ index }: { index: number }): void {
+		const feedbackQuestions = this.getFeedbackQuestionsFormArray(index);
+
+		if (feedbackQuestions.length === 1) {
+			return;
+		}
+		feedbackQuestions.removeAt(feedbackQuestions.length - 1);
+	}
+	get canCandidateViewFeedback(): boolean {
+		return !this.isJobseeker || this.currentIncharges.includes(IN_CHARGE.CANDIDATE);
+	}
+
+	get canShowFeedbackSection(): boolean {
+		return (this.currentInchargeIndex >= 1 || this.currentInchargeIndex === -1) && this.canCandidateViewFeedback;
+	}
+	canShowFeedbackQuestions({ index }: { index: number }): boolean {
+		const hasQuestions = this.getFeedbackQuestionsFormArray(index)?.controls.some(
+			questionControl => !!questionControl.value?.question,
+		);
+		return hasQuestions || !this.showQuestionInput;
 	}
 }

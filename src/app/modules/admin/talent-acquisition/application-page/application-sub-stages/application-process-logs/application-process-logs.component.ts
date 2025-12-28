@@ -8,6 +8,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import {
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE,
 	DEFAULT_DATE_FORMAT,
+	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_TIME_FORMAT,
 } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
@@ -21,6 +22,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ApplicationDetailService } from '../../application-detail.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
+import { UsersService } from '@modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -48,6 +50,8 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private applicationDetailService: ApplicationDetailService,
 		private inviewsService: InviewsService,
+		private usersService: UsersService,
+		private localizedDate: LocalizedDatePipe,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -167,19 +171,20 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				);
 			}
 
-			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
-				fullStageComment,
-				stage?.created_at ? { at: stage.created_at } : stage?.created_by,
-				stage?.created_by?.full_name,
-			);
+			const { action, time, date, actionBy } =
+				this.getActionTimeWithNameOfAction(
+					fullStageComment,
+					{ at: stage?.created_at ?? stage?.created_by?.at },
+					this.usersService.getUserFullNameWithDelegate({ user: stage.created_by }),
+				) || {};
 
 			processLogs.push({
 				is_stage: true,
-				action: actionTimeWithNameOfStageAction?.action,
-				time: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.time : '',
-				date: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.date : '',
+				action,
+				time: isNotNullable(stage?.created_by?.at) ? time : '',
+				date: isNotNullable(stage?.created_by?.at) ? date : '',
 				file: '',
-				action_by: actionTimeWithNameOfStageAction.actionBy,
+				action_by: actionBy,
 			});
 			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
@@ -199,6 +204,23 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 					});
 				});
 
+				if (comment?.interviewer_suggested_dates?.length) {
+					const comma = this.translateService.instant('others.comma_v4');
+					const suggestedDateActionMessage = `${this.translateService.instant(
+						'interview.suggested_dates',
+					)}: `;
+					const suggestedDates = comment.interviewer_suggested_dates
+						.map(({ date: suggestedDate, timezone }) => {
+							return `${this.localizedDate.transform(
+								suggestedDate,
+								DEFAULT_DATE_TIME_FORMAT,
+							)}${comma}${this.translateService.instant('interview.timezone.' + timezone)}`;
+						})
+
+						.join(comma);
+					fullComment = [`${suggestedDateActionMessage} ${suggestedDates}`];
+				}
+
 				if (!!comment?.reason && isUploadedDoc) {
 					filePath = `${apiPaths.files.getFile.replace(
 						'{file_key}',
@@ -208,7 +230,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(
 					fullComment,
 					comment,
-					comment?.by?.full_name,
+					this.usersService.getUserFullNameWithDelegate({ user: comment.by, delegatee: comment?.delegatee }),
 				);
 
 				processLogs.push({
@@ -248,7 +270,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(
 					sharedReason,
 					shared,
-					shared?.by?.full_name,
+					this.usersService.getUserFullNameWithDelegate({ user: shared?.by, delegatee: shared?.delegatee }),
 				);
 				processLogs.push({
 					is_stage: false,

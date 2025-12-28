@@ -90,33 +90,18 @@
 					></a>
 				</ng-container>
 			</div>
-			<div *ngIf="websiteSettings?.ai_powered_cv_download && isJobSeeker" class="w-100 pt-2">
-				<hyr-button
-					(clicked)="downloadCVPopup()"
-					size="btn-lg"
-					[label]="
-						aIPoweredCVGenerationStatus === CHECK_DOWNLOAD_STATUS.SUCCESSFUL
-							? 'job_seeker.ai_powered_cv_download'
-							: 'job_seeker.ai_powered_cv_generate'
-					"
-					[loading]="aiPoweredCVGenerationloading"
-					[disabled]="aiPoweredCVGenerationloading"
-					type="btn-gradient"
-					[block]="true"
-				></hyr-button>
-				<div *ngIf="aiPoweredCVGenerationloading" class="text-transform-none text-warning mt-2">
-					{{ 'job_seeker.your_download_will_start_in_a_few_seconds' | translate }}
-				</div>
-			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">
 		<ng-template #itemTemplate>
 			<h5 class="mb-3 fs-18">{{ 'job_seeker.other_information' | translate }}</h5>
 			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.registration_date_key' | translate }}</p>
-			<p class="text-color text-wraps fs-14" *ngIf="profile?.created_at">
+			<p class="text-color text-wraps fs-14 mb-1" *ngIf="profile?.created_at">
 				<hyr-date [date]="profile?.created_at" formatType="date"></hyr-date>
 			</p>
+			<div *ngIf="profile?.registration_form as registrationForm" class="mb-3">
+				<hyr-registration-form-name [registrationForm]="registrationForm"></hyr-registration-form-name>
+			</div>
 			<p class="font-weight-bold mb-1 text-wrap" *ngIf="profile?.last_login_date">
 				{{ 'job_seeker.last_seen_v1' | translate }}
 			</p>

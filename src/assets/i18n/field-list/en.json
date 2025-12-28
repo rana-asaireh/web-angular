@@ -1,8 +1,14 @@
 {
     "fields_list": {
+        "stage_templates": "Stage Template",
+        "last_stage": "Last Stage",
+        "Is Internal": "Is Internal",
+        "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",
         "internal_data_hub" : "Internal Data Hub",
         "stage_name":"Stage Name",
+        "pending_shared_applicants":"Pending Shared Applicants",
+        "completed_shared_applicants":"Completed Shared Applicants",
         "acceptance_date_from":"Acceptance date from",
         "acceptance_date_to":"Acceptance date to",
         "start_date_certificate": "Start Date",
@@ -43,7 +49,6 @@
         "shared_documents": "Shared Documents",
         "show_more": "Show More",
         "show_less_v1": "Show Less",
-        "budget_vacancies": "Budget Vacancies",
         "budgeted_vacancies": "Budgeted Vacancies",
         "jobs_requisitions_v2": "Job Requisitions",
         "published_jobs": "Published Jobs",
@@ -281,6 +286,7 @@
         "scheduled_interviews":"Scheduled Interviews",
         "completed_interviews":"Completed Interviews",
         "cancelled_interviews":"Cancelled Interviews",
+        "requisition_type": "Requisition Type",
         "offer_requisitions":"Offer Requisitions",
         "offers_shared_with_candidates":"Offers shared with candidates",
         "term":"term",
@@ -356,6 +362,14 @@
         "country_of_issue": "Country Of Issue",
         "action_type": "Action Type",
         "module": "Module",
-        "budget_vacancy_approval": "Budget Vacancy Approval"
+        "budgeted_vacancy_approval": "Budgeted Vacancy Approval",
+        "XLSX": "Xlsx",
+        "XLS": "Xls",
+        "PDF": "Pdf",
+        "DOC": "Doc",
+        "DOCX": "Docx",
+        "IMAGE": "Images",
+        "VIDEO": "Videos",
+        "limited_alignment": "Limited Alignment"
     }
 }

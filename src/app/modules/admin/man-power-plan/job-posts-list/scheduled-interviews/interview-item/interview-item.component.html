@@ -94,6 +94,14 @@
 				</ng-template>
 
 				<div class="d-flex flex-column row-gap-1 justify-content-sm-end align-items-sm-end w-100">
+					<hyr-on-hold-status
+						[onHold]="interview?.job_application?.on_hold"
+						[withBorder]="false"
+					></hyr-on-hold-status>
+					<div>
+						{{ 'talent_acquisition.stage_name' | translate }}:
+						<span class="text-primary">{{ stageName }}</span>
+					</div>
 					<span
 						class="font-weight-bold text-success"
 						*ngIf="evaluationFilled || interview.shared_with_approvers"
@@ -155,10 +163,15 @@
 					<hyr-button
 						type="btn-outline-dark-primary"
 						label="talent_acquisition.add_suggested_dates"
+						[disabled]="!!isOnHoldApplication"
 						(clicked)="suggestDates()"
 					>
 					</hyr-button>
 				</div>
+				<hyr-on-hold-status
+					[onHold]="interview?.job_application?.on_hold"
+					[withBorder]="false"
+				></hyr-on-hold-status>
 				<div class="text-warning font-weight-bold">
 					{{ 'talent_acquisition.pending_suggestion' | translate }}
 				</div>

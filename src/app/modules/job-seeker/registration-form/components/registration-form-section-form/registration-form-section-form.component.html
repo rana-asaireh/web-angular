@@ -12,7 +12,8 @@
 			'col-12': (field.children?.length && !field.flat_field) || field?.schemaConfig?.fullWidth,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
-				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
+				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex) ||
+				field.config?.is_hidden_for_dependency
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
@@ -157,7 +158,7 @@
 							}"
 						>
 							<div
-								class="d-flex"
+								class="d-flex align-items-end"
 								[ngClass]="{
 									'flex-wrap': !field.is_card,
 									'px-0': showCompositeWrapper && !field.flat_field,

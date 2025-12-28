@@ -8,9 +8,9 @@
 			<h5 class="text-primary">
 				<hyr-text [text]="jobTitle"></hyr-text>
 			</h5>
-			<p class="mb-0 text-color">
+			<p class="mb-0 text-color" *ngIf="jobApplication?.job_post?.publishing_date as publishDate">
 				<span>{{ 'talent_acquisition.posted_on' | translate }}:</span
-				><hyr-date [date]="jobApplication?.job_post?.publishing_date" [formatType]="'date'"></hyr-date>
+				><hyr-date [date]="publishDate" [formatType]="'date'"></hyr-date>
 			</p>
 		</div>
 		<div class="d-flex align-self-end gap-1 ml-auto">
@@ -96,9 +96,11 @@
 							<span class="text-capitalize font-weight-bold">{{
 								'man_power_plan.org_structure_last_unit' | translate
 							}}</span>
-							<p class="pt-1 text-color">
-								{{ jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].translations?.[currentLang]?.name ||  jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].name }}
-							</p>
+							<div class="pt-1 text-color">
+								<hyr-text
+									[text]="jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].translations?.[currentLang]?.name ||  jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].name"
+								></hyr-text>
+							</div>
 						</div>
 						<div class="d-flex flex-column" *ngIf="recruiters?.length && canShowDetails">
 							<div class="font-weight-bolder text-headings mb-2">

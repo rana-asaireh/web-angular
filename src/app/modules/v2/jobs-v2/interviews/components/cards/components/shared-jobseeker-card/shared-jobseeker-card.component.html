@@ -1,0 +1,154 @@
+<div class="text-left">
+	<div class="d-flex flex-wrap py-3">
+		<div class="col-12 col-xl-4 col-xxxl-6">
+			<div class="mb-3">
+				<hyr-profile-mini-card
+					[applicantData]="sharedApplication.jobseeker"
+					[isShowViewProfile]="!websiteSettings?.must_view_profile_before_action"
+				></hyr-profile-mini-card>
+			</div>
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.application_date' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.created_at; else empty" class="text-color">
+					<hyr-date [date]="sharedApplication?.created_at" formatType="date"></hyr-date>
+				</p>
+			</div>
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.registration_date' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.jobseeker?.created_at; else empty" class="text-color">
+					<hyr-date [date]="sharedApplication?.jobseeker?.created_at" formatType="date"></hyr-date>
+				</p>
+			</div>
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.last_seen' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.jobseeker?.last_login_date; else empty" class="text-color">
+					<hyr-date [date]="sharedApplication?.jobseeker?.last_login_date" formatType="date"></hyr-date>
+				</p>
+			</div>
+			<div class="mb-3" *ngIf="isSharedProfile">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.moved_to_profile_date' | translate }}
+				</p>
+				<p *ngIf="sharedApplication.shared_status?.shared_at; else empty" class="text-color">
+					<hyr-date [date]="sharedApplication.shared_status?.shared_at"></hyr-date>
+				</p>
+			</div>
+			<hyr-user-tag [profile]="sharedApplication?.jobseeker"></hyr-user-tag>
+		</div>
+		<div class="col-12 col-xl-4 col-xxxl-3 job-card-border py-3 my-3 py-xxl-0 my-xxl-0">
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.highest_education' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.jobseeker?.highest_education?.job_post; else empty" class="text-color">
+					{{sharedApplication?.jobseeker?.highest_education?.translations?.[currentLanguage]?.job_post}}
+				</p>
+			</div>
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.years_of_experience' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.jobseeker?.years_of_experience; else empty" class="text-color">
+					{{ sharedApplication?.jobseeker?.years_of_experience }}
+				</p>
+			</div>
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.salary_expectations' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.jobseeker?.expected_monthly_salary; else empty" class="text-color">
+					<span>{{
+						decodeHtmlEntities({
+							str: sharedApplication?.jobseeker?.preferred_currency?.abbreviation || ''
+						})
+					}}</span>
+					{{ sharedApplication?.jobseeker?.expected_monthly_salary }}
+				</p>
+			</div>
+			<div class="mb-3">
+				<p class="mb-2 font-weight-bold">
+					{{ 'talent_acquisition.nationality' | translate }}
+				</p>
+				<p *ngIf="sharedApplication?.jobseeker?.nationality; else empty" class="text-color">
+					{{sharedApplication?.jobseeker?.nationality?.translations?.[currentLanguage]?.job_post}}
+				</p>
+			</div>
+		</div>
+		<div class="col-12 col-xl-4 col-xxxl-3">
+			<div class="d-flex flex-wrap h-100 justify-content-center align-items-center">
+				<div
+					*ngIf="
+						sharedApplication?.job_post?.scoring_criteria_size ||
+						sharedApplication?.job_post?.scoring_criteria_clone?.length
+					"
+					class="px-md-3 fs-12 text-center"
+				>
+					<hyr-circle-progress-bar
+						[value]="
+							sharedApplication.scoring_criteria_percentage
+								? +sharedApplication.scoring_criteria_percentage.toFixed(2)
+								: 0 || 0
+						"
+						size="md"
+					></hyr-circle-progress-bar>
+					<span class="text-headings font-weight-bold fs-12">{{
+						'talent_acquisition.special_matching_percentage_v1' | translate
+					}}</span>
+				</div>
+				<hyr-matching-score
+					*ngIf="websiteSettings?.matching_score_enabled"
+					[score]="sharedApplication.matching_score"
+				></hyr-matching-score>
+			</div>
+		</div>
+	</div>
+	<div class="border-top py-3">
+		<h6 class="px-3 pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
+		<div class="d-flex flex-wrap align-items-end row-gap-3" *ngIf="sharedApplication?.jobseeker?.skills?.length">
+			<hyr-chips-tags-list-modal
+				[itemsLength]="sharedApplication.jobseeker.skills.length"
+				[showMoreLength]="numberOfSkillsToShow"
+				showMoreLabel="fields_list.show_more"
+				alignItems="align-items-end"
+				class="w-100"
+				[alignMoreButtonWithColAndAlignRight]="true"
+				modalTitle="talent_acquisition.skills"
+			>
+				<ng-template #itemTemplate>
+					<div
+						class="col-12 col-xxl-4 px-3"
+						*ngFor="let field of sharedApplication?.jobseeker?.skills?.slice(0, numberOfSkillsToShow)"
+					>
+						<hyr-skills-languages-form-item
+							[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+						></hyr-skills-languages-form-item>
+					</div>
+				</ng-template>
+				<ng-template #modalTemplate>
+					<div
+						class="col-12"
+						*ngFor="let field of sharedApplication?.jobseeker?.skills; let last = last"
+						[ngClass]="{ 'mb-3': !last }"
+					>
+						<hyr-skills-languages-form-item
+							[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+						></hyr-skills-languages-form-item>
+					</div>
+				</ng-template>
+			</hyr-chips-tags-list-modal>
+		</div>
+
+		<p *ngIf="!sharedApplication?.jobseeker?.skills?.length" class="text-color px-3">
+			{{ 'others.not_found' | translate }}
+		</p>
+	</div>
+</div>
+<ng-template #empty>
+	<p class="text-color">{{ 'others.not_found' | translate }}</p>
+</ng-template>

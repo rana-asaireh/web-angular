@@ -1,0 +1,8 @@
+<span
+	*ngIf="onHold?.active"
+	[ngbTooltip]="onHold?.reason"
+	[ngClass]="{ 'border-left col-auto pl-2 ml-2 pr-0': withBorder }"
+	class="font-weight-bold text-warning"
+>
+	{{ 'talent_acquisition.on_hold_status' | translate }}
+</span>

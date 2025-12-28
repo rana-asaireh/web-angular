@@ -284,7 +284,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 			{
 				title: 'job_seeker.posted_on_v1',
 				value: this.jobItem?.job_post?.publishing_date,
-				canShow: true,
+				canShow: !!this.jobItem?.job_post?.publishing_date,
 			},
 			{
 				title: 'job_seeker.closes_on_v1',

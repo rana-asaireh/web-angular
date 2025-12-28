@@ -24,6 +24,7 @@
 			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			[websiteSettings]="websiteSettings"
 			[isLoading]="isLoading"
+			[applicationDocuments]="applicationDocuments"
 			(actionClicked)="setVariablesFromRouter()"
 			(invitationAction)="doActionOnInvitation($event)"
 			(updateEducationInformationSubmitted)="updateEducationInformation($event)"
@@ -71,32 +72,35 @@
 		>
 		</hyr-button>
 	</div>
-	<div
-		class="gap-1 d-flex justify-content-end mt-3"
-		*ngIf="
-			showPublicAction &&
-			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
-			actionType !== PUBLIC_PAGE_ACTIONS.ON_SITE_SIGNATURE &&
-			actionType !== PUBLIC_PAGE_ACTIONS.UPDATE_EDUCATION_INFORMATION &&
-			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
-			!invalidStage
-		"
-	>
-		<hyr-button
-			type="btn-secondary"
-			label="talent_acquisition.reject"
-			(clicked)="openActionModal(actionType, false)"
-			size="btn-lg"
-			[disabled]="isActionButtonDisabled"
+	<div class="bg-white pt-3 pb-3 position-fixed bottom-0 left-0 w-100">
+		<div
+			class="gap-1 d-flex justify-content-end container-lg"
+			*ngIf="
+				showPublicAction &&
+				actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
+				actionType !== PUBLIC_PAGE_ACTIONS.ON_SITE_SIGNATURE &&
+				actionType !== PUBLIC_PAGE_ACTIONS.UPDATE_EDUCATION_INFORMATION &&
+				(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION ||
+					!websiteSettings.must_view_profile_before_action) &&
+				!invalidStage
+			"
 		>
-		</hyr-button>
-		<hyr-button
-			label="talent_acquisition.accept"
-			[disabled]="isActionButtonDisabled"
-			(clicked)="openActionModal(actionType, true)"
-			size="btn-lg"
-		>
-		</hyr-button>
+			<hyr-button
+				type="btn-secondary"
+				label="talent_acquisition.reject"
+				(clicked)="openActionModal(actionType, false)"
+				size="btn-lg"
+				[disabled]="isActionButtonDisabled"
+			>
+			</hyr-button>
+			<hyr-button
+				label="talent_acquisition.accept"
+				[disabled]="isActionButtonDisabled"
+				(clicked)="openActionModal(actionType, true)"
+				size="btn-lg"
+			>
+			</hyr-button>
+		</div>
 	</div>
 </div>
 

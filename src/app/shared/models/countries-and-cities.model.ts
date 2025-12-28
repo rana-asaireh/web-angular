@@ -16,6 +16,7 @@ export interface Country {
 	deleted?: boolean;
 	translations?: Translation;
 	is_other?: boolean;
+	nationality_translations?: Translation;
 	inviews_id?: string;
 }
 export interface City {

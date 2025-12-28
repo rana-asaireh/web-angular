@@ -2,6 +2,7 @@ import { NUMBERS_REGEX } from '@shared/constants/general';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { ToWords } from 'to-words';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { isNotNullable } from './object';
 /* eslint-disable */
 /**
  *
@@ -603,7 +604,7 @@ export const formatNumberForCurrentLanguage = ({
 	numberOfDecimalDigits: number;
 	targetLanguage: string;
 }): string => {
-	if (value === undefined) {
+	if (!isNotNullable(value)) {
 		return '';
 	}
 	const currentNumberFormat = getNumberFormatLocale({ targetLanguage });

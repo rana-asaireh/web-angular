@@ -117,10 +117,11 @@ export class InterviewService {
 
 			modalReference.result
 				.then((formValue: { reason: string }) => {
+					const reasonValue = formValue?.reason;
 					this.talentAcquisitionService
 						.acceptRejectInterview(interviewId, {
 							status,
-							reason: formValue.reason,
+							...(!!reasonValue && { reason: reasonValue }),
 							approver,
 						})
 						.subscribe(() => {

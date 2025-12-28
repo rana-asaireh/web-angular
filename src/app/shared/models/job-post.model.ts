@@ -26,10 +26,11 @@ import { JobQuestionsGroup } from './job-questions.model';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { ExtraField } from './extra-field.model';
 import { HiringProgramModel } from './hiring-programs.model';
+import { Admin as AdminUser } from '@shared/models/admin.model';
 
 export interface UnitApprover {
 	unit_id: string;
-	admins: string[];
+	admins: any[];
 	status?: Status;
 }
 export interface JobRequestLimited {
@@ -49,12 +50,13 @@ export interface Status {
 	reason: string;
 	by: User;
 	at: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 export interface FinalApprovers {
-	admins: Admin[];
+	admins: AdminUser[];
 	order: number;
 	status?: Status;
+	unit_id?: string;
 }
 export interface BasicDetails {
 	title: string;
@@ -96,6 +98,7 @@ export interface ExtraDetails {
 	job_requirements: string;
 	joining_date: string;
 	immediately: boolean;
+	hiring_program?: HiringProgramModel;
 }
 
 export interface Preferable {
@@ -215,6 +218,11 @@ export interface OrgStructure {
 	translations: OrgStructureFieldsTranslations;
 }
 
+export interface RecruiterParam {
+	name: string;
+	value: string;
+}
+
 export type OrgStructureFieldsTranslations = {
 	[key in string]: { name: string };
 };
@@ -230,6 +238,7 @@ export interface Admin {
 	last_name: string;
 	full_name: string;
 	email: string;
+	delegatee?: Admin;
 	created_at: string;
 	updated_at: string;
 	phone_number: string;
@@ -305,6 +314,8 @@ export interface ExtraDetailsPopulated {
 	contract_period?: DropdownItem;
 	hiring_program?: HiringProgramModel;
 	original_hiring_program?: HiringProgramModel;
+	from_integration?: boolean;
+	job_level?: string;
 }
 
 export interface PreferablePopulated {
@@ -403,6 +414,7 @@ export interface JobPostGETModel {
 		};
 		body: string;
 		at: Date;
+		delegatee?: Admin;
 	};
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
@@ -420,7 +432,10 @@ export interface JobPostGETModel {
 	closed_vacancies: number;
 	shared_with: SharedWith[];
 	requested_by: Admin;
+	requested_by_delegatee: Admin;
 	published_by: Admin;
+	published_by_delegatee: Admin;
+	closed_by_delegatee: Admin;
 	closed_by: Admin;
 	closing_date?: Date;
 	suggested_by: CreatedBy;

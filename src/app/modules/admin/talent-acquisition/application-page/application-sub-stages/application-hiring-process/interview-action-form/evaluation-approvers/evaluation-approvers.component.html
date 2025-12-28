@@ -1,12 +1,12 @@
-<div *ngIf="activeInterview" class="d-flex flex-column gap-2 p-3">
+<div *ngIf="activeInterview?.approvers?.length" class="d-flex flex-column gap-2 p-3">
 	<div
-		*ngFor="let approver of activeInterview.approvers; let last = last"
+		*ngFor="let approver of activeInterview?.approvers; let last = last"
 		class="d-flex justify-content-between w-100 py-3"
 		[ngClass]="{ 'border-bottom ': !last }"
 	>
 		<div>
 			<p *ngIf="approver?.at" class="mb-2 text-color">
-				<hyr-date [date]="approver?.at" formatType="date"></hyr-date>
+				<hyr-date [date]="approver?.at"></hyr-date>
 			</p>
 			<h6>{{ approver.approver?.full_name }}</h6>
 		</div>
@@ -20,7 +20,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.REJECTED"
 						[approver]="approver?.by"
-						[onBehalf]="approver?.on_behalf"
+						[delegatee]="approver?.delegatee"
 					>
 					</hyr-approval-status>
 				</span>
@@ -41,7 +41,7 @@
 					<hyr-approval-status
 						[status]="APPROVAL_STATUS.APPROVED"
 						[approver]="approver?.by"
-						[onBehalf]="approver?.on_behalf"
+						[delegatee]="approver?.delegatee"
 					>
 					</hyr-approval-status>
 				</span>

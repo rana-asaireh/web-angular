@@ -39,6 +39,10 @@ export class InterviewListHistoryModalComponent implements OnInit {
 			title: this.isEvaluation ? 'talent_acquisition.evaluation' : 'talent_acquisition.interviews_history_list',
 			isSubmitButtonShown: false,
 		};
+		const currentApplicationStage = this.application?.current_stage;
+		if (!this.currentStage && currentApplicationStage) {
+			this.currentStage = currentApplicationStage?.stage;
+		}
 	}
 
 	viewEvaluationForms(interview: InterviewGETModel): void {

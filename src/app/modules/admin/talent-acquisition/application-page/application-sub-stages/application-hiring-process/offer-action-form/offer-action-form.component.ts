@@ -25,7 +25,7 @@ import { Stage } from '@shared/models/stages.model';
 import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 import { capitalizeSentences } from '@shared/utilities/string';
 import { BenefitsDetails } from '@shared/models/benefits.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { OfferInvitationHistoryModalComponent } from './offer-invitation-history-modal/offer-invitation-history-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Subject, takeUntil } from 'rxjs';
@@ -230,15 +230,21 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	offerShared($event: any): void {
-		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
-			this.getApplicationOffers();
-			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS && $event.approvers?.length) {
-				this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
-			}
-			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE) {
-				this.toastMessage('talent_acquisition.stage_name_shared_with_candidate');
-			}
-		});
+		this.applicationDetailService.shareOfferLetter($event).subscribe(
+			(response: { data: any; type: string }) => {
+				this.getApplicationOffers();
+				if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS && $event.approvers?.length) {
+					this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
+				}
+				if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE) {
+					this.toastMessage('talent_acquisition.stage_name_shared_with_candidate');
+				}
+				this.ngbModalService.dismissAll();
+			},
+			() => {
+				this.enableButtonsInModal({ activeModal: $event.activeModal });
+			},
+		);
 	}
 
 	isGenerateChanged(event: {
@@ -259,33 +265,46 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		this.ref.detectChanges();
 	}
 
+	enableButtonsInModal({ activeModal }: { activeModal: NgbModalRef }): void {
+		activeModal.componentInstance.isSubmitting = false;
+	}
+
 	offerApproversUpdated($event: any): void {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		if (canUpdateApprovers && !$event.approversUpdated) {
-			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
-				this.toastMessage('talent_acquisition.stage_name_approvers_updated_successfully'); //
-				if ($event.updatedApproversThroughShareWithCandidateModal) {
-					this.getApplicationOffers();
-					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
-						this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
+		const isSharedWithApprovers = this.activeOffer?.shared_with_approvers;
+		if (canUpdateApprovers && !$event.approversUpdated && !isSharedWithApprovers) {
+			this.applicationDetailService.updateOfferApprovers($event).subscribe(
+				() => {
+					this.toastMessage('talent_acquisition.stage_name_approvers_updated_successfully'); //
+					if ($event.updatedApproversThroughShareWithCandidateModal) {
+						this.getApplicationOffers();
+						if (this.activeOffer?.approvers_first && $event.approvers?.length) {
+							this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
+						}
+					} else if (!$event.isSiteSignature || $event.isApproversFirst) {
+						this.offerShared({
+							selectedOfferId: $event.selectedOfferId,
+							isApproversFirst: $event.isApproversFirst,
+							approversUpdated: $event.approversUpdated,
+							canUpdateApprovers,
+							expiry_date: $event.expiry_date,
+							activeModal: $event.activeModal,
+						});
+					} else {
+						this.getApplicationOffers();
 					}
-				} else if (!$event.isSiteSignature || $event.isApproversFirst) {
-					this.offerShared({
-						selectedOfferId: $event.selectedOfferId,
-						isApproversFirst: $event.isApproversFirst,
-						approversUpdated: $event.approversUpdated,
-						canUpdateApprovers,
-						expiry_date: $event.expiry_date,
-					});
-				} else {
-					this.getApplicationOffers();
-				}
-			});
+					this.ngbModalService.dismissAll();
+				},
+				() => {
+					this.enableButtonsInModal({ activeModal: $event.activeModal });
+				},
+			);
 		} else {
 			this.offerShared({
 				selectedOfferId: $event.selectedOfferId,
 				isApproversFirst: $event.isApproversFirst,
 				expiry_date: $event.expiry_date,
+				activeModal: $event.activeModal,
 			});
 		}
 	}

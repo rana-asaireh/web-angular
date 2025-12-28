@@ -10,6 +10,8 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { TranslateService } from '@ngx-translate/core';
+import { MOBILE_NUMBER } from '@shared/constants/dashboard';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -43,6 +45,7 @@ export class DashboardModalComponent implements OnInit {
 	jobTitle: DynamicInput | undefined;
 	params!: any;
 	modalSchema!: ModalWrapper;
+	MOBILE_NUMBER = MOBILE_NUMBER;
 	sortTypeInput: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'order',
@@ -64,6 +67,7 @@ export class DashboardModalComponent implements OnInit {
 		public modal: NgbActiveModal,
 		private jobListService: JobPostListService,
 		private translateService: TranslateService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -96,12 +100,12 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		const updatedParams = {
+		const params = {
 			...this.params,
+			...objectWithoutNullableDataV2(this.formGroup.value),
 			page: $event,
-			isRejectedOfferType: this.isRejectedOfferType,
 		};
-		this.pageChanged.emit(updatedParams);
+		this.pageChanged.emit(params);
 	}
 
 	generateParams(searchParams: any, isReset = false): void {
@@ -156,10 +160,23 @@ export class DashboardModalComponent implements OnInit {
 		this.generateParams(searchParams, false);
 		this.searchButtonClicked.emit(searchParams);
 	}
+	inputsFilterCheckboxUpdated() {
+		if (this.isShowJobTitleInput && this.jobTitle) {
+			this.formGroup.get('job_title')?.reset();
+			this.jobTitleList();
+		}
+	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
 		this.jobListService
-			.getOfferJobTitles({ term: event?.data?.term || '', rejected: this.isRejectedOfferType })
+			.getOfferJobTitles({
+				term: event?.data?.term || '',
+				offer_status: this.isRejectedOfferType ? 0 : 1,
+				...this.activatedRoute.snapshot.queryParams,
+				...(this.formGroup?.value?.active && {
+					active: true,
+				}),
+			})
 			.subscribe((data: { docs: { title: string }[] }) => {
 				this.jobTitle = {
 					key: 'job_title',
@@ -177,5 +194,12 @@ export class DashboardModalComponent implements OnInit {
 					}),
 				};
 			});
+	}
+	reset() {
+		this.formGroup.reset();
+		this.searchClicked(true);
+		if (this.isShowJobTitleInput && this.jobTitle) {
+			this.jobTitleList();
+		}
 	}
 }

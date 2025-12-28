@@ -126,3 +126,5 @@ export const MILITARY_TRAITS_LEVELS_DEFAULTS = {
 		weight: 4,
 	},
 };
+
+export const AI_TECHNICAL_INTERVIEW = 'AI_TECHNICAL';

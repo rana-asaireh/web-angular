@@ -37,43 +37,67 @@
 	>
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
-				<h6 class="font-weight-bold mb-3">
+				<h6 class="font-weight-bold mb-4 pt-2 pb-4 border-bottom">
 					{{
 						'talent_acquisition.reference_check_candidate_name_at_job_title'
 							| translate
 								: {
-										candidateName: referenceCheckEasyApprovalDetails?.candidate_name,
-										jobTitle: referenceCheckEasyApprovalDetails?.job_title
+										candidateName: referenceCheckEasyApprovalDetails?.candidate_name
 								  }
 					}}
 				</h6>
+				<div class="row">
+					<div class="col-md-4">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.name' | translate }}</p>
+						<p>
+							{{ referenceCheckEasyApprovalDetails?.reference_name }}
+						</p>
+					</div>
+					<div class="col-md-4">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.email' | translate }}</p>
+						<p>
+							{{ referenceCheckEasyApprovalDetails?.reference_email }}
+						</p>
+					</div>
+					<div class="col-md-4">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.job_title' | translate }}</p>
+						<p>
+							{{ referenceCheckEasyApprovalDetails?.reference_job_title }}
+						</p>
+					</div>
+					<div class="col-md-4">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.company_name' | translate }}</p>
+						<p>
+							{{ referenceCheckEasyApprovalDetails?.reference_company_name }}
+						</p>
+					</div>
+					<div class="col-md-4">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.mobile_number' | translate }}</p>
+						<p>
+							{{ referenceCheckEasyApprovalDetails?.reference_phone_number }}
+						</p>
+					</div>
+				</div>
 				<p class="fs-14 text-color">
 					{{ 'talent_acquisition.please_fill_out_the_following_form' | translate }}
 				</p>
-				<div class="row pb-3">
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter
-							[inputData]="companyName"
-							[formGroup]="formGroup"
-						></hyr-dynamic-input-painter>
+				<form [formGroup]="formGroup">
+					<div formArrayName="feedback">
+						<div
+							class="mt-3"
+							*ngFor="let control of feedbacksArray.controls; let index = index"
+							[formGroupName]="index"
+						>
+							<p class="fs-16 font-weight-bold mb-2">
+								{{ referenceCheckEasyApprovalDetails?.feedback_questions?.[index]?.question }}
+							</p>
+							<hyr-dynamic-input-painter
+								[inputData]="referrerFeedback"
+								[formGroup]="$any(control)"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter
-							[inputData]="jobTitle"
-							[formGroup]="formGroup"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter
-							[inputData]="mobileNumber"
-							[formGroup]="formGroup"
-						></hyr-dynamic-input-painter>
-					</div>
-				</div>
-				<hyr-dynamic-input-painter
-					[inputData]="referrerFeedback"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
+				</form>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 		<div class="d-flex justify-content-end mt-4">

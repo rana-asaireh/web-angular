@@ -86,12 +86,11 @@
 						*ngFor="let schema of orgStructureLevelSchemas; index as i"
 						class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 					>
-						<div *ngIf="enableVisibiltyBoxOrgStructureUnits" class="d-flex justify-content-between">
-							<label>
-								{{ schema.label | translate
-								}}<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
-							</label>
+						<div class="d-flex justify-content-between">
+							<hyr-text [text]="schema.label"></hyr-text>
+							<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
 							<div
+								*ngIf="enableVisibiltyBoxOrgStructureUnits"
 								class="d-flex mt-1 visibility-input-container"
 								[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
 							>
@@ -225,21 +224,26 @@
 						</span>
 
 						<div
-							class="w-100 d-md-flex flex-md-wrap align-items-stretch px-3 mx-n1 row-gap-1"
+							class="w-100 d-md-flex flex-md-wrap align-items-stretch px-2 row-gap-1"
 							*ngIf="!jobPostSubmitService.canEditHiringManagers"
 						>
 							<div
-								class="w-100 col-lg-4 col-xxl-3 px-1"
+								class="w-100 col-lg-4 col-xxl-3 px-2"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
 								<div
-									class="d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 p-2"
+									class="d-flex badge-pill rounded text-primary primary-border text-capitalize bg-primary-100 p-2"
 								>
-									<span>{{ level.name }}</span>
-									<span *ngIf="orgStructureLevelsObj[level._id].hiringManager" class="text-black">
-										<span class="mx-1">:</span>
-										{{ orgStructureLevelsObj[level._id].hiringManager }}
-									</span>
+									<div class="py-1">
+										<span>{{ level.name }}</span>
+										<span
+											*ngIf="orgStructureLevelsObj[level._id].hiringManager as hiringManager"
+											class="text-black"
+										>
+											<span class="mx-1">:</span>
+											{{ hiringManager }}
+										</span>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -251,9 +255,9 @@
 								class="w-100 col-lg-4 col-xxl-3 px-2"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
-								<label class="mb-2">
-									{{ level.name }}
-								</label>
+								<div class="mb-2">
+									<hyr-text [text]="level.name"></hyr-text>
+								</div>
 								<div>
 									<hyr-form-input
 										[input]="orgStructureLevelHiringManagersSchemas[i]"
@@ -279,28 +283,33 @@
 
 						<div
 							class="w-100 d-md-flex flex-md-wrap align-items-stretch px-3 mx-n1 row-gap-1"
-							*ngIf="!jobPostSubmitService.canEditApprovers"
+							*ngIf="!jobPostSubmitService.canEditApprovers && !isMultiLevelApproval"
 						>
 							<div
 								class="w-100 px-1 col-lg-4 col-xxl-3 d-block"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
 								<label
-									class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"
+									class="w-100 p-2 d-flex rounded badge-primary text-primary primary-border text-capitalize bg-primary-100 m-0"
 								>
-									<span> {{ level.name }}</span>
+									<div class="py-1">
+										<span> {{ level.name }}</span>
 
-									<span *ngIf="orgStructureLevelsObj[level._id].approver" class="text-black">
-										<span class="mx-1">:</span>
-										{{ orgStructureLevelsObj[level._id].approver }}
-									</span>
+										<span
+											*ngIf="orgStructureLevelsObj[level._id].approver as approver"
+											class="text-black"
+										>
+											<span class="mx-1">:</span>
+											{{ approver }}
+										</span>
+									</div>
 								</label>
 							</div>
 						</div>
 
 						<div
 							class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2"
-							*ngIf="jobPostSubmitService.canEditApprovers"
+							*ngIf="jobPostSubmitService.canEditApprovers && !isMultiLevelApproval"
 						>
 							<div
 								class="w-100 px-2 col-lg-4 col-xxl-3 d-block"
@@ -309,12 +318,72 @@
 								<label class="mb-2">
 									{{ level.name }}
 								</label>
+								<hyr-form-input
+									[input]="orgStructureLevelApproverSchemas[i]"
+									[form]="orgStructureLevelControlLevelApprover"
+									(dropDownSearch)="approversDropdownSearch($event)"
+								></hyr-form-input>
+							</div>
+						</div>
+						<div
+							class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2"
+							*ngIf="isMultiLevelApproval"
+						>
+							<div
+								class="w-100 px-2 col-lg-4 col-xxl-3 d-block"
+								*ngFor="let level of selectedOrgStructure.levels; index as i"
+							>
+								<div class="d-flex justify-content-between align-items-center pb-2">
+									<hyr-text [text]="level.name"></hyr-text>
+									<hyr-button
+										*ngIf="jobPostSubmitService.canEditApprovers && !checkIfCantEditBeforePublish()"
+										type="btn-outline-dark"
+										icon="ri-pencil-fill"
+										[disabled]="!form.value?.orgStructureLevels?.[this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level)]"
+										(clicked)="openApproversModal({ orgStructureLevel: level })"
+									></hyr-button>
+								</div>
 								<div>
-									<hyr-form-input
-										[input]="orgStructureLevelApproverSchemas[i]"
-										[form]="orgStructureLevelControlLevelApprover"
-										(dropDownSearch)="approversDropdownSearch($event)"
-									></hyr-form-input>
+									<ng-container *ngIf="approversLevels?.[level._id]?.length; else noApprovers">
+										<div
+											class="w-100 py-2"
+											*ngFor="let level of approversLevels?.[level._id]; index as i"
+										>
+											<div
+												class="d-flex rounded badge-primary text-primary primary-border text-capitalize bg-primary-100 p-2"
+											>
+												<div class="py-1">
+													<span class="text-nowrap"
+														>{{ 'settings.offer_settings.approver' | translate }} {{ i + 1
+														}}<span class="mx-1">:</span></span
+													>
+
+													<span *ngIf="level?.admins?.length" class="text-black">
+														<span *ngFor="let item of level?.admins; let last = last">
+															{{ item.full_name }}
+															<ng-container *ngIf="!last">{{
+																'others.comma_v4' | translate
+															}}</ng-container>
+														</span>
+													</span>
+												</div>
+											</div>
+										</div>
+									</ng-container>
+
+									<ng-template #noApprovers>
+										<div class="w-100 py-2">
+											<div
+												class="d-flex rounded badge-primary text-primary primary-border text-capitalize bg-primary-100 p-2"
+											>
+												<div class="py-1">
+													<span class="text-muted">{{
+														'settings.org_structure.no_approvers' | translate
+													}}</span>
+												</div>
+											</div>
+										</div>
+									</ng-template>
 								</div>
 							</div>
 						</div>
@@ -331,14 +400,19 @@
 							{{ 'man_power_plan.recruiters_v2' | translate }}
 						</span>
 						<div
-							class="d-flex flex-wrap px-3 mx-n1 row-gap-1"
+							class="d-flex flex-wrap px-3 mx-n2 row-gap-1"
 							*ngIf="!jobPostSubmitService.canEditRecruiters"
 						>
-							<div class="w-100 col-lg-4 col-xxl-3 px-1 d-block" *ngFor="let recruiter of jobRecruiters">
+							<div
+								class="w-100 col-lg-4 col-xxl-3 px-2 d-block no-gutters"
+								*ngFor="let recruiter of jobRecruiters"
+							>
 								<label
-									class="w-100 p-2 d-block badge-pill badge-primary text-primary fs-13 primary-border text-capitalize bg-primary-100 m-0"
+									class="w-100 p-2 d-block rounded badge-primary text-primary primary-border text-capitalize bg-primary-100 m-0"
 								>
-									{{ recruiter.full_name }}
+									<div class="py-1">
+										{{ recruiter.full_name }}
+									</div>
 								</label>
 							</div>
 						</div>
@@ -412,7 +486,11 @@
 			visibilityFormStatus?.languagesKnown
 		"
 		[languagesKnownData]="languagesKnownData"
-		[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[isDisabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.languagesKnown
+		"
 		[formGroup]="form"
 	>
 	</hyr-job-post-languages-known-form>
@@ -471,6 +549,7 @@
 				<div class="col-12 mt-3 pl-0 pr-3">
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
+						[disabled]="disabledSectionFromIntegrationAndTechnicalSettings.internalHiring"
 						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
 						[formGroup]="form"
 						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
@@ -567,8 +646,15 @@
 
 		<ng-template #itemTemplate>
 			<ng-container *ngFor="let inviewsDropdown of inviewsDropdowns; let i = index">
-				<div class="mt-2 d-flex flex-wrap no-gutters row-gap-2">
-					<div class="col-12 col-xl-6 pr-xl-2">
+				<div
+					class="mt-2 d-flex flex-wrap no-gutters row-gap-2 mx-n2"
+					[ngClass]="
+						isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })
+							? 'row-cols-xl-3'
+							: 'row-cols-xl-2'
+					"
+				>
+					<div class="px-2 w-100 d-block">
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsDropdown"
 							[formGroup]="form"
@@ -576,25 +662,33 @@
 							(dropDownCleared)="inviewsDropdownChanged($event, true)"
 							(dropDownSearch)="loadInviewsJobs($event)"
 							[keyReference]="keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
-							"
+							[disabled]="isInviewsDropdownsDisabled"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-12 col-xl-6 pl-xl-2">
+					<div class="px-2 w-100 d-block">
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsLanguageDropdowns[i]"
 							[formGroup]="form"
-							[keyReference]="keyReference"
-							[disabled]="
-								!canEditInviewsJobs ||
-								(!!numberOfApplications && !!!isCopy) ||
-								isDisabled ||
-								(isPublish && !canEditOnPublish)
+							(dropDownChanged)="
+								inviewsLanguageDropdownChanged({
+									inputKey: inviewsLanguageDropdowns[i].key,
+									value: $event?.event?.id
+								})
 							"
+							[keyReference]="keyReference"
+							[disabled]="isInviewsDropdownsDisabled"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div
+						*ngIf="isAiTechnicalInterviewSelected({ dropdownKey: inviewsDropdown.key })"
+						class="px-2 w-100 d-block"
+					>
+						<hyr-dynamic-input-painter
+							[inputData]="inviewsInterviewDropdown"
+							[formGroup]="form"
+							[keyReference]="inviewsInterviewDropdown.keyReference"
+							[disabled]="isInviewsDropdownsDisabled"
+							(dropDownChanged)="inviewsInterviewDropdownChanged({ value: $event?.event?.id })"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -628,7 +722,15 @@
 						visibilityFormStatus?.jobseeker_registration_form && registrationFormsDropdown?.options?.length
 					"
 				>
-					<hyr-form-input [form]="form" [input]="registrationFormsDropdown"></hyr-form-input>
+					<hyr-form-input
+						[form]="form"
+						[input]="registrationFormsDropdown"
+						(dropdownChanged)="
+							registrationFormIncludesMissingValues.emit(
+								!isEmptyValue({ value: registrationFormsDropdown?.value })
+							)
+						"
+					></hyr-form-input>
 				</div>
 				<div class="mb-3 col-12 col-md-6 col-lg-3" *ngIf="visibilityFormStatus?.criteriaAgeGroup">
 					<hyr-dynamic-input-painter [formGroup]="form" [inputData]="ageGroup"></hyr-dynamic-input-painter>
@@ -646,53 +748,15 @@
 	<!-- ------------------------------------------------------------------------------- -->
 	<!-- ------------------------------------------------------------------------------- -->
 
-	<hyr-primary-card-wrapper
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.jobDescription"
+	<hyr-job-requirement-description-fields
+		*ngIf="isFullDetails && (visibilityFormStatus?.jobDescription || visibilityFormStatus?.jobRequirements)"
 		class="w-100"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_description' | translate }}</span
-				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-editor
-				[customConfigurations]="editorConfig"
-				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
-				[editorData]="(jobDescription && jobDescription.value) || ''"
-				(changed)="jobDescriptionChanged($event)"
-			></hyr-editor>
-		</ng-template>
-	</hyr-primary-card-wrapper>
-
-	<!-- ------------------------------------------------------------------------------- -->
-
-	<hyr-primary-card-wrapper
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.jobRequirements"
-		class="w-100"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_requirements' | translate }}</span
-				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-editor
-				[customConfigurations]="editorConfig"
-				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
-				[editorData]="(jobRequirements && jobRequirements.value) || ''"
-				(changed)="jobRequirementsChanged($event)"
-			></hyr-editor>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+		[canEditOnPublish]="canEditOnPublish"
+		[form]="form"
+		[isDisabled]="isDisabled"
+		[isPublish]="isPublish"
+		[visibilityFormStatus]="visibilityFormStatus"
+	></hyr-job-requirement-description-fields>
 
 	<!-- ------------------------------------------------------------------------------- -->
 
@@ -719,23 +783,31 @@
 						[ngClass]="[
 							benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border'
 						]"
-						(click)="benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })"
+						(click)="
+							!disabledSectionFromIntegrationAndTechnicalSettings.benefits_section
+								? benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })
+								: null
+						"
 					>
 						<i
 							*ngIf="benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key]"
 							class="ri-checkbox-circle-fill text-primary align-self-end fs-28 position-absolute"
 						></i>
 
-						<div class="benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
+						<div
+							class="benefit-icon"
+							*ngIf="benefit.icon | fileUrl | async as iconUrl"
+							[class.invisible]="!benefit.imageLoaded"
+						>
 							<img
 								draggable="false"
-								[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
+								[src]="iconUrl"
 								[alt]="benefitsCheckBoxes[i].label"
-								(error)="benefit.imageLoadError = true"
+								(load)="benefit.imageLoaded = true"
 							/>
 						</div>
 						<div
-							*ngIf="benefit.icon && benefit.imageLoadError"
+							*ngIf="benefit.icon && !benefit.imageLoaded"
 							class="benefit-icon d-flex justify-content-center align-items-center"
 						>
 							<i
@@ -815,7 +887,11 @@
 		[formInitialValue]="formInitialValue"
 		[cvsUploaded]="nominatedCandidatesCVsUploaded"
 		[emailsUnique]="nominatedCandidatesEmailsUnique"
-		[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+		[disabled]="
+			isDisabled ||
+			(isPublish && !canEditOnPublish) ||
+			disabledSectionFromIntegrationAndTechnicalSettings.nominated_candidates
+		"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		class="w-100"
 	></hyr-job-post-nomination-form>

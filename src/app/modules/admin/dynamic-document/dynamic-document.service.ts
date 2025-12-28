@@ -38,7 +38,7 @@ import { UploadStatus } from 'ngx-awesome-uploader';
 import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
-
+import { Translation } from '@shared/models/translations.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -124,7 +124,10 @@ export class DynamicDocumentService {
 			const dataLoader = [
 				this.getById(id),
 				this.themeService.themeObservable$,
-				this.checklistItemService.getChecklistItemVariables({ jobApplicationId: application._id }),
+				this.checklistItemService.getChecklistItemVariables({
+					jobApplicationId: application._id,
+					params: { include_joining_time: true },
+				}),
 			];
 			if (hospitalId) {
 				dataLoader.push(
@@ -146,7 +149,7 @@ export class DynamicDocumentService {
 						const { jobseeker, job_post } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
-						const { job_city, job_post_title } = this.populateJobPostData(job_post);
+						const { job_city, job_post_title, job_title_ar } = this.populateJobPostData(job_post);
 						const {
 							education_information,
 							custom_fields,
@@ -197,6 +200,7 @@ export class DynamicDocumentService {
 
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
+							{ name: '${Job_Title_Ar}', value: job_title_ar },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
@@ -352,6 +356,14 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${Short_Candidate_Joining_Time}',
+								value:
+									checklistVariables?.find(
+										(variable: { name: string; value: string }) =>
+											variable?.name === '${short_candidate_joining_time}',
+									)?.value || '',
 							},
 							...checklistVariables,
 						];
@@ -555,13 +567,13 @@ export class DynamicDocumentService {
 	}
 
 	generateSocialMediaTable({ jobseeker }: { jobseeker: JobSeeker }): string {
-		const { facebook_url, twitter_url, linkedin_url, skype_id } = jobseeker;
+		const { facebook_url, twitter_url, linkedin_url, microsoft_teams_url } = jobseeker;
 
 		const socialMediaLinks = [
 			{ label: 'facebook_url', value: facebook_url },
 			{ label: 'twitter_url', value: twitter_url },
 			{ label: 'linkedin_url', value: linkedin_url },
-			{ label: 'skype', value: skype_id },
+			{ label: 'microsoft_teams_url', value: microsoft_teams_url },
 		].filter(({ value }) => value);
 
 		if (!socialMediaLinks.length) {
@@ -613,11 +625,14 @@ export class DynamicDocumentService {
 	private populateJobPostData({
 		extra_details: { job_city = [] } = {},
 		basic_details: { title: job_post_title = '' } = {},
+		translations,
 	}: {
 		extra_details?: { job_city?: City[] };
 		basic_details?: { title?: string };
+		translations?: Translation;
 	} = {}) {
-		return { job_city, job_post_title };
+		const job_title_ar = translations?.AR?.title || job_post_title;
+		return { job_city, job_post_title, job_title_ar };
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {
@@ -840,6 +855,7 @@ export class DynamicDocumentService {
 		const imageLink = firstAnswer?.[imageContainer.id];
 		if (imageLink) {
 			imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
+
 			input.value = imageLink;
 		} else {
 			const imageElement = imageContainer.querySelector('img');

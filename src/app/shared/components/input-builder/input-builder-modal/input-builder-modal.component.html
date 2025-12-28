@@ -4,11 +4,13 @@
 			[formGroup]="formGroup"
 			[inputData]="inputData"
 			[isInputRequired]="isInputRequired"
+			[showHint]="showHint"
 			[hideMainFields]="hideMainFields"
 			[availableInputTypes]="availableInputTypes"
 			[formFields]="formFields"
 			[showValidations]="showValidations"
 			[showFilterConfig]="showFilterConfig"
+			[showDisabledFromIntegration]="!inputData?.config?.is_hidden_for_dependency"
 			[showDependency]="showDependency"
 			[showPrefix]="showPrefix"
 			[showNumberOfCharacters]="showNumberOfCharacters"
@@ -17,6 +19,8 @@
 			[showWithBar]="showWithBar"
 			[disableOnEdit]="disableOnEdit"
 			[showVisibilityConfiguration]="showVisibilityConfiguration"
+			[excludedDropdownOptions]="excludedDropdownOptions"
+			[showDropdownDefaultValueInput]="true"
 		></hyr-input-builder-form>
 	</ng-template>
 </hyr-modal-wrapper>

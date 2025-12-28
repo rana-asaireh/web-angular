@@ -661,7 +661,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		}
 
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
-			this.modal = this.dashboardV2Service.openJobApplicationsModal('dashboard.' + status + '_applications');
+			this.modal = this.dashboardV2Service.openJobApplicationsModal({
+				title: `dashboard.${status}_applications`,
+			});
 			this.initApplications();
 			return;
 		}
@@ -766,10 +768,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadOffers({ page: 1 }, isRejectedOfferType);
 		this.modal.componentInstance.searchButtonClicked.subscribe((data: FilterPayload) => {
-			this.prepareOfferForLoad(data);
+			this.prepareOfferForLoad({ ...data, isRejectedOfferType });
 		});
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
-			this.prepareOfferForLoad(data);
+			this.prepareOfferForLoad({ ...data, isRejectedOfferType });
 		});
 	}
 
@@ -862,7 +864,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	submitExportRequest(stageTemplates?: string[]): void {
-		let params = this.route.snapshot.queryParams;
+		let params = this.generateDataAnalyticsParams({ params: { ...this.route.snapshot.queryParams } });
 		if (stageTemplates?.length) {
 			params = { ...params, stage_templates: stageTemplates };
 		}
@@ -1093,7 +1095,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		};
 	}
 	openApplicationsModal(stage: any): void {
-		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
+		this.modal = this.dashboardV2Service.openJobApplicationsModal({
+			title: stage?.value?.buckets[0]?.key as string,
+			order: stage?.order as number,
+		});
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'term' };
@@ -1252,6 +1257,26 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					this.modal.componentInstance.loading = false;
 				}
 			});
+	}
+
+	recruitmentFunnelStageTemplateChanged(): void {
+		if (
+			this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] ||
+			this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS]
+		) {
+			this.sectionsFilterApiTemplate({
+				sectionKey: 'funnelAnalytics',
+				apiPath: apiPaths.dashboard.funnelAnalytics,
+				wantedKey: 'funnel_analytics',
+			});
+		}
+		if (this.userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS]) {
+			this.sectionsFilterApiTemplate({
+				sectionKey: 'funnelAnalytics',
+				apiPath: apiPaths.dashboard.recruitmentPath,
+				wantedKey: 'recruitment_process',
+			});
+		}
 	}
 
 	ngOnDestroy() {

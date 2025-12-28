@@ -1,3 +1,4 @@
+import { Admin } from './admin.model';
 import { AssessmentSubmission } from './assessment.model';
 import { ChecklistResponse } from './checklist.mode';
 import { HireOfferModel } from './hiring-offer.model';
@@ -21,6 +22,7 @@ export interface By {
 	last_name: string;
 	full_name: string;
 	at: Date;
+	delegatee: Admin;
 }
 
 export interface StageObj {
@@ -70,6 +72,7 @@ export interface Shared {
 	at: Date;
 	stage: string;
 	shared_at: Date;
+	delegatee?: Admin;
 }
 
 export interface InterviewSuggestedDate {

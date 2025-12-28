@@ -1,5 +1,22 @@
 {
     "technical_settings": {
+        "client_email":"البريد الإلكتروني للعميل",
+        "project_id":"معرف المشروع",
+        "private_key":"المفتاح السري",
+        "processor_id":"معرف المعالج",
+        "location":"الموقع",
+        "google_ai_cv_parser":"محلل السيرة الذاتية لذكاء جوجل الاصطناعي",
+        "use_google_ai_as_primary":"استخدام ذكاء جوجل الاصطناعي أولًا",
+        "delete_records_by_ids" : "حذف السجلات بواسطة المعرفات",
+        "delete_records" : "حذف السجلات",
+        "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",
+        "you_are_about_to_permanently_delete":"أنت على وشك حذف العناصر من النظام بشكل دائم. لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد عن طريق إدخال كلمة المرور الخاصة بك أدناه",
+        "enable_all_applicants_score_view" :"تفعيل عرض درجات جميع المتقدمين",
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "delete_ids" :"حذف المعرفات",
+        "models": "النماذج",
+        "object_ids": "معرفات الكائنات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -12,7 +29,10 @@
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
+        "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
+        "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
+        "advanced_ai_matching_threshold" :"الحد المتقدم لمطابقة الذكاء الاصطناعي",
         "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
@@ -101,6 +121,7 @@
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
+        "rejected_and_expired_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة والمنتهية",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "fake_emails_restriction": "تقييد نطاقات البريد الإلكتروني الوهمية",
@@ -139,6 +160,9 @@
         "website_settings": "إعدادات الموقع",
         "edit_landing_page": "تحرير الصفحة الرئيسية",
         "hidden_fields": "الحقول المخفية",
+        "enable_reminder_working_days_management": "تفعيل إدارة أيام العمل للتذكيرات",
+        "select_specific_days_to_skip_reminders": "اختر أياماً محددة لتخطي إرسال التذكيرات",
+        "select_specific_dates_to_skip_reminders": "اختر تواريخ محددة لتخطي إرسال التذكيرات",
         "job_application": "طلب الوظيفة",
         "can_apply_candidate_to_job": "تقديم مرشح للوظيفة",
         "can_click_on_number_of_application": "تفعيل رؤية الوظائف",
@@ -181,7 +205,10 @@
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
             "app_id_url": "رابط التطبيق",
             "private_key": "المقتاح الخاص",
-            "allowed_user_types": "الأنواع المسموح بها للمستخدمين"
+            "allowed_user_types": "الأنواع المسموح بها للمستخدمين",
+            "allowed_login_user_types": "اﻷنواع المسموح بها لتسجيل الدخول",
+            "allowed_signup_user_types": "اﻷنواع المسموح بها لتسجيل حساب",
+            "access_request_required": "طلب الوصول إجباري"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
@@ -198,7 +225,7 @@
         "acceptance_reason_required": "سبب القبول هو حقل اجباري",
         "sharing_settings": "اعدادت المشاركة",
         "show_facebook_icon": "مشاركة عبر فيسبوك",
-        "show_twitter_icon": "مشاركة عبر تويتر ",
+        "show_twitter_icon": "مشاركة عبر اكس ",
         "show_whatsapp_icon": "مشاركة عبر واتس اب  ",
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",
@@ -206,7 +233,6 @@
         "targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
         "performance_measurement_enabled": "تفعيل قياس الأداء",
         "hide_jobs_filter_from_candidate_side": "إخفاء فلترة الوظائف من جانب المرشح",
-        "ai_powered_cv_download": "إنشاء السيرة الذاتية بتقنية الذكاء الاصطناعي",
         "internal_database": "قاعدة البيانات الداخلية",
         "can_see_all_uploaded_documents": "يستطيع رؤية جميع المستندات المرفوعة",
         "google_meet": "جوجل ميت",
@@ -233,10 +259,12 @@
         "webex_scope": "مجال ويبيكس",
         "enabled": "مفعل",
         "linkedin_company_id": "رقم لينكد ان للشركة",
+        "linkedin_company_url": "رابط لينكد ان للشركة",
         "google_meet_client_id": "رقم جوجل ميت للعميل",
         "google_meet_secret_id": "رقم جوجل ميت السري",
         "google_meet_enabled": "مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
+        "hide_salary_expectations_in_shared_applicants": "إخفاء توقعات الراتب في صفحة المتقدمين المُشاركين",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
         "hide_comment_section_in_evaluation_form": "إخفاء قسم التعليق في نموذج التقييم",
@@ -275,7 +303,8 @@
         "inviews": {
             "title": "إنفيوز",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
-            "secret_key": "المفتاح السري"
+            "secret_key": "المفتاح السري",
+            "inviews_public_link": "رابط واجهة برمجة التطبيقات العامة"
         },
         "shl": {
             "title": "SHL",
@@ -314,6 +343,7 @@
         "suggest_job_post": "اقتراح وظيفة",
         "updated_successfully": "تم التحديث بنجاح",
         "included_fields": "الحقول المدرجة",
+        "disabled": "معطل",
         "all_jobs": "جميع الوظائف",
         "my_jobs": "وظائفي",
         "filter_customization": "مخصص الفلتر",
@@ -323,11 +353,13 @@
         "registration_form_categories_enabled": "تصنيفات نماذج التسجيل",
         "restrict_job_post_visibility_by_registration_form": "تقييد ظهور الوظائف حسب استمارة التسجيل",
         "automatic_parsing_cv_enabled": "تمكين التحليل التلقائي للسيرة الذاتية",
+        "enable_cv_lookup_auto_population": "تفعيل الملء التلقائي في السير الذاتية",
         "show_html_and_styles_editor": "إظهار محرر HTML والتنسيقات",
         "hide_html_and_styles_editor": "إخفاء محرر HTML والتنسيقات",
         "show_javascript_editor": "إظهار محرر Javascript",
         "hide_javascript_editor": "إخفاء محرر Javascript",
         "disable_skills_validation": "إيقاف التحقق من عدد المهارات",
+        "hide_expected_monthly_salary_for_internal_candidates": "(للمرشحين الداخليين) إخفاء حقل الراتب الشهري المتوقع",
         "approver_cycle_for_offer_requisition": "دورة الاعتماد لطلب العرض",
         "job_vacancy_approver_cycle_enabled": "دورة الموافقة على الشواغر الوظيفية",
         "enable_share_with_client": "تفعيل خاصية المشاركة مع العميل",
@@ -342,6 +374,13 @@
         "enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
         "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين",
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
+        "display_selected_documents_under_offer_enabled": "تفعيل عرض المستندات المحددة أسفل العرض الوظيفي",
+        "selected_checklist_items_under_offer": "عناصر القائمة",
+        "selected_documents": {
+            "cv": "عرض السيرة الذاتية أسفل العرض الوظيفي",
+            "onboarding_documents": "عرض مستندات التوظيف أسفل العرض الوظيفي"
+        },
+        "apply_to": "تطبيق على",
         "currency_exchange": {
             "title": "صرف العملات",
             "from_currency": "العملة من",
@@ -355,6 +394,17 @@
             "deleted_successfully" : "تم حذف سعر صرف العملة بنجاح",
             "restored_successfully" : "تم استعادة سعر صرف العملة بنجاح",
             "created_successfully" : "تم إنشاء سعر صرف العملة بنجاح"
-        }
+        },
+        "hr_avatar_integration": {
+            "list_of_catalog": "قائمة العناصر",
+            "assessment_packages": "حزم التقييم",
+            "submit": "إرسال",
+            "assessment_link": "رابط التقييم",
+            "assessment_submitted_successfully": "تم تقديم التقييم بنجاح",
+            "score": "الدرجة",
+            "complete_percent":"نسبة الاكتمال",
+            "download_report": "تنزيل التقرير"
+        },
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
     }
 }

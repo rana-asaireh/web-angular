@@ -16,7 +16,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() isSiteManager?: boolean = false;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;
-	@Input() onBehalf?: Admin;
+	@Input() delegatee?: Admin;
 	statusTextArr: string[] = [];
 	statusClass = '';
 

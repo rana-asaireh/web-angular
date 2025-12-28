@@ -53,18 +53,30 @@
 					>
 						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
 
-						<span class="text-color ml-1">{{
-							(jobDetails?.extra_details?.job_city?.length
-								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma_v4' | translate)
-								: '') + jobDetails?.extra_details?.job_country?.job_post
-						}}</span>
+						<span class="text-color ml-1">
+							{{
+								jobDetails?.extra_details?.job_city?.length
+									? (jobDetails?.extra_details?.job_city | joinArray) +
+									  ('others.comma_v4' | translate) +
+									  (jobDetails?.extra_details?.job_country?.job_post || '')
+									: jobDetails?.extra_details?.job_country?.job_post ||
+									  ('others.not_found' | translate)
+							}}
+						</span>
 					</div>
 					<div *ngIf="canShowDetails" class="d-flex mt-2">
 						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						<span class="text-color mx-1 text-color">
 							{{ 'man_power_plan.posted_by' | translate }}
 						</span>
-						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
+						<span class="text-color">
+							<hyr-user-full-name
+								*ngIf="jobDetails?.created_by"
+								[user]="jobDetails?.created_by"
+								[delegatee]="jobDetails?.created_by?.delegatee"
+							></hyr-user-full-name>
+							<span *ngIf="!jobDetails?.created_by">{{ 'others.not_found' | translate }}</span>
+						</span>
 					</div>
 
 					<div *ngIf="canShowDetails" class="mt-2">
@@ -116,7 +128,11 @@
 
 						<hyr-button
 							*ngIf="canUpdateJob"
-							label="man_power_plan.update_job"
+							[label]="
+								isHiringManager && isJobPublished
+									? 'man_power_plan.view_details'
+									: 'man_power_plan.update_job'
+							"
 							type="btn-outline-dark"
 							(clicked)="openJobPostSubmit()"
 						>
@@ -206,7 +222,10 @@
 							<hyr-date class="text-color" [date]="jobDetails?.created_at" formatType="date"></hyr-date>
 							<div class="text-color mt-1" *ngIf="jobDetails?.created_by?.full_name">
 								{{ 'others.by' | translate }}
-								{{ jobDetails.created_by.full_name }}
+								<hyr-user-full-name
+									[user]="jobDetails?.created_by"
+									[delegatee]="jobDetails?.created_by?.delegatee"
+								></hyr-user-full-name>
 							</div>
 							<span *ngIf="!jobDetails?.created_by?.full_name && !isLoadingData" class="text-color">
 								{{ 'others.not_found' | translate }}
@@ -233,7 +252,10 @@
 							></hyr-date>
 							<div class="text-color mt-1" *ngIf="canShowDetails && jobDetails?.requested_by?.full_name">
 								{{ 'others.by' | translate }}
-								{{ jobDetails.requested_by.full_name }}
+								<hyr-user-full-name
+									[user]="jobDetails?.requested_by"
+									[delegatee]="jobDetails?.requested_by_delegatee"
+								></hyr-user-full-name>
 							</div>
 							<span *ngIf="!jobDetails.requested_by?.full_name && !isLoadingData" class="text-color">
 								{{ 'others.not_found' | translate }}
@@ -265,7 +287,10 @@
 									*ngIf="canShowDetails && jobDetails?.published_by?.full_name"
 								>
 									{{ 'others.by' | translate }}
-									{{ jobDetails.published_by.full_name }}
+									<hyr-user-full-name
+										[user]="jobDetails?.published_by"
+										[delegatee]="jobDetails?.published_by_delegatee"
+									></hyr-user-full-name>
 								</div>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span *ngIf="!jobDetails?.publishing_date && !isLoadingData">
@@ -291,7 +316,10 @@
 							<div class="text-color mt-1 d-flex" *ngIf="jobDetails?.closed_by?.full_name">
 								{{ 'others.by' | translate }}
 								<span [ngbTooltip]="closedByFullName" class="text-truncate-one-line ml-1">
-									{{ closedByFullName }}
+									<hyr-user-full-name
+										[user]="jobDetails?.closed_by"
+										[delegatee]="jobDetails?.closed_by_delegatee"
+									></hyr-user-full-name>
 								</span>
 							</div>
 							<span *ngIf="!jobDetails?.closed_by?.full_name && !isLoadingData" class="text-color">
@@ -374,7 +402,10 @@
 						</div>
 						<div>
 							{{ 'others.by' | translate }}
-							{{ jobDetails?.comment?.by?.full_name }}
+							<hyr-user-full-name
+								[user]="jobDetails?.comment?.by"
+								[delegatee]="jobDetails?.comment?.delegatee"
+							></hyr-user-full-name>
 						</div>
 					</div>
 					<span *ngIf="!jobDetails?.comment" class="text-color">
@@ -388,11 +419,10 @@
 	<ng-container *ngIf="canShowDetails">
 		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
-				<div class="font-weight-bolder mb-2">{{ 'talent_acquisition.org_structure' | translate }}</div>
-				<div class="text-color mb-3">
-					{{ jobDetails?.basic_details?.org_structure | getFieldTranslation }}
-				</div>
-				<hyr-secondary-stepper [steps]="stepperOrgStructureLevelsData"></hyr-secondary-stepper>
+				<hyr-org-structure-details
+					[orgStructure]="jobDetails?.basic_details?.org_structure"
+					[orgStructureUnits]="jobDetails?.basic_details?.org_structure_units || []"
+				></hyr-org-structure-details>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>
@@ -464,22 +494,20 @@
 								{{ 'man_power_plan.job_description' | translate }}
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-							<div
-								class="text-color paragraph-container text-wrap"
-								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
-								"
-							></div>
+							<hyr-html-preview
+								[HTML]="jobDescription"
+								classes="text-color paragraph-container text-start"
+							></hyr-html-preview>
 						</div>
 						<div class="pb-4 mb-3 border-bottom">
 							<div class="mb-4 font-weight-bolder">
 								{{ 'man_power_plan.job_requirements' | translate }}
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-							<div
-								class="text-color paragraph-container text-wrap"
-								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||
-								jobDetails?.extra_details?.job_requirements"
-							></div>
+							<hyr-html-preview
+								[HTML]="jobRequirements"
+								classes="text-color paragraph-container text-start"
+							></hyr-html-preview>
 						</div>
 
 						<div class="pb-4 mb-4 border-bottom" *ngIf="jobDetails?.preferable?.skills?.length">

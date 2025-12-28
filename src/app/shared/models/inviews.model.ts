@@ -7,7 +7,7 @@ export interface InviewsJob {
 	country?: string;
 	city?: string;
 	sector?: string;
-	interview_lang: string;
+	interview_lang?: string;
 	target_profile?: InviewsTargetedProfileItems;
 }
 
@@ -24,6 +24,7 @@ export interface InviewsJobIds {
 	inviews_job_post: string;
 	target_profile: InviewsTargetedProfileGetModel;
 	interview_language: string;
+	ai_technical_interview?: string;
 }
 
 export interface InviewsInvitation {
@@ -161,7 +162,8 @@ export interface inviewsInvitationStatus {
 }
 
 export interface InviewsJobDetails {
-	name: string;
+	title: string;
+	type: string;
 }
 export interface InviewsTypes extends Pagination {
 	docs: InviewsType[];
@@ -223,6 +225,7 @@ export interface InviewsTargetedProfile {
 	target_profile_type: string | InviewsType;
 	test_pass_percentage?: number;
 	items: InviewsTargetedProfileItems;
+	is_ai_technical?: boolean;
 }
 
 export interface InviewsTargetedProfileItems {

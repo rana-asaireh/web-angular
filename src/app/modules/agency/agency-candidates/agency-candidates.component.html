@@ -11,7 +11,7 @@
 <hyr-no-results-found
 	*ngIf="!agencyCandidates?.docs?.length"
 	[noResultsFound]="!agencyCandidates?.docs?.length"
-	wraperClasses="min-vh-100"
+	[withMinVH100]="false"
 ></hyr-no-results-found>
 
 <div class="d-flex flex-column gap-2" *ngIf="agencyCandidates?.docs?.length">

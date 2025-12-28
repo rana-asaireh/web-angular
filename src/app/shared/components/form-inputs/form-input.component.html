@@ -13,7 +13,7 @@
 		<span *ngIf="!input?.config?.translationsPrefix">
 			{{ getInputLabel() | translate: labelTranslationVariables }}</span
 		>
-		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+		<span *ngIf="input['subLabel']" class="text-body ml-1">({{ input['subLabel'] | translate }})</span>
 		<hyr-required-field-indicator
 			*ngIf="
 				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)
@@ -23,8 +23,16 @@
 		<div class="text-body opacity-3" *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}
 		</div>
+		<span *ngIf="input?.config?.is_hidden_for_dependency" class="ml-1">
+			<i
+				class="ri-information-line text-muted fs-20 align-self-end cursor-pointer text-secondary"
+				[ngbPopover]="'others.this_is_hidden_field' | translate"
+				placement="auto"
+				triggers="mouseenter:mouseleave"
+				popoverClass="popover-sm"
+			></i>
+		</span>
 	</label>
-
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input
              accept any input type[text, email, number] by providing input schema
@@ -157,12 +165,28 @@
 			[form]="form"
 			(valueChanged)="valueChanged.emit($event)"
 		></hyr-wild-slider>
+
+		<hyr-editor
+			*ngSwitchCase="CONTROLLER_TYPES.EDITOR"
+			[isDisabled]="disabled"
+			[inputSchema]="input"
+			[formGroup]="form"
+			[customConfigurations]="input.config?.editorConfig"
+		>
+		</hyr-editor>
 	</div>
 
 	<!-- Hint message -->
 	<div *ngIf="this.input.config?.custom_hint" class="text-secondary fs-11 mt-1">
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
+	<!-- Hint translations message -->
+	<hyr-text
+		*ngIf="this.input.config?.hint as inputHint"
+		[text]="inputHint | getFieldTranslation"
+		[withTruncate]="false"
+		class="text-secondary fs-11 mt-1 text-pre-line"
+	></hyr-text>
 	<!--Validation messages-->
 	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div

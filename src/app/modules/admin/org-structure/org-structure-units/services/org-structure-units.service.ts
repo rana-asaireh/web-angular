@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
-import { Unit } from '@shared/models/org-structure';
+import { CanAssignRecruitersResponse, Unit } from '@shared/models/org-structure';
 import { treeParser } from '@shared/utilities/tree-parser';
 import { AdminsList } from '@shared/models/admin.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -20,6 +20,12 @@ export class OrgStructureUnitsService {
 				const list = response.docs;
 				return treeParser(list, topToBottom);
 			}),
+		);
+	}
+
+	checkIfCanAssignRecruiter({ jobPostId }: { jobPostId: string }): Observable<CanAssignRecruitersResponse> {
+		return this.http.get<CanAssignRecruitersResponse>(
+			`${apiPaths.admin.jobPosting.canAssignRecruiters.replace('{id}', jobPostId)}`,
 		);
 	}
 

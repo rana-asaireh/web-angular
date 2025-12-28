@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { apiPaths } from '@shared/api-paths';
 import { ApplicantDocument } from '@shared/models/applicant';
-import { downloadFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ApplicationDetailService } from '../../application-detail.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { DOCUMENT_TYPE } from '@shared/constants/offer-letter';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-application-documents-modal',
@@ -18,7 +17,6 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 	@Input() applicationId = '';
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() closeButtonClicked = new EventEmitter();
-	token = '';
 	documents: ApplicantDocument[] = [];
 	isLoading = false;
 	schema: ModalWrapper = {
@@ -35,12 +33,11 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private applicationDetailService: ApplicationDetailService,
 		private currentUserService: CurrentUserService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
 		this.generateDocumentsTabs();
-
-		this.token = this.currentUserService?.getUserData()?.token;
 
 		if (this.applicationId) {
 			this.loadDocuments();
@@ -80,9 +77,7 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		this.isDownloadingApplicationDocuments = true;
 		this.talentAcquisitionService.downloadApplicationDocuments({ applicationId: this.applicationId }).subscribe(
 			({ file_key }: { file_key: string }) => {
-				downloadFile(
-					`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file_key))}&token=${this.token}`,
-				);
+				this.filesService.downloadFile({ fileKey: encodeURIComponent(file_key) });
 				this.isDownloadingApplicationDocuments = false;
 			},
 			() => {

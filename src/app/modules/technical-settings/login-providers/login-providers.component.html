@@ -16,7 +16,10 @@
 						</hyr-dynamic-input-painter>
 					</div>
 					<div class="row p-2">
-						<div class="col-md-4" *ngFor="let field of provider.required_fields | keyvalue">
+						<div
+							class="col-md-4 align-content-around mb-2"
+							*ngFor="let field of provider.required_fields | keyvalue"
+						>
 							<hyr-dynamic-input-painter
 								[inputData]="loginProviderInputs[provider.name][field.key + '']"
 								[formGroup]="getFormGroup(provider, true)"

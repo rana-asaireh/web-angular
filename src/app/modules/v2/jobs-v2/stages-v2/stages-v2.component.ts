@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Admin } from '@shared/models/admin.model';
 import { Stage } from '@shared/models/stages.model';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobCloseOptions, JobPost } from '@shared/models/job-post-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
@@ -20,7 +20,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
-import { APPLICATION_STAGES, BULK_ACTIONS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { APPLICATION_STAGES, BULK_ACTIONS, STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -42,7 +42,8 @@ import { BrowsingService } from '@shared/services/browsing.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
 import { InterviewActionFormDetails } from '@shared/models/interview.model';
-import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { BulkFeedbackEvent } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -73,6 +74,8 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
 		APPLICANT_ACTIONS_KEYS.VIEW_SORTING_CRITIRIAS,
+		APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
+		APPLICANT_ACTIONS_KEYS.RELEASE_HOLD,
 	];
 	applicantsList!: Applicants;
 	jobId = '';
@@ -145,6 +148,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	canShowQuestionnairesFilters = false;
 	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
+	isBulkFeedbackSubmitting = false;
 	jobTitle = '';
 	jobOrgStructure?: OrgStructure;
 	hasAtleastOneApplicantSelected = false;
@@ -168,6 +172,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		private browsingService: BrowsingService,
 		private companyService: CompanyService,
 		private socketEventsService: SocketEventsService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngOnInit(): void {
@@ -283,19 +288,21 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			totalCount += stage.applications_count;
 		});
 		const applicationsTranslate = this.translateService.instant('man_power_plan.all_applications');
-		stages?.unshift({
-			name: APPLICATION_STAGES.APPLICATION,
-			applications_count: totalCount,
-			fixed_name: APPLICATION_STAGES.APPLICATION,
-			translations: {
-				AR: {
-					name: applicationsTranslate,
+		if (stages[0] && stages[0].name !== APPLICATION_STAGES.APPLICATION) {
+			stages?.unshift({
+				name: APPLICATION_STAGES.APPLICATION,
+				applications_count: totalCount,
+				fixed_name: APPLICATION_STAGES.APPLICATION,
+				translations: {
+					AR: {
+						name: applicationsTranslate,
+					},
+					EN: {
+						name: applicationsTranslate,
+					},
 				},
-				EN: {
-					name: applicationsTranslate,
-				},
-			},
-		});
+			});
+		}
 
 		this.stagesList = stages;
 		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
@@ -504,35 +511,53 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return !!(this.selectedApplicantsIds.length || this.selectedAll);
 	}
 
-	bulkFeedbackSubmitted($event: {
-		filter: string;
-		selectedStage: string;
-		selectionCriteria: string;
-		range: { from: number; to: number };
-		rejection_reason?: string;
-		reason?: string;
-		caused_by?: string;
-		notify_candidate?: boolean;
-		bulk_back_to_stage: boolean;
-		file_upload_selected_applicantsIds?: string[];
-		check_list_items_approvers?: EditApprovalsModalResultData;
-		modalRef?: NgbModalRef;
-	}): void {
+	getVacancyFulfillmentInfo(): { currentSuccessfulCount: number; totalVacancies: number } {
+		return this.jobPostListService.getVacancyFulfillmentInfo({
+			jobDetails: this.jobDetails,
+		});
+	}
+
+	willBulkMoveFulfillAllVacancies({
+		selectedStageId,
+		numberOfCandidates,
+	}: {
+		selectedStageId: string;
+		numberOfCandidates: number;
+	}): boolean {
+		const targetStage = this.findSuccessfulStageById({ selectedStageId });
+		if (!targetStage) {
+			return false;
+		}
+
+		const { currentSuccessfulCount, totalVacancies } = this.getVacancyFulfillmentInfo();
+		return currentSuccessfulCount + numberOfCandidates >= totalVacancies;
+	}
+
+	findSuccessfulStageById({ selectedStageId }: { selectedStageId: string }): Stage | undefined {
+		return this.stagesList.find(({ _id, order }) => _id === selectedStageId && order === STAGE_ORDER.SUCCESSFUL);
+	}
+
+	bulkFeedbackSubmitStateChanged(isSubmitting: boolean): void {
+		this.isBulkFeedbackSubmitting = isSubmitting;
+	}
+
+	bulkFeedbackSubmitted({ $event }: { $event: BulkFeedbackEvent }): void {
+		this.bulkFeedbackSubmitStateChanged(true);
 		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
-			const modalRef = $event.modalRef;
+			const modalRef = $event.modal_ref;
 			if (modalRef) {
 				modalRef.componentInstance.loading = isLoading;
 			}
 		};
 
-		const params = {};
+		const params: { [key: string]: number } = {};
 		if ($event.filter) {
 			params[`${$event.filter}_from`] = $event.range.from;
 			params[`${$event.filter}_to`] = $event.range.to;
 		}
 
 		if (
-			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			$event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
 			!this.selectedAll &&
 			!this.selectedApplicantsIds?.length
 		) {
@@ -542,26 +567,106 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					classname: 'bg-danger text-light',
 				},
 			);
+			this.bulkFeedbackSubmitStateChanged(false);
 			return;
 		}
 
+		const numberOfCandidatesToMoveInBulkFeedback = this.getNumberOfSelectedCandidates({ $event });
+
+		const showCloseJobModal =
+			this.willBulkMoveFulfillAllVacancies({
+				selectedStageId: $event.selected_stage,
+				numberOfCandidates: numberOfCandidatesToMoveInBulkFeedback,
+			}) &&
+			!this.jobDetails?.closed_by &&
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE) ||
+				this.currentUserService.isRecruiter());
+		if (showCloseJobModal) {
+			this.jobsV2Service
+				.openCloseJobPostModal({
+					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
+					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
+					isMoveCandidateAction: true,
+					shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
+				})
+				.subscribe(
+					(closeJobFormValues: JobCloseOptions) => {
+						this.executeBulkFeedback({
+							$event,
+							params,
+							closeJobOnNoMoreVacancies: 'move_to_unsuccessful_stage' in closeJobFormValues,
+							closeJobFormValues,
+							setModalRefLoading,
+						});
+					},
+					() => {
+						this.bulkFeedbackSubmitStateChanged(false);
+					},
+				);
+		} else {
+			this.executeBulkFeedback({
+				$event,
+				params,
+				closeJobOnNoMoreVacancies: false,
+				setModalRefLoading,
+			});
+		}
+	}
+
+	getNumberOfSelectedCandidates({ $event }: { $event: BulkFeedbackEvent }): number {
+		return $event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+			? $event.file_upload_selected_applicants_ids?.length || 0
+			: this.selectedAll
+			? this.applicantsList?.docs?.length || 0
+			: this.selectedApplicantsIds?.length || 0;
+	}
+
+	executeBulkFeedback({
+		$event,
+		params,
+		closeJobOnNoMoreVacancies,
+		closeJobFormValues,
+		setModalRefLoading,
+	}: {
+		$event: BulkFeedbackEvent;
+		closeJobFormValues?: JobCloseOptions;
+		params: { [key: string]: number };
+		closeJobOnNoMoreVacancies: boolean;
+		setModalRefLoading: (options: { isLoading: boolean }) => void;
+	}): void {
 		const bulkFeedbackData = {
-			new_application_stage: $event.selectedStage,
+			new_application_stage: $event.selected_stage,
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
-			selection_criteria: $event.selectionCriteria,
+			selection_criteria: $event.selection_criteria,
 			selected_applications:
-				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
-					? $event.file_upload_selected_applicantsIds
+				$event.selection_criteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+					? $event.file_upload_selected_applicants_ids
 					: this.selectedApplicantsIds,
 			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
-			rejection_reason: $event.rejection_reason,
-			reason: $event.reason,
+			reason: {
+				rejection_reason: $event.rejection_reason,
+				reason: $event.reason,
+			},
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
-			check_list_items_approvers: $event?.check_list_items_approvers,
+			limited_alignment: $event.limited_alignment,
+			check_list_items_approvers: $event.check_list_items_approvers,
+			cc_stakeholders: $event.cc_stakeholders ?? false,
+			...($event?.cc_stakeholders && {
+				cc_stakeholders_emails: $event.cc_stakeholders_emails ?? [],
+				cc_stakeholders_roles: $event.cc_stakeholders_roles ?? [],
+			}),
+			close_job_on_no_more_vacancies: closeJobOnNoMoreVacancies,
+			...(closeJobFormValues && { ...closeJobFormValues }),
+			bcc_stakeholders: $event?.bcc_stakeholders ?? false,
+			...($event?.bcc_stakeholders && {
+				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
+				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
+			}),
+			share_rejection_reason: $event.share_rejection_reason,
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService
@@ -580,7 +685,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				});
 				this.selectedApplicantsIds = [];
 			})
-			.add(() => setModalRefLoading({ isLoading: false }));
+			.add(() => {
+				setModalRefLoading({ isLoading: false });
+				this.bulkFeedbackSubmitStateChanged(false);
+			});
 	}
 	initializeUpdateJobDetailsListener(): void {
 		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {
@@ -642,7 +750,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				this.selectedApplicantsIds.push(application._id);
+				if (!this.talentAcquisitionService.isOnHoldApplication({ application })) {
+					this.selectedApplicantsIds.push(application._id);
+				}
 				if (
 					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
 					!application.interview_slot_object
@@ -725,6 +835,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		actionModalInstance.bulkInterview = true;
 		actionModalInstance.fullWidth = true;
 		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.viewInterviewersCalendarClicked.subscribe((interviewers: string[]) => {
+			this.interviewService.openCalenderModal({ interviewers });
+		});
 		actionModalInstance.submitInterviewSlots = ({
 			interviewData,
 		}: {
@@ -763,7 +876,15 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 
 	submitBulkInterview(data: any): void {
 		const { interview_details, applications } = data;
-		const { toDate, toTime, timeZone, interviewTimeType, interviewers, approvers } = interview_details;
+		const {
+			toDate,
+			toTime,
+			timeZone,
+			interviewTimeType,
+			interviewers,
+			approvers,
+			additional_information,
+		} = interview_details;
 
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(toDate.year, toDate.month - 1, toDate.day, toTime.hour, toTime.minute, 0),
@@ -779,6 +900,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		};
 		const body = {
 			applications,
+			additional_information,
 			interview_details: interview,
 		};
 		const params = {

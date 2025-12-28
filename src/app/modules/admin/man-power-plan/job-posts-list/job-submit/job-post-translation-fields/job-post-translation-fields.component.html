@@ -20,49 +20,13 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-primary-card-wrapper
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.jobDescription"
-		class="w-100"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_description' | translate }}</span
-				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-editor
-				[customConfigurations]="editorConfig"
-				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
-				[editorData]="(jobDescription && jobDescription.value) || ''"
-				(changed)="jobDescriptionChanged($event)"
-			></hyr-editor>
-		</ng-template>
-	</hyr-primary-card-wrapper>
-
-	<hyr-primary-card-wrapper
-		[withPadding]="true"
-		*ngIf="isFullDetails && visibilityFormStatus?.jobRequirements"
-		class="w-100"
-	>
-		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_requirements' | translate }}</span
-				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
-			</div>
-		</ng-template>
-		<ng-template #itemTemplate>
-			<hyr-editor
-				[customConfigurations]="editorConfig"
-				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
-				[editorData]="(jobRequirements && jobRequirements.value) || ''"
-				(changed)="jobRequirementsChanged($event)"
-			></hyr-editor>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+	<hyr-job-requirement-description-fields
+		*ngIf="isFullDetails && (visibilityFormStatus?.jobDescription || visibilityFormStatus?.jobRequirements)"
+		[canEditOnPublish]="canEditOnPublish"
+		[form]="form"
+		[isDisabled]="isDisabled"
+		[isPublish]="isPublish"
+		[visibilityFormStatus]="visibilityFormStatus"
+		[required]="false"
+	></hyr-job-requirement-description-fields>
 </div>

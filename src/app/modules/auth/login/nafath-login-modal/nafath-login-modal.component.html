@@ -1,0 +1,18 @@
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitForm()"
+	[submitButtonIsDisabled]="isLoading"
+	(closeButtonClicked)="closeModal()"
+>
+	<ng-template #itemTemplate>
+		<hyr-dynamic-input-painter
+			*ngIf="!randomNumber"
+			[inputData]="idInput"
+			[formGroup]="formGroup"
+		></hyr-dynamic-input-painter>
+		<div class="d-flex flex-column justify-content-center align-items-center" *ngIf="randomNumber">
+			<h1 class="text-center">{{ randomNumber }}</h1>
+			<hyr-loader-spinner size="lg"></hyr-loader-spinner>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -1,0 +1,36 @@
+<div class="mt-3" *ngIf="processLog.shared?.shared?.length">
+	<hyr-primary-card-wrapper [showHeader]="false" background="bg-gold-100">
+		<ng-template #itemTemplate>
+			<div *ngFor="let shared of processLog.shared?.shared || []" class="text-capitalize">
+				<div class="d-flex flex-row gap-1">
+					<span *ngIf="shared.accepted === undefined">
+						{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}
+					</span>
+					<span *ngIf="shared.accepted">
+						{{ 'talent_acquisition.accepted' | translate }}
+						<span *ngIf="shared.reason"
+							>{{ 'talent_acquisition.reason_v2' | translate }}: {{ shared.reason }}</span
+						>
+					</span>
+					<span *ngIf="shared.accepted === false">
+						{{ 'talent_acquisition.rejected' | translate }}{{ 'others.comma_v4' | translate }}
+						{{ 'talent_acquisition.reason_v2' | translate }}: {{ shared.reason }}
+					</span>
+					<div>
+						<span class="mr-1" *ngIf="shared.at as actionDate"
+							>{{ 'others.on' | translate }}
+							<hyr-date [date]="actionDate"></hyr-date>
+						</span>
+						<span class="text-capitalize font-weight-bold" *ngIf="shared.by?.full_name">
+							<span>{{ 'others.by' | translate }}</span>
+							<hyr-user-full-name
+								[user]="shared?.by"
+								[delegatee]="shared?.delegatee"
+							></hyr-user-full-name>
+						</span>
+					</div>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+</div>

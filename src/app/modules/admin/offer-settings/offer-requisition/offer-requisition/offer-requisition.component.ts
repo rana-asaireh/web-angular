@@ -12,7 +12,8 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Subject } from 'rxjs';
-import { pairwise, startWith, takeUntil } from 'rxjs/operators';
+import { debounceTime, pairwise, startWith, takeUntil } from 'rxjs/operators';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-offer-requisition',
@@ -89,8 +90,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			this.aboveRangeOrgCheckBox,
 			this.isApproverFirst,
 		]);
-		this.loadData();
-		this.watchAutoApprovalChanges();
+		this.loadData({ isFirstTimeLoad: true });
 	}
 
 	initializeAutoApprovalInputs({
@@ -119,13 +119,14 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 			placeholder: 'Enter',
 			validations: {
 				isFloat: true,
+				min: 1,
 			},
 			config: {
 				isDisabled: !enableAutoApproval,
 			},
 		};
 	}
-	loadData(): void {
+	loadData({ isFirstTimeLoad }: { isFirstTimeLoad?: boolean } = {}): void {
 		this.offerService.get().subscribe((result: OfferRequisition) => {
 			this.currentRequisition = result;
 
@@ -147,8 +148,14 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 
 			this.initializeAutoApprovalInputs({
 				enableAutoApproval: !!auto_approve,
-				autoApprovalAfterDays: number_of_days,
+				autoApprovalAfterDays: number_of_days || 1,
 			});
+
+			if (isFirstTimeLoad) {
+				setTimeout(() => {
+					this.watchAutoApprovalChanges();
+				});
+			}
 		});
 	}
 
@@ -225,7 +232,7 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 		number_of_days: number;
 	}): void {
 		this.updateRequisition({
-			updatedValues: { auto_approve: !!auto_approve, number_of_days: number_of_days || 0 },
+			updatedValues: { auto_approve: !!auto_approve, number_of_days: number_of_days || 1 },
 		});
 	}
 
@@ -257,13 +264,21 @@ export class OfferRequisitionComponent implements OnInit, OnDestroy {
 
 	watchAutoApprovalChanges(): void {
 		this.formGroup.valueChanges
-			.pipe(startWith(this.formGroup.value), pairwise(), takeUntil(this.offerRequisitionSubscription$))
+			.pipe(
+				startWith(this.formGroup.value),
+				pairwise(),
+				takeUntil(this.offerRequisitionSubscription$),
+				debounceTime(DEBOUNCE_TIME),
+			)
 			.subscribe(
 				([
 					{ auto_approve: oldAutoApprove, number_of_days: oldNumberOfDays },
 					{ auto_approve: currentAutoApprove, number_of_days: currentNumberOfDays },
 				]) => {
-					if (oldAutoApprove !== currentAutoApprove || oldNumberOfDays !== currentNumberOfDays) {
+					if (
+						oldAutoApprove !== currentAutoApprove ||
+						(oldNumberOfDays !== currentNumberOfDays && +currentNumberOfDays !== 0)
+					) {
 						this.updateAutoApprovalSettings({
 							auto_approve: currentAutoApprove,
 							number_of_days: currentNumberOfDays,

@@ -17,6 +17,7 @@ export class DashboardExportComponent {
 	@Input() dashboardFilterQueryString!: { [key: string]: string | number };
 	@Input() size: buttonSize = 'btn-lg';
 	@Input() label = 'talent_acquisition.export_to_excel';
+	@Input() isBlock = false;
 
 	constructor(
 		private dashboardService: DashboardV2Service,

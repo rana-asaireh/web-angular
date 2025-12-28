@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
-import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
+import { IN_CHARGE, STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
@@ -162,7 +162,7 @@ export class StagesBuilderService {
 		criteriaFields,
 	}: {
 		form: FormGroup;
-		customEmails: { email: string; action: string }[];
+		customEmails: { email: string[]; action: string }[];
 		templateId?: string;
 		joiningDates?: SelectedDate[];
 		criteriaFields?: CriteriaField[][];
@@ -188,6 +188,7 @@ export class StagesBuilderService {
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
 			order: 3,
 			cc_stakeholders: !!formValue.cc_stakeholders,
+			bcc_stakeholders: !!formValue.bcc_stakeholders,
 			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
 			allowed_joining_days: formValue?.allowed_joining_days || [],
 			...(isNotNullable(templateId) && { stage_template: templateId }),
@@ -195,6 +196,8 @@ export class StagesBuilderService {
 			salary_scale_approvers: !!formValue.salary_scale_approvers,
 			skip_candidate_action: !!formValue.skip_candidate_action,
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
+			number_of_last_approvers_signature_required:
+				formValue.number_of_last_approvers_signature_required || undefined,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			selected_joining_dates: joiningDates,
@@ -206,29 +209,57 @@ export class StagesBuilderService {
 
 	splitStakeholdersEmailsAndRoles({
 		cc_stakeholders_dropdown,
+		bcc_stakeholders_dropdown,
 		cc_stakeholders,
+		bcc_stakeholders,
 	}: {
 		cc_stakeholders_dropdown: string[];
+		bcc_stakeholders_dropdown: string[];
 		cc_stakeholders: boolean;
-	}): { cc_stakeholders_roles: string[]; cc_stakeholders_emails: string[] } {
-		if (cc_stakeholders === false) {
-			return { cc_stakeholders_roles: [], cc_stakeholders_emails: [] };
-		}
-		const cc_stakeholders_emails: string[] = [];
-		const cc_stakeholders_roles: string[] = [];
+		bcc_stakeholders: boolean;
+	}): {
+		cc_stakeholders_roles: string[];
+		cc_stakeholders_emails: string[];
+		bcc_stakeholders_roles: string[];
+		bcc_stakeholders_emails: string[];
+	} {
+		let cc_stakeholders_emails: string[] = [];
+		let cc_stakeholders_roles: string[] = [];
+		let bcc_stakeholders_emails: string[] = [];
+		let bcc_stakeholders_roles: string[] = [];
 		const stakeholderRolesKeys = Object.values(STAKEHOLDERS_USERS_TYPES);
-		cc_stakeholders_dropdown?.forEach(stakeholder => {
-			stakeholderRolesKeys.includes(stakeholder)
-				? cc_stakeholders_roles.push(stakeholder)
-				: cc_stakeholders_emails.push(stakeholder);
-		});
+
+		if (cc_stakeholders === false) {
+			cc_stakeholders_roles = [];
+			cc_stakeholders_emails = [];
+		} else {
+			cc_stakeholders_dropdown?.forEach(stakeholder => {
+				stakeholderRolesKeys.includes(stakeholder)
+					? cc_stakeholders_roles.push(stakeholder)
+					: cc_stakeholders_emails.push(stakeholder);
+			});
+		}
+
+		if (bcc_stakeholders === false) {
+			bcc_stakeholders_roles = [];
+			bcc_stakeholders_emails = [];
+		} else {
+			bcc_stakeholders_dropdown?.forEach(stakeholder => {
+				stakeholderRolesKeys.includes(stakeholder)
+					? bcc_stakeholders_roles.push(stakeholder)
+					: bcc_stakeholders_emails.push(stakeholder);
+			});
+		}
+
 		return {
 			cc_stakeholders_emails,
 			cc_stakeholders_roles,
+			bcc_stakeholders_emails,
+			bcc_stakeholders_roles,
 		};
 	}
 
-	prepareCustomEmailsForPayload(customEmails: { email: string; action: string }[]): CustomEmail[] {
+	prepareCustomEmailsForPayload(customEmails: { email: string[]; action: string }[]): CustomEmail[] {
 		return customEmails.map(customEmail => {
 			return {
 				action: CUSTOM_EMAIL_ACTION[customEmail.action].action,
@@ -261,6 +292,13 @@ export class StagesBuilderService {
 
 	combineStakeholders({ cc_stakeholders_roles = [], cc_stakeholders_emails = [] }: Stage | CheckListItem): string[] {
 		return [...cc_stakeholders_roles, ...cc_stakeholders_emails];
+	}
+
+	combineBccStakeholders({
+		bcc_stakeholders_roles = [],
+		bcc_stakeholders_emails = [],
+	}: Stage | CheckListItem): string[] {
+		return [...bcc_stakeholders_roles, ...bcc_stakeholders_emails];
 	}
 
 	enableDisableInchargeLevels({
@@ -428,6 +466,23 @@ export class StagesBuilderService {
 			map(data => {
 				return data.map(variable => '${' + variable + '}');
 			}),
+		);
+	}
+
+	isInchargeHasValidUsers({ incharges }: { incharges: string[] }): boolean {
+		const inchargeRoles = Object.values(IN_CHARGE);
+		return incharges?.some((incharge: string) => inchargeRoles.includes(incharge));
+	}
+
+	getDocumentChecklistItems(params: {
+		term?: string;
+		ids?: string[];
+	}): Observable<{ docs: { _id: string; name: string }[] }> {
+		return this.http.get<{ docs: { _id: string; name: string }[] }>(
+			apiPaths.admin.stagesBuilder.documentChecklistItems,
+			{
+				params,
+			},
 		);
 	}
 }

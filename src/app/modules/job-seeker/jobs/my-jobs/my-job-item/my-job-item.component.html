@@ -96,13 +96,14 @@
 						type="btn-secondary"
 						label="talent_acquisition.reject"
 						(clicked)="rejectInterview()"
-						[disabled]="acceptingInterview"
+						[loading]="rejectingInterview"
+						[disabled]="rejectingInterview || acceptingInterview"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.accept"
 						(clicked)="acceptInterview()"
 						[loading]="acceptingInterview"
-						[disabled]="acceptingInterview"
+						[disabled]="acceptingInterview || rejectingInterview"
 					></hyr-button>
 				</div>
 			</div>

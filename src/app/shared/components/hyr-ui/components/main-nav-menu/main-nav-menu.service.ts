@@ -57,7 +57,7 @@ export class MainNavMenuService {
 				section: 'dashboard',
 				title: 'dashboard.dashboard',
 				id: '1',
-				icon: 'ri-dashboard-3-fill',
+				icon: 'ri-dashboard-3-line',
 				children: [],
 				link: this.currentUserService.getDashboardDefaultPage(),
 				userType: USER_TYPES.ADMIN,
@@ -73,21 +73,26 @@ export class MainNavMenuService {
 				section: 'man-power-plan',
 				title: 'man_power_plan.jobs',
 				id: '2',
-				icon: 'ri-briefcase-4-fill',
+				icon: 'ri-briefcase-line',
 				link: this.getJobsDefaultPage(),
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 
 				children: [
 					{
-						title: 'fields_list.budget_vacancies',
+						title: 'fields_list.budgeted_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
 						hasPermission: canViewBudgetedVacancies,
 					},
 					{
-						title: 'fields_list.budget_vacancy_approval',
+						title: 'fields_list.budgeted_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
-						hasPermission: websiteSettings.job_vacancy_approver_cycle_enabled && canViewBudgetedVacancies,
+						hasPermission:
+							websiteSettings.job_vacancy_approver_cycle_enabled &&
+							(canViewBudgetedVacancies ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
 					},
 					{
 						title: 'fields_list.jobs_requisitions_v2',
@@ -219,6 +224,18 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.isSuperAdmin() ||
 							this.currentUserService.isSiteEmployer(),
+						children: [
+							{
+								title: 'fields_list.pending_shared_applicants',
+								link: '/admin/man-power-plan/shared-applicants/pending',
+								hasPermission: true,
+							},
+							{
+								title: 'fields_list.completed_shared_applicants',
+								link: '/admin/man-power-plan/shared-applicants/completed',
+								hasPermission: true,
+							},
+						],
 					},
 				],
 				userType: USER_TYPES.ADMIN,
@@ -231,7 +248,7 @@ export class MainNavMenuService {
 				section: 'profile',
 				title: 'others.profile',
 				id: '3',
-				icon: 'ri-user-fill',
+				icon: 'ri-user-line',
 				children: [],
 				link: '/job-seeker/profile',
 				userType: USER_TYPES.JOB_SEEKER,
@@ -241,7 +258,7 @@ export class MainNavMenuService {
 				section: 'jobs',
 				title: 'man_power_plan.jobs',
 				id: '4',
-				icon: 'ri-briefcase-4-fill',
+				icon: 'ri-briefcase-line',
 				children: [
 					{
 						title: 'job_seeker.all_jobs',
@@ -272,7 +289,7 @@ export class MainNavMenuService {
 				section: 'settings',
 				title: 'others.settings',
 				id: '5',
-				icon: 'ri-settings-fill',
+				icon: 'ri-settings-2-line',
 				children: [],
 				link: '/user-settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
@@ -282,7 +299,7 @@ export class MainNavMenuService {
 				section: 'folders',
 				title: 'talent_acquisition.folders',
 				id: '6',
-				icon: 'ri-folder-3-fill',
+				icon: 'ri-folder-line',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -292,7 +309,7 @@ export class MainNavMenuService {
 				section: 'agency',
 				title: 'agency.agencies',
 				id: '7',
-				icon: 'ri-building-2-fill',
+				icon: 'ri-building-4-line',
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
@@ -305,7 +322,7 @@ export class MainNavMenuService {
 				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
-				icon: 'ri-user-2-fill',
+				icon: 'ri-user-3-line',
 				children: [],
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
@@ -318,7 +335,7 @@ export class MainNavMenuService {
 				section: 'career-fair-events',
 				title: 'career_fair_events.career_fair_events',
 				id: '9',
-				icon: 'ri-graduation-cap-fill',
+				icon: 'ri-graduation-cap-line',
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
@@ -334,7 +351,7 @@ export class MainNavMenuService {
 				section: 'multi-employer',
 				title: 'multi_employer.employers',
 				id: '17',
-				icon: 'ri-building-4-fill',
+				icon: 'ri-building-4-line',
 				children: [],
 				link: '/admin/multi-employer/company',
 				userType: USER_TYPES.ADMIN,
@@ -363,7 +380,7 @@ export class MainNavMenuService {
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
-				icon: 'ri-settings-fill',
+				icon: 'ri-settings-2-line',
 				link: `/admin/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
@@ -960,7 +977,7 @@ export class MainNavMenuService {
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
-						link: '/admin/exportable-fields/',
+						link: '',
 						children: [
 							{
 								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
@@ -1015,7 +1032,7 @@ export class MainNavMenuService {
 				section: 'settings',
 				title: 'technical_settings.website_settings',
 				id: '11',
-				icon: 'ri-tools-fill',
+				icon: 'ri-tools-line',
 				children: [],
 				link: '/system-admin/website-settings',
 				userType: USER_TYPES.SYSTEM,
@@ -1025,7 +1042,7 @@ export class MainNavMenuService {
 				section: 'technical-support',
 				title: 'technical_settings.technical_support',
 				id: '21',
-				icon: 'ri-settings-6-fill',
+				icon: 'ri-settings-6-line',
 				children: [],
 				link: '/system-admin/technical-support',
 				userType: USER_TYPES.SYSTEM,
@@ -1045,7 +1062,7 @@ export class MainNavMenuService {
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',
-				icon: 'ri-file-edit-fill',
+				icon: 'ri-file-edit-line',
 				children: [],
 				link: '/system-admin/landing',
 				userType: USER_TYPES.SYSTEM,
@@ -1055,7 +1072,7 @@ export class MainNavMenuService {
 				section: 'sms-settings',
 				title: 'technical_settings.sms_settings',
 				id: '13',
-				icon: 'ri-chat-1-fill',
+				icon: 'ri-chat-1-line',
 				children: [],
 				link: '/system-admin/sms-settings',
 				userType: USER_TYPES.SYSTEM,
@@ -1065,7 +1082,7 @@ export class MainNavMenuService {
 				section: 'login-providers',
 				title: 'technical_settings.login_providers.login_providers',
 				id: '14',
-				icon: 'ri-login-box-fill',
+				icon: 'ri-login-box-line',
 				children: [],
 				link: '/system-admin/login-providers',
 				userType: USER_TYPES.SYSTEM,
@@ -1076,7 +1093,7 @@ export class MainNavMenuService {
 				id: '15',
 				userType: USER_TYPES.SYSTEM,
 				title: 'settings.form_builder.form_builder',
-				icon: 'ri-edit-box-fill',
+				icon: 'ri-edit-box-line',
 				link: '/system-admin/form-builder/fields-builder',
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 				children: [
@@ -1103,7 +1120,7 @@ export class MainNavMenuService {
 				section: 'agency_profile',
 				title: 'agency.profile',
 				id: '16',
-				icon: 'ri-user-fill',
+				icon: 'ri-user-line',
 				children: [],
 				link: `/agency/agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
 				userType: USER_TYPES.AGENCY,
@@ -1123,7 +1140,7 @@ export class MainNavMenuService {
 				section: 'customization',
 				title: 'technical_settings.customization',
 				id: '20',
-				icon: 'ri-settings-fill',
+				icon: 'ri-settings-line',
 				children: [
 					{
 						title: 'technical_settings.filter_customization',
@@ -1172,7 +1189,10 @@ export class MainNavMenuService {
 
 	//TODO: to try unify with getUserDefaultPage function
 	getJobsDefaultPage(): string {
-		if (
+		const budgetVacanciesPage = `/admin/man-power-plan/budget-vacancies`;
+		if (this.currentUserService.isSuperAdmin()) {
+			return budgetVacanciesPage;
+		} else if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
 		) {
@@ -1181,13 +1201,13 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
-			return '/admin/man-power-plan/budget-vacancies';
+			return budgetVacanciesPage;
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
 			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
 		}
-		return '/admin/man-power-plan/budget-vacancies';
+		return budgetVacanciesPage;
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {

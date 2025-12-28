@@ -1,11 +1,11 @@
-import { Component, Input, OnInit, Output, EventEmitter, ContentChild, TemplateRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ContentChild, TemplateRef } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 @Component({
 	selector: 'hyr-list-card',
 	templateUrl: './list-card.component.html',
 	styleUrls: ['./list-card.component.scss'],
 })
-export class ListCardComponent implements OnInit {
+export class ListCardComponent {
 	@ContentChild('actionsTemplate') actionsTemplateRef!: TemplateRef<any>;
 	@Input() id?: any = null;
 	@Input() label: any = null;
@@ -31,8 +31,4 @@ export class ListCardComponent implements OnInit {
 	iconError = false;
 	icon = '';
 	imageLoaded = false;
-
-	ngOnInit(): void {
-		this.icon = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.iconPath));
-	}
 }

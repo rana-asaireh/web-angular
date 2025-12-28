@@ -469,6 +469,18 @@
 					<hyr-form-input [input]="interviewPassCode" [form]="interviewForm"></hyr-form-input>
 				</div>
 			</div>
+			<div class="d-flex flex-column col-12 mt-3 p-0" *ngIf="interviewAdditionalInputs?.length">
+				<label class="text-black text-capitalize font-weight-bold w-100 mb-3">
+					{{ 'talent_acquisition.additional_information' | translate }}
+				</label>
+				<hyr-dynamic-input-painter
+					*ngFor="let additionalInput of interviewAdditionalInputs; let last = last"
+					[inputData]="additionalInput"
+					[formGroup]="additionalFormGroup"
+					[ngClass]="{ 'mb-3': !last }"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

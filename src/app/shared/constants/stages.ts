@@ -45,6 +45,7 @@ export const STAGE_ACTIONS = {
 	BOARDING_LIST: 'boarding_list',
 	ASSESSMENT: 'assessment',
 	WEIGHTED_FORM: 'weighted_form',
+	HR_AVATAR_INTEGRATION: 'hr_avatar_integration',
 	SHL: 'Shl',
 };
 
@@ -119,7 +120,7 @@ export const CUSTOM_EMAIL_ACTION = {
 	},
 	[`${EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM} - ${USER_ACTION.CREATOR}`]: {
 		action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-		send_to: USER_ACTION.CREATOR,
+		send_to: USER_ACTION.INCHARGE,
 		translations: { EN: 'Rejected Item', AR: 'رفض العنصر' },
 	},
 	[`${EMAIL_ACTION.SHARE_WITH_APPROVERS} - ${USER_ACTION.APPROVER}`]: {
@@ -165,6 +166,7 @@ export const MEETING_LINK_TYPES = {
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
 	JOB_INVITE_CANDIDATES: 'inviteCandidatesToJob',
+	INVITE_ELIGIBLE_CANDIDATES: 'inviteEligibleCandidates',
 };
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
@@ -217,9 +219,15 @@ export const SUBMISSION_STATUS = {
 
 export const CC_STAKEHOLDERS_DROPDOWN_KEY = 'cc_stakeholders_dropdown';
 export const CC_STAKEHOLDERS_KEY = 'cc_stakeholders';
+export const BCC_STAKEHOLDERS_DROPDOWN_KEY = 'bcc_stakeholders_dropdown';
+export const BCC_STAKEHOLDERS_KEY = 'bcc_stakeholders';
 
 export const CHECKLIST_INCHARGE_STATUS = {
 	WAITING: 'WAITING', // Not his role yet
 	PENDING: 'PENDING', // is the current role
 	COMPLETED: 'COMPLETED', // Has filled his role
+};
+export const SHARED_APPLICANTS_STATUS = {
+	PENDING: 'pending',
+	COMPLETED: 'completed',
 };

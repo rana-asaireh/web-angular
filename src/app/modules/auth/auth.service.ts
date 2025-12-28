@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
@@ -13,7 +13,7 @@ import {
 	UserData,
 	ConfirmedUserPravicy,
 } from '@shared/models/user.model';
-import { ActiveService } from '@shared/models/service-provider.model';
+import { ActiveService, ServiceProvider } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
@@ -28,9 +28,15 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
-import { REGISTRARTION_REDIRECT_ROUTE, SWITCH_TO_DELEGATED_USER_DELAY } from '@shared/constants/general';
+import {
+	REGISTRARTION_REDIRECT_ROUTE,
+	SUPPRESS_ERRORS_FLAG,
+	SWITCH_TO_DELEGATED_USER_DELAY,
+} from '@shared/constants/general';
 import { GOOGLE_MEET_AUTH_URL, GOOGLE_MEET_REDIRECTION_URL } from '@shared/constants/google-meet-auth';
 import { ApiResponse } from '@shared/models/api-response';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
+import { isRememberMe } from '@shared/utilities/helpers';
 
 @Injectable({
 	providedIn: 'root',
@@ -62,6 +68,7 @@ export class AuthService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private inactivityService: InactivityService,
 		private toastService: ToastService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -334,8 +341,9 @@ export class AuthService {
 		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
 			map((userData: UserData) => {
 				userData = this.prepareUserData(userData);
-				this.currentUser.setUserData(userData, true);
-				this.currentUser.pushLoginEventToDataLayer();
+				this.currentUser.setUserData(userData, true, true, true, () =>
+					this.currentUser.pushLoginEventToDataLayer(),
+				);
 				return userData;
 			}),
 		);
@@ -380,8 +388,9 @@ export class AuthService {
 			map((userData: UserData) => {
 				userData = this.prepareUserData(userData);
 				if (userData.user.confirmed) {
-					this.currentUser.setUserData(userData, true);
-					this.currentUser.pushLoginEventToDataLayer();
+					this.currentUser.setUserData(userData, true, true, true, () =>
+						this.currentUser.pushLoginEventToDataLayer(),
+					);
 				}
 				return userData;
 			}),
@@ -453,8 +462,9 @@ export class AuthService {
 				map((prepareUserData: UserData) => {
 					if (prepareUserData?.token) {
 						prepareUserData = this.prepareUserData(prepareUserData);
-						this.currentUser.setUserData(prepareUserData, true);
-						this.currentUser.pushLoginEventToDataLayer();
+						this.currentUser.setUserData(prepareUserData, true, true, true, () =>
+							this.currentUser.pushLoginEventToDataLayer(),
+						);
 					}
 					return prepareUserData;
 				}),
@@ -671,9 +681,9 @@ export class AuthService {
 				map((encryptedUserData?: EncryptedUserData | UaePassUser) => {
 					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
 						const userData = this.prepareUserData(encryptedUserData);
-						this.currentUser.setUserData(userData, true);
-						this.currentUser.pushLoginEventToDataLayer();
-
+						this.currentUser.setUserData(userData, true, true, true, () =>
+							this.currentUser.pushLoginEventToDataLayer(),
+						);
 						return userData;
 					} else {
 						return encryptedUserData as UaePassUser;
@@ -690,40 +700,49 @@ export class AuthService {
 		this.socketService.initializeSocket();
 		this.translateService = this.injector.get(TranslateService);
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
-			const isHandleTokenRefresh = websiteSettings.token_refresh_enabled;
-			if (isHandleTokenRefresh) {
-				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
-			}
-			this.inactivityService.tabChangeRevalidation({
-				expiredTokenTime: websiteSettings.token_expiry_time,
-				isHandleTokenRefresh,
-			});
-			this.showLoginSuccessMessage();
-			if (returnUrl) {
-				this.router.navigateByUrl(returnUrl).then(
-					success => {
-						if (!success) {
-							this.navigateToDefaultPage();
-						}
-					},
-					() => {
-						this.navigateToDefaultPage();
-					},
-				);
-			} else {
-				this.navigateToDefaultPage();
-			}
-			if (routeToRedirect) {
-				this.localStorageService.removeSessionStorageItem('routeToRedirect');
-				this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
-					if (!isRedirectSuccessful) {
+		this.websiteSettingsService
+			.loadWebsiteSettings()
+			.subscribe(
+				({
+					token_expiry_time: expiredTokenTime,
+					token_refresh_enabled: isHandleTokenRefresh,
+				}: WebsiteSettings) => {
+					if (isHandleTokenRefresh) {
+						localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+					}
+					this.inactivityService.clickListening({
+						expiredTokenTime,
+						isHandleTokenRefresh,
+					});
+					this.inactivityService.tabChangeRevalidation({
+						expiredTokenTime,
+						isHandleTokenRefresh,
+					});
+					this.showLoginSuccessMessage();
+					if (returnUrl) {
+						this.router.navigateByUrl(returnUrl).then(
+							success => {
+								if (!success) {
+									this.navigateToDefaultPage();
+								}
+							},
+							() => {
+								this.navigateToDefaultPage();
+							},
+						);
+					} else {
 						this.navigateToDefaultPage();
 					}
-				});
-			}
-		});
+					if (routeToRedirect) {
+						this.localStorageService.removeSessionStorageItem('routeToRedirect');
+						this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+							if (!isRedirectSuccessful) {
+								this.navigateToDefaultPage();
+							}
+						});
+					}
+				},
+			);
 	}
 
 	showLoginSuccessMessage(): void {
@@ -741,11 +760,24 @@ export class AuthService {
 			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
-				userData = this.prepareUserData(userData);
-				this.currentUserService.setUserData(userData, true);
-				this.currentUserService?.setToken(token);
-				location.replace(this.currentUserService.getUserDefaultPage());
-				return { user: userData.user, token, refresh_token };
+				const decryptedUserData = this.prepareUserData(userData);
+				const rememberMe = isRememberMe();
+				// i did finalize to make sure that the current user data is set even if the set cookie request fails
+				this.nextJsIntegrationService
+					.setCurrentUserCookie({
+						userData: { ...decryptedUserData, refresh_token, token },
+						rememberMe,
+					})
+					.pipe(
+						finalize(() => {
+							this.currentUserService.setUserData(decryptedUserData, true, true, false);
+							this.currentUserService?.setToken(token);
+							location.replace(this.currentUserService.getUserDefaultPage());
+						}),
+					)
+					.subscribe();
+
+				return { user: decryptedUserData.user, token, refresh_token };
 			}),
 		);
 	}
@@ -754,16 +786,72 @@ export class AuthService {
 		return this.http.get<{ login_url: string }>(apiPaths.auth.saml.getLoginUrl);
 	}
 
-	samlLogin(data: { saml_response_id: string }): Observable<UserData> {
-		return this.http.post<EncryptedUserData>(apiPaths.auth.saml.login, data).pipe(
-			map((encryptedUserData?: EncryptedUserData) => {
-				const userData = this.prepareUserData(encryptedUserData);
-				this.currentUser.setUserData(userData, true);
-				this.currentUser.pushLoginEventToDataLayer();
+	/**
+	 * Checks if the current user exists in the database
+	 *
+	 * @returns Boolean
+	 */
+	samlUserExists({ samlResponseId }: { samlResponseId: string }): Observable<Boolean> {
+		return this.http.get<Boolean>(apiPaths.auth.saml.check, { params: { saml_response_id: samlResponseId } });
+	}
 
-				return userData;
-			}),
-		);
+	samlLogin({
+		samlResponseId,
+		samlProvider,
+	}: {
+		samlResponseId: string;
+		samlProvider: ServiceProvider;
+	}): Observable<UserData | undefined> {
+		return new Observable(subscriber => {
+			if (samlProvider.required_fields?.allowed_signup_user_types?.length === 1) {
+				this.submitSamlLogin({ samlResponseId }).subscribe(
+					userData => subscriber.next(userData),
+					error => subscriber.error(error),
+				);
+			} else {
+				this.samlUserExists({ samlResponseId }).subscribe((userExists: Boolean) => {
+					if (userExists) {
+						this.submitSamlLogin({ samlResponseId }).subscribe(
+							userData => subscriber.next(userData),
+							error => subscriber.error(error),
+						);
+					} else {
+						this.router.navigate(['/auth/saml/signup'], {
+							queryParams: {
+								samlResponseId,
+							},
+						});
+					}
+				});
+			}
+		});
+	}
+
+	submitSamlLogin({
+		samlResponseId,
+		userType,
+	}: {
+		samlResponseId: string;
+		userType?: string;
+	}): Observable<UserData | undefined> {
+		return this.http
+			.post<EncryptedUserData>(apiPaths.auth.saml.login, {
+				saml_response_id: samlResponseId,
+				user_type: userType,
+			})
+			.pipe(
+				map((encryptedUserData?: EncryptedUserData) => {
+					if (encryptedUserData?.token) {
+						const userData = this.prepareUserData(encryptedUserData);
+						this.currentUser.setUserData(userData, true, true, true, () =>
+							this.currentUser.pushLoginEventToDataLayer(),
+						);
+						return userData;
+					}
+
+					return;
+				}),
+			);
 	}
 
 	confirmUser(): Observable<UserData> {
@@ -853,31 +941,48 @@ export class AuthService {
 		delegation_user,
 		redirect,
 		withDelay = false,
+		suppressError = false,
 	}: {
 		delegation_user?: string;
 		redirect?: string;
 		withDelay?: boolean;
+		suppressError?: boolean;
 	}): Observable<UserData> {
 		const requestPayload = delegation_user ? { delegation_user } : {};
-		return this.http.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload).pipe(
-			map((userData: EncryptedUserData | UserData) => {
-				const token = userData.token;
-				const refresh_token = userData.refresh_token;
-				userData = this.prepareUserData(userData);
-				this.currentUserService.setUserData(userData, true);
-				this.currentUserService?.setToken(token);
-				const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
-				if (withDelay) {
-					setTimeout(() => {
-						location.replace(redirectPath);
-					}, SWITCH_TO_DELEGATED_USER_DELAY);
-				} else {
-					location.replace(redirectPath);
-				}
+		return this.http
+			.post<UserData>(apiPaths.auth.switchToUsersDelegations, requestPayload, {
+				params: { [SUPPRESS_ERRORS_FLAG]: suppressError },
+			})
+			.pipe(
+				map((userData: EncryptedUserData | UserData) => {
+					const token = userData.token;
+					const refresh_token = userData.refresh_token;
+					const decryptedUserData = this.prepareUserData(userData);
+					const rememberMe = isRememberMe();
+					// i did finalize to make sure that the current user data is set even if the set cookie request fails
+					this.nextJsIntegrationService
+						.setCurrentUserCookie({
+							userData: { ...decryptedUserData, refresh_token, token },
+							rememberMe,
+						})
+						.pipe(
+							finalize(() => {
+								this.currentUserService.setUserData(decryptedUserData, rememberMe, true, false);
+								this.currentUserService?.setToken(token);
+								const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
 
-				return { user: userData.user, token, refresh_token };
-			}),
-		);
+								if (withDelay) {
+									setTimeout(() => location.replace(redirectPath), SWITCH_TO_DELEGATED_USER_DELAY);
+								} else {
+									location.replace(redirectPath);
+								}
+							}),
+						)
+						.subscribe();
+
+					return { user: decryptedUserData.user, token, refresh_token };
+				}),
+			);
 	}
 
 	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
@@ -924,6 +1029,14 @@ export class AuthService {
 		}>(apiPaths.auth.sendGoogleMeetAuthCode, {
 			code: googleMeetAuthCode,
 			redirect_uri: GOOGLE_MEET_REDIRECTION_URL,
+		});
+	}
+
+	handleLoginSuccess({ userData }: { userData: UserData }): void {
+		const preparedUserData = this.prepareUserData(userData);
+		this.currentUser.setUserData(preparedUserData, true, true, true, () => {
+			this.currentUser.pushLoginEventToDataLayer();
+			this.onLoginPassed();
 		});
 	}
 }

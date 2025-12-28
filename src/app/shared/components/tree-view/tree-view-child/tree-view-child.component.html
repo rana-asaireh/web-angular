@@ -32,9 +32,7 @@
 			</div>
 			<div class="d-flex flex-column item-container text-left p-3 w-100 rounded-lg">
 				<div class="d-flex justify-content-between w-100 mb-3 mb-md-0">
-					<label class="fs-14 font-weight-bold text-primary text-left">
-						{{ listItem.name }}
-					</label>
+					<hyr-text class="fs-14 text-primary" [bold]="true" [text]="listItem.name"></hyr-text>
 					<div class="d-flex gap-1">
 						<hyr-button
 							type="btn-outline-danger"
@@ -71,18 +69,7 @@
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.approvers' | translate }}
 					</span>
-					<ng-container *ngIf="listItem.approvers.length">
-						<hyr-name-container
-							[names]="getHiringApproversNames(listItem.approvers)"
-							curveType="rounded"
-							background="bg-gray-700-light"
-							textColor="text-color"
-							size="fs-14"
-						></hyr-name-container>
-					</ng-container>
-					<span class="fs-14" *ngIf="!listItem.approvers.length">
-						{{ 'settings.org_structure.no_approvers' | translate }}
-					</span>
+					<hyr-approvers-names [approversLevels]="listItem.approvers.approvers"></hyr-approvers-names>
 				</label>
 				<label
 					class="d-flex flex-wrap flex-column fs-14 mt-2 gap-1 row-gap-1"
@@ -91,35 +78,17 @@
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.offer_approvers' | translate }}
 					</span>
-					<ng-container *ngIf="listItem.offer_requisition_approvers?.length">
-						<hyr-name-container
-							[names]="getHiringApproversNames(listItem.offer_requisition_approvers)"
-							curveType="rounded"
-							background="bg-gray-700-light"
-							textColor="text-color"
-							size="fs-14"
-						></hyr-name-container>
-					</ng-container>
-					<span class="fs-14" *ngIf="!listItem.offer_requisition_approvers?.length">
-						{{ 'settings.org_structure.no_approvers' | translate }}
-					</span>
+					<hyr-approvers-names
+						[approversLevels]="listItem.offer_requisition_approvers.approvers"
+					></hyr-approvers-names>
 				</label>
 				<label *ngIf="isJobVacancyApproverCycleEnabled" class="d-flex flex-wrap flex-column fs-14 gap-1 mt-2">
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.job_vacancy_approvers' | translate }}
 					</span>
-					<ng-container *ngIf="listItem.job_vacancy_approvers?.length">
-						<hyr-name-container
-							[names]="getHiringApproversNames(listItem.job_vacancy_approvers)"
-							curveType="rounded"
-							background="bg-gray-700-light"
-							textColor="text-color"
-							size="fs-14"
-						></hyr-name-container>
-					</ng-container>
-					<span class="fs-14" *ngIf="!listItem.job_vacancy_approvers?.length">
-						{{ 'settings.org_structure.no_approvers' | translate }}
-					</span>
+					<hyr-approvers-names
+						[approversLevels]="listItem.job_vacancy_approvers.approvers"
+					></hyr-approvers-names>
 				</label>
 			</div>
 		</div>

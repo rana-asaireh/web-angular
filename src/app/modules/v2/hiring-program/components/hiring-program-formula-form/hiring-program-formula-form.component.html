@@ -20,6 +20,12 @@
 				})
 			"
 		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="hiringProgramFormGroup.value?.[compareWithJobPostCheckbox?.key || ''] && hiringProgramFormGroup.value?.jobpost_dropdown === SALARY_SCALE_UNITS_KEY"
+			[inputData]="isJobLevelRelated"
+			[formGroup]="hiringProgramFormGroup"
+		>
+		</hyr-dynamic-input-painter>
 	</div>
 	<hyr-button
 		icon="ri-delete-bin-fill"

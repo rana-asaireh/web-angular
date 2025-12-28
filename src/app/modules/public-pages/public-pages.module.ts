@@ -24,6 +24,8 @@ import { SwitchToDelegatedUserRolesComponent } from '@v2/delegation/components/s
 import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-form/reference-check-feedback-form.component';
 import { EducationInformationEasyApprovalSchemaComponent } from './quick-shared-approve/components/easy-approval-education-information/education-information-easy-approval-schema.component';
 import { AdminAccessRequestInfoComponent } from '../v2/admin-access-requests/components/admin-access-request-info/admin-access-request-info.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FileViewerComponent } from './quick-shared-approve/components/shared-action-data/file-viewer/file-viewer.component';
 
 @NgModule({
 	declarations: [
@@ -42,6 +44,7 @@ import { AdminAccessRequestInfoComponent } from '../v2/admin-access-requests/com
 		ReferenceCheckFeedbackFormComponent,
 		EducationInformationEasyApprovalSchemaComponent,
 		AdminAccessRequestInfoComponent,
+		FileViewerComponent,
 	],
 	imports: [
 		CommonModule,
@@ -55,6 +58,8 @@ import { AdminAccessRequestInfoComponent } from '../v2/admin-access-requests/com
 		ProfileV2Module,
 		ManPowerPlanModule,
 		ProfileV2Module,
+		FormsModule,
+		ReactiveFormsModule,
 	],
 })
 export class PublicPagesModule {}

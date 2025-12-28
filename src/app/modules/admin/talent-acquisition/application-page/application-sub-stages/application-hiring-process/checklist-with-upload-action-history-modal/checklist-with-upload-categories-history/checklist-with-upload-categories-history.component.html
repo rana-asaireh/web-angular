@@ -1,0 +1,30 @@
+<div class="bg-primary-5 p-3 mb-3 rounded-lg" *ngIf="showStage">
+	<div class="mb-3">
+		<hyr-primary-card-wrapper [showHeader]="false">
+			<ng-template #itemTemplate>
+				<p class="font-weight-bold m-0">
+					{{currentStage?.translations?.[currentLanguage]?.name || currentStage?.name}}
+				</p>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<ng-container *ngFor="let category of categories; let last = last; trackBy: trackById">
+		<div
+			*ngIf="category?.check_list?.length && !isLoading"
+			class="checklist-container"
+			[ngClass]="[!last ? 'border-bottom' : '']"
+		>
+			<div class="w-100">
+				<hyr-checklist-category
+					[category]="category"
+					[currentStage]="currentStage"
+					[application]="application"
+					[withFilteration]="withFilteration"
+					[editableMode]="editableMode"
+					[checklistValues]="checklistValues[category._id]"
+					[jobPost]="jobPost"
+				></hyr-checklist-category>
+			</div>
+		</div>
+	</ng-container>
+</div>

@@ -21,6 +21,8 @@ import { WILD_REGEX } from '@shared/constants/general';
 import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
+import { SliderRangeService } from '@shared/components/slider-range/slider-range.service';
+import { stripHtmlTags } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -42,10 +44,16 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	layoutDirection = 'ltr';
+	patternRegexOnKyePress?: RegExp;
+
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor(private differs: KeyValueDiffers, private dynamicInputPainterService: DynamicInputPainterService) {
+	constructor(
+		private differs: KeyValueDiffers,
+		private dynamicInputPainterService: DynamicInputPainterService,
+		private sliderRangeService: SliderRangeService,
+	) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -135,8 +143,30 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 	};
 
-	keypress(event: any): void {
+	keypress(event: KeyboardEvent): void {
+		if (this.patternRegexOnKyePress) {
+			const isValidPattern = this.isKeypressAllowed(event);
+			if (!isValidPattern) {
+				event.preventDefault();
+				return;
+			}
+		}
 		this.inputKeypress.emit(event);
+	}
+
+	isKeypressAllowed(event: KeyboardEvent): boolean {
+		if (!this.patternRegexOnKyePress) {
+			return true;
+		}
+		const newValue = this.sliderRangeService.getInputNewValue({
+			inputElement: event.target as HTMLInputElement,
+			key: event.key,
+		});
+		if (!this.patternRegexOnKyePress.test(newValue)) {
+			return false;
+		}
+
+		return true;
 	}
 
 	keyup = () => {
@@ -165,6 +195,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
+		}
+		if (this.input?.config?.patternValidationOnKeyPress && this.input.config.pattern) {
+			this.patternRegexOnKyePress = new RegExp(this.input.config.pattern);
 		}
 	}
 
@@ -224,10 +257,27 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	}
 
 	onBlur(): void {
-		if (this.input.type !== 'password') {
-			this.dynamicInputPainterService.trimValue({ form: this.form, inputKey: this.input.key });
+		const control = this.form.controls[this.input.key];
+
+		if (this.input.type !== 'password' && control) {
+			this.dynamicInputPainterService.trimValue({
+				form: this.form,
+				inputKey: this.input.key,
+			});
+
+			if (
+				typeof control.value === 'string' &&
+				!this.input?.config?.pattern &&
+				!this.input?.config?.acceptHtmlTags
+			) {
+				control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
+			}
 		}
-		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
+
+		this.inputBlur.emit({
+			input: this.input,
+			control,
+		});
 	}
 
 	// TODO: to be enhanced later

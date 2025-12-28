@@ -34,6 +34,8 @@
 							<hyr-agency-applications-list-item
 								[applicant]="applicant"
 								[isSharedApplication]="!jobInfo"
+								[isCompletedSharedApplicant]="isCompletedSharedApplicant"
+								(onboardingFormClicked)="openOnboardingModal({applicant, currentStage:getCurrentStage({applicant}) })"
 							></hyr-agency-applications-list-item>
 						</div>
 					</ng-template>

@@ -13,6 +13,7 @@
 				<div class="form-group" *ngFor="let level of levels?.controls; let index = index">
 					<label class="col-12 px-0 text-capitalize text-left">
 						{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
+						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</label>
 					<hyr-form-input
 						(dropdownChanged)="updateSelectedUsers()"

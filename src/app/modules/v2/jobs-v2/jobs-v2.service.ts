@@ -13,21 +13,25 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { JobPostHiringManager } from '@shared/models/job-post-item.model';
+import { JobCloseOptions, JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { Observable } from 'rxjs';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobsV2Service {
+	currentUserId = '';
 	constructor(
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
-	) {}
+	) {
+		this.currentUserId = this.currentUserService.getUserId();
+	}
 
 	nominationInputs(): { sectionInputs: InputBase[]; classes?: string }[] {
 		return [
@@ -146,8 +150,10 @@ export class JobsV2Service {
 		isCandidateOfferStatusExpired: boolean;
 		isCandidateStatusesNotFound: boolean;
 		isCanAcceptRejectOffer: boolean;
+		isAcceptedByApprovers: boolean;
+		isOfferApproverStatusPending: boolean;
 	} {
-		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
+		const { approved_by_jobseeker, approved_by_approvers, current_approver, approvers } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
 		const approversApprovalStatus = approved_by_approvers;
 
@@ -167,6 +173,7 @@ export class JobsV2Service {
 		let isCandidateStatusRejected = false;
 		let isCandidateStatusAccepted = false;
 		let isCandidateStatusPending = false;
+		let isOfferApproverStatusPending = false;
 		let isCandidateOfferStatusExpired = false;
 		let isCandidateStatusesNotFound = false;
 		let isCanAcceptRejectOffer = false;
@@ -187,6 +194,7 @@ export class JobsV2Service {
 			isCandidateStatusRejected = isRejectedByJobseeker;
 			isCandidateStatusAccepted = isAcceptedByJobseeker;
 			isCandidateStatusPending = isPendingByJobseeker;
+			isOfferApproverStatusPending = isPendingByApprovers && !!approvers?.length;
 			isCandidateOfferStatusExpired = isExpiredByJobseeker;
 		}
 		isCandidateStatusesNotFound =
@@ -203,9 +211,11 @@ export class JobsV2Service {
 			isCandidateStatusRejected,
 			isCandidateStatusAccepted,
 			isCandidateStatusPending,
+			isOfferApproverStatusPending,
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
+			isAcceptedByApprovers,
 		};
 	}
 
@@ -221,10 +231,7 @@ export class JobsV2Service {
 		approversApprovalStatus: number;
 	}): boolean {
 		return (
-			(current_approver &&
-				current_approver?.some(approver =>
-					this.currentUserService.isCurrentUserOrOnBehalfUserExist({ targetUserId: approver }),
-				)) ||
+			(current_approver && current_approver?.some(approver => this.currentUserId === approver)) ||
 			((isSuperAdmin || isSiteEmployer) &&
 				approversApprovalStatus !== SHARED_ITEM_STATUS.ACCEPTED &&
 				approversApprovalStatus !== SHARED_ITEM_STATUS.REJECTED)
@@ -270,24 +277,64 @@ export class JobsV2Service {
 
 	openCloseJobPostModal({
 		hiringManagers,
+		confirmationMessage,
+		isMoveCandidateAction = false,
+		shareRejectionReasonEnabled,
 	}: {
 		hiringManagers: JobPostHiringManager[];
-	}): Observable<{ send_email?: boolean; move_to_unsuccessful_stage?: boolean; notify_hiring_managers?: boolean }> {
+		confirmationMessage?: string;
+		isMoveCandidateAction?: boolean;
+		shareRejectionReasonEnabled?: boolean;
+	}): Observable<JobCloseOptions> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
+			modalReference.componentInstance.confirmationMessage = confirmationMessage ?? '';
+			modalReference.componentInstance.isMoveCandidateAction = isMoveCandidateAction;
+			modalReference.componentInstance.shareRejectionReasonEnabled = shareRejectionReasonEnabled;
 			modalReference.result
-				.then(
-					(formValue: {
-						send_email?: boolean;
-						move_to_unsuccessful_stage?: boolean;
-						notify_hiring_managers?: boolean;
-					}) => {
-						subscribe.next(formValue);
-						subscribe.complete();
-					},
-				)
+				.then((formValue: JobCloseOptions) => {
+					subscribe.next(formValue);
+					subscribe.complete();
+				})
 				.catch(() => subscribe.complete());
 		});
+	}
+
+	/**
+	 * Formats the job detail HTML (description or requirements) by ensuring proper text direction.
+	 *
+	 * CKEditor types in English by default, so it often does not add a "dir" attribute to elements.
+	 * When the system language changes to Arabic (or other RTL languages), we need to handle direction manually.
+	 *
+	 * CKEditor also does not set the "dir" attribute on <ul> and <ol> elements themselves.
+	 * Instead, it adds "dir" only to their child <li> elements.
+	 * This method extracts the direction from a <li> and applies it to its parent list element.
+	 *
+	 * For all other elements except <ul>, <ol>, and <li>, if they don't have a "dir" attribute,
+	 * we set it to "ltr" by default to maintain proper text direction.
+	 *
+	 * @param jobDetailHtmlContent - The HTML content to format.
+	 */
+	getFormattedJobDetail({ jobDetailHtmlContent }: { jobDetailHtmlContent: string }): string {
+		if (!jobDetailHtmlContent) {
+			return '';
+		}
+
+		const { RTL, LTR } = TEXT_DIRECTIONS;
+		const parser = new DOMParser();
+		const document = parser.parseFromString(jobDetailHtmlContent, MIME_TYPES.html as DOMParserSupportedType);
+		const elementsWithoutDir = document.querySelectorAll('*:not([dir]):not(ul):not(ol):not(li)');
+		const listElements = document.querySelectorAll('ol, ul');
+
+		elementsWithoutDir.forEach(el => {
+			const isInsideRTL = el.closest('[dir="rtl"]');
+			el.setAttribute('dir', isInsideRTL ? RTL : LTR);
+		});
+
+		listElements.forEach(list => {
+			list.setAttribute('dir', list.firstElementChild?.hasAttribute('dir') ? RTL : LTR);
+		});
+		return document?.body?.innerHTML ?? '';
 	}
 }

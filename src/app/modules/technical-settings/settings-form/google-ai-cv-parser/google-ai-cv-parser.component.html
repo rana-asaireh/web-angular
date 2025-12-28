@@ -1,0 +1,48 @@
+<h6 class="fs-16">
+	{{ 'technical_settings.google_ai_cv_parser' | translate }}
+</h6>
+<div class="row row-gap-2">
+	<div class="col-md-12 d-flex flex-wrap justify-content-start gap-2">
+		<hyr-dynamic-input-painter
+			[inputData]="enabledCheckbox"
+			[formGroup]="googleAiCvParserSettingsFormGroup"
+			(checkboxUpdated)="onEnabledCheckboxUpdated({ value: $event?.event?.control?.value })"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="isGoogleAiPrimary"
+			[formGroup]="googleAiCvParserSettingsRequiredFieldsFormGroup"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter
+			[inputData]="clientEmail"
+			[formGroup]="googleAiCvParserSettingsRequiredFieldsFormGroup"
+		>
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter
+			[inputData]="projectId"
+			[formGroup]="googleAiCvParserSettingsRequiredFieldsFormGroup"
+		>
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter
+			[inputData]="processorId"
+			[formGroup]="googleAiCvParserSettingsRequiredFieldsFormGroup"
+		>
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="location" [formGroup]="googleAiCvParserSettingsRequiredFieldsFormGroup">
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="col-12">
+		<hyr-dynamic-input-painter
+			[inputData]="privateKey"
+			[formGroup]="googleAiCvParserSettingsRequiredFieldsFormGroup"
+		>
+		</hyr-dynamic-input-painter>
+	</div>
+</div>

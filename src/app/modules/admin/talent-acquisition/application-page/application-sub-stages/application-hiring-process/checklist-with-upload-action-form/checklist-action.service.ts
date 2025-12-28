@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { Applicant } from '@shared/models/applicant';
 import { CheckListItem } from '@shared/models/stages.model';
-import { VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants/inputs';
+import { REFERENCE_CHECK, VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 @Injectable({
 	providedIn: 'root',
@@ -26,6 +26,11 @@ export class ChecklistActionService {
 			apiPaths.admin.talentAcquisition.getChecklistItems
 				.replace('{application_id}', applicationId)
 				.replace('{stage_id}', stageId),
+		);
+	}
+	getAllChecklistValuesCompleted({ applicationId }: { applicationId: string }): Observable<any> {
+		return this.http.get(
+			apiPaths.admin.talentAcquisition.getAllChecklistItemsCompleted.replace('{application_id}', applicationId),
 		);
 	}
 
@@ -110,15 +115,33 @@ export class ChecklistActionService {
 	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean | undefined {
 		return checklistValues?.every(this.checkAllCheckListWithUploadReady);
 	}
+
+	//TODO : need an business discussion and validation for multi incharge users and composite fields
 	checkAllCheckListWithUploadReady = (checklist: ChecklistResponse) => {
+		const { actions, checklist: currentChecklist } = checklist || {};
+
 		return (
 			!checklist.actions?.length ||
-			((checklist.actions[0]?.input_definition?.answer !== undefined ||
-				checklist.actions[0]?.file ||
-				checklist.actions[0]?.input_definition.dynamic_document) &&
-				(checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
-					checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED ||
-					!checklist.checklist.can_confirm?.length))
+			((actions?.[0]?.input_definition?.answer !== undefined ||
+				actions?.[0]?.file ||
+				actions?.[0]?.input_definition?.dynamic_document ||
+				actions?.[0]?.reference_check?.length) &&
+				(actions?.[0]?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
+					actions?.[0]?.response?.status === CHECKLIST_STATUS_CODE.CONFIRMED ||
+					!currentChecklist?.can_confirm?.length))
 		);
 	};
+
+	checkIfRequiredChecklistItemIsReady({ checklistValue }: { checklistValue: ChecklistResponse }): boolean {
+		switch (checklistValue?.actions?.[0]?.input_definition?.type) {
+			case REFERENCE_CHECK:
+				return this.isReferenceCheckItemReady({ checklistValue });
+			default:
+				return !!(checklistValue?.actions?.[0]?.input_definition?.answer || checklistValue?.actions?.[0]?.file);
+		}
+	}
+
+	isReferenceCheckItemReady({ checklistValue }: { checklistValue: ChecklistResponse }): boolean {
+		return !!checklistValue?.actions?.[0]?.reference_check?.every(({ reference_submitted }) => reference_submitted);
+	}
 }

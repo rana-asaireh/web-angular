@@ -1,3 +1,4 @@
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -32,13 +33,13 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 			label: 'recruiter_name',
 			filter_inputs: [
 				{
-					config: { hideTopLabel: true, isFilterField: true },
+					config: {
+						hideTopLabel: true,
+					},
 					key: 'job_recruiter',
 					label: 'recruiter_name',
-					dataSource: 'recruiterName',
-					searchable: true,
-					options: [],
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.RECRUITER_NAME,
 					answer: [],
 					schemaConfig: {
 						scrollToEndEnabled: true,
@@ -167,6 +168,22 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 			] as DynamicInput[],
 		},
 		{
+			key: 'job_post',
+			label: 'job_post',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, multiple: true },
+					key: 'job_post',
+					label: 'job_title',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
+					searchable: true,
+					options: [],
+					answer: [],
+				},
+			] as DynamicInput[],
+		},
+		{
 			key: 'org_structure',
 			label: 'org_structure',
 			filter_inputs: [
@@ -174,9 +191,9 @@ export const getDashboardSchema = (): FiltersSchema[] => {
 					config: { hideTopLabel: true },
 					key: 'org_structure',
 					label: 'org_structure',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.ORG_STRUCTURE,
 					answer: [],
-					dataSource: 'orgStructure',
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,

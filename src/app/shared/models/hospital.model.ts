@@ -6,4 +6,5 @@ export interface Hospital extends Item {
 	coordinator_name?: string;
 	coordinator_phone_number?: string;
 	show_on_map: boolean;
+	cc_stakeholders: string[];
 }

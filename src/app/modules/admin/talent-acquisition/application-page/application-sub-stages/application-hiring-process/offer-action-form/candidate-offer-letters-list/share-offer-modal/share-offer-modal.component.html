@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()" [submitButtonIsDisabled]="loading">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()" [isLoading]="loading || isSubmitting">
 	<ng-template #itemTemplate>
 		<div *ngIf="loading" class="d-flex justify-content-center m-5">
 			<hyr-loader-spinner size="md"></hyr-loader-spinner>
@@ -11,14 +11,22 @@
 				}}
 			</p>
 			<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)" class="mt-4">
-				{{
-					'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
-						| translate: { stageName: stageName }
-				}}
+				<ng-container *ngIf="!isReshareOfferWithCandidate">
+					{{
+						'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
+							| translate: { stageName: stageName }
+					}}
+				</ng-container>
+				<ng-container *ngIf="isReshareOfferWithCandidate">
+					{{
+						'talent_acquisition.are_you_sure_want_to_re_share_this_stage_name_with_candidate'
+							| translate: { stageName: stageName }
+					}}
+				</ng-container>
 			</p>
 			<form [formGroup]="formGroup">
 				<div class="row flex-column no-gutters">
-					<ng-container *ngIf="canUpdateApprovers && !approversUpdated">
+					<ng-container *ngIf="canUpdateApprovers && !approversUpdated && !isSharedWithApprovers">
 						<div class="border-bottom pb-4 my-3">
 							<hyr-form-input
 								[input]="approversLevelsCounter"
@@ -47,7 +55,10 @@
 					</ng-container>
 					<div
 						class="d-flex flex-column row-gap-2"
-						[ngClass]="{ 'my-3 border-top pt-3': hasExpirationDateStyles }"
+						[ngClass]="{
+							'my-3 border-top': hasExpirationDateStyles && !isSharedWithApprovers,
+							'pt-3': hasExpirationDateStyles || isSharedWithApprovers
+						}"
 						*ngIf="shouldDisplayOfferExpirationDate"
 					>
 						<hyr-dynamic-input-painter

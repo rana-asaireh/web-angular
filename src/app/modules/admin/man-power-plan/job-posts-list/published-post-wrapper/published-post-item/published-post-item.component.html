@@ -7,17 +7,17 @@
 				<div class="fs-17 text-capitalize w-100 align-self-baseline">
 					<span
 						class="cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all fit-width-content font-weight-bold"
-						[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
+						[ngbTooltip]="jobPost?.translations?.[currentLanguage]?.title || jobPost.basic_details.title"
 						(click)="showDetails()"
 					>
-						{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+						{{ jobPost?.translations?.[currentLanguage]?.title || jobPost.basic_details.title }}
 					</span>
 				</div>
 			</div>
 
 			<div class="d-flex col-xl-auto flex-wrap-reverse align-items-center no-gutters justify-content-end gap-1">
 				<hyr-job-post-pretty-status
-					class="d-flex justify-content-end col-12 col-xl-auto"
+					class="d-flex justify-content-end col-12 col-xxl-auto"
 					[status]="jobPost.latest_status.status"
 					[showInRow]="true"
 				></hyr-job-post-pretty-status>
@@ -62,9 +62,11 @@
 
 					<div class="d-flex align-items-center text-capitalize" *ngIf="jobPost?.created_by?.full_name">
 						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
+
 						<hyr-name-container
 							background="bg-gold-100"
-							[names]="[jobPost.created_by.full_name]"
+							[user]="jobPost.created_by"
+							[delegatee]="jobPost.created_by.delegatee"
 						></hyr-name-container>
 					</div>
 
@@ -75,6 +77,12 @@
 					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
+					</div>
+					<div class="mt-1 text-color">
+						{{ 'man_power_plan.visible_to_jobseeker' | translate }}:
+						<span class="text-dark">{{
+							(jobPost?.visible_to_jobseeker ? 'man_power_plan.yes' : 'man_power_plan.no') | translate
+						}}</span>
 					</div>
 				</div>
 				<div>
@@ -127,6 +135,18 @@
 								[names]="jobPostingServices"
 							></hyr-name-container>
 						</div>
+					</div>
+					<div class="text-left text-color mt-3" *ngIf="jobPost?.linkedin_integration">
+						<span class="font-weight-bold fs-16 mt-3 mb-2">
+							{{
+								(jobPost?.linkedin_integration?.status === LINKEDIN_SERVICE_ACTIONS.PUBLISHED
+									? 'man_power_plan.published_on'
+									: 'man_power_plan.paused_on'
+								) | translate
+							}}:
+						</span>
+						<span class="text-blue">{{ 'man_power_plan.linkedin_job' | translate }}</span> |
+						<hyr-date [date]="jobPost?.linkedin_integration?.at" formatType="date"></hyr-date>
 					</div>
 				</div>
 			</div>
@@ -184,7 +204,7 @@
 						class="col-6 col-lg-12 col-xxl-6 px-2"
 						[ngClass]="{ 'cursor-pointer': canSeeApplications }"
 						[routerLink]="
-							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []
+							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : null
 						"
 					>
 						<div class="py-4 px-3 bg-links rounded-lg">
@@ -202,7 +222,7 @@
 							<ng-template #bodyTemplate>
 								<div class="py-4 px-3">
 									<div class="mb-2 text-heading font-weight-bolder">
-										{{ jobPost?.closed_vacancies || 0 }}
+										{{ applicationRatio | number: NUMBER_ROUND_1_DIGITS }}%
 									</div>
 									<div class="text-color fs-14">
 										{{ 'man_power_plan.application_ratio' | translate }}

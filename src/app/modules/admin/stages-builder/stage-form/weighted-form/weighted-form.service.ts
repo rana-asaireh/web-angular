@@ -276,6 +276,10 @@ export class WeightedFormService {
 				validations: {
 					exists: true,
 				},
+				config: {
+					appendToRelativeWrapper: true,
+					dropdownPosition: 'auto',
+				},
 			},
 			{
 				key: 'point',

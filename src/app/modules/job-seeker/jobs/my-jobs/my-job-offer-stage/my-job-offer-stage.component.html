@@ -1,4 +1,7 @@
-<div class="d-flex flex-wrap align-items-center p-3" *ngIf="!activeOffer || !activeOffer?.shared_with_candidate">
+<div
+	class="d-flex flex-wrap align-items-center p-3"
+	*ngIf="!activeOffer || (!activeOffer.shared_with_candidate && !shouldShowOnsiteInvitation())"
+>
 	<div class="d-flex align-items-center bg-gray-700-light px-2 py-1 rounded">
 		<i class="ri-article-line fs-24"></i>
 	</div>
@@ -7,6 +10,13 @@
 	</span>
 </div>
 <div class="d-flex flex-wrap no-gutters p-3 row-gap-3 text-left" *ngIf="jobItem && activeOffer">
+	<hyr-my-job-offer-onsite-invitation
+		class="w-100"
+		*ngIf="shouldShowOnsiteInvitation()"
+		[activeOffer]="activeOffer"
+		(offerOnsiteInvitationUpdated)="offerUpdated.emit()"
+	></hyr-my-job-offer-onsite-invitation>
+	<hr class="w-100 m-0" *ngIf="shouldShowOnsiteInvitation() && activeOffer.shared_with_candidate" />
 	<div *ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()">
 		<div class="d-flex">
 			<div class="d-flex align-items-center bg-primary-5 px-2 rounded">
@@ -31,7 +41,6 @@
 			this.activeOffer?.approved_by_jobseeker?.approved === 1
 		"
 	>
-		<span class="material-icons text-success fs-14" aria-hidden="true"> check_circle </span>
 		<div class="px-2">
 			{{ 'job_seeker.offer_signed_on_site' | translate }}
 		</div>

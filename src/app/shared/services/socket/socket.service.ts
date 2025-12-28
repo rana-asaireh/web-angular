@@ -43,13 +43,19 @@ export class SocketService {
 			}),
 	};
 
+	createSocketInstance({ auth }: { auth: { [key: string]: string } }): Socket {
+		return io(environment.apiPath.replace(/\/api$/, ''), {
+			auth,
+			transports: ['websocket'],
+		});
+	}
+
 	initializeSocket(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn() && (!this.socket || !this.socket.active)) {
-			this.socket = io(environment.apiPath.replace(/\/api$/, ''), {
+			this.socket = this.createSocketInstance({
 				auth: {
 					token: `Bearer ${this.currentUserService.getUserData().token}`,
 				},
-				transports: ['websocket'],
 			});
 			this.socket.on(SOCKET_CHANNELS.NOTIFICATION, () => {
 				this.notificationService.loadNotifications();

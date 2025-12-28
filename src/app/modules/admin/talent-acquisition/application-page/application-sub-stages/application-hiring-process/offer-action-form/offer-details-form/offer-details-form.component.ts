@@ -56,6 +56,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
+import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -244,6 +245,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	checklistVariables: { name: string; value: string }[] = [];
+	referenceCheckList: ReferenceCheckEasyApprovalDetails[] = [];
 
 	ngOnInit(): void {
 		this.tableStyle = this.documentHelperVariablesService.getDefaultTableStyle;
@@ -259,9 +261,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
-		if (this.editableMode === false) {
-			this.setupOfferFormForView();
-		}
 		if (this.application) {
 			this.currencySwitchToggle = {
 				[JOB_CURRENCY.JOB_POST_CURRENCY]: {
@@ -306,6 +305,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		this.getChecklistItemsVariables();
+		this.getReferenceCheckList();
 	}
 
 	getHiringManagers(): string {
@@ -323,29 +323,47 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	setupOfferFormForView(): void {
+		const isReadOnly = !this.editableMode;
 		if (this.generateInCandidateCurrency.config) {
-			this.generateInCandidateCurrency.config.isReadOnly = true;
+			this.generateInCandidateCurrency.config.isReadOnly = isReadOnly;
 		}
 		if (this.showYearlyBenefits.config) {
-			this.showYearlyBenefits.config.isReadOnly = true;
+			this.showYearlyBenefits.config.isReadOnly = isReadOnly;
 		}
 		if (this.benefitsInput.config) {
-			this.benefitsInput.config.isReadOnly = true;
+			this.benefitsInput.config.isReadOnly = isReadOnly;
 		}
 		if (this.salaryToBeOffer.config) {
-			this.salaryToBeOffer.config.isReadOnly = true;
+			this.salaryToBeOffer.config.isDisabled = isReadOnly;
 		}
 		if (this.routingDocInput.config) {
-			this.routingDocInput.config.isReadOnly = true;
+			this.routingDocInput.config.isReadOnly = isReadOnly;
 		}
 		if (this.offerLettersInput.config) {
-			this.offerLettersInput.config.isReadOnly = true;
+			this.offerLettersInput.config.isDisabled = isReadOnly;
 		}
-		this.editorConfig.readOnly = true;
+
+		this.salaryScaleLevelsSchemas = this.salaryScaleLevelsSchemas.map(level => {
+			const controlValue = this.formGroup.get('salaryScaleLevels')?.get(level.key)?.value;
+			return {
+				...level,
+				answer: controlValue ? [controlValue] : [],
+				config: {
+					...level.config,
+					isReadOnly,
+				},
+			};
+		});
+
+		this.editorConfig.readOnly = isReadOnly;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		this.reinitializeDocuments(changes);
 		this.isOfferWithRoutingDoc();
+		if (changes.editableMode) {
+			this.setupOfferFormForView();
+		}
 		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
 			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
 				this.getRoutingDocs();
@@ -355,6 +373,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	reinitializeDocuments(changes: SimpleChanges): void {
+		const { currentValue, previousValue } = changes?.application || {};
+		const currentStageId = currentValue?.current_stage?.stage?._id;
+		const previousStageId = previousValue?.current_stage?.stage?._id;
+		if (currentStageId !== previousStageId) {
+			this.formGroup.reset();
+			this.getOfferLetters();
+			if (this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
+		}
+	}
 	get offerLetters(): FormArray {
 		return this.formGroup.get('offerLetters') as FormArray;
 	}
@@ -927,19 +957,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const fixedValue = +parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 		//  converted fixedValue to number using + , because we need the decimal value
 		if (language === LANGUAGE.EN) {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
-				' ' +
-				this.generatedCurrencyInWords?.EN?.name +
-				this.translateService.instant('settings.offer_settings.only_en')
-			);
+			return `${convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN)} ${
+				this.generatedCurrencyInWords?.EN?.name
+			} ${this.translateService.instant('settings.offer_settings.only_en')}`;
 		} else {
-			return (
-				convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
-				' ' +
-				this.generatedCurrencyInWords?.AR?.name +
-				this.translateService.instant('settings.offer_settings.only_ar')
-			);
+			return `${convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR)} ${
+				this.generatedCurrencyInWords?.AR?.name
+			} ${this.translateService.instant('settings.offer_settings.only_ar')}`;
 		}
 	}
 
@@ -984,9 +1008,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!salaryPercentageItem || !previousSalaryItem || !totalCurrentSalary) {
 			return offer;
 		}
+
 		const salaryPercentageValue = salaryPercentageItem.textContent;
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
 
+		if (isNaN(previousSalaryValue) || isNaN(totalCurrentSalary)) {
+			return offer;
+		}
 		salaryPercentageItem.textContent = this.calculatePercentageIncrease(previousSalaryValue, totalCurrentSalary);
 
 		// to avoid scroll issue in ckeditor , in case if there is no edition on previous salary
@@ -1045,6 +1073,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			.getChecklistItemVariables({ jobApplicationId: this.applicationId })
 			.subscribe((variables: { name: string; value: string }[]) => {
 				this.checklistVariables = variables;
+			});
+	}
+
+	getReferenceCheckList(): void {
+		this.checklistItemService
+			.getReferenceCheckList({
+				jobApplicationId: this.applicationId,
+			})
+			.subscribe((data: ReferenceCheckEasyApprovalDetails[]) => {
+				this.referenceCheckList = data;
 			});
 	}
 
@@ -1162,6 +1200,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getMatchedBenefits(): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
 		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		this.calculateSalaryPosition();
 	}
@@ -1199,6 +1241,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
+		const arabicComma = this.translateService.instant('others.comma_arabic');
 		const latestWorkExperience = this.usersService.getLatestWorkExperience(
 			this.application?.jobseeker?.work_experiences || [],
 		);
@@ -1303,6 +1346,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value: this.getShortDate({ date: yearMonthDay(new Date()) }),
 			},
 			{
+				name: '${Full_Long_Date}',
+				value: this.formattedDate.transform(
+					yearMonthDay(new Date()),
+					'EEEE, MMMM d, y',
+					undefined,
+					this.LANGUAGE,
+				),
+			},
+			{
+				name: '${Date_Hijri}',
+				value: new Date().toLocaleString('ar-SA-u-ca-islamic-umalqura', {
+					month: 'long',
+					day: 'numeric',
+					year: 'numeric',
+				}),
+			},
+			{
 				name: '${Long_Date}',
 				value: this.formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
 			},
@@ -1338,30 +1398,46 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Candidate_Nationality}',
 				value:
-					this.application?.jobseeker?.nationality?.translations?.[this.LANGUAGE]?.job_seeker ||
-					this.application?.jobseeker?.nationality?.job_seeker ||
+					this.application?.jobseeker?.nationality?.nationality_translations?.[this.LANGUAGE]?.job_seeker ||
 					'',
 			},
 			{
 				name: '${Candidate_Nationality_Arabic}',
 				value:
-					this.application?.jobseeker?.nationality?.translations?.[arabicLanguageKey]?.job_seeker ||
+					this.application?.jobseeker?.nationality?.nationality_translations?.[arabicLanguageKey]
+						?.job_seeker ||
 					this.application?.jobseeker?.nationality?.job_seeker ||
 					'',
 			},
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
-				value: `${
+				value: [
 					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
-					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
-					''
-				}, ${
+						this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+						'',
 					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
 						?.job_seeker ||
-					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
-					''
-				}`,
+						this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+						'',
+				]
+					.filter(Boolean)
+					.join(this.translateService.instant('others.comma_v4')),
+			},
+			{
+				name: '${Candidate_Address_AR}',
+				value: [
+					this.application?.jobseeker?.current_city_of_residence?.translations?.[arabicLanguageKey]
+						?.job_seeker ||
+						this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+						'',
+					this.application?.jobseeker?.current_country_of_residence?.translations?.[arabicLanguageKey]
+						?.job_seeker ||
+						this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+						'',
+				]
+					.filter(Boolean)
+					.join(arabicComma),
 			},
 			{
 				name: '${Candidate_Phone_Number}',
@@ -1618,6 +1694,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					roleDescription: this.jobPost?.extra_details?.job_description,
 				}),
 			},
+			...this.documentHelperVariablesService.generateReferenceCheckVariables({
+				referenceCheckList: this.referenceCheckList,
+			}),
 			...this.checklistVariables,
 		];
 
@@ -1632,8 +1711,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (offer) {
 			// replace offer variables
-			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
+			variablesToReplace.forEach((item: { name: string | RegExp; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
+			});
+			offer = this.documentHelperVariablesService.replaceUnmatchedVariables({
+				content: offer,
 			});
 			if (this.websiteSettings.enable_salary_percentage_calculation) {
 				offer = this.calculatePercentageSalary({ offer });

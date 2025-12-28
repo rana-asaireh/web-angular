@@ -51,8 +51,8 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, URL_REGEX } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LONG_LIMIT } from '@shared/constants/inputs';
+import { SVG_PATH } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_MID_LIMIT } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
@@ -73,6 +73,7 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { print } from '@shared/utilities/print';
+import { URL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -104,6 +105,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+	@Output() interviewActionState = new EventEmitter<boolean>();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -355,6 +357,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
+	get isCustomDuration(): boolean {
+		return this.interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM;
+	}
+
 	loadExtraFieldValues(): void {
 		this.extraFieldsService
 			.getValues(this.activeInterview?._id || '', EXTRA_FIELD_GROUP.FACE_TO_FACE_INTERVIEW)
@@ -384,6 +390,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	showInterviewSetup(): void {
+		this.interviewActionState.emit(false);
 		// load timezones...
 		// if we do not have any interview, then show setup interview form
 		combineLatest([
@@ -404,12 +411,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.locationList = locationList;
 			this.timezones = timezones;
 			this.interviewersSuggestedDatesList = interviewersSuggestedDatesList;
-			this.assignSelectedInterviewersObject({ data: interviewersSuggestedDatesList });
 			this.prepareInterViewForm();
 			if (this.isInterviewersSuggestedDatesEnabled) {
+				this.assignSelectedInterviewersObject({ data: interviewersSuggestedDatesList });
 				this.prepareInterviewers();
 			}
 			this.formPrepared = true;
+			this.interviewActionState.emit(true);
 		});
 	}
 
@@ -514,7 +522,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
-				max: MAX_INPUT_CHARACTERS_LONG_LIMIT,
+				max: MAX_INPUT_CHARACTERS_MID_LIMIT,
 			},
 			config: {
 				isDisabled: !this.editableMode,
@@ -524,6 +532,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
 			placeholder: 'others.enter_v2',
+			config: {
+				isDisabled: !this.editableMode,
+			},
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -1284,5 +1295,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		selectedInterviewerObject: Interviewer | InterviewerSuggestedDatesItem;
 	}) {
 		return 'interviewer_group' in selectedInterviewerObject || 'admins' in selectedInterviewerObject;
+	}
+	get canShowRescheduleRequestButton(): boolean {
+		return (
+			(this.websiteSettings?.job_seeker_can_reschedule_interview ||
+				this.websiteSettings?.enable_candidate_suggested_interview_dates) &&
+			!!this.activeInterview?.reschedule_suggestions &&
+			this.activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
+		);
 	}
 }

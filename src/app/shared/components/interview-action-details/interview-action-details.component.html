@@ -1,7 +1,12 @@
 <div *ngIf="interview.details.response" class="d-flex flex-column">
 	<hyr-date class="text-color mb-1" [date]="interview.details.response?.by?.at" [gmt]="'GMT+'"></hyr-date>
 
-	<span *ngIf="isAdmin" class="font-weight-bold mb-1 fs-17">{{ interview.details.response?.by?.name }} </span>
+	<span *ngIf="isAdmin" class="font-weight-bold mb-1 fs-17"
+		><hyr-user-full-name
+			[user]="interview?.details?.response?.by"
+			[delegatee]="interview?.details?.response?.delegatee"
+		></hyr-user-full-name>
+	</span>
 	<div class="mt-1">
 		<span *ngIf="interview.status === RESCHEDULE_INTERVIEW_STATUS.ACCEPT">
 			<span class="text-capitalize primary-text d-flex align-items-center fs-17">

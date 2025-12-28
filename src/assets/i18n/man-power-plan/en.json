@@ -1,5 +1,11 @@
 {
     "man_power_plan": {
+        "multi_approval": "Multi Approval",
+        "inviews_interview": "AI Technical Interview",
+        "send_to_unsuccessful":"Send to Unsuccessful",
+        "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
+        "approve_action": "approve",
+        "reject_action": "reject",
         "generating_report" : "Generating report, it will be sent to your email.",
         "select_client" : "Select Client",
         "move_to_unsuccessful_stage" : "Close the job without changing the status of candidates",
@@ -177,7 +183,7 @@
         "orgStructures": "Organization Structures",
         "job_posted_by": "Job Posted By",
         "posted_by": "Posted By",
-        "reason_for_rejection_title": "Reason For Rejection",
+        "rejection_job": "Rejection Job",
         "save": "Save",
         "yes": "Yes",
         "no": "No",
@@ -266,9 +272,17 @@
         "share_via_email": "Share via Email",
         "share_with_job_posting_services": "Share With Job Posting Services",
         "share_with_job_posting_services_confirmation": "Are you sure you want to share on this job posting service?",
+        "pause_with_job_posting_services": "Pause with Job Posting Services",
+        "pause_with_job_posting_services_confirmation" : "Are you sure you want to pause this job post with job posting services?",
+        "job_post_published_on_linkedin_successfully" :"Job post published on LinkedIn successfully",
+        "job_post_paused_on_linkedin_successfully" :"Job post paused on LinkedIn successfully",
+        "published_on": "Published on",
+        "paused_on": "Paused on",
+        "linkedin_job": "LinkedIn Job",
         "select_job_posting_service_error_msg": "Please select the job posting services",
         "latest_share_at": "Latest Share on",
         "share_removed_at": "Share deleted at",
+        "share_as_job_on_provider" :"Share as a job on {{serviceName}}",
         "share_with_job_posting_services_response": "Share With Job Posting Services Response",
         "service_name": "Service Name",
         "response": "Response",
@@ -378,6 +392,8 @@
         "closes_on":"Closes On",
         "the_application_list_report_will_be_sent_to_your_email":"The application list report will be sent to your email",
         "the_application_list_report_failed":"The application list report failed",
+        "the_applicant_status_report_failed":"The Applicant Status Report Failed",
+        "the_applicant_status_report_will_be_sent_to_your_email":"The Applicant Status Report will be sent to your email",
         "approver_can_assign_recruiter":"Approver can assign recruiter",
         "organization_structure":"Organization Structure",
         "view_job_details": "View Job Details",
@@ -409,6 +425,7 @@
         "reject_vacancy_confirmation": "Are you sure you want to reject this vacancy?",
         "vacancy_approved_successfully": "Vacancy approved successfully!",
         "vacancy_rejected_successfully": "Vacancy rejected successfully!",
-        "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted"
+        "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted",
+        "job_level": "Job Level"
     }
 }

@@ -2,7 +2,6 @@ import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { DATE_REGEX } from '@shared/constants/general';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
-
 /**
  * format date y-m-d
  */

@@ -9,8 +9,11 @@
 						*ngFor="let feed of feeds; let last = last"
 					>
 						<hyr-date [date]="feed?.comment?.at" class="text-color mb-2"></hyr-date>
-						<span class="text-capitalize font-weight-bold mb-2">
-							{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
+						<span class="font-weight-bold mb-2">
+							<hyr-user-full-name
+								[user]="feed.comment?.by"
+								[delegatee]="feed.comment?.delegatee"
+							></hyr-user-full-name>
 						</span>
 
 						<span class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content">

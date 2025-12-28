@@ -36,7 +36,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -53,6 +53,7 @@ import { TechnicalSettingsService } from '../../../../../technical-settings/serv
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ExtraField, ExtraFieldsList } from '@shared/models/extra-field.model';
 import { UpdateRequisitionApproversModalComponent } from '@v2/requisition-settings-v2/components/update-requisition-approvers-modal/update-requisition-approvers-modal.component';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -103,11 +104,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	extraFieldsLimit = 100;
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
+	jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	haveOtherThanBasicKeys = false;
 	languagesKnownData: LanguageWithLevel[] | undefined;
 	redirectRequestPagePath = 'budget-vacancies';
 	registrationFormIncludesMissingValues = false;
-
+	approversLevels: { [key: string]: UnitApprover[] } = {};
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -129,6 +131,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		private inviewsService: InviewsService,
 		public mainNavService: MainNavMenuService,
 		private technicalSettingsService: TechnicalSettingsService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -161,6 +164,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
+		this.loadDisabledJobFields();
 	}
 
 	loadWebsiteSettings(): void {
@@ -219,6 +223,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
 						this.loadJobTemplateFields({ jobExtraFieldsList });
+						this.loadDisabledJobFields();
 
 						if (response?.basic_details?.org_structure?._id) {
 							this.orgStructureService
@@ -241,6 +246,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										this.isLoading = false;
 									},
 								);
+						} else {
+							setTimeout(() => {
+								this.isLoading = false;
+							}, 2000);
 						}
 						this.isHiringManagerComment = !!response.comment;
 						this.languagesKnownData = this.jobPost?.preferable?.languages?.map(({ language, level }) => ({
@@ -288,6 +297,17 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	getApproverAdminsById({ levelId }: { levelId: string }): UnitApprover[] {
+		return (
+			this.approversLevels?.[levelId].map(({ unit_id, admins }) => {
+				return {
+					unit_id,
+					admins: admins.map(({ _id }) => _id),
+				};
+			}) || []
+		);
+	}
+
 	submitJobForm(extraData?: { comment: string }): void {
 		if (this.registrationFormIncludesMissingValues && this.isCopy) {
 			this.toastService.showToastMessage({
@@ -318,7 +338,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
-			const levelsApprovers: UnitApprover[] = [];
+			const levelsApprovers: any = [];
 			const hiringManagers: any[] = [];
 			if (orgStructure) {
 				orgStructure.levels.forEach(level => {
@@ -334,6 +354,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 					if (levelSelectedUnitId) {
 						if (
+							this.websiteSettings.enable_multi_level_approvals &&
+							this.approversLevels?.[level._id]?.length
+						) {
+							levelsApprovers.push(...this.getApproverAdminsById({ levelId: level._id }));
+						} else if (
+							!this.websiteSettings.enable_multi_level_approvals &&
 							formData.orgStructureLevelApprovers &&
 							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
 						) {
@@ -378,6 +404,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		levelsApprovers: UnitApprover[];
 		hiringManagers: UnitApprover[];
 	}): void {
+		this.loading = true;
 		const orgStructureUnits = Object.values(formData.orgStructureLevels || {}).filter(value => value);
 		this.jobPostListService.getVacancyApprovers({ orgStructureUnits }).subscribe(approvers => {
 			const modal = this.modalService.open(UpdateRequisitionApproversModalComponent);
@@ -385,9 +412,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			modal.result
 				.then((newApprovers: FinalApprovers[]) => {
 					formData.job_vacancy_approvers = newApprovers;
+					this.loading = false;
 					this.checkInviewsIntegration(formData, levelsApprovers, hiringManagers);
 				})
-				.catch(() => {});
+				.catch(() => {
+					this.loading = false;
+				});
+			modal.componentInstance.closeButtonClicked.subscribe(() => {
+				this.loading = false;
+			});
 		});
 	}
 
@@ -713,9 +746,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Promise(resolve => {
 			// here we need to check if there is additional actions to be done, like approving
 			if (this.requestJob) {
+				const isJobCancelledOrRejected = [
+					JOB_STATUS.REQUESTED_CANCELLED,
+					JOB_STATUS.REQUESTED_REJECTED,
+				].includes(this.jobPost.latest_status?.status?.name);
 				// request job approval
 				this.jobPostListService
-					.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB, { comment: passedDataFromForm?.comment })
+					.performAction(
+						this.id,
+						isJobCancelledOrRejected
+							? JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
+							: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
+						{ comment: passedDataFromForm?.comment },
+					)
 					.subscribe(_ => {
 						resolve({});
 						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
@@ -829,23 +872,30 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		jobExtraFieldsFromJobPost: ExtraField[],
 	): void {
 		if (!jobExtraFieldsSource?.length) {
-			// TBDiscuss: if the extra fields are deleted, it remove the old one.
 			this.jobExtraFields = [];
 			return;
 		}
-		// keeps the old extra fields if the extra fields are deleted
-		this.jobExtraFields = jobExtraFieldsFromJobPost;
-		jobExtraFieldsSource.forEach((field: ExtraField) => {
-			// find index from JobPostExtraFields, if field from JobExtraFields is exists
-			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (
-				index === -1 &&
-				!this.router.url.includes('requestJob') &&
-				!this.router.url.includes('publish') &&
-				!this.router.url.includes('edit-vacancy')
-			) {
-				this.jobExtraFields.push(field);
+		const jobPostFieldsMap = new Map((jobExtraFieldsFromJobPost || []).map(field => [field.key, field]));
+		this.jobExtraFields = (jobExtraFieldsSource ?? []).map(sourceField => {
+			const jobPostField = jobPostFieldsMap?.get(sourceField.key);
+			const { answer: jobPostAnswer, comment: jobPostComment, type: jobPostType } = jobPostField ?? {};
+			if (jobPostType !== sourceField.type) {
+				return sourceField;
 			}
+			const hasJobPostComment =
+				jobPostAnswer &&
+				jobPostComment &&
+				sourceField.options?.some(({ option }) =>
+					Array.isArray(jobPostAnswer) ? jobPostAnswer.includes(option) : option === jobPostAnswer,
+				);
+
+			return {
+				...sourceField,
+				...(jobPostAnswer && {
+					answer: jobPostAnswer,
+				}),
+				...(hasJobPostComment && { comment: jobPostComment }),
+			};
 		});
 	}
 
@@ -896,20 +946,33 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	changeLanguage(language: string): void {
-		if (language !== this.defaultLanguage) {
-			this.form.get('title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
-		} else {
-			this.form
-				.get('title')
-				?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
-		}
-		this.form.get('title')?.updateValueAndValidity();
+		this.updateFormValidators({ language });
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();
 		this.formInitialValue.title = this.translations[this.selectedLanguage]?.title;
 		this.formInitialValue.job_description = this.translations[this.selectedLanguage]?.job_description;
 		this.formInitialValue.job_requirements = this.translations[this.selectedLanguage]?.job_requirements;
+	}
+
+	updateFormValidators({ language }: { language: string }): void {
+		const {
+			title: titleFormControl,
+			jobRequirements: jobRequirementsFormControl,
+			jobDescription: jobDescriptionFormControl,
+		} = this.form.controls;
+		if (language !== this.defaultLanguage) {
+			titleFormControl?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
+			jobRequirementsFormControl?.setValidators([]);
+			jobDescriptionFormControl?.setValidators([]);
+		} else {
+			titleFormControl?.setValidators([Validators.required, Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT)]);
+			jobRequirementsFormControl?.setValidators([this.inputsGeneratorService.richTextRequiredValidator()]);
+			jobDescriptionFormControl?.setValidators([this.inputsGeneratorService.richTextRequiredValidator()]);
+		}
+		titleFormControl?.updateValueAndValidity();
+		jobRequirementsFormControl?.updateValueAndValidity();
+		jobDescriptionFormControl?.updateValueAndValidity();
 	}
 
 	templateChanged(template: JobTemplate): void {
@@ -925,12 +988,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	loadFormInitialValue(): void {
 		if (this.jobPost) {
+			this.approversLevels = {};
 			this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 				this.jobPost,
 				this.websiteSettings,
 				this.activatedRoute?.snapshot?.queryParams,
 				this.defaultLanguage,
 				this.selectedInviewsData,
+				this.approversLevels,
 			);
 		}
 	}
@@ -985,6 +1050,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			});
 	}
 
+	loadDisabledJobFields(): void {
+		this.technicalSettingsService
+			.getListOfDisabledFields({ type: FIELD_CUSTOMIZATION_TYPES['add-job'] })
+			.subscribe(data => {
+				this.jobPostTechnicalSettingsDisabledFields = data;
+			});
+	}
+
 	checkHaveOtherThanBasicKeys() {
 		const basicKeys = {
 			job_template: true,
@@ -1012,7 +1085,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	onRegistrationFormValueExists({ value }: { value: boolean }): void {
-		this.registrationFormIncludesMissingValues = value;
+		// if user cleared the registration form, then force "false"
+		const hasSelectedForms = this.formInitialValue.jobseeker_registration_form?.length > 0;
+		this.registrationFormIncludesMissingValues = value && !hasSelectedForms;
 	}
 
 	ngOnDestroy(): void {

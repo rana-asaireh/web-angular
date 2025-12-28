@@ -1,3 +1,5 @@
+import { Admin } from './admin.model';
+
 export interface CreatedBy {
 	name: string;
 	at: string;
@@ -7,4 +9,5 @@ export interface CreatedBy {
 	middle_name: string;
 	last_name: string;
 	full_name: string;
+	delegatee?: Admin;
 }

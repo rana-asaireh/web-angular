@@ -123,6 +123,7 @@ export interface Profile {
 	email: string;
 	cvs: any[];
 	skills: ProfileSkill[];
+	from_integration?: string[];
 	languages: Language[];
 	work_experiences: WorkExperience[];
 	education_information: EducationInformation[];
@@ -175,7 +176,7 @@ export interface Profile {
 	from_internal_database?: boolean;
 	blacklisted: boolean;
 	uae_pass_profile_id?: string;
-	skype_id?: string;
+	microsoft_teams_url?: string;
 	linkedin_url?: string;
 	facebook_url?: string;
 	twitter_url?: string;
@@ -183,4 +184,5 @@ export interface Profile {
 	is_profile_ai_parsed?: boolean;
 	from_internal_data_hub?: boolean;
 	internal_data_hub_fields?: any;
+	is_internal?: boolean;
 }

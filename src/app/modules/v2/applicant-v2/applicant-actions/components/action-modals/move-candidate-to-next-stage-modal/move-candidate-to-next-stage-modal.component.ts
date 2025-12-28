@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stages.model';
+import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -19,6 +19,10 @@ import { StagesBuilderService } from '@modules/admin/stages-builder/stages-build
 import { EditApprovalsModalResultData } from '../edit-approvers-modal/edit-approvers-modal.model';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { JobsV2Service } from '@modules/v2/jobs-v2/jobs-v2.service';
+import { JobCloseOptions } from '@shared/models/job-post-item.model';
+import { ChecklistItemService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -42,6 +46,10 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
 	canShowNotifyCcStakeHolder = false;
+	canShowNotifyBccStakeHolder = false;
+	shouldCloseJob = false;
+	closeJobFormValues?: JobCloseOptions;
+	shareRejectionReasonEnabled?: boolean;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -52,6 +60,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private stageBuilderService: StagesBuilderService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private jobPostListService: JobPostListService,
+		private jobsV2Service: JobsV2Service,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -64,6 +75,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			this.nextStage = this.jobDetails.stages_clone[cuurentStageIndex + 1];
 		}
 		this.canShowNotifyCcStakeHolder = !!this.nextStage.cc_stakeholders;
+		this.canShowNotifyBccStakeHolder = !!this.nextStage?.bcc_stakeholders;
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();
@@ -132,16 +144,56 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		return true;
 	}
 
+	onCloseJobModalResultUpdated({ formValue }: { formValue?: JobCloseOptions } = {}): void {
+		this.shouldCloseJob = !!formValue;
+		this.closeJobFormValues = formValue;
+		this.handleNextStageActions();
+	}
+
+	showVacancyFulfillmentConfirmation(): void {
+		this.jobsV2Service
+			.openCloseJobPostModal({
+				hiringManagers: this.jobDetails?.basic_details?.hiring_managers ?? [],
+				confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
+				isMoveCandidateAction: true,
+				shareRejectionReasonEnabled: this.shareRejectionReasonEnabled,
+			})
+			.subscribe(
+				(formValue: JobCloseOptions) => {
+					this.onCloseJobModalResultUpdated({ formValue });
+				},
+				() => this.onCloseJobModalResultUpdated(),
+			);
+	}
+
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {
 			return;
 		}
-		this.handleNextStageActions();
+
+		const jobDetailsForVacancy = this.jobDetails as JobPostGETModel;
+		const willFulfillAllVacancies = this.jobPostListService.getCurrentSuccessfulCount({
+			jobDetails: jobDetailsForVacancy,
+			nextStage: this.nextStage,
+		});
+
+		const showCloseJobModal =
+			!jobDetailsForVacancy?.closed_by &&
+			willFulfillAllVacancies &&
+			(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CLOSE) ||
+				this.currentUserService.isRecruiter());
+
+		showCloseJobModal ? this.showVacancyFulfillmentConfirmation() : this.handleNextStageActions();
 	}
 
 	private handleNextStageActions(): void {
 		const nextStageActions = this.nextStage?.actions || [];
+		const categoriesWithChecklist = this.checklistItemService.filterStageCategories({
+			stage: this.nextStage,
+			jobPost: this.jobDetails as JobPostGETModel,
+			application: this.applicantData,
+		});
 
 		if (nextStageActions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL) {
 			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
@@ -153,18 +205,22 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				},
 			);
 		} else if (
+			categoriesWithChecklist?.length &&
 			nextStageActions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD &&
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)
 		) {
-			this.openEditApprovalModal();
+			this.openEditApprovalModal({ categoriesWithChecklist });
 		} else {
 			this.closeConfirmationModal();
 		}
 	}
 
-	openEditApprovalModal(): void {
+	openEditApprovalModal({ categoriesWithChecklist }: { categoriesWithChecklist: ActionCategory[] }): void {
 		const modalRef = this.talentAcquisitionService.openEditApproversModal({
-			stage: this.nextStage,
+			stage: {
+				...this.nextStage,
+				categories: categoriesWithChecklist,
+			},
 			applicantIds: [this.applicantData._id],
 		});
 
@@ -183,15 +239,22 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		checkListItemApprovers?: EditApprovalsModalResultData;
 		modalRef?: NgbModalRef;
 	} = {}): void {
-		const { notify_candidate: notifyCandidate = false, cc_stakeholders = false } = this.formGroup.value;
+		const {
+			notify_candidate: notifyCandidate = false,
+			cc_stakeholders = false,
+			bcc_stakeholders = false,
+		} = this.formGroup.value;
 		const result = {
+			closeJobFormValues: this.closeJobFormValues,
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,
 			cc_stakeholders,
+			bcc_stakeholders,
 			notifyCandidate,
 			htmlProfile,
 			check_list_items_approvers: checkListItemApprovers,
-			...(cc_stakeholders && this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
+			...((cc_stakeholders || bcc_stakeholders) &&
+				this.stageBuilderService.splitStakeholdersEmailsAndRoles(this.formGroup.value)),
 			...(modalRef && {
 				setModalLoadingFalse: () => {
 					modalRef.componentInstance.loading = false;
@@ -219,5 +282,11 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initNotifyCandidateInput(!websiteSettings.notify_candidate);
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
+		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
+	}
+
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 }

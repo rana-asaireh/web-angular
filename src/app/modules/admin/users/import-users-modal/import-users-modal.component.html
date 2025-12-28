@@ -1,7 +1,7 @@
 <hyr-modal-wrapper
 	[modalSchema]="modalSchema"
 	(submitClicked)="importUsers()"
-	[submitButtonIsDisabled]="!form.valid"
+	[submitButtonIsDisabled]="!form.valid || isLoading"
 	[isLoading]="isLoading"
 >
 	<ng-template #itemTemplate>

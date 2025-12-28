@@ -35,8 +35,9 @@
 			*ngFor="let extraField of extraFieldsList.docs"
 		>
 			<ng-template #itemTemplate>
+				<!-- We used translate pipe because job extra fields doesn't have a translation object in the model -->
 				<hyr-list-card
-					[label]="extraField | getFieldTranslation: 'label'"
+					[label]="extraField | getFieldTranslation: 'label' | translate"
 					[showActiveLabel]="false"
 					[id]="extraField._id"
 					[deleted]="!!extraField.deleted"

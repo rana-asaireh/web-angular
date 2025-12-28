@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -39,6 +39,8 @@ export class ApproversFormComponent implements OnInit {
 		config: {
 			multiple: true,
 			hideTopLabel: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validations: {
 			exists: true,
@@ -103,7 +105,7 @@ export class ApproversFormComponent implements OnInit {
 	}
 
 	addLevel(): void {
-		this.levels.push(new FormGroup({}));
+		this.levels.push(new FormGroup({ order: new FormControl(this.levels.length) }));
 		this.approverInputs.push({
 			...this.defaultApproverInput,
 		});

@@ -189,7 +189,10 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			this.selectedLevelIndex = index;
 		}
 		this.selectedLevelId = this.levels?.[index]?._id || '';
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: this.selectedLevelId }]);
+		this.filtersV2Service.addSearchBarValuesToUrl([
+			{ key: 'levelId', value: this.selectedLevelId },
+			{ key: 'term', value: this.query },
+		]);
 	}
 
 	changePage(event: any): void {

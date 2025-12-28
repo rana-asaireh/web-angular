@@ -21,4 +21,11 @@
 			[keyReference]="jobPostDropdown?.keyReference"
 		></hyr-dynamic-input-painter>
 	</div>
+	<div class="col-xl-3" *ngIf="canShowDependentField && hiringProgramFormGroup.value.is_job_level_related">
+		<hyr-dynamic-input-painter
+			[inputData]="jobLevelMismatchComparisonOrder"
+			[formGroup]="hiringProgramFormGroup"
+			[keyReference]="jobPostDropdown?.keyReference"
+		></hyr-dynamic-input-painter>
+	</div>
 </div>

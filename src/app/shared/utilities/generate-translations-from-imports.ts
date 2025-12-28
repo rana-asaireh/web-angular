@@ -12,9 +12,9 @@ export function generateTranslationsFromImports({
 	const translations = {};
 	const map = new Map();
 	const translationKeywords = [
-		['job requirements', 'تفصايل متطلبات الوظيفة'],
+		['job requirements', 'تفصايل متطلبات الوظيفة', 'متطلبات العمل'],
 		['job description', 'الوصف الوظيفي'],
-		['job title', 'عنوان الوظيفة'],
+		['job title', 'عنوان الوظيفة', 'المسمى الوظيفي'],
 	];
 
 	map.set(translationKeywords[0], 'job_requirements');

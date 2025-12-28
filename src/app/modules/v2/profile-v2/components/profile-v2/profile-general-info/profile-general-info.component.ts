@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
@@ -16,25 +16,25 @@ import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Subscription, interval } from 'rxjs';
-import { AiCvDownloadOptionsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { Subscription } from 'rxjs';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-profile-general-info',
 	templateUrl: './profile-general-info.component.html',
 	styleUrls: ['./profile-general-info.component.scss'],
 })
-export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy {
+export class ProfileGeneralInfoComponent implements OnChanges, OnDestroy {
 	@Input() canEdit = false;
 	@Input() canShowInternalDatabaseSection = false;
 	@Input() profile?: Profile;
 	@Input() applicantObject!: Applicant;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isJobSeeker = false;
+	@Input() allFieldsArray!: DynamicInput[];
 	@Output() profileUpdated = new EventEmitter();
 	currentJobTitle = '';
 	socialMedia: { key: string; icon: string; value: string }[] = [];
@@ -52,18 +52,10 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
 	];
-	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 	USER_TYPES = USER_TYPES;
-	aiPoweredCVGenerationloading = false;
-	CHECK_DOWNLOAD_STATUS = {
-		NOT_REQUEST: 'not_requested',
-		IN_PROGRESS: 'in_progress',
-		SUCCESSFUL: 'successful',
-	};
+
 	intervalSubscription: Subscription | undefined;
 	selectedLanguage = '';
-	aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-	AI_CV_CHECK_STATUS_PERIOD = 20000;
 
 	constructor(
 		private filesService: FilesService,
@@ -77,15 +69,6 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 		public internalDataHubFormFetcherService: InternalDataHubFormFetcherService,
 		public profileService: ProfileService,
 	) {}
-
-	ngOnInit(): void {
-		if (this.isJobSeeker && this.websiteSettings?.ai_powered_cv_download) {
-			this.checkDownloadStatus();
-			this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
-				this.checkDownloadStatus();
-			});
-		}
-	}
 
 	ngOnChanges(): void {
 		this.getProfileImage();
@@ -140,6 +123,7 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	openGeneralModal(): void {
 		const generalModal = this.modalService.open(GeneralInfoModalComponent, { size: 'lg' });
 		generalModal.componentInstance.profile = this.profile;
+		generalModal.componentInstance.allFieldsArray = this.allFieldsArray;
 		generalModal.result.then(() => this.profileUpdated.emit());
 	}
 
@@ -150,77 +134,6 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
 			}
 		});
-	}
-
-	downloadCVPopup(): void {
-		if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL !== this.aIPoweredCVGenerationStatus) {
-			this.aiPoweredCVGenerationloading = true;
-			this.downloadCV(LANGUAGE.EN);
-		} else {
-			const ref = this.modalService.open(AiCvDownloadOptionsModalComponent, {
-				size: 'md',
-				ariaLabelledBy: 'modal-basic-title',
-				centered: true,
-			});
-			ref.result
-				.then((language: string) => {
-					this.aiPoweredCVGenerationloading = true;
-					this.downloadCV(language);
-					this.selectedLanguage = language;
-				})
-				.catch(() => {});
-		}
-	}
-
-	downloadCV(language: string): void {
-		this.filesService.downloadCvFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
-			(fileData: { file_key: string }) => {
-				if (fileData.file_key) {
-					this.aiPoweredCVGenerationloading = false;
-					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-					this.filesService.downloadFile({ fileKey: fileData.file_key, fileName: fileData.file_key });
-				} else {
-					this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
-						this.checkDownloadStatus();
-					});
-				}
-			},
-			() => {},
-		);
-	}
-
-	checkDownloadStatus() {
-		this.filesService.checkDownloadAiCVStatus(this.currentUserService.getUserData().user._id).subscribe(
-			(obj: { status: string }) => {
-				switch (obj.status) {
-					case this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL:
-						this.aiPoweredCVGenerationloading = false;
-						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-						if (this.intervalSubscription) {
-							this.intervalSubscription.unsubscribe();
-						}
-						break;
-					case this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS:
-						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
-						this.aiPoweredCVGenerationloading = true;
-						break;
-					case this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST:
-						this.aiPoweredCVGenerationloading = false;
-						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
-						if (this.intervalSubscription) {
-							this.intervalSubscription.unsubscribe();
-						}
-						break;
-				}
-			},
-			() => {
-				this.aiPoweredCVGenerationloading = false;
-				this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
-				if (this.intervalSubscription) {
-					this.intervalSubscription.unsubscribe();
-				}
-			},
-		);
 	}
 
 	ngOnDestroy() {

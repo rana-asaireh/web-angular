@@ -1,12 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-	DOC_EXTENSIONS,
 	DROPDOWN_VALUES,
+	FILE_TYPES,
 	IMAGE_EXTENSIONS,
 	INPUT_BUILDER_TYPES,
-	PDF_EXTENSIONS,
 	VIDEO_EXTENSIONS,
 } from '@shared/constants/inputs';
 import { JobSeeker } from '@shared/models/applicant';
@@ -25,6 +24,7 @@ import { NAME_REGEX } from '@shared/constants/regex';
 	styleUrls: ['./general-info-modal.component.scss'],
 })
 export class GeneralInfoModalComponent implements OnInit {
+	@Input() allFieldsArray!: DynamicInput[];
 	profile!: Profile;
 	isLoading = false;
 	isSubmitButtonDisabled = false;
@@ -92,11 +92,10 @@ export class GeneralInfoModalComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			icon: 'ri-file-pdf-line',
-			accept: '.pdf,.doc,.docx',
-			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 		},
 		validations: {
 			exists: true,
+			isIn: [FILE_TYPES.PDF, FILE_TYPES.DOC, FILE_TYPES.DOCX],
 		},
 	};
 	first_name: DynamicInput = {
@@ -209,6 +208,21 @@ export class GeneralInfoModalComponent implements OnInit {
 		this.email.answer = [this.profile?.email || ''];
 		this.mobile_number.answer = [this.profile?.mobile_number || ''];
 		this.employee_id.answer = [this.profile?.employee_id || ''];
+		this.initCvValidation();
+	}
+
+	initCvValidation(): void {
+		const cvField = this.allFieldsArray.find(({ key, sectionKey }) => key === 'file' && sectionKey === 'cvs');
+		if (cvField) {
+			this.cv = {
+				...this.cv,
+				validations: {
+					...this.cv.validations,
+					...cvField.validations,
+					isIn: this.cv.validations?.isIn,
+				},
+			};
+		}
 	}
 
 	submit(): void {

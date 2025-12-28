@@ -2,6 +2,7 @@ import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 
 export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobType: boolean }): FiltersSchema[] => {
 	return [
@@ -66,6 +67,21 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					schemaConfig: {
 						affectedFiltersToReset: ['contract_period'],
 					},
+				},
+				{
+					config: { hideTopLabel: true, multiple: true },
+					key: 'job_post',
+					label: 'job_title',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
+					searchable: true,
+					schemaConfig: {
+						customDropdownSearchKey: 'title',
+						includeUrlQueryParams: true,
+						defaultParams: {},
+					},
+					options: [],
+					answer: [],
 				},
 				{
 					config: {

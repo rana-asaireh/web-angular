@@ -98,11 +98,10 @@
 					<div class="mb-4">
 						<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
 					</div>
-					<hyr-editor
-						[editorData]="editorContent"
-						(changed)="editorContentChanged($event)"
-						[customConfigurations]="editorConfig"
-					></hyr-editor>
+					<hyr-dynamic-input-painter
+						[inputData]="editorInput"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 		</div>
@@ -120,14 +119,14 @@
 		label="settings.email_templates.preview"
 		(clicked)="preview()"
 		*ngIf="alertType === ALERT_TYPE.EMAIL"
-		[disabled]="!formGroup.valid || !editorContent"
+		[disabled]="!formGroup.valid"
 	>
 	</hyr-button>
 	<hyr-button
 		*ngIf="canUpdate"
 		[label]="templateData._id ? 'settings.email_templates.update' : 'others.create'"
 		[loading]="isLoading"
-		[disabled]="!formGroup.valid || !editorContent"
+		[disabled]="!formGroup.valid"
 		(clicked)="onSubmit()"
 	>
 	</hyr-button>

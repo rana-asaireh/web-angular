@@ -15,6 +15,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share-with-client-modal/share-with-client-modal.component';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
+import { JobPost } from '@shared/models/job-post-item.model';
 @Component({
 	selector: 'hyr-applicants-top-bar',
 	templateUrl: './applicants-top-bar.component.html',
@@ -23,6 +24,7 @@ import { CompanyService } from '@v2/company/_lib/services/company.service';
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
+	@Input() jobDetails?: JobPost;
 	@Input() stagesList: Stage[] = [];
 	@Input() hasAtleastOneApplicantSelected = false;
 	@Input() activeStage: Stage = {
@@ -50,6 +52,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Input() questionnairesFilters?: JobQuestionsFilterResult[];
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
+	@Output() bulkFeedbackSubmitStateChanged = new EventEmitter<boolean>();
 	@Output() shareWithClientSubmitted = new EventEmitter();
 	@Output() uploadCandidateCvActionClicked = new EventEmitter();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
@@ -73,6 +76,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canUpdateScoringCriteria = false;
 	canShowBulkFeedBack = false;
 	canShareWithClient = false;
+	canShowEligibleCandidates = false;
 	isShareWithClientEnabled = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
@@ -214,6 +218,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	closeModal(isWithCallActionPerformed: boolean = true): void {
+		this.bulkFeedbackSubmitStateChanged.emit(false);
 		this.isLoading = false;
 		if (isWithCallActionPerformed) {
 			this.actionPerformed.emit();
@@ -231,21 +236,22 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 
-		this.canAccessSuggestedCandidates =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
+		const isRecruiter = this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 
-		this.canUploadCV =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
+		this.canAccessSuggestedCandidates = isRecruiter || this.isSuperAdmin || this.isSiteEmployer;
+
+		this.canUploadCV = isRecruiter || this.isSuperAdmin || this.isSiteEmployer;
 
 		this.canBulkFeedback =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			isRecruiter ||
 			this.isSuperAdmin ||
 			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE);
 
-		this.canAccessApplicantAnalysis =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
+		this.canAccessApplicantAnalysis = isRecruiter || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
+		this.canShowEligibleCandidates =
+			isRecruiter || this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_ELIGIBLE_CANDIDATES);
 	}
 
 	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {

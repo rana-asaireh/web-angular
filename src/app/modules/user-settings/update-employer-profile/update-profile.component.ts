@@ -116,14 +116,18 @@ export class UpdateEmployerProfileComponent implements OnInit {
 							user: { ...this.currentUserService.getUserData().user, ...newData },
 						},
 						true,
-					);
-					this.toastService.show(
-						this.translateService.instant('multi_employer.profile_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
+						true,
+						true,
+						() => {
+							this.toastService.show(
+								this.translateService.instant('multi_employer.profile_updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+								},
+							);
+							this.isLoading = false;
 						},
 					);
-					this.isLoading = false;
 				},
 				() => {
 					this.isLoading = false;

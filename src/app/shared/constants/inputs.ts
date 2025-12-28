@@ -12,6 +12,7 @@ export const CONTROLLER_TYPES = {
 	EMAIL: 'email',
 	WILD_SLIDER: 'wild-slider',
 	COLOR_PICKER: 'color-picker',
+	EDITOR: 'editor',
 };
 
 export const WILD_SLIDER = 'wild_slider';
@@ -52,6 +53,7 @@ export const INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 	TIME_PICKER: 'timePicker',
+	EDITOR: 'editor',
 };
 export const EXTENDED_INPUT_BUILDER_TYPES = {
 	SLIDER: 'slider',
@@ -182,7 +184,8 @@ export const REMINDERS_LIST = [
 	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
 export const MAX_INPUT_CHARACTERS_LIMIT = 256;
-export const MAX_INPUT_CHARACTERS_LONG_LIMIT = 2048;
+export const MAX_INPUT_CHARACTERS_MID_LIMIT = 2048;
+export const MAX_INPUT_CHARACTERS_LONG_LIMIT = 4000;
 export const DEFAULT_LIST_LIMIT = 10;
 export const LIST_LIMIT_50 = 50;
 export const UNLIMITED_LIST_LIMIT = 1000;
@@ -248,7 +251,7 @@ export const ALL_EXTENSIONS = [
 	...CSV_EXTENSIONS,
 	...VIDEO_EXTENSIONS,
 ];
-export const EXTENSIONS_MAP = {
+export const EXTENSIONS_MAP: { [key: string]: string[] } = {
 	'video/*': VIDEO_EXTENSIONS,
 	'image/*': IMAGE_EXTENSIONS,
 	'.pdf': PDF_EXTENSIONS,
@@ -257,7 +260,24 @@ export const EXTENSIONS_MAP = {
 	'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['docx'],
 	'application/pdf': PDF_EXTENSIONS,
 	'application/msword': ['doc'],
+	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['xlsx'],
+	'application/vnd.ms-excel': ['xls'],
 };
+
+export const CHECKLIST_FILE_TYPES: { [key: string]: string } = {
+	XLSX: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+	XLS: 'application/vnd.ms-excel',
+	PDF: 'application/pdf',
+	DOCX: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+	DOC: 'application/msword',
+	IMAGE: 'image/*',
+};
+
+export const FILE_TYPES: { [key: string]: string } = {
+	...CHECKLIST_FILE_TYPES,
+	VIDEO: 'video/*',
+};
+
 export const REJECTION_REASON = 'rejection_reason';
 export const PROFILE_FIELD_TYPES = {
 	DROPDOWN: 'dropdown',

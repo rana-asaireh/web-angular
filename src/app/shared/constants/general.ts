@@ -27,6 +27,7 @@ export const MAX_DATE = 8640000000000000;
 export const MAX_SALARY_RANGE_VALUE = 1000000;
 export const NOW = 'now';
 export const SWITCH_TO_DELEGATED_USER_DELAY = 1500;
+export const SWITCH_TO_DELEGATED_USER_DELAY_ON_ERROR = 3000;
 export const LONG_DEBOUNCE_TIME = 800;
 export const NUMBER_ROUND_1_DIGITS = '1.0-0';
 export const NUMBER_ROUND_3_DIGITS = '1.1-2';
@@ -51,6 +52,10 @@ export const SALARY_BENEFITS_TYPES = {
 	PERCENTAGE: 'percentage',
 };
 
+export const SHARED_OFFERS_TYPES = {
+	OFFER_REQUISITION: 'offer-requisitions',
+	WITH_CANDIDATE: 'with-candidates',
+};
 export const SALARY_BENEFITS_VALUES = {
 	PERCENTAGE: 1,
 	AMOUNT: 2,
@@ -129,17 +134,17 @@ export const INPUT_ACTION = {
 export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
-	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
-	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
+	MICROSOFT_TEAMS: /^(https?:\/\/)?teams\.microsoft\.com\/.*/,
+	TWITTER: /^(https?:\/\/)?(www\.)?x\.com\/[a-zA-Z0-9_]+\/?$/,
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
-export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const HTTPS_URL_REGEX = /^(https?:\/\/)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const NUMBERS_REGEX = /^[0-9]+$/;
+export const POSITIVE_NEGATIVE_INTEGER_NUMBER = '^-?[0-9]*$';
 export const FIELD_INDEX_DECIMAL_FORMAT = '2.0';
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
@@ -155,6 +160,13 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILE_UPLOAD: 'file_upload',
 };
 
+export const BULK_FEEDBACK_FILTER_BY = {
+	MATCHING_SCORE: 'matching_score',
+	AGE: 'age',
+	EXPECTED_SALARY: 'expected_salary',
+	YEARS_OF_EXPERIENCE: 'years_of_experience',
+};
+
 // Regex will allow letters numbers and dashes only and up to one space only
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
@@ -162,6 +174,7 @@ export const LOGIN_PROVIDERS = {
 	SSO: 'sso',
 	UAE_PASS: 'uaepass',
 	SAML_SSO: 'saml sso',
+	NAFATH: 'nafath',
 };
 
 export const EXPORTABLE_FIELD_TYPE = {
@@ -188,6 +201,11 @@ export const SHARED_ITEM_STATUS = {
 	WAITING: 3,
 	SKIPPED: 5,
 	EXPIRED: 6,
+};
+
+export const OFFER_APPROVAL_STATUS = {
+	...SHARED_ITEM_STATUS,
+	APPROVED: 4,
 };
 
 export const STATUS = {
@@ -297,7 +315,7 @@ export const PROFILE_SOCIAL_MEDIA = {
 	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
 	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
 	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
-	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
+	MICROSOFT_TEAMS: { key: 'microsoft_teams_url', icon: 'icomoon-microsoftteams' },
 };
 
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
@@ -311,6 +329,8 @@ export const FORM_STATUS = {
 	INVALID: 'INVALID',
 	VALID: 'VALID',
 };
+
+export const EMPTY_DASH_LABEL = '-';
 
 export const FIELD_CUSTOMIZATION_TYPES: {
 	'add-job': string;
@@ -383,3 +403,14 @@ export const ROUTES_JOBS = {
 	JOBSEEKER_MY_JOBS: '/job-seeker/jobs/my-jobs',
 	JOBSEEKER_SUGGESTED_JOBS: '/job-seeker/jobs/suggested-jobs',
 };
+
+export const TEXT_DIRECTIONS = {
+	RTL: 'rtl',
+	LTR: 'ltr',
+};
+
+export const MIME_TYPES = {
+	html: 'text/html',
+};
+
+export const MATCHING_SCORE_PENDING = undefined;

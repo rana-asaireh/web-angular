@@ -90,7 +90,7 @@
 				type="radio"
 				[value]="radio.value"
 				[id]="input.key + i"
-				[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
+				[disabled]="!!input?.config?.isDisabled"
 				(change)="inputChanged(radio.value)"
 			/>
 			<label class="m-0 cursor-pointer" [for]="input.key + i">

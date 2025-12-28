@@ -80,11 +80,8 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	searched(event: any): any {
 		// scroll all the way up before firing the dropdownSearch event
 		const scrollContainer = this.select?.element?.querySelector('.ng-dropdown-panel-items');
-		scrollContainer?.scrollTo({
-			left: 0,
-			top: 0,
-			behavior: 'auto',
-		});
+		scrollContainer?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
+
 		if (this.searchChanged.observers.length === 0) {
 			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
@@ -174,7 +171,6 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 						key: data._id,
 						value: data.job_post,
 					});
-
 					resolve(data._id);
 				});
 			});
@@ -236,6 +232,7 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
+
 	searchInputUpdated(event: any): void {
 		this.select.filter(event.target.value);
 	}
@@ -269,7 +266,7 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		this.scrollableParent = this.getScrollableParent({ node: this.el.nativeElement });
 		if (this.scrollableParent) {
 			this.scrollListener = this.renderer.listen(this.scrollableParent, 'scroll', () => {
-				if (this.select?.isOpen && this.select.dropdownPanel) {
+				if (this.select?.isOpen && this.select.dropdownPanel?._dropdown) {
 					this.isSelectHidden()
 						? this.setDropdownVisibility({ hidden: true })
 						: this.setDropdownVisibility({ hidden: false });
@@ -279,7 +276,12 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	setDropdownVisibility({ hidden }: { hidden: boolean }): void {
+		if (!this.select?.dropdownPanel?._dropdown) {
+			return; // dropdown already destroyed
+		}
+
 		this.renderer.setStyle(this.select.dropdownPanel._dropdown, 'visibility', hidden ? 'hidden' : 'visible');
+
 		if (!hidden) {
 			this.select.dropdownPanel.adjustPosition();
 		}
@@ -309,7 +311,6 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 				return true;
 			}
 		}
-
 		return false;
 	}
 

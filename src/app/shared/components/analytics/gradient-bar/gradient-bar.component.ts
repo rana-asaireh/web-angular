@@ -15,8 +15,10 @@ export class GradientBarComponent implements OnChanges {
 
 	ngOnChanges(changes: SimpleChanges) {
 		if (changes.gradientBarData) {
-			this.gradientBarData.forEach(barData => {
-				this.sum.push(barData.active_jobs_ageing.buckets.reduce((sum, val) => sum + val.doc_count, 0));
+			this.gradientBarData?.forEach(barData => {
+				if (!!barData?.active_jobs_ageing) {
+					this.sum.push(barData.active_jobs_ageing.buckets.reduce((sum, val) => sum + val.doc_count, 0));
+				}
 			});
 		}
 	}

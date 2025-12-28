@@ -1,3 +1,5 @@
+import { DynamicInput } from './dynamic-input.model';
+
 export interface ApplicantAction {
 	key: string;
 	icon: string;
@@ -10,4 +12,6 @@ export interface ApplicantAction {
 	modal?: any;
 	size?: string;
 	title?: string;
+	inputs?: DynamicInput[];
+	disabled?: boolean;
 }

@@ -29,6 +29,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	jobseekerInputSubFields!: DynamicInput;
 	relationDropdown?: DynamicInput;
 	comparisonValues?: DynamicInput;
+	isJobLevelRelated?: DynamicInput;
 
 	isRelativeCheckbox?: DynamicInput;
 	isInternalDataHubCheckbox?: DynamicInput;
@@ -39,8 +40,15 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 	}
 
 	initializeInputs(): void {
-		const { field, sub_field, is_internal_data_hub, compare_from_job_post, relation, is_relative } =
-			this.matchingFormula || {};
+		const {
+			field,
+			sub_field,
+			is_internal_data_hub,
+			compare_from_job_post,
+			relation,
+			is_relative,
+			is_job_level_related,
+		} = this.matchingFormula || {};
 		this.initializeJobseekerFieldDropdown({ field });
 		this.initializeIsInternalDataHubCheckbox({ is_internal_data_hub });
 		this.initializeIsRelativeCheckbox({ is_relative });
@@ -48,6 +56,7 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		this.handleChangeOnHiringProgramFormulaMainField({ selectedFieldId: field || '' });
 		this.initializeJobseekerSubFieldDropdown({ sub_field });
 		this.initializeCompareWithJobPostCheckbox({ compare_from_job_post });
+		this.initializeIsJobLevelRelatedCheckbox({ is_job_level_related });
 		this.changeInputsDependingOnMatchingFormula({ matchingFormula: this.matchingFormula });
 	}
 
@@ -92,6 +101,16 @@ export class HiringProgramFormulaFormComponent implements OnInit {
 		this.compareWithJobPostCheckbox = this.hiringProgramService.initializeCompareWithJobPostCheckbox({
 			value: compare_from_job_post,
 		});
+	}
+
+	initializeIsJobLevelRelatedCheckbox({ is_job_level_related }: { is_job_level_related?: boolean }): void {
+		this.isJobLevelRelated = {
+			key: 'is_job_level_related',
+			label: 'settings.hiring_program.is_job_level_related',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: { hideTopLabel: true, removeControllerOnDestroy: true },
+			value: !!is_job_level_related,
+		};
 	}
 
 	hiringProgramFormulaChanged({

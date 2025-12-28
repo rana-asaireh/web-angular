@@ -15,6 +15,14 @@
 					[showMainHint]="false"
 				></hyr-cc-stakeholder>
 			</div>
+			<div class="mt-2" *ngIf="canShowBccStakeHolders">
+				<hyr-bcc-stakeholder
+					[formGroup]="formGroup"
+					[isDropdownWithFullWidth]="true"
+					[itemDetails]="checklistItem"
+					[showMainHint]="false"
+				></hyr-bcc-stakeholder>
+			</div>
 		</form>
 	</ng-template>
 </hyr-modal-wrapper>

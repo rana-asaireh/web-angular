@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-between my-2" *ngIf="hasValidStatus">
+	<div class="d-flex flex-column">
+		<p class="font-weight-bold mb-0">{{ checklist.name }}</p>
+		<span *ngIf="checklistValue" class="fs-14">
+			<span *ngIf="isDocument && checklist.two_way_upload">
+				<a
+					class="cursor-pointer"
+					(click)="downloadDocument({ fileKey: checklistValue })"
+					*ngIf="checklistValue"
+				>
+					{{ checklistValue }}
+				</a>
+				<span *ngIf="beforeLastAction">
+					<a
+						class="cursor-pointer"
+						(click)="downloadDocument({ fileKey: beforeLastAction.file })"
+						*ngIf="beforeLastAction.file"
+					>
+						{{ beforeLastAction.file }}
+					</a>
+				</span>
+			</span>
+
+			<span class="d-flex flex-column" *ngIf="!checklist.two_way_upload">
+				<span *ngIf="checklistResponse?.hospital">
+					{{ checklistResponse?.hospital }}
+				</span>
+				<a
+					*ngIf="(isDocument || isDynamicDocument) && !checklist.two_way_upload && checklistValue"
+					class="cursor-pointer"
+					(click)="downloadDocument({ fileKey: checklistValue })"
+				>
+					{{ checklistValue }}
+				</a>
+				<p class="mb-0" *ngIf="!isDocument && !inputDefinitionType && !isTypeVisaManagement">
+					{{ checklistValue }}
+				</p>
+				<a *ngIf="isTypeVisaManagement" class="cursor-pointer" (click)="openVisaDetailsModal()">
+					{{ checklistValue }}
+				</a>
+			</span>
+		</span>
+	</div>
+
+	<div *ngIf="checklist.can_confirm?.length" class="d-flex flex-column align-items-end">
+		<ng-container *ngFor="let status of statusItems">
+			<p *ngIf="status.show" class="mb-2" [ngClass]="status.cssClass">
+				<i class="fs-18 pr-1" [ngClass]="status.iconClass"></i>
+				{{ status.translationKey | translate }}
+			</p>
+		</ng-container>
+		<p *ngIf="lastActionResponse?.reason" class="text-underlined cursor-pointer mb-0" (click)="openReasonModal()">
+			{{ 'talent_acquisition.reason_v2' | translate }}
+		</p>
+		<span *ngIf="lastActionResponse?.by" class="fs-14 mb-1">
+			{{ 'talent_acquisition.by' | translate }}:
+			<hyr-user-full-name
+				[user]="lastActionResponse?.by"
+				[delegatee]="lastActionResponse?.delegatee"
+			></hyr-user-full-name>
+		</span>
+		<hyr-date class="font-italic fs-14" [date]="lastActionResponse?.at"></hyr-date>
+	</div>
+</div>

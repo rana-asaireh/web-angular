@@ -7,21 +7,35 @@
 	<ng-template #itemTemplate>
 		<div class="break-word">
 			{{ modalBody }}
-			<div class="d-flex w-100 mt-4" *ngIf="hideNotifyCandidate() && alertTemplate?.email_enabled">
-				<hyr-dynamic-input-painter
-					[inputData]="notifyCandidate"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div *ngIf="nextStage.cc_stakeholders" class="mt-2">
-				<hyr-cc-stakeholder
-					*ngIf="canShowNotifyCcStakeHolder"
-					[formGroup]="formGroup"
-					[itemDetails]="nextStage"
-					[isDropdownWithFullWidth]="true"
-					[showMainHint]="false"
-				></hyr-cc-stakeholder>
-			</div>
+			<ng-container *ngIf="hideNotifyCandidate() && alertTemplate?.email_enabled">
+				<div class="d-flex w-100 mt-4">
+					<hyr-dynamic-input-painter
+						[inputData]="notifyCandidate"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
+					<div *ngIf="canShowNotifyCcStakeHolder" class="mt-2">
+						<hyr-cc-stakeholder
+							*ngIf="canShowNotifyCcStakeHolder"
+							[formGroup]="formGroup"
+							[itemDetails]="nextStage"
+							[isDropdownWithFullWidth]="true"
+							[showMainHint]="false"
+							[showOfficerOption]="isNextStageOnboardingStage"
+						></hyr-cc-stakeholder>
+					</div>
+					<div *ngIf="canShowNotifyBccStakeHolder" class="mt-2">
+						<hyr-bcc-stakeholder
+							[formGroup]="formGroup"
+							[itemDetails]="nextStage"
+							[isDropdownWithFullWidth]="true"
+							[showMainHint]="false"
+							[showOfficerOption]="isNextStageOnboardingStage"
+						></hyr-bcc-stakeholder>
+					</div>
+				</ng-container>
+			</ng-container>
 		</div>
 		<ng-template #buttonsTemplate>
 			<hyr-button type="btn-secondary" label="others.no" (clicked)="closeModalFunction()"></hyr-button>

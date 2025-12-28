@@ -1,8 +1,5 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OfferLetterService } from '../../offer-letter/service/offer-letter.service';
 import { OfferLetter, OfferLettersType, OfferLetterVariables } from '@shared/models/offer-letter';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
@@ -13,6 +10,9 @@ import { SalaryRangeService } from '../../salary-scale/salary-range/salary-range
 import { OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { OfferLetterPreviewModalComponent } from '../offer-letter-preview-modal/offer-letter-preview-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -37,7 +37,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		content: '',
 		deleted: false,
 	};
-	name: InputBase<string> | undefined;
+	name!: DynamicInput;
 	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
 	offerLetterTypeService = {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
@@ -45,22 +45,43 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	};
 	salaryScaleLevelsSchemas: DynamicInput[] = [];
 	checklistVariables: string[] = [];
+	editorInput: DynamicInput = {
+		key: 'content',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		validations: { exists: true },
+	};
 
 	constructor(
-		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		private routingDocService: RoutingDocService,
 		private location: Location,
 		public salaryRangeService: SalaryRangeService,
+		private modalService: NgbModal,
 		private stagesBuilderService: StagesBuilderService,
 	) {}
+
 	ngOnInit(): void {
 		this.getVariables();
 		this.getChecklistVariables();
+		this.initializeNameTextBox();
 	}
 
-	ngOnChanges(): void {
-		this.generateFormControls();
+	initializeNameTextBox(): void {
+		this.name = {
+			key: 'name',
+			label: `settings.offer_settings.${
+				this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER ? 'name_offer_letter' : 'name_routing_doc_v1'
+			}`,
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			validations: { exists: true },
+		};
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.offerLetterItemDetails?.currentValue) {
+			this.patchFormControls();
+		}
 		if (this.salaryScaleLevels?.length) {
 			this.generateSalaryScaleLevels();
 		}
@@ -79,27 +100,10 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		return this.formGroup.get('salary_scale_units') as FormGroup;
 	}
 
-	generateFormControls(): void {
-		this.name = new TextBox({
-			key: 'name',
-			label: `settings.offer_settings.${
-				this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER ? 'name_offer_letter' : 'name_routing_doc_v1'
-			}`,
-			placeholder: 'others.enter_v2',
-			validation: {
-				required: true,
-			},
-		});
-
-		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
+	patchFormControls(): void {
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
-			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
 			this.formGroup.patchValue(this.offerLetterItemDetails);
-		}
-		// fill data in update case
-		if (this.offerLetterItemDetails.content) {
-			this.editorContent = this.offerLetterItemDetails.content;
 		}
 	}
 
@@ -127,18 +131,11 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	editorInputChanged(editorContent: string): void {
-		this.editorContent = editorContent;
-	}
-
 	preview(): void {
-		this.offerLetterItemDetails.name = this.formGroup.value.name;
-
-		// format preview before to fix bullets directions
-		const editorContent = document.createElement('div');
-		editorContent.innerHTML = this.editorContent;
-		this.offerLetterItemDetails.content = editorContent.innerHTML;
-		this.previewClicked.emit();
+		const modalRef = this.modalService.open(OfferLetterPreviewModalComponent, {
+			size: 'xl',
+		});
+		modalRef.componentInstance.offerLetterItem = this.offerLetterItemDetails;
 	}
 
 	onSubmit(): void {
@@ -153,7 +150,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 		this.formSubmitted.emit({
 			name: formGroupValue.name,
-			content: this.editorContent,
+			content: formGroupValue.content,
 			...(units.length && { salary_scale_units: units }),
 		});
 	}

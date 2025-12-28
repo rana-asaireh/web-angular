@@ -27,7 +27,6 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 		withPadding: false,
 		isHeaderWithBorder: true,
 		isSubmitButtonShown: false,
-		isCloseButtonShown: true,
 		scrollable: false,
 	};
 

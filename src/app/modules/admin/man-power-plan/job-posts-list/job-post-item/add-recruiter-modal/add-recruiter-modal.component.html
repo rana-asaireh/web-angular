@@ -37,6 +37,7 @@
 								*ngIf="controls[index]"
 								[input]="controls[index]"
 								[form]="orgStructureRecruitersGroup(index)"
+								(dropDownSearch)="!filterByOrg ? recruitersDropdownSearch($event) : null"
 							></hyr-form-input>
 						</div>
 					</div>
@@ -62,5 +63,6 @@
 			[loading]="isSubmitting"
 			[disabled]="isSubmitting"
 		></hyr-button>
+		<p class="mt-3 text-color" *ngIf="hint">{{ hint }}</p>
 	</ng-template>
 </hyr-modal-wrapper>

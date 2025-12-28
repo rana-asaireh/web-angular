@@ -6,7 +6,7 @@ import { TalentAcquisitionService } from '../../admin/talent-acquisition/service
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
+import { ActionStatus, OfferDocument, PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
@@ -31,6 +31,8 @@ import {
 	AdminAccessRequestItem,
 } from '@modules/v2/admin-access-requests/models/admin-access-request.model';
 import { UpdateAccessRequestStatusModalComponent } from '@modules/v2/admin-access-requests/components/update-access-request-status-modal/update-access-request-status-modal.component';
+import { OrgStructureUnitsService } from '@modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
+import { CanAssignRecruitersResponse } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-quick-shared-approve',
@@ -58,6 +60,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	applicationDocuments?: OfferDocument[];
 	adminAccessRequest?: AdminAccessRequestItem;
 	offerStage?: Stage;
 	sharedProfileActionModal!: NgbModalRef;
@@ -102,6 +105,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		private offerRequisitionService: OfferRequisitionService,
 		private currentUserService: CurrentUserService,
 		private profileService: ProfileService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnInit(): void {
@@ -118,27 +122,10 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		const {
-			acceptance_reason_required,
-			can_assign_recruiter,
-			show_last_org_unit_only_interview_easy_approval,
-			hide_org_easy_offer_approval,
-		} = this.websiteSettings || {};
+		const { acceptance_reason_required, can_assign_recruiter } = this.websiteSettings || {};
 
 		this.isApproveReasonRequired = acceptance_reason_required;
 		this.canAssignRecruiter = can_assign_recruiter;
-		this.showJustLastOrgUnit =
-			!!(
-				show_last_org_unit_only_interview_easy_approval &&
-				this.actionType === this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION
-			) ||
-			!!(
-				hide_org_easy_offer_approval &&
-				[
-					this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION,
-					this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION,
-				].includes(this.actionType)
-			);
 	}
 
 	setupPageData(id: string): void {
@@ -178,6 +165,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						this.offer = data?.offer;
 						this.approver = data?.approver;
 						this.actionType = data?.action;
+						this.applicationDocuments = data?.selected_offer_documents;
+						this.setShowJustLastOrgUnit();
 						this.showPublicAction = !!!data.action_status;
 						this.currentStageName = this.getCurrentStageName();
 					}
@@ -188,6 +177,20 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	setShowJustLastOrgUnit(): void {
+		const { show_last_org_unit_only_interview_easy_approval = false, hide_org_easy_offer_approval = false } =
+			this.websiteSettings ?? {};
+
+		const { INTERVIEW_ACTION, APPROVER_OFFER_ACTION, CANDIDATE_OFFER_ACTION } = this.PUBLIC_PAGE_ACTIONS;
+
+		const isInterviewAction = this.actionType === INTERVIEW_ACTION;
+		const isOfferAction = [APPROVER_OFFER_ACTION, CANDIDATE_OFFER_ACTION].includes(this.actionType);
+
+		this.showJustLastOrgUnit =
+			(show_last_org_unit_only_interview_easy_approval && isInterviewAction) ||
+			(hide_org_easy_offer_approval && isOfferAction);
 	}
 
 	automaticallyNavigateToDefaultUserPage(): void {
@@ -348,18 +351,23 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					isApproveReasonRequired: this.isApproveReasonRequired,
 					stageName: this.currentStageName,
 				})
-				.subscribe(modal => {
-					modal.result.then(
-						result => {
-							this.isActionButtonDisabled = true;
-							if (result) {
-								this.acceptOffer(offerActionData.offerId, result);
-							}
-						},
-						() => {
-							this.isActionButtonDisabled = false;
-						},
-					);
+				.subscribe({
+					next: modal => {
+						modal.result.then(
+							result => {
+								this.isActionButtonDisabled = true;
+								if (result) {
+									this.acceptOffer(offerActionData.offerId, result);
+								}
+							},
+							() => {
+								this.isActionButtonDisabled = false;
+							},
+						);
+					},
+					error: () => {
+						this.isActionButtonDisabled = false;
+					},
 				});
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
@@ -405,7 +413,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				title: this.translateService.instant('job_seeker.stage_name_reject_offer', {
 					stageName: capitalizeSentences(this.currentStageName),
 				}),
-				confirmButtonLabel: 'talent_acquisition.reject_reason',
+				confirmButtonLabel: 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
 			[this.PUBLIC_PAGE_ACTIONS.ADMIN_ACCESS_REQUEST]: {
@@ -422,7 +430,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
 			this.canAssignRecruiter
-				? this.openJobRequestionWithAssignRecruiterModal({ action })
+				? this.checkIfCanAssignRecruiter({ action })
 				: this.openJobRequestionDefaultModal({ action });
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
@@ -434,6 +442,16 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				})
 				.catch(() => {});
 		}
+	}
+
+	checkIfCanAssignRecruiter({ action }: { action: boolean }): void {
+		this.orgStructureUnitsService.checkIfCanAssignRecruiter({ jobPostId: this.jobPost?._id }).subscribe({
+			next: ({ can_assign_recruiter }: CanAssignRecruitersResponse) => {
+				can_assign_recruiter
+					? this.openJobRequestionWithAssignRecruiterModal({ action })
+					: this.openJobRequestionDefaultModal({ action });
+			},
+		});
 	}
 
 	openJobRequestionWithAssignRecruiterModal({ action }: { action: boolean }): void {
@@ -580,18 +598,23 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				selectedJoiningDates: selected_joining_dates,
 				allowedJoiningDays: allowed_joining_days,
 			})
-			.subscribe(modal => {
-				modal.result.then(
-					result => {
-						this.isActionButtonDisabled = true;
-						if (result) {
-							this.acceptOfferForJobSeeker(result);
-						}
-					},
-					() => {
-						this.isActionButtonDisabled = false;
-					},
-				);
+			.subscribe({
+				next: modal => {
+					modal.result.then(
+						result => {
+							this.isActionButtonDisabled = true;
+							if (result) {
+								this.acceptOfferForJobSeeker(result);
+							}
+						},
+						() => {
+							this.isActionButtonDisabled = false;
+						},
+					);
+				},
+				error: () => {
+					this.isActionButtonDisabled = false;
+				},
 			});
 	}
 	openActionModal(actionType: string, action: boolean): void {

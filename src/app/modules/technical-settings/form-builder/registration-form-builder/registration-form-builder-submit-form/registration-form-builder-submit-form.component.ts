@@ -170,7 +170,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	initFormDetailsAndAvailableInputsList(): void {
 		combineLatest([
 			this.registrationFormBuilderService.getRegistrationFormDetails(this.registrationFormId),
-			this.fieldsBuilderService.getAvailableInputsList({ limit: 500, with_upload: false }),
+			this.fieldsBuilderService.getAvailableInputsList({ limit: 500, with_upload: false, with_hidden: true }),
 		]).subscribe(([registrationFormDetails, availableInputsList]) => {
 			this.registrationFormData = registrationFormDetails;
 			const { description, category, name } = registrationFormDetails;

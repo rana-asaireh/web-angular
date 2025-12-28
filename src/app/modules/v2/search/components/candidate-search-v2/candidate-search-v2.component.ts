@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { Component, OnInit } from '@angular/core';
-import { BULK_SHORTLIST_PAGES_TYPE, BulkBodyModel, JobSeekers } from '@shared/models/applicant';
+import { Component, Input, OnInit } from '@angular/core';
+import { BULK_SHORTLIST_PAGES_TYPE, BulkBodyModel, JobSeekers, SelectionAction } from '@shared/models/applicant';
 import { ActivatedRoute, Data, ParamMap, Params, Router } from '@angular/router';
 import { DEFAULT_LIST_LIMIT } from '@shared/constants/inputs';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -10,6 +10,9 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { BULK_ACTIONS } from '@shared/constants/stages';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-candidate-search-v2',
@@ -17,6 +20,11 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 	styleUrls: ['./candidate-search-v2.component.scss'],
 })
 export class CandidateSearchV2Component implements OnInit {
+	@Input() eligibleJobPost?: string;
+	@Input() isInitialLoad = true;
+	@Input() selectionActions: SelectionAction[] = [];
+	@Input() showSelectAllPages = false;
+	@Input() showExportToExcel = true;
 	candidates!: JobSeekers | undefined;
 	searchData!: ElasticResponse;
 	limit = DEFAULT_LIST_LIMIT;
@@ -27,10 +35,13 @@ export class CandidateSearchV2Component implements OnInit {
 	isLoading = false;
 	folderId = '';
 	isFolderRelated = false;
-	isInitialLoad = true;
 	canShowCandidateSearch = false;
 	isShowCandidatesByDefault = false;
 	routeData: Data = {};
+	bulkActions = {
+		[BULK_ACTIONS.JOB_INVITE_CANDIDATES]: (body: BulkBodyModel) => this.openBulkInviteCandidates(body),
+		[BULK_ACTIONS.INVITE_ELIGIBLE_CANDIDATES]: (body: BulkBodyModel) => this.inviteEligibleCandidate(body),
+	};
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -40,6 +51,8 @@ export class CandidateSearchV2Component implements OnInit {
 		public route: ActivatedRoute,
 		public currentUserService: CurrentUserService,
 		private router: Router,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -125,6 +138,7 @@ export class CandidateSearchV2Component implements OnInit {
 			page: this.paginationService.pagination?.page,
 			limit: this.limit,
 			...(this.isFolderRelated && { folder: this.folderId }),
+			...(this.eligibleJobPost && { eligible_job_post: this.eligibleJobPost }),
 		};
 	}
 
@@ -163,7 +177,25 @@ export class CandidateSearchV2Component implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	bulkInviteCandidates({ canApplyCandidatesToJob, selectedApplicantsIds, allPagesSelected }: BulkBodyModel): void {
+	bulkActionClicked({
+		action,
+		canApplyCandidatesToJob,
+		selectedApplicantsIds,
+		allPagesSelected,
+	}: BulkBodyModel): void {
+		if (action) {
+			this.bulkActions[action]({
+				canApplyCandidatesToJob,
+				selectedApplicantsIds,
+				allPagesSelected,
+			});
+		}
+	}
+	openBulkInviteCandidates({
+		canApplyCandidatesToJob,
+		selectedApplicantsIds,
+		allPagesSelected,
+	}: BulkBodyModel): void {
 		this.talentAcquisitionService.openBulkInviteCandidates({
 			canApplyCandidatesToJob,
 			selectedApplicantsIds: allPagesSelected
@@ -173,6 +205,23 @@ export class CandidateSearchV2Component implements OnInit {
 			search_query: this.generateParams(),
 			type: BULK_SHORTLIST_PAGES_TYPE.CANDIDATE_SEARCH,
 		});
+	}
+
+	inviteEligibleCandidate({ selectedApplicantsIds, allPagesSelected }: BulkBodyModel): void {
+		this.candidateSearchService
+			.bulkInviteEligibleCandidates({
+				params: {
+					...this.generateParams(),
+					eligible_job_post: this.eligibleJobPost || '',
+					selected_applicants_ids: selectedApplicantsIds,
+					all_pages_selected: allPagesSelected,
+				},
+			})
+			.subscribe(() => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('talent_acquisition.candidates_invited_successfully'),
+				});
+			});
 	}
 
 	getNonSelectedSeekers({ selectedApplicantsIds = [] }: { selectedApplicantsIds?: string[] }): string[] {

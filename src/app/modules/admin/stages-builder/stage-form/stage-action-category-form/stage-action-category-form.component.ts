@@ -43,7 +43,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.formInitialValue?.currentValue && this.form) {
+		if (!!changes.formInitialValue?.currentValue && this.form) {
 			this.form.patchValue(changes.formInitialValue.currentValue);
 		}
 	}

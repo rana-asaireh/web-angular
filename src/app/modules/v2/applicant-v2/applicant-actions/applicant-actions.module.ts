@@ -28,6 +28,7 @@ import { EditApproversModalComponent } from './components/action-modals/edit-app
 import { EditApproversCategoryComponent } from './components/action-modals/edit-approvers-modal/components/category-approvers/edit-approvers-category.component';
 import { EditApproversCheckItemComponent } from './components/action-modals/edit-approvers-modal/components/check-list-item-approvers/edit-approvers-checkitem.component';
 import { EditApproversApproverItemComponent } from './components/action-modals/edit-approvers-modal/components/approver-item/edit-approvers-approver-item.component';
+import { CandidateHistoryInfoModule } from './components/action-modals/candidate-history-modal/candidate-history-info/candidate-history-info.module';
 
 const declarations = [
 	ApplicantActionsListComponent,
@@ -69,6 +70,7 @@ const declarations = [
 		NgbButtonsModule,
 		CcStakeholderModule,
 		SalaryScaleModule,
+		CandidateHistoryInfoModule,
 	],
 	exports: [declarations],
 })

@@ -12,7 +12,7 @@
 									label="talent_acquisition.reject"
 									(clicked)="openRejectModal(sharedOffersItem)"
 									type="btn-secondary"
-									[disabled]="isLoading"
+									[disabled]="isLoading || isOnHoldApplication"
 								>
 								</hyr-button>
 							</div>
@@ -20,7 +20,7 @@
 								<hyr-button
 									label="talent_acquisition.accept"
 									(clicked)="openAcceptOfferModal(sharedOffersItem)"
-									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
+									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading || isOnHoldApplication"
 								>
 								</hyr-button>
 							</div>
@@ -30,8 +30,15 @@
 						*ngIf="canShowShareOfferWithCandidate"
 						class="mr-2"
 						label="talent_acquisition.share_with_candidate"
-						(clicked)="openShareOfferWithCandidateModal()"
-						[disabled]="isLoading"
+						(clicked)="openShareOfferWithCandidateModal({})"
+						[disabled]="isLoading || isOnHoldApplication"
+					></hyr-button>
+					<hyr-button
+						*ngIf="canReShareOfferWithCandidate"
+						class="mr-2"
+						label="talent_acquisition.re_share_with_candidate"
+						(clicked)="openShareOfferWithCandidateModal({ isReshareOfferWithCandidate: true })"
+						[disabled]="isLoading || isOnHoldApplication"
 					></hyr-button>
 					<div>
 						<hyr-jobs-shared-offers-actions-modal-v2
@@ -41,20 +48,21 @@
 							[isCanAcceptRejectOffer]="isCanAcceptRejectOffer"
 							[isSharedWithCandidate]="isSharedWithCandidate"
 							[canViewEvaluationForms]="canViewEvaluationForms"
+							[isOnHoldApplication]="isOnHoldApplication"
 							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem)"
 							(openRejectModal)="openRejectModal(sharedOffersItem)"
 						></hyr-jobs-shared-offers-actions-modal-v2>
 					</div>
 				</div>
-
+				<hyr-on-hold-status
+					[onHold]="sharedOffersItem?.job_application?.on_hold"
+					[withBorder]="false"
+				></hyr-on-hold-status>
 				<div class="d-flex justify-content-lg-end pt-2 pt-md-0">
 					<div
 						class="d-flex align-items-center align-self-start justify-content-center font-weight-bold cursor-pointer"
 						(click)="openReasonMessageModal()"
-						*ngIf="
-							(!isSharedWithCandidate && isStatusRejected) ||
-							(isSharedWithCandidate && isCandidateStatusRejected)
-						"
+						*ngIf="showRejectionMessage"
 					>
 						<span class="text-danger mr-1"> {{ 'talent_acquisition.rejected' | translate }}</span>
 						<span class="text-danger">
@@ -64,7 +72,8 @@
 
 					<div
 						class="d-flex align-items-center align-self-start justify-content-center"
-						*ngIf="!isSharedWithCandidate && isStatusApproved"
+						*ngIf="isStatusApproved"
+						[ngbTooltip]="'talent_acquisition.approved_status' | translate"
 					>
 						<span class="text-success font-weight-bold">
 							{{ 'talent_acquisition.approved' | translate }}
@@ -74,8 +83,9 @@
 					<div
 						class="d-flex align-items-center text-warning justify-content-center"
 						*ngIf="
-							(!isSharedWithCandidate && isStatusPending && !isStatusExpired) ||
-							(isSharedWithCandidate && isCandidateStatusPending)
+							(!isSharedWithCandidate && isStatusPending && !isStatusExpired && !isStatusAccepted) ||
+							(isSharedWithCandidate && isCandidateStatusPending) ||
+							(isSharedWithCandidate && isOfferApproverStatusPending)
 						"
 					>
 						<span class="font-weight-bold">
@@ -84,8 +94,9 @@
 					</div>
 
 					<div
+						*ngIf="isStatusAccepted && !isStatusApproved && !isStatusExpired && !isCandidateStatusRejected"
 						class="d-flex align-items-center align-self-start justify-content-center"
-						*ngIf="isSharedWithCandidate && isCandidateStatusAccepted"
+						[ngbTooltip]="'talent_acquisition.accepted_status' | translate"
 					>
 						<span class="text-success font-weight-bold">
 							{{ 'talent_acquisition.accepted' | translate }}
@@ -248,7 +259,7 @@
 								<hyr-approval-status
 									[status]="APPROVAL_STATUS.APPROVED"
 									[approver]="approvedApprover?.action_by"
-									[onBehalf]="approvedApprover?.on_behalf"
+									[delegatee]="approvedApprover?.delegatee"
 									[isShowLast]="true"
 								>
 								</hyr-approval-status>
@@ -267,7 +278,7 @@
 								<hyr-approval-status
 									[status]="APPROVAL_STATUS.REJECTED"
 									[approver]="rejectedApprover?.action_by"
-									[onBehalf]="rejectedApprover?.on_behalf"
+									[delegatee]="rejectedApprover?.delegatee"
 								>
 								</hyr-approval-status>
 							</span>

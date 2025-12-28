@@ -47,7 +47,7 @@
 			<div
 				class="text-capitalize fs-15 pb-2"
 				[ngClass]="{ 'border-bottom  my-2': !last }"
-				*ngFor="let stage of historyItem?.process_logs; let last = last"
+				*ngFor="let stage of historyItem?.process_logs; let index = index; let last = last"
 			>
 				<div *ngIf="stage?.at"><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
 				<div [ngSwitch]="stage.stage?.name">
@@ -65,7 +65,7 @@
 							[ngbTooltip]="
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_reviewed_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -73,7 +73,7 @@
 							{{
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_reviewed_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -90,7 +90,7 @@
 							[ngbTooltip]="
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_rejected_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -98,7 +98,7 @@
 							{{
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_rejected_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -114,7 +114,7 @@
 							[ngbTooltip]="
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
@@ -122,7 +122,7 @@
 							{{
 								customCandidateSentToStage(
 									'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -150,7 +150,7 @@
 									'talent_acquisition.candidate_has_been_sent_to' | translate,
 									translateField(stage.stage),
 									'talent_acquisition.by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							"
 						>
@@ -159,7 +159,7 @@
 									'talent_acquisition.candidate_has_been_sent_to' | translate,
 									translateField(stage.stage),
 									'talent_acquisition.by' | translate,
-									stage.created_by | fullName
+									stage.created_by | adminFullName: stage?.created_by?.delegatee
 								)
 							}}
 						</span>
@@ -170,36 +170,85 @@
 						}}"
 						></ng-container>
 					</div>
+					<hyr-button
+						*ngIf="hasStageInfo(stage)"
+						class="d-flex justify-content-end mt-2"
+						label="talent_acquisition.view_stage_details"
+						[icon]="isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
+						type="btn-secondary"
+						blockOn="sm"
+						(clicked)="processLogCollapsedChange(index)"
+					>
+					</hyr-button>
 				</div>
 
-				<div *ngIf="stage?.stage?.actions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL">
-					<ng-container *ngFor="let shared of stage.shared?.shared || []">
-						<div
-							class="mt-2 p-2 bg-light-pink rounded-lg text-md-truncate break-word"
-							*ngIf="shared.accepted === false"
-						>
-							<span class="text-danger">{{ 'talent_acquisition.rejected' | translate }}</span
-							>{{ 'others.comma_v4' | translate }} {{ 'talent_acquisition.reason' | translate }}:
-							<span [ngbTooltip]="shared.reason" class="tooltip-md-none">{{ shared.reason }}</span>
-						</div>
-					</ng-container>
-				</div>
-				<hr />
+				<hyr-candidate-history-info
+					[jobPost]="historyItem.job_post"
+					[processLog]="stage"
+					[isProcessLogCollapsed]="!isProcessLogCollapsed[index]"
+				>
+				</hyr-candidate-history-info>
 			</div>
 		</div>
 	</div>
 </div>
 
 <ng-template #commentTemplate let-stage>
-	<p *ngIf="stage?.stage?.comments?.length" class="mt-3 mb-0 bg-gold-100 p-3 rounded">
-		<ng-container *ngFor="let comment of stage?.stage?.comments">
-			<ng-container
-				[ngTemplateOutlet]="customComment"
-				[ngTemplateOutletContext]="{ $implicit: customComments(comment, stage.stage) }"
+	<ng-container *ngFor="let comment of stage?.stage?.comments; last as last">
+		<div class="d-flex align-items-start flex-wrap mt-3 mb-0 bg-gold-100 p-3 rounded" [ngClass]="{ 'mb-2': !last }">
+			<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS">
+				{{ 'talent_acquisition.team_feeds' | translate }} :
+			</span>
+			<span
+				class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+				[ngbTooltip]="customComments({comment, stage:stage.stage.stage})"
 			>
-			</ng-container>
-		</ng-container>
-	</p>
+				<ng-container
+					*ngFor="
+						let item of getCommentAsArray({ comment: comment.comment });
+						first as firstComment;
+						last as lastComment
+					"
+				>
+					<ng-container
+						*ngIf="getTranslatedAndFormattedComment({item,stage:stage.stage.stage}) as translatedComment"
+					>
+						<span
+							[ngClass]="{
+								'mr-1': !lastComment,
+								'text-primary':
+									firstComment &&
+									(comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER ||
+										comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER ||
+										comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER)
+							}"
+							>{{ translatedComment }}</span
+						>
+					</ng-container>
+				</ng-container>
+			</span>
+
+			<span class="mx-1" *ngIf="comment.at as actionDate"
+				>{{ 'others.on' | translate }}
+				<hyr-date [date]="actionDate"></hyr-date>
+			</span>
+			<span class="text-capitalize font-weight-bold" *ngIf="comment?.by?.full_name as userFullName">
+				<span>{{ 'others.by' | translate }}</span>
+				<hyr-user-full-name [user]="comment?.by" [delegatee]="comment?.delegatee"></hyr-user-full-name>
+			</span>
+
+			<p
+				class="ml-1 mb-0"
+				*ngIf="
+					comment.reason &&
+					(comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER ||
+						comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER)
+				"
+			>
+				{{ 'talent_acquisition.reason_v2' | translate }}: "{{ comment.reason }}
+			</p>
+		</div>
+	</ng-container>
 </ng-template>
 
 <ng-template #customComment let-comment>

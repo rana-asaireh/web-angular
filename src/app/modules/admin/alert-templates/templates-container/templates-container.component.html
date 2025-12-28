@@ -66,11 +66,11 @@
 			</ng-template>
 			<ng-template #itemTemplate>
 				<div class="px-3 pb-3">
-					<div *ngIf="isCustomTemplates" class="d-flex py-4 border-bottom mx-n3 px-3">
+					<div *ngIf="isCustomTemplates" class="d-flex flex-wrap py-4 border-bottom mx-n3 row-gap-3">
 						<hyr-dynamic-input-painter
 							[inputData]="name"
 							[formGroup]="formGroup"
-							class="col-12 col-md-6 pl-0"
+							class="col-12 col-md-6"
 						></hyr-dynamic-input-painter>
 
 						<hyr-dynamic-input-painter
@@ -108,7 +108,6 @@
 							<ng-template ngbNavContent>
 								<hyr-sms-template-editor-form
 									[(selectedLanguage)]="selectedLanguage"
-									[formGroup]="smsFormGroup"
 									[smsData]="selectedAlertTemplate"
 									[isLoading]="isLoading"
 									[formGroup]="formGroup"
@@ -142,14 +141,15 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 		<hyr-no-results-found
-			[noResultsFound]="
+			*ngIf="
 				!!(
 					!isLoading &&
+					!selectedAlertTemplate &&
 					isCustomTemplates &&
-					selectedAlertTemplate &&
 					!this.alertTemplatesList?.custom_email?.length
 				)
 			"
+			[noResultsFound]="true"
 			label="settings.email_templates.no_templates_found"
 			class="flex-grow-1"
 		></hyr-no-results-found>
@@ -160,7 +160,9 @@
 			*ngIf="selectedAlertTemplate"
 			[emailTemplateItemDetails]="selectedAlertTemplateForPreview"
 			[selectedLanguage]="selectedLanguage"
+			[layout]="layout"
 			[logo]="logo"
+			[company_name]="company_name"
 			(exitPreviewClicked)="exitPreview()"
 		>
 		</hyr-email-template-preview>

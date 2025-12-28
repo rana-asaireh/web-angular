@@ -1,0 +1,14 @@
+@import 'variables.scss';
+.analytic-container {
+	height: 161px;
+}
+
+@media (min-width: $lg) {
+	.current-stage-container {
+		max-width: 170px;
+	}
+}
+.star-image {
+	width: 24px;
+	height: 24px;
+}

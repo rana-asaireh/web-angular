@@ -44,17 +44,20 @@
 			<hyr-button
 				*ngIf="websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.view_profile_and_take_action"
+				[disabled]="isOnHoldApplication"
 				(clicked)="openCandidateProfileForAccept(sharedApplication.jobseeker)"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.reject"
 				type="btn-secondary"
+				[disabled]="isOnHoldApplication"
 				(clicked)="openAcceptRejectModal(false)"
 			></hyr-button>
 			<hyr-button
 				*ngIf="!websiteSettings?.must_view_profile_before_action"
 				label="talent_acquisition.accept"
+				[disabled]="isOnHoldApplication"
 				(clicked)="openAcceptRejectModal(true)"
 			></hyr-button>
 		</div>
@@ -81,10 +84,35 @@
 			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name"
 		>
 			{{ 'talent_acquisition.current_stage' | translate }}:
-			<span
-				class="text-primary"
-				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name }}</span
-			>
+			<span class="text-primary"
+				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang]?.name || sharedApplication?.current_stage?.stage_clone?.name
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				}}<hyr-on-hold-status [onHold]="sharedApplication?.on_hold"></hyr-on-hold-status
+			></span>
 		</p>
 		<div
 			class="d-flex align-items-center justify-content-sm-end pt-2 pt-md-0"
@@ -125,7 +153,13 @@
 						? 'talent_acquisition.approved_by'
 						: 'talent_acquisition.rejected_by'
 					) | translate
-				}}: <span class="text-primary">{{ approverName }}</span>
+				}}:
+				<span class="text-primary"
+					><hyr-user-full-name
+						[user]="{ full_name: approverName }"
+						[delegatee]="sharedApplication?.shared_status?.delegatee"
+					></hyr-user-full-name
+				></span>
 			</p>
 		</span>
 		<div

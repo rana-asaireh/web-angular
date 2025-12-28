@@ -1,7 +1,7 @@
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
-import { JobSeekers, SelectionAction } from '@shared/models/applicant';
+import { BulkBodyModel, JobSeekers, SelectionAction } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -31,15 +31,17 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
 	@Input() isLoading = false;
 	@Input() folderId = '';
+	@Input() selectionActions: SelectionAction[] = [];
+	@Input() showSelectAllPages = false;
+	@Input() showExportToExcel = true;
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
-	@Output() bulkCandidateInvited = new EventEmitter();
+	@Output() bulkActionSubmitted = new EventEmitter<BulkBodyModel>();
 	isPageSelected = false;
 	isAllPagesSelected = false;
 	formGroup = new FormGroup({});
 	numberOfSelectedCandidates = 0;
 	allCandidatesIds: string[] = [];
-	selectionActions: SelectionAction[] = [];
 	canApplyCandidateToJob = false;
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
@@ -63,7 +65,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	numberOfSelectedCards = DEFAULT_LIST_LIMIT;
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
-	isConvertedMonthlySalaryShown = false;
 	canExportToExcel = false;
 
 	constructor(
@@ -82,21 +83,19 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
 			this.numberOfSelectedCards = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
-			this.isConvertedMonthlySalaryShown = !!(
-				params.get('expected_monthly_salary_from') ||
-				params.get('expected_monthly_salary_to') ||
-				params.get('last_month_salary_from') ||
-				params.get('last_month_salary_to')
-			);
 			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
-		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
+		if (!this.selectionActions?.length) {
+			this.selectionActions = [this.generateBulkCandidateInvitationButton()];
+		}
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
-		this.canExportToExcel = this.candidateSearchService.hasCandidateSearchExportToExcelPermission();
+		if (this.showExportToExcel) {
+			this.canExportToExcel = this.candidateSearchService.hasCandidateSearchExportToExcelPermission();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -122,12 +121,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		return this.candidates?.docs?.map(({ _id }) => _id) || [];
 	}
 
-	selectionActionSubmit(): void {
-		this.openBulkInviteCandidates();
-	}
-
-	openBulkInviteCandidates(): void {
-		this.bulkCandidateInvited.emit({
+	selectionActionSubmit({ action }: { action: string }): void {
+		this.bulkActionSubmitted.emit({
+			action,
 			canApplyCandidatesToJob: this.canApplyCandidateToJob,
 			selectedApplicantsIds: this.formGroup.value.selectedCandidatesIds,
 			allPagesSelected: this.isAllPagesSelected,

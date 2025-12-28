@@ -14,7 +14,6 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
-import { decodeHtmlEntities } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-shared-profile-v2',
 	templateUrl: './shared-profile-v2.component.html',
@@ -92,9 +91,5 @@ export class SharedProfileV2Component implements OnInit {
 			.subscribe((file: { file_key: string }) => {
 				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
 			});
-	}
-
-	decodeHtmlEntities(str: string): string {
-		return decodeHtmlEntities({ str });
 	}
 }

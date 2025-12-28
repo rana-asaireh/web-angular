@@ -43,6 +43,7 @@
         "keep_your_browser_uptodate": "Keep your browser up-to-date",
         "keep_your_browser_uptodate_hint": "Keeping your internet browser up-to-date is important for both security and ensuring that web pages display properly. Web browsers receive frequent critical updates geared toward fixing known security vulnerabilities and other issues.",
         "dont_share_your_information_with_others": "Don’t share your information with others",
+        "this_is_hidden_field" :"This is a hidden field and will not be visible to users.",
         "dont_share_your_information_with_others_hint": "Requesting personal information is a warning sign. Few companies/websites (if any) will request sensitive financial or personal information from you via email.",
         "share_info_first_step": "When someone asks you for this information by email, you should be wary of their motives.",
         "share_info_second_step": "Make every effort to keep your personal information private.",
@@ -224,6 +225,7 @@
         "type_something_and_search_for_candidates": "Type something and search for candidates",
         "mb_are_accepted":"MB are accepted.",
         "comma_v4":", ",
+        "comma_arabic": "، ",
         "export_to_excel_message": "Generating report is in progress, It will be send to your email",
         "mb_are_accepted_v1":"MB are accepted",
         "approved": "Approved",
@@ -249,6 +251,12 @@
         "delete_banned_candidate_modal_body":"Are You Sure You Want to Delete This Ban?",
         "candidate_banned_successfully": "Candidate was successfully banned",
         "banned_candidate_updated_successfully": "Ban record updated successfully",
-        "candidate_unbanned_successfully": "Candidate was successfully unbanned"
+        "candidate_unbanned_successfully": "Candidate was successfully unbanned",
+        "user_type":{
+            "Jobseeker": "Jobseeker",
+            "Admin": "Admin",
+            "Agency": "Agency",
+            "SystemUser": "System User"
+        }
     }
 }

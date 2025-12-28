@@ -51,7 +51,8 @@ export class JobCustomizationComponent implements OnInit {
 		includedList: ExportableField[];
 		excludedList: ExportableField[];
 	}): void {
-		this.technicalSettingsService.updateFieldsTemplate({ includedList, excludedList }).subscribe(
+		const disabledList: ExportableField[] = [...includedList, ...excludedList].filter(field => field.disabled);
+		this.technicalSettingsService.updateFieldsTemplate({ includedList, excludedList, disabledList }).subscribe(
 			() => {
 				this.toastService.show('technical_settings.updated_successfully', {
 					classname: 'bg-success text-light',

@@ -31,8 +31,9 @@
 							{{ jobPostSlide.extra_details?.job_country?.job_post }}
 						</span>
 						<hyr-date
+							*ngIf="jobPostSlide?.publishing_date as publishDate"
 							class="text-color"
-							[date]="jobPostSlide?.publishing_date"
+							[date]="publishDate"
 							formatType="date"
 						></hyr-date>
 					</div>

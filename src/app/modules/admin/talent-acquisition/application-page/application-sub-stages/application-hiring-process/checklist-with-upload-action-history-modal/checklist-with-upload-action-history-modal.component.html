@@ -1,0 +1,24 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="bg-primary-5 p-3 rounded-lg" *ngIf="!isLoading && !hasVisibleChecklists">
+			<hyr-no-results-found
+				[noResultsFound]="true"
+				label="others.no_form_found"
+				[withMinVH100]="false"
+			></hyr-no-results-found>
+		</div>
+		<ng-container *ngFor="let stage of stagesBeforeCurrentStageWithChecklist">
+			<hyr-checklist-with-upload-categories-history
+				*ngIf="stagesBeforeCurrentStageWithChecklist"
+				[application]="application"
+				[jobPost]="jobPost"
+				[checklistValues]="checklistValues"
+				[currentStage]="stage"
+				[isLoading]="isLoading"
+				[editableMode]="editableMode"
+				[withFilteration]="withFilteration"
+			>
+			</hyr-checklist-with-upload-categories-history>
+		</ng-container>
+	</ng-template>
+</hyr-modal-wrapper>

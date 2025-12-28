@@ -287,13 +287,15 @@
 			*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES]"
 		>
 			<ng-template #headerTemplate>
-				<span class="font-weight-bolder">{{ 'dashboard.expired_jobs_status' | translate }} </span></ng-template
+				<span class="font-weight-bolder"
+					>{{ 'dashboard.expired_vacancies_title' | translate }}
+				</span></ng-template
 			>
 			<ng-template #itemTemplate>
 				<hyr-analytics-info-card
 					[info]="{
 						count: allData?.job_analysis?.expired_vacancies_breakdown?.number_of_vacancies,
-						description: 'dashboard.no_of_expired_jobs',
+						description: 'dashboard.no_of_expired_vacancies_label',
 						background: 'bg-danger-100',
 						countTextColor: 'text-danger',
 						rounded: true
@@ -1036,13 +1038,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="recruitmentFunnelStageTemplate"
 					[formGroup]="formGroup"
-					(dropDownChanged)="
-						sectionsFilterApiTemplate({
-							sectionKey: 'funnelAnalytics',
-							apiPath: apiPaths.dashboard.funnelAnalytics,
-							wantedKey: 'funnel_analytics'
-						})
-					"
+					(dropDownChanged)="recruitmentFunnelStageTemplateChanged()"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

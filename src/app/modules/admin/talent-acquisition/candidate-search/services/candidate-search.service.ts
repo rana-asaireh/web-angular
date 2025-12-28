@@ -11,6 +11,7 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobPosts, JobsListParams } from '@shared/models/job-post.model';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -122,5 +123,9 @@ export class CandidateSearchService {
 
 	hasCandidateSearchExportToExcelPermission(): boolean {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_EXPORT_TO_EXCEL);
+	}
+
+	bulkInviteEligibleCandidates({ params }: { params: Params }): Observable<void> {
+		return this.http.post<void>(apiPaths.candidate_search.bulkInviteEligibleCandidates, {}, { params });
 	}
 }

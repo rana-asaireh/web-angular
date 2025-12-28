@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { User } from '@shared/models/user.model';
+import { DelegatedUser, User } from '@shared/models/user.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Component({
@@ -15,5 +15,9 @@ export class UsersDelegationsOptionsListComponent {
 
 	switchToUsersDelegations({ delegationUserId }: { delegationUserId?: string }): void {
 		this.authService.switchToUsersDelegations({ delegation_user: delegationUserId }).subscribe();
+	}
+
+	trackByUser(_: number, item: DelegatedUser): string {
+		return item?._id;
 	}
 }

@@ -1,4 +1,13 @@
+<form [formGroup]="formGroup" *ngIf="inputSchema">
+	<editor
+		[init]="config"
+		[disabled]="isDisabled || !!customConfigurations?.readOnly"
+		[formControlName]="inputSchema.key"
+	></editor>
+</form>
+
 <editor
+	*ngIf="!inputSchema"
 	[init]="config"
 	[disabled]="isDisabled || !!customConfigurations?.readOnly"
 	[(ngModel)]="editorData"

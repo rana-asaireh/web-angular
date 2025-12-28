@@ -7,9 +7,9 @@
 		<span class="ml-1 d-contents" *ngIf="approverName">
 			{{ approverName }}
 		</span>
-		<span class="ml-1 d-contents" *ngIf="onBehalf">
+		<span class="ml-1 d-contents" *ngIf="delegatee">
 			{{ 'others.on_behalf' | translate }}
-			{{ onBehalf | fullName }}
+			{{ onBehalfName }}
 		</span>
 	</ng-container>
 	<span *ngIf="status === APPROVAL_STATUS.PENDING" class="text-warning ml-1 d-contents">

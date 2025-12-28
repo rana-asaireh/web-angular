@@ -30,9 +30,17 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() isSharedWithCandidate = false;
 	@Input() canViewEvaluationForms = false;
 	@Input() showOn = 'lg';
+	@Input() isOnHoldApplication = false;
 	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
 	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
-	actionList!: { key: string; label: string; icon: string; color?: string; isMainActionButton?: boolean }[];
+	actionList!: {
+		key: string;
+		label: string;
+		icon: string;
+		color?: string;
+		isMainActionButton?: boolean;
+		disabled?: boolean;
+	}[];
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
 		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(),
@@ -118,6 +126,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							icon: 'ri-checkbox-circle-fill',
 							color: 'text-success',
 							isMainActionButton: false,
+							disabled: this.isOnHoldApplication,
 						},
 						{
 							key: SHARED_OFFERS_ACTIONS.REJECT,
@@ -125,6 +134,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							icon: 'ri-close-circle-fill',
 							color: 'text-danger',
 							isMainActionButton: false,
+							disabled: this.isOnHoldApplication,
 						},
 				  ]
 				: []),

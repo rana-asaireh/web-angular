@@ -6,6 +6,7 @@
 		<ng-template #itemTemplate>
 			<div class="tabs-container py-3 px-3 mb-3 border-none">
 				<hyr-languages-tabs
+					[isLoading]="isLoading"
 					(changeLanguage)="changeLanguage.emit($event)"
 					[selectedLanguage]="selectedLanguage"
 				></hyr-languages-tabs>
@@ -209,7 +210,11 @@
 	</hyr-primary-card-wrapper>
 
 	<div class="w-100">
-		<hyr-job-post-languages-known-form [formGroup]="formGroup" [languagesKnownData]="formValue?.languages">
+		<hyr-job-post-languages-known-form
+			[showLanguagesVisible]="false"
+			[formGroup]="formGroup"
+			[languagesKnownData]="formValue?.languages"
+		>
 		</hyr-job-post-languages-known-form>
 	</div>
 

@@ -128,16 +128,24 @@ export function removeSpaces(name: string): string {
 // replace all string occurrences
 export function replaceAllTemplateVariablesOccurrences(
 	content: string,
-	stringToBeReplaced: string,
+	stringToBeReplaced: string | RegExp,
 	valueToReplace: any,
 ): string {
 	if (!stringToBeReplaced) {
 		return '';
 	}
 	// Escape any special characters in the stringToBeReplaced to ensure that they are treated as literal characters in the regex.
-	const escapedStringToBeReplaced = stringToBeReplaced.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const regex = new RegExp(escapedStringToBeReplaced, 'g');
+	const regex = toGlobalRegex({ regex: stringToBeReplaced });
 	return content.replace(regex, valueToReplace || '');
+}
+
+function toGlobalRegex({ regex, flags = 'g' }: { regex: string | RegExp; flags?: string }): RegExp {
+	if (typeof regex === 'string') {
+		const escapedStringToBeReplaced = regex.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		return new RegExp(escapedStringToBeReplaced, flags);
+	} else {
+		return regex;
+	}
 }
 
 /**
@@ -185,4 +193,24 @@ export function decodeHtmlEntities({ str }: { str: string }) {
 	const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
 
 	return doc.body.textContent || doc.body.innerText || '';
+}
+
+/**
+ * Removes any HTML tags from a string value while preserving the plain text content.
+ *
+ * This utility is intentionally lightweight and DOM-independent:
+ * - It ONLY strips HTML tags (`<tag>` / `</tag>`).
+ *
+ * Usage intent:
+ * - Protect form submissions from accidental or malicious HTML injection.
+ * - Preserve user-entered text without altering regex-validated or structured inputs.
+ *
+ * Important:
+ * - Should NOT be used on fields that rely on pattern-based (regex) validation.
+ *
+ * @param value - Raw input string that may contain HTML tags
+ * @returns Plain text string with all HTML tags removed and trimmed
+ */
+export function stripHtmlTags({ value }: { value: string }): string {
+	return value.replace(/<\/?[^>]+(>|$)/g, '').trim();
 }

@@ -25,27 +25,11 @@ export class ServiceProviderService {
 				answer: [loginProvider.required_fields[key]],
 			};
 		},
-		allowed_user_types: ({ key, loginProvider }) => {
-			return {
-				key,
-				label: `technical_settings.login_providers.${key}`,
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				config: {
-					multiple: true,
-					isSearchable: false,
-				},
-				options: [USER_TYPES.ADMIN, USER_TYPES.JOB_SEEKER].map(userType => {
-					return {
-						_id: userType,
-						option: this.translateService.instant(`signup.${userType}`),
-					};
-				}),
-				validations: {
-					exists: true,
-				},
-				answer: loginProvider.required_fields[key],
-			};
-		},
+		allowed_user_types: ({ key, loginProvider }) => this.generateUserTypesInput({ key, loginProvider }),
+		allowed_login_user_types: ({ key, loginProvider }) => this.generateUserTypesInput({ key, loginProvider }),
+		allowed_signup_user_types: ({ key, loginProvider }) => this.generateUserTypesInput({ key, loginProvider }),
+		access_request_required: ({ key, loginProvider }) =>
+			this.generateSwitchInput({ key, value: loginProvider.required_fields[key] }),
 		enabled: ({ key, loginProvider }) => {
 			return {
 				key,
@@ -148,5 +132,41 @@ export class ServiceProviderService {
 				.then(() => subscribe.next(ssoProvider))
 				.catch(() => subscribe.next(null));
 		});
+	}
+
+	generateUserTypesInput({ loginProvider, key }: { loginProvider: ServiceProvider; key: string }): DynamicInput {
+		return {
+			key,
+			label: `technical_settings.login_providers.${key}`,
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			config: {
+				multiple: true,
+				isSearchable: false,
+			},
+			options: [USER_TYPES.ADMIN, USER_TYPES.JOB_SEEKER].map(userType => {
+				return {
+					_id: userType,
+					option: this.translateService.instant(`signup.${userType}`),
+				};
+			}),
+			validations: {
+				exists: true,
+			},
+			answer: loginProvider.required_fields[key],
+		};
+	}
+
+	generateSwitchInput({ key, value }: { key: string; value?: boolean }): DynamicInput {
+		return {
+			key,
+			label: `technical_settings.login_providers.${key}`,
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				isSwitch: true,
+				classes: 'align-content-around',
+			},
+			value: !!value,
+		};
 	}
 }

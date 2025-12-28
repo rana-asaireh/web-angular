@@ -7,6 +7,10 @@ import { Comment } from '@shared/models/team-feeds.model';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { Stage } from '@shared/models/stages.model';
+import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
+import { transformDate } from '@shared/utilities/dates';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { ProcessLog } from '@shared/models/process-logs.model';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -25,6 +29,8 @@ export class CandidateHistoryItemComponent implements OnInit {
 	candidateFullName = '';
 	jobPostTitle = '';
 	STAGE_ACTIONS = STAGE_ACTIONS;
+	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
+	isProcessLogCollapsed: { [key in number]: boolean } = {};
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -35,7 +41,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.translateCommentStageName();
 	}
 
-	translateField(item: any): string {
+	translateField(item?: Stage): string {
 		return (
 			item?.translations?.[this.currentLanguage]?.job_post ||
 			item?.translations?.[this.currentLanguage]?.job_seeker ||
@@ -70,7 +76,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 			({ name }) => name?.toLowerCase() === targetStageName?.toLowerCase(),
 		);
 	}
-	customComments(comment: Comment, stageName: string): string {
+	customComments({ comment, stage }: { comment: Comment; stage: Stage }): string {
 		if (isString(comment?.comment)) {
 			return this.translateService.instant(comment.comment);
 		} else {
@@ -79,17 +85,37 @@ export class CandidateHistoryItemComponent implements OnInit {
 					return commentValue;
 				})
 				.map((item: string) => {
-					return this.translateService.instant(item, {
-						stageName: this.translateField(stageName),
-						job_title: this.jobPostTitle,
-						candidate_name: this.candidateFullName,
-					});
+					return this.getTranslatedAndFormattedComment({ item, stage });
 				});
 			return arrayOfComments.join(' ');
 		}
 	}
-
+	getTranslatedAndFormattedComment({ item, stage }: { item: string; stage: Stage }): string {
+		return (
+			this.transformDate(
+				this.translateService.instant(item, {
+					stageName: this.translateField(stage),
+					job_title: this.jobPostTitle,
+					candidate_name: this.candidateFullName,
+				}),
+				'd MMM, y',
+			) || ''
+		);
+	}
+	getCommentAsArray({ comment }: { comment: string | string[] }): string[] {
+		return Array.isArray(comment) ? comment : [comment];
+	}
+	transformDate(data: string, format: string) {
+		const localizedDatePipe = new LocalizedDatePipe(this.translateService);
+		return transformDate(data, format, localizedDatePipe);
+	}
 	customCandidateSentToStage(...args: string[]): string {
 		return args.join(' ');
+	}
+	processLogCollapsedChange(index: number): void {
+		this.isProcessLogCollapsed[index] = !this.isProcessLogCollapsed[index];
+	}
+	hasStageInfo(processLog: ProcessLog): boolean {
+		return !!processLog?.checklist?.length;
 	}
 }

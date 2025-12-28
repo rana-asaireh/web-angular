@@ -130,17 +130,22 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	downloadCvFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.downloadCVAi.replace('{jobSeekerId}', jobSeekerId), { params });
-	}
-
-	checkDownloadAiCVStatus(jobSeekerId: string): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.checkDownloadAiCVStatus.replace('{jobSeekerId}', jobSeekerId));
-	}
-
 	openFile(fileKey: string): void {
 		const token = this.currentUserService?.getUserData()?.token;
-		viewFile({ fileKey, route: this.activatedRoute, router: this.router, token });
+		if (token) {
+			this.http.get(apiPaths.auth.verifyToken).subscribe({
+				next: () => {
+					viewFile({
+						fileKey,
+						route: this.activatedRoute,
+						router: this.router,
+						token: this.currentUserService?.getUserData()?.token,
+					});
+				},
+			});
+		} else {
+			viewFile({ fileKey, route: this.activatedRoute, router: this.router });
+		}
 	}
 
 	downloadFile({ fileKey, params = {}, fileName }: { fileKey: string; params?: Params; fileName?: string }): void {
@@ -148,8 +153,20 @@ export class FilesService {
 		publicActionToken
 			? (params.public_action_id = this.activatedRoute?.snapshot?.queryParams?.action)
 			: (params.token = this.currentUserService?.getUserData()?.token);
+		if (params.token) {
+			this.http.get(apiPaths.auth.verifyToken).subscribe({
+				next: () => {
+					params.token = this.currentUserService?.getUserData()?.token;
+					downloadFile(this.getFilePathWithParams({ fileKey, params }), fileName);
+				},
+			});
+		} else {
+			downloadFile(this.getFilePathWithParams({ fileKey, params }), fileName);
+		}
+	}
+
+	getFilePathWithParams({ fileKey, params = {} }: { fileKey: string; params?: Params }): string {
 		const queryParams = new URLSearchParams(params).toString();
-		const pathWithParams = `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
-		downloadFile(pathWithParams, fileName);
+		return `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
 	}
 }

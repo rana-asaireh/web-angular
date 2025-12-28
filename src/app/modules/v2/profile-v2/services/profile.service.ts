@@ -32,6 +32,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CvConfirmationModalComponent } from '../components/profile-v2/cv-confirmation-modal/cv-confirmation-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DEFAULT_PROFILE_FIELD_VALUE } from '@shared/constants/profile';
+import { INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',
@@ -98,9 +99,7 @@ export class ProfileService {
 							(index ? comma : '') +
 							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
 								?.job_seeker || lang?.language?.job_seeker) +
-							' (' +
-							this.translateService.instant('job_seeker.' + lang.level) +
-							')';
+							(lang?.level ? ` (${this.translateService.instant('job_seeker.' + lang.level)})` : '');
 					});
 					return text || '-';
 				},
@@ -462,5 +461,149 @@ export class ProfileService {
 					}
 				},
 			);
+	}
+
+	customFieldDependency({
+		childField,
+		registrationFormStep,
+		profile,
+	}: {
+		childField: DynamicInput;
+		registrationFormStep: RegistrationFormStep;
+		profile: Profile;
+	}): void {
+		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
+			const targetFieldIndex = this.getAffectField(affected_field, registrationFormStep);
+			if (!targetFieldIndex) {
+				return;
+			}
+			const affectedTargetField =
+				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
+					targetFieldIndex[0].fieldIndex
+				];
+			if (!affectedTargetField) {
+				return;
+			}
+			const affectingFieldTargetValueFromCustomField = profile.custom_fields?.[
+				targetFieldIndex[0].field?.key
+			]?.[0]?.[childField.key]?.toString();
+			let affectingFieldTargetValue = '';
+			if (childField.pre_defined) {
+				// Handle pre-defined fields with two possible sources of value:
+				// 1. Use the value from this.profile if available (submitted in the model).
+				// 2. Otherwise, use the value from the registration form (affectingFieldTargetValueFromCustomField).
+				affectingFieldTargetValue =
+					this.profile?.[childField.key]?.toString() || affectingFieldTargetValueFromCustomField;
+			} else {
+				affectingFieldTargetValue = affectingFieldTargetValueFromCustomField;
+			}
+			if (affectedTargetField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
+				let isHiddenByCompoField = false;
+				if (condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
+					const isValueIncluded = affecting_field_value.includes(affectingFieldTargetValue);
+					if (action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+						isHiddenByCompoField = !isValueIncluded;
+					} else if (action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
+						isHiddenByCompoField = isValueIncluded;
+					}
+				}
+				affectedTargetField.children[targetFieldIndex[0].subFieldIndex] = {
+					...affectedTargetField.children[targetFieldIndex[0].subFieldIndex],
+					isHiddenByCompoField,
+				};
+			}
+		});
+	}
+
+	processFormSteps({
+		steps,
+		profile,
+	}: {
+		steps: RegistrationFormStep[];
+		profile: Profile;
+	}): {
+		customSteps: RegistrationFormSection[][];
+		allFieldsArray: DynamicInput[];
+		extendedFields: Record<string, DynamicInput[]>;
+	} {
+		const allFieldsArray: DynamicInput[] = [];
+		const extendedFields: Record<string, DynamicInput[]> = {};
+
+		const customSteps = steps
+			.map((step: RegistrationFormStep) => {
+				return step.sections
+					.map((section: RegistrationFormSection) => {
+						const customFields: DynamicInput[] = [];
+
+						section.fields.forEach((field: DynamicInput) => {
+							if (!field?.children?.length) {
+								allFieldsArray.push(field);
+							} else {
+								field.children.forEach(childField => {
+									if (field?.type === COMPOSITE && childField?.pre_defined) {
+										childField = {
+											...childField,
+											[childField.key]: profile[childField.key],
+										};
+									}
+									allFieldsArray.push({ ...childField, sectionKey: field.key });
+								});
+							}
+
+							if (field.type === COMPOSITE) {
+								const customCompositeFields: DynamicInput[] = [];
+
+								if (field.pre_defined && field.children) {
+									extendedFields[field.key] = field.children.filter(
+										(compositeField: DynamicInput) => !compositeField.pre_defined,
+									);
+								}
+
+								if (field?.children) {
+									field.children.forEach(childField => {
+										this.customFieldDependency({
+											childField,
+											registrationFormStep: step,
+											profile,
+										});
+									});
+								}
+
+								if (!field.pre_defined) {
+									field.children?.forEach((compositeField: DynamicInput) => {
+										const profileValue = profile[compositeField.key];
+										if (!compositeField.pre_defined) {
+											customCompositeFields.push(compositeField);
+										} else if (
+											profile &&
+											((!profileValue && typeof profileValue !== 'boolean') ||
+												(Array.isArray(profileValue) && !profileValue.length))
+										) {
+											profile[compositeField.key] = profile[field.key][0][compositeField.key];
+										}
+									});
+
+									field.children = customCompositeFields;
+
+									if (field.children.length) {
+										customFields.push(field);
+										field.children.forEach(childField => {
+											allFieldsArray.push({ ...childField, sectionKey: field.key });
+										});
+									}
+								}
+							} else if (!field.pre_defined) {
+								customFields.push(field);
+							}
+						});
+
+						section.fields = customFields;
+						return section;
+					})
+					.filter((customSection: RegistrationFormSection) => customSection.fields?.length);
+			})
+			.filter(customSections => customSections.length);
+
+		return { customSteps, allFieldsArray, extendedFields };
 	}
 }

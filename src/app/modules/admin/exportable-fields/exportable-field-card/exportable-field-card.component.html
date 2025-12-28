@@ -1,36 +1,48 @@
 <div class="d-flex flex-wrap justify-content-between w-100">
-	<div class="d-flex col-12" [ngClass]="[canReorder ? 'col-sm-6 col-md-12 col-xxl-6' : '']">
-		<div class="d-flex align-items-center mx-2 mx-md-0">
-			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
-			<span *ngIf="index > 0" class="text-center mr-3">{{ index }}</span>
-			<div
-				class="d-flex align-items-center word-break-all"
-				*ngIf="field?.extra && type === JOP_APPLICATION; else predefineField"
-			>
-				{{ 'fields_list.' + field?.translations?.[lang]?.name | translate  }}
+	<div class="d-flex justify-content-between col-12" [ngClass]="[canReorder ? 'col-sm-6 col-md-12 col-xxl-6' : '']">
+		<div class="d-flex">
+			<div class="d-flex align-items-center mx-2 mx-md-0">
+				<hyr-form-input
+					[input]="selectCard"
+					(checkboxUpdated)="onSelect($event)"
+					[form]="form"
+				></hyr-form-input>
+				<span *ngIf="index > 0" class="text-center mr-3">{{ index }}</span>
+				<div
+					class="d-flex align-items-center word-break-all"
+					*ngIf="field?.extra && type === JOP_APPLICATION; else predefineField"
+				>
+					{{ 'fields_list.' + field?.translations?.[lang]?.name | translate  }}
+				</div>
+				<div>
+					<ng-template #predefineField>
+						<span
+							[ngClass]="[
+								canReorder
+									? 'text-truncate-lg-one-line tooltip-lg-none word-break-all'
+									: 'pointer-events-none'
+							]"
+							[ngbTooltip]="field?.translations?.[lang]?.name || field.name || field?.key"
+						>
+							{{ field?.translations?.[lang]?.name || field.name || field?.key }}</span
+						>
+					</ng-template>
+				</div>
 			</div>
-			<div>
-				<ng-template #predefineField>
-					<span
-						[ngClass]="[
-							canReorder
-								? 'text-truncate-lg-one-line tooltip-lg-none word-break-all'
-								: 'pointer-events-none'
-						]"
-						[ngbTooltip]="field?.translations?.[lang]?.name || field.name || field?.key"
-					>
-						{{ field?.translations?.[lang]?.name || field.name || field?.key }}</span
-					>
-				</ng-template>
+			<div class="fs-10 text-info mb-2" *ngIf="field?.extra && type !== JOP_APPLICATION">
+				* {{ 'settings.exportable_fields.extra' | translate }}
 			</div>
-		</div>
-		<div class="fs-10 text-info mb-2" *ngIf="field?.extra && type !== JOP_APPLICATION">
-			* {{ 'settings.exportable_fields.extra' | translate }}
-		</div>
 
-		<div *ngIf="field?.extra && type === JOP_APPLICATION" class="fs-10 text-muted mb-2">
-			* {{ 'settings.exportable_fields.custom' | translate }}
+			<div *ngIf="field?.extra && type === JOP_APPLICATION" class="fs-10 text-muted mb-2">
+				* {{ 'settings.exportable_fields.custom' | translate }}
+			</div>
 		</div>
+		<hyr-dynamic-input-painter
+			*ngIf="showDisableFieldsToggle"
+			[inputData]="jobFieldEnabled"
+			[formGroup]="form"
+			(checkboxUpdated)="onFieldDisabledToggled($event.event.control.value)"
+		></hyr-dynamic-input-painter>
 	</div>
 	<div
 		*ngIf="canReorder"

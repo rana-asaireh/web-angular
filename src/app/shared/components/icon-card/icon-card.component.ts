@@ -9,6 +9,8 @@ export class IconCardComponent {
 	@Input() header = '';
 	@Input() type: 'string' | 'date' | 'currency' | '' = '';
 	@Input() value?: any = '';
+	@Input() withShadow = false;
 	@Input() valueSecondaryLabel = '';
 	@Input() icon = '';
+	@Input() hint = '';
 }

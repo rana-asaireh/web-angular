@@ -55,6 +55,20 @@
 				*ngIf="isJoiningDate || isJoiningDateTime"
 			></hyr-button>
 		</div>
+		<ng-container *ngIf="showHint">
+			<div class="d-flex flex-column gap-2">
+				<hyr-dynamic-input-painter
+					*ngIf="inputHintEn"
+					[inputData]="inputHintEn"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="inputHintAr"
+					[inputData]="inputHintAr"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</ng-container>
 
 		<div *ngIf="showVisibilityConfiguration" class="d-flex flex-column align-items-start row-gap-2 w-100">
 			<div class="fs-16 font-weight-bold">
@@ -178,30 +192,38 @@
 
 		<div
 			class="w-100 d-flex flex-column align-items-start gap-2"
-			*ngIf="
-				showFilterConfig &&
-				formGroup.getRawValue().inputTypes !== inputBuilderInputs.UPLOAD &&
-				formGroup.getRawValue().inputTypes !== inputBuilderInputs.FREE_TEXT
-			"
+			*ngIf="showFilterConfig || showDisabledFromIntegration"
 		>
 			<div class="mt-2 fs-16 font-weight-bold">{{ 'settings.form_builder.configs' | translate }}</div>
 			<hyr-dynamic-input-painter
-				*ngIf="!inputData?.pre_defined"
 				[formGroup]="formGroup"
-				[inputData]="isSearchable"
-				(checkboxUpdated)="isSearchableToggleUpdated()"
+				[inputData]="isDisabledFromIntegration"
 			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				class="w-100"
-				*ngIf="formGroup.value.searchable && showFilterAs"
-				[formGroup]="formGroup"
-				[inputData]="showFilterAs"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="canAcceptCustomValues"
-				*ngIf="canShowAcceptCustomValues"
-			></hyr-dynamic-input-painter>
+			<ng-container
+				*ngIf="
+					showFilterConfig &&
+					formGroup.getRawValue().inputTypes !== inputBuilderInputs.UPLOAD &&
+					formGroup.getRawValue().inputTypes !== inputBuilderInputs.FREE_TEXT
+				"
+			>
+				<hyr-dynamic-input-painter
+					*ngIf="!inputData?.pre_defined"
+					[formGroup]="formGroup"
+					[inputData]="isSearchable"
+					(checkboxUpdated)="isSearchableToggleUpdated()"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					class="w-100"
+					*ngIf="formGroup.value.searchable && showFilterAs"
+					[formGroup]="formGroup"
+					[inputData]="showFilterAs"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="canAcceptCustomValues"
+					*ngIf="canShowAcceptCustomValues"
+				></hyr-dynamic-input-painter>
+			</ng-container>
 		</div>
 		<!--  Label -->
 		<div *ngIf="showLabel && !hideMainFields">
@@ -267,9 +289,19 @@
 				(dropdownChanged)="dropDownValueChanged($event)"
 			></hyr-form-input>
 		</div>
+		<hyr-dynamic-input-painter
+			*ngIf="
+				showDropdownDefaultValueInput &&
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES &&
+				selectedDropDownValue
+			"
+			[formGroup]="formGroup"
+			[inputData]="defaultValueInput"
+			[keyReference]="defaultValueKeyReference"
+		></hyr-dynamic-input-painter>
 	</div>
 
-	<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.UPLOAD && !hideMainFields">
+	<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.UPLOAD" class="mt-3">
 		<hyr-form-input [form]="formGroup" [input]="acceptedUploadTypes"></hyr-form-input>
 	</div>
 

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { HiringProgramRoutingModule } from './hiring-program-routing.module';
 import { HiringProgramListComponent } from './components/hiring-program-list/hiring-program-list.component';
 import { SharedModule } from '@shared/shared.module';

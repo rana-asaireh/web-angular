@@ -1,7 +1,9 @@
 <div *ngIf="processLog.shared?.shared?.length" class="pb-3">
 	<div *ngFor="let shared of processLog.shared?.shared || []; let last = last" class="text-capitalize">
 		<div class="d-flex flex-column mt-2 ml-3" [ngClass]="{ ' border-bottom pb-3': !last }">
-			<span class="text-capitalize font-weight-bold mb-2"> {{ shared.by?.full_name }}</span>
+			<span class="text-capitalize font-weight-bold mb-2"
+				><hyr-user-full-name [user]="shared.by" [delegatee]="shared.delegatee"></hyr-user-full-name
+			></span>
 			<hyr-date class="fs-14 mb-2" [date]="shared.at"></hyr-date>
 			<span
 				*ngIf="shared.accepted === undefined"
@@ -29,12 +31,16 @@
 		<span class="text-capitalize font-weight-bold mb-2">
 			{{ 'talent_acquisition.interview_suggested_date' | translate }}
 		</span>
-		<span *ngFor="let interview_suggested_date of processLog.shared.interview_suggested_dates">
-			<hyr-date
+		<div
+			class="d-flex flex-wrap no-gutters mx-n2 row-gap-1"
+			*ngFor="let interview_suggested_date of processLog.shared.interview_suggested_dates"
+		>
+			<hyr-suggested-date-item
+				class="col-12 col-xxxl-4 col-xxl-6 col-xl-8 col-lg-6 px-2"
 				*ngFor="let date of interview_suggested_date.dates"
-				class="font-italic d-block"
 				[date]="date"
-			></hyr-date>
-		</span>
+				[timezone]="interview_suggested_date.timezone"
+			></hyr-suggested-date-item>
+		</div>
 	</div>
 </div>

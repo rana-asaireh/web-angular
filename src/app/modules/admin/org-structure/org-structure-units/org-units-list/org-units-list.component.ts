@@ -86,6 +86,7 @@ export class OrgUnitsListComponent implements OnInit {
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, {
 			centered: true,
+			size: 'lg',
 		});
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
@@ -104,8 +105,8 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openEditUnit(unit: any): void {
-		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { centered: true });
-		modalReference.componentInstance.unitId = unit._id;
+		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { centered: true, size: 'lg' });
+		modalReference.componentInstance.currentUnit = unit;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.result.then(

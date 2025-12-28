@@ -9,7 +9,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_STATUS, JOB_STATUS_LAN } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
@@ -23,6 +23,9 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { AggregationBucket } from '@shared/models/elastic.model';
+import { LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
+
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -79,7 +82,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	isCurrentPageSelected = false;
 	selectedJobPostList: JobPost[] = [];
 	allPendingJobs: JobPost[] = [];
-
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -100,7 +102,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
-			this.selectedOrgStructId = this.queryParams?.org;
+			this.selectedOrgStructId = this.queryParams?.org_structure;
 			this.received = !(this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT);
 			this.form.controls?.jobRequisitionType.setValue(
 				this.queryParams.requisitionType || JOB_POST_GENERAL.RECEIVED,
@@ -229,6 +231,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.selectedJobs = [];
+		this.selectedJobPostList = [];
+		this.selectAllJobs = false;
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
@@ -246,6 +251,13 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			};
 		}
 		this.isLoading = true;
+		this.jobPostListService.setJobPostDefaultParams({
+			schema: this.jobsRequestionsSchema,
+			params: {
+				...(this.received ? { received: true } : { sent: true }),
+				requested: true,
+			},
+		});
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
@@ -270,7 +282,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 						scrollTo();
 						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
 					}
-					this.isLoading = false;
 					this.getPendingJobs();
 				},
 				() => {
@@ -334,10 +345,26 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	onSelectAllPages({ isSelected }: { isSelected: boolean }): void {
 		this.selectAllJobs = isSelected;
 		this.selectedJobs = [];
+		this.selectedJobPostList = [];
 		this.setAllSelectedPendingJobs({ isSelected });
 		if (isSelected) {
-			this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
-			this.selectedJobPostList = this.allPendingJobs;
+			const targetStatus =
+				this.currentUserLanguage === LANGUAGE_UPPER_CASE.EN
+					? JOB_STATUS.REQUESTED_PENDING
+					: JOB_STATUS_LAN[JOB_STATUS.REQUESTED_PENDING] || '';
+			const { availability_status: availabilityStatus } = (this.searchData.aggregations as any) || {};
+			availabilityStatus?.buckets?.forEach(({ value }: AggregationBucket) => {
+				const valueBuckets = value?.buckets;
+				if (valueBuckets?.length) {
+					const targetBucket = valueBuckets.find(({ key }) => key === targetStatus);
+					if (targetBucket?.doc_count) {
+						this.selectedJobs = this.allPendingJobs.map(({ _id }) => _id);
+						this.selectedJobPostList = this.allPendingJobs.filter(({ _id }) =>
+							this.selectedJobs.includes(_id),
+						);
+					}
+				}
+			});
 		} else {
 			this.selectedJobs = [];
 			this.selectedJobPostList = [];
@@ -349,15 +376,18 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			.getAllPendingJobs({
 				ids: [],
 				fetch_only: true,
+				...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			})
 			.subscribe(
 				pedningJobs => {
 					this.allPendingJobs = pedningJobs;
+					this.isLoading = false;
 				},
-				() => {},
+				() => {
+					this.isLoading = false;
+				},
 			);
 	}
-
 	onSelectFirstPage(event: boolean): void {
 		this.selectAllJobs = false;
 		this.casAssignRecruiterJobsCount = 0;

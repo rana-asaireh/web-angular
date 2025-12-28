@@ -2,9 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Admin } from '@shared/models/admin.model';
 import { Option } from '@shared/models/dynamic-input.model';
 import { Approver, CheckListItem } from '@shared/models/stages.model';
-import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-edit-approvers-checkitem',
@@ -23,11 +23,6 @@ export class EditApproversCheckItemComponent implements OnInit {
 		return this.formGroup.get('approversList') as FormArray;
 	}
 
-	get lastInchargeOfficerLevel(): string[] {
-		const inchargeLevels = this.checkItem.incharge_levels;
-		return inchargeLevels?.[inchargeLevels.length - 1].incharge_officers;
-	}
-
 	ngOnInit(): void {
 		this.intializeApprovers();
 		this.createApproversListFormArray();
@@ -35,7 +30,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	}
 
 	intializeApprovers() {
-		this.approversLevels = this.checkItem.can_confirm.filter(({ approvers }: Approver) => approvers.length);
+		this.approversLevels = this.checkItem?.can_confirm?.filter(({ approvers }: Approver) => approvers.length);
 	}
 
 	initializeCounterInput() {
@@ -56,7 +51,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	}
 
 	addLevel(): void {
-		this.approversLevels.push({ approvers: [] as string[], officer_approvers: [] as User[] } as Approver);
+		this.approversLevels.push({ approvers: [] as string[], officer_approvers: [] as Admin[] } as Approver);
 		this.approversListFormArray.push(new FormGroup({}));
 	}
 

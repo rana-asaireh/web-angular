@@ -9,7 +9,7 @@ import {
 	inviewsInvitationStatus,
 } from '@shared/models/inviews.model';
 import { InviewsService } from '../services/inviews.service';
-import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
+import { AI_TECHNICAL_INTERVIEW, INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -32,7 +32,7 @@ export class InviewsActionFormComponent implements OnChanges {
 	@Output() refreshStatus = new EventEmitter();
 	@Output() downloadReport = new EventEmitter();
 	@ViewChild('inviewsReportIframe') inviewsReportIframe: any;
-
+	AI_TECHNICAL_INTERVIEW = AI_TECHNICAL_INTERVIEW;
 	STATUS = INVIEWS_INVITATION_STATUS;
 	safeUrl!: SafeUrl;
 	canSendInvitation = false;

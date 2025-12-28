@@ -1,4 +1,7 @@
-<div class="d-flex align-items-center flex-wrap w-100 w-lg-auto light-shadow primary-radius gap-1 no-gutters">
+<div
+	class="d-flex align-items-center flex-wrap w-100 w-lg-auto light-shadow primary-radius gap-1 no-gutters"
+	[ngClass]="{ 'justify-content-between': fullWidth }"
+>
 	<div class="d-flex flex-wrap flex-lg-nowrap w-auto col-12 col-lg-auto gap-2 text-color">
 		<div class="d-flex flex-wrap w-100 w-lg-auto">
 			<hyr-form-input
@@ -7,7 +10,6 @@
 				[input]="selectFirstPage"
 				[form]="form"
 				*ngIf="showSelectFirstPage"
-				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
 			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || numberOfSelectedItems)">
@@ -21,13 +23,9 @@
 				(checkboxUpdated)="selectAllCheckboxUpdated($event)"
 				[input]="selectAllPagesInput"
 				[form]="form"
-				[ngbTooltip]="canShowTooltip ? ('man_power_plan.select_first_page_tooltip' | translate) : ''"
 			>
 			</hyr-form-input>
-			<span
-				class="font-weight-bold"
-				*ngIf="allSelected"
-				[ngbTooltip]="canShowTooltip ? ('man_power_plan.all_pages_selected_tooltip' | translate) : ''"
+			<span class="font-weight-bold" *ngIf="allSelected"
 				>( {{ 'man_power_plan.all_pages_selected' | translate }} )</span
 			>
 		</div>
@@ -40,6 +38,7 @@
 			*ngFor="let action of actions"
 			class="col-12 col-lg-auto"
 			[block]="true"
+			[icon]="action.icon || ''"
 			[label]="action.label"
 			(clicked)="performAction(action)"
 		></hyr-button>

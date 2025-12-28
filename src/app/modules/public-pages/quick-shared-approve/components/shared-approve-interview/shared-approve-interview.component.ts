@@ -41,7 +41,7 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.interviewers = this.talentAcquisitionService.getInterviewersNames({
-			interviewers: this.interview.interviewers,
+			interviewers: this.interview?.interviewers || [],
 		});
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.jobItem?.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.jobItem?.job_post);

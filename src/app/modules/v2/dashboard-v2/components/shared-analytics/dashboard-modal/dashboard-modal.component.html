@@ -1,11 +1,11 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="(modal.close)">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap justify-content-between">
+		<div class="d-flex flex-wrap justify-content-between row-gap-1 no-gutters">
 			<div
-				class="d-flex flex-wrap px-0 align-items-center"
-				[ngClass]="inputsFilterSchema.length ? 'col-lg-10' : 'col-lg-7'"
+				class="d-flex flex-wrap align-items-center row-gap-1 flex-grow-1 px-0"
+				[ngClass]="inputsFilterSchema.length ? 'col-xl-10' : 'col-lg-7'"
 			>
-				<div *ngIf="isShowSearchInput" class="col-lg-6 px-0 my-2">
+				<div *ngIf="isShowSearchInput" class="col-12 col-xl-auto flex-grow-1 px-0">
 					<hyr-dynamic-input-painter
 						*ngIf="searchInput"
 						[formGroup]="formGroup"
@@ -13,17 +13,26 @@
 						(keydown.enter)="searchClicked()"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-md-6 col-lg-3 mb-2 px-2 px-lg-1">
+				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-12 col-xl-auto flex-grow-1 px-1">
 					<hyr-dynamic-input-painter
 						[inputData]="jobTitle"
 						[formGroup]="formGroup"
 						(dropDownSearch)="jobTitleList($event)"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div *ngFor="let input of inputsFilterSchema" class="col-md-4 col-lg-2 mb-2 px-2 px-lg-1">
-					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
+				<div
+					*ngFor="let input of inputsFilterSchema; let last = last"
+					class="col-12 col-xl-auto px-1"
+					[ngClass]="{ 'flex-grow-1': !last }"
+				>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="input"
+						(checkboxUpdated)="inputsFilterCheckboxUpdated()"
+					>
+					</hyr-dynamic-input-painter>
 				</div>
-				<div class="d-flex px-md-2">
+				<div class="d-flex px-xl-2">
 					<hyr-button
 						type="btn-primary"
 						size="btn-lg"
@@ -35,18 +44,18 @@
 						label="others.reset"
 						type="btn-secondary"
 						size="btn-lg"
-						(clicked)="formGroup.reset(); searchClicked(true)"
+						(clicked)="reset()"
 					></hyr-button>
 				</div>
 			</div>
-			<div class="d-flex my-2">
+			<div class="d-flex col-12 col-xl-auto no-gutters gap-1">
 				<hyr-dynamic-input-painter
 					*ngIf="isWithSortingInput"
 					[formGroup]="formGroup"
 					[inputData]="sortTypeInput"
 					(checkboxUpdated)="sortTypeChanged()"
 				></hyr-dynamic-input-painter>
-				<div class="d-flex" [ngClass]="{ 'ml-2': isWithSortingInput }">
+				<div class="col-lg-12 col-xl-auto">
 					<hyr-dashboard-export
 						[path]="path"
 						[params]="params"
@@ -78,12 +87,15 @@
 					<tbody>
 						<tr *ngFor="let row of rows" class="table-row">
 							<td *ngFor="let column of columns" class="text-color fs-12 line-break-auto">
-								<span
+								<div
 									*ngIf="!row[column.key]?.isButton"
-									[ngClass]="[column.key === 'mobile_number' ? 'text-ltr' : '']"
+									[ngClass]="[
+										column.key === MOBILE_NUMBER ? 'text-ltr' : '',
+										column.fitContent ? 'width-max-content' : ''
+									]"
 								>
-									{{ row[column.key] || '-' }}</span
-								>
+									{{ row[column.key] || '-' }}
+								</div>
 								<div class="d-flex" *ngIf="row[column.key]?.isButton">
 									<hyr-button
 										size="btn-sm"

@@ -10,8 +10,8 @@
 	[showSearchHint]="true"
 >
 	<ng-template #item>
-		<div class="d-flex align-items-center gap-1 flex-wrap flex-lg-nowrap w-100">
-			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
+		<div class="d-flex align-items-center gap-1 flex-wrap flex-xl-nowrap w-100">
+			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-xl-100"></hyr-job-post-import>
 			<div class="d-flex flex-wrap flex-md-nowrap gap-1 w-100">
 				<hyr-button
 					*ngIf="jobPermissions.canSuggest"
@@ -19,7 +19,7 @@
 					icon="ri-briefcase-4-fill"
 					label="man_power_plan.suggest_job"
 					(clicked)="suggestJob()"
-					class="w-lg-100"
+					class="w-xl-100"
 					[block]="true"
 					type="btn-secondary"
 					hideLabelOn=" xl-xxl-d-none "
@@ -30,9 +30,9 @@
 					label="man_power_plan.create_new_job"
 					(clicked)="addBudgetedVacancies()"
 					size="btn-lg"
-					class="w-lg-100"
+					class="w-xl-100"
 					[block]="true"
-					hideLabelOn=" xl-xxl-d-none "
+					hideLabelOn="xl-xxl-d-none "
 				></hyr-button>
 			</div>
 		</div>
@@ -70,7 +70,7 @@
 							></hyr-text>
 						</div>
 					</div>
-					<div class="d-flex gap-1 flex-row-reverse align-self-baseline col-auto">
+					<div class="d-flex gap-1 flex-row-reverse align-items-center col-auto">
 						<hyr-job-actions
 							[jobPost]="jobPost"
 							[type]="type"

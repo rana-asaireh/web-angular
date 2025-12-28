@@ -2,7 +2,6 @@ import { DynamicInput, SelectedDate } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
-import { AlertTemplate } from './templates';
 import { SalaryScaleUnit } from './salary-scale-units.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { Admin } from './admin.model';
@@ -32,6 +31,7 @@ export interface Stage {
 	order: number;
 	count: number;
 	cc_stakeholders?: boolean;
+	bcc_stakeholders?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
@@ -39,11 +39,14 @@ export interface Stage {
 	salary_scale_approvers?: boolean;
 	skip_candidate_action?: boolean;
 	all_approvers_signature_required?: boolean;
+	number_of_last_approvers_signature_required?: number;
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
+	bcc_stakeholders_roles?: string[];
 	selected_joining_dates?: SelectedDate[];
 	cc_stakeholders_emails?: string[];
+	bcc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
 }
@@ -51,7 +54,7 @@ export interface Stage {
 export interface CustomEmail {
 	action: string;
 	send_to: string;
-	email_list?: { email: string | AlertTemplate; level?: number }[];
+	email_list?: { email: string[]; level?: number }[];
 }
 
 export interface StagesList {
@@ -124,7 +127,7 @@ export interface CheckListItem {
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
 	can_confirm: Approver[];
-	incharge_officers?: User[];
+	incharge_officers?: Admin[];
 	hospital?: string;
 	document_upload?: { checked: boolean; file_key: string };
 	is_multi_levels_approvers: boolean;
@@ -142,6 +145,9 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	bcc_stakeholders: boolean;
+	bcc_stakeholders_roles: string[];
+	bcc_stakeholders_emails: string[];
 	request_on_demand?: boolean;
 	use_as_variable?: boolean;
 	on_demand?: {
@@ -155,6 +161,7 @@ export interface CheckListItem {
 	defined_incharge?: DefinedIncharges;
 	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
+	accepted_upload_types?: string[];
 }
 
 export interface DefinedIncharges {
@@ -208,14 +215,14 @@ export interface StageTemplateList {
 }
 export interface Approver {
 	order: number;
-	officer_approvers: User[];
+	officer_approvers: Admin[];
 	approvers: string[];
 	approved: number;
 	reason: string;
 	action_by?: User;
 	action_at?: Date;
 	shared_at?: Date;
-	on_behalf?: Admin;
+	delegatee?: Admin;
 }
 
 export interface StageDto {
@@ -233,6 +240,7 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders: boolean;
+	bcc_stakeholders: boolean;
 	cc_stakeholders_on_reject: boolean;
 	allowed_joining_days: number[];
 	stage_template?: string;
@@ -240,11 +248,14 @@ export interface StageDto {
 	salary_scale_approvers: boolean;
 	skip_candidate_action: boolean;
 	all_approvers_signature_required: boolean;
+	number_of_last_approvers_signature_required: number;
 	salary_to_be_offered: boolean;
 	custom_emails?: CustomEmail[];
 	is_exportable: boolean;
 	cc_stakeholders_emails: string[];
 	cc_stakeholders_roles: string[];
+	bcc_stakeholders_emails: string[];
+	bcc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
 	selected_joining_dates?: SelectedDate[];
 }
@@ -266,9 +277,13 @@ export interface UnsuccessfullStagePayload {
 	rejection_reason: string;
 	cc_stakeholders?: boolean;
 	cc_stakeholders_dropdown?: string[];
+	bcc_stakeholders?: boolean;
+	bcc_stakeholders_dropdown?: string[];
 	notify_candidate: boolean;
 	cc_stakeholders_emails?: any[];
 	cc_stakeholders_roles?: string[];
+	bcc_stakeholders_emails?: string[];
+	bcc_stakeholders_roles?: string[];
 }
 
 export interface IApproversLevels {

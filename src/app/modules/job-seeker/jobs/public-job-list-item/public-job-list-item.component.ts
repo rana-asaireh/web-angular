@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -10,6 +9,7 @@ import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-public-job-list-item',
@@ -29,7 +29,6 @@ export class PublicJobListItemComponent implements OnInit {
 	jobTitle = '';
 	orgStructureName = '';
 	jobCountry = '';
-	publishingDate!: Date | undefined;
 
 	constructor(
 		public translateService: TranslateService,
@@ -38,10 +37,11 @@ export class PublicJobListItemComponent implements OnInit {
 		private themeService: ThemeService,
 		public jobSeekerJobsService: JobSeekerJobsService,
 		public getFieldTranslation: getFieldTranslationPipe,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
 	) {}
 
 	ngOnInit(): void {
-		this.publishingDate = this.jobPost.publishing_date;
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		this.getWebsiteSettings();
@@ -68,12 +68,18 @@ export class PublicJobListItemComponent implements OnInit {
 		const logoUrl = logoDetails?.translations?.[this.currentUserLanguage] || logoDetails?.logo;
 
 		if (logoUrl) {
-			this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logoUrl));
+			this.filesService.getFile(logoUrl).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.logo = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
 		} else {
 			this.themeService.themeObservable$.pipe(take(1)).subscribe(theme => {
 				const themeLogoUrl = theme?.logo?.translations?.[this.currentUserLanguage] || theme?.logo?.logo;
 				if (themeLogoUrl) {
-					this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(themeLogoUrl));
+					this.filesService.getFile(themeLogoUrl).subscribe(res => {
+						const objectURL = URL.createObjectURL(res);
+						this.logo = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+					});
 				}
 			});
 		}

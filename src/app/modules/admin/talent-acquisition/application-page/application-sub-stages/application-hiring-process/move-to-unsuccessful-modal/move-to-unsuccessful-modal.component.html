@@ -1,33 +1,35 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column gap-2 m-0 form-group">
-			<hyr-dynamic-input-painter [inputData]="rejectedBy" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hr class="w-100 m-0" />
-
+		<hyr-rejection-form [formGroup]="formGroup"> </hyr-rejection-form>
+		<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="alertTemplate?.email_enabled">
 			<hyr-dynamic-input-painter
-				[inputData]="rejectionReason"
+				[inputData]="notifyCandidate"
 				[formGroup]="formGroup"
-				(dropDownChanged)="rejectionReasonChanged()"
 			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[inputData]="reason"
-				[formGroup]="formGroup"
-				*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
-			></hyr-dynamic-input-painter>
-			<div class="d-flex w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
+			<ng-container *ngIf="formGroup.get('notify_candidate')?.value">
 				<hyr-dynamic-input-painter
-					[inputData]="notifyCandidate"
+					*ngIf="shareRejectionReasonEnabled"
+					[inputData]="sendRejectionReasonInput"
 					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="mt-2" *ngIf="stage?.cc_stakeholders">
+				>
+				</hyr-dynamic-input-painter>
 				<hyr-cc-stakeholder
+					*ngIf="stage?.cc_stakeholders"
 					[formGroup]="formGroup"
 					[isDropdownWithFullWidth]="true"
 					[itemDetails]="stage"
 					[showMainHint]="false"
+					[showOfficerOption]="false"
 				></hyr-cc-stakeholder>
-			</div>
+				<hyr-bcc-stakeholder
+					*ngIf="stage?.bcc_stakeholders"
+					[formGroup]="formGroup"
+					[isDropdownWithFullWidth]="true"
+					[itemDetails]="stage"
+					[showMainHint]="false"
+					[showOfficerOption]="false"
+				></hyr-bcc-stakeholder>
+			</ng-container>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

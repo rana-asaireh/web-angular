@@ -1,0 +1,37 @@
+<div class="d-flex flex-wrap row-gap-2">
+	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="visibilityFormStatus?.jobDescription" class="w-100">
+		<ng-template #headerTemplate>
+			<div>
+				<span class="font-weight-bolder text-capitalize">
+					{{ 'man_power_plan.job_description' | translate }}</span
+				>
+				<hyr-required-field-indicator></hyr-required-field-indicator>
+			</div>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<hyr-dynamic-input-painter
+				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				[inputData]="jobDescriptionEditorInput"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="visibilityFormStatus?.jobRequirements" class="w-100">
+		<ng-template #headerTemplate>
+			<div>
+				<span class="font-weight-bolder text-capitalize">
+					{{ 'man_power_plan.job_requirements' | translate }}</span
+				>
+				<hyr-required-field-indicator></hyr-required-field-indicator>
+			</div>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<hyr-dynamic-input-painter
+				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				[inputData]="jobRequirementsEditorInput"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+</div>

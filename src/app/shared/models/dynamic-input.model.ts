@@ -11,6 +11,7 @@ import { TemplateRef } from '@angular/core';
 import { Translation } from './translations.model';
 import { Params } from '@angular/router';
 import { Observable } from 'rxjs';
+import { EditorConfig } from './editor.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -64,15 +65,21 @@ export interface DynamicInput {
 	minimum_number_of_references?: number;
 	is_joining_date_time?: boolean;
 	add_signature?: boolean;
+	accepted_upload_types?: string[];
+	sectionKey?: string;
+	default_value?: string;
 }
 
 export interface DynamicInputConfigs {
 	showRequiredValidation?: boolean;
+	is_hidden_for_dependency?: boolean;
 	prefix?: string;
+	hint?: FieldHint;
 	mainHint?: string;
 	isConvertedCurrency?: boolean;
 	resetOnDisable?: boolean;
 	hideTopLabel?: boolean;
+	editorConfig?: EditorConfig;
 	fileUploadBtnIcon?: string;
 	labelTemplate?: TemplateRef<any>;
 	is_secondary_email?: boolean;
@@ -81,6 +88,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	is_disabled_from_integration?: boolean;
 	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
@@ -262,6 +270,12 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
+	defaultParams?: Record<string, string | boolean | string[]>;
+	includeUrlQueryParams?: boolean;
+	customDropdownSearchKey?: string;
+	isAggregationInput?: boolean;
+	hideFilterSection?: boolean;
+	hidesAndResetsFiltersWhenHasValue?: string[];
 }
 
 export interface DateObjectFormat {
@@ -272,4 +286,8 @@ export interface DateObjectFormat {
 
 export interface DynamicDocumentInputAnswer {
 	[key: string]: string;
+}
+export interface FieldHint {
+	name: string;
+	translations: Translation;
 }

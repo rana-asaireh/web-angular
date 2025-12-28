@@ -40,7 +40,7 @@ export class ProfileSchemaService {
 	}): ProfileSchemaBuilderCustomViewFields[] {
 		const customViewItems = extendedFields?.map(({ label, key, type }) => {
 			return {
-				title: label,
+				title: `fields_list.${label}`,
 				fields: [key],
 				formatterKey: pipeUtils?.[type] ? `${type}` : 'text',
 				type,
@@ -52,11 +52,13 @@ export class ProfileSchemaService {
 	getProfileSchema(
 		{
 			isHiringProcessProfile,
+			shouldHideExpectedMonthlySalary = false,
 			profileData,
 			extendedFields,
 			pipeUtils,
 		}: {
 			isHiringProcessProfile: boolean;
+			shouldHideExpectedMonthlySalary?: boolean;
 			profileData?: Profile;
 			extendedFields?: RegistrationFormExtendedFields;
 			pipeUtils?: PipeUtilsSchema;
@@ -99,6 +101,7 @@ export class ProfileSchemaService {
 				},
 			});
 		}
+
 		return [
 			{
 				title: 'job_seeker.professional_experience',
@@ -133,7 +136,7 @@ export class ProfileSchemaService {
 					{
 						key: 'years_of_experience',
 						value: '',
-						label: 'job_seeker.years_of_experience_v1',
+						label: 'job_seeker.years_of_experience',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						validations: {
 							exists: true,
@@ -218,17 +221,12 @@ export class ProfileSchemaService {
 						label: 'job_seeker.last_month_salary',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						validations: {
+							isFloat: true,
+							isInteger: true,
 							exists: true,
 							min: 0,
 							max: 9999999999,
 						},
-						formatterKey: 'text',
-					},
-					{
-						key: 'expected_monthly_salary',
-						value: '',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.expected_monthly_salary',
 						currency: profileData?.preferred_currency?.abbreviation
 							? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
 							: undefined,
@@ -236,23 +234,53 @@ export class ProfileSchemaService {
 						seconderyInputs: canSeeConvertedCurrency
 							? [
 									{
-										key: 'expected_monthly_salary_to_sys_currency',
+										key: 'last_month_salary_to_sys_currency',
 										value: '',
 										subLabel: default_currency_obj?.abbreviation,
 										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 										config: { isConvertedCurrency: true },
-										label: 'job_seeker.expected_monthly_salary',
+										label: 'job_seeker.last_month_salary',
 										formatterKey: 'salary',
 									},
 							  ]
 							: [],
-						validations: {
-							exists: true,
-							min: 0,
-							max: 9999999999,
-						},
-						formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
+						formatterKey: 'text',
 					},
+					...(!shouldHideExpectedMonthlySalary
+						? [
+								{
+									key: 'expected_monthly_salary',
+									value: '',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									label: 'job_seeker.expected_monthly_salary',
+									currency: profileData?.preferred_currency?.abbreviation
+										? decodeHtmlEntities({ str: profileData.preferred_currency.abbreviation })
+										: undefined,
+
+									seconderyInputs: canSeeConvertedCurrency
+										? [
+												{
+													key: 'expected_monthly_salary_to_sys_currency',
+													value: '',
+													subLabel: default_currency_obj?.abbreviation,
+													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+													config: { isConvertedCurrency: true },
+													label: 'job_seeker.expected_monthly_salary',
+													formatterKey: 'salary',
+												},
+										  ]
+										: [],
+									validations: {
+										isFloat: true,
+										isInteger: true,
+										exists: true,
+										min: 0,
+										max: 9999999999,
+									},
+									formatterKey: canSeeConvertedCurrency ? 'salary' : 'text',
+								},
+						  ]
+						: []),
 					{
 						key: 'notice_period',
 						value: '',
@@ -278,6 +306,12 @@ export class ProfileSchemaService {
 									},
 									dropdown_values_key: DROPDOWN_VALUES.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+									schemaConfig: {
+										dependsOnWebsiteSettingKeys: [
+											'upload_cv_expected_salary_percentage_range_enabled',
+										],
+										fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+									},
 									formatterKey: 'text',
 								},
 						  ]

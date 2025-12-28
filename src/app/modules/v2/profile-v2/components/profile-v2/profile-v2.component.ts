@@ -3,20 +3,12 @@ import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { COMPOSITE } from '@shared/constants/general';
 import { Admin } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { PublicAction } from '@shared/models/public-action-modal';
-import {
-	Schema,
-	RegistrationForm,
-	RegistrationFormStep,
-	RegistrationFormSection,
-	RegistrationFormExtendedFields,
-} from '@shared/models/registration-form.model';
+import { Schema, RegistrationForm, RegistrationFormExtendedFields } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -34,7 +26,6 @@ import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.serv
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
-import { INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 import { objectDeepCopy } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-profile-v2',
@@ -50,7 +41,8 @@ export class ProfileV2Component implements OnInit {
 	isLoading = false;
 	canEdit = false;
 	canShowInternalDatabaseSection = false;
-	schema = this.profileSchemaService.getProfileSchema();
+	shouldHideExpectedMonthlySalary = false;
+	schema: Schema[] = [];
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number;
 	allFieldsArray: any[] = [];
@@ -80,6 +72,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.showBack = window?.history?.state?.navigationId > 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.schemaUtils = {
@@ -132,26 +125,35 @@ export class ProfileV2Component implements OnInit {
 		if (this.action) {
 			this.loadActionDetails();
 		}
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfileData = (): void => {
-		this.profileService.profile().subscribe((data: Profile) => {
-			Object.keys(data.custom_fields).forEach(key => {
-				const customFieldValue = data.custom_fields[key];
-				// If field value is array and first item contains job_seeker, then its a multi dropdown list
-				if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
-					data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+		this.profileService.profile().subscribe(
+			(data: Profile) => {
+				Object.keys(data.custom_fields).forEach(key => {
+					const customFieldValue = data.custom_fields[key];
+					// If field value is array and first item contains job_seeker, then its a multi dropdown list
+					if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
+						data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+					}
+				});
+				this.profile = { ...JSON.parse(JSON.stringify(data)) };
+				this.shouldHideExpectedMonthlySalary =
+					!!this.profile?.is_internal &&
+					this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
+				this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+				// call dynamic registration form fields schema just for new dynamic reg forms
+				if (data.registration_form?.dynamic_registration_form) {
+					this.getRegistrationFormDetails(data.registration_form._id);
+				} else {
+					this.schema = this.profileSchemaService.getProfileSchema();
 				}
-			});
-			this.profile = { ...JSON.parse(JSON.stringify(data)) };
-			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
-			// call dynamic registration form fields schema just for new dynamic reg forms
-			if (data.registration_form?.dynamic_registration_form) {
-				this.getRegistrationFormDetails(data.registration_form._id);
-			}
-			this.canEdit = true;
-		});
+				this.canEdit = true;
+			},
+			() => {
+				this.schema = this.profileSchemaService.getProfileSchema();
+			},
+		);
 	};
 
 	loadActionDetails(): void {
@@ -169,154 +171,39 @@ export class ProfileV2Component implements OnInit {
 	}
 
 	loadCandidateData(id: string): void {
-		this.candidateSearchService.profile(id, this.action).subscribe(result => {
-			this.profile = result;
-			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
-			this.generateTagsName();
-			// call dynamic registration form fields schema just for new dynamic reg forms
-			if (result.registration_form?.dynamic_registration_form) {
-				this.getRegistrationFormDetails(result.registration_form._id);
-			}
-			this.applicantObject = this.generateApplicantObject(this.profile);
-			this.canShowInternalDatabaseSection =
-				!!this.websiteSettings.internal_database &&
-				this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
-		});
-	}
-	customFieldDependency({
-		childField,
-		registrationFormStep,
-	}: {
-		childField: DynamicInput;
-		registrationFormStep: RegistrationFormStep;
-	}): void {
-		childField?.dependency?.forEach(({ affected_field, affecting_field_value, action, condition }) => {
-			const targetFieldIndex = this.profileService.getAffectField(affected_field, registrationFormStep);
-			if (!targetFieldIndex) {
-				return;
-			}
-			const affectedTargetField =
-				registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
-					targetFieldIndex[0].fieldIndex
-				];
-			if (!affectedTargetField) {
-				return;
-			}
-
-			const affectingFieldTargetValueFromCustomField = this.profile?.custom_fields?.[
-				targetFieldIndex[0].field?.key
-			]?.[0]?.[childField.key]?.toString();
-
-			let affectingFieldTargetValue = '';
-
-			if (childField.pre_defined) {
-				// Handle pre-defined fields with two possible sources of value:
-				// 1. Use the value from this.profile if available (submitted in the model).
-				// 2. Otherwise, use the value from the registration form (affectingFieldTargetValueFromCustomField).
-				affectingFieldTargetValue =
-					this.profile?.[childField.key]?.toString() || affectingFieldTargetValueFromCustomField;
-			} else {
-				affectingFieldTargetValue = affectingFieldTargetValueFromCustomField;
-			}
-			if (affectedTargetField?.children?.[targetFieldIndex[0]?.subFieldIndex]) {
-				let isHiddenByCompoField = false;
-				if (condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL) {
-					const isValueIncluded = affecting_field_value.includes(affectingFieldTargetValue);
-					if (action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
-						isHiddenByCompoField = !isValueIncluded;
-					} else if (action === INPUT_DEPENDENCY_ACTIONS.HIDE) {
-						isHiddenByCompoField = isValueIncluded;
-					}
+		this.candidateSearchService.profile(id, this.action).subscribe(
+			result => {
+				this.profile = result;
+				this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
+				this.generateTagsName();
+				this.shouldHideExpectedMonthlySalary =
+					!!this.profile?.is_internal &&
+					this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
+				// call dynamic registration form fields schema just for new dynamic reg forms
+				if (result.registration_form?.dynamic_registration_form) {
+					this.getRegistrationFormDetails(result.registration_form._id);
+				} else {
+					this.schema = this.profileSchemaService.getProfileSchema();
 				}
-				affectedTargetField.children[targetFieldIndex[0].subFieldIndex] = {
-					...affectedTargetField.children[targetFieldIndex[0].subFieldIndex],
-					isHiddenByCompoField,
-				};
-			}
-		});
+				this.applicantObject = this.generateApplicantObject(this.profile);
+				this.canShowInternalDatabaseSection =
+					!!this.websiteSettings.internal_database &&
+					this.currentUser.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS);
+			},
+			() => {
+				this.schema = this.profileSchemaService.getProfileSchema();
+			},
+		);
 	}
 
 	getRegistrationFormDetails(id: string): void {
 		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
-			this.allFieldsArray = [];
-			const customSteps = data.steps
-				.map((step: RegistrationFormStep) => {
-					// generate array of custom field with custom composites and their children fields
-					return step.sections
-						.map((section: RegistrationFormSection) => {
-							const customFields: DynamicInput[] = [];
-							section.fields.forEach((field: DynamicInput) => {
-								// get the composite if at least on of its children is custom
-								if (!field?.children?.length) {
-									this.allFieldsArray.push(field);
-								} else {
-									field.children.forEach(childField => {
-										if (field?.type === COMPOSITE && childField?.pre_defined) {
-											childField = {
-												...childField,
-												[childField.key]: this.profile[childField.key],
-											};
-										}
-										this.allFieldsArray.push({ ...childField, sectionKey: field.key });
-									});
-								}
-								if (field.type === COMPOSITE) {
-									const customCompositeFields: DynamicInput[] = [];
-									if (field.pre_defined && field.children) {
-										this.extendedFields[field.key] = field.children.filter(
-											(compositeField: DynamicInput) => {
-												return !compositeField.pre_defined;
-											},
-										);
-									}
-
-									if (field?.children) {
-										field.children?.forEach(childField => {
-											this.customFieldDependency({
-												childField,
-												registrationFormStep: step,
-											});
-										});
-									}
-									if (!field.pre_defined) {
-										field.children?.forEach((compositeField: DynamicInput) => {
-											const profileValue = this.profile[compositeField.key];
-											if (!compositeField.pre_defined) {
-												customCompositeFields.push(compositeField);
-											} else if (
-												this.profile &&
-												((!profileValue && typeof profileValue !== 'boolean') ||
-													(Array.isArray(profileValue) && !profileValue?.length))
-											) {
-												this.profile[compositeField.key] = this.profile[field.key][0][
-													compositeField.key
-												];
-												this.profile = { ...this.profile };
-											}
-										});
-										field.children = customCompositeFields;
-										if (field.children.length) {
-											customFields.push(field);
-											field.children.forEach(childField => {
-												this.allFieldsArray.push({ ...childField, sectionKey: field.key });
-											});
-										}
-									}
-								} else if (!field.pre_defined) {
-									customFields.push(field);
-								}
-							});
-							section.fields = customFields;
-
-							return section;
-						})
-						.filter((customSection: RegistrationFormSection) => {
-							return customSection.fields?.length;
-						});
-				})
-				.filter((customSection: RegistrationFormSection[]) => {
-					return customSection.length;
-				});
+			const { customSteps, extendedFields, allFieldsArray } = this.profileService.processFormSteps({
+				steps: data.steps,
+				profile: this.profile,
+			});
+			this.extendedFields = extendedFields;
+			this.allFieldsArray = allFieldsArray;
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
 			this.clonedApiResponse = { ...this.profile };
@@ -326,6 +213,7 @@ export class ProfileV2Component implements OnInit {
 				profileData: this.profile,
 				extendedFields: this.extendedFields,
 				pipeUtils: this.schemaUtils.pipe,
+				shouldHideExpectedMonthlySalary: this.shouldHideExpectedMonthlySalary,
 			});
 		});
 	}
@@ -397,6 +285,7 @@ export class ProfileV2Component implements OnInit {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',
 					});
+					this.closeModal();
 					this.location.back();
 				})
 				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));
@@ -408,6 +297,7 @@ export class ProfileV2Component implements OnInit {
 					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 						classname: 'bg-success text-light',
 					});
+					this.closeModal();
 					this.location.back();
 				})
 				.add(() => this.setSharedProfileActionModalLoading({ isLoading: false }));

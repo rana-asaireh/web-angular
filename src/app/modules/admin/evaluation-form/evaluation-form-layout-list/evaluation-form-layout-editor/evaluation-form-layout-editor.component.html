@@ -39,10 +39,10 @@
 					<div>
 						<h4 class="my-4">{{ 'settings.theme.evaluation_form_layout' | translate }}</h4>
 						<div>
-							<hyr-editor
-								(changed)="editorInputChanged($event)"
-								[editorData]="editorContent"
-							></hyr-editor>
+							<hyr-dynamic-input-painter
+								[inputData]="editorInput"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
 						</div>
 					</div>
 				</div>

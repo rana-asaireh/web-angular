@@ -25,6 +25,12 @@ export interface OrgStructure {
 	logo: LogoTheme;
 	translations: OrgStructureFieldsTranslations;
 }
+
+export interface StepModel {
+	name?: string;
+	levelName?: string;
+	unitName?: string;
+}
 export interface OrgStructureDocs {
 	docs: OrgStructure[];
 	totalDocs: number;
@@ -63,8 +69,8 @@ export interface HiringManager {
 }
 
 export interface Unit {
-	approvers?: any[];
-	hiring_managers?: any[];
+	approvers?: any;
+	hiring_managers?: Admin[];
 	level?: { name: string; _id: string };
 	parent?: string;
 	name?: string;
@@ -78,14 +84,27 @@ export interface Unit {
 	number_of_children?: number;
 	translations: Translation;
 	can_assign_recruiter?: boolean;
-	offer_requisition_approvers?: Admin[];
-	job_vacancy_approvers?: string[];
+	offer_requisition_approvers?: any;
+	job_vacancy_approvers?: any;
 }
 
 export interface UnitModel extends Omit<Unit, 'level'> {
 	level?: string;
 }
 
+export interface MultiLevelApprovers {
+	multi_level: boolean;
+	approvers: FinalApprovers[];
+}
 export interface OrgStructureUnitModel extends PaginatedResponse {
 	docs: Unit[];
+}
+
+export interface ApproversForm {
+	multi_level: boolean;
+	approvers: { admins: string[] }[];
+}
+
+export interface CanAssignRecruitersResponse {
+	can_assign_recruiter: boolean;
 }

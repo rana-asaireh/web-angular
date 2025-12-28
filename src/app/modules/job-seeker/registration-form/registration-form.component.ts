@@ -17,6 +17,7 @@ import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 import { CanComponentDeactivate } from '@shared/guards/can-deactivate-guard.guard';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -60,6 +61,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 		private authService: AuthService,
 		private toastService: ToastService,
 		public browsingService: BrowsingService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -107,8 +109,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	}): void {
 		const currentUserData = this.currentUserService.getUserData();
 		currentUserData.user = { ...currentUserData.user, ...queueCvPopulatingMessageContent.jobseeker };
-		this.currentUserService.setUserData(currentUserData, true);
-		location.reload();
+		this.currentUserService.setUserData(currentUserData, true, true, true, () => location.reload());
 	}
 
 	navigateToProfile(): void {
@@ -154,7 +155,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			case back:
 				return currentStep - 1;
 			case next:
-				return completeStep;
+				return currentStep + 1;
 			case draft:
 				return currentStep;
 			default:
@@ -199,9 +200,45 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 				this.registrationFormStep = stepData;
 				this.stepsCount = stepData.steps_count;
 				this.registrationStepFormGroup.patchValue({ id: stepData._id });
-				// this.renderStepSectionsForm(stepData.sections);
-				this.formSections = [...stepData.sections];
+				this.prepareFormSections();
 			});
+	}
+
+	prepareFormSections(): void {
+		const allSections = this.combinePreviousAndCurrentStepSections();
+		allSections.push(...(this.registrationFormStep?.sections || []));
+		this.assignValuesToFields({ sections: allSections });
+		this.formSections = allSections;
+	}
+
+	combinePreviousAndCurrentStepSections(): RegistrationFormSection[] {
+		return this.profileData.registration_form?.steps
+			.slice(0, this.profileData.complete_step)
+			.reduce<RegistrationFormSection[]>((steps, step) => {
+				return steps.concat(step.sections);
+			}, []);
+	}
+
+	assignValuesToFields({ sections }: { sections: RegistrationFormSection[] }): void {
+		sections.forEach((section: RegistrationFormSection) => {
+			section.fields.forEach((field: DynamicInput) => {
+				const dynamicInputValue = this.inputsGeneratorService.getDynamicInputValue(
+					this.profileData[field.key],
+					field,
+				);
+				field.value = field.answer = dynamicInputValue;
+				if (field.children?.length) {
+					this.assignValuesToCompositeFields({ compositeField: field });
+				}
+			});
+		});
+	}
+
+	assignValuesToCompositeFields({ compositeField }: { compositeField: DynamicInput }): void {
+		(compositeField?.children || []).forEach((field: DynamicInput) => {
+			const value = this.inputsGeneratorService.getDynamicInputValue(this.profileData[field.key], field);
+			field.value = field.answer = value;
+		});
 	}
 
 	get sectionsFormArray(): FormArray {
@@ -234,7 +271,8 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 						this.isDraftRegistration = true;
 						this.isSubmitDisabled = false;
 					} else {
-						this.activeStepNumber = data.complete_step;
+						this.activeStepNumber =
+							data.complete_step > this.activeStepNumber ? this.activeStepNumber : data.complete_step;
 						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 						this.getRegistrationFormData({ actionType: this.formActionTypes.next });
 					}
@@ -245,8 +283,9 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					userData.user.first_name = data.first_name;
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
-					this.currentUserService.setUserData(userData, true);
-					this.onCompleteRegistration();
+					this.currentUserService.setUserData(userData, true, false, true, () =>
+						this.onCompleteRegistration(),
+					);
 				}
 			},
 			() => {

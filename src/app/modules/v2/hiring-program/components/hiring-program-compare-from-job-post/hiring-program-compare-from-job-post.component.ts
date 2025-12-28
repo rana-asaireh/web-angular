@@ -18,6 +18,7 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 
 	jobPostDropdown?: DynamicInput;
 	comparisonOrder?: DynamicInput;
+	jobLevelMismatchComparisonOrder?: DynamicInput;
 	salaryScaleLevel?: DynamicInput;
 	jobPostDropdownValue?: string;
 	canShowDependentField = false;
@@ -47,6 +48,16 @@ export class HiringProgramCompareFromJobPostComponent implements OnInit {
 			options: [],
 			validations: { exists: true },
 			answer: [`${this.matchingFormula?.comparison_order ?? ''}`],
+		};
+
+		this.jobLevelMismatchComparisonOrder = {
+			key: 'job_level_mismatch_comparison_order',
+			label: 'settings.hiring_program.job_level_mismatch_comparison_order',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			config: { removeControllerOnDestroy: true },
+			options: [],
+			validations: { exists: true },
+			answer: [`${this.matchingFormula?.job_level_mismatch_comparison_order ?? ''}`],
 		};
 	}
 

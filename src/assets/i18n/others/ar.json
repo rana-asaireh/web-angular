@@ -33,6 +33,7 @@
         "keep_your_browser_uptodate": "حافظ على المستعرض الخاص بك محدثاً",
         "keep_your_browser_uptodate_hint": "يعد تحديث متصفح الإنترنت الخاص بك أمرًا مهمًا للأمان ولضمان عرض صفحات الويب بشكل صحيح. تتلقى متصفحات الويب تحديثات هامة متكررة تهدف إلى إصلاح الثغرات الأمنية المعروفة وغيرها من المشكلات.",
         "dont_share_your_information_with_others": "لا تشارك معلوماتك مع الآخرين",
+        "this_is_hidden_field" :"هذا حقل مخفي ولن يكون مرئيًا للمستخدمين.",
         "dont_share_your_information_with_others_hint": "طلب المعلومات الشخصية هو علامة تحذير. سيطلب عدد قليل من الشركات/مواقع الويب (إن وجدت) معلومات مالية أو شخصية حساسة منك عبر البريد الإلكتروني.",
         "share_info_first_step": "عندما يطلب منك شخص ما هذه المعلومات عبر البريد الإلكتروني، يجب أن تكون حذرًا من دوافعه.",
         "share_info_second_step": "ابذل قصارى جهدك للحفاظ على خصوصية معلوماتك الشخصية.",
@@ -154,6 +155,7 @@
         "download_all": "تحميل الكل",
         "or": "أو",
         "advanced_filter": "تصفية متقدم",
+        "present": "حتى الآن",
         "create": "إنشاء",
         "back": "عودة",
         "notification" :"الاشعارات",
@@ -217,6 +219,7 @@
         "type_something_and_search_for_candidates": "اكتب شيئًا وابحث عن المرشحين",
         "mb_are_accepted":"ميغا بايت مسموحة.",
         "comma_v4":"، ",
+        "comma_arabic": "، ",
         "export_to_excel_message": "جاري إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
         "mb_are_accepted_v1":"ميغا بايت مسموحة",
         "approved": "تمت الموافقة",
@@ -242,6 +245,12 @@
         "delete_banned_candidate_modal_body": "هل أنت متأكد من حذف هذا الحظر؟",
         "candidate_banned_successfully": "تم حظر المرشح بنجاح",
         "banned_candidate_updated_successfully": "تم تحديث بيانات الحظر بنجاح",
-        "candidate_unbanned_successfully": "تم رفع الحظر عن المرشح بنجاح"
+        "candidate_unbanned_successfully": "تم رفع الحظر عن المرشح بنجاح",
+        "user_type":{
+            "Jobseeker": "الباحث عن العمل",
+            "Admin": "المشرف",
+            "Agency": "الوكالة",
+            "SystemUser": "مدير النظام"
+        }
     }
 }

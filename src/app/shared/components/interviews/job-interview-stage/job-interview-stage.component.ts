@@ -24,7 +24,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
@@ -37,7 +37,6 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
-import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -47,7 +46,7 @@ import { InterviewDateTimePopUpComponent } from '../interview-slot-details/inter
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
-import { Observable, map } from 'rxjs';
+import { Observable, finalize, map } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute } from '@angular/router';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -74,6 +73,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
 	@Output() rejectAcceptInterviewDefault: EventEmitter<any> = new EventEmitter();
 	@Output() interviewModalClosed: EventEmitter<void> = new EventEmitter();
+	@Output() setIsInterviewLoading: EventEmitter<boolean> = new EventEmitter<boolean>();
 	@Output() suggestDatesSubmitted: EventEmitter<void> = new EventEmitter();
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
@@ -222,25 +222,31 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	loadInterview(jobApplicationId: string): void {
+		this.setIsInterviewLoading.emit(true);
 		this.jobsService
 			.getActiveInterview(jobApplicationId, {
 				active_interview: 'active',
 				stage: this.jobItem.current_stage.stage._id,
 			})
-			.subscribe(data => {
-				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
-				this.interview = responseData.docs[0];
-				if (this.interview) {
-					this.fillInterviewData();
-				}
-				this.isLoading = false;
+			.subscribe({
+				next: data => {
+					const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
+					this.interview = responseData.docs[0];
+					if (this.interview) {
+						this.fillInterviewData();
+					}
+					this.setIsInterviewLoading.emit(false);
+					this.isLoading = false;
+				},
+				error: () => {
+					this.setIsInterviewLoading.emit(false);
+					this.isLoading = false;
+				},
 			});
 	}
 
 	fillInterviewData(): void {
-		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
-		this.timeZoneOffset =
-			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+		this.timeZoneOffset = this.timeZoneService.getTimezoneOffset(this.interview.details.timezone);
 		this.interviewEndTime = new Date(this.interview.details.time);
 		this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
 		this.slots = this.interview.slots.sort(
@@ -345,11 +351,13 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 		this.getExtraFields(this.interview._id).subscribe((fields: DynamicInput[]) => {
 			const modalReference = this.modalService.open(ModalComponent);
+			this.interviewActionModal = modalReference;
 
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.inputs = fields;
 			modalReference.componentInstance.submitLabel = 'others.accept';
 			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.closeModalOnSubmit = false;
 			modalReference.componentInstance.header = this.translate.instant(
 				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_title',
 			);
@@ -357,23 +365,25 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				'job_seeker.' + (fields?.length ? 'fill_and_' : '') + 'accept_interview_confirmation_body',
 			);
 
-			modalReference.result
-				.then(formValue => {
-					formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
-					// accept interview
-					this.acceptOrRejectInterview({
-						action: 'accept',
-						selectedSlot:
-							this.interview.type === INTERVIEW_TIME_TYPE.FIXED
-								? this.interview.slots[0]._id
-								: this.slotForm.value.slotsRadio,
-						reason: '',
-						extraFieldValues: formValue,
-					});
-				})
-				.catch(() => {
-					this.interviewModalClosed.emit();
+			modalReference.componentInstance.formSubmitted.subscribe((formValue: any) => {
+				modalReference.componentInstance.isLoading = true;
+				formValue = this.extraFieldsService.formatPayloadToApi(formValue, fields);
+				// Accept interview
+				this.acceptOrRejectInterview({
+					action: 'accept',
+					selectedSlot:
+						this.interview.type === INTERVIEW_TIME_TYPE.FIXED
+							? this.interview.slots[0]._id
+							: this.slotForm.value.slotsRadio,
+					reason: '',
+					extraFieldValues: formValue,
+					modalRef: modalReference,
 				});
+			});
+
+			modalReference.result.finally(() => {
+				this.resetAndCloseInterviewLoading();
+			});
 		});
 	}
 
@@ -405,13 +415,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					}),
 			});
 		};
-	}
-
-	reasonFormSubmitted(modal: NgbActiveModal): void {
-		this.reasonForm.markAllAsTouched();
-		if (this.reasonForm.valid) {
-			modal.close();
-		}
+		this.interviewActionModal.result.finally(() => {
+			this.resetAndCloseInterviewLoading();
+		});
 	}
 
 	selectInterviewTime(): void {
@@ -543,11 +549,13 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		selectedSlot,
 		reason,
 		extraFieldValues,
+		modalRef,
 	}: {
 		action: 'accept' | 'reject';
 		selectedSlot?: string;
 		reason: string;
 		extraFieldValues?: { [key: string]: string | number };
+		modalRef?: NgbModalRef;
 	}): void {
 		let body: any = {};
 		if (!selectedSlot) {
@@ -562,26 +570,35 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 			body.extra_fields = extraFieldValues;
 		}
 
-		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(
-			data => {
-				if (data) {
-					const msg =
-						action === 'accept'
-							? 'job_seeker.interview_accepted_successfully'
-							: 'job_seeker.interview_rejected_successfully';
-					this.toastService.show(this.translate.instant(msg), {
-						classname: 'bg-success text-light',
-					});
-					if (!this.easyApproval) {
-						this.loadInterview(this.jobItem._id);
+		this.jobsService
+			.acceptOrRejectInterview(this.interview._id, body)
+			.pipe(
+				finalize(() => {
+					// Always runs on complete or error
+					modalRef?.componentInstance && (modalRef.componentInstance.isLoading = false);
+				}),
+			)
+			.subscribe({
+				next: data => {
+					if (data) {
+						const msg =
+							action === 'accept'
+								? 'job_seeker.interview_accepted_successfully'
+								: 'job_seeker.interview_rejected_successfully';
+						this.toastService.show(this.translate.instant(msg), {
+							classname: 'bg-success text-light',
+						});
+						if (!this.easyApproval) {
+							this.loadInterview(this.jobItem._id);
+						}
 					}
-				}
-				this.actionClicked.emit();
-			},
-			() => {
-				this.interviewModalClosed.emit();
-			},
-		);
+					this.actionClicked.emit();
+					modalRef?.close();
+				},
+				error: () => {
+					this.interviewModalClosed.emit();
+				},
+			});
 	}
 
 	handleInterviewAction({
@@ -633,13 +650,17 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				this.loadInterview(this.jobItem._id);
 			},
 			() => {
-				this.setInterviewActionModalLoading(false);
-				this.isLoading = false;
-				this.interviewModalClosed.emit();
+				this.resetAndCloseInterviewLoading();
 			},
 			() => {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	resetAndCloseInterviewLoading(): void {
+		this.setInterviewActionModalLoading(false);
+		this.isLoading = false;
+		this.interviewModalClosed.emit();
 	}
 }

@@ -229,7 +229,7 @@
 
 			<div *ngIf="adapter?.uploadProgress !== 100" class="d-flex flex-column flex-grow-1 mt-2 w-100">
 				<div class="d-flex flex-row justify-content-between file-name">
-					<span class="fs-14">{{ truncate(fileItem.fileName, 20) }}</span>
+					<span class="fs-14">{{ truncate({ str: fileItem.fileName, num: 20 }) }}</span>
 					<span class="ri-close-fill cursor-pointer" (click)="removeFiles()"> </span>
 				</div>
 				<div class="d-flex flex-row">
@@ -391,7 +391,14 @@
 		<span class="drag-drop-text drag-drop-hint">
 			{{ 'others.only' | translate }}
 			<span [title]="uploader.fileExtensions.toString()">
-				{{ ' ' + truncate(uploader.fileExtensions.join(translateService.instant('others.comma_v4')), 26) }}
+				{{
+					' ' +
+						truncate({
+							str: uploader.fileExtensions.join(translateService.instant('others.comma_v4')),
+							num: 26,
+							withDots: true
+						})
+				}}
 			</span>
 			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize
 			}}{{ 'others.mb_are_accepted_v1' | translate }}

@@ -13,6 +13,7 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 	@Input() formInitialValue: any;
 	@Input() jobPostId = '';
 	@Input() schemas: InputBase<string>[] = [];
+	@Input() disabled = false;
 	@Output() fileUploaded = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() emailUpdated = new EventEmitter<any>();

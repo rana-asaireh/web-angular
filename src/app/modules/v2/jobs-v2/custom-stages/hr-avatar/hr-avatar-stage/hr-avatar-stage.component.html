@@ -1,0 +1,36 @@
+<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true" [showHeader]="false" class="h-100">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column w-100">
+			<div class="border-bottom px-3 py-2 mt-2">
+				<h6>{{ 'technical_settings.hr_avatar_integration.list_of_catalog' | translate }}</h6>
+			</div>
+			<div *ngIf="!assessmentStatusResult?.Summary" class="d-flex flex-wrap align-items-end pb-4 px-3 mt-3">
+				<hyr-dynamic-input-painter
+					[inputData]="assessmentPackages"
+					[formGroup]="formGroup"
+					[disabled]="!editableMode"
+					class="col-12 col-md-10 p-0 pr-2"
+				></hyr-dynamic-input-painter>
+				<hyr-button
+					class="w-100 col-12 col-md-2 p-0"
+					label="technical_settings.hr_avatar_integration.submit"
+					size="btn-lg"
+					[block]="true"
+					[loading]="isLoading"
+					[disabled]="!editableMode || !getSelectedAssessmentValue()"
+					(clicked)="submitAssessment()"
+				></hyr-button>
+			</div>
+
+			<div *ngIf="!!assessmentStatusResult?.Summary" class="pb-4 px-3 mt-3">
+				<hyr-hr-avatar-status-item
+					[hrAvatarStatusItemName]="assessmentStatusResult?.AssessmentResult?.AssessmentStatus?.StatusName"
+					[hrAvatarStatusItem]="assessmentStatusResult?.Summary"
+					[hrAvatarStatusPercent]="
+						assessmentStatusResult?.AssessmentResult?.AssessmentStatus?.PercentComplete
+					"
+				></hyr-hr-avatar-status-item>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

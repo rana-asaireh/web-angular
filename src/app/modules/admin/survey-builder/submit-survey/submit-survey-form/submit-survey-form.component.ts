@@ -124,7 +124,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			// add new criteria form to the list
 			this.criteriaFormsList.categories.push({
 				_id: this.removeSpaces(event.input.key),
-				name: event.input.label,
+				name: event.input.key,
 				display_name: event.input.label,
 			});
 		} else {
@@ -317,7 +317,8 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	}
 
 	removeCategory(index: number) {
-		this.criteriaForms.removeControl(this.removeSpaces(this.criteriaFormsList.categories[index].name));
+		const category = this.criteriaFormsList?.categories[index];
+		this.criteriaForms.removeControl(this.removeSpaces(category.name));
 		this.criteriaFormsList.categories.splice(index, 1);
 		this.surveyDetails?.categories.splice(index, 1);
 		//retrigger child component

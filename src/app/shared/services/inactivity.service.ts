@@ -11,10 +11,19 @@ export class InactivityService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	clickListening(ExpirdTokenTime: number) {
+	clickListening({
+		expiredTokenTime,
+		isHandleTokenRefresh,
+	}: {
+		expiredTokenTime: number;
+		isHandleTokenRefresh: boolean;
+	}) {
 		const documentClickObservable = fromEvent(window, 'click');
 		this.documentClickSubscription = documentClickObservable.subscribe(() => {
-			this.validateUserLastActivity(ExpirdTokenTime);
+			if (isHandleTokenRefresh) {
+				this.validateUserLastActivity(expiredTokenTime);
+			}
+			this.handleUserDataWhenChanged();
 		});
 	}
 
@@ -35,7 +44,7 @@ export class InactivityService {
 	}
 
 	handleUserDataWhenChanged(): void {
-		if (this.currentUserService.previousUserDataSetId !== this.currentUserService.getUserData()?.userDataSetId) {
+		if (this.currentUserService.currentUserDataSetId !== this.currentUserService.getUserData()?.userDataSetId) {
 			location.replace(this.currentUserService.getUserDefaultPage());
 		}
 	}
