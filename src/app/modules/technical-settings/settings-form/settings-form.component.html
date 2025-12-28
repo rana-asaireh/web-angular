@@ -561,11 +561,6 @@
 						[inputData]="enableCvConfirmationOnApply"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						class="d-flex w-100"
-						[inputData]="aiPoweredCvDownload"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
@@ -676,6 +671,13 @@
 							[websiteSettings]="websiteSettings"
 						></hyr-linkedin-settings>
 					</div>
+					<div class="my-3">
+						<hr />
+						<hyr-google-ai-cv-parser
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-google-ai-cv-parser>
+					</div>
 					<hr />
 					<h6>
 						{{ 'technical_settings.currency_exchange_settings' | translate }}
@@ -752,6 +754,13 @@
 				<div class="w-100 my-3">
 					<hyr-dynamic-input-painter
 						[inputData]="weightedForm"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="weightedFormUpdated({ value: $event?.event?.control?.value })"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="w-100 my-3" *ngIf="formGroup?.value?.weighted_form_enabled">
+					<hyr-dynamic-input-painter
+						[inputData]="enableAllApplicantsScoreView"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>

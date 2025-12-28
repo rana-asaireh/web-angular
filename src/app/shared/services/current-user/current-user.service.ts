@@ -46,7 +46,7 @@ export class CurrentUserService {
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	hostname = window.location.hostname;
-	previousUserDataSetId?: number;
+	currentUserDataSetId?: number;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -56,7 +56,7 @@ export class CurrentUserService {
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
-		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
+		this.currentUserDataSetId = this.getUserData()?.userDataSetId;
 	}
 
 	async switchPreferredLanguage(lang: string): Promise<void> {
@@ -269,13 +269,8 @@ export class CurrentUserService {
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
-		if (!this.previousUserDataSetId) {
-			this.previousUserDataSetId = random;
-			userData.userDataSetId = random;
-		} else {
-			this.previousUserDataSetId = userData.userDataSetId;
-			userData.userDataSetId = random;
-		}
+		this.currentUserDataSetId = random;
+		userData.userDataSetId = random;
 	}
 
 	/**
@@ -719,6 +714,7 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
+		return;
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');

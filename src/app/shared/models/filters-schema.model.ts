@@ -5,4 +5,7 @@ export interface FiltersSchema {
 	label: string;
 	isDateRangeSchema?: boolean;
 	filter_inputs: DynamicInput[];
+	config?: {
+		isPanelGroup?: boolean;
+	};
 }

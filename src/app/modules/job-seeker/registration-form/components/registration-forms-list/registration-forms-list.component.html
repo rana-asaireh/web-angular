@@ -116,7 +116,9 @@
 					</div>
 				</div>
 				<ng-template #popoverContent>
-					<div [innerHTML]="generatedFormDescription" onclick="event.stopPropagation();"></div>
+					<div onclick="event.stopPropagation();">
+						<hyr-html-preview [HTML]="generatedFormDescription"></hyr-html-preview>
+					</div>
 				</ng-template>
 			</div>
 		</div>

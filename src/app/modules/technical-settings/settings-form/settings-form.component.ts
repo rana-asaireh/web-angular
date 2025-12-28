@@ -360,16 +360,6 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	aiPoweredCvDownload: DynamicInput = {
-		key: 'ai_powered_cv_download',
-		label: 'technical_settings.ai_powered_cv_download',
-		value: false,
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-		},
-	};
 	canApplyCandidate = new Checkbox({
 		key: 'can_apply_candidate_to_job',
 		label: 'technical_settings.can_apply_candidate_to_job',
@@ -403,6 +393,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	bodyScriptsTextArea = new TextArea({
@@ -411,6 +402,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	hiddenFields: InputBase<string> = new Dropdown({
@@ -1020,7 +1012,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
-		label: 'technical_settings.rejected_offers_reshare_enabled',
+		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
 		validations: {
 			exists: true,
 		},
@@ -1413,6 +1405,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableAllApplicantsScoreView: DynamicInput = {
+		key: 'enable_all_applicants_score_view',
+		label: 'technical_settings.enable_all_applicants_score_view',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -1708,6 +1710,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostMinimumEducation,
 			this.jobPostJobType,
 		]);
+		this.formGroup.addControl('this.companyDomain.key', new FormGroup({}));
 
 		combineLatest([
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
@@ -2006,6 +2009,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_all_applicants_score_view,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
 				attach_inviews_report_to_regret_email,
@@ -2016,7 +2020,6 @@ export class SettingsFormComponent implements OnInit {
 				suggest_interview_date,
 				interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled,
-				ai_powered_cv_download,
 				can_fill_evaluation_before_time,
 				enable_interviewer_suggested_dates,
 				enable_automatic_detection_timezone,
@@ -2103,6 +2106,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
@@ -2161,6 +2165,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
 					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
+					google_ai_cv_parser,
 				};
 			}
 
@@ -2215,6 +2220,11 @@ export class SettingsFormComponent implements OnInit {
 			this.enableJobseekerViewAsInternal = {
 				...this.enableJobseekerViewAsInternal,
 				value: enable_jobseeker_view_as_internal,
+			};
+			formValue.enable_all_applicants_score_view = enable_all_applicants_score_view;
+			this.enableAllApplicantsScoreView = {
+				...this.enableAllApplicantsScoreView,
+				value: enable_all_applicants_score_view,
 			};
 			formValue.can_recruiter_accept_interview = can_recruiter_accept_interview;
 			formValue.on_hold_email_enabled = on_hold_email_enabled;
@@ -2293,7 +2303,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.suggest_interview_date = suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = interview_evaluation_approval_enabled;
 			formValue.evaluation_form_refill_enabled = evaluation_form_refill_enabled;
-			formValue.ai_powered_cv_download = ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = can_fill_evaluation_before_time;
 			formValue.enable_interviewer_suggested_dates = enable_interviewer_suggested_dates;
 			formValue.enable_automatic_detection_timezone = enable_automatic_detection_timezone;
@@ -2687,7 +2696,6 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_filter_from_candidate_side,
 				show_job_suggestions,
 				hide_my_jobs_from_candidate_side,
-				ai_powered_cv_download,
 				suggest_interview_date,
 				interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled,
@@ -2785,6 +2793,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
+				enable_all_applicants_score_view,
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
@@ -2793,6 +2802,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
@@ -2875,6 +2885,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
+				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,
@@ -2959,7 +2970,6 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_filter_from_candidate_side: !!hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!show_job_suggestions,
 				hide_my_jobs_from_candidate_side: !!hide_my_jobs_from_candidate_side,
-				ai_powered_cv_download,
 				suggest_interview_date,
 				interview_evaluation_approval_enabled: !!interview_evaluation_approval_enabled,
 				evaluation_form_refill_enabled:
@@ -3075,6 +3085,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				linkedin_job_posting_url,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
@@ -3454,6 +3465,12 @@ export class SettingsFormComponent implements OnInit {
 	jobseekerViewUpdated({ value }: { value: boolean }): void {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
+		}
+	}
+
+	weightedFormUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.formGroup.get('enable_all_applicants_score_view')?.patchValue(false);
 		}
 	}
 

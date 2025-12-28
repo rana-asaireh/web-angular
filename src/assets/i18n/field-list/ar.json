@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "stage_templates": "قالب المراحل",
+        "last_stage": "آخر مرحلة",
         "Is Internal": "مرشح داخلي",
         "on_hold":"قائمة التعليق",
         "from_internal_data_hub" : "من مركز البيانات الداخلي",
@@ -359,6 +361,7 @@
         "country_of_issue": "بلد الاصدار",
         "action_type": "نوع اﻹجراء",
         "module": "الوحدة",
+        "requisition_type": "نوع الطلب",
         "budgeted_vacancy_approval": "الموافقة على الوظائف الشاغرة",
         "XLSX": "Xlsx",
         "XLS": "Xls",
@@ -366,6 +369,7 @@
         "DOC": "Doc",
         "DOCX": "Docx",
         "IMAGE": "Images",
-        "VIDEO": "Videos"
+        "VIDEO": "Videos",
+        "limited_alignment": "مطابقة محدودة"
     }
 }

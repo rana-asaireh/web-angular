@@ -133,7 +133,8 @@
 					(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
 						!formGroup.value.filter) ||
 					(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD &&
-						!isFileUploadedSuccessfully)
+						!isFileUploadedSuccessfully) ||
+					bulkFeedbackSubmitting
 				"
 				label="talent_acquisition.send"
 			></hyr-button>

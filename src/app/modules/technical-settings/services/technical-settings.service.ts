@@ -112,4 +112,33 @@ export class TechnicalSettingsService {
 	setTemporaryUserPassword({ body }: { body: { email: string; password: string } }): Observable<{}> {
 		return this.http.post(apiPaths.technicalSupport.setTemporaryPassword, body);
 	}
+
+	getModules(): Observable<string[]> {
+		return this.http.get<string[]>(apiPaths.technicalSupport.getModules);
+	}
+
+	getModulesIds({
+		model,
+		term = '',
+	}: {
+		model: string;
+		term?: string;
+	}): Observable<{ docs: { _id: string; name: string }[] }> {
+		return this.http.get<{ docs: { _id: string; name: string }[] }>(
+			apiPaths.technicalSupport.getModuleIds.replace('{id}', model),
+			{
+				params: { term },
+			},
+		);
+	}
+
+	verifyCurrentUserPassword({ password }: { password: string }): Observable<{ valid: boolean }> {
+		return this.http.post<{ valid: boolean }>(apiPaths.technicalSupport.verifyCurrentUserPassword, { password });
+	}
+
+	deleteIdsFromModule({ model, ids, password }: { model: string; ids: string[]; password: string }): Observable<{}> {
+		return this.http.delete(apiPaths.technicalSupport.deleteIdsFromModule.replace('{id}', model), {
+			body: { ids, password },
+		});
+	}
 }

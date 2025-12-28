@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "applied_date": "تاريخ التقديم",
         "sign_offer_date":"تاريخ توقيع العرض",
         "interview_date" :"تاريخ المقابلة",
         "job_code" : "رمز الوظيفة",

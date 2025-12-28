@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @Component({
 	selector: 'hyr-wild-slider',
@@ -18,7 +19,7 @@ export class WildSliderComponent implements AfterViewInit {
 	valueChangedEmitter: Subject<string> = new Subject<string>();
 	document = document;
 	subscription: Subscription | undefined;
-	constructor() {
+	constructor(private safeHtmlPipe: SafeHtmlPipe) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -59,7 +60,7 @@ export class WildSliderComponent implements AfterViewInit {
 		const setValue = () => {
 			const newValue = Number(((range?.value - range?.min) * 100) / (range.max - range.min));
 			const newPosition = 16 - newValue * 0.32;
-			tooltip.innerHTML = `<span>${range.value}</span>`;
+			tooltip.innerHTML = this.safeHtmlPipe.transform(`<span>${range.value}</span>`);
 			document.dir === 'ltr'
 				? (tooltip.style.left = `calc(${newValue}% + (${newPosition}px))`)
 				: (tooltip.style.right = `calc(${newValue}% + (${newPosition}px))`);

@@ -308,12 +308,12 @@
 						{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
 					</span>
 
-					<div
-						#benefitsEditor
-						class="p-3 primary-border primary-radius benefits-area word-break-all"
-						contenteditable
-						[innerHTML]="benefits.value | safeHtml"
-					></div>
+					<div #benefitsEditor contenteditable>
+						<hyr-html-preview
+							[HTML]="benefits.value"
+							classes="p-3 primary-border primary-radius benefits-area word-break-all"
+						></hyr-html-preview>
+					</div>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>

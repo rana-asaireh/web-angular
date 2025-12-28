@@ -22,6 +22,7 @@ import { formInputSize } from '@shared/models/form-input.model';
 import { DynamicInputPainterService } from '@shared/components/input-builder/dynamic-input-painter/dynamic-input-painter.service';
 import { convertPatternStringToRegExp } from '@shared/utilities/regular-expression';
 import { SliderRangeService } from '@shared/components/slider-range/slider-range.service';
+import { stripHtmlTags } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -256,10 +257,27 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	}
 
 	onBlur(): void {
-		if (this.input.type !== 'password') {
-			this.dynamicInputPainterService.trimValue({ form: this.form, inputKey: this.input.key });
+		const control = this.form.controls[this.input.key];
+
+		if (this.input.type !== 'password' && control) {
+			this.dynamicInputPainterService.trimValue({
+				form: this.form,
+				inputKey: this.input.key,
+			});
+
+			if (
+				typeof control.value === 'string' &&
+				!this.input?.config?.pattern &&
+				!this.input?.config?.acceptHtmlTags
+			) {
+				control.setValue(stripHtmlTags({ value: control.value }), { emitEvent: false });
+			}
 		}
-		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
+
+		this.inputBlur.emit({
+			input: this.input,
+			control,
+		});
 	}
 
 	// TODO: to be enhanced later
