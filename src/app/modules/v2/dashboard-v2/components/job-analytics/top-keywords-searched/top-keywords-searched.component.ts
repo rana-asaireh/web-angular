@@ -59,7 +59,7 @@ export class TopKeywordsSearchedComponent implements OnInit {
 
 	reset($event: FormGroup): void {
 		$event.reset();
-		this.filtersV2Service.deleteQueryParameterFromCurrentRoute({ filterName: 'term' });
+		this.filtersV2Service.deleteQueryParameterFromCurrentRoute({ filterNames: ['term'] });
 	}
 
 	changePage(event: any): void {

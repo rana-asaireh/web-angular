@@ -13,7 +13,7 @@ import { BackButtonService } from '@shared/components/back/back.service';
 import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
-import { NextJsIntegrationService } from '@shared/services/integrations/next-js-integration.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -51,7 +51,7 @@ export class AppComponent implements OnInit {
 		}
 		this.checkCurrentUserCookieAndClearStorage();
 		this.getWebsiteSettings();
-		this.currentUserService.addGtmToDom();
+		// this.currentUserService.addGtmToDom();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();
@@ -75,15 +75,16 @@ export class AppComponent implements OnInit {
 	}
 
 	checkCurrentUserCookieAndClearStorage(): void {
-		//no need to check cookie if theres no user in storage
-		if (!this.currentUserService.getUserId()) {
-			return;
-		}
+		const hasUserInStorage = !!this.currentUserService.getUserId();
+
 		this.nextJsIntegrationService.getCookie({ cookieName: 'CURRENT_USER' }).subscribe({
 			next: (cookieValue: { hasCookie: boolean }) => {
-				if (!cookieValue.hasCookie) {
+				if (!cookieValue.hasCookie && hasUserInStorage) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					window.location.reload();
+				} else if (!hasUserInStorage && cookieValue.hasCookie) {
+					this.nextJsIntegrationService.deleteCookie({ cookieName: 'CURRENT_USER' }).subscribe();
+					return;
 				}
 			},
 		});

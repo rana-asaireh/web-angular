@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "all_applicants_scores": "درجات جميع المتقدمين",
+        "ai_analyzing" :"جار التحليل بالذكاء الاصطناعي",
+        "limited_alignment_description" :"استنادًا إلى تحليل المطابقة، لا يتوافق ملف المرشح بشكل قوي مع المتطلبات الأساسية لهذا الدور. النتيجة الإجمالية للتوافق أقل من الحد الأدنى المطلوب، مما يشير إلى وجود فجوات في المهارات أو الخبرة أو المؤهلات الخاصة بالوظيفة. ورغم وجود بعض نقاط التوافق الجزئي، إلا أن الملف لا يفي بشكل كافٍ بالمعايير التي نبحث عنها لهذا المنصب.",
+        "limited_alignment": "المطابقة محدودة",
         "candidate_put_on_hold":"تم وضع المرشح في قائمة التعليق",
         "candidate_release_from_on_hold":"تم إزالة المرشح من قائمة التعليق",
         "on_hold_status" : "قائمة التعليق",
@@ -10,6 +14,13 @@
         "candidate_put_on_hold_successfully" :"تم وضع المرشح في قائمة التعليق بنجاح",
         "candidate_released_from_on_hold_successfully":"تم إزالة المرشح من قائمة التعليق بنجاح",
         "recruitment_team": "فريق التوظيف",
+        "matching_rationale": "سبب المطابقة",
+        "candidate_cv": "السيرة الذاتية للمرشح",
+        "special_matching_score": "درجة المطابقة الخاصة",
+        "work_experience": "الخبرات العملية",
+        "ai_matching_percentage": "نسبة المطابقة بالذكاء الاصطناعي",
+        "education": "الخبرات العلمية",
+        "ai_skills": "المهارات",
         "handled_by_recruitment_team": "تمت المعالجة بواسطة فريق التوظيف",
         "should_be_handled_by_recruitment_team": "يجب أن تتم معالجة هذا العنصر بواسطة فريق التوظيف",
         "download_process_logs": "تنزيل سجلات العمليات",
@@ -20,6 +31,7 @@
         "education_information" : "معلومات التعليم",
         "define_incharges" : "تحديد المسؤولين",
         "submission_date" : "تاريخ الإرسال",
+        "submission_by": "تم الإرسال بواسطة",
         "schedule_interview" : "جدولة مقابلة",
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
         "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
@@ -170,7 +182,7 @@
         "end_date": "تاريخ الانتهاء",
         "s": "",
         "location": "موقع",
-        "active": "نشيط",
+        "active": "نشط",
         "professional_information": "معلومات مهنية",
         "educational_information": "معلومات التعليم",
         "demographically_information": "المعلومات الديموغرافية",
@@ -356,7 +368,7 @@
         "interview_channel": "قناة المقابلة",
         "interview_platform": "منصة المقابلة",
         "interview_channel.online_interview": "مقابلة عبر الإنترنت",
-        "interview_channel.face_to_face_interview": "مقابلة وجاهية",
+        "interview_channel.face_to_face_interview": "مقابلة حضورية",
         "interview_channel.telephonic": "مقابلة هاتفية",
         "address_details": "تفاصيل العنوان",
         "time_zone": "المنطقة الزمنية",
@@ -898,6 +910,7 @@
         "download_user_template": "تحميل نموذج المستخدمين",
         "feedback_questions": "أسئلة التغذية الراجعة",
         "question": "سؤال",
+        "feedback": "التغذية الراجعة",
         "candidates_invited_successfully": "تم دعوة المرشحين",
         "eligible_candidates": "المشرحون المؤهلون",
         "close_job_confirmation_message": "نقل هذا المرشح إلى مرحلة 'النجاح' سيؤدي إلى استيفاء جميع الشواغر لهذه الوظيفة. هل ترغب في إغلاق الوظيفة الآن؟",
@@ -906,6 +919,7 @@
           "reference_name": "اسم المرجع",
         "contact_date": "تاريخ التواصل",
         "employer": "جهة العمل",
-        "save_reference": "حفظ الملاحظات"
+        "save_reference": "حفظ الملاحظات",
+        "share_rejection_reason": "تضمين سبب الرفض في البريد الإلكتروني"
     }
 }

@@ -46,6 +46,17 @@ export class CloseJobPostModalComponent {
 			isSwitch: true,
 		},
 	};
+	sendRejectionReasonInput: DynamicInput = {
+		key: 'share_rejection_reason',
+		label: 'talent_acquisition.share_rejection_reason',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			removeControllerOnDestroy: true,
+		},
+	};
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.close_job_post_confirmation',
 		submitLabel: 'man_power_plan.yes',
@@ -58,16 +69,34 @@ export class CloseJobPostModalComponent {
 	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost({ closeJob }: { closeJob: boolean }): void {
+		this.formGroup.markAllAsTouched();
+		if (!this.formGroup.valid) {
+			return;
+		}
 		if (!closeJob) {
 			this.modal.close({ closeJob });
 			return;
 		}
-		const { send_email, send_to_unsuccessful, notify_hiring_managers } = this.formGroup.value;
+		const {
+			send_email,
+			send_to_unsuccessful,
+			notify_hiring_managers,
+			rejection_reason,
+			caused_by,
+			reason,
+			share_rejection_reason,
+		} = this.formGroup.value;
 		this.modal.close({
 			closeJob,
 			send_email: !!send_email,
 			move_to_unsuccessful_stage: !!send_to_unsuccessful,
 			notify_hiring_managers: !!notify_hiring_managers,
+			share_rejection_reason: !!share_rejection_reason,
+			...(send_to_unsuccessful && {
+				rejection_reason,
+				caused_by,
+				reason,
+			}),
 		});
 	}
 

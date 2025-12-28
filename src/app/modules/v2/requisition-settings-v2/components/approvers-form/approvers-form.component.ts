@@ -39,6 +39,8 @@ export class ApproversFormComponent implements OnInit {
 		config: {
 			multiple: true,
 			hideTopLabel: true,
+			appendToRelativeWrapper: true,
+			dropdownPosition: 'auto',
 		},
 		validations: {
 			exists: true,

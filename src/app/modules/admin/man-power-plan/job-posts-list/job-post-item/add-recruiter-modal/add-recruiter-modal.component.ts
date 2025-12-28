@@ -9,11 +9,13 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { OrgStructure } from '@shared/models/job-post.model';
+import { OrgStructure, RecruiterParam } from '@shared/models/job-post.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
+import { SearchEvent } from '@shared/models/dynamic-input.model';
+
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',
@@ -35,12 +37,13 @@ export class AddRecruiterModalComponent implements OnInit {
 		recruitersList: { id: number; value: string; key: string }[];
 	}[] = [];
 	recruitersList: AdminsList | null = null;
-	listOfRecruiters: Admin[] | null = null;
+	listOfRecruiters: Admin[] = [];
 	isRecruitersDropdownRequired = false;
 	recruitersListFormArray: FormArray = new FormArray([]);
 	controls: InputBase<string>[] = [];
 	jobsListExists = true;
 	recruitersDropdown!: InputBase<string>;
+	filterByOrg = false;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.add_recruiters_to_this_job',
 		isCloseButtonShown: false,
@@ -63,7 +66,10 @@ export class AddRecruiterModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.isRecruitersDropdownRequired = this.websiteSettingService.getWebsiteSettings().prevent_adding_job_without_recruiter;
+		const websiteSettings = this.websiteSettingService.getWebsiteSettings();
+		this.filterByOrg = websiteSettings.filter_by_org;
+		this.isRecruitersDropdownRequired = websiteSettings.prevent_adding_job_without_recruiter;
+
 		this.recruitersDropdown = this.jobPostListService.initializeRecruiterDropdown({
 			isBulkApprove: this.bulkApprove,
 			isRecruitersDropdownRequired: this.isRecruitersDropdownRequired,
@@ -127,11 +133,7 @@ export class AddRecruiterModalComponent implements OnInit {
 
 	prepareApiDataForBulkApprove(): void {
 		this.orgStructureList.forEach((orgStructure, index: number) => {
-			if (this.form.value.orgStructureRecruiters[index]?.recruiters) {
-				orgStructure.recruitersList = this.form.value.orgStructureRecruiters[index].recruiters;
-			} else {
-				orgStructure.recruitersList = [];
-			}
+			orgStructure.recruitersList = this.form?.value?.orgStructureRecruiters?.[index]?.recruiters || [];
 		});
 	}
 	onSubmit(): void {
@@ -166,31 +168,51 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	getAllRecruitersBasedOnSelectedOrgStructures(): void {
-		const orgStructuresId: string[] = [];
-		this.orgStructureList.forEach(orgStructure => {
-			orgStructuresId.push(orgStructure.orgStructure._id);
-		});
-		this.jobPostListService.getOrgStructuresRecruiters(orgStructuresId).subscribe((allRecruiters: Admin[]) => {
-			this.listOfRecruiters = allRecruiters;
-			this.initRecruitersList();
-		});
+		if (this.filterByOrg) {
+			const orgStructuresId: string[] = [];
+			this.orgStructureList.forEach(orgStructure => {
+				orgStructuresId.push(orgStructure.orgStructure._id);
+			});
+			this.jobPostListService.getOrgStructuresRecruiters(orgStructuresId).subscribe((allRecruiters: Admin[]) => {
+				this.listOfRecruiters = allRecruiters;
+				this.initRecruitersList();
+			});
+		} else {
+			const params = this.buildRecruiterParams();
+			this.usersService
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params)
+				.subscribe((allRecruiters: AdminsList) => {
+					this.listOfRecruiters = allRecruiters?.docs || [];
+					this.initRecruitersList();
+				});
+		}
 	}
 
 	initRecruitersList(): void {
 		/* TODO: remove this process to the backend side, the front end should receive
-			an object like this: : {orgStrId: string , recruiters: Admin[]}
-		*/
+           an object like this: : {orgStrId: string , recruiters: Admin[]}
+       */
 		this.controls = [];
-		this.listOfRecruiters?.forEach((recruiter, index) => {
-			recruiter.admin_org_structures.forEach(orgStructure => {
-				const orgStructureListIndex = this.orgStructureList.findIndex(
-					org => org.orgStructure._id === orgStructure,
-				);
-				const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
-				this.orgStructureList[orgStructureListIndex]?.recruitersList.push(recruiterOption);
+		if (this.filterByOrg) {
+			this.listOfRecruiters?.forEach((recruiter, index) => {
+				recruiter.admin_org_structures.forEach(orgStructure => {
+					const orgStructureListIndex = this.orgStructureList.findIndex(
+						org => org.orgStructure._id === orgStructure,
+					);
+					const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
+					this.orgStructureList[orgStructureListIndex]?.recruitersList.push(recruiterOption);
+				});
+				this.addRecruiters(index);
 			});
-			this.addRecruiters(index);
-		});
+		} else {
+			this.listOfRecruiters.forEach((recruiter, index) => {
+				const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
+				this.orgStructureList.forEach(orgStructure => {
+					orgStructure.recruitersList.push(recruiterOption);
+				});
+				this.addRecruiters(index);
+			});
+		}
 	}
 
 	convertAdminsToOptions(admins: Admin[]): Option[] {
@@ -203,21 +225,36 @@ export class AddRecruiterModalComponent implements OnInit {
 	setRecruitersInDropdown(): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (!options.length) {
+			const params = this.buildRecruiterParams();
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-					{ name: 'limit', value: '4000' },
-					{ name: 'status', value: 'active' },
-					{ name: 'org_structures', value: this.orgStructureId },
-				])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params)
 				.subscribe((allRecruiters: AdminsList) => {
-					allRecruiters.docs.forEach((recruiters: Admin, index: number) => {
-						this.recruitersDropdown.options?.push({
-							id: index,
-							value: recruiters.full_name,
-							key: recruiters._id,
-						});
-					});
+					this.recruitersDropdown.options = this.convertAdminsToOptions(allRecruiters.docs || []);
 				});
+		} else {
+			this.recruitersDropdown.options = options;
 		}
+	}
+
+	buildRecruiterParams({ extraParams = [] }: { extraParams?: RecruiterParam[] } = {}): RecruiterParam[] {
+		const params: RecruiterParam[] = [
+			{ name: 'limit', value: '4000' },
+			{ name: 'status', value: 'active' },
+		];
+
+		if (this.filterByOrg && this.orgStructureId) {
+			params.push({ name: 'org_structures', value: this.orgStructureId });
+		}
+
+		return [...params, ...extraParams];
+	}
+
+	recruitersDropdownSearch(event: SearchEvent): void {
+		const params = this.buildRecruiterParams({
+			extraParams: [{ name: 'name', value: event.data?.term || '' }],
+		});
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
+			event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
+		});
 	}
 }

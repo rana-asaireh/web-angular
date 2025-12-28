@@ -22,6 +22,8 @@ import { VersusBarComponent } from './versus-bar/versus-bar.component';
 import { CardsWithPercentagesComponent } from './cards-with-percentages/cards-with-percentages.component';
 import { AnalyticsInfoCardComponent } from './analytics-info-card/analytics-info-card.component';
 import { GenderCardsComponent } from './gender-cards/gender-cards.component';
+import { MatchingScoreComponent } from './matching-score/matching-score.component';
+import { ProgressCircularLoaderComponent } from './progress-circular-loader/progress-circular-loader.component';
 const components = [
 	SimpleInfoCardComponent,
 	InfoCardListComponent,
@@ -37,6 +39,8 @@ const components = [
 	CardsWithPercentagesComponent,
 	AnalyticsInfoCardComponent,
 	GenderCardsComponent,
+	MatchingScoreComponent,
+	ProgressCircularLoaderComponent,
 ];
 
 @NgModule({
