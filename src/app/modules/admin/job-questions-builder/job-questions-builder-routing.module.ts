@@ -5,10 +5,9 @@ import { SubmitJobQuestionGroupComponent } from './submit-job-question-group/sub
 import { UpdateGuard } from './guards/update.guard';
 import { CreateGuard } from './guards/create.guard';
 import { ListGuard } from './guards/list.guard';
-import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
-	{ path: '', component: JobQuestionsBuilderListComponent, canActivate: [ListGuard, NewVersionNavigationGuard] },
+	{ path: '', component: JobQuestionsBuilderListComponent, canActivate: [ListGuard] },
 	{ path: 'create', component: SubmitJobQuestionGroupComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: SubmitJobQuestionGroupComponent, canActivate: [UpdateGuard] },
 ];
