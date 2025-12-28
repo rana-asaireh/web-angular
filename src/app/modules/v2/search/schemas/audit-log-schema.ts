@@ -45,10 +45,10 @@ export const auditLogSchema: FiltersSchema[] = [
 		label: 'action_type',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, translationsPrefix: 'audit_log' },
+				config: { hideTopLabel: true, translationsPrefix: 'audit_log', multiple: true },
 				key: 'action_type',
 				label: 'action_type',
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: Object.values(AUDIT_ACTION_TYPE).map((actionType: string) => {
 					return {
 						_id: actionType,

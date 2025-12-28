@@ -191,7 +191,7 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
-			if (this.input.config?.markForCheck) {
+			if (this.input.config?.markForCheck || this.input.config?.isStandalone) {
 				this.cdr.markForCheck();
 			}
 		}, this.maxTimeToHideLoader);

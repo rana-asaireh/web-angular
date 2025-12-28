@@ -399,9 +399,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'other_search',
 				label: 'other_search',
@@ -427,7 +427,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						option: 'blacklisted',
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -438,9 +438,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'status',
 				label: 'status',
@@ -480,7 +480,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						},
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
