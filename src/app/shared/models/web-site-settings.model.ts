@@ -214,6 +214,7 @@ export interface WebsiteSettings {
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
+	shl_settings: ActiveService;
 }
 
 export type WebsiteSettingsTranslationsFields = {

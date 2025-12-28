@@ -46,6 +46,7 @@ export const STAGE_ACTIONS = {
 	ASSESSMENT: 'assessment',
 	WEIGHTED_FORM: 'weighted_form',
 	HR_AVATAR_INTEGRATION: 'hr_avatar_integration',
+	SHL: 'Shl',
 };
 
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';

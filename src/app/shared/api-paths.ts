@@ -1121,4 +1121,8 @@ export const apiPaths = {
 	nextJsIntegration: {
 		cookie: `${window.location.origin}/next-api/cookie`,
 	},
+	shl: {
+		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
+		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
+	},
 };

@@ -30,6 +30,8 @@ import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange
 import { GoogleAiCvParserComponent } from './settings-form/google-ai-cv-parser/google-ai-cv-parser.component';
 import { PowerBiSettingsComponent } from './settings-form/power-bi-settings/power-bi-settings.component';
 
+import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.component';
+
 @NgModule({
 	declarations: [
 		SettingsFormComponent,
@@ -57,6 +59,7 @@ import { PowerBiSettingsComponent } from './settings-form/power-bi-settings/powe
 		CurrencyExchangeRateComponent,
 		GoogleAiCvParserComponent,
 		PowerBiSettingsComponent,
+		ShlSettingsComponent,
 	],
 	imports: [
 		CommonModule,

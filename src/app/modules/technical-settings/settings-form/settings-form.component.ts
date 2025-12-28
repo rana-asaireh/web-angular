@@ -2113,6 +2113,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
 				reminder_working_days_management,
+				shl_settings,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2425,6 +2426,7 @@ export class SettingsFormComponent implements OnInit {
 					}),
 				});
 			}
+			this.setShlSettingsFormValues({ formValue, shlSettings: shl_settings });
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.selectedDocumentsUnderOffer = {
@@ -2813,6 +2815,7 @@ export class SettingsFormComponent implements OnInit {
 				share_rejection_reason_enabled,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
+				shl_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2834,6 +2837,10 @@ export class SettingsFormComponent implements OnInit {
 				linkedin_job_posting_url,
 				google_meet_client_id,
 				google_meet_client_secret,
+				shl_api_link,
+				shl_code,
+				shl_password,
+				shl_pushback_base_url,
 			} = this.formGroup.getRawValue();
 
 			this.isSubmitting = true;
@@ -3101,6 +3108,11 @@ export class SettingsFormComponent implements OnInit {
 					excluded_days: select_specific_days_to_skip_reminders,
 					excluded_dates: Object.values(this.selectSpecificDatesToSkipReminders.config?.selectedDates || {}),
 				},
+				shl_enabled,
+				shl_api_link,
+				shl_code,
+				shl_password,
+				shl_pushback_base_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3546,5 +3558,12 @@ export class SettingsFormComponent implements OnInit {
 					label: `others.user_type.${type}`,
 				};
 			});
+	}
+	setShlSettingsFormValues({ formValue, shlSettings }: { formValue: any; shlSettings?: ActiveService }): void {
+		formValue.shl_enabled = !!shlSettings?.enabled;
+		formValue.shl_api_link = shlSettings?.required_fields?.api_link;
+		formValue.shl_code = shlSettings?.required_fields?.code;
+		formValue.shl_password = shlSettings?.required_fields?.password;
+		formValue.shl_pushback_base_url = shlSettings?.required_fields?.pushback_base_url;
 	}
 }
