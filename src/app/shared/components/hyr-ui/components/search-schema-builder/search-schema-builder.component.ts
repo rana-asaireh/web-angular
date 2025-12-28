@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { INTERVIEW_TYPES } from '@shared/constants/general';
+import { INTERVIEW_TYPES, SHARED_OFFERS_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
@@ -390,9 +390,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			},
 			sharedOffersJobTitles: () => {
 				const queryParams = this.route.snapshot.queryParams;
+				const sharedOffersType = this.route.snapshot.data?.sharedType;
 				const offer_status = queryParams.status;
 				const param = {
 					term: name,
+					...(!!sharedOffersType && {
+						active: true,
+						shared_with_candidate: sharedOffersType === SHARED_OFFERS_TYPES.WITH_CANDIDATE,
+					}),
 					page: this.getPageForScroll(filterInput, loadMoreContent),
 					...(offer_status && {
 						offer_status,

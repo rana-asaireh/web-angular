@@ -26,6 +26,7 @@ import { PendingInterviewsSchedulingComponent } from '@v2/jobs-v2/interviews/com
 import { PendingInterviewSchedulingGuard } from '@v2/jobs-v2/interviews/guards/pending-interview-scheduling.guard';
 import { JobsBudgetVacancyApprovalGuard } from './job-posts-list/guards/job-budget-vacancy-approval.guard';
 import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
+import { SHARED_OFFERS_TYPES } from '@shared/constants/general';
 
 const routes: Routes = [
 	{
@@ -78,10 +79,12 @@ const routes: Routes = [
 					{
 						path: 'offer-requisitions',
 						component: JobsSharedOffersListV2Component,
+						data: { sharedType: SHARED_OFFERS_TYPES.OFFER_REQUISITION },
 					},
 					{
 						path: 'with-candidates',
 						component: JobsSharedOffersListV2Component,
+						data: { sharedType: SHARED_OFFERS_TYPES.WITH_CANDIDATE },
 					},
 				],
 			},
