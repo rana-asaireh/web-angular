@@ -354,7 +354,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		const payload = {
 			current_application_stage: this.activeStage?._id,
 			job_post: this.jobId,
-			selected_applications: this.isAllPagesSelected ? [] : this.selectedApplicantsIds || [],
+			selected_applications: this.selectedApplicantsIds || [],
 			all_applications: this.isAllPagesSelected,
 			search_query: this.generateSearchQuery(),
 		};
