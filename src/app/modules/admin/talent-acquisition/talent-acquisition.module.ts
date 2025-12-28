@@ -243,6 +243,7 @@ const declarations = [
 		ShlIntegrationModule,
 		HrAvatarIntegrationModule,
 		SharedCardsModule,
+		ShlIntegrationModule,
 	],
 	exports: [
 		declarations,
