@@ -7,7 +7,7 @@ import { getDashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
-import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
+import { DASHBOARD_JOB_SECTIONS, DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
@@ -322,6 +322,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	};
 	hasJobSourcingData = false;
 	isSiteMangerSystem = false;
+	DASHBOARD_JOB_STATUS = DASHBOARD_JOB_STATUS;
+	DASHBOARD_JOB_SECTIONS = DASHBOARD_JOB_SECTIONS;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -654,7 +656,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		return { ...this.route.snapshot.queryParams, ...((sectionKey && this.sectionsParams[sectionKey]) || {}) };
 	}
 
-	openDashboardModal(status: string): void {
+	openDashboardModal({ status, section }: { status: string; section?: string }): void {
 		if (status === DASHBOARD_JOB_STATUS.REFERRED_CANDIDATES) {
 			this.openReferredCandidatesModal();
 			return;
@@ -667,8 +669,28 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			this.initApplications();
 			return;
 		}
-		this.modal = this.dashboardV2Service.openJobDetailsModal(status);
-		this.initJobDetails(status);
+		this.modal = this.dashboardV2Service.openJobDetailsModal({
+			title: this.getTitleJobDetailsModal({ status, section }),
+			status,
+			section,
+		});
+		this.initJobDetails({ status, section });
+	}
+	getTitleJobDetailsModal({ status, section }: { status: string; section?: string }): string {
+		const defaultTitle = `dashboard.${status}_jobs${status === 'canceled' ? '_v1' : ''}`;
+		if (section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS) {
+			switch (status) {
+				case DASHBOARD_JOB_STATUS.PUBLISHED:
+					return 'dashboard.published_jobs_breakdown';
+				case DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE:
+					return 'dashboard.active_vacancies_breakdown_v2';
+				case DASHBOARD_JOB_STATUS.EXPIRED:
+					return 'dashboard.expired_vacancies_title';
+				default:
+					return defaultTitle;
+			}
+		}
+		return defaultTitle;
 	}
 
 	initApplications(): void {
@@ -726,20 +748,25 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			);
 	}
 
-	initJobDetails(status: string): void {
+	initJobDetails({ status, section }: { status: string; section?: string }): void {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
 		this.modal.componentInstance.paramInput = { searchInput: 'name' };
-		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
-		this.loadJobsDetails(status);
+		this.modal.componentInstance.dashboardFilterQueryString = {
+			...this.route.snapshot.queryParams,
+			...(section && {
+				section,
+			}),
+		};
+		this.loadJobsDetails(status, { section });
 		this.modal.componentInstance.pageChanged.subscribe(({ page, name }: FilterPayload) => {
-			this.loadJobsDetails(status, { page, name });
+			this.loadJobsDetails(status, { page, name, section });
 		});
 		this.modal.componentInstance.searchButtonClicked.subscribe(({ search }: FilterPayload) => {
-			this.loadJobsDetails(status, { page: 1, name: search });
+			this.loadJobsDetails(status, { page: 1, name: search, section });
 		});
 	}
 
-	loadJobsDetails(status: string, params: { page?: number; name?: string } = {}): void {
+	loadJobsDetails(status: string, params: { page?: number; name?: string; section?: string } = {}): void {
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
 			.getJobsDetails(status, { ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
@@ -748,6 +775,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					if (this.modal) {
 						this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
 							elastic,
+							status,
+							params?.section,
 						);
 						this.pagination.page = params?.page || 1;
 						this.pagination.collectionSize = elastic?.hits?.total?.value;
