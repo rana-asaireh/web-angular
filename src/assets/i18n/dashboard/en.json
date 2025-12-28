@@ -1,5 +1,6 @@
 {
 "dashboard": {
+    "applied_date": "Applied Date",
     "sign_offer_date":"Sign Offer Date",
     "interview_date" :"Interview Date",
     "job_code" : "Job Code",
