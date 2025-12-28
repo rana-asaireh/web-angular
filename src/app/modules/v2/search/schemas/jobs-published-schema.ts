@@ -17,26 +17,14 @@ export const jobsPublishedSchema = ({
 			filter_inputs: [
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
 						translationsPrefix: 'man_power_plan',
+						multiple: true,
 					},
 					key: 'requisition_type',
 					label: 'requisition_type',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-					answer: [],
-				},
-				{
-					config: {
-						hideTopLabel: true,
-						translationsPrefix: 'man_power_plan',
-					},
-					key: 'requisition_type',
-					label: 'requisition_type',
-					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
