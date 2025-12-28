@@ -129,7 +129,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						filterInput.key !== this.filtersV2Service.latestActiveFilter
 					) {
 						this.handleFilterOptionsTypes(aggregation || { buckets: [] }, filterInput);
-						this.filtersV2Service.filterOptionsCountController(filterInput);
+						if (filterInput.type === this.INPUTS_TYPES.MULTIPLE_CHOICES) {
+							this.filtersV2Service.filterOptionsCountController(filterInput);
+						}
 					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
