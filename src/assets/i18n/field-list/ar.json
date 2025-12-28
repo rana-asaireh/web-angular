@@ -361,6 +361,7 @@
         "country_of_issue": "بلد الاصدار",
         "action_type": "نوع اﻹجراء",
         "module": "الوحدة",
+        "requisition_type": "نوع الطلب",
         "budgeted_vacancy_approval": "الموافقة على الوظائف الشاغرة",
         "XLSX": "Xlsx",
         "XLS": "Xls",

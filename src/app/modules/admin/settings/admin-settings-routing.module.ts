@@ -6,7 +6,11 @@ import { IsNotEmployerSystemGuard } from '../guards/is-not-employer-system.guard
 import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
-	{ path: 'theme', component: ThemeComponent, canActivate: [AccessGuard, IsNotEmployerSystemGuard, NewVersionNavigationGuard] },
+	{
+		path: 'theme',
+		component: ThemeComponent,
+		canActivate: [AccessGuard, IsNotEmployerSystemGuard, NewVersionNavigationGuard],
+	},
 ];
 
 @NgModule({
