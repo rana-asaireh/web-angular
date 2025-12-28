@@ -3,11 +3,8 @@ import { Applicant, sharedApplicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { FilesService } from '@shared/services/files.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Stage } from '@shared/models/stages.model';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { TranslateService } from '@ngx-translate/core';
 import { environment } from 'src/environments/environment';
 import { MATCHING_SCORE_PENDING, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
@@ -35,12 +32,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	encodeURIComponent = encodeURIComponent;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
-	constructor(
-		public filesService: FilesService,
-		public modalService: NgbModal,
-		private toastService: ToastService,
-		private translateService: TranslateService,
-	) {}
+	constructor(public modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.aiMatchingThreshold = +environment.ADVANCED_AI_MATCHING_THRESHOLD || 70;
@@ -48,21 +40,6 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	get isApplicationCardClickable(): boolean {
 		return this.canViewApplicantDetails || this.openApplicationDetails;
-	}
-
-	downloadCV(): void {
-		const cvFile = this.applicantData.jobseeker?.cvs.find(cv => cv.default);
-		if (cvFile) {
-			this.filesService.downloadFile({
-				fileKey: encodeURIComponent(cvFile?.file),
-				fileName: cvFile?.file_name,
-			});
-		} else {
-			this.toastService.showToastMessage({
-				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
-				isWarning: true,
-			});
-		}
 	}
 
 	get workExperienceScore(): number {

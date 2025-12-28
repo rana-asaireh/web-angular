@@ -9,6 +9,7 @@ import {
 	selectInputSize,
 	textInputSize,
 } from '@shared/models/ui.model';
+import { SchemaConfig } from '@shared/models/dynamic-input.model';
 export interface FormInputConfig<T> {
 	value?: T;
 	key: string;
@@ -43,6 +44,8 @@ export interface FormInputConfig<T> {
 	horizontalOn?: breakPoints;
 	isWithTextTruncate?: boolean;
 	clearable?: boolean;
+	schemaConfig?: SchemaConfig;
+	acceptHtmlTags?: boolean;
 }
 
 export class InputBase<T = {}> {
@@ -57,6 +60,7 @@ export class InputBase<T = {}> {
 	type: FormInputConfig<T>['type'];
 	options: FormInputConfig<T>['options'];
 	config: FormInputConfig<T>['config'];
+	schemaConfig?: FormInputConfig<T>['schemaConfig'];
 	keyReference?: number;
 
 	constructor(options: FormInputConfig<T> = { key: '', label: '' }) {
@@ -71,6 +75,7 @@ export class InputBase<T = {}> {
 		this.type = options.type || '';
 		this.options = options.options || [];
 		this.config = options.config;
+		this.schemaConfig = options.schemaConfig;
 	}
 }
 

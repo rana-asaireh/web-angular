@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { StepModel } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-secondary-stepper',
@@ -7,7 +8,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	styleUrls: ['./secondary-stepper.component.scss'],
 })
 export class secondaryStepperComponent {
-	@Input() steps?: { levelName: string; unitName?: string }[];
+	@Input() steps?: StepModel[];
 	@Input() title = '';
 	@Input() highlightedStep = -1;
 	@Input() clickableUpToIndex = -1;

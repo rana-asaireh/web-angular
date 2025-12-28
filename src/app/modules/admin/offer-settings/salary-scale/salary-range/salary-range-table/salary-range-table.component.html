@@ -20,7 +20,9 @@
 				>
 					{{ cell.value }}
 				</td>
-				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.HIDDEN"></td>
+				<td *ngIf="cell.innerHtml && !cell.HIDDEN">
+					<hyr-html-preview [HTML]="cell.innerHtml || ''"></hyr-html-preview>
+				</td>
 				<td *ngIf="cell.EDIT || cell.DELETE">
 					<div class="d-flex align-items-center justify-content-end">
 						<hyr-update-delete-restore

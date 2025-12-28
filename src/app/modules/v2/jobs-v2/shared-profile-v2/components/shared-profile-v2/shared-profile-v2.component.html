@@ -45,6 +45,7 @@
 					<hyr-advanced-application-details
 						*ngIf="websiteSettings.enable_advanced_ai_matching"
 						[applicantData]="sharedApplication"
+						[websiteSettings]="websiteSettings"
 						[currentLanguage]="currentLang"
 						[numberOfSkillsToShow]="numberOfSkillsToShow"
 					></hyr-advanced-application-details>

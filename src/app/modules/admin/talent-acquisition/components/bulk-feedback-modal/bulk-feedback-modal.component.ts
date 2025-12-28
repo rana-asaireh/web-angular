@@ -319,9 +319,8 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const options = [];
 		const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 		if (
-			(!this.isSharedStage() &&
-				(!this.activeStage.actions?.length ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))) ||
+			!this.activeStage.actions?.length ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.stagesList[currentStageIndex]?.skippable
 		) {
@@ -636,6 +635,11 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 				hideTopLabel: true,
 			},
 		};
+	}
+
+	get isNextStageOnboardingStage(): boolean {
+		const actionName = this.nextStage?.actions?.[0]?.name || '';
+		return actionName === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 	}
 
 	canShowBccStakeholders(): void {
