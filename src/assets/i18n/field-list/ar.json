@@ -368,6 +368,7 @@
         "DOC": "Doc",
         "DOCX": "Docx",
         "IMAGE": "Images",
-        "VIDEO": "Videos"
+        "VIDEO": "Videos",
+        "limited_alignment": "مطابقة محدودة"
     }
 }

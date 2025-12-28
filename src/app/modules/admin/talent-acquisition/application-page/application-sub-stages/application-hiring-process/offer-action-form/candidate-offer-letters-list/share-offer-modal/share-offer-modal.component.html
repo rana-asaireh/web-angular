@@ -26,7 +26,7 @@
 			</p>
 			<form [formGroup]="formGroup">
 				<div class="row flex-column no-gutters">
-					<ng-container *ngIf="canUpdateApprovers && !approversUpdated">
+					<ng-container *ngIf="canUpdateApprovers && !approversUpdated && !isSharedWithApprovers">
 						<div class="border-bottom pb-4 my-3">
 							<hyr-form-input
 								[input]="approversLevelsCounter"
@@ -55,7 +55,10 @@
 					</ng-container>
 					<div
 						class="d-flex flex-column row-gap-2"
-						[ngClass]="{ 'my-3 border-top pt-3': hasExpirationDateStyles }"
+						[ngClass]="{
+							'my-3 border-top': hasExpirationDateStyles && !isSharedWithApprovers,
+							'pt-3': hasExpirationDateStyles || isSharedWithApprovers
+						}"
 						*ngIf="shouldDisplayOfferExpirationDate"
 					>
 						<hyr-dynamic-input-painter

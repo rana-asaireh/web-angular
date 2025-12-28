@@ -466,6 +466,28 @@
 					<div class="d-flex">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
+							[inputData]="enableReminderWorkingDaysManagement"
+							(checkboxUpdated)="enableReminderWorkingDaysManagementUpdated()"
+						>
+						</hyr-dynamic-input-painter>
+					</div>
+					<ng-container *ngIf="formGroup.value.enable_reminder_working_days_management">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectSpecificDaysToSkipReminders"
+						>
+						</hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="selectSpecificDatesToSkipReminders"
+							[formGroup]="formGroup"
+							(dateChanged)="selectSpecificDatesToSkipRemindersChanged({ date: $event.event.date })"
+						>
+						</hyr-dynamic-input-painter>
+					</ng-container>
+
+					<div class="d-flex">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
 							[inputData]="enableCandidateSuggestedInterviewDates"
 						>
 						</hyr-dynamic-input-painter>
@@ -612,7 +634,13 @@
 						[formGroup]="formGroup"
 						[websiteSettings]="websiteSettings"
 					></hyr-ms-teams-settings>
-
+					<div class="my-3">
+						<hr />
+						<hyr-power-bi-settings
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-power-bi-settings>
+					</div>
 					<div class="my-3">
 						<hr />
 						<hyr-zoom-settings
@@ -730,6 +758,13 @@
 				<div class="w-100 my-3">
 					<hyr-dynamic-input-painter
 						[inputData]="weightedForm"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="weightedFormUpdated({ value: $event?.event?.control?.value })"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="w-100 my-3" *ngIf="formGroup?.value?.weighted_form_enabled">
+					<hyr-dynamic-input-painter
+						[inputData]="enableAllApplicantsScoreView"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>

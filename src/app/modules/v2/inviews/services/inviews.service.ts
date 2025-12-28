@@ -66,10 +66,8 @@ export class InviewsService {
 		);
 	}
 
-	getInterviews(data: { apiLink: string }): Observable<InviewsLookup[]> {
-		return this.http.get<InviewsLookup[]>(
-			apiPaths.integrations.inviews.getInterviews.replace('{api}', data.apiLink),
-		);
+	getInterviews(): Observable<InviewsLookup[]> {
+		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getInterviews);
 	}
 
 	getBigFiveMapping(apiLink: string): Observable<BigFiveMapper> {

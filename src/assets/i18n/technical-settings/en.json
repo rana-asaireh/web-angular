@@ -1,5 +1,11 @@
 {
     "technical_settings": {
+        "enable_all_applicants_score_view" :"Enable All Applicants Score View",
+        "power_bi_api_key": "Power BI API Key",
+        "power_bi": "Power BI",
+        "power_bi_api_key_generate_confirmation": "Are you sure you want to generate a new Power BI API key? This action will invalidate the current key",
+        "power_bi_api_key_successfully_generated": "Power BI API Key has been successfully generated",
+        "api_key_generated": "Generate New Key",
         "enable_multi_level_approvals" :"Enable Multi-Level Approvals",
         "enable_multi_level_approvals_hint" :"After enabling multi-level approvals, disabling it later may cause data issues",
         "preferred_currency":"Preferred Currency",
@@ -96,7 +102,7 @@
         "enable_visibility_of_organization_structure_units": "Enable visibility of organization structure units",
         "offer_letters_settings": "Offer Letters Settings",
         "prevent_salary_range_in_offer_latters": "Prevent out of range salaries",
-        "rejected_offers_reshare_enabled": "Enable Re-Share of Rejected Offers",
+        "rejected_and_expired_offers_reshare_enabled": "Enable Re-Share of Rejected & Expired Offers",
         "allow_move_to_previous_stage_v1": "Allow move to previous stage",
         "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head_v1": "Scripts to be added to head",
@@ -146,6 +152,9 @@
         "website_settings": "Website Settings",
         "edit_landing_page": "Edit Landing Page",
         "hidden_fields": "Hidden Fields",
+        "enable_reminder_working_days_management": "Enable Reminder Working Days Management",
+        "select_specific_days_to_skip_reminders": "Select Specific Days to Skip Reminders",
+        "select_specific_dates_to_skip_reminders": "Select Specific Dates to Skip Reminders",
         "job_application": "Job Application",
         "can_apply_candidate_to_job": "Can Apply Candidate To Job",
         "can_click_on_number_of_application": "Enable show applications",
@@ -280,7 +289,8 @@
         "inviews": {
             "title": "Inviews Integration",
             "api_link_v1": "API Link",
-            "secret_key": "Secret Key"
+            "secret_key": "Secret Key",
+            "inviews_public_link": "Public API Link"
         },
         "hide_question_weight": "Hide question weight",
         "multi_employer_enabled": "Multi employer enabled",

@@ -20,7 +20,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { City } from '@shared/models/countries-and-cities.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, DynamicInputConfigs, SelectedDate } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -33,19 +33,22 @@ import {
 	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
 	HTTPS_URL_REGEX,
+	DAYS_OF_WEEK,
 } from '@shared/constants/general';
 
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE, OFFER_DOCUMENT_TYPES } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
 import { URL_REGEX } from '@shared/constants/regex';
+import { getDateString } from '@shared/utilities/dates';
+import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { USER_TYPES } from '@shared/constants/users';
 
@@ -400,6 +403,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	bodyScriptsTextArea = new TextArea({
@@ -408,6 +412,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	hiddenFields: InputBase<string> = new Dropdown({
@@ -1017,7 +1022,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
-		label: 'technical_settings.rejected_offers_reshare_enabled',
+		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
 		validations: {
 			exists: true,
 		},
@@ -1095,6 +1100,43 @@ export class SettingsFormComponent implements OnInit {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+		},
+	};
+
+	enableReminderWorkingDaysManagement: DynamicInput = {
+		key: 'enable_reminder_working_days_management',
+		label: 'technical_settings.enable_reminder_working_days_management',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	selectSpecificDaysToSkipReminders: DynamicInput = {
+		key: 'select_specific_days_to_skip_reminders',
+		label: 'technical_settings.select_specific_days_to_skip_reminders',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			isSearchable: false,
+			multiple: true,
+			removeControllerOnDestroy: true,
+		},
+		options: DAYS_OF_WEEK.map((value, index) => ({
+			_id: index.toString(),
+			option: value,
+		})),
+	};
+	selectSpecificDatesToSkipReminders: DynamicInput = {
+		key: 'select_specific_dates_to_skip_reminders',
+		label: 'technical_settings.select_specific_dates_to_skip_reminders',
+		type: INPUT_BUILDER_TYPES.DATE,
+		validations: {
+			min_date: 'now',
+		},
+		config: {
+			multiple: true,
+			customDatePicker: true,
 		},
 	};
 	enableVisibilityOfContractType: DynamicInput = {
@@ -1373,6 +1415,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enableAllApplicantsScoreView: DynamicInput = {
+		key: 'enable_all_applicants_score_view',
+		label: 'technical_settings.enable_all_applicants_score_view',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -1629,6 +1681,7 @@ export class SettingsFormComponent implements OnInit {
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
 		private stagesBuilderService: StagesBuilderService,
+		private joiningDateFieldService: JoiningDateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -1933,6 +1986,7 @@ export class SettingsFormComponent implements OnInit {
 				hidden_fields,
 				msteams_settings,
 				zoom_settings,
+				power_bi_settings,
 				inviews_settings,
 				default_currency_obj,
 				company_domain,
@@ -1965,6 +2019,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_all_applicants_score_view,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
 				attach_inviews_report_to_regret_email,
@@ -2066,6 +2121,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
+				reminder_working_days_management,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2174,6 +2230,11 @@ export class SettingsFormComponent implements OnInit {
 				...this.enableJobseekerViewAsInternal,
 				value: enable_jobseeker_view_as_internal,
 			};
+			formValue.enable_all_applicants_score_view = enable_all_applicants_score_view;
+			this.enableAllApplicantsScoreView = {
+				...this.enableAllApplicantsScoreView,
+				value: enable_all_applicants_score_view,
+			};
 			formValue.can_recruiter_accept_interview = can_recruiter_accept_interview;
 			formValue.on_hold_email_enabled = on_hold_email_enabled;
 			formValue.head_scripts = head_scripts;
@@ -2190,6 +2251,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_authority = msteams_settings?.required_fields?.authority;
 			formValue.zoom_enabled = !!zoom_settings?.enabled;
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
+			formValue.power_bi_enabled = power_bi_settings?.enabled;
+			formValue.power_bi_api_key = power_bi_settings?.required_fields?.api_key;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
 			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
@@ -2200,6 +2263,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.google_meet_client_secret = google_meet_settings?.required_fields?.client_secret;
 			formValue.inviews_enabled = !!inviews_settings?.enabled;
 			formValue.inviews_api_link = inviews_settings?.required_fields?.api_link;
+			formValue.inviews_public_link = inviews_settings?.required_fields?.public_link;
 			formValue.inviews_secret_key = inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = default_currency_obj?._id;
 			formValue.company_domain = company_domain || [];
@@ -2357,6 +2421,19 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
+			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			if (reminder_working_days_management?.excluded_days?.length) {
+				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
+					dayIndex => dayIndex?.toString(),
+				);
+			}
+			if (reminder_working_days_management?.excluded_dates) {
+				this.updateSelectSpecificDatesConfig({
+					selectedDates: this.joiningDateFieldService.convertFromSelectedDateToSelectedDates({
+						selectedDates: reminder_working_days_management.excluded_dates as SelectedDate[],
+					}),
+				});
+			}
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.selectedDocumentsUnderOffer = {
@@ -2594,6 +2671,7 @@ export class SettingsFormComponent implements OnInit {
 				can_apply_candidate_to_job,
 				msteams_enabled,
 				zoom_enabled,
+				power_bi_enabled,
 				inviews_enabled,
 				default_currency,
 				head_scripts,
@@ -2729,6 +2807,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
+				enable_all_applicants_score_view,
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
@@ -2741,6 +2820,8 @@ export class SettingsFormComponent implements OnInit {
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
+				enable_reminder_working_days_management,
+				select_specific_days_to_skip_reminders,
 			} = this.formGroup.value;
 
 			const {
@@ -2751,6 +2832,7 @@ export class SettingsFormComponent implements OnInit {
 				zoom_client_id,
 				zoom_client_secret,
 				inviews_api_link,
+				inviews_public_link,
 				inviews_secret_key,
 				company_domain,
 				user_domain_restriction,
@@ -2816,6 +2898,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
+				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,
@@ -2827,12 +2910,14 @@ export class SettingsFormComponent implements OnInit {
 				msteams_api_link,
 				msteams_client_id,
 				msteams_authority,
+				power_bi_enabled,
 				zoom_enabled,
 				zoom_api_link,
 				zoom_client_id,
 				zoom_client_secret,
 				inviews_enabled,
 				inviews_api_link,
+				inviews_public_link,
 				inviews_secret_key,
 				default_currency,
 				linkedin_job_posting_enabled,
@@ -3020,6 +3105,11 @@ export class SettingsFormComponent implements OnInit {
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
 				share_rejection_reason_enabled,
+				reminder_working_days_management: {
+					enabled: enable_reminder_working_days_management,
+					excluded_days: select_specific_days_to_skip_reminders,
+					excluded_dates: Object.values(this.selectSpecificDatesToSkipReminders.config?.selectedDates || {}),
+				},
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3344,6 +3434,37 @@ export class SettingsFormComponent implements OnInit {
 		hideJobRequestActionControl.patchValue(false);
 	}
 
+	enableReminderWorkingDaysManagementUpdated(): void {
+		const isEnabled = this.formGroup.get('enable_reminder_working_days_management')?.value;
+		if (!isEnabled) {
+			this.selectSpecificDaysToSkipReminders.answer = undefined;
+			this.updateSelectSpecificDatesConfig({
+				selectedDates: {},
+			});
+		}
+	}
+
+	private updateSelectSpecificDatesConfig(configUpdate: DynamicInputConfigs) {
+		this.selectSpecificDatesToSkipReminders = {
+			...this.selectSpecificDatesToSkipReminders,
+			config: {
+				...this.selectSpecificDatesToSkipReminders.config,
+				...configUpdate,
+			},
+		};
+	}
+
+	selectSpecificDatesToSkipRemindersChanged({ date }: { date: NgbDate }) {
+		const dateString = getDateString(date);
+		const selectedDates = { ...this.selectSpecificDatesToSkipReminders.config?.selectedDates };
+		if (selectedDates[dateString]) {
+			delete selectedDates[dateString];
+		} else {
+			selectedDates[dateString] = { ...date } as SelectedDate;
+		}
+		this.updateSelectSpecificDatesConfig({ selectedDates });
+	}
+
 	changeEnableLineScoreValue(): void {
 		const formControl = this.formGroup.controls?.[this.enableFivePointsEvaluationQuestionFields.key];
 		formControl.patchValue(!!!formControl.value);
@@ -3358,6 +3479,12 @@ export class SettingsFormComponent implements OnInit {
 	jobseekerViewUpdated({ value }: { value: boolean }): void {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
+		}
+	}
+
+	weightedFormUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.formGroup.get('enable_all_applicants_score_view')?.patchValue(false);
 		}
 	}
 

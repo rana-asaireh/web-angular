@@ -411,8 +411,9 @@ export class AgencyService {
 		const errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
 		errors.forEach((error: any) => {
 			let message = error?.msg || error || '';
-			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
-			const rowNumber = numberMatch ? +numberMatch[numberMatch.length - 1] : 0;
+			const param = error?.param || '';
+			const numberMatch = param.match(/\[(\d+)\]/);
+			const rowNumber = numberMatch ? Number(numberMatch[1]) + 1 : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
 			if (rowNumber) {
 				message = message.replace(regularExpression, '');

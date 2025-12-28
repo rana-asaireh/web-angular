@@ -6,6 +6,7 @@ import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
+import { SelectedDate } from '@shared/models/dynamic-input.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -79,6 +80,7 @@ export interface WebsiteSettings {
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
 	zoom_settings: ActiveService;
+	power_bi_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
@@ -183,6 +185,7 @@ export interface WebsiteSettings {
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
+	enable_all_applicants_score_view: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_advanced_ai_matching: boolean;
 	hiring_program_enabled: boolean;
@@ -206,6 +209,11 @@ export interface WebsiteSettings {
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	reminder_working_days_management: {
+		enabled: boolean;
+		excluded_days: number[];
+		excluded_dates: SelectedDate[];
+	};
 }
 
 export type WebsiteSettingsTranslationsFields = {

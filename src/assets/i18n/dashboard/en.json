@@ -1,5 +1,6 @@
 {
 "dashboard": {
+    "applied_date": "Applied Date",
     "sign_offer_date":"Sign Offer Date",
     "interview_date" :"Interview Date",
     "job_code" : "Job Code",
@@ -219,6 +220,7 @@
     "city_name":"City Name",
     "filled_vacancies_v1":"Filled Vacancies",
     "unfilled_vacancies":"Unfilled Vacancies",
+    "status": "Status",
     "male":"Male",
     "female":"Female",
     "by_gender":"By Gender",

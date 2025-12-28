@@ -121,6 +121,7 @@
         "ex_employee": "هل انت موظف سابق؟",
         "are_you_employee": "هل أنت موظف؟",
         "employee_id": "هوية الموظف",
+        "employee_number": "رقم الموظف",
         "id": "بطاقة تعريف",
         "enter_your_id_number": "أدخل رقم الهوية الخاص بك",
         "roles_and_responsibilities": "الادوار والمسؤوليات",

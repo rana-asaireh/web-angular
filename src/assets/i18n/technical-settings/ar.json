@@ -1,5 +1,11 @@
 {
     "technical_settings": {
+        "enable_all_applicants_score_view" :"تفعيل عرض درجات جميع المتقدمين",
+        "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
+        "power_bi": "Power BI",
+        "power_bi_api_key_successfully_generated": "تم إنشاء مفتاح Power BI API بنجاح",
+         "power_bi_api_key_generate_confirmation": "هل أنت متأكد من رغبتك في إنشاء مفتاح API جديد لـ Power BI؟ هذا الإجراء سيقوم بإلغاء صلاحية المفتاح الحالي",
+        "api_key_generated": "إنشاء مفتاح جديد",
         "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
         "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
@@ -106,7 +112,7 @@
         "enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
-        "rejected_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة",
+        "rejected_and_expired_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة والمنتهية",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "fake_emails_restriction": "تقييد نطاقات البريد الإلكتروني الوهمية",
@@ -145,6 +151,9 @@
         "website_settings": "إعدادات الموقع",
         "edit_landing_page": "تحرير الصفحة الرئيسية",
         "hidden_fields": "الحقول المخفية",
+        "enable_reminder_working_days_management": "تفعيل إدارة أيام العمل للتذكيرات",
+        "select_specific_days_to_skip_reminders": "اختر أياماً محددة لتخطي إرسال التذكيرات",
+        "select_specific_dates_to_skip_reminders": "اختر تواريخ محددة لتخطي إرسال التذكيرات",
         "job_application": "طلب الوظيفة",
         "can_apply_candidate_to_job": "تقديم مرشح للوظيفة",
         "can_click_on_number_of_application": "تفعيل رؤية الوظائف",
@@ -286,7 +295,8 @@
         "inviews": {
             "title": "إنفيوز",
             "api_link_v1": "رابط واجهة برمجة التطبيقات",
-            "secret_key": "المفتاح السري"
+            "secret_key": "المفتاح السري",
+            "inviews_public_link": "رابط واجهة برمجة التطبيقات العامة"
         },
         "hide_question_weight": "إخفاء وزن السؤال",
         "upload_cv_educational_qualification_required": " تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",

@@ -91,15 +91,16 @@
 							<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 								<!-- ngIf condition is same as isInputFieldVisible function -->
 								<ng-container
-									*ngIf="
-						section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
-							? filtersV2Service.canShowSectionFilter({
-									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibilityDependsOn,
-									websiteSettings: this.websiteSettings,
-									section,
-									listOfCustomizedFilters
-							  })
-							: true
+									*ngIf="section?.schemaConfig?.hideFilterSection
+    ? false
+    : section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
+      ? filtersV2Service.canShowSectionFilter({
+          fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibilityDependsOn,
+          websiteSettings: this.websiteSettings,
+          section,
+          listOfCustomizedFilters
+        })
+      : true
 					"
 									[ngTemplateOutlet]="filterContent"
 									[ngTemplateOutletContext]="{ section: section, filter: filter }"
@@ -129,7 +130,13 @@
 						: ''
 				"
 			></hyr-filters-v2>
-			<div class="d-flex gap-1 mb-3" *ngIf="section.type === INPUTS_TYPES.MULTIPLE_CHOICES">
+			<div
+				class="d-flex gap-1 mb-3"
+				*ngIf="
+					section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+					section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+				"
+			>
 				<p
 					*ngIf="section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT"
 					[id]="section.key"

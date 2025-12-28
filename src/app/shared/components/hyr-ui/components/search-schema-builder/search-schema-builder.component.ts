@@ -149,12 +149,58 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				) {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
 						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-							filterName: filterKey,
+							filterNames: [filterKey],
 						});
 					});
 				}
+				if (filterInput.schemaConfig?.hidesAndResetsFiltersWhenHasValue?.length) {
+					this.handleDynamicFilterDependencies({ filter, filterInput });
+				}
 				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 			});
+		});
+	}
+
+	handleDynamicFilterDependencies({
+		filter,
+		filterInput,
+	}: {
+		filter: FiltersSchema;
+		filterInput: DynamicInput;
+	}): void {
+		const hasValue = !!filterInput.answer?.length;
+		const affectedFilters = filterInput.schemaConfig?.hidesAndResetsFiltersWhenHasValue;
+
+		if (!affectedFilters?.length) {
+			return;
+		}
+
+		filter.filter_inputs.forEach(targetInput => {
+			if (!affectedFilters.includes(targetInput.key)) {
+				return;
+			}
+
+			targetInput.schemaConfig = {
+				...targetInput.schemaConfig,
+				hideFilterSection: hasValue,
+			};
+
+			if (hasValue) {
+				const paramsToDelete = [];
+
+				// only delete range params if slider
+				if (targetInput.type === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+					paramsToDelete.push(`${targetInput.key}_from`, `${targetInput.key}_to`);
+				} else {
+					paramsToDelete.push(targetInput.key);
+				}
+
+				this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+					filterNames: paramsToDelete,
+				});
+
+				targetInput.answer = [];
+			}
 		});
 	}
 

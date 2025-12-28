@@ -32,7 +32,6 @@ import { OfferLetterService } from '../../offer-settings/offer-letter/service/of
 import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
-import { AlertTemplate } from '@shared/models/templates';
 import { SalaryScaleService } from '../../offer-settings/salary-scale/service/salary-scale.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DndDropEvent } from 'ngx-drag-drop';
@@ -190,6 +189,20 @@ export class StageFormComponent implements OnInit {
 			mainHint: 'settings.stages_builder.all_approvers_signatures_hint',
 		},
 	};
+	numberOfLastApproversSignaturesRequired: DynamicInput = {
+		key: 'number_of_last_approvers_signature_required',
+		label: 'settings.stages_builder.number_of_last_approvers_signature_required',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 1,
+		},
+		config: {
+			mainHint: 'settings.stages_builder.number_of_last_approvers_signatures_hint',
+			removeControllerOnDestroy: true,
+		},
+	};
 	salaryToBeOffered: DynamicInput = {
 		key: 'salary_to_be_offered',
 		label: 'settings.stages_builder.salary_to_be_offered_v2',
@@ -220,7 +233,7 @@ export class StageFormComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-	customEmails: { email: string; action: string; name: string }[] = [];
+	customEmails: { email: string[]; action: string }[] = [];
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	isMultiPeriodJoiningDateCalendar = false;
 	isStageTemplateEnabled = false;
@@ -322,6 +335,10 @@ export class StageFormComponent implements OnInit {
 		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
 			this.loadofferLetters();
 		}
+		const numberOfLastApproversSignaturesRequiredValue = stageDetails.number_of_last_approvers_signature_required?.toString();
+		this.numberOfLastApproversSignaturesRequired.answer = numberOfLastApproversSignaturesRequiredValue
+			? [numberOfLastApproversSignaturesRequiredValue]
+			: [];
 		this.ref.detectChanges();
 		this.offerLetters.config = {
 			...this.offerLetters.config,
@@ -387,6 +404,12 @@ export class StageFormComponent implements OnInit {
 		}
 	}
 
+	allApproversSignatureUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.numberOfLastApproversSignaturesRequired.answer = [];
+		}
+	}
+
 	fillCategories(): void {
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
@@ -415,12 +438,11 @@ export class StageFormComponent implements OnInit {
 		]);
 	}
 
-	prepareCustomEmails(customEmails: CustomEmail[]): { email: string; action: string; name: string }[] {
+	prepareCustomEmails(customEmails: CustomEmail[]): { email: string[]; action: string }[] {
 		return customEmails.map(customEmail => {
 			return {
-				email: (customEmail?.email_list?.[0].email as AlertTemplate)?._id || '',
+				email: customEmail?.email_list?.[0]?.email || [],
 				action: customEmail.action + (customEmail.send_to ? ` - ${customEmail.send_to}` : ''),
-				name: (customEmail?.email_list?.[0].email as AlertTemplate)?.name,
 			};
 		});
 	}
@@ -982,7 +1004,7 @@ export class StageFormComponent implements OnInit {
 			keyboard: false,
 		});
 		modalReference.componentInstance.customEmails = this.customEmails;
-		modalReference.result.then((customEmails: { email: string; action: string; name: string }[]) => {
+		modalReference.result.then((customEmails: { email: string[]; action: string; name: string }[]) => {
 			this.customEmails = customEmails;
 		});
 	}

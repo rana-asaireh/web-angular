@@ -60,7 +60,7 @@ export class FiltersV2Component implements OnInit {
 				value: event.id
 					? event.id
 					: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-							filterName: event.input.key,
+							filterNames: [event.input.key],
 					  }),
 			},
 			input,
@@ -75,6 +75,7 @@ export class FiltersV2Component implements OnInit {
 			value: event?.value ? event?.value : event.control.value,
 		});
 	}
+
 	dropDownSearched($event: any): void {
 		this.filterDropDownSearched.emit($event);
 	}
@@ -86,7 +87,7 @@ export class FiltersV2Component implements OnInit {
 			value: control.value
 				? control.value
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-						filterName: input.key,
+						filterNames: [input.key],
 				  }),
 		});
 	}
@@ -115,7 +116,7 @@ export class FiltersV2Component implements OnInit {
 			value: value
 				? value
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-						filterName: input.key,
+						filterNames: [input.key],
 				  }),
 		});
 	}

@@ -36,6 +36,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		config: {
 			appendToRelativeWrapper: true,
 			dropdownPosition: 'auto',
+			multiple: true,
 		},
 	};
 	actionDropdown!: DynamicInput;
@@ -96,15 +97,8 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 					option: email.name,
 				};
 			});
-			this.emailDropdowns.forEach((dropdown, index) => {
+			this.emailDropdowns.forEach(dropdown => {
 				dropdown.options = this.emailDropdown.options;
-				if (dropdown.config && this.customEmails?.[index]) {
-					dropdown.config.currentOption = {
-						id: 0,
-						key: this.customEmails[index].email,
-						value: this.customEmails[index].name,
-					};
-				}
 			});
 			this.keyReference = Math.random();
 		});

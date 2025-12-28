@@ -43,7 +43,6 @@
 			[showSelectAllPages]="(candidates?.docs?.length || 0) > 0 && showSelectAllPages"
 			[numberOfSelectedItems]="numberOfSelectedCandidates"
 			[actions]="selectionActions"
-			[canShowTooltip]="false"
 			[fullWidth]="true"
 			(selectCurrentPage)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: false })"
 			(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"

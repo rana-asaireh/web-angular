@@ -240,24 +240,28 @@ export class CurrentUserService {
 		rememberUser: boolean | string,
 		isWithHandlingUserDataSetId = true,
 		setUserCookie = true,
+		callback?: () => void,
 	): void {
-		this.clearUserDataAndSessionFromLocalStorage();
-		if (isWithHandlingUserDataSetId) {
-			this.handleUserDataSetId(userData);
-		}
-
 		const shouldRemember = Boolean(rememberUser);
+		const handleUserDataProcess = () => {
+			this.clearUserDataAndSessionFromLocalStorage();
+			if (isWithHandlingUserDataSetId) {
+				this.handleUserDataSetId(userData);
+			}
 
-		if (shouldRemember) {
-			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
-			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-		} else {
-			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
-			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
-		}
-
+			if (shouldRemember) {
+				this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
+				this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
+			} else {
+				this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
+				this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
+			}
+			callback?.();
+		};
 		if (setUserCookie) {
-			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember });
+			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember, callback: handleUserDataProcess });
+		} else {
+			handleUserDataProcess();
 		}
 
 		this.profilePictureObservable.next(userData.user?.profile_picture);
@@ -278,8 +282,20 @@ export class CurrentUserService {
 	 * Sets user cookie for Next.js integration with automatic error handling
 	 * Uses finalize to ensure it doesn't affect the main login process
 	 */
-	private setUserCookieForNextJs({ userData, rememberMe }: { userData: UserData; rememberMe: boolean }): void {
-		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe();
+	private setUserCookieForNextJs({
+		userData,
+		rememberMe,
+		callback,
+	}: {
+		userData: UserData;
+		rememberMe: boolean;
+		callback?: () => void;
+	}): void {
+		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe(() => {
+			if (callback) {
+				callback();
+			}
+		});
 	}
 
 	// clear user data and session from localStorage
@@ -321,8 +337,9 @@ export class CurrentUserService {
 		const currentUserData = this.getUserData();
 		currentUserData.user.profile_picture = profilePicture;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe, false);
-		this.profilePictureObservable.next(profilePicture);
+		this.setUserData(currentUserData, rememberMe, false, true, () =>
+			this.profilePictureObservable.next(profilePicture),
+		);
 	}
 
 	// publish user data to subscribers
@@ -450,7 +467,7 @@ export class CurrentUserService {
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
 				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
-					return 'admin/man-power-plan/shared-applicants';
+					return 'admin/man-power-plan/shared-applicants/pending';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
 				} else {
@@ -460,14 +477,16 @@ export class CurrentUserService {
 					if (path) {
 						return path;
 					} else {
-						const link: string | undefined = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
+						const link = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
 							role =>
 								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
 								this.hasPermission(role[0]),
 						)?.[1].link;
+
 						return link || 'admin/no-permission';
 					}
 				}
+
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
@@ -700,6 +719,7 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
+		return;
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');

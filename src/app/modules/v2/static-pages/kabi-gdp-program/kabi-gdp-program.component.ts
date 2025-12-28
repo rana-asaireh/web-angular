@@ -15,4 +15,11 @@ export class KabiGdpProgramComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
+
+	scrollToCareerPath(): void {
+		const el = document.getElementById('career-path');
+		if (el) {
+			el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+	}
 }
