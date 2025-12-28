@@ -80,6 +80,7 @@ export interface WebsiteSettings {
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
 	zoom_settings: ActiveService;
+	power_bi_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
@@ -184,6 +185,7 @@ export interface WebsiteSettings {
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
+	enable_all_applicants_score_view: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_advanced_ai_matching: boolean;
 	hiring_program_enabled: boolean;

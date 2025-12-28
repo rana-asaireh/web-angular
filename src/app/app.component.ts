@@ -51,7 +51,7 @@ export class AppComponent implements OnInit {
 		}
 		this.checkCurrentUserCookieAndClearStorage();
 		this.getWebsiteSettings();
-		this.currentUserService.addGtmToDom();
+		// this.currentUserService.addGtmToDom();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();

@@ -1581,6 +1581,7 @@
         "skip_candidate_action_v2": "Skip Candidate Action (No Action Required from Candidates)",
         "salary_scale_approvers_v2":"Use Salary Scale Approvers (This Will Override Offer Requisition Workflow)",
         "all_approvers_signature_required_v3": "Signature of All Approvers in Offer Requisition Required",
+        "number_of_last_approvers_signature_required": "Number of Required Last Approvers Signatures",
         "salary_to_be_offered_v2":"Use Basic Salary Offered in Previous Stage",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",

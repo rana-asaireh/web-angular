@@ -4,7 +4,9 @@
 	(closeButtonClicked)="closeModal()"
 >
 	<ng-template #itemTemplate>
-		<div *ngIf="confirmationMessage" class="mb-4" [innerHTML]="confirmationMessage | translate | safeHtml"></div>
+		<div *ngIf="confirmationMessage">
+			<hyr-html-preview [HTML]="confirmationMessage | translate" classes="mb-4"></hyr-html-preview>
+		</div>
 		<hyr-dynamic-input-painter
 			[inputData]="sendToUnsuccessfulToggle"
 			[formGroup]="formGroup"

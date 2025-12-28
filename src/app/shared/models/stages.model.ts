@@ -39,6 +39,7 @@ export interface Stage {
 	salary_scale_approvers?: boolean;
 	skip_candidate_action?: boolean;
 	all_approvers_signature_required?: boolean;
+	number_of_last_approvers_signature_required?: number;
 	salary_to_be_offered?: boolean;
 	custom_emails?: CustomEmail[];
 	cc_stakeholders_roles?: string[];
@@ -247,6 +248,7 @@ export interface StageDto {
 	salary_scale_approvers: boolean;
 	skip_candidate_action: boolean;
 	all_approvers_signature_required: boolean;
+	number_of_last_approvers_signature_required: number;
 	salary_to_be_offered: boolean;
 	custom_emails?: CustomEmail[];
 	is_exportable: boolean;

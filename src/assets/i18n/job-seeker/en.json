@@ -120,6 +120,7 @@
         "ex_employee": "Are You An Ex-Employee?",
         "are_you_employee": "Are You Employee?",
         "employee_id": "Employee ID",
+        "employee_number": "Employee Number",
         "id": "ID",
         "enter_your_id_number": "Enter Your ID Number",
         "roles_and_responsibilities": "Roles and Responsibilities",

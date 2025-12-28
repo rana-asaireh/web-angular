@@ -467,7 +467,7 @@ export class CurrentUserService {
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
 				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
-					return 'admin/man-power-plan/shared-applicants';
+					return 'admin/man-power-plan/shared-applicants/pending';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
 				} else {
@@ -719,6 +719,7 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
+		return;
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');

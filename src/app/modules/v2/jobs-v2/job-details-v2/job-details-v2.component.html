@@ -494,14 +494,20 @@
 								{{ 'man_power_plan.job_description' | translate }}
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-							<div class="text-color paragraph-container text-start" [innerHTML]="jobDescription"></div>
+							<hyr-html-preview
+								[HTML]="jobDescription"
+								classes="text-color paragraph-container text-start"
+							></hyr-html-preview>
 						</div>
 						<div class="pb-4 mb-3 border-bottom">
 							<div class="mb-4 font-weight-bolder">
 								{{ 'man_power_plan.job_requirements' | translate }}
 							</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-							<div class="text-color paragraph-container text-start" [innerHTML]="jobRequirements"></div>
+							<hyr-html-preview
+								[HTML]="jobRequirements"
+								classes="text-color paragraph-container text-start"
+							></hyr-html-preview>
 						</div>
 
 						<div class="pb-4 mb-4 border-bottom" *ngIf="jobDetails?.preferable?.skills?.length">

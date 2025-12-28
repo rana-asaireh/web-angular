@@ -1,0 +1,41 @@
+<ng-container *ngIf="onsiteInvitation">
+	<div class="d-flex justify-content-between">
+		<div class="d-flex flex-column flex-wrap">
+			<h6 class="mb-4" *ngIf="isPending">
+				{{ 'talent_acquisition.are_you_sure_you_want_to_accept_this_invitation' | translate }}
+			</h6>
+			<h6 class="mb-3" *ngIf="!isPending">{{ 'talent_acquisition.onsite_invitation_header' | translate }}</h6>
+
+			<h6 class="mb-2">
+				{{ 'talent_acquisition.location' | translate }}
+			</h6>
+			<span class="d-block text-color mb-2">{{ onsiteInvitation?.location?.name }}</span>
+			<h6 class="my-2">{{ 'talent_acquisition.date' | translate }}</h6>
+			<hyr-date [date]="onsiteInvitation?.date" class="text-color" formatType="date"></hyr-date>
+			<h6 class="my-2">{{ 'talent_acquisition.time' | translate }}</h6>
+			<hyr-date [date]="onsiteInvitation?.date" class="text-color" formatType="time"></hyr-date>
+		</div>
+
+		<div class="gap-1 d-flex justify-content-end w-50" *ngIf="isPending">
+			<hyr-button
+				type="btn-secondary"
+				label="talent_acquisition.reject"
+				size="btn-lg"
+				(clicked)="doActionOnInvitation({ action: OFFER_INVITATION_STATUS.REJECTED })"
+			>
+			</hyr-button>
+			<hyr-button
+				label="talent_acquisition.accept"
+				size="btn-lg"
+				(clicked)="doActionOnInvitation({ action: OFFER_INVITATION_STATUS.ACCEPTED })"
+			>
+			</hyr-button>
+		</div>
+		<div class="gap-1 d-flex justify-content-end mt-3 w-50" *ngIf="!isPending">
+			<hyr-onsite-invitation-offer-status
+				[status]="onsiteInvitation.status"
+				[reason]="onsiteInvitation.reason || ''"
+			></hyr-onsite-invitation-offer-status>
+		</div>
+	</div>
+</ng-container>

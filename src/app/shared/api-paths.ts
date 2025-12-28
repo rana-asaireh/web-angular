@@ -534,6 +534,7 @@ export const apiPaths = {
 			bulkShortlistCandidates: `${environment.apiPath}/candidate-search/bulk-apply`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
+			applicantsWeightedFormsScores: `${environment.apiPath}/job-post/{id}/applicants-weighted-forms-scores`,
 			onHoldAction: `${environment.apiPath}/job-applications/{id}/on-hold`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
@@ -594,6 +595,7 @@ export const apiPaths = {
 			sharedOffersList: `${environment.apiPath}/job-offer/approver-job-offers`,
 			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
 			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
+			onSiteCandidateAction: `${environment.apiPath}/job-offer/{id}/onsite-candidate-action`,
 			onSiteCandidateSign: `${environment.apiPath}/job-offer/{id}/on-site-candidate-sign`,
 			onSiteSignatureInvitation: `${environment.apiPath}/job-offer/send-onsite-invitation`,
 			onSiteSignatureInvitationAction: `${environment.apiPath}/job-offer/action-onsite-invitation`,
@@ -1017,6 +1019,7 @@ export const apiPaths = {
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
 			getListOfDisabledFields: `${environment.apiPath}/field-customization/fields-disabled`,
 		},
+		regeneratePowerBiApiKey: `${environment.apiPath}/technical-settings/regenerate-power-bi-api-key`,
 	},
 	technicalSupport: {
 		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,

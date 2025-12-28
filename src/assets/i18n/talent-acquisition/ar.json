@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "all_applicants_scores": "درجات جميع المتقدمين",
         "ai_analyzing" :"جار التحليل بالذكاء الاصطناعي",
         "limited_alignment_description" :"استنادًا إلى تحليل المطابقة، لا يتوافق ملف المرشح بشكل قوي مع المتطلبات الأساسية لهذا الدور. النتيجة الإجمالية للتوافق أقل من الحد الأدنى المطلوب، مما يشير إلى وجود فجوات في المهارات أو الخبرة أو المؤهلات الخاصة بالوظيفة. ورغم وجود بعض نقاط التوافق الجزئي، إلا أن الملف لا يفي بشكل كافٍ بالمعايير التي نبحث عنها لهذا المنصب.",
         "limited_alignment": "المطابقة محدودة",
@@ -367,7 +368,7 @@
         "interview_channel": "قناة المقابلة",
         "interview_platform": "منصة المقابلة",
         "interview_channel.online_interview": "مقابلة عبر الإنترنت",
-        "interview_channel.face_to_face_interview": "مقابلة وجاهية",
+        "interview_channel.face_to_face_interview": "مقابلة حضورية",
         "interview_channel.telephonic": "مقابلة هاتفية",
         "address_details": "تفاصيل العنوان",
         "time_zone": "المنطقة الزمنية",

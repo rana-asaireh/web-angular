@@ -45,6 +45,7 @@ export interface FormInputConfig<T> {
 	isWithTextTruncate?: boolean;
 	clearable?: boolean;
 	schemaConfig?: SchemaConfig;
+	acceptHtmlTags?: boolean;
 }
 
 export class InputBase<T = {}> {

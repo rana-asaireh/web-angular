@@ -8,7 +8,6 @@ import Editor = Ace.Editor;
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment.prod';
 import { DynamicPage } from '@shared/models/landing-page.model';
 import { DYNAMIC_PAGES_TRANSLATIONS_KEYS } from '@shared/constants/general';
 import { DynamicPageService } from '@v2/static-pages/services/dynamic-page.service';
@@ -77,12 +76,8 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		if (this.htmlEditor && this.javascriptEditor) {
 			ace.config.set('fontSize', '14px');
-			ace.config.set(
-				'basePath',
-				environment.onPrem
-					? `${environment.apiPath}/files?fileKey=ace-build`
-					: 'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
-			);
+			ace.config.set('basePath', '/assets/ace');
+			ace.config.set('workerPath', '/assets/ace');
 
 			this.htmlEditorContent = ace.edit(this.htmlEditor.nativeElement);
 			this.javascriptEditorContent = ace.edit(this.javascriptEditor.nativeElement);

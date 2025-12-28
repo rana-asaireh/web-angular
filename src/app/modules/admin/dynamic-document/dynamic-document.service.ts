@@ -39,7 +39,6 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
-
 @Injectable({
 	providedIn: 'root',
 })
@@ -856,6 +855,7 @@ export class DynamicDocumentService {
 		const imageLink = firstAnswer?.[imageContainer.id];
 		if (imageLink) {
 			imageContainer.innerHTML = this.generateImageElement({ fileKey: imageLink });
+
 			input.value = imageLink;
 		} else {
 			const imageElement = imageContainer.querySelector('img');

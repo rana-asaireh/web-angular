@@ -27,6 +27,7 @@ import { TechnicalSupportSettingsComponent } from './technical-support-settings/
 import { LinkedinSettingsComponent } from './settings-form/linkedin-settings/linkedin-settings.component';
 import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
+import { PowerBiSettingsComponent } from './settings-form/power-bi-settings/power-bi-settings.component';
 
 @NgModule({
 	declarations: [
@@ -53,6 +54,7 @@ import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange
 		LinkedinSettingsComponent,
 		GoogleSettingsComponent,
 		CurrencyExchangeRateComponent,
+		PowerBiSettingsComponent,
 	],
 	imports: [
 		CommonModule,

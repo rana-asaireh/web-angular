@@ -403,6 +403,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	bodyScriptsTextArea = new TextArea({
@@ -411,6 +412,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			rows: 7,
+			acceptHtmlTags: true,
 		},
 	});
 	hiddenFields: InputBase<string> = new Dropdown({
@@ -1020,7 +1022,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
-		label: 'technical_settings.rejected_offers_reshare_enabled',
+		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
 		validations: {
 			exists: true,
 		},
@@ -1406,6 +1408,16 @@ export class SettingsFormComponent implements OnInit {
 	weightedForm: DynamicInput = {
 		key: 'weighted_form_enabled',
 		label: 'technical_settings.weighted_form_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	enableAllApplicantsScoreView: DynamicInput = {
+		key: 'enable_all_applicants_score_view',
+		label: 'technical_settings.enable_all_applicants_score_view',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1974,6 +1986,7 @@ export class SettingsFormComponent implements OnInit {
 				hidden_fields,
 				msteams_settings,
 				zoom_settings,
+				power_bi_settings,
 				inviews_settings,
 				default_currency_obj,
 				company_domain,
@@ -2006,6 +2019,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document,
 				internal_database,
 				enable_internal_data_hub,
+				enable_all_applicants_score_view,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
 				attach_inviews_report_to_regret_email,
@@ -2216,6 +2230,11 @@ export class SettingsFormComponent implements OnInit {
 				...this.enableJobseekerViewAsInternal,
 				value: enable_jobseeker_view_as_internal,
 			};
+			formValue.enable_all_applicants_score_view = enable_all_applicants_score_view;
+			this.enableAllApplicantsScoreView = {
+				...this.enableAllApplicantsScoreView,
+				value: enable_all_applicants_score_view,
+			};
 			formValue.can_recruiter_accept_interview = can_recruiter_accept_interview;
 			formValue.on_hold_email_enabled = on_hold_email_enabled;
 			formValue.head_scripts = head_scripts;
@@ -2232,6 +2251,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_authority = msteams_settings?.required_fields?.authority;
 			formValue.zoom_enabled = !!zoom_settings?.enabled;
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
+			formValue.power_bi_enabled = power_bi_settings?.enabled;
+			formValue.power_bi_api_key = power_bi_settings?.required_fields?.api_key;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
 			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
@@ -2650,6 +2671,7 @@ export class SettingsFormComponent implements OnInit {
 				can_apply_candidate_to_job,
 				msteams_enabled,
 				zoom_enabled,
+				power_bi_enabled,
 				inviews_enabled,
 				default_currency,
 				head_scripts,
@@ -2785,6 +2807,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_multi_period_joining_date_calendar,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
+				enable_all_applicants_score_view,
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
@@ -2875,6 +2898,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_advanced_ai_matching,
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
+				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,
@@ -2886,6 +2910,7 @@ export class SettingsFormComponent implements OnInit {
 				msteams_api_link,
 				msteams_client_id,
 				msteams_authority,
+				power_bi_enabled,
 				zoom_enabled,
 				zoom_api_link,
 				zoom_client_id,
@@ -3454,6 +3479,12 @@ export class SettingsFormComponent implements OnInit {
 	jobseekerViewUpdated({ value }: { value: boolean }): void {
 		if (!value) {
 			this.formGroup.get('internal_candidates_as_admin_users')?.patchValue(false);
+		}
+	}
+
+	weightedFormUpdated({ value }: { value: boolean }): void {
+		if (!value) {
+			this.formGroup.get('enable_all_applicants_score_view')?.patchValue(false);
 		}
 	}
 
