@@ -358,25 +358,4 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		};
 		this.talentAcquisitionService.downloadBulkCvs({ payload });
 	}
-
-	applicantToggled({ applicantData }: { applicantData: string }): void {
-		if (this.isAllPagesSelected) {
-			applicantData = 'EX-' + applicantData;
-		}
-		const selectedApplicationIndex = this.selectedApplicantsIds.findIndex((id: string) => {
-			return applicantData === id;
-		});
-
-		if (selectedApplicationIndex < 0) {
-			this.selectedApplicantsIds.push(applicantData);
-		} else {
-			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
-		}
-		this.selectedApplicantsIds = [...this.selectedApplicantsIds];
-		this.hasAtleastOneApplicantSelected = this.checkIfThereIsSelectedApplicants();
-	}
-
-	checkIfThereIsSelectedApplicants(): boolean {
-		return !!(this.selectedApplicantsIds.length || this.isAllPagesSelected);
-	}
 }

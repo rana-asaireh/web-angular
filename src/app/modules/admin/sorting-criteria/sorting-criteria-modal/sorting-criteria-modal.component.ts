@@ -17,7 +17,6 @@ export class SortingCriteriaModalComponent {
 	@Input() jobId = '';
 	@Input() selectedCriteriasList!: SortingCriteriaModel[];
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Output() applicantToggled = new EventEmitter();
 	@Output() closeModal = new EventEmitter<any>();
 	isSubmitDisabled = false;
 	modalSchema: ModalWrapper = {
