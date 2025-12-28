@@ -80,6 +80,7 @@ export interface WebsiteSettings {
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
 	zoom_settings: ActiveService;
+	power_bi_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
