@@ -28,6 +28,8 @@ import { LinkedinSettingsComponent } from './settings-form/linkedin-settings/lin
 import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
 import { GoogleAiCvParserComponent } from './settings-form/google-ai-cv-parser/google-ai-cv-parser.component';
+import { PowerBiSettingsComponent } from './settings-form/power-bi-settings/power-bi-settings.component';
+
 @NgModule({
 	declarations: [
 		SettingsFormComponent,
@@ -54,6 +56,7 @@ import { GoogleAiCvParserComponent } from './settings-form/google-ai-cv-parser/g
 		GoogleSettingsComponent,
 		CurrencyExchangeRateComponent,
 		GoogleAiCvParserComponent,
+		PowerBiSettingsComponent,
 	],
 	imports: [
 		CommonModule,

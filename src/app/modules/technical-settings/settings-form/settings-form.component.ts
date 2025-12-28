@@ -1977,6 +1977,7 @@ export class SettingsFormComponent implements OnInit {
 				hidden_fields,
 				msteams_settings,
 				zoom_settings,
+				power_bi_settings,
 				inviews_settings,
 				default_currency_obj,
 				company_domain,
@@ -2242,6 +2243,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_authority = msteams_settings?.required_fields?.authority;
 			formValue.zoom_enabled = !!zoom_settings?.enabled;
 			formValue.zoom_api_link = zoom_settings?.required_fields?.api_link;
+			formValue.power_bi_enabled = power_bi_settings?.enabled;
+			formValue.power_bi_api_key = power_bi_settings?.required_fields?.api_key;
 			formValue.zoom_client_id = zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = zoom_settings?.required_fields?.client_secret;
 			formValue.linkedin_job_posting_enabled = linkedin_job_posting_settings?.enabled;
@@ -2659,6 +2662,7 @@ export class SettingsFormComponent implements OnInit {
 				can_apply_candidate_to_job,
 				msteams_enabled,
 				zoom_enabled,
+				power_bi_enabled,
 				inviews_enabled,
 				default_currency,
 				head_scripts,
@@ -2897,6 +2901,7 @@ export class SettingsFormComponent implements OnInit {
 				msteams_api_link,
 				msteams_client_id,
 				msteams_authority,
+				power_bi_enabled,
 				zoom_enabled,
 				zoom_api_link,
 				zoom_client_id,

@@ -1017,6 +1017,7 @@ export const apiPaths = {
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
 			getListOfDisabledFields: `${environment.apiPath}/field-customization/fields-disabled`,
 		},
+		regeneratePowerBiApiKey: `${environment.apiPath}/technical-settings/regenerate-power-bi-api-key`,
 	},
 	technicalSupport: {
 		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
