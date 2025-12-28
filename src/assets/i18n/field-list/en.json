@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "stage_templates": "Stage Template",
+        "last_stage": "Last Stage",
         "Is Internal": "Is Internal",
         "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",
@@ -366,6 +368,7 @@
         "DOC": "Doc",
         "DOCX": "Docx",
         "IMAGE": "Images",
-        "VIDEO": "Videos"
+        "VIDEO": "Videos",
+        "limited_alignment": "Limited Alignment"
     }
 }
