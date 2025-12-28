@@ -26,6 +26,7 @@ import { PendingInterviewsSchedulingComponent } from '@v2/jobs-v2/interviews/com
 import { PendingInterviewSchedulingGuard } from '@v2/jobs-v2/interviews/guards/pending-interview-scheduling.guard';
 import { JobsBudgetVacancyApprovalGuard } from './job-posts-list/guards/job-budget-vacancy-approval.guard';
 import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
+import { BusinessPartnerJobsGuard } from '@modules/admin/man-power-plan/job-posts-list/guards/business-partner-jobs.guard';
 
 const routes: Routes = [
 	{
@@ -52,7 +53,7 @@ const routes: Routes = [
 			{
 				path: 'published-jobs',
 				component: PublishedPostWrapperV2Component,
-				canActivate: [JobTabsGuard, JobsGuard],
+				canActivate: [JobTabsGuard, BusinessPartnerJobsGuard],
 			},
 			{
 				path: 'interviews/suggested-dates-request',
