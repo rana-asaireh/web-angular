@@ -874,8 +874,6 @@ export const apiPaths = {
 		summary: `${environment.apiPath}/job-seeker/summary`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
-		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
-		checkDownloadAiCVStatus: `${environment.apiPath}/job-seeker/{jobSeekerId}/ai-cv-status`,
 		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
 		cancelPopulatingCv: `${environment.apiPath}/job-seeker/cancel-populating-cv`,
 	},

@@ -130,14 +130,6 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	downloadCvFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.downloadCVAi.replace('{jobSeekerId}', jobSeekerId), { params });
-	}
-
-	checkDownloadAiCVStatus(jobSeekerId: string): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.checkDownloadAiCVStatus.replace('{jobSeekerId}', jobSeekerId));
-	}
-
 	openFile(fileKey: string): void {
 		const token = this.currentUserService?.getUserData()?.token;
 		if (token) {
