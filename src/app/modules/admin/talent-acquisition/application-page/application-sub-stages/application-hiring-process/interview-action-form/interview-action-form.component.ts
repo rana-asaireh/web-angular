@@ -301,7 +301,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	loadApproversWithGroups(): void {
 		this.usersService
-			.getAdminWithRoleWithGroups(FIXED_ROLES_KEYS.INTERVIEWER, { status: 'active' })
+			.getAdminWithRoleWithGroups({
+				role: FIXED_ROLES_KEYS.INTERVIEWER,
+				params: { status: 'active' },
+				isHiringManagerGroupEnabled: this.websiteSettings?.allow_hiring_managers_group_as_interviewers,
+				jobPost: this.jobPost,
+			})
 			.subscribe((adminsList: { docs: UserGroup[] }) => {
 				this.approvers = {
 					...this.approvers,
@@ -683,7 +688,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	loadInterviewers(term = ''): Observable<any> {
-		return this.usersService.getAdminWithRoleWithGroups(FIXED_ROLES.interviewer.key, { term, status: 'active' });
+		return this.usersService.getAdminWithRoleWithGroups({
+			role: FIXED_ROLES.interviewer.key,
+			params: { term, status: 'active' },
+		});
 	}
 
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
@@ -897,6 +905,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	openInterviewersGroupModal({ index }: { index: number }): void {
 		this.interviewService.openInterviewersGroupsModal({
+			jobPost: this.jobPost,
 			interviewersGroup: this.selectedInterviewersObject[index],
 			isSubmitted: () => {},
 		});

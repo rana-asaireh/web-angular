@@ -1337,7 +1337,10 @@ export class TalentAcquisitionService {
 	}
 
 	getInterviewerLabel({ interviewer }: { interviewer: Interviewer | InterviewerSuggestedDatesItem }): string {
-		if (interviewer?.interviewer_group || ('type' in interviewer && interviewer?.type === 'admin_group')) {
+		if (
+			interviewer?.interviewer_group ||
+			('type' in interviewer && (interviewer?.type === 'admin_group' || interviewer?.type === 'special_group'))
+		) {
 			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
 			return `${groupName} (${this.translateService.instant('interview.group')})`;
 		}

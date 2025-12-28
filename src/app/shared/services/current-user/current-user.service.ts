@@ -258,7 +258,7 @@ export class CurrentUserService {
 			}
 			callback?.();
 		};
-		if (setUserCookie) {
+		if (setUserCookie && false) {
 			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember, callback: handleUserDataProcess });
 		} else {
 			handleUserDataProcess();
