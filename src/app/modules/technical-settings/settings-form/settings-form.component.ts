@@ -1022,7 +1022,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
-		label: 'technical_settings.rejected_offers_reshare_enabled',
+		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
 		validations: {
 			exists: true,
 		},
