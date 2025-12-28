@@ -368,9 +368,9 @@ export const getSharedApplicantsSchema = ({
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'status',
 				label: 'status',
@@ -395,7 +395,7 @@ export const getSharedApplicantsSchema = ({
 						},
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
