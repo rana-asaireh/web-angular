@@ -190,6 +190,7 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
+			// isStandalone indicates an OnPush context (DropdownStandaloneComponent), requiring manual change detection.
 			if (this.input.config?.markForCheck || this.input.config?.isStandalone) {
 				this.cdr.markForCheck();
 			}
