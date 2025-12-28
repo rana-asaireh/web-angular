@@ -1,5 +1,12 @@
 {
     "technical_settings": {
+        "client_email":"البريد الإلكتروني للعميل",
+        "project_id":"معرف المشروع",
+        "private_key":"المفتاح السري",
+        "processor_id":"معرف المعالج",
+        "location":"الموقع",
+        "google_ai_cv_parser":"محلل السيرة الذاتية لذكاء جوجل الاصطناعي",
+        "use_google_ai_as_primary":"استخدام ذكاء جوجل الاصطناعي أولًا",
         "delete_records_by_ids" : "حذف السجلات بواسطة المعرفات",
         "delete_records" : "حذف السجلات",
         "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",

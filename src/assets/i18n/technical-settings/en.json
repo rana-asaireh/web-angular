@@ -1,5 +1,12 @@
 {
     "technical_settings": {
+        "client_email":"Client Email",
+        "project_id":"Project ID",
+        "private_key":"Private Key",
+        "processor_id":"Processor ID",
+        "location":"Location",
+        "google_ai_cv_parser":"Google AI CV Parser",
+        "use_google_ai_as_primary":"Use Google AI as primary",
         "delete_records_by_ids" : "Delete Records by IDs",
         "delete_records" : "Delete Records",
         "ids_deleted_successfully" : "IDs deleted successfully",

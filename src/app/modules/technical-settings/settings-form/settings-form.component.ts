@@ -1720,6 +1720,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostMinimumEducation,
 			this.jobPostJobType,
 		]);
+		this.formGroup.addControl('this.companyDomain.key', new FormGroup({}));
 
 		combineLatest([
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
@@ -2116,6 +2117,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
@@ -2174,6 +2176,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
 					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
+					google_ai_cv_parser,
 				};
 			}
 
@@ -2812,6 +2815,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
@@ -3095,6 +3099,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
+				google_ai_cv_parser,
 				linkedin_job_posting_url,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
