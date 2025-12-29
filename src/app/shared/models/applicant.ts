@@ -19,10 +19,11 @@ import { Item } from './dropdown-values.model';
 import { User } from './user.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
-import { ApproversData } from '@shared/models/hiring-offer.model';
+import { ApproversData, OnsiteInvitationModel } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
+import { ShlIntegrationItemResponse } from '@modules/v2/jobs-v2/shl-integration/models/shl.interface';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -210,6 +211,7 @@ export interface JobOffer {
 	stage: string;
 	salary_to_be_offered?: number;
 	approvers?: ApproversData[];
+	onsite_invitation?: OnsiteInvitationModel;
 }
 
 export interface Applicant {
@@ -257,6 +259,7 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	shl_integration?: ShlIntegrationItemResponse[];
 	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
 }

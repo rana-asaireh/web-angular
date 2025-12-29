@@ -150,7 +150,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		isReshareOfferWithCandidate?: boolean;
 	}): void {
 		this.selectedOfferId = offerId;
-		const { approvers_first, approvers_updated, approvers } = this.activeOffer;
+		const { approvers_first, approvers_updated, approvers, shared_with_approvers } = this.activeOffer;
 		const approversList = approvers.filter(({ approver }) => approver);
 		const modal = this.offerService.openShareWithCandidateModal({
 			isApproversFirstFromActiveOffer: approvers_first,
@@ -159,6 +159,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			offerStageName: capitalizeSentences(this.stageName),
 			approversList,
 			isReshareOfferWithCandidate,
+			isSharedWithApprovers: shared_with_approvers,
 		});
 
 		modal.componentInstance.formSubmitted.subscribe((data: any) => {

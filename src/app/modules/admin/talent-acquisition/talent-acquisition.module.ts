@@ -114,6 +114,7 @@ import { RejectionFormComponent } from './application-page/application-sub-stage
 import { SuggestedDateItemComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/suggested-date-item/suggested-date-item.component';
 import { AllApplicantsWeightedScoreModalComponent } from './application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
 import { InternalApplicantCardComponent } from './application-page/application-sub-stages/application-hiring-process/internal-applicant-card/internal-applicant-card.component';
+import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
 
 const declarations = [
 	StagesListComponent,
@@ -241,8 +242,14 @@ const declarations = [
 		InternalDataHubModule,
 		HrAvatarIntegrationModule,
 		SharedCardsModule,
+		ShlIntegrationModule,
 	],
-	exports: [declarations, InterviewSuggestedDatesComponent, RejectionFormComponent],
+	exports: [
+		declarations,
+		InterviewSuggestedDatesComponent,
+		RejectionFormComponent,
+		OnsiteInvitationOfferStatusComponent,
+	],
 	providers: [DatePipe],
 })
 export class TalentAcquisitionModule {}

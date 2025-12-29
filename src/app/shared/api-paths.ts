@@ -595,6 +595,7 @@ export const apiPaths = {
 			sharedOffersList: `${environment.apiPath}/job-offer/approver-job-offers`,
 			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
 			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
+			onSiteCandidateAction: `${environment.apiPath}/job-offer/{id}/onsite-candidate-action`,
 			onSiteCandidateSign: `${environment.apiPath}/job-offer/{id}/on-site-candidate-sign`,
 			onSiteSignatureInvitation: `${environment.apiPath}/job-offer/send-onsite-invitation`,
 			onSiteSignatureInvitationAction: `${environment.apiPath}/job-offer/action-onsite-invitation`,
@@ -713,12 +714,12 @@ export const apiPaths = {
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
-			create: `${environment.apiPath}/evaluation-from-layouts`,
-			getAll: `${environment.apiPath}/evaluation-from-layouts`,
-			delete: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
+			create: `${environment.apiPath}/evaluation-form-layouts`,
+			getAll: `${environment.apiPath}/evaluation-form-layouts`,
+			delete: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			update: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			getItem: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			getActiveLayout: `${environment.apiPath}/evaluation-form-layouts/active-layout`,
 		},
 		evaluationFormThemes: {
 			create: `${environment.apiPath}/evaluation-form-themes`,
@@ -873,8 +874,6 @@ export const apiPaths = {
 		summary: `${environment.apiPath}/job-seeker/summary`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
-		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
-		checkDownloadAiCVStatus: `${environment.apiPath}/job-seeker/{jobSeekerId}/ai-cv-status`,
 		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
 		cancelPopulatingCv: `${environment.apiPath}/job-seeker/cancel-populating-cv`,
 	},
@@ -1018,9 +1017,14 @@ export const apiPaths = {
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
 			getListOfDisabledFields: `${environment.apiPath}/field-customization/fields-disabled`,
 		},
+		regeneratePowerBiApiKey: `${environment.apiPath}/technical-settings/regenerate-power-bi-api-key`,
 	},
 	technicalSupport: {
 		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
+		getModules: `${environment.apiPath}/technical-support/models`,
+		deleteIdsFromModule: `${environment.apiPath}/technical-support/models/{id}`,
+		getModuleIds: `${environment.apiPath}/technical-support/models/{id}`,
+		verifyCurrentUserPassword: `${environment.apiPath}/technical-support/verify-password`,
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
@@ -1116,5 +1120,9 @@ export const apiPaths = {
 	},
 	nextJsIntegration: {
 		cookie: `${window.location.origin}/next-api/cookie`,
+	},
+	shl: {
+		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
+		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
 	},
 };

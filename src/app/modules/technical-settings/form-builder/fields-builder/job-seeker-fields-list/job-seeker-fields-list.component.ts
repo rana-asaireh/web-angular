@@ -122,11 +122,10 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 		inputConfigModalReference.componentInstance.showIsSensitiveDataCheckbox = true;
 		inputConfigModalReference.componentInstance.excludedDropdownOptions = [DROPDOWN_VALUES_INPUTS.DEPARTMENTS];
-		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
-			.map((inputType: string) => {
-				return inputType;
-			})
-			.filter(value => value !== INPUT_BUILDER_TYPES.TIME_PICKER);
+		const excluded = [INPUT_BUILDER_TYPES.TIME_PICKER, INPUT_BUILDER_TYPES.EDITOR];
+		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES).filter(
+			value => !excluded.includes(value),
+		);
 		inputConfigModalReference.result.then(
 			(result: { value: FormGroup; action: string }) => {
 				switch (result.action) {

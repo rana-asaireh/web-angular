@@ -80,6 +80,7 @@ export interface WebsiteSettings {
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
 	zoom_settings: ActiveService;
+	power_bi_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
@@ -146,7 +147,6 @@ export interface WebsiteSettings {
 	enable_multi_level_approvals: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
-	ai_powered_cv_download: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
@@ -181,6 +181,7 @@ export interface WebsiteSettings {
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
 	linkedin_job_posting_settings: ActiveService;
+	google_ai_cv_parser: ActiveService;
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
@@ -213,6 +214,7 @@ export interface WebsiteSettings {
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
+	shl_settings: ActiveService;
 }
 
 export type WebsiteSettingsTranslationsFields = {

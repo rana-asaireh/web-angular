@@ -44,6 +44,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	layoutDirection = 'ltr';
+	isPasswordVisible = false;
 	patternRegexOnKyePress?: RegExp;
 
 	// to detect changes in min and max properties inside this.input.validation
@@ -142,6 +143,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 		}
 	};
+	togglePasswordVisibility(): void {
+		this.isPasswordVisible = !this.isPasswordVisible;
+	}
 
 	keypress(event: KeyboardEvent): void {
 		if (this.patternRegexOnKyePress) {
