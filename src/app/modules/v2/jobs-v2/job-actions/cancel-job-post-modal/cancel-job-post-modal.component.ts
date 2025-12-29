@@ -16,6 +16,7 @@ export class CancelJobPostModalComponent implements OnInit {
 	@Input() body = '';
 	@Input() isLoading = false;
 	@Input() hasHiringManagers = false;
+	@Input() isJobPublished = false;
 	@Output() formSubmitted = new EventEmitter();
 	OTHER_ID_CANCELLATION_REASONS = OTHER_ID_CANCELLATION_REASONS;
 	formGroup: FormGroup = new FormGroup({});
