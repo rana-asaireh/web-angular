@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Timezone } from '@shared/models/timezones.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import spacetime from 'spacetime';
 import { WebsiteSettingsService } from '../website-settings/website-settings.service';
 
 @Injectable({
@@ -41,5 +42,10 @@ export class TimezonesService {
 
 	getTimeZoneName(): string {
 		return Intl.DateTimeFormat().resolvedOptions().timeZone;
+	}
+
+	getTimezoneOffset(timeZone: string): string | undefined {
+		const offsetInHours = spacetime.now(timeZone)?.offset() / 60;
+		return offsetInHours >= 0 ? `+${offsetInHours}` : `${offsetInHours}`;
 	}
 }

@@ -62,6 +62,9 @@ export const OLD_PATHS = {
 	JOB_VACANCY_REQUISITION_FIXED: '/admin/job-settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
+	JOB_POST_EXTRA_FIELDS: '/admin/job-extra-fields',
+	QUESTION_BUILDER: '/admin/job-question-builder',
+	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 };
 
@@ -128,6 +131,9 @@ export const NEW_PATHS = {
 	JOB_VACANCY_REQUISITION_FIXED: '/settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
 	SORTING_CRITERIA: '/settings/sorting-criteria',
+	JOB_POST_EXTRA_FIELDS: '/settings/job-post-extra-fields',
+	QUESTION_BUILDER: '/settings/question-builder',
+	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
 };
 
@@ -194,5 +200,8 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_FIXED]: NEW_PATHS.JOB_VACANCY_REQUISITION_FIXED,
 	[OLD_PATHS.JOB_VACANCY_REQUISITION_ORG]: NEW_PATHS.JOB_VACANCY_REQUISITION_ORG,
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
+	[OLD_PATHS.JOB_POST_EXTRA_FIELDS]: NEW_PATHS.JOB_POST_EXTRA_FIELDS,
+	[OLD_PATHS.QUESTION_BUILDER]: NEW_PATHS.QUESTION_BUILDER,
+	[OLD_PATHS.OFFER_REQUISITION]: NEW_PATHS.OFFER_REQUISITION,
 	[OLD_PATHS.ASSESSMENT_BUILDER]: NEW_PATHS.ASSESSMENT_BUILDER,
 };

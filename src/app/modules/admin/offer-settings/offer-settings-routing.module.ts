@@ -26,6 +26,7 @@ import { RoutingDocListGuard } from './routing-docs/guards/list.guard';
 import { RoutingDocCreateGuard } from './routing-docs/guards/routing-doc-create.guard';
 import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.guard';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -83,7 +84,11 @@ const routes: Routes = [
 		component: SubmitSalaryBenefitsComponent,
 		canActivate: [SalaryBenefitsUpdateGuard],
 	},
-	{ path: 'offer-requisition', component: OfferRequisitionComponent, canActivate: [OfferRequisitionCreateGuard] },
+	{
+		path: 'offer-requisition',
+		component: OfferRequisitionComponent,
+		canActivate: [OfferRequisitionCreateGuard, NewVersionNavigationGuard],
+	},
 	{
 		path: 'offer-requisition/:type',
 		component: OfferRequisitionSubmitComponent,

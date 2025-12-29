@@ -397,6 +397,7 @@ const components = [
 		DecimalPipe,
 		FileUrlPipe,
 		LocalizedDatePipe,
+		SafeHtmlPipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
 	exports: [...components, TranslateModule, SafeHtmlPipe, NgxDocViewerModule],

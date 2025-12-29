@@ -43,3 +43,35 @@
 		}
 	}
 }
+.password-icon {
+	position: absolute;
+	top: 50%;
+	right: 10px;
+	transform: translateY(-50%);
+	z-index: 3;
+}
+.password-input.is-invalid + .password-icon {
+	right: 34px;
+}
+
+:host-context([dir='ltr']) {
+	.password-input {
+		padding-right: 30px;
+	}
+	.password-input.is-invalid {
+		padding-right: 53px !important;
+	}
+}
+:host-context([dir='rtl']) {
+	.password-icon {
+		right: unset;
+		left: 10px;
+	}
+	.password-input {
+		padding-left: 30px;
+	}
+	.password-input.is-invalid + .password-icon {
+		right: unset;
+		left: 10px;
+	}
+}

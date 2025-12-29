@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import {
+	InterviewActions,
 	InterviewApprover,
 	Interviewer,
 	InterviewerSuggestedDate,
@@ -32,7 +33,6 @@ import {
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LocationsService } from '../../../../dropdown-values/locations/locations.service';
-import spacetime from 'spacetime';
 import { getClickableLink } from '@shared/utilities/url';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 import { ReminderFormModalComponent } from '@v2/reminder-v2/components/reminder-form-modal/reminder-form-modal.component';
@@ -45,10 +45,10 @@ import { Subscription } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
-import { InterviewActions } from '@shared/models/interview.model';
 import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { FilesService } from '@shared/services/files.service';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -149,15 +149,14 @@ export class InterviewItemComponent implements OnInit {
 		public talentAcquisitionService: TalentAcquisitionService,
 		private extraFieldsService: ExtraFieldsService,
 		private filesService: FilesService,
+		private timezonesService: TimezonesService,
 	) {}
 
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.currentUserId = this.currentUserService.getUserData().user._id;
-		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
-		this.timeZoneOffset =
-			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+		this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.loadWebsiteSettings();

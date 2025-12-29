@@ -12,7 +12,6 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { StandardSurveyFormComponent } from './standard-survey/standard-survey-form/standard-survey-form.component';
-
 @Component({
 	selector: 'hyr-content-viewer',
 	template: '',

@@ -7,6 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Stage } from '@shared/models/stages.model';
 import { environment } from 'src/environments/environment';
 import { MATCHING_SCORE_PENDING, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-advanced-application-details',
@@ -18,6 +19,7 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 	@Input() openApplicationDetails = false;
 	@Input() currentLanguage = '';
 	@Input() defaultCurrency = '';
+	@Input() valueSecondaryLabel = '';
 	@Input() showJobTitle = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() query: any;
@@ -36,6 +38,18 @@ export class AdvancedApplicationDetailsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.aiMatchingThreshold = +environment.ADVANCED_AI_MATCHING_THRESHOLD || 70;
+		const abbreviation = this.websiteSettings?.default_currency_obj.abbreviation;
+		this.valueSecondaryLabel = abbreviation
+			? decodeHtmlEntities({
+					str: abbreviation,
+			  })
+			: '';
+	}
+
+	get convertedValue(): string {
+		return this.applicantData.jobseeker?.expected_monthly_salary_to_sys_currency
+			? `(${this.valueSecondaryLabel})${this.applicantData.jobseeker.expected_monthly_salary_to_sys_currency}`
+			: '';
 	}
 
 	get isApplicationCardClickable(): boolean {
