@@ -177,9 +177,11 @@ export class FiltersV2Service {
 		formattedTags.forEach(formattedTag => {
 			const field = this.translateService.instant('fields_list.' + formattedTag.label);
 			if (
-				[INPUT_BUILDER_TYPES.MULTIPLE_CHOICES, INPUT_BUILDER_TYPES.SINGLE_CHOICES].includes(
-					schemaFilterTag[formattedTag.key],
-				) &&
+				[
+					INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+					INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				].includes(schemaFilterTag[formattedTag.key]) &&
 				field !== 'fields_list.' + formattedTag.label
 			) {
 				formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
