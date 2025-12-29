@@ -440,8 +440,8 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'on_hold',
 				options: [
 					{
-						_id: '2',
-						option: 'true',
+						_id: 'true',
+						option: 'talent_acquisition.on_hold_status',
 						label: 'talent_acquisition.on_hold_status',
 					},
 				],
@@ -467,18 +467,18 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: '1',
-						option: 'active_complete',
+						_id: 'active_complete',
+						option: 'fields_list.active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
-						_id: '2',
-						option: 'active_incomplete',
+						_id: 'active_incomplete',
+						option: 'fields_list.active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
-						_id: '3',
-						option: 'inactive',
+						_id: 'inactive',
+						option: 'fields_list.inactive',
 						label: 'fields_list.inactive',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
@@ -486,8 +486,8 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '4',
-						option: 'from_internal_database',
+						_id: 'from_internal_database',
+						option: 'fields_list.internal_database',
 						label: 'fields_list.internal_database',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -495,12 +495,12 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '5',
-						option: 'from_internal_data_hub',
+						_id: 'from_internal_data_hub',
+						option: 'fields_list.internal_data_hub',
 						label: 'fields_list.internal_data_hub',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['enable_internal_data_hub'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 				],
