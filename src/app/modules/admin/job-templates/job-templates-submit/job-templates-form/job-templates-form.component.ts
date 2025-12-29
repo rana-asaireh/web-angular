@@ -319,7 +319,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
 		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
-		this.experienceRangeValidator();
 	}
 
 	checkIsUpdateMode(): void {
@@ -428,7 +427,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					};
 				});
 				this.ref.detectChanges();
-				this.updateYearsOfExperienceValidation();
 				this.formGroup.patchValue({
 					hiring_managers: hiringManagers,
 					approvers,
@@ -854,7 +852,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	yearsOfExperienceUpdated(event?: any): void {
+	yearsOfExperienceUpdated(event: any): void {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (!this.formGroup.value.years_of_experience_from && !this.formGroup.value.years_of_experience_to) {
@@ -874,61 +872,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
 			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
-		this.updateYearsOfExperienceValidation();
-	}
-
-	experienceRangeValidator(): void {
-		const {
-			yearsOfExperienceFromValue,
-			yearsOfExperienceToValue,
-			yearsOfExperienceFromControl,
-			yearsOfExperienceToControl,
-		} = this.getExperienceControlsAndValues();
-
-		if (yearsOfExperienceFromValue && yearsOfExperienceToValue) {
-			yearsOfExperienceFromControl?.setErrors({ maxError: true });
-			yearsOfExperienceToControl?.setErrors({ minError: true });
-		}
-	}
-
-	updateYearsOfExperienceValidation(): void {
-		const { yearsOfExperienceFromValue, yearsOfExperienceToValue } = this.getExperienceControlsAndValues();
-		this.yearsOfExperienceFrom = {
-			...this.yearsOfExperienceFrom,
-			validation: {
-				...this.yearsOfExperienceFrom.validation,
-				min: 0,
-				max: yearsOfExperienceToValue ? yearsOfExperienceToValue - 1 : undefined,
-			},
-		};
-		this.yearsOfExperienceTo = {
-			...this.yearsOfExperienceTo,
-			validation: {
-				...this.yearsOfExperienceTo.validation,
-				min: yearsOfExperienceFromValue ? yearsOfExperienceFromValue + 1 : undefined,
-			},
-		};
-	}
-
-	getExperienceControlsAndValues(): {
-		yearsOfExperienceFromControl: AbstractControl | null;
-		yearsOfExperienceToControl: AbstractControl | null;
-		yearsOfExperienceFromValue: number | null;
-		yearsOfExperienceToValue: number | null;
-	} {
-		const yearsOfExperienceFromControl = this.formGroup.get('years_of_experience_from');
-		const yearsOfExperienceToControl = this.formGroup.get('years_of_experience_to');
-
-		return {
-			yearsOfExperienceFromControl,
-			yearsOfExperienceToControl,
-			yearsOfExperienceFromValue: yearsOfExperienceFromControl?.value
-				? Number(yearsOfExperienceFromControl.value)
-				: null,
-			yearsOfExperienceToValue: yearsOfExperienceToControl?.value
-				? Number(yearsOfExperienceToControl.value)
-				: null,
-		};
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
