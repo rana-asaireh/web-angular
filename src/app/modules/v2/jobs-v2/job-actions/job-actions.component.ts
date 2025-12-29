@@ -219,6 +219,7 @@ export class JobActionsComponent implements OnInit {
 		const modalReference = this.modalService.open(CancelJobPostModalComponent);
 		modalReference.componentInstance.header = this.translate.instant('talent_acquisition.cancel');
 		modalReference.componentInstance.hasHiringManagers = this.jobPost?.basic_details?.hiring_managers;
+		modalReference.componentInstance.isJobPublished = this.type === JOBS_TABS.PUBLISHED_JOBS;
 		modalReference.componentInstance.formSubmitted.subscribe(
 			({
 				notify_hiring_managers,

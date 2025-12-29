@@ -2,14 +2,16 @@
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column row-gap-1">
 			<span class="text-break">{{ 'man_power_plan.cancel_job_post_confirmation' | translate }}</span>
-			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="cancellationReasons">
-			</hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				*ngIf="formGroup.value.cancellation_reason === OTHER_ID_CANCELLATION_REASONS"
-				[formGroup]="formGroup"
-				[inputData]="reason"
-			>
-			</hyr-dynamic-input-painter>
+			<ng-container *ngIf="isJobPublished">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="cancellationReasons">
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="formGroup.value.cancellation_reason === OTHER_ID_CANCELLATION_REASONS"
+					[formGroup]="formGroup"
+					[inputData]="reason"
+				>
+				</hyr-dynamic-input-painter>
+			</ng-container>
 			<hyr-dynamic-input-painter
 				*ngIf="hasHiringManagers"
 				[formGroup]="formGroup"
