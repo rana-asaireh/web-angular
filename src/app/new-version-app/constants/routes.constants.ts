@@ -64,6 +64,7 @@ export const OLD_PATHS = {
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	JOB_POST_EXTRA_FIELDS: '/admin/job-extra-fields',
 	QUESTION_BUILDER: '/admin/job-question-builder',
+	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
 };
 
 export const NEW_PATHS = {
@@ -131,6 +132,7 @@ export const NEW_PATHS = {
 	SORTING_CRITERIA: '/settings/sorting-criteria',
 	JOB_POST_EXTRA_FIELDS: '/settings/job-post-extra-fields',
 	QUESTION_BUILDER: '/settings/question-builder',
+	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -198,4 +200,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SORTING_CRITERIA]: NEW_PATHS.SORTING_CRITERIA,
 	[OLD_PATHS.JOB_POST_EXTRA_FIELDS]: NEW_PATHS.JOB_POST_EXTRA_FIELDS,
 	[OLD_PATHS.QUESTION_BUILDER]: NEW_PATHS.QUESTION_BUILDER,
+	[OLD_PATHS.OFFER_REQUISITION]: NEW_PATHS.OFFER_REQUISITION,
 };
