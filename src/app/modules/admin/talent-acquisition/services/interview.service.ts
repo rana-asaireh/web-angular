@@ -781,7 +781,7 @@ export class InterviewService {
 		if ((interviewersObject as UserGroup).type === 'special_group') {
 			const { hiringManagersOptions, hiringManagers } = this.getHiringManagersFromJobPost({ jobPost });
 			this.openInterviewersSelectionModal({
-				userGroup: interviewersObject as any,
+				userGroup: interviewersObject as UserGroup,
 				options: hiringManagersOptions,
 				hiringManagers,
 				interviewersObject,
