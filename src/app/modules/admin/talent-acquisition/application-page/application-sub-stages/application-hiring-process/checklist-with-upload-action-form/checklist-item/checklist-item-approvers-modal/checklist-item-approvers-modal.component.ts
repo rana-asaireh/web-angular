@@ -78,8 +78,14 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	 * Returns names line: "Fatima Hiring, Abdelrahman Hiring, Samer Hmg"
 	 */
 	getApproverNames(approver: any): string {
-		const role = approver?.type || (approver?.approvers?.length ? approver.approvers[0] : '');
+		const roles = [approver?.type, ...(approver?.approvers || [])].filter(Boolean);
 
+		return roles
+			?.map(role => this.processApproverRole(role, approver))
+			?.filter(role => !!role)
+			.join(this.translateService.instant('others.comma_v4'));
+	}
+	private processApproverRole(role: string, approver: any): string {
 		switch (role) {
 			case SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER:
 				const hiringManagerNames = this.getHiringManagerNames();

@@ -72,6 +72,7 @@ import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant
 import { HrAvatarIntegrationService } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.service';
 import { JobCloseOptions } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { ShlIntegrationService } from '@modules/v2/jobs-v2/shl-integration/shl-integration.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -159,6 +160,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isHrAvatarStage = false;
 	checkIsStageReadyToClickMainAction = false;
+	isShlStage = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -181,6 +183,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private extraFieldsService: ExtraFieldsService,
 		private hrAvatarIntegrationService: HrAvatarIntegrationService,
 		private jobPostListService: JobPostListService,
+		private shlIntegrationService: ShlIntegrationService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -216,6 +219,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.loadChecklistValues();
 		}
 		this.initRoles();
+		this.setIsSHlStage();
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
@@ -385,6 +389,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.stageToView?.currentValue || simpleChanges.onHold) {
 			this.viewStageChange();
+			this.setIsSHlStage();
 		}
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
@@ -1136,6 +1141,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 
 			() => {},
 		);
+	}
+
+	setIsSHlStage(): void {
+		this.isShlStage =
+			this.websiteSettings?.shl_settings?.enabled &&
+			this.shlIntegrationService.isShlStage({ currentStage: this.currentStage });
 	}
 
 	openMoveToUnsuccessfulModal(): void {

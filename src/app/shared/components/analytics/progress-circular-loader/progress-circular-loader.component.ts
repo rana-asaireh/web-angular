@@ -8,7 +8,7 @@ import { NUMBER_ROUND_1_DIGITS } from '@shared/constants/general';
 })
 export class ProgressCircularLoaderComponent implements AfterViewInit, OnDestroy {
 	@Input() size: 'sm' | 'md' | 'lg' = 'md';
-	@Input() color = '';
+	@Input() color = '#0577E4';
 	@Input() textColor = '';
 	@Input() label = '';
 	@ViewChild('canvas', { read: ElementRef }) canvas!: ElementRef;

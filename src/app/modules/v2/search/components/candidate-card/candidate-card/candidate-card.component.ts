@@ -33,7 +33,6 @@ export class CandidateCardComponent implements OnInit, OnChanges {
 	@Input() score: number | undefined;
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() isConvertedMonthlySalaryShown = false;
 	@Input() formGroup = new FormGroup({});
 	@Input() allCandidatesIds: string[] = [];
 	@Input() isPageSelected = false;
