@@ -65,7 +65,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	numberOfSelectedCards = DEFAULT_LIST_LIMIT;
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
-	isConvertedMonthlySalaryShown = false;
 	canExportToExcel = false;
 
 	constructor(
@@ -84,12 +83,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			const candidatesNumber = +(params.get('candidatesNumber') || DEFAULT_LIST_LIMIT);
 			this.numberOfSelectedCards = this.filtersV2Service.validateCandidatesNumber(candidatesNumber);
-			this.isConvertedMonthlySalaryShown = !!(
-				params.get('expected_monthly_salary_from') ||
-				params.get('expected_monthly_salary_to') ||
-				params.get('last_month_salary_from') ||
-				params.get('last_month_salary_to')
-			);
 			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';

@@ -15,6 +15,10 @@ export const JOB_STATUS = {
 	VACANCY_REQUESTED_REJECTED: 'Vacancy Requested - Rejected',
 };
 
+export const JOB_STATUS_LAN = {
+	[JOB_STATUS.REQUESTED_PENDING]: 'تم الطلب - في انتظار الموافقة',
+};
+
 export const JOBS_TABS = {
 	JOB_REQUISITIONS: 'job_requisitions',
 	PUBLISHED_JOBS: 'published_jobs',
@@ -116,6 +120,11 @@ export const DASHBOARD_JOB_STATUS = {
 	BALANCE: 'balance',
 	PUBLISHED_ACTIVE: 'published-active',
 	REFERRED_CANDIDATES: 'referred-candidates',
+	EXPIRED: 'expired',
+};
+
+export const DASHBOARD_JOB_SECTIONS = {
+	JOB_VACANCY_STATS: 'job_vacancy_stats',
 };
 
 export const SHARED_OFFERS_ACTIONS = {

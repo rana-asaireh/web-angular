@@ -54,6 +54,47 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
+		key: 'matching_score',
+		label: 'matching_score',
+		filter_inputs: [
+			{
+				config: {
+					hideTopLabel: true,
+					translationsPrefix: 'fields_list',
+					relatedRangeFilterKey: 'matching_score',
+				},
+				key: 'limited_alignment',
+				label: '',
+				options: [
+					{
+						_id: 'limited_alignment',
+						option: 'true',
+						label: 'limited_alignment',
+					},
+				],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['enable_advanced_ai_matching'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					hidesAndResetsFiltersWhenHasValue: ['matching_score'],
+				},
+			},
+			{
+				config: { min: 0, max: 100, hideTopLabel: true },
+				key: 'matching_score',
+				label: 'matching_score',
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+		],
+		config: { isPanelGroup: true },
+	},
+	{
 		key: 'professional_information',
 		label: 'Professional Information',
 		filter_inputs: [
@@ -78,17 +119,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
-				},
-			},
-			{
-				config: { min: 0, max: 100, hideTopLabel: true },
-				key: 'matching_score',
-				label: 'matching_score',
-				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
-				answer: [],
-				schemaConfig: {
-					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},

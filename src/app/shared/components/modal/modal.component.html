@@ -5,7 +5,7 @@
 	[isLoading]="isLoading"
 >
 	<ng-template #itemTemplate>
-		<div class="text-break" [innerHTML]="body | safeHtml"></div>
+		<hyr-html-preview [HTML]="body" classes="text-break"></hyr-html-preview>
 		<div class="mt-3 text-color" *ngIf="hint">{{ hint | translate }}</div>
 		<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left mt-2">
 			<div *ngFor="let dynamicInput of inputs; let last = last" class="w-100" [ngClass]="[!last ? 'mb-3' : '']">

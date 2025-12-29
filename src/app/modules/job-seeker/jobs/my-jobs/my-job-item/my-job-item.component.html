@@ -52,7 +52,8 @@
 				isStage(stageActions.CHECKLIST_WITH_UPLOAD) ||
 				isStage(stageActions.OFFER_CYCLE) ||
 				activeOffer?.shared_with_candidate ||
-				isStage(stageActions.ASSESSMENT)
+				isStage(stageActions.ASSESSMENT) ||
+				isStage(stageActions.SHL)
 			"
 		>
 			<div class="d-flex gap-1">
@@ -136,6 +137,13 @@
 					[currentStage]="currentStage"
 					[application]="jobItem"
 				></hyr-my-job-assessment-stage>
+			</div>
+			<div *ngIf="isStage(stageActions.SHL)" class="d-flex flex-column pt-2">
+				<hyr-shl-integration-item
+					class="pb-3 px-3"
+					*ngFor="let shl of jobItem?.shl_integration"
+					[shlIntegrationItem]="shl"
+				></hyr-shl-integration-item>
 			</div>
 		</div>
 	</ng-template>
