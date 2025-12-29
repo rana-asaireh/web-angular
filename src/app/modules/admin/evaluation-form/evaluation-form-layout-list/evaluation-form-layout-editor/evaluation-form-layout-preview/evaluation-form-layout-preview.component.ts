@@ -244,7 +244,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		print({ areaIdName: 'evaluation-form' });
 	}
 
-	submitEvaluationForm(submit: boolean): void {
+	submitEvaluationForm({ submit }: { submit: boolean }): void {
 		const haveFreeQuestionsUniqueName = this.evaluationFormService.isFreeQuestionsNamesValid(
 			this.categories,
 			this.form,
@@ -268,17 +268,17 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 				modalReference.result.then(
 					() => {
-						this.submitEvaluationRequest(submit);
+						this.submitEvaluationRequest({ submit });
 					},
 					() => {},
 				);
 			}
 		} else {
-			this.submitEvaluationRequest(submit);
+			this.submitEvaluationRequest({ submit });
 		}
 	}
 
-	submitEvaluationRequest(submit: boolean): void {
+	submitEvaluationRequest({ submit }: { submit: boolean }): void {
 		if (this.interviewId && this.evaluationFormName) {
 			// submit evaluation form
 			const evaluationData = this.evaluationFormService.formatSubmitEvaluationData(
@@ -289,11 +289,17 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				this.markingCriteria,
 			);
 			evaluationData.submitted = submit;
-			this.submitEvaluation(this.interviewId, evaluationData);
+			this.submitEvaluation({ interviewId: this.interviewId, evaluationData });
 		}
 	}
 
-	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
+	submitEvaluation({
+		interviewId,
+		evaluationData,
+	}: {
+		interviewId: string;
+		evaluationData: EvaluationSubmitModel;
+	}): void {
 		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant(

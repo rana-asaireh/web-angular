@@ -500,7 +500,9 @@ export class StagesBuilderService {
 			option: [
 				stage_template?.translations[lang]?.name || stage_template?.name,
 				translations?.[lang]?.name || name,
-			].join(' - '),
+			]
+				.filter(Boolean)
+				.join(' - '),
 		}));
 	}
 }

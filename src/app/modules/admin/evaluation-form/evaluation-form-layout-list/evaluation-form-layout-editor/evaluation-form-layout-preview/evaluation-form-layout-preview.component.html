@@ -26,7 +26,7 @@
 		[evaluationFormGeneralCommentsRequired]="contentToBeViewed?.inputs?.evaluationFormGeneralCommentsRequired"
 		[content]="content"
 		[contentToBeViewed]="contentToBeViewed"
-		(submitEvaluationFormEvent)="submitEvaluationForm($event)"
+		(submitEvaluationFormEvent)="submitEvaluationForm({ submit: $event })"
 		(totalScoreEvent)="totalScoreEvent($event)"
 	>
 	</hyr-standard-evaluation-form>
