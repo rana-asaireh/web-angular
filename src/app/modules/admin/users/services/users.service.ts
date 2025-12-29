@@ -26,6 +26,7 @@ import {} from '@shared/components/form-inputs/input-base';
 import { EMAIL_REGEX } from '@shared/constants/regex';
 import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 
 @Injectable({
 	providedIn: 'root',
@@ -248,7 +249,7 @@ export class UsersService {
 		response: UserGroupList;
 		jobPost: JobPostGETModel;
 	}): void {
-		const specialGroupIndex = response.docs.findIndex(group => group.type === 'special_group');
+		const specialGroupIndex = response.docs.findIndex(group => group.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP);
 		const specialGroup = specialGroupIndex !== -1 ? response.docs[specialGroupIndex] : undefined;
 		const hiringManagersIds: string[] = [];
 		const hiringManagers: Admin[] = [];

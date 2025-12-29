@@ -67,7 +67,7 @@ import { InterviewListHistoryModalComponent } from '../interview-list-history-mo
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
+import { INTERVIEW_GROUP_TYPE, INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
@@ -120,6 +120,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	interviewPassCode!: InputBase<string>;
 	interviewTimeType = Object.values(INTERVIEW_TIME_TYPE);
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
+	INTERVIEW_GROUP_TYPE = INTERVIEW_GROUP_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
 	toTime!: TimePicker;

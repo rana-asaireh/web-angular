@@ -61,6 +61,7 @@ import { UserGroup } from '@shared/models/user.model';
 import { URL_REGEX } from '@shared/constants/regex';
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 
 @Component({
 	selector: 'hyr-interview-action-form',
@@ -186,6 +187,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
+	INTERVIEW_GROUP_TYPE = INTERVIEW_GROUP_TYPE;
 	canDoActionOnJobApplication = false;
 	isHiringManagerHasViewOnly = false;
 	isShowMeetingLinkSourceType = false;
