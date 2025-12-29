@@ -20,12 +20,10 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 								options: [
 									{
 										_id: 'planned',
-										label: 'man_power_plan.planned',
 										option: 'man_power_plan.planned',
 									},
 									{
 										_id: 'suggested',
-										label: 'man_power_plan.suggested',
 										option: 'man_power_plan.suggested',
 									},
 								],
