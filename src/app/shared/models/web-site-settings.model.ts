@@ -208,6 +208,7 @@ export interface WebsiteSettings {
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
+	selected_evaluation_form_stages_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;

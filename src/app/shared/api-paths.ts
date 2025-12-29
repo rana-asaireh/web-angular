@@ -694,6 +694,7 @@ export const apiPaths = {
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
 			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,
+			stagesByAction: `${environment.apiPath}/application-stages/by-action`,
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,

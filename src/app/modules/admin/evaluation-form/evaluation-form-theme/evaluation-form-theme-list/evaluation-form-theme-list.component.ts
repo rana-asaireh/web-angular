@@ -3,10 +3,10 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { EvaluationFormTheme, EvaluationFormThemeList } from '@shared/models/evaluation-form-theme.model';
-import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationFormThemeService } from '../evaluation-form-theme.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { EvaluationFormLayoutPreviewModalComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-evaluation-form-theme-list',
@@ -82,7 +82,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	previewTheme(theme: EvaluationFormTheme): void {
 		if (theme) {
 			this.evluationFormLayoutService.getActiveLayout().subscribe(layout => {
-				const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+				const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
 					centered: true,
 					scrollable: true,
 					size: 'xl',

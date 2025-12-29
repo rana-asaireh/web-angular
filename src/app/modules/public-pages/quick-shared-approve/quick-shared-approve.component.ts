@@ -91,6 +91,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.WAITING;
 	timeoutNavigation?: NodeJS.Timeout;
 	canAssignRecruiter = false;
+	publicActionData!: PublicAction;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -132,6 +133,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		this.applicationDetailService.getSharedActionDetails(id).subscribe(
 			(data: PublicAction) => {
 				if (data) {
+					this.publicActionData = data;
 					if (
 						data.action === this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION &&
 						data.offer?.stage !== data.job_application?.current_stage?.stage?._id

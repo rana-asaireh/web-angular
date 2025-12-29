@@ -51,6 +51,7 @@ import { getDateString } from '@shared/utilities/dates';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -1653,7 +1654,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 		options: [],
 	};
+	selectedEvaluationFormStagesUnderOffer: DynamicInput = {
+		key: 'selected_evaluation_form_stages_under_offer',
+		label: 'technical_settings.selected_evaluation_form_stages_under_offer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+			removeControllerOnDestroy: true,
+		},
+		options: [],
+	};
 	isOnboardingDocumentsSelected = false;
+	isEvaluationFormSelected = false;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1679,6 +1691,7 @@ export class SettingsFormComponent implements OnInit {
 		this.initializeForm();
 		this.getWebsiteSettings();
 		this.loadChecklistItems({});
+		this.loadEvaluationFormStages();
 	}
 
 	initializeForm(): void {
@@ -2111,6 +2124,7 @@ export class SettingsFormComponent implements OnInit {
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
+				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
 				reminder_working_days_management,
 				shl_settings,
@@ -2436,6 +2450,9 @@ export class SettingsFormComponent implements OnInit {
 			if (selected_checklist_items_under_offer?.length) {
 				this.assignSelectedChecklistItemsOptions({ selected_checklist_items_under_offer });
 			}
+			this.formGroup.patchValue({
+				selected_evaluation_form_stages_under_offer,
+			});
 			this.documentsUnderOfferEnabledChanged({ value: display_selected_documents_under_offer_enabled });
 			this.selectedDocumentsUnderOfferChanged({ value: selected_documents_under_offer });
 			this.companyDomain = {
@@ -2812,6 +2829,7 @@ export class SettingsFormComponent implements OnInit {
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
+				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
@@ -3102,6 +3120,7 @@ export class SettingsFormComponent implements OnInit {
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
+				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
 				reminder_working_days_management: {
 					enabled: enable_reminder_working_days_management,
@@ -3519,8 +3538,18 @@ export class SettingsFormComponent implements OnInit {
 		});
 	}
 
+	loadEvaluationFormStages(): void {
+		this.stagesBuilderService.getStagesByAction({ stageAction: STAGE_ACTIONS.INTERVIEW }).subscribe(data => {
+			this.selectedEvaluationFormStagesUnderOffer = {
+				...this.selectedEvaluationFormStagesUnderOffer,
+				options: this.stagesBuilderService.mapStagesToOptions({ stages: data }),
+			};
+		});
+	}
+
 	selectedDocumentsUnderOfferChanged({ value }: { value?: string[] }): void {
 		this.isOnboardingDocumentsSelected = !!value?.includes(OFFER_DOCUMENT_TYPES.ONBOARDING_DOCUMENTS);
+		this.isEvaluationFormSelected = !!value?.includes(OFFER_DOCUMENT_TYPES.EVALUATION_FORM);
 	}
 
 	assignSelectedChecklistItemsOptions({

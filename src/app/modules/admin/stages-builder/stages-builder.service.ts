@@ -4,6 +4,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { IN_CHARGE, STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
@@ -484,5 +485,22 @@ export class StagesBuilderService {
 				params,
 			},
 		);
+	}
+
+	getStagesByAction({ stageAction }: { stageAction: string }): Observable<Stage[]> {
+		return this.http.get<any[]>(apiPaths.admin.stagesBuilder.stagesByAction, {
+			params: { stage_action: stageAction },
+		});
+	}
+
+	mapStagesToOptions({ stages }: { stages: Stage[] }): Option[] {
+		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+		return stages.map(({ _id, name, translations, stage_template }) => ({
+			_id,
+			option: [
+				stage_template?.translations[lang]?.name || stage_template?.name,
+				translations?.[lang]?.name || name,
+			].join(' - '),
+		}));
 	}
 }

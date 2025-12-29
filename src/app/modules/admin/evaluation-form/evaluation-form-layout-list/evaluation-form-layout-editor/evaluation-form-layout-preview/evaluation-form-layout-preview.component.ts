@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -59,6 +59,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
+	@Output() scoreChanged = new EventEmitter<number>();
 	score = 0;
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
@@ -310,5 +311,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	totalScoreEvent(totalScore: number): void {
 		this.score = totalScore;
+		this.scoreChanged.emit(this.score);
 	}
 }
