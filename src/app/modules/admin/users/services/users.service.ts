@@ -251,20 +251,17 @@ export class UsersService {
 		const specialGroupIndex = response.docs.findIndex(group => group.type === 'special_group');
 		const specialGroup = specialGroupIndex !== -1 ? response.docs[specialGroupIndex] : undefined;
 		const hiringManagersIds: string[] = [];
-		const hiringManagers: any[] = [];
-		if (jobPost.basic_details?.hiring_managers) {
-			jobPost.basic_details.hiring_managers.forEach(hm => {
-				if (hm.admins) {
-					hm.admins.forEach(admin => {
-						const adminId = admin?._id;
-						if (adminId && !hiringManagersIds.includes(adminId)) {
-							hiringManagersIds.push(adminId);
-							hiringManagers.push(admin);
-						}
-					});
+		const hiringManagers: Admin[] = [];
+		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
+			hiringManager?.admins?.forEach(admin => {
+				const adminId = admin?._id;
+				if (adminId && !hiringManagersIds.includes(adminId)) {
+					hiringManagersIds.push(adminId);
+					hiringManagers.push(admin);
 				}
 			});
-		}
+		});
+
 		if (specialGroup && hiringManagersIds.length > 0) {
 			if (!specialGroup.admins) {
 				specialGroup.admins = [];

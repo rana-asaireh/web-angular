@@ -52,6 +52,7 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { UserGroupService } from '@modules/admin/users/user-group.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Admin } from '@shared/models/admin.model';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 
 @Injectable({
 	providedIn: 'root',
@@ -777,7 +778,7 @@ export class InterviewService {
 		const groupId = interviewersGroup?.interviewer_group?._id || interviewersGroup?._id;
 		const interviewersObject = interviewersGroup?.interviewer_group || interviewersGroup;
 
-		if ((interviewersObject as any).type === 'special_group') {
+		if ((interviewersObject as UserGroup).type === 'special_group') {
 			const { hiringManagersOptions, hiringManagers } = this.getHiringManagersFromJobPost({ jobPost });
 			this.openInterviewersSelectionModal({
 				userGroup: interviewersObject as any,
@@ -815,7 +816,7 @@ export class InterviewService {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.header =
-			userGroup.type === 'special_group'
+			userGroup.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP
 				? 'talent_acquisition.hiring_managers'
 				: 'talent_acquisition.interviewers';
 		modalReference.componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
@@ -849,19 +850,18 @@ export class InterviewService {
 		const hiringManagersIds: string[] = [];
 		const hiringManagersOptions: Option[] = [];
 		const hiringManagers: Admin[] = [];
-		if (jobPost.basic_details?.hiring_managers) {
-			jobPost.basic_details.hiring_managers.forEach(hm => {
-				if (hm.admins) {
-					hm.admins.forEach((admin: Admin) => {
-						if (admin._id && !hiringManagersIds.includes(admin._id)) {
-							hiringManagersIds.push(admin._id);
-							hiringManagersOptions.push({ _id: admin._id, option: admin.full_name });
-							hiringManagers.push(admin);
-						}
-					});
-				}
-			});
-		}
+		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
+			if (hiringManager.admins) {
+				hiringManager.admins.forEach((admin: Admin) => {
+					if (admin._id && !hiringManagersIds.includes(admin._id)) {
+						hiringManagersIds.push(admin._id);
+						hiringManagersOptions.push({ _id: admin._id, option: admin.full_name });
+						hiringManagers.push(admin);
+					}
+				});
+			}
+		});
+
 		return { hiringManagers, hiringManagersOptions };
 	}
 
