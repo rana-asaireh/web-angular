@@ -95,6 +95,7 @@ export class JobActionsComponent implements OnInit {
 			this.canPublishJob();
 		}
 		this.canShareJob();
+		this.canGenerateAcceptedApplicantsReport();
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.actions = this.actions.filter(action => {
 				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
@@ -518,6 +519,14 @@ export class JobActionsComponent implements OnInit {
 		) {
 			this.actions = this.actions.filter((action: JobAction) => {
 				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
+			});
+		}
+	}
+
+	canGenerateAcceptedApplicantsReport(): void {
+		if (this.type !== JOBS_TABS.PUBLISHED_JOBS) {
+			this.actions = this.actions.filter(action => {
+				return action.key !== JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT;
 			});
 		}
 	}
