@@ -10,7 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 import { Language } from '@shared/models/language';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-
+import { BUSINESS_PARTNER_ROLE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { objectDeepCopy } from '@shared/utilities/object';
@@ -26,6 +26,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	modal: NgbActiveModal;
 	form: NgForm | null = null;
 	hiringManagersList: any;
+	businessPartnersList?: AdminsList;
 	parentUintList: any;
 	loading = false;
 	// should be passed from caller
@@ -64,6 +65,12 @@ export class OrgUnitSubmitComponent implements OnInit {
 				this.hiringManagersList.docs = data.docs.filter(admin =>
 					(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
 				);
+				this.businessPartnersList = {
+					...data,
+					docs: data.docs.filter(admin =>
+						(admin.roles ?? []).some(role => role.name === BUSINESS_PARTNER_ROLE),
+					),
+				};
 			},
 			() => {},
 		);

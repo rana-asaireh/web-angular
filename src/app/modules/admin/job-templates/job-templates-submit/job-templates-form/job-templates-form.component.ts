@@ -35,6 +35,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 import { MAX_INPUT_CHARACTERS_LIMIT } from '@shared/constants/inputs';
 import { ActivatedRoute } from '@angular/router';
+import { Params } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -177,9 +178,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	};
 	hiringManagerInputs: DynamicInput[] = [];
 	approverInputs: DynamicInput[] = [];
+	businessPartnerInputs: DynamicInput[] = [];
 	approversFormGroup = new FormGroup({});
 	hiringManagersFormGroup = new FormGroup({});
+	businessPartnersFormGroup = new FormGroup({});
 	filteredHiringManagers: { [key: string]: string } = {};
+	filteredBusinessPartners: Params = {};
+	businessPartners: Option[] = [];
 	filterByOrg = false;
 	disableHiringManagersAndApprovers = false;
 	isUpdateMode = true;
@@ -307,6 +312,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 		this.formGroup.addControl('approvers', this.approversFormGroup);
 		this.formGroup.addControl('hiring_managers', this.hiringManagersFormGroup);
+		this.formGroup.addControl('business_partners', this.businessPartnersFormGroup);
 		this.getFunctionalAreasList();
 		this.getSectorsList();
 		this.getOrgStructuresList();
@@ -352,7 +358,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				if (salaryScaleUnitsChanges) {
 					this.addSalaryScaleLevels({ salaryScaleUnits: salaryScaleUnitsChanges });
 				}
-
 				this.ref.detectChanges();
 				this.formGroup.patchValue({
 					...changes.formValue.currentValue,
@@ -390,13 +395,16 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					},
 				};
 				const hiringManagers = {};
+				const businessPartners = {};
 				const approvers = {};
 
 				this.selectedOrgStructure?.levels.forEach((level, index) => {
+					const businessPartnerAdmins = this.formValue.business_partners?.[index]?.admins || [];
 					this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });
 					hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
 						(admin: Admin) => admin._id,
 					);
+					businessPartners[level._id] = businessPartnerAdmins?.map(({ _id }: Admin) => _id);
 					approvers[level._id] = this.formValue.approvers[index]?.admins.map((admin: Admin) => admin._id);
 					this.approverInputs[index] = {
 						...this.approverInputs[index],
@@ -424,11 +432,23 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							}),
 						},
 					};
+					this.businessPartnerInputs[index] = {
+						...this.businessPartnerInputs[index],
+						config: {
+							...this.businessPartnerInputs[index].config,
+							currentOption: businessPartnerAdmins?.map(({ _id, full_name }: Admin) => ({
+								id: 0,
+								key: _id,
+								value: full_name,
+							})),
+						},
+					};
 				});
 				this.ref.detectChanges();
 				this.updateYearsOfExperienceValidation();
 				this.formGroup.patchValue({
 					hiring_managers: hiringManagers,
+					business_partners: businessPartners,
 					approvers,
 				});
 				this.isLoading = false;
@@ -573,11 +593,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.usersService.getUsersList({ status: 'active' }),
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params),
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params),
-				]).subscribe(([adminsList, hiringManagersList, recruitersList]) => {
+					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.BUSINESS_PARTNER, params),
+				]).subscribe(([adminsList, hiringManagersList, recruitersList, businessPartnersList]) => {
 					this.hiringManagerInputs = [];
 					this.approverInputs = [];
+					this.businessPartnerInputs = [];
 					this.resetHiringManagersAndApproversFormGroup();
 					this.hiringManagers = this.convertAdminsListToOptions(hiringManagersList?.docs);
+					this.businessPartners = this.convertAdminsListToOptions(businessPartnersList?.docs);
 					const recruiters: Option[] = this.convertAdminsListToOptions(recruitersList?.docs);
 					const approvers: Option[] = this.convertAdminsListToOptions(adminsList?.docs);
 					this.selectedOrgStructure?.levels?.forEach((level, levelIndex) => {
@@ -586,6 +609,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							label: level.name,
 							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 							options: [],
+							config: {
+								multiple: true,
+							},
+						});
+						this.businessPartnerInputs.push({
+							key: level._id,
+							label: level.name,
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							options: this.businessPartners,
 							config: {
 								multiple: true,
 							},
@@ -627,7 +659,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelSchemas = [];
 				this.hiringManagerInputs = [];
 				this.approverInputs = [];
+				this.businessPartnerInputs = [];
 				this.resetHiringManagersAndApproversFormGroup();
+				this.businessPartners = [];
+				this.filteredBusinessPartners = {};
 				subscriber.next();
 			}
 		});
@@ -638,6 +673,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.formGroup.setControl('hiring_managers', this.hiringManagersFormGroup);
 		this.approversFormGroup = new FormGroup({});
 		this.formGroup.setControl('approvers', this.approversFormGroup);
+		this.businessPartnersFormGroup = new FormGroup({});
+		this.formGroup.setControl('business_partners', this.businessPartnersFormGroup);
 	}
 
 	onOrgStructureLevelUnitRemoved(index: number): void {
@@ -680,6 +717,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							}),
 						},
 					};
+
 					this.approverInputs[levelIndex] = {
 						...this.approverInputs[levelIndex],
 						config: {
@@ -697,6 +735,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.hiringManagersFormGroup.patchValue({
 						[this.hiringManagerInputs[levelIndex].key]: selectedUnit.hiring_managers?.map(
 							(hiringManager: Admin) => hiringManager._id,
+						),
+					});
+					this.businessPartnersFormGroup.patchValue({
+						[this.businessPartnerInputs[levelIndex].key]: selectedUnit.business_partners?.map(
+							({ _id }: Admin) => _id,
 						),
 					});
 					this.approversFormGroup.patchValue({
@@ -950,6 +993,29 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
 			event.input.options = this.convertAdminsListToBaseOptions(adminsList?.docs || []);
 		});
+	}
+
+	businessPartnersDropdownSearch(event: SearchEvent): void {
+		if (this.filteredBusinessPartners[event.input?.key]) {
+			const params = [
+				{
+					name: 'status',
+					value: 'active',
+				},
+				{ name: 'name', value: event.data?.term || '' },
+			];
+			if (this.selectedOrgStructure?._id) {
+				params.push({
+					name: 'org_structures',
+					value: this.selectedOrgStructure?._id || '',
+				});
+			}
+			this.usersService
+				.getAdminWithRole(FIXED_ROLES_KEYS.BUSINESS_PARTNER, params)
+				.subscribe(({ docs }: AdminsList) => {
+					event.input.options = this.convertAdminsListToBaseOptions(docs || []);
+				});
+		}
 	}
 
 	hiringManagersDropdownSearch(event: SearchEvent): void {

@@ -354,6 +354,7 @@
         "customization": "Customization",
         "registration_form_settings": "Registration Form Settings",
         "registration_form_categories_enabled": "Registration form categories enabled",
+        "enable_business_partner":"Enable Business Partner",
         "restrict_job_post_visibility_by_registration_form": "Restrict Job Post Visibility by Registration Form",
         "automatic_parsing_cv_enabled": "Automatic Parsing CV Enabled",
         "enable_cv_lookup_auto_population": "Enable CV Lookup Auto-Population",

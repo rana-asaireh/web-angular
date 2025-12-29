@@ -274,6 +274,32 @@
 							{{ 'man_power_plan.no_hiring_managers_selected' | translate }}
 						</div>
 					</div>
+					<div
+						class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3"
+						*ngIf="visibilityFormStatus?.org_structure && websiteSettings.enable_business_partner"
+					>
+						<span class="text-capitalize font-weight-bolder px-3">
+							{{ 'man_power_plan.business_partners' | translate }}
+						</span>
+
+						<div class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2">
+							<div
+								class="w-100 col-lg-4 col-xxl-3 px-2"
+								*ngFor="let level of selectedOrgStructure.levels; index as i"
+							>
+								<div class="mb-2">
+									<hyr-text [text]="level.name"></hyr-text>
+								</div>
+								<div>
+									<hyr-form-input
+										[input]="orgStructureLevelBusinessPartnersSchemas[i]"
+										[form]="orgStructureLevelBusinessPartners"
+										(dropDownSearch)="businessPartnersDropdownSearch($event, level)"
+									></hyr-form-input>
+								</div>
+							</div>
+						</div>
+					</div>
 					<!-- ------------------------------------------------------------------------------- -->
 
 					<div

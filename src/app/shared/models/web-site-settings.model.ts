@@ -130,6 +130,7 @@ export interface WebsiteSettings {
 	upload_cv_years_of_experience_required: boolean;
 	upload_cv_educational_qualification_required: boolean;
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
+	enable_business_partner: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
 	sms_settings: ActiveService;

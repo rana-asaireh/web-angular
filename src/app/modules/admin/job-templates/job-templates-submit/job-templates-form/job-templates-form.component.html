@@ -115,10 +115,7 @@
 				</div>
 			</div>
 
-			<div
-				*ngIf="orgStructureLevelSchemas?.length"
-				class="d-flex flex-column no-gutters border-bottom mb-4 px-2 pb-4"
-			>
+			<div *ngIf="orgStructureLevelSchemas?.length" class="d-flex flex-column border-bottom mb-4 px-2 pb-4">
 				<span class="text-capitalize font-weight-bolder px-2 w-100">
 					{{ 'man_power_plan.hiring_managers_v2' | translate }}
 				</span>
@@ -137,6 +134,25 @@
 				</div>
 			</div>
 
+			<div
+				*ngIf="orgStructureLevelSchemas?.length && websiteSettings.enable_business_partner"
+				class="d-flex flex-column border-bottom mb-4 px-2 pb-4"
+			>
+				<span class="text-capitalize font-weight-bolder px-2 w-100">
+					{{ 'man_power_plan.business_partners' | translate }}
+				</span>
+
+				<div class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 row-gap-3 mt-4">
+					<div class="px-2 w-100 d-block" *ngFor="let input of businessPartnerInputs">
+						<hyr-dynamic-input-painter
+							[disabled]="!formGroup.value.org_structure_units[input.key]"
+							[inputData]="input"
+							[formGroup]="businessPartnersFormGroup"
+							(dropDownSearch)="businessPartnersDropdownSearch($event)"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+			</div>
 			<div
 				*ngIf="orgStructureLevelSchemas?.length"
 				class="d-flex flex-column no-gutters border-bottom mb-3 px-2 pb-4"

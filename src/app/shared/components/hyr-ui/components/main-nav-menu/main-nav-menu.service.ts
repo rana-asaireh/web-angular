@@ -38,6 +38,7 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
@@ -110,6 +111,7 @@ export class MainNavMenuService {
 						title: 'fields_list.published_jobs',
 						link: '/admin/man-power-plan/published-jobs',
 						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.isSuperAdmin() ||
@@ -201,7 +203,10 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: !this.currentUserService.isSiteManager() && havePermissionToViewJobsTabs,
+						hasPermission:
+							!this.currentUserService.isSiteManager() &&
+							havePermissionToViewJobsTabs &&
+							this.canBusinessPartnerViewSharedOffers(),
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -1221,6 +1226,8 @@ export class MainNavMenuService {
 			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+			return '/admin/man-power-plan/published-jobs';
 		}
 		return budgetVacanciesPage;
 	}
@@ -1235,5 +1242,21 @@ export class MainNavMenuService {
 	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());
+	}
+
+	canBusinessPartnerViewSharedOffers(): boolean {
+		const isBusinessPartner = this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key);
+		const hasOtherRoles =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+		if (isBusinessPartner && !hasOtherRoles) {
+			return false;
+		}
+		return true;
 	}
 }
