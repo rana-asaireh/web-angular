@@ -407,24 +407,24 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'other_search',
 				options: [
 					{
-						_id: 'profile_pi',
+						_id: 'profile_pic',
 						label: 'fields_list.profile_pic',
-						option: 'profile_pic',
+						option: 'fields_list.profile_pic',
 					},
 					{
 						_id: 'elevator_pitch',
 						label: 'fields_list.elevator_pitch',
-						option: 'elevator_pitch',
+						option: 'fields_list.elevator_pitch',
 					},
 					{
 						_id: 'driving_license',
 						label: 'fields_list.driving_license',
-						option: 'driving_license',
+						option: 'fields_list.driving_license',
 					},
 					{
-						_id: '4',
+						_id: 'blacklisted',
 						label: 'fields_list.blacklisted',
-						option: 'blacklisted',
+						option: 'fields_list.blacklisted',
 					},
 				],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -447,17 +447,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [
 					{
 						_id: 'active_complete',
-						option: 'active_complete',
+						option: 'fields_list.active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
 						_id: 'active_incomplete',
-						option: 'active_incomplete',
+						option: 'fields_list.active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
 						_id: 'inactive',
-						option: 'inactive',
+						option: 'fields_list.inactive',
 						label: 'fields_list.inactive',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
@@ -465,7 +465,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					},
 					{
 						_id: 'from_internal_database',
-						option: 'from_internal_database',
+						option: 'fields_list.internal_database',
 						label: 'fields_list.internal_database',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -473,7 +473,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					},
 					{
 						_id: 'from_internal_data_hub',
-						option: 'from_internal_data_hub',
+						option: 'fields_list.internal_data_hub',
 						label: 'fields_list.internal_data_hub',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['enable_internal_data_hub'],

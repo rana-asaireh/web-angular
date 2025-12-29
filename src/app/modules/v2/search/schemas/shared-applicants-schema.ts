@@ -376,18 +376,18 @@ export const getSharedApplicantsSchema = ({
 				label: 'status',
 				options: [
 					{
-						_id: '1',
-						option: 'active_complete',
+						_id: 'active_complete',
+						option: 'fields_list.active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
-						_id: '2',
-						option: 'active_incomplete',
+						_id: 'active_incomplete',
+						option: 'fields_list.active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
-						_id: '3',
-						option: 'inactive',
+						_id: 'inactive',
+						option: 'fields_list.inactive',
 						label: 'fields_list.inactive',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
