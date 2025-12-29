@@ -437,17 +437,17 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: '1',
+						_id: 'active_complete',
 						option: 'fields_list.active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
-						_id: '2',
+						_id: 'active_incomplete',
 						option: 'fields_list.active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
-						_id: '3',
+						_id: 'inactive',
 						option: 'fields_list.inactive',
 						label: 'fields_list.inactive',
 						schemaConfig: {
@@ -456,7 +456,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '4',
+						_id: 'from_internal_database',
 						option: 'fields_list.internal_database',
 						label: 'fields_list.internal_database',
 						schemaConfig: {
@@ -465,7 +465,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '5',
+						_id: 'from_internal_data_hub',
 						option: 'fields_list.internal_data_hub',
 						label: 'fields_list.internal_data_hub',
 						schemaConfig: {
