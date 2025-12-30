@@ -182,12 +182,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		label: string;
 		from: number;
 		to: number;
+		mid: number;
 		showSalaryOutOfRangeWarning: boolean;
 		salaryPosition?: SalaryPosition;
 	} = {
 		label: '-',
 		from: 0,
 		to: 0,
+		mid: 0,
 		showSalaryOutOfRangeWarning: false,
 	};
 
@@ -1171,6 +1173,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						label: `${data.range_from} - ${data.range_to}`,
 						from: data.range_from,
 						to: data.range_to,
+						mid: (data.range_from + data.range_to) / 2,
 						showSalaryOutOfRangeWarning: false,
 						salaryPosition: data.salary_position || {},
 					};
@@ -1694,11 +1697,44 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					roleDescription: this.jobPost?.extra_details?.job_description,
 				}),
 			},
+			{
+				name: '${Current_Monthly_Salary}',
+				value: this.application?.jobseeker?.last_month_salary,
+			},
 			...this.documentHelperVariablesService.generateReferenceCheckVariables({
 				referenceCheckList: this.referenceCheckList,
 			}),
 			...this.checklistVariables,
 		];
+
+		const { quartilePosition, quartileReference } = this.offerDetailsFormService.calculateSalaryScaleQuartiles({
+			minSalary: this.salaryScale.from,
+			maxSalary: this.salaryScale.to,
+			basicSalary: this.formGroup?.get('salaryToBeOffer')?.value,
+		});
+
+		variablesToReplace.push(
+			{
+				name: '${Salary_Scale_Min_Salary}',
+				value: this.salaryScale.from,
+			},
+			{
+				name: '${Salary_Scale_Max_Salary}',
+				value: this.salaryScale.to,
+			},
+			{
+				name: '${Salary_Scale_Mid_Salary}',
+				value: this.salaryScale.mid,
+			},
+			{
+				name: '${Salary_Scale_Quartile_Position}',
+				value: quartilePosition,
+			},
+			{
+				name: '${Salary_Scale_Quartile_Reference}',
+				value: quartileReference.toFixed(2),
+			},
+		);
 
 		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
 		const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
@@ -1805,6 +1841,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			label: '-',
 			from: 0,
 			to: 0,
+			mid: 0,
 			showSalaryOutOfRangeWarning: false,
 		};
 	}
