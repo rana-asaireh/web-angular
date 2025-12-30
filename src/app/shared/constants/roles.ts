@@ -185,6 +185,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	JOB_APPLICATION_CAN_MANAGE_ON_HOLD: 'jobApplication_can_manage_on_hold',
+	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
