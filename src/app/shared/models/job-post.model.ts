@@ -434,6 +434,7 @@ export interface JobPostGETModel {
 	scoring_criteria_size: number;
 	closed_vacancies: number;
 	shared_with: SharedWith[];
+	business_partners?: BusinessPartner[];
 	requested_by: Admin;
 	requested_by_delegatee: Admin;
 	published_by: Admin;
