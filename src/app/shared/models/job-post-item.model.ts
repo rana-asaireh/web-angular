@@ -45,12 +45,19 @@ export interface JobPostHiringManager {
 	unit_id: string;
 }
 
+export interface JobPostBusinessPartner {
+	admins: Admin[];
+	_id: string;
+	unit_id?: string;
+}
+
 export interface JobPostBasicDetails {
 	org_structure_units: Unit[];
 	recruiters: Recruiter[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
+	business_partners?: JobPostBusinessPartner[];
 	title: string;
 	org_structure: OrgStructure;
 	budgeted: boolean;
