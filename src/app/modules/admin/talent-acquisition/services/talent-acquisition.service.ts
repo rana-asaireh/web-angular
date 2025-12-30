@@ -79,6 +79,7 @@ import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant
 import { UserGroup } from '@shared/models/user.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { Params } from '@angular/router';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 
 @Injectable({
 	providedIn: 'root',
@@ -1337,7 +1338,12 @@ export class TalentAcquisitionService {
 	}
 
 	getInterviewerLabel({ interviewer }: { interviewer: Interviewer | InterviewerSuggestedDatesItem }): string {
-		if (interviewer?.interviewer_group || ('type' in interviewer && interviewer?.type === 'admin_group')) {
+		if (
+			interviewer?.interviewer_group ||
+			('type' in interviewer &&
+				(interviewer?.type === INTERVIEW_GROUP_TYPE.ADMIN_GROUP ||
+					interviewer?.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP))
+		) {
 			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
 			return `${groupName} (${this.translateService.instant('interview.group')})`;
 		}

@@ -67,7 +67,7 @@ import { InterviewListHistoryModalComponent } from '../interview-list-history-mo
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
+import { INTERVIEW_GROUP_TYPE, INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
@@ -120,6 +120,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	interviewPassCode!: InputBase<string>;
 	interviewTimeType = Object.values(INTERVIEW_TIME_TYPE);
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
+	INTERVIEW_GROUP_TYPE = INTERVIEW_GROUP_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
 	toTime!: TimePicker;
@@ -782,15 +783,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	loadInterviewers(name = ''): Observable<any> {
-		const params: { name: string; value: string }[] = [];
-		if (name) {
-			params.push({ name: 'name', value: name });
-		}
-		params.push({ name: 'status', value: 'active' });
-
-		return this.usersService.getAdminWithRoleWithGroups(FIXED_ROLES.interviewer.key, {
-			term: name,
-			status: 'active',
+		return this.usersService.getAdminWithRoleWithGroups({
+			role: FIXED_ROLES.interviewer.key,
+			params: {
+				term: name,
+				status: 'active',
+			},
+			isHiringManagerGroupEnabled: this.websiteSettings?.allow_hiring_managers_group_as_interviewers,
+			jobPost: this.jobPost,
 		});
 	}
 
@@ -1056,6 +1056,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	openInterviewersGroupModal({ index }: { index: number }): void {
 		this.interviewService.openInterviewersGroupsModal({
+			jobPost: this.jobPost,
 			interviewersGroup: this.selectedInterviewersObject[index],
 			isSubmitted: () => {
 				if (this.isInterviewersSuggestedDatesEnabled) {
@@ -1115,6 +1116,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 						interviewer_group: {
 							name: group?.name || '',
 							admins: group?.admins?.map((admin: Admin) => admin._id) || [],
+							type: group?.type,
 							_id: group?._id,
 						},
 				  }

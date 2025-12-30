@@ -1426,6 +1426,18 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	allowHiringManagersGroupAsInterviewers: DynamicInput = {
+		key: 'allow_hiring_managers_group_as_interviewers',
+		label: 'technical_settings.allow_hiring_managers_group_as_interviewers',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	hideJobsStatusFromCandidateSide: DynamicInput = {
 		key: 'hide_jobs_status_from_candidate_side',
 		label: 'technical_settings.hide_jobs_status_from_candidate_side',
@@ -2083,6 +2095,7 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_general_comments_required,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				registration_form_categories_enabled,
@@ -2391,6 +2404,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_general_comments_required = evaluation_form_general_comments_required;
 			formValue.outlook_provider_url = outlook_provider_url;
 			formValue.enable_automatic_years_of_experience_calculation = enable_automatic_years_of_experience_calculation;
+			formValue.allow_hiring_managers_group_as_interviewers = allow_hiring_managers_group_as_interviewers;
 			formValue.hide_jobs_status_from_candidate_side = hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = hide_job_request_action;
 			formValue.registration_form_categories_enabled = registration_form_categories_enabled;
@@ -2782,6 +2796,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,
@@ -3076,6 +3091,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time: !!token_refresh_enabled ? token_expiry_time : SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,

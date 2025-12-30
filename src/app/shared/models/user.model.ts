@@ -282,6 +282,7 @@ export interface UserGroup {
 	admins?: Admin[];
 	created_at?: Date;
 	deleted: boolean;
+	type?: string;
 }
 export interface UserGroupList extends PaginatedResponse {
 	docs: UserGroup[];

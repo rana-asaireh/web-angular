@@ -155,9 +155,15 @@ export class InterviewItemComponent implements OnInit {
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.currentUserId = this.currentUserService.getUserData().user._id;
 		this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
+		this.loadWebsiteSettings();
 		this.checkPermissions();
 		this.formatInterviewerStr();
-		this.loadWebsiteSettings();
+		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+			this.checkApproval();
+		}
+		if (this.isShowInterviewDetails) {
+			this.getInterviewTime();
+		}
 		this.checkIfMeetingTypeExists(this.interview?.details?.online_meetings?.[0]?.type);
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
@@ -175,14 +181,8 @@ export class InterviewItemComponent implements OnInit {
 	}
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		if (this.websiteSettings.interview_evaluation_approval_enabled) {
-			this.checkApproval();
-		}
 		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
 		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
-		if (this.isShowInterviewDetails) {
-			this.getInterviewTime();
-		}
 	}
 	formatInterviewerStr(): void {
 		this.interviewers = this.talentAcquisitionService.getInterviewersNames({
@@ -542,7 +542,9 @@ export class InterviewItemComponent implements OnInit {
 
 	checkPermissions(): void {
 		this.hasPermission =
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
+			((this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+				(this.websiteSettings?.allow_hiring_managers_group_as_interviewers &&
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))) &&
 				!!this.interview.interviewers.find(interviewer => {
 					return (
 						this.talentAcquisitionService.isUserCurrentInterviewer({

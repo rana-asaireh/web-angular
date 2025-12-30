@@ -150,6 +150,7 @@ export interface WebsiteSettings {
 	token_refresh_enabled: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
+	allow_hiring_managers_group_as_interviewers: boolean;
 	company_url_allow_list: string[];
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;

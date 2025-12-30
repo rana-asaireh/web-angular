@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import {
 	FilterStatusOptions,
@@ -25,6 +25,8 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import {} from '@shared/components/form-inputs/input-base';
 import { EMAIL_REGEX } from '@shared/constants/regex';
 import { TranslateService } from '@ngx-translate/core';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 
 @Injectable({
 	providedIn: 'root',
@@ -92,9 +94,28 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
 
-	getAdminWithRoleWithGroups(role: string, params?: { term?: string; status?: string }): Observable<UserGroupList> {
+	getAdminWithRoleWithGroups({
+		role,
+		params,
+		jobPost,
+		isHiringManagerGroupEnabled = false,
+	}: {
+		role: string;
+		params?: { term?: string; status?: string };
+		jobPost?: JobPostGETModel;
+		isHiringManagerGroupEnabled?: boolean;
+	}): Observable<UserGroupList> {
 		const queryParams = params ? { params } : {};
-		return this.http.get<UserGroupList>(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams);
+		return this.http
+			.get<UserGroupList>(`${apiPaths.admin.users.findWithGroups}?role_key=${role}`, queryParams)
+			.pipe(
+				map((res: UserGroupList) => {
+					if (isHiringManagerGroupEnabled && jobPost) {
+						this.assignHiringManagersToSpecialGroup({ response: res, jobPost });
+					}
+					return res;
+				}),
+			);
 	}
 
 	updateProfilePicture(profilePicture: string): Observable<any> {
@@ -219,5 +240,49 @@ export class UsersService {
 				  )} ${userFullName}`
 				: ``
 		}`;
+	}
+
+	assignHiringManagersToSpecialGroup({
+		response,
+		jobPost,
+	}: {
+		response: UserGroupList;
+		jobPost: JobPostGETModel;
+	}): void {
+		const specialGroupIndex = response.docs.findIndex(group => group.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP);
+		const specialGroup = specialGroupIndex !== -1 ? response.docs[specialGroupIndex] : undefined;
+		const { hiringManagers } = this.getHiringManagersFromJobPost({ jobPost });
+
+		if (specialGroup && hiringManagers.length > 0) {
+			if (!specialGroup.admins) {
+				specialGroup.admins = [];
+			}
+			specialGroup.admins.push(...hiringManagers);
+		} else {
+			response.docs.splice(specialGroupIndex, 1);
+		}
+	}
+
+	getHiringManagersFromJobPost({
+		jobPost,
+	}: {
+		jobPost: JobPostGETModel;
+	}): { hiringManagersOptions?: Option[]; hiringManagers: Admin[] } {
+		const hiringManagersIds: string[] = [];
+		const hiringManagersOptions: Option[] = [];
+		const hiringManagers: Admin[] = [];
+		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
+			if (hiringManager.admins) {
+				hiringManager.admins.forEach((admin: Admin) => {
+					if (admin._id && !hiringManagersIds.includes(admin._id)) {
+						hiringManagersIds.push(admin._id);
+						hiringManagersOptions.push({ _id: admin._id, option: admin.full_name });
+						hiringManagers.push(admin);
+					}
+				});
+			}
+		});
+
+		return { hiringManagers, hiringManagersOptions };
 	}
 }

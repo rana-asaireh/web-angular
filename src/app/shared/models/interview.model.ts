@@ -180,6 +180,7 @@ export type InterviewerSuggestedDatesItem = {
 	interviewer_group?: UserGroup;
 	admins?: Admin[];
 	status: number;
+	type?: string;
 	suggested_dates: InterviewerSuggestedDate[];
 	listener: boolean;
 	evaluation_form: {
