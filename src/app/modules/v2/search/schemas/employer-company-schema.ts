@@ -9,38 +9,35 @@ export const employerCompanySchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'country',
 				label: 'country',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'city',
 				label: 'city',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'sector',
 				label: 'sector',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
