@@ -251,19 +251,9 @@ export class UsersService {
 	}): void {
 		const specialGroupIndex = response.docs.findIndex(group => group.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP);
 		const specialGroup = specialGroupIndex !== -1 ? response.docs[specialGroupIndex] : undefined;
-		const hiringManagersIds: string[] = [];
-		const hiringManagers: Admin[] = [];
-		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
-			hiringManager?.admins?.forEach(admin => {
-				const adminId = admin?._id;
-				if (adminId && !hiringManagersIds.includes(adminId)) {
-					hiringManagersIds.push(adminId);
-					hiringManagers.push(admin);
-				}
-			});
-		});
+		const { hiringManagers } = this.getHiringManagersFromJobPost({ jobPost });
 
-		if (specialGroup && hiringManagersIds.length > 0) {
+		if (specialGroup && hiringManagers.length > 0) {
 			if (!specialGroup.admins) {
 				specialGroup.admins = [];
 			}
@@ -271,5 +261,28 @@ export class UsersService {
 		} else {
 			response.docs.splice(specialGroupIndex, 1);
 		}
+	}
+
+	getHiringManagersFromJobPost({
+		jobPost,
+	}: {
+		jobPost: JobPostGETModel;
+	}): { hiringManagersOptions?: Option[]; hiringManagers: Admin[] } {
+		const hiringManagersIds: string[] = [];
+		const hiringManagersOptions: Option[] = [];
+		const hiringManagers: Admin[] = [];
+		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
+			if (hiringManager.admins) {
+				hiringManager.admins.forEach((admin: Admin) => {
+					if (admin._id && !hiringManagersIds.includes(admin._id)) {
+						hiringManagersIds.push(admin._id);
+						hiringManagersOptions.push({ _id: admin._id, option: admin.full_name });
+						hiringManagers.push(admin);
+					}
+				});
+			}
+		});
+
+		return { hiringManagers, hiringManagersOptions };
 	}
 }

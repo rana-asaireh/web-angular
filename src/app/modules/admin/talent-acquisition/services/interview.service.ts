@@ -779,10 +779,12 @@ export class InterviewService {
 		const interviewersObject = interviewersGroup?.interviewer_group || interviewersGroup;
 
 		if ((interviewersObject as UserGroup).type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP) {
-			const { hiringManagersOptions, hiringManagers } = this.getHiringManagersFromJobPost({ jobPost });
+			const { hiringManagersOptions, hiringManagers } = this.usersService.getHiringManagersFromJobPost({
+				jobPost,
+			});
 			this.openInterviewersSelectionModal({
 				userGroup: interviewersObject as UserGroup,
-				options: hiringManagersOptions,
+				options: hiringManagersOptions || [],
 				hiringManagers,
 				interviewersObject,
 				isSubmitted,
@@ -827,42 +829,38 @@ export class InterviewService {
 
 		modalReference.result
 			.then(({ admins }) => {
-				const selectedInterviewers = [
-					...(interviewersObject.admins || []),
-					...(userGroup.admins || []),
-					...(hiringManagers || []),
-				].filter(
-					(user, index, self) =>
-						self.findIndex(u => u._id === user._id) === index && // remove duplicates by _id
-						admins.includes(user._id),
-				);
-				interviewersObject.admins = selectedInterviewers;
+				interviewersObject.admins = this.getSelectedInterviewers({
+					interviewersObject,
+					userGroup,
+					hiringManagers,
+					selectedAdminIds: admins,
+				});
 				isSubmitted();
 			})
 			.catch(() => {});
 	}
 
-	getHiringManagersFromJobPost({
-		jobPost,
+	private getSelectedInterviewers({
+		interviewersObject,
+		userGroup,
+		hiringManagers = [],
+		selectedAdminIds,
 	}: {
-		jobPost: JobPostGETModel;
-	}): { hiringManagersOptions: Option[]; hiringManagers: Admin[] } {
-		const hiringManagersIds: string[] = [];
-		const hiringManagersOptions: Option[] = [];
-		const hiringManagers: Admin[] = [];
-		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
-			if (hiringManager.admins) {
-				hiringManager.admins.forEach((admin: Admin) => {
-					if (admin._id && !hiringManagersIds.includes(admin._id)) {
-						hiringManagersIds.push(admin._id);
-						hiringManagersOptions.push({ _id: admin._id, option: admin.full_name });
-						hiringManagers.push(admin);
-					}
-				});
-			}
-		});
+		interviewersObject: any;
+		userGroup: UserGroup;
+		hiringManagers?: Admin[];
+		selectedAdminIds: string[];
+	}): Admin[] {
+		const allPotentialInterviewers = [
+			...(interviewersObject.admins || []),
+			...(userGroup.admins || []),
+			...hiringManagers,
+		];
 
-		return { hiringManagers, hiringManagersOptions };
+		return allPotentialInterviewers.filter((user: Admin, index: number, allUsers: Admin[]) => {
+			const firstOccurrenceIndex = allUsers.findIndex((potentialUser: Admin) => potentialUser._id === user._id);
+			return firstOccurrenceIndex === index && selectedAdminIds.includes(user._id);
+		});
 	}
 
 	getInterviewersGroupInputs({
