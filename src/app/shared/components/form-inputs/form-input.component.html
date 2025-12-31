@@ -201,7 +201,7 @@
 	</div>
 	<!-- Hint translations message -->
 	<hyr-text
-		*ngIf="this.input.config?.hint as inputHint"
+		*ngIf="this.input.config?.hint?.name && this.input.config?.hint as inputHint"
 		[text]="inputHint | getFieldTranslation"
 		[withTruncate]="false"
 		class="text-secondary fs-11 mt-1 text-pre-line"
