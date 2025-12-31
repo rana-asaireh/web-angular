@@ -6,7 +6,6 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { getClickableLink } from '@shared/utilities/url';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
@@ -16,6 +15,7 @@ import { InterviewService } from '@modules/admin/talent-acquisition/services/int
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 @Component({
 	selector: 'hyr-interview-details',
 	templateUrl: './interview-details.component.html',
@@ -52,6 +52,7 @@ export class InterviewDetailsComponent implements OnChanges, OnInit {
 		public interviewService: InterviewService,
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private timezonesService: TimezonesService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -62,9 +63,7 @@ export class InterviewDetailsComponent implements OnChanges, OnInit {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.interview && this.interview) {
-			const interviewTimeZoneOffset = spacetime.now().offset() / 60;
-			this.timeZoneOffset =
-				interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+			this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
 			this.updateInterviewVisibilityVariables();
 			if (this.isBulkInterview) {
 				this.gmtWithTimezone = this.interviewService.modifyGmtWithTimeZone({

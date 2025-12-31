@@ -12,4 +12,5 @@ export class IconCardComponent {
 	@Input() withShadow = false;
 	@Input() valueSecondaryLabel = '';
 	@Input() icon = '';
+	@Input() hint = '';
 }

@@ -123,8 +123,16 @@
 									stageFlagValueChanged(
 										allApproversSignaturesRequired.key,
 										finalApproverSignatureRequired.key
-									)
+									);
+									allApproversSignatureUpdated({ value: $event.event.control.value })
 								"
+							></hyr-dynamic-input-painter>
+
+							<hyr-dynamic-input-painter
+								*ngIf="form.value.all_approvers_signature_required"
+								class="col-12 col-md-3 min-width-fit-content px-0"
+								[inputData]="numberOfLastApproversSignaturesRequired"
+								[formGroup]="form"
 							></hyr-dynamic-input-painter>
 							<hyr-form-input
 								[input]="finalApproverSignatureRequired"

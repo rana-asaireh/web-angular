@@ -53,7 +53,7 @@ export const getUsersSchema = ({
 							{
 								config: {
 									hideTopLabel: true,
-									isFilterField: true,
+
 									translationsPrefix: 'others',
 								},
 								key: 'status',

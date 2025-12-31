@@ -57,6 +57,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Input() questionnairesFilters?: JobQuestionsFilterResult[];
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
+	@Output() bulkFeedbackSubmitStateChanged = new EventEmitter<boolean>();
 	@Output() shareWithClientSubmitted = new EventEmitter();
 	@Output() uploadCandidateCvActionClicked = new EventEmitter();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
@@ -224,6 +225,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	closeModal(isWithCallActionPerformed: boolean = true): void {
+		this.bulkFeedbackSubmitStateChanged.emit(false);
 		this.isLoading = false;
 		if (isWithCallActionPerformed) {
 			this.actionPerformed.emit();

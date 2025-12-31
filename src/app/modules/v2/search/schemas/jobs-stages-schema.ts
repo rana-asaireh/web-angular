@@ -10,15 +10,14 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
 				multiple: true,
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -29,29 +28,68 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'country',
 				label: 'Country',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'city',
 				label: 'City',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
+	},
+	{
+		key: 'matching_score',
+		label: 'matching_score',
+		filter_inputs: [
+			{
+				config: {
+					hideTopLabel: true,
+					translationsPrefix: 'fields_list',
+					relatedRangeFilterKey: 'matching_score',
+				},
+				key: 'limited_alignment',
+				label: '',
+				options: [
+					{
+						_id: 'limited_alignment',
+						option: 'true',
+						label: 'limited_alignment',
+					},
+				],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['enable_advanced_ai_matching'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					hidesAndResetsFiltersWhenHasValue: ['matching_score'],
+				},
+			},
+			{
+				config: { min: 0, max: 100, hideTopLabel: true },
+				key: 'matching_score',
+				label: 'matching_score',
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
+				schemaConfig: {
+					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
+					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+				},
+			},
+		],
+		config: { isPanelGroup: true },
 	},
 	{
 		key: 'professional_information',
@@ -59,14 +97,13 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'job_by_title',
 				label: 'job_title',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -82,38 +119,25 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
-				key: 'matching_score',
-				label: 'matching_score',
-				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
-				answer: [],
-				schemaConfig: {
-					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
-					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
-				},
-			},
-			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'sector',
 				label: 'sector',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -125,37 +149,35 @@ export const jobsStagesSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'experience_level',
 				label: 'Experience Level',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'candidate_type',
 				label: 'candidate_type',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -176,14 +198,13 @@ export const jobsStagesSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'notice_period',
 				label: 'notice_period',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -194,57 +215,53 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'education',
 				label: 'Highest Education',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'university',
 				label: 'universities',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'language',
 				label: 'Languages',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
 					hideTopLabel: true,
 					relatedRangeFilterKey: 'education_grade',
-					isFilterField: true,
+
 					vertical: true,
 				},
 				key: 'grading_system',
@@ -289,14 +306,13 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'application_status',
 				label: 'stage_status',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -307,38 +323,35 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'nationality',
 				label: 'Nationality',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'visa_status',
 				label: 'Visa Status',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'gender',
 				label: 'Gender',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -350,14 +363,13 @@ export const jobsStagesSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'marital_status',
 				label: 'Marital Status',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -420,20 +432,20 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'on_hold',
 				label: 'on_hold',
 				options: [
 					{
-						_id: '2',
-						option: 'true',
+						_id: 'true',
+						option: 'talent_acquisition.on_hold_status',
 						label: 'talent_acquisition.on_hold_status',
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -447,26 +459,26 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'status',
 				label: 'status',
 				options: [
 					{
-						_id: '1',
-						option: 'active_complete',
+						_id: 'active_complete',
+						option: 'fields_list.active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
-						_id: '2',
-						option: 'active_incomplete',
+						_id: 'active_incomplete',
+						option: 'fields_list.active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
-						_id: '3',
-						option: 'inactive',
+						_id: 'inactive',
+						option: 'fields_list.inactive',
 						label: 'fields_list.inactive',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
@@ -474,8 +486,8 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '4',
-						option: 'from_internal_database',
+						_id: 'from_internal_database',
+						option: 'fields_list.internal_database',
 						label: 'fields_list.internal_database',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -483,16 +495,16 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '5',
-						option: 'from_internal_data_hub',
+						_id: 'from_internal_data_hub',
+						option: 'fields_list.internal_data_hub',
 						label: 'fields_list.internal_data_hub',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['enable_internal_data_hub'],
-							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -569,12 +581,13 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'referred_by',
 				label: 'referred_by',
 				options: [],
 				dropdown_values_key: DROPDOWN_VALUES.REFERRED_BY,
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -594,7 +607,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true, vertical: true },
+				config: { hideTopLabel: true, vertical: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -674,14 +687,13 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'agency',
 				label: 'agencies',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],

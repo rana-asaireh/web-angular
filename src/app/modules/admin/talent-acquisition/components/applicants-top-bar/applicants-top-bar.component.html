@@ -165,6 +165,7 @@
 		[jobPostId]="jobId"
 		[jobDetails]="jobDetails"
 		[selectedApplicantsIds]="selectedApplicantsIds"
+		[bulkFeedbackSubmitting]="isLoading"
 		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
 		(closeModal)="closeModal(false)"
 	></hyr-bulk-feedback-modal>

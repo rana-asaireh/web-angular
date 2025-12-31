@@ -313,6 +313,24 @@ export class ApplicationDetailService {
 			);
 	}
 
+	onSiteCandidateAction({
+		offerId,
+		action,
+		reason,
+	}: {
+		offerId: string;
+		action: number;
+		reason?: string;
+	}): Observable<JobOffer> {
+		return this.http.put<JobOffer>(
+			apiPaths.admin.talentAcquisition.onSiteCandidateAction.replace('{id}', offerId),
+			{
+				action,
+				...(reason && { reason }),
+			},
+		);
+	}
+
 	/**
 	 * get list of shared offers
 	 * @return Observable

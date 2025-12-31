@@ -141,6 +141,7 @@ export interface DynamicInputConfigs {
 	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
+	isStandalone?: boolean;
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
@@ -273,6 +274,9 @@ export interface SchemaConfig {
 	defaultParams?: Record<string, string | boolean | string[]>;
 	includeUrlQueryParams?: boolean;
 	customDropdownSearchKey?: string;
+	isAggregationInput?: boolean;
+	hideFilterSection?: boolean;
+	hidesAndResetsFiltersWhenHasValue?: string[];
 }
 
 export interface DateObjectFormat {
