@@ -52,14 +52,20 @@ export class OfferService {
 		currentStageClone?: Stage;
 		activeOffer: HiringOfferModel | SharedOffersModel;
 	}): boolean {
-		const { approvers_first, approved_by_approvers, approved_by_jobseeker } = activeOffer;
+		const {
+			approvers_first,
+			approved_by_approvers,
+			approved_by_jobseeker,
+			onsite_invitation: onsiteInvitation,
+		} = activeOffer;
 		const jobseekerApprovalStatus = approved_by_jobseeker.approved;
 		const isWaitingStatusFromJobseekerSide = jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING;
 
 		return (
 			!currentStageClone?.skip_candidate_action &&
 			isWaitingStatusFromJobseekerSide &&
-			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED)
+			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED) &&
+			!onsiteInvitation
 		);
 	}
 
