@@ -321,6 +321,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
 	JOB_APPLICATION_UPDATE_APPROVERS: 'jobApplication_update_approvers',
+	JOB_APPLICATION_BULK_CV_DOWNLOAD: 'jobApplication_bulk_cv_download',
 	SCORING_CRITERIA: 'scoringCriteria',
 	HOSPITALS_LIST: 'hospitals_list',
 	HOSPITALS_CREATE: 'hospitals_create',

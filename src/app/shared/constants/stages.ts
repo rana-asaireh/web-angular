@@ -17,6 +17,7 @@ export const APPLICATION_STAGES = {
 	UNDER: 'Under Offer',
 	HIRED: 'Hired',
 	ON: 'On Boarding',
+	SUCCESSFUL: 'Successful',
 	UNSUCCESSFUL: 'Unsuccessful',
 	JUNK: 'Junk',
 };
