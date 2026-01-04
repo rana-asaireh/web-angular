@@ -369,7 +369,8 @@
             "delivered": "تم الإرسال",
             "failed": "فشل الإرسال",
             "pending": "قيد الانتظار",
-            "export_to_excel": "تصدير إلى اكسل"
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
         }
     }
 }
