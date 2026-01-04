@@ -11,6 +11,7 @@ export interface TableAction {
 export interface TableColumnDefinition<T = any> {
 	header: string;
 	key: string | ((row: T) => string);
+	tooltip?: (row: T) => string;
 	dateFormat?: string;
 	placeholder?: string;
 	width?: string;

@@ -25,7 +25,11 @@
 						class="text-body break-word-all fs-16 table-truncate-cell"
 					>
 						<ng-container *ngIf="getColumnValue({ col, row }) as cellValue">
-							<span [title]="cellValue" [innerHTML]="cellValue | safeHtml"> </span>
+							<span
+								[title]="col.tooltip ? col.tooltip(row) : cellValue"
+								[innerHTML]="cellValue | safeHtml"
+							>
+							</span>
 						</ng-container>
 					</td>
 					<td *ngIf="actions.length > 0" class="d-flex gap-1 justify-content-end">

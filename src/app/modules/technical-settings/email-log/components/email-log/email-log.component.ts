@@ -36,11 +36,12 @@ export class EmailLogComponent implements OnInit {
 				`<span class="${this.statusClassName[row.status]}">${this.translateService.instant(
 					`technical_settings.email_log.${row.status}`,
 				)}</span>`,
+			tooltip: (row: EmailLog) => this.translateService.instant(`technical_settings.email_log.${row.status}`),
 			width: '150',
 		},
 		{ header: 'technical_settings.email_log.sent_at', key: 'sent_at', dateFormat: 'medium', width: '300' },
 	];
-	actions: TableAction[] = [{ icon: 'ri-eye-line', buttonType: 'btn-info', actionId: 'view' }];
+	actions: TableAction[] = [{ icon: 'ri-eye-line', buttonType: 'btn-primary', actionId: 'view' }];
 	emailLogSchema = emailLogSchema;
 	websiteSettings!: WebsiteSettings;
 	searchInputValue = '';

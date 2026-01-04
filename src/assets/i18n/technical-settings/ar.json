@@ -423,7 +423,8 @@
             "delivered": "تم الإرسال",
             "failed": "فشل الإرسال",
             "pending": "قيد الانتظار",
-            "export_to_excel": "تصدير إلى اكسل"
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
         },
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
         "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"

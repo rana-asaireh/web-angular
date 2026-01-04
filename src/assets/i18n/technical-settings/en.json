@@ -413,17 +413,19 @@
             "download_report": "Download Report"
         },
         "email_log": {
-            "title": "Email log",
+            "title": "Email Log",
             "subject": "Subject",
-            "receiver_name": "Receiver name",
+            "receiver_name": "Receiver Name",
             "email": "Email",
             "status": "Status",
-            "sent_at": "Sent at",
+            "sent_at": "Sent At",
             "view": "View",
             "delivered": "Delivered",
             "failed": "Failed",
             "pending": "Pending",
-            "export_to_excel": "Export to Excel"
+            "export_to_excel": "Export to Excel",
+            "content": "Content"
+
         },
         "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
     }
