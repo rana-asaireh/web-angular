@@ -77,9 +77,9 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
-import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { Params } from '@angular/router';
 import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
