@@ -141,7 +141,7 @@ export class FiltersV2Service {
 				return;
 			}
 			const fieldAggregation = aggregation?.[key];
-			if ((fieldAggregation || fieldAggregation?.filter_out) && !skippedKeysFromAggregation.includes(key)) {
+			if (fieldAggregation && !skippedKeysFromAggregation.includes(key)) {
 				if (fieldAggregation?.filter_out?.value?.buckets) {
 					handleBucketsHelper({ key, buckets: fieldAggregation?.filter_out?.value?.buckets });
 				} else if (fieldAggregation.buckets) {
