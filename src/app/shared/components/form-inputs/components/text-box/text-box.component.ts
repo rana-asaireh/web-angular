@@ -149,7 +149,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 
 	keypress(event: KeyboardEvent): void {
 		if (this.patternRegexOnKyePress) {
-			const isValidPattern = this.isKeypressAllowed(event);
+			const inputElement = event.target as HTMLInputElement;
+			const isValidPattern = this.isKeypressAllowed({ inputElement, key: event.key });
 			if (!isValidPattern) {
 				event.preventDefault();
 				return;
@@ -158,19 +159,16 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		this.inputKeypress.emit(event);
 	}
 
-	isKeypressAllowed(event: KeyboardEvent): boolean {
+	isKeypressAllowed({ key, inputElement }: { key: string; inputElement: HTMLInputElement }): boolean {
 		if (!this.patternRegexOnKyePress) {
 			return true;
 		}
 		const newValue = this.sliderRangeService.getInputNewValue({
-			inputElement: event.target as HTMLInputElement,
-			key: event.key,
+			inputElement,
+			key,
 		});
-		if (!this.patternRegexOnKyePress.test(newValue)) {
-			return false;
-		}
 
-		return true;
+		return this.patternRegexOnKyePress.test(newValue);
 	}
 
 	keyup = () => {
@@ -294,6 +292,20 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input.config?.typeAheadOperatorFunction && this.inputElement) {
 			// fire an event to get a list of suggestions on focus
 			this.inputElement.nativeElement.dispatchEvent(new Event('input'));
+		}
+	}
+
+	onPaste(event: ClipboardEvent): void {
+		if (this.patternRegexOnKyePress) {
+			const pastedValue =
+				event.clipboardData?.getData('text') || (window as any).clipboardData?.getData('Text') || '';
+			const inputElement = event.target as HTMLInputElement;
+
+			const isValidPattern = this.isKeypressAllowed({ inputElement, key: pastedValue });
+			if (!isValidPattern) {
+				event.preventDefault();
+				return;
+			}
 		}
 	}
 
