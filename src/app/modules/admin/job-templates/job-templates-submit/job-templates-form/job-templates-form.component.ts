@@ -319,7 +319,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getSkillList();
 		this.filterByOrg = this.websiteSettings.filter_by_org;
 		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
-		this.experienceRangeValidator();
 	}
 
 	checkIsUpdateMode(): void {
@@ -875,20 +874,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
 		this.updateYearsOfExperienceValidation();
-	}
-
-	experienceRangeValidator(): void {
-		const {
-			yearsOfExperienceFromValue,
-			yearsOfExperienceToValue,
-			yearsOfExperienceFromControl,
-			yearsOfExperienceToControl,
-		} = this.getExperienceControlsAndValues();
-
-		if (yearsOfExperienceFromValue && yearsOfExperienceToValue) {
-			yearsOfExperienceFromControl?.setErrors({ maxError: true });
-			yearsOfExperienceToControl?.setErrors({ minError: true });
-		}
 	}
 
 	updateYearsOfExperienceValidation(): void {
