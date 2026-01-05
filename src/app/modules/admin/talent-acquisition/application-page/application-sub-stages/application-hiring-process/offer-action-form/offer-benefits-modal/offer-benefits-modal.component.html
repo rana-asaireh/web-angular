@@ -23,6 +23,7 @@
 									"
 									[bold]="true"
 									[capitalize]="true"
+									class="text-color"
 								>
 								</hyr-text>
 							</div>
@@ -37,7 +38,13 @@
 									class="d-flex flex-column fs-14"
 									*ngFor="let subBenefits of jobBenefit.sub_benefits"
 								>
-									<hyr-text [text]="subBenefits.name" [bold]="true" [capitalize]="true"> </hyr-text>
+									<hyr-text
+										[text]="subBenefits.name"
+										[bold]="true"
+										[capitalize]="true"
+										class="text-color"
+									>
+									</hyr-text>
 									<span class="text-color fs-14"> >{{ subBenefits.percentage }}</span>
 								</div>
 							</div>
