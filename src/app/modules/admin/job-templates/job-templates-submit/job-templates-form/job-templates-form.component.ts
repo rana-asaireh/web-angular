@@ -896,8 +896,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	getExperienceControlsAndValues(): {
-		yearsOfExperienceFromControl: AbstractControl | null;
-		yearsOfExperienceToControl: AbstractControl | null;
 		yearsOfExperienceFromValue: number | null;
 		yearsOfExperienceToValue: number | null;
 	} {
@@ -905,8 +903,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		const yearsOfExperienceToControl = this.formGroup.get('years_of_experience_to');
 
 		return {
-			yearsOfExperienceFromControl,
-			yearsOfExperienceToControl,
 			yearsOfExperienceFromValue: yearsOfExperienceFromControl?.value
 				? Number(yearsOfExperienceFromControl.value)
 				: null,
