@@ -895,20 +895,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	updateYearsOfExperienceValidation() {
-		const {
-			years_of_experience_from: yearsOfExperienceFromValue,
-			years_of_experience_to: yearsOfExperienceToValue,
-		} = this.formGroup.value;
-		if (yearsOfExperienceFromValue || yearsOfExperienceToValue) {
-			if (this.yearsOfExperienceTo.validation) {
-				this.yearsOfExperienceTo.validation.min = Number(yearsOfExperienceFromValue) + 1;
-			}
-			if (this.yearsOfExperienceFrom.validation) {
-				this.yearsOfExperienceFrom.validation.max = Number(yearsOfExperienceToValue) - 1;
-			}
-		}
-	}
 	yearsOfExperienceUpdated(event?: any): void {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
@@ -930,6 +916,42 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
 		this.updateYearsOfExperienceValidation();
+	}
+
+	updateYearsOfExperienceValidation(): void {
+		const { yearsOfExperienceFromValue, yearsOfExperienceToValue } = this.getExperienceControlsAndValues();
+		this.yearsOfExperienceFrom = {
+			...this.yearsOfExperienceFrom,
+			validation: {
+				...this.yearsOfExperienceFrom.validation,
+				min: 0,
+				max: yearsOfExperienceToValue ? yearsOfExperienceToValue - 1 : undefined,
+			},
+		};
+		this.yearsOfExperienceTo = {
+			...this.yearsOfExperienceTo,
+			validation: {
+				...this.yearsOfExperienceTo.validation,
+				min: yearsOfExperienceFromValue ? yearsOfExperienceFromValue + 1 : undefined,
+			},
+		};
+	}
+
+	getExperienceControlsAndValues(): {
+		yearsOfExperienceFromValue: number | null;
+		yearsOfExperienceToValue: number | null;
+	} {
+		const yearsOfExperienceFromControl = this.formGroup.get('years_of_experience_from');
+		const yearsOfExperienceToControl = this.formGroup.get('years_of_experience_to');
+
+		return {
+			yearsOfExperienceFromValue: yearsOfExperienceFromControl?.value
+				? Number(yearsOfExperienceFromControl.value)
+				: null,
+			yearsOfExperienceToValue: yearsOfExperienceToControl?.value
+				? Number(yearsOfExperienceToControl.value)
+				: null,
+		};
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
