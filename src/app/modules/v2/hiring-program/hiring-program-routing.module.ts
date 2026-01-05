@@ -8,7 +8,7 @@ import { HiringProgramGuard } from './guards/hiring-program.guard';
 const routes: Routes = [
 	{ path: 'create', component: HiringProgramFormComponent, canActivate: [HiringProgramGuard] },
 	{ path: 'update/:id', component: HiringProgramFormComponent, canActivate: [HiringProgramGuard] },
-	{ path: '', component: HiringProgramListComponent, canActivate: [NewVersionNavigationGuard] },
+	{ path: '', component: HiringProgramListComponent, canActivate: [HiringProgramGuard, NewVersionNavigationGuard] },
 ];
 
 @NgModule({
