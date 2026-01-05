@@ -579,11 +579,7 @@
 					<hyr-dynamic-input-painter
 						*ngIf="isHiringProgramEnabled"
 						[disabled]="disabledSectionFromIntegrationAndTechnicalSettings.internalHiring"
-						[inputData]="
-							hiringProgramDropdown
-								| DynamicInputSchemaFillAnswer
-									: form.value?.hiring_program || this.formInitialValue?.hiring_program
-						"
+						[inputData]="hiringProgramDropdown | DynamicInputSchemaFillAnswer: form.value?.hiring_program"
 						[formGroup]="form"
 						(dropDownChanged)="stageTemplatesEnabled && hiringProgramChanged({ value: $event.event.id })"
 					></hyr-dynamic-input-painter>
