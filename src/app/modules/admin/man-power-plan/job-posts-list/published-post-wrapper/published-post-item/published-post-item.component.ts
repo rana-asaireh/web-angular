@@ -36,6 +36,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	currentLanguage = '';
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
+	businessPartners: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
 	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
@@ -79,6 +80,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	init(): void {
 		this.isShowPinIcon = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
+		this.businessPartners = this.orgStructureService.fillBusinessPartners({ jobPost: this.jobPost });
 		this.agencies = this.getAgencies(this.jobPost);
 		this.jobPostingServices = this.getJobPostingServices();
 		this.canSeeApplications = this.jobPostListService.canSeeApplications({

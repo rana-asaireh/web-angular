@@ -54,7 +54,7 @@
 					}}</span>
 					<ng-container *ngIf="listItem.hiring_managers.length">
 						<hyr-name-container
-							[names]="getHiringApproversNames(listItem.hiring_managers)"
+							[names]="getUsersFullNames(listItem.hiring_managers)"
 							curveType="rounded"
 							textColor="text-color"
 							background="bg-gray-700-light"
@@ -63,6 +63,23 @@
 					</ng-container>
 					<span class="fs-14" *ngIf="!listItem.hiring_managers.length">
 						{{ 'settings.org_structure.no_hiring_managers' | translate }}
+					</span>
+				</label>
+				<label *ngIf="websiteSettings.enable_business_partner" class="d-flex flex-wrap flex-column fs-14 gap-1">
+					<span class="text-capitalize text-headings">{{
+						'man_power_plan.business_partners' | translate
+					}}</span>
+					<ng-container *ngIf="listItem.business_partners.length">
+						<hyr-name-container
+							[names]="getUsersFullNames(listItem.business_partners)"
+							curveType="rounded"
+							textColor="text-color"
+							background="bg-gray-700-light"
+							size="fs-14"
+						></hyr-name-container>
+					</ng-container>
+					<span class="fs-14" *ngIf="!listItem.business_partners.length">
+						{{ 'settings.org_structure.no_business_partners' | translate }}
 					</span>
 				</label>
 				<label class="d-flex flex-wrap flex-column fs-14 m-0 gap-1">

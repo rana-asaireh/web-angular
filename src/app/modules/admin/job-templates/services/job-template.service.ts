@@ -13,18 +13,25 @@ import { ErrorResponse } from '@shared/models/errors.model';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { JobPostImportService } from '../../man-power-plan/job-posts-list/job-post-import/job-post-import.service';
 import { generateTranslationsFromImports } from '@shared/utilities/generate-translations-from-imports';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobTemplateService {
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private http: HttpClient,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private jobPostImportService: JobPostImportService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 
 	// get all list
 	get(filter = {}): Observable<any> {
@@ -141,6 +148,7 @@ export class JobTemplateService {
 			orgStructureUnits,
 			approversOrgStructureUnits,
 			hiringManagersOrgStructureUnits,
+			businessPartnersOrgStructureUnits,
 		} = this.jobPostImportService.fillUnitsData(orgStructureUnitsData);
 		const [
 			title,
@@ -190,6 +198,10 @@ export class JobTemplateService {
 			job_code: jobCode,
 			job_title: jobTitle,
 			translations: generateTranslationsFromImports({ headers, values }),
+			business_partners:
+				this.websiteSettings?.enable_business_partner && businessPartnersOrgStructureUnits.length
+					? businessPartnersOrgStructureUnits
+					: undefined,
 		};
 	}
 
@@ -213,7 +225,7 @@ export class JobTemplateService {
 				 <span class="fs-14 font-weight-normal  text-danger">${message}</span>`;
 			}
 		});
-		modal.componentInstance.body = `<div class='d-flex flex-column'> 
+		modal.componentInstance.body = `<div class='d-flex flex-column'>
 			<i class="ri-error-warning-fill text-danger align-self-center fs-25"></i>
             ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
 				return acc + errorMsg + '</div>';
@@ -227,21 +239,5 @@ export class JobTemplateService {
 		return this.http.post(apiPaths.admin.jobTemplates.bulkUploadJobTemplate, cvs, {
 			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
 		});
-	}
-	getCellValue(data: any): string {
-		if (data?.richText) {
-			data = data.richText
-				?.map((obj: any) => obj?.text?.trim())
-				?.filter((item: any) => item)
-				?.join('');
-		} else if (data?.formula) {
-			data = data.formula === 'TRUE()' ? true : false;
-		}
-		if (data === 'TRUE') {
-			data = true;
-		} else if (data === 'FALSE') {
-			data = false;
-		}
-		return data;
 	}
 }

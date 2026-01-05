@@ -420,6 +420,12 @@ export const FIXED_ROLES = {
 		fixed: true,
 		key: 'approver',
 	},
+	business_partner: {
+		name: 'Business Partner',
+		permissions: [],
+		fixed: true,
+		key: 'business_partner',
+	},
 	officer: {
 		name: 'Onboarding officer',
 		permissions: [],
@@ -442,6 +448,7 @@ export const FIXED_ROLES_KEYS = {
 	INTERVIEWER: 'interviewer',
 	SUPER_ADMIN: 'super_admin',
 	APPROVER: 'approver',
+	BUSINESS_PARTNER: 'business_partner',
 	OFFICER: 'onboarding_officer',
 };
 

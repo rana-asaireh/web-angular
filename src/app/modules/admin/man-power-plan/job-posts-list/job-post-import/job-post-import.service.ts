@@ -111,9 +111,12 @@ export class JobPostImportService {
 			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex, values.length);
 		}
 
-		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
-			orgUnitsData,
-		);
+		const {
+			orgStructureUnits,
+			approversOrgStructureUnits,
+			hiringManagersOrgStructureUnits,
+			businessPartnersOrgStructureUnits,
+		} = this.fillUnitsData(orgUnitsData);
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -145,7 +148,11 @@ export class JobPostImportService {
 				hiring_managers: hiringManagersOrgStructureUnits.length ? hiringManagersOrgStructureUnits : undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
+				...(businessPartnersOrgStructureUnits?.length
+					? { business_partners: businessPartnersOrgStructureUnits }
+					: {}),
 			},
+
 			extra_details: {
 				job_type: jobType,
 				job_country: jobCountry,
@@ -242,10 +249,12 @@ export class JobPostImportService {
 		orgStructureUnits: string[];
 		approversOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
 		hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
+		businessPartnersOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
 	} {
 		const orgStructureUnits: string[] = [];
 		const approversOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
 		const hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
+		const businessPartnersOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
 
 		/* this is a function to filter orgStructureUnits data into arrays ,'
                 index of i is OrgStructureUnit
@@ -260,8 +269,16 @@ export class JobPostImportService {
 				if (data[i + 2]) {
 					hiringManagersOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 2]));
 				}
+				if (data[i + 3]) {
+					businessPartnersOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 3]));
+				}
 			}
 		}
-		return { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits };
+		return {
+			orgStructureUnits,
+			approversOrgStructureUnits,
+			hiringManagersOrgStructureUnits,
+			businessPartnersOrgStructureUnits,
+		};
 	}
 }

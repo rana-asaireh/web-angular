@@ -1475,6 +1475,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	businessPartner: DynamicInput = {
+		key: 'enable_business_partner',
+		label: 'technical_settings.enable_business_partner',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	registrationFormCategoriesInput: DynamicInput = {
 		key: 'registration_form_categories_enabled',
 		label: 'technical_settings.registration_form_categories_enabled',
@@ -2079,6 +2090,7 @@ export class SettingsFormComponent implements OnInit {
 				webex_settings,
 				job_post_visibility,
 				delegation_feature,
+				enable_business_partner,
 				disable_skills_validation,
 				hide_expected_monthly_salary_for_internal_candidates,
 				phone_default_country,
@@ -2390,6 +2402,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.webex_scope = webex_settings?.required_fields?.scope;
 			formValue.job_post_visibility = job_post_visibility;
 			formValue.delegation_feature = delegation_feature;
+			formValue.enable_business_partner = enable_business_partner;
 			formValue.disable_skills_validation = disable_skills_validation;
 			formValue.hide_expected_monthly_salary_for_internal_candidates = hide_expected_monthly_salary_for_internal_candidates;
 			formValue.job_vacancy_approver_cycle_enabled = job_vacancy_approver_cycle_enabled;
@@ -2781,6 +2794,7 @@ export class SettingsFormComponent implements OnInit {
 				company_name_ar,
 				company_name_en,
 				delegation_feature,
+				enable_business_partner,
 				numberOfPasswords,
 				on_hold_email_enabled,
 				disable_skills_validation,
@@ -3076,6 +3090,7 @@ export class SettingsFormComponent implements OnInit {
 					[LANGUAGE.EN.toUpperCase()]: { company_name: company_name_en },
 				},
 				delegation_feature,
+				enable_business_partner,
 				on_hold_email_enabled,
 				disable_skills_validation,
 				hide_expected_monthly_salary_for_internal_candidates,
