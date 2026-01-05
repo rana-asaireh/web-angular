@@ -219,7 +219,7 @@
 					{{ 'talent_acquisition.approved' | translate }}
 				</span>
 			</div>
-			<div class="mb-0" *ngIf="!haveApprovers">
+			<div class="mb-0" *ngIf="!haveApprovers && getFieldStatus() !== CHECKLIST_STATUS.PENDING">
 				<span class="font-weight-bold text-success">
 					<i class="ri-checkbox-circle-fill fs-16 mr-1"></i>
 					{{ 'talent_acquisition.completed' | translate }}
