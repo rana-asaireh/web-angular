@@ -77,6 +77,7 @@ export const OLD_PATHS = {
 	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
 	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
 	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/admin/hiring-program',
 };
 
 export const NEW_PATHS = {
@@ -156,6 +157,7 @@ export const NEW_PATHS = {
 	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
 	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/settings/hiring-program',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -236,4 +238,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.OFFER_REQUISITION]: NEW_PATHS.OFFER_REQUISITION,
 	[OLD_PATHS.SURVEY_BUILDER_LAYOUT]: NEW_PATHS.SURVEY_BUILDER_LAYOUT,
 	[OLD_PATHS.SALARY_RANGE]: NEW_PATHS.SALARY_RANGE,
+	[OLD_PATHS.HIRING_PROGRAM]: NEW_PATHS.HIRING_PROGRAM,
 };
