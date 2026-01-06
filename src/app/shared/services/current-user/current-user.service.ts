@@ -431,8 +431,8 @@ export class CurrentUserService {
 		);
 	}
 
-	getUserDefaultPage(switchToClassicUi = false): string {
-		const userData = this.getUserData()?.user;
+	getUserDefaultPage(switchToClassicUi = false, userOverride?: UserData): string {
+		const userData = userOverride?.user ?? this.getUserData()?.user;
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (

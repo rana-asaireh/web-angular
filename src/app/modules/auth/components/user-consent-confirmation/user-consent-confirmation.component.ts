@@ -21,8 +21,8 @@ export class UserConsentConfirmationComponent {
 	onSubmit(): void {
 		this.isLoading = true;
 		this.authService.confirmConsentUser().subscribe(
-			() => {
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			userData => {
+				this.router.navigate([this.currentUserService.getUserDefaultPage(false, userData)]);
 			},
 			() => {
 				this.isLoading = false;
