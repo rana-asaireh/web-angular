@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { AuthService } from '../../auth.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-user-consent-confirmation',
 	templateUrl: './user-consent-confirmation.component.html',
@@ -12,18 +10,12 @@ export class UserConsentConfirmationComponent {
 	form: FormGroup = new FormGroup({});
 	isLoading = false;
 
-	constructor(
-		private authService: AuthService,
-		private router: Router,
-		private currentUserService: CurrentUserService,
-	) {}
+	constructor(private authService: AuthService) {}
 
 	onSubmit(): void {
 		this.isLoading = true;
 		this.authService.confirmConsentUser().subscribe(
-			userData => {
-				this.router.navigate([this.currentUserService.getUserDefaultPage(false, userData)]);
-			},
+			() => {},
 			() => {
 				this.isLoading = false;
 			},
