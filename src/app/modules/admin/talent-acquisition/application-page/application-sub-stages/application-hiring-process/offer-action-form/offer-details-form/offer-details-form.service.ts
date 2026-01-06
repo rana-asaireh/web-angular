@@ -118,4 +118,49 @@ export class OfferDetailsFormService {
       </tr>
     `;
 	}
+
+	calculateSalaryScaleQuartiles({
+		basicSalary,
+		maxSalary,
+		minSalary,
+	}: {
+		maxSalary: number;
+		minSalary: number;
+		basicSalary: number;
+	}): {
+		quartilePosition: string;
+		quartileReference: number;
+	} {
+		if (!maxSalary || !minSalary) {
+			return {
+				quartilePosition: '',
+				quartileReference: 0,
+			};
+		}
+
+		const quartileReference = (basicSalary - minSalary) / (maxSalary - minSalary);
+		const quartiles = [
+			{ max: 0.25, key: 'q1' },
+			{ max: 0.5, key: 'q2' },
+			{ max: 0.75, key: 'q3' },
+			{ max: 1, key: 'q4' },
+		];
+
+		let quartilePosition = '';
+		if (quartileReference < 0) {
+			quartilePosition = this.translateService.instant('talent_acquisition.below_scale');
+		} else if (quartileReference > 1) {
+			quartilePosition = this.translateService.instant('talent_acquisition.above_scale');
+		} else {
+			const matchedQuartile =
+				quartiles.find(({ max }) => quartileReference <= max) ?? quartiles[quartiles.length - 1];
+
+			quartilePosition = this.translateService.instant(`talent_acquisition.${matchedQuartile.key}`);
+		}
+
+		return {
+			quartilePosition,
+			quartileReference,
+		};
+	}
 }
