@@ -5,6 +5,9 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/admin/evaluation-form/layout',
+	EVALUATION_FORM_LAYOUT_LAYOUT_CREATE: '/admin/evaluation-form/layout/create',
+	EVALUATION_FORM_LAYOUT_LAYOUT_UPDATE: '/admin/evaluation-form/layout/update/:id',
 	JOB_POST_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
 	USERS_GROUP: '/admin/users/group-users',
@@ -78,6 +81,9 @@ export const NEW_PATHS = {
 	ROLES: '/settings/roles',
 	JOB_POST_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/settings/evaluation-form/layout/list',
+	EVALUATION_FORM_LAYOUT_LAYOUT_CREATE: '/settings/evaluation-form/layout/create',
+	EVALUATION_FORM_LAYOUT_LAYOUT_UPDATE: '/settings/evaluation-form/layout/update/:id',
 	USERS_GROUP: '/settings/users/users-group',
 	ACCESS_REQUESTS: '/settings/access-requests',
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
@@ -140,6 +146,9 @@ export const NEW_PATHS = {
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
+	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT_CREATE]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT_CREATE,
+	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT_UPDATE]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT_UPDATE,
 	[OLD_PATHS.UPDATE_DYNAMIC_DOCUMENT]: NEW_PATHS.UPDATE_DYNAMIC_DOCUMENT,
 	[OLD_PATHS.CREATE_DYNAMIC_DOCUMENT]: NEW_PATHS.CREATE_DYNAMIC_DOCUMENT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
