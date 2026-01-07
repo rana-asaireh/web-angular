@@ -287,4 +287,10 @@ export class ShareOfferModalComponent implements OnInit {
 		this.shouldDisplayOfferExpirationDate =
 			!this.isApproversFirst && (isFirstApproverApproved || !approversLevelsCounter);
 	}
+
+	canShowUpdateApprovers(): boolean {
+		const hasValidApprovers = Array.isArray(this.approversList) && this.approversList.some(item => item != null);
+
+		return this.canUpdateApprovers && !this.approversUpdated && !(this.isSharedWithApprovers && hasValidApprovers);
+	}
 }
