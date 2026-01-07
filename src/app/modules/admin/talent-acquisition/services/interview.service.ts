@@ -36,7 +36,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewersCalendarViewModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
 import { UserGroup, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
@@ -53,6 +52,7 @@ import { UserGroupService } from '@modules/admin/users/user-group.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Admin } from '@shared/models/admin.model';
 import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
+import { EvaluationFormLayoutPreviewModalComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -471,7 +471,7 @@ export class InterviewService {
 	}): void {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
 			size: 'xl',
 		});
 		const { first_name, last_name, jssi } = interview.job_application.jobseeker;

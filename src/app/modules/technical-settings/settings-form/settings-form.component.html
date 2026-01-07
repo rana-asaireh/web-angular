@@ -1035,6 +1035,16 @@
 							(dropDownSearch)="loadChecklistItems({ term: $event?.data?.term })"
 						></hyr-dynamic-input-painter>
 					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectedEvaluationFormStagesUnderOffer"
+							[disabled]="
+								!formGroup.value[displaySelectedDocumentsUnderOfferEnabledInput.key] ||
+								!isEvaluationFormSelected
+							"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 				<hr />
 				<div class="my-3">
