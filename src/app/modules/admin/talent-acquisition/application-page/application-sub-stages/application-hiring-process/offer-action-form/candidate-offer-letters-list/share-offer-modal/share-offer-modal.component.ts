@@ -203,8 +203,8 @@ export class ShareOfferModalComponent implements OnInit {
 				});
 			});
 			this.formGroup.addControl('levels', new FormArray(this.approversList.map(() => new FormGroup({}))));
-			this.approversLevelsCounter.value = this.approversList.length++;
-			this.formGroup.get('approversLevelsCounter')?.patchValue(this.approversList.length++);
+			this.approversLevelsCounter.value = this.approversList.length;
+			this.formGroup.get('approversLevelsCounter')?.patchValue(this.approversList.length);
 		}
 	}
 
@@ -286,5 +286,13 @@ export class ShareOfferModalComponent implements OnInit {
 		const isFirstApproverApproved = this.approversList?.[0]?.approved === APPROVAL_STATUS.APPROVED;
 		this.shouldDisplayOfferExpirationDate =
 			!this.isApproversFirst && (isFirstApproverApproved || !approversLevelsCounter);
+	}
+
+	canShowUpdateApprovers(): boolean {
+		return (
+			this.canUpdateApprovers &&
+			!this.approversUpdated &&
+			!(this.isSharedWithApprovers && this.approversList?.length)
+		);
 	}
 }
