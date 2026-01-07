@@ -888,7 +888,7 @@ export class AuthService {
 		const userData = this.currentUserService.getUserData();
 		userData.user.confirmation_date = data.confirmation_date;
 		userData.user.consent_withdrawal_date = undefined;
-		this.currentUser.setUserData(userData, true, true, true, () =>
+		this.currentUser.setUserData(userData, true, true, () =>
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]),
 		);
 	}
