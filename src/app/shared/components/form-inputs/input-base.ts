@@ -38,6 +38,7 @@ export interface FormInputConfig<T> {
 	filterStyle?: boolean;
 	custom_error_msg?: string[];
 	custom_error_variable?: number | string;
+	isStandalone?: boolean;
 	isFilterField?: boolean;
 	isCropEnabled?: boolean;
 	dropdownTextTurncate?: boolean;
@@ -45,6 +46,7 @@ export interface FormInputConfig<T> {
 	isWithTextTruncate?: boolean;
 	clearable?: boolean;
 	schemaConfig?: SchemaConfig;
+	acceptHtmlTags?: boolean;
 }
 
 export class InputBase<T = {}> {

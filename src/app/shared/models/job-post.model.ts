@@ -66,6 +66,7 @@ export interface BasicDetails {
 	approvers?: UnitApprover[];
 	final_approvers?: FinalApprovers[];
 	hiring_managers?: string[];
+	business_partners?: BusinessPartner[];
 	budgeted: boolean;
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
@@ -218,6 +219,11 @@ export interface OrgStructure {
 	translations: OrgStructureFieldsTranslations;
 }
 
+export interface RecruiterParam {
+	name: string;
+	value: string;
+}
+
 export type OrgStructureFieldsTranslations = {
 	[key in string]: { name: string };
 };
@@ -255,12 +261,19 @@ export interface HiringManager {
 	unit_id: string;
 }
 
+export interface BusinessPartner {
+	admins?: AdminUser[];
+	_id?: string;
+	unit_id?: string;
+}
+
 export interface BasicDetailsPopulated {
 	org_structure_units: OrgStructureUnit[];
 	recruiters: Recruiter[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: HiringManager[];
+	business_partners?: BusinessPartner[];
 	title: string;
 	org_structure: OrgStructure;
 	budgeted: boolean;

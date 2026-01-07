@@ -12,6 +12,7 @@ import { JobQuestionsGroup } from './job-questions.model';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { Params } from '@angular/router';
 
 export interface Recruiter {
 	roles: string[];
@@ -44,12 +45,19 @@ export interface JobPostHiringManager {
 	unit_id: string;
 }
 
+export interface JobPostBusinessPartner {
+	admins: Admin[];
+	_id: string;
+	unit_id?: string;
+}
+
 export interface JobPostBasicDetails {
 	org_structure_units: Unit[];
 	recruiters: Recruiter[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
+	business_partners?: JobPostBusinessPartner[];
 	title: string;
 	org_structure: OrgStructure;
 	budgeted: boolean;
@@ -228,4 +236,12 @@ export interface BulkFeedbackEvent {
 	modal_ref?: NgbModalRef;
 	limited_alignment?: boolean;
 	share_rejection_reason?: boolean;
+}
+
+export interface BulkCvDownloadPayload {
+	current_application_stage?: string;
+	job_post: string;
+	selected_applications: string[];
+	all_applications: boolean;
+	search_query: Params;
 }

@@ -29,6 +29,7 @@ import {
 	RadioComponent,
 	TextareaComponent,
 	TextBoxComponent,
+	DropdownStandaloneComponent,
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
@@ -203,6 +204,7 @@ const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
 	DropdownComponent,
+	DropdownStandaloneComponent,
 	RadioComponent,
 	CheckboxComponent,
 	TextareaComponent,
@@ -397,6 +399,7 @@ const components = [
 		DecimalPipe,
 		FileUrlPipe,
 		LocalizedDatePipe,
+		SafeHtmlPipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
 	exports: [...components, TranslateModule, SafeHtmlPipe, NgxDocViewerModule],

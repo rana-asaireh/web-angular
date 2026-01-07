@@ -413,7 +413,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				title: this.translateService.instant('job_seeker.stage_name_reject_offer', {
 					stageName: capitalizeSentences(this.currentStageName),
 				}),
-				confirmButtonLabel: 'talent_acquisition.reject_reason',
+				confirmButtonLabel: 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
 			[this.PUBLIC_PAGE_ACTIONS.ADMIN_ACCESS_REQUEST]: {

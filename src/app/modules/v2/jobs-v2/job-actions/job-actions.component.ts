@@ -96,6 +96,7 @@ export class JobActionsComponent implements OnInit {
 			this.canPublishJob();
 		}
 		this.canShareJob();
+		this.canGenerateAcceptedApplicantsReport();
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.actions = this.actions.filter(action => {
 				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
@@ -164,6 +165,18 @@ export class JobActionsComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	generateAcceptedApplicantsReport(): void {
+		this.jobPostListService.generateAcceptedApplicantsReport({ id: this.jobPost._id }).subscribe({
+			next: () => {
+				this.toastService.showToastMessage({
+					message: this.translate.instant(
+						'man_power_plan.the_accepted_applicants_report_will_be_sent_to_your_email',
+					),
+				});
+			},
+		});
 	}
 
 	generateReport(): void {
@@ -474,8 +487,8 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
 			this.exportApplications();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
-			this.generateReport();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT) {
+			this.generateAcceptedApplicantsReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
 			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
@@ -542,6 +555,14 @@ export class JobActionsComponent implements OnInit {
 		) {
 			this.actions = this.actions.filter((action: JobAction) => {
 				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
+			});
+		}
+	}
+
+	canGenerateAcceptedApplicantsReport(): void {
+		if (this.type !== JOBS_TABS.PUBLISHED_JOBS) {
+			this.actions = this.actions.filter(action => {
+				return action.key !== JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT;
 			});
 		}
 	}

@@ -196,6 +196,8 @@ export class StagesBuilderService {
 			salary_scale_approvers: !!formValue.salary_scale_approvers,
 			skip_candidate_action: !!formValue.skip_candidate_action,
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
+			number_of_last_approvers_signature_required:
+				formValue.number_of_last_approvers_signature_required || undefined,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			selected_joining_dates: joiningDates,
