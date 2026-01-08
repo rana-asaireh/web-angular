@@ -26,7 +26,7 @@
 			</p>
 			<form [formGroup]="formGroup">
 				<div class="row flex-column no-gutters">
-					<ng-container *ngIf="canUpdateApprovers && !approversUpdated && !isSharedWithApprovers">
+					<ng-container *ngIf="canShowUpdateApprovers()">
 						<div class="border-bottom pb-4 my-3">
 							<hyr-form-input
 								[input]="approversLevelsCounter"
