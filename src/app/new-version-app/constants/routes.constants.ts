@@ -35,6 +35,7 @@ export const OLD_PATHS = {
 	JOB_SEEKER_LOCATIONS: '/admin/dropdown-values/job-seeker/locations',
 	JOB_SEEKER_NOTICE_PERIODS: '/admin/dropdown-values/job-seeker/notice-periods',
 	JOB_SEEKER_EXPECTED_SALARY_PERCENTAGE_RANGES: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
+	JOB_SEEKER_REFERRAL_RELATIONSHIPS: '/admin/dropdown-values/job-seeker/referral-relationship',
 
 	// Job Post Lookups
 	JOB_POST_COMPANIES: '/admin/dropdown-values/job-post/companies',
@@ -58,6 +59,7 @@ export const OLD_PATHS = {
 	JOB_POST_HOSPITALS: '/admin/dropdown-values/job-post/hospitals',
 	JOB_POST_CONTRACT_TYPES: '/admin/dropdown-values/job-post/contract-types',
 	JOB_POST_CONTRACT_PERIODS: '/admin/dropdown-values/job-post/contract-periods',
+	JOB_POST_REFERRAL_RELATIONSHIPS: '/admin/dropdown-values/job-post/referral-relationship',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_FIXED: '/admin/job-settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
@@ -105,6 +107,7 @@ export const NEW_PATHS = {
 	JOB_SEEKER_LOCATIONS: '/settings/lookups/job_seeker/locations',
 	JOB_SEEKER_NOTICE_PERIODS: '/settings/lookups/job_seeker/notice-periods',
 	JOB_SEEKER_EXPECTED_SALARY_PERCENTAGE_RANGES: '/settings/lookups/job_seeker/expected-salary-percentage-ranges',
+	JOB_SEEKER_REFERRAL_RELATIONSHIPS: '/settings/lookups/job_seeker/referral-relationship',
 
 	// Job Post Lookups
 	JOB_POST_COMPANIES: '/settings/lookups/job_post/companies',
@@ -128,6 +131,7 @@ export const NEW_PATHS = {
 	JOB_POST_HOSPITALS: '/settings/lookups/job_post/hospitals',
 	JOB_POST_CONTRACT_TYPES: '/settings/lookups/job_post/contract-types',
 	JOB_POST_CONTRACT_PERIODS: '/settings/lookups/job_post/contract-periods',
+	JOB_POST_REFERRAL_RELATIONSHIPS: '/settings/lookups/job_post/referral-relationship',
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_FIXED: '/settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
@@ -159,6 +163,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
 	// Job Seeker Lookups
 	[OLD_PATHS.JOB_SEEKER_SECTORS]: NEW_PATHS.JOB_SEEKER_SECTORS,
+	[OLD_PATHS.JOB_SEEKER_REFERRAL_RELATIONSHIPS]: NEW_PATHS.JOB_SEEKER_REFERRAL_RELATIONSHIPS,
 	[OLD_PATHS.JOB_SEEKER_FUNCTIONAL_AREAS]: NEW_PATHS.JOB_SEEKER_FUNCTIONAL_AREAS,
 	[OLD_PATHS.JOB_SEEKER_COUNTRIES_AND_CITIES]: NEW_PATHS.JOB_SEEKER_COUNTRIES_AND_CITIES,
 	[OLD_PATHS.JOB_SEEKER_EDUCATION_LEVELS]: NEW_PATHS.JOB_SEEKER_EDUCATION_LEVELS,
@@ -181,6 +186,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_POST_SECTORS]: NEW_PATHS.JOB_POST_SECTORS,
 	[OLD_PATHS.JOB_POST_FUNCTIONAL_AREAS]: NEW_PATHS.JOB_POST_FUNCTIONAL_AREAS,
 	[OLD_PATHS.JOB_POST_DEPARTMENTS]: NEW_PATHS.JOB_POST_DEPARTMENTS,
+	[OLD_PATHS.JOB_POST_REFERRAL_RELATIONSHIPS]: NEW_PATHS.JOB_POST_REFERRAL_RELATIONSHIPS,
 	[OLD_PATHS.JOB_POST_COUNTRIES_AND_CITIES]: NEW_PATHS.JOB_POST_COUNTRIES_AND_CITIES,
 	[OLD_PATHS.JOB_POST_EDUCATION_LEVELS]: NEW_PATHS.JOB_POST_EDUCATION_LEVELS,
 	[OLD_PATHS.JOB_POST_EXPERIENCE_LEVEL]: NEW_PATHS.JOB_POST_EXPERIENCE_LEVEL,

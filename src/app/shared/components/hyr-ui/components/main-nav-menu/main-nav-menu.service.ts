@@ -543,6 +543,11 @@ export class MainNavMenuService {
 										hasPermission:
 											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
 									},
+									{
+										title: 'settings.dropdown_values.referral_relationship',
+										link: '/admin/dropdown-values/job-seeker/referral-relationship',
+										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
+									},
 								],
 							},
 							{
@@ -663,6 +668,11 @@ export class MainNavMenuService {
 										title: 'settings.dropdown_values.contract_periods',
 										link: '/admin/dropdown-values/job-post/contract-periods',
 										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.referral_relationship',
+										link: '/admin/dropdown-values/job-post/referral-relationship',
+										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
 									},
 								],
 							},

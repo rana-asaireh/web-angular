@@ -4,6 +4,7 @@
         "sign_offer_date":"تاريخ توقيع العرض",
         "interview_date" :"تاريخ المقابلة",
         "job_code" : "رمز الوظيفة",
+        "referral_relationship": "صلة الموصى به",
         "candidate_joining_date":"تاريخ انضمام المرشح",
         "candidate":"مرشح",
         "admin":"حساب مسؤول",

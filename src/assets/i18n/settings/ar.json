@@ -264,6 +264,7 @@
             "logo": "الشعار",
             "theme": "لون الموضوع",
             "company": "الشركة",
+            "referral_relationship": "علاقة الإحالة",
             "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
             "contract_type": "نوع العقود",
             "hospital": "مستشفى",
