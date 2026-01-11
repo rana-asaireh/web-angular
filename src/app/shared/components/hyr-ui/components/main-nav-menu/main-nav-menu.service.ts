@@ -669,11 +669,6 @@ export class MainNavMenuService {
 										link: '/admin/dropdown-values/job-post/contract-periods',
 										hasPermission: true,
 									},
-									{
-										title: 'settings.dropdown_values.referral_relationship',
-										link: '/admin/dropdown-values/job-post/referral-relationship',
-										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
-									},
 								],
 							},
 							{
