@@ -141,6 +141,10 @@ export class StagesBuilderService {
 		return this.http.post<StageTemplate>(apiPaths.admin.stagesBuilder.templates.create, template);
 	}
 
+	copyStageTemplate({ body }: { body: StageTemplate & { stage_template_id: string } }): Observable<StageTemplate> {
+		return this.http.post<StageTemplate>(apiPaths.admin.stagesBuilder.templates.copy, body);
+	}
+
 	updateTemplate(id: string, template: StageTemplate): Observable<StageTemplate> {
 		return this.http.put<StageTemplate>(
 			apiPaths.admin.stagesBuilder.templates.update.replace('{id}', id),

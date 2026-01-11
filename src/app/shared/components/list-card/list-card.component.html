@@ -51,6 +51,12 @@
 
 	<div class="d-flex gap-1">
 		<hyr-button
+			icon="ri-file-copy-line"
+			type="btn-outline-dark"
+			*ngIf="canClone"
+			(clicked)="clone.emit(id || label)"
+		></hyr-button>
+		<hyr-button
 			icon="ri-pencil-fill"
 			type="btn-outline-dark"
 			*ngIf="canEdit"

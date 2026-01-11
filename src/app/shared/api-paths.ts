@@ -700,6 +700,7 @@ export const apiPaths = {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,
 				create: `${environment.apiPath}/stage-templates`,
+				copy: `${environment.apiPath}/copy-stage-template`,
 				update: `${environment.apiPath}/stage-templates/{id}`,
 				delete: `${environment.apiPath}/stage-templates/{id}`,
 			},

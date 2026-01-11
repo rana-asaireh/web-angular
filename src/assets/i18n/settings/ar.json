@@ -1686,7 +1686,9 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية",
-                "edit_template_details_v1": "تعديل تفاصيل القالب"
+                "edit_template_details_v1": "تعديل تفاصيل القالب",
+                "copy_template": "نسخ القالب"
+
             },
             "static_approvers": "الموافقون الثابتون",
             "number_of_approvers": "عدد الموافقين",
