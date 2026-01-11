@@ -25,19 +25,30 @@
 		>
 		</ng-container>
 	</div>
-	<hyr-button
-		type="btn-secondary"
-		icon="ri-download-line"
-		(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
-	>
-	</hyr-button>
-</div>
-
-<ng-template #documentDate let-actionDate="actionDate">
-	<div class="text-color fs-14">
-		<span>{{ 'talent_acquisition.uploaded_date' | translate }}: </span>
-		<span> <hyr-date [date]="actionDate" formatType="date"></hyr-date> </span>
-		<span class="mx-1">{{ 'others.at' | translate }} </span>
-		<span> <hyr-date [date]="actionDate" formatType="time"></hyr-date> </span>
+	<div class="d-flex flex-column align-items-end">
+		<span *ngIf="document.status === STATUS.ACCEPTED" class="text-success font-weight-bold mb-1">
+			{{ 'talent_acquisition.accepted' | translate }}</span
+		>
+		<span *ngIf="document.status === STATUS.REJECTED" class="text-danger font-weight-bold mb-1">
+			{{ 'talent_acquisition.rejected' | translate }}</span
+		>
+		<span *ngIf="document.status === STATUS.COMPLETED" class="text-success font-weight-bold mb-1">
+			{{ 'talent_acquisition.completed' | translate }}</span
+		>
+		<hyr-button
+			type="btn-secondary"
+			icon="ri-download-line"
+			(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
+		>
+		</hyr-button>
 	</div>
-</ng-template>
+
+	<ng-template #documentDate let-actionDate="actionDate">
+		<div class="text-color fs-14">
+			<span>{{ 'talent_acquisition.uploaded_date' | translate }}: </span>
+			<span> <hyr-date [date]="actionDate" formatType="date"></hyr-date> </span>
+			<span class="mx-1">{{ 'others.at' | translate }} </span>
+			<span> <hyr-date [date]="actionDate" formatType="time"></hyr-date> </span>
+		</div>
+	</ng-template>
+</div>
