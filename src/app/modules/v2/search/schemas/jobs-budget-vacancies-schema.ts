@@ -79,9 +79,7 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					schemaConfig: {
 						customDropdownSearchKey: 'title',
 						includeUrlQueryParams: true,
-						defaultParams: {
-							planned: true,
-						},
+						defaultParams: {},
 					},
 					options: [],
 					answer: [],
