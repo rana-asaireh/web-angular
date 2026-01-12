@@ -288,7 +288,7 @@ export class ShareOfferModalComponent implements OnInit {
 			!this.isApproversFirst && (isFirstApproverApproved || !approversLevelsCounter);
 	}
 
-	canShowUpdateApprovers(): boolean {
+	get canShowUpdateApprovers(): boolean {
 		return (
 			this.canUpdateApprovers &&
 			!this.approversUpdated &&
