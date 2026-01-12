@@ -6,6 +6,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { Applicant } from './applicant';
 import { Stage } from './stages.model';
 import { Admin } from './admin.model';
+import { OnsiteInvitationModel } from '@shared/models/hiring-offer.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -58,6 +59,7 @@ export interface SharedOffersModel {
 	routing_doc_content?: string;
 	rejection_reason: string[];
 	expiry_date: Date;
+	onsite_invitation?: OnsiteInvitationModel;
 }
 
 export interface SharedOffersModels extends PaginatedResponse {
