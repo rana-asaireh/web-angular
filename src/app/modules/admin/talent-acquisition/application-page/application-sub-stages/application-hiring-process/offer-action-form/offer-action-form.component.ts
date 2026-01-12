@@ -271,12 +271,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	offerApproversUpdated($event: any): void {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		if (
-			canUpdateApprovers &&
-			!$event.approversUpdated &&
-			// in case if approvers updated or removed the approvers, then update offer approvers
-			($event.approvers?.levels?.length || this.activeOffer?.approvers?.length)
-		) {
+		const isSharedWithApprovers = this.activeOffer?.shared_with_approvers && this.activeOffer?.approvers?.length;
+		if (canUpdateApprovers && !$event.approversUpdated && !isSharedWithApprovers) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(
 				() => {
 					this.toastMessage('talent_acquisition.stage_name_approvers_updated_successfully'); //
