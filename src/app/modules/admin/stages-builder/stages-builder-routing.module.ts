@@ -7,9 +7,10 @@ import { StageTemplateUpdateGuard } from './guards/stage-template-update.guard';
 import { StageFormComponent } from './stage-form/stage-form.component';
 import { StagesBuilderComponent } from './stages-builder/stages-builder.component';
 import { StagesTemplatesFormComponent } from './stages-templates/stages-templates-form/stages-templates-form.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
-	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard] },
+	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard, NewVersionNavigationGuard] },
 	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard] },
 	{
