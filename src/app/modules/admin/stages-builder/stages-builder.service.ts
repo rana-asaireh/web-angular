@@ -115,6 +115,24 @@ export class StagesBuilderService {
 		);
 	}
 
+	reOrderStageCategory({
+		id,
+		categoryId,
+		order,
+	}: {
+		id: string;
+		categoryId: string;
+		order: number;
+	}): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.stagesBuilder.reOrderCategory
+				.replace('{id}', id)
+				.replace('{categoryId}', categoryId)
+				.replace('{order}', order.toString())}`,
+			{},
+		);
+	}
+
 	loadActions(): Observable<StageAction[]> {
 		return this.http.get<StageAction[]>(`${apiPaths.admin.stagesBuilder.getActions}`);
 	}

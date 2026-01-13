@@ -183,6 +183,38 @@
 					>
 					</hyr-button>
 					<hyr-button
+						type="btn-outline-dark"
+						*ngIf="canEditCategory"
+						(clicked)="moveCategory({ index: categoryIndex, direction: 'first' })"
+						icon="ri-arrow-up-double-line"
+						[disabled]="isReorderingCategory || categoryIndex === 0"
+						ngbTooltip="{{ 'settings.stages_builder.move_to_first' | translate }}"
+					></hyr-button>
+					<hyr-button
+						type="btn-outline-dark"
+						*ngIf="canEditCategory"
+						(clicked)="moveCategory({ index: categoryIndex, direction: 'up' })"
+						icon="ri-arrow-up-line"
+						[disabled]="isReorderingCategory || categoryIndex === 0"
+						ngbTooltip="{{ 'settings.stages_builder.move_up' | translate }}"
+					></hyr-button>
+					<hyr-button
+						type="btn-outline-dark"
+						*ngIf="canEditCategory"
+						(clicked)="moveCategory({ index: categoryIndex, direction: 'down' })"
+						icon="ri-arrow-down-line"
+						[disabled]="isReorderingCategory || categoryIndex === categories.length - 1"
+						ngbTooltip="{{ 'settings.stages_builder.move_down' | translate }}"
+					></hyr-button>
+					<hyr-button
+						type="btn-outline-dark"
+						*ngIf="canEditCategory"
+						(clicked)="moveCategory({ index: categoryIndex, direction: 'last' })"
+						icon="ri-arrow-down-double-line"
+						[disabled]="isReorderingCategory || categoryIndex === categories.length - 1"
+						ngbTooltip="{{ 'settings.stages_builder.move_to_last' | translate }}"
+					></hyr-button>
+					<hyr-button
 						type="btn-outline-danger"
 						*ngIf="canDeleteCategory"
 						(clicked)="deleteCategory(categoryIndex)"

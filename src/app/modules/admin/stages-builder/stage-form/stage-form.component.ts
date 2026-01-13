@@ -228,6 +228,7 @@ export class StageFormComponent implements OnInit {
 	canDeleteCheckListItem = true;
 	canAddNewCheckListItem = true;
 	creatingNewStage = false;
+	isReorderingCategory = false;
 	stageDetails: Stage | null = null;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	websiteSettings!: WebsiteSettings;
@@ -411,7 +412,9 @@ export class StageFormComponent implements OnInit {
 	}
 
 	fillCategories(): void {
-		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
+		this.categories = this.stageDetails
+			? this.parseCategoriesFromAPIToFormModel({ stageDetails: this.stageDetails })
+			: [];
 	}
 
 	loadStageInfo(id: string): Observable<Stage> {
@@ -469,83 +472,23 @@ export class StageFormComponent implements OnInit {
 		return item?.translations?.[this.lang]?.name || item?.name || '';
 	}
 
-	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
+	parseCategoriesFromAPIToFormModel({ stageDetails }: { stageDetails: Stage }): any[] {
 		const currentLang = this.translate.currentLang?.toUpperCase();
 		return (
-			stageDetails.categories?.map(category => {
-				return {
-					_id: category._id,
-					name: category.name,
-					check_list: category.check_list
-						?.map(
-							({
-								_id,
-								project_locations,
-								name,
-								candidate_nationalities,
-								countries_of_residence,
-								document,
-								exclude_project_locations,
-								exclude_candidate_nationalities,
-								exclude_countries_of_residence,
-								two_way_upload,
-								available_for_job_seeker,
-								can_confirm,
-								incharge,
-								incharge_levels,
-								required_field,
-								input_definition,
-								is_sensitive_data,
-								incharge_officers,
-								current_approver,
-								document_upload,
-								is_multi_levels_approvers,
-								is_multi_levels_incharge,
-								level1_incharge,
-								level2_incharge,
-								custom_emails,
-								is_exportable,
-								salary_scale_units,
-								dynamic_doc_emails,
-								order,
-								cc_stakeholders,
-								cc_stakeholders_emails,
-								cc_stakeholders_roles,
-								bcc_stakeholders,
-								bcc_stakeholders_emails,
-								bcc_stakeholders_roles,
-								request_on_demand,
-								assign_incharge_during_hiring_process,
-								additional_inputs,
-								use_as_variable,
-								allowed_first_level_approvers,
-								accepted_upload_types,
-							}) => {
-								return {
+			stageDetails.categories
+				?.map(category => {
+					return {
+						_id: category._id,
+						name: category.name,
+						order: category.order,
+						check_list: category.check_list
+							?.map(
+								({
 									_id,
+									project_locations,
 									name,
-									selectedProjectLocations: project_locations?.map((projectLocation: any) => {
-										return {
-											key: projectLocation._id,
-											value: projectLocation.translations?.[currentLang]?.job_seeker,
-										};
-									}),
-									selectedCandidateNationalities: candidate_nationalities?.map(
-										(candidateNationality: any) => {
-											return {
-												key: candidateNationality._id,
-												value: candidateNationality.translations?.[currentLang]?.job_seeker,
-											};
-										},
-									),
-									selectedCountryOfResidence: countries_of_residence?.map(
-										(countryOfResidence: DropdownListItem) => {
-											return {
-												key: countryOfResidence._id,
-												value: countryOfResidence.translations?.[currentLang]?.job_seeker,
-											};
-										},
-									),
+									candidate_nationalities,
+									countries_of_residence,
 									document,
 									exclude_project_locations,
 									exclude_candidate_nationalities,
@@ -554,11 +497,12 @@ export class StageFormComponent implements OnInit {
 									available_for_job_seeker,
 									can_confirm,
 									incharge,
+									incharge_levels,
 									required_field,
-									input_definition: { ...input_definition, is_sensitive_data },
-									additional_inputs,
+									input_definition,
+									is_sensitive_data,
 									incharge_officers,
-									officer_approvers: current_approver?.officer_approvers,
+									current_approver,
 									document_upload,
 									is_multi_levels_approvers,
 									is_multi_levels_incharge,
@@ -567,9 +511,7 @@ export class StageFormComponent implements OnInit {
 									custom_emails,
 									is_exportable,
 									salary_scale_units,
-									is_sensitive_data,
 									dynamic_doc_emails,
-									incharge_levels,
 									order,
 									cc_stakeholders,
 									cc_stakeholders_emails,
@@ -579,21 +521,91 @@ export class StageFormComponent implements OnInit {
 									bcc_stakeholders_roles,
 									request_on_demand,
 									assign_incharge_during_hiring_process,
+									additional_inputs,
 									use_as_variable,
 									allowed_first_level_approvers,
 									accepted_upload_types,
-								};
-							},
-						)
-						.sort((checklist1, checklist2) => {
-							return checklist1.order > checklist2.order
-								? 1
-								: checklist1.order === checklist2.order
-								? 0
-								: -1;
-						}),
-				};
-			}) || []
+								}) => {
+									return {
+										_id,
+										name,
+										selectedProjectLocations: project_locations?.map((projectLocation: any) => {
+											return {
+												key: projectLocation._id,
+												value: projectLocation.translations?.[currentLang]?.job_seeker,
+											};
+										}),
+										selectedCandidateNationalities: candidate_nationalities?.map(
+											(candidateNationality: any) => {
+												return {
+													key: candidateNationality._id,
+													value: candidateNationality.translations?.[currentLang]?.job_seeker,
+												};
+											},
+										),
+										selectedCountryOfResidence: countries_of_residence?.map(
+											(countryOfResidence: DropdownListItem) => {
+												return {
+													key: countryOfResidence._id,
+													value: countryOfResidence.translations?.[currentLang]?.job_seeker,
+												};
+											},
+										),
+										document,
+										exclude_project_locations,
+										exclude_candidate_nationalities,
+										exclude_countries_of_residence,
+										two_way_upload,
+										available_for_job_seeker,
+										can_confirm,
+										incharge,
+										required_field,
+										input_definition: { ...input_definition, is_sensitive_data },
+										additional_inputs,
+										incharge_officers,
+										officer_approvers: current_approver?.officer_approvers,
+										document_upload,
+										is_multi_levels_approvers,
+										is_multi_levels_incharge,
+										level1_incharge,
+										level2_incharge,
+										custom_emails,
+										is_exportable,
+										salary_scale_units,
+										is_sensitive_data,
+										dynamic_doc_emails,
+										incharge_levels,
+										order,
+										cc_stakeholders,
+										cc_stakeholders_emails,
+										cc_stakeholders_roles,
+										bcc_stakeholders,
+										bcc_stakeholders_emails,
+										bcc_stakeholders_roles,
+										request_on_demand,
+										assign_incharge_during_hiring_process,
+										use_as_variable,
+										allowed_first_level_approvers,
+										accepted_upload_types,
+									};
+								},
+							)
+							.sort((checklist1, checklist2) => {
+								return checklist1.order > checklist2.order
+									? 1
+									: checklist1.order === checklist2.order
+									? 0
+									: -1;
+							}),
+					};
+				})
+				.sort((cat1, cat2) => {
+					// Sort by order if available, otherwise keep existing logic or default
+					if (cat1.order !== undefined && cat2.order !== undefined) {
+						return cat1.order - cat2.order;
+					}
+					return 0; // Or fall back to name or creation time if no order
+				}) || []
 		);
 	}
 
@@ -789,6 +801,49 @@ export class StageFormComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	moveCategory({ index, direction }: { index: number; direction: 'up' | 'down' | 'first' | 'last' }): void {
+		if (this.isReorderingCategory) {
+			return;
+		}
+
+		let newIndex = index;
+		if (direction === 'up') {
+			newIndex = index - 1;
+		} else if (direction === 'down') {
+			newIndex = index + 1;
+		} else if (direction === 'first') {
+			newIndex = 0;
+		} else if (direction === 'last') {
+			newIndex = this.categories.length - 1;
+		}
+
+		if (newIndex < 0 || newIndex >= this.categories.length || newIndex === index) {
+			return;
+		}
+
+		const category = this.categories[index];
+		this.categories.splice(index, 1);
+		this.categories.splice(newIndex, 0, category);
+
+		if (this.stageDetails?._id) {
+			this.isReorderingCategory = true;
+			this.stagesBuilderService
+				.reOrderStageCategory({ id: this.stageDetails._id, categoryId: category._id, order: newIndex })
+				.subscribe(
+					() => {
+						this.loadCategories();
+						this.isReorderingCategory = false;
+						this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
+							classname: 'bg-success text-light',
+						});
+					},
+					() => {
+						this.isReorderingCategory = false;
+					},
+				);
+		}
 	}
 
 	getCategoryPayload(category: any, removeId = false): any {
