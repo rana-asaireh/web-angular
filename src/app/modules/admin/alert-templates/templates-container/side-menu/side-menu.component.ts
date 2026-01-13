@@ -72,6 +72,8 @@ export class SideMenuComponent implements OnInit {
 				'candidate_mobile',
 				'candidate_personal_email',
 				'line_manager_name',
+				'org_structure_units_rtl',
+				'org_structure_units_ltr',
 			],
 			email_enabled: true,
 			notification_enabled: false,
