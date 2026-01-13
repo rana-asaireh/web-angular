@@ -137,6 +137,7 @@ export class StakeholdersService {
 				multiple: true,
 				addTag: canAddEmail ? this.userService.validateEmail : false,
 				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
+				removeControllerOnDestroy: true,
 			},
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.generateStakeholdersDropdownOptions({
