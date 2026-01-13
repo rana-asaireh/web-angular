@@ -730,19 +730,24 @@ export class AuthService {
 								this.navigateToDefaultPage();
 							},
 						);
+					} else if (routeToRedirect) {
+						this.localStorageService.removeSessionStorageItem('routeToRedirect');
+						this.isLocalizedPath({ pathname: routeToRedirect })
+							? (window.location.href = `/${routeToRedirect}`)
+							: this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+									if (!isRedirectSuccessful) {
+										this.navigateToDefaultPage();
+									}
+							  });
 					} else {
 						this.navigateToDefaultPage();
 					}
-					if (routeToRedirect) {
-						this.localStorageService.removeSessionStorageItem('routeToRedirect');
-						this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
-							if (!isRedirectSuccessful) {
-								this.navigateToDefaultPage();
-							}
-						});
-					}
 				},
 			);
+	}
+
+	isLocalizedPath({ pathname }: { pathname: string }): boolean {
+		return pathname.startsWith('en/') || pathname.startsWith('ar/');
 	}
 
 	showLoginSuccessMessage(): void {
