@@ -26,15 +26,10 @@
 		</ng-container>
 	</div>
 	<div class="d-flex flex-column align-items-end">
-		<span *ngIf="document.status === STATUS.ACCEPTED" class="text-success font-weight-bold mb-1">
-			{{ 'talent_acquisition.accepted' | translate }}</span
-		>
-		<span *ngIf="document.status === STATUS.REJECTED" class="text-danger font-weight-bold mb-1">
-			{{ 'talent_acquisition.rejected' | translate }}</span
-		>
-		<span *ngIf="document.status === STATUS.COMPLETED" class="text-success font-weight-bold mb-1">
-			{{ 'talent_acquisition.completed' | translate }}</span
-		>
+		<span *ngIf="statusMap[document.status] as status" [class]="status.class + ' font-weight-bold mb-1'">
+			{{ status.label | translate }}
+		</span>
+
 		<hyr-button
 			type="btn-secondary"
 			icon="ri-download-line"

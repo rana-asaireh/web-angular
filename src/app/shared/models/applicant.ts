@@ -375,7 +375,7 @@ export interface ApplicantDocument {
 	roles: string;
 	translations: Translation;
 	updated_at: Date;
-	status?: number;
+	status: number;
 }
 
 export interface InterviewerInfo {

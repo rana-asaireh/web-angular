@@ -10,10 +10,15 @@ import { STATUS } from '@shared/constants/general';
 	styleUrls: ['./application-documents-list.component.scss'],
 })
 export class ApplicationDocumentsListComponent {
-	@Input() documents: ApplicantDocument[] = [];
+	@Input() documents?: ApplicantDocument[] = [];
 	USER_TYPES = USER_TYPES;
 	encodeURIComponent = encodeURIComponent;
-	STATUS = STATUS;
+	statusMap: {} = {
+		[STATUS.ACCEPTED]: { label: 'talent_acquisition.accepted', class: 'text-success' },
+		[STATUS.REJECTED]: { label: 'talent_acquisition.rejected', class: 'text-danger' },
+		[STATUS.COMPLETED]: { label: 'talent_acquisition.completed', class: 'text-success' },
+		[STATUS.PENDING]: { label: 'talent_acquisition.pending', class: 'text-warning' },
+	};
 
 	constructor(public filesService: FilesService) {}
 }
