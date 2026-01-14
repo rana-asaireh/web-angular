@@ -20,7 +20,7 @@ const routes: Routes = [
 			{
 				path: 'survey-builder-list',
 				component: SurveyBuilderListComponent,
-				canActivate: [SurveyListGuard],
+				canActivate: [SurveyListGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'layout',
