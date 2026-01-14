@@ -1,4 +1,4 @@
-import { REGEXP_STRING_PATTERN } from '@shared/constants/regex';
+import { REGEXP_STRING_PATTERN, REGEX_SPECIAL_CHARS } from '@shared/constants/regex';
 
 /**
  * Converts a string or RegExp pattern into a RegExp object.
@@ -17,4 +17,11 @@ export function convertPatternStringToRegExp({ pattern }: { pattern: RegExp | st
 		return new RegExp(body, flags);
 	}
 	return new RegExp(pattern);
+}
+
+export function escapeRegexSpecialChars(search: string): string {
+	if (!search?.replace) {
+		return search;
+	}
+	return search.replace(REGEX_SPECIAL_CHARS, '\\$&');
 }

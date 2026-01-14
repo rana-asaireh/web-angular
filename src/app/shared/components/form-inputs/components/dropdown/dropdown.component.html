@@ -74,6 +74,7 @@
 						input.config?.multiple &&
 						form?.value[input.key]?.includes(input.config?.allOption?._id))
 				"
+				[searchKeywords]="option.searchKeywords"
 			>
 				<ng-container
 					[ngTemplateOutlet]="ngSelectOptionLabel"

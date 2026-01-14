@@ -1,3 +1,4 @@
+import { escapeRegexSpecialChars } from '../../utilities/regular-expression';
 import { newId } from './id';
 import { NgSelectComponent } from './ng-select.component';
 import { NgOption } from './ng-select.types';
@@ -238,6 +239,7 @@ export class ItemsList {
 			value,
 			disabled: item.disabled,
 			htmlId: `${this._ngSelect.dropdownId}-${index}`,
+			searchKeywords: item.searchKeywords || item.value?.searchKeywords,
 		};
 	}
 
@@ -288,7 +290,9 @@ export class ItemsList {
 
 	private _defaultSearchFn(search: string, opt: any) {
 		const label = searchHelper.stripSpecialChars(opt.label).toLocaleLowerCase();
-		return label.indexOf(search) > -1;
+		const keywords = searchHelper.stripSpecialChars(opt.searchKeywords || '').toLowerCase();
+		const regex = new RegExp(escapeRegexSpecialChars(search), 'i');
+		return label.indexOf(search) > -1 || regex.test(keywords);
 	}
 
 	private _getNextItemIndex(steps: number) {

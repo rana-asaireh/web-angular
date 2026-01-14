@@ -32,6 +32,8 @@ export const ONE_NUM_REGEX = /^[0-9]{1}$/;
 export const ONE_CHAR_REGEX = /^[a-zA-Z]{1}$/;
 //Regular expression to parse a string representation of a RegExp
 export const REGEXP_STRING_PATTERN = /^\/(.+)\/([a-z]*)$/i;
+
+export const REGEX_SPECIAL_CHARS = /[.*+?^$!{}():|[\]~\/\\]/g;
 // Only allow digits if decimalPlaces is 0)
 // Allow decimals if decimalPlaces > 0
 export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({
