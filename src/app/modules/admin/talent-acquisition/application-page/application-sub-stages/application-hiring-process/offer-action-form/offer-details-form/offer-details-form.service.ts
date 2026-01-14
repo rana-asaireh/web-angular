@@ -129,12 +129,12 @@ export class OfferDetailsFormService {
 		basicSalary: number;
 	}): {
 		quartilePosition: string;
-		quartileReference: number;
+		quartileReference: string;
 	} {
 		if (!maxSalary || !minSalary) {
 			return {
 				quartilePosition: '',
-				quartileReference: 0,
+				quartileReference: '',
 			};
 		}
 
@@ -160,7 +160,7 @@ export class OfferDetailsFormService {
 
 		return {
 			quartilePosition,
-			quartileReference,
+			quartileReference: quartileReference.toFixed(2),
 		};
 	}
 }
