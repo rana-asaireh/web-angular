@@ -1732,7 +1732,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Salary_Scale_Quartile_Reference}',
-				value: quartileReference.toFixed(2),
+				value: quartileReference,
 			},
 		);
 
