@@ -736,7 +736,7 @@ export class AuthService {
 					} else if (routeToRedirect) {
 						this.localStorageService.removeSessionStorageItem('routeToRedirect');
 						this.isLocalizedPath({ pathname: routeToRedirect })
-							? (window.location.href = `/${routeToRedirect}`)
+							? (window.location.href = routeToRedirect)
 							: this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
 									if (!isRedirectSuccessful) {
 										this.navigateToDefaultPage();
@@ -750,7 +750,7 @@ export class AuthService {
 	}
 
 	isLocalizedPath({ pathname }: { pathname: string }): boolean {
-		return pathname.startsWith('en/') || pathname.startsWith('ar/');
+		return pathname.startsWith('/en/') || pathname.startsWith('/ar/');
 	}
 
 	showLoginSuccessMessage(): void {
