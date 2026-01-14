@@ -193,6 +193,7 @@ export class UsersService {
 			return {
 				_id: user._id,
 				option: this.fullNamePipe.transform(user),
+				searchKeywords: user.email,
 			};
 		});
 	}

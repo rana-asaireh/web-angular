@@ -212,6 +212,7 @@ export interface Option {
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
 	schemaConfig?: SchemaConfig;
+	searchKeywords?: string;
 	details?: any;
 	translations?: Translation;
 }
