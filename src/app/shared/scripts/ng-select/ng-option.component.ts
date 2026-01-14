@@ -17,7 +17,7 @@ import { Subject } from 'rxjs';
 })
 export class NgOptionComponent implements OnChanges, AfterViewChecked, OnDestroy {
 	@Input() value: any;
-	@Input() searchKeywords: any;
+	@Input() searchKeywords = '';
 	@Input()
 	get disabled() {
 		return this._disabled;
