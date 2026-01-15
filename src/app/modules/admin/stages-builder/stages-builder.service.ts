@@ -115,15 +115,7 @@ export class StagesBuilderService {
 		);
 	}
 
-	reOrderStageCategory({
-		id,
-		categoryId,
-		order,
-	}: {
-		id: string;
-		categoryId: string;
-		order: number;
-	}): Observable<any> {
+	reOrderStageCategory({ id, categoryId, order }: { id: string; categoryId: string; order: number }): Observable<{}> {
 		return this.http.put(
 			`${apiPaths.admin.stagesBuilder.reOrderCategory
 				.replace('{id}', id)
