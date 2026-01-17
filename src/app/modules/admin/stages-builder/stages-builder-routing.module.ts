@@ -9,7 +9,6 @@ import { StagesBuilderComponent } from './stages-builder/stages-builder.componen
 import { StagesTemplatesFormComponent } from './stages-templates/stages-templates-form/stages-templates-form.component';
 import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
-//To Do:  Edit ListGuard inner code after refactoring stages-builder-list component
 const routes: Routes = [
 	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard, NewVersionNavigationGuard] },
 	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard] },
