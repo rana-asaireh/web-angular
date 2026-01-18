@@ -550,6 +550,11 @@ export class MainNavMenuService {
 										hasPermission:
 											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
 									},
+									{
+										title: 'settings.dropdown_values.referral_relationship',
+										link: '/admin/dropdown-values/job-seeker/referral-relationship',
+										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
+									},
 								],
 							},
 							{

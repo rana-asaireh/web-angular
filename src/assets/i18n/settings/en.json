@@ -262,6 +262,7 @@
         "nationality_AR":"Nationality (Arabic)",
         "nationality_EN":"Nationality (English)",
         "coordinator_name" :"Coordinator’s Name",
+        "referral_relationship": "Referral Relationship",
         "coordinator_phone_number" :"Coordinator’s Phone Number",
         "logo":"Logo",
         "theme":"Theme Color",
