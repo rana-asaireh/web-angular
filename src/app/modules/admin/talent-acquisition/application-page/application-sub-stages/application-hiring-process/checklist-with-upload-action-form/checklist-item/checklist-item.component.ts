@@ -420,6 +420,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
 		const { input_definition } = this.item;
+		if (this.isVisaDropdownAndFilled) {
+			this.checklistItemInputDefinition = undefined;
+			return;
+		}
+
 		if (!input_definition) {
 			return;
 		}
@@ -620,6 +625,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const canUploadDocument = (isDynamicDocument && isCurrentUserIncharge) || isLastActionResponseRejected;
 		const isLastActionByCurrentUser = lastActionCreatedBy?._id?._id === this.currentUserObject?._id;
 
+		if (this.isVisaDropdownAndFilled) {
+			return false;
+		}
 		if (
 			(request_on_demand && !on_demand?.shared) ||
 			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
@@ -756,6 +764,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			}
 		}
 		return this.isOfficerAndInCharge || isCurrentUserIncharge;
+	}
+
+	get isVisaDropdownAndFilled(): boolean {
+		return !!(this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa);
 	}
 
 	isCurrentUserCanConfirm(): boolean {
