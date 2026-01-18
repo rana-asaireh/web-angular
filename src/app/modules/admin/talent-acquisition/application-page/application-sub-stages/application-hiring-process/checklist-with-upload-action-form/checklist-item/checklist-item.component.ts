@@ -379,6 +379,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						// reload visa after answer change
 						this.getSelectedVisa(this.item.input_definition?.answer?.[0] || '');
 						this.formGroup?.get(this.item.input_definition?.label)?.reset();
+						this.checklistItemInputDefinition = undefined;
 						if (!this.isCandidate) {
 							// reload visa dropdown options
 							this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
