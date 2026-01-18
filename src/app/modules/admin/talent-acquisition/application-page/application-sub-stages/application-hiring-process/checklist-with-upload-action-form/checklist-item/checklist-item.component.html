@@ -168,7 +168,7 @@
 				</div>
 				<div
 					class="my-1 text-warning fs-12"
-					*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length &&!item?.input_definition?.answer?.[0]"
+					*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length"
 				>
 					{{ 'settings.visa_management.no_suitable_visas_for_application' | translate }}
 				</div>
