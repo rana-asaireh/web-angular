@@ -30,6 +30,7 @@ const routes: Routes = [
 			{
 				path: 'theme',
 				component: SurveyBuilderThemeListComponent,
+				canActivate: [NewVersionNavigationGuard],
 			},
 		],
 	},

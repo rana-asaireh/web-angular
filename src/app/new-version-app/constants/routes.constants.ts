@@ -81,6 +81,7 @@ export const OLD_PATHS = {
 	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
 	HIRING_PROGRAM: '/admin/hiring-program',
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
+	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 };
 
 export const NEW_PATHS = {
@@ -164,6 +165,7 @@ export const NEW_PATHS = {
 	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
 	HIRING_PROGRAM: '/settings/hiring-program',
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
+	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -248,4 +250,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SALARY_RANGE]: NEW_PATHS.SALARY_RANGE,
 	[OLD_PATHS.HIRING_PROGRAM]: NEW_PATHS.HIRING_PROGRAM,
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
+	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 };
