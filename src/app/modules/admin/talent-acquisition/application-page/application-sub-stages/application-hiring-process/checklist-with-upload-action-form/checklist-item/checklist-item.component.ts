@@ -384,7 +384,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
 						}
 					}
-				}, 1000);
+				}, 1100);
 			}
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
