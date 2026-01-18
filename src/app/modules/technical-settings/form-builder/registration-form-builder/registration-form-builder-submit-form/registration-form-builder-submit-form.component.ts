@@ -118,13 +118,13 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.initLang();
 		this.loadWebsiteSettings();
-		this.getAvailableInputsList();
 		this.defineStepsFormArray();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.registrationFormId = params.get('id') as string;
 			if (this.registrationFormId) {
 				this.initFormDetailsAndAvailableInputsList();
 			} else {
+				this.getAvailableInputsList();
 				this.addNewStep();
 			}
 		});
@@ -211,7 +211,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 	getAvailableInputsList(removeAlreadySelectedFields = false): void {
 		this.fieldsBuilderService
-			.getAvailableInputsList({ limit: 500, with_upload: false })
+			.getAvailableInputsList({ limit: 500, with_upload: false, with_hidden: true })
 			.subscribe((data: JobSeekerDynamicField) => {
 				this.availableInputsList = data.docs;
 				if (removeAlreadySelectedFields) {
