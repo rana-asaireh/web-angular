@@ -82,6 +82,7 @@ export const OLD_PATHS = {
 	HIRING_PROGRAM: '/admin/hiring-program',
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
+	AGENCY_LIST: '/admin/agency/list',
 };
 
 export const NEW_PATHS = {
@@ -166,6 +167,7 @@ export const NEW_PATHS = {
 	HIRING_PROGRAM: '/settings/hiring-program',
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
+	AGENCY_LIST: '/agency/list',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -251,4 +253,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.HIRING_PROGRAM]: NEW_PATHS.HIRING_PROGRAM,
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
+	[OLD_PATHS.AGENCY_LIST]: NEW_PATHS.AGENCY_LIST,
 };
