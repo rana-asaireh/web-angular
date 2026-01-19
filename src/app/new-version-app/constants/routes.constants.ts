@@ -67,7 +67,7 @@ export const OLD_PATHS = {
 	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	INVIEWS: '/admin/inviews',
-	STAGES_BUILDER: '/admin/stages-builder',
+	STAGES_BUILDER: '/admin/stages-builder/templates',
 };
 
 export const NEW_PATHS = {
