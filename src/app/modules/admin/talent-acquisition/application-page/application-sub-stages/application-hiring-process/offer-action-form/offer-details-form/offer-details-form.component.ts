@@ -1015,16 +1015,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
+
+		if (isNaN(previousSalaryValue)) {
+			return offer;
+		}
+
 		if (salaryPercentageItem) {
 			salaryPercentageValue = salaryPercentageItem.textContent;
 			salaryPercentageItem.textContent = this.calculatePercentageIncrease(
 				previousSalaryValue,
 				totalCurrentSalary,
 			);
-		}
-
-		if (isNaN(previousSalaryValue)) {
-			return offer;
 		}
 		if (salaryDifferenceItem) {
 			salaryDifferenceValue = salaryDifferenceItem.textContent;
