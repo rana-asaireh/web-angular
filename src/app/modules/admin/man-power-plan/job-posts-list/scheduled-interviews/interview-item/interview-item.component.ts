@@ -261,7 +261,7 @@ export class InterviewItemComponent implements OnInit {
 				disabled:
 					!(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers) ||
 					this.isOnHoldApplication,
-				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
+				conditions: this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
 				withText: true,
 				type: 'btn-primary',
@@ -347,7 +347,7 @@ export class InterviewItemComponent implements OnInit {
 			});
 		if (
 			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
-			!this.evaluationFilled &&
+			!this.interview.shared_with_approvers &&
 			canInterviewerCheckEvaluation
 		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
@@ -389,7 +389,7 @@ export class InterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: EvaluationFormGetModel): void {
 		if (!evaluationForm) {
-			if (this.currentEvaluation && !this.currentEvaluation.submitted) {
+			if (this.currentEvaluation && !this.interview.shared_with_approvers) {
 				this.viewEvaluationForm(this.evaluationForm);
 			} else {
 				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
@@ -471,7 +471,6 @@ export class InterviewItemComponent implements OnInit {
 			evaluationForm,
 			evaluationFormLayoutContent: this.evaluationFormLayoutContent,
 			interview: this.interview,
-			currentEvaluation: this.currentEvaluation,
 			scoreFullMark: this.scoreFullMark,
 			isApproverView: this.isApproverView,
 			evaluationFormActionSubmitted: this.evaluationFormActionSubmitted,
