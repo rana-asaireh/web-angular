@@ -59,6 +59,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
+	@Input() isSubmitted = false;
 	score = 0;
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;

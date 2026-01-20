@@ -54,7 +54,11 @@
 			class="d-flex justify-content-end align-items-center my-3 hide-on-print gap-1"
 			*ngIf="!isPreview && !disableForm"
 		>
-			<hyr-button label="settings.evaluation_form.save_as_draft" (clicked)="submitEvaluationForm(false)">
+			<hyr-button
+				*ngIf="!isSubmitted"
+				label="settings.evaluation_form.save_as_draft"
+				(clicked)="submitEvaluationForm(false)"
+			>
 			</hyr-button>
 			<hyr-button label="settings.evaluation_form.submit" (clicked)="submitEvaluationForm(true)"> </hyr-button>
 		</div>

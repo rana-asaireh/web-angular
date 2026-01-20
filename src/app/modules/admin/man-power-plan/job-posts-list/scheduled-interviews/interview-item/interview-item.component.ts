@@ -261,7 +261,7 @@ export class InterviewItemComponent implements OnInit {
 				disabled:
 					!(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers) ||
 					this.isOnHoldApplication,
-				conditions: this.hasPermission && !this.interview.shared_with_approvers,
+				conditions: this.hasPermission && !this.interview.shared_with_approvers && !this.isApplicationMoved,
 				popover: true,
 				withText: true,
 				type: 'btn-primary',
@@ -471,6 +471,7 @@ export class InterviewItemComponent implements OnInit {
 			evaluationForm,
 			evaluationFormLayoutContent: this.evaluationFormLayoutContent,
 			interview: this.interview,
+			currentEvaluation: this.currentEvaluation,
 			scoreFullMark: this.scoreFullMark,
 			isApproverView: this.isApproverView,
 			evaluationFormActionSubmitted: this.evaluationFormActionSubmitted,
@@ -702,5 +703,9 @@ export class InterviewItemComponent implements OnInit {
 
 	get isOnHoldApplication(): boolean {
 		return this.talentAcquisitionService.isOnHoldApplication({ application: this.interview.job_application });
+	}
+
+	get isApplicationMoved(): boolean {
+		return this.interview.job_application.current_stage?.stage + '' !== this.interview.stage;
 	}
 }

@@ -37,6 +37,7 @@ import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewersCalendarViewModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
 import { UserGroup, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -448,6 +449,7 @@ export class InterviewService {
 		evaluationForm,
 		evaluationFormLayoutContent,
 		interview,
+		currentEvaluation,
 		scoreFullMark,
 		isApproverView,
 		evaluationFormActionSubmitted,
@@ -457,6 +459,7 @@ export class InterviewService {
 		evaluationForm: EvaluationFormGetModel;
 		evaluationFormLayoutContent: string;
 		interview: InterviewGETModel;
+		currentEvaluation?: Evaluation;
 		scoreFullMark: number;
 		isApproverView: boolean;
 		evaluationFormActionSubmitted: EventEmitter<void>;
@@ -496,6 +499,7 @@ export class InterviewService {
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.isApproverView = isApproverView;
 		modal.componentInstance.interview = interview;
+		modal.componentInstance.isSubmitted = !!currentEvaluation?.submitted;
 
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
