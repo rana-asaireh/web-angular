@@ -26,6 +26,8 @@ export class ListCardComponent {
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 	@Output() download = new EventEmitter();
+	@Input() canClone = false;
+	@Output() clone = new EventEmitter();
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	iconError = false;
