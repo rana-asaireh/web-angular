@@ -27,7 +27,7 @@ const routes: Routes = [
 	{
 		path: 'group-users',
 		component: UsersGroupListComponent,
-		canActivate: [UserGroupsListGuard],
+		canActivate: [UserGroupsListGuard, NewVersionNavigationGuard],
 	},
 ];
 @NgModule({

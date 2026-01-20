@@ -43,7 +43,6 @@
 			[showSelectAllPages]="(candidates?.docs?.length || 0) > 0 && showSelectAllPages"
 			[numberOfSelectedItems]="numberOfSelectedCandidates"
 			[actions]="selectionActions"
-			[canShowTooltip]="false"
 			[fullWidth]="true"
 			(selectCurrentPage)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: false })"
 			(selectAllPages)="onSelectPage({ checked: $event.checked, isSelectAllPagesEvent: true })"
@@ -72,41 +71,38 @@
 	<!-- Search page content -->
 	<div class="no-gutters">
 		<div class="col-12 no-gutters">
-			<ng-container *ngIf="candidates?.docs?.length">
-				<div class="col-12 d-flex flex-column row-gap-2 no-gutters">
-					<hyr-candidate-card
-						*ngFor="let candidate of candidates?.docs"
-						[profile]="candidate"
-						[formGroup]="formGroup"
-						[websiteSettings]="websiteSettings"
-						[allCandidatesIds]="allCandidatesIds"
-						[isPageSelected]="isPageSelected"
-						[isConvertedMonthlySalaryShown]="isConvertedMonthlySalaryShown"
-						(selectCandidateCheckboxUpdated)="updateNumberOfCandidates()"
-					></hyr-candidate-card>
-				</div>
+			<div *ngIf="!isLoading && candidates?.docs?.length" class="col-12 d-flex flex-column row-gap-2 no-gutters">
+				<hyr-candidate-card
+					*ngFor="let candidate of candidates?.docs"
+					[profile]="candidate"
+					[formGroup]="formGroup"
+					[websiteSettings]="websiteSettings"
+					[allCandidatesIds]="allCandidatesIds"
+					[isPageSelected]="isPageSelected"
+					(selectCandidateCheckboxUpdated)="updateNumberOfCandidates()"
+				></hyr-candidate-card>
+			</div>
 
-				<div
-					class="d-flex flex-wrap row-gap-1 justify-content-between mt-3 no-gutters align-items-end"
-					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
+			<div
+				class="d-flex flex-wrap row-gap-1 justify-content-between mt-3 no-gutters align-items-end"
+				*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
+			>
+				<hyr-dynamic-input-painter
+					class="d-flex align-items-start justify-content-start ml-3 mt-4"
+					[formGroup]="searchBarForm"
+					[inputData]="numberOfApplications"
+					(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
+				></hyr-dynamic-input-painter>
+				<hyr-pagination
+					*ngIf="candidates"
+					[page]="paginationService.pagination.page"
+					[collectionSize]="paginationService.pagination.collectionSize"
+					[pageSize]="paginationService.pagination.pageSize"
+					class="d-flex align-items-end justify-content-end text-capitalize"
+					(valueChange)="pageChanged.emit($event)"
 				>
-					<hyr-dynamic-input-painter
-						class="d-flex align-items-start justify-content-start ml-3 mt-4"
-						[formGroup]="searchBarForm"
-						[inputData]="numberOfApplications"
-						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
-					></hyr-dynamic-input-painter>
-					<hyr-pagination
-						*ngIf="candidates"
-						[page]="paginationService.pagination.page"
-						[collectionSize]="paginationService.pagination.collectionSize"
-						[pageSize]="paginationService.pagination.pageSize"
-						class="d-flex align-items-end justify-content-end text-capitalize"
-						(valueChange)="pageChanged.emit($event)"
-					>
-					</hyr-pagination>
-				</div>
-			</ng-container>
+				</hyr-pagination>
+			</div>
 		</div>
 	</div>
 </div>

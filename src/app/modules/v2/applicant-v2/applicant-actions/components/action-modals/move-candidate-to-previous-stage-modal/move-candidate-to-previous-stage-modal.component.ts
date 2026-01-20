@@ -5,11 +5,11 @@ import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
-
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-
+import { ShlIntegrationService } from '@modules/v2/jobs-v2/shl-integration/shl-integration.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',
 	templateUrl: './move-candidate-to-previous-stage-modal.component.html',
@@ -29,15 +29,29 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		isSubmitButtonShown: false,
 	};
 	cuurentLanguage = '';
+	isStageShl = false;
 
 	constructor(
 		private translateService: TranslateService,
 		private modal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private shlIntegrationService: ShlIntegrationService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.getModalData();
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(settings => {
+			this.isStageShl = settings?.shl_settings?.enabled && this.isShlStage();
+		});
+	}
+
+	isShlStage(): boolean {
+		return this.shlIntegrationService.isShlStage({ currentStage: this.applicantData?.current_stage?.stage });
 	}
 
 	canMoveCandidate(): boolean {

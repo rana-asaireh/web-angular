@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "stage_templates": "Stage Template",
+        "last_stage": "Last Stage",
         "Is Internal": "Is Internal",
         "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",
@@ -284,6 +286,7 @@
         "scheduled_interviews":"Scheduled Interviews",
         "completed_interviews":"Completed Interviews",
         "cancelled_interviews":"Cancelled Interviews",
+        "requisition_type": "Requisition Type",
         "offer_requisitions":"Offer Requisitions",
         "offers_shared_with_candidates":"Offers shared with candidates",
         "term":"term",
@@ -366,6 +369,7 @@
         "DOC": "Doc",
         "DOCX": "Docx",
         "IMAGE": "Images",
-        "VIDEO": "Videos"
+        "VIDEO": "Videos",
+        "limited_alignment": "Limited Alignment"
     }
 }

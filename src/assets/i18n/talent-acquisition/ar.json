@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "all_applicants_scores": "درجات جميع المتقدمين",
         "ai_analyzing" :"جار التحليل بالذكاء الاصطناعي",
         "limited_alignment_description" :"استنادًا إلى تحليل المطابقة، لا يتوافق ملف المرشح بشكل قوي مع المتطلبات الأساسية لهذا الدور. النتيجة الإجمالية للتوافق أقل من الحد الأدنى المطلوب، مما يشير إلى وجود فجوات في المهارات أو الخبرة أو المؤهلات الخاصة بالوظيفة. ورغم وجود بعض نقاط التوافق الجزئي، إلا أن الملف لا يفي بشكل كافٍ بالمعايير التي نبحث عنها لهذا المنصب.",
         "limited_alignment": "المطابقة محدودة",
@@ -35,6 +36,7 @@
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
         "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
         "share_with_client" : "مشاركة مع العميل",
+        "download_successful_candidates_cvs" : "تحميل السير الذاتية للمتقدّمين",
         "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
         "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
         "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
@@ -367,7 +369,7 @@
         "interview_channel": "قناة المقابلة",
         "interview_platform": "منصة المقابلة",
         "interview_channel.online_interview": "مقابلة عبر الإنترنت",
-        "interview_channel.face_to_face_interview": "مقابلة وجاهية",
+        "interview_channel.face_to_face_interview": "مقابلة حضورية",
         "interview_channel.telephonic": "مقابلة هاتفية",
         "address_details": "تفاصيل العنوان",
         "time_zone": "المنطقة الزمنية",
@@ -663,6 +665,7 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "سبب الرفض",
+        "cancellation_reason": "سبب الالغاء",
         "caused_by": "تمت بسبب",
         "on_site_candidate_signature_v2":"التوقيع في الموقع مطلوب",
         "disclaimer": "إخلاء مسؤولية",

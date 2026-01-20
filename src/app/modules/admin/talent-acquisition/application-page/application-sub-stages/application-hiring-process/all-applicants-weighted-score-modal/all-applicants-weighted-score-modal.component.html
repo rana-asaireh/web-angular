@@ -1,0 +1,28 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div
+			*ngIf="!applicantsList?.totalDocs && isLoading"
+			class="d-flex justify-content-center align-items-center min-vh-50"
+		>
+			<hyr-loader-spinner size="md"></hyr-loader-spinner>
+		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!applicantsList?.totalDocs && !isLoading"
+			wraperClasses="min-vh-50"
+		></hyr-no-results-found>
+
+		<div *ngFor="let item of applicantsList?.docs; let last = last">
+			<div class="py-3" [ngClass]="{ 'border-bottom': !last }">
+				<hyr-internal-applicant-card [applicantData]="item"></hyr-internal-applicant-card>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="applicantsList"
+			[page]="queryParams.page"
+			[pageSize]="applicantsList.limit"
+			[collectionSize]="applicantsList.totalDocs"
+			(valueChange)="changePage($event)"
+			classes="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
+		></hyr-pagination>
+	</ng-template>
+</hyr-modal-wrapper>

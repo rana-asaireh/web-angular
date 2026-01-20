@@ -17,6 +17,12 @@
 			[form]="form"
 		></hyr-form-input>
 		<hyr-form-input [input]="hiringManagers" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input
+			*ngIf="websiteSettings.enable_business_partner"
+			[input]="BusinessPartner"
+			[form]="form"
+			class="mb-3"
+		></hyr-form-input>
 		<hyr-org-unit-approvers-form
 			dropdownTitle="settings.org_structure.unit.approvers"
 			formKey="approvers"

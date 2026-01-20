@@ -1,0 +1,23 @@
+<h6 class="fs-16">
+	{{ 'technical_settings.power_bi' | translate }}
+</h6>
+<div class="d-flex flex-column">
+	<div class="d-flex justify-content-start mb-2">
+		<hyr-dynamic-input-painter [inputData]="powerBiEnabled" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	</div>
+	<div class="d-flex align-items-end d-flex gap-2">
+		<hyr-dynamic-input-painter
+			class="col-md-4 pl-0"
+			[inputData]="powerBiApiKey"
+			[formGroup]="formGroup"
+		></hyr-dynamic-input-painter>
+		<hyr-button
+			label="technical_settings.api_key_generated"
+			(clicked)="openActionConfirmationModal()"
+			[loading]="isGenerating"
+			size="btn-lg"
+			[icon]="'ri-refresh-line'"
+			[disabled]="isGenerating || !formGroup.value.power_bi_enabled"
+		></hyr-button>
+	</div>
+</div>

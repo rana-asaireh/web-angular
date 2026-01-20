@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "all_applicants_scores": "All Applicants Scores",
         "ai_analyzing" :"AI Analyzing",
         "limited_alignment_description" : "Based on matching analysis, the candidate's profile does not strongly align with the key requirements of this role. The overall compatibility score is below our minimum threshold, indicating gaps in skills, experience, or role-specific qualifications. While there may be partial alignment, the profile does not sufficiently meet the criteria we are seeking for this position.",
         "limited_alignment": "Limited Alignment",
@@ -35,6 +36,7 @@
         "pending_interview_scheduling" : "Pending Interview Scheduling",
         "detailed_matching_criteria":"Detailed Matching Criteria",
         "share_with_client" : "Share With Client",
+        "download_successful_candidates_cvs" : "Download Applicants’ CVs",
         "profile_accept_reason" : "Automatically moved due to the hiring manager’s acceptance of the profile.",
         "profile_reject_reason" : "Automatically moved due to the hiring manager’s rejection of the profile.",
         "bulk_invite_candidate_success_message" : "Bulk invite is running in background, this may take some time",
@@ -665,6 +667,7 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "Rejection Reason",
+        "cancellation_reason": "Cancellation Reason",
         "caused_by": "Caused By",
         "on_site_candidate_signature_v2":"on-site candidate signature",
         "disclaimer": "Disclaimer",

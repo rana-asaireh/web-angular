@@ -40,6 +40,7 @@ const components = [
 	AnalyticsInfoCardComponent,
 	GenderCardsComponent,
 	MatchingScoreComponent,
+	ProgressCircularLoaderComponent,
 ];
 
 @NgModule({
@@ -49,7 +50,6 @@ const components = [
 		FunnelAnalyticsComponent,
 		TopWordsSearchComponent,
 		AnalyticsDetailsModalComponent,
-		ProgressCircularLoaderComponent,
 	],
 	imports: [CommonModule, TranslateModule, NgbModule, NgbNavModule, SharedModule, RouterModule],
 	providers: [],

@@ -384,7 +384,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
 						}
 					}
-				}, 1000);
+				}, 1100);
 			}
 			this.loadWaitingMessage();
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
@@ -479,7 +479,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition?.type !== DYNAMIC_DOCUMENT &&
 				this.item.input_definition?.is_joining_date_time
 			) {
-				this.time = { ...this.time, answer: this.item?.input_definition?.answer };
+				this.time = {
+					...this.time,
+					key: `${this.item?.input_definition?.label}_time`,
+					answer: this.item?.input_definition?.answer,
+				};
 			}
 
 			if (this.item.document && this.item.input_definition) {
@@ -1453,7 +1457,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			day?: number;
 			hour?: string;
 			minute?: string;
-			time?: { hour?: string; minute?: string };
+			[key: string]: unknown;
 		};
 		label: string;
 	}): {
@@ -1465,7 +1469,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		second: number;
 	}[] {
 		const date = formValue[label as keyof typeof formValue];
-		const time = formValue.time;
+		const time = formValue[`${label}_time`] as { hour: string; minute: string };
 
 		const { year, month, day } = (date as { year?: number; month?: number; day?: number }) || {};
 		const { hour: hourStr, minute: minuteStr } = time || {};

@@ -34,6 +34,7 @@ import { MultiEmployerComponent } from './multi-employer/multi-employer.componen
 import { CompanySizesComponent } from './company-sizes/company-sizes.component';
 import { CompanyTypesComponent } from './company-types/company-types.component';
 import { CompanyClassificationsComponent } from './company-classifications/company-classifications.component';
+import { CancellationReasonsComponent } from './cancellation-reasons/cancellation-reasons.component';
 
 @NgModule({
 	declarations: [
@@ -65,6 +66,7 @@ import { CompanyClassificationsComponent } from './company-classifications/compa
 		CompanySizesComponent,
 		CompanyTypesComponent,
 		CompanyClassificationsComponent,
+		CancellationReasonsComponent,
 	],
 	imports: [
 		CommonModule,

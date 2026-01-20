@@ -13,6 +13,7 @@ export class SharedJobseekerCardComponent {
 	@Input() currentLanguage = '';
 	@Input() numberOfSkillsToShow = 3;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isSharedProfile = false;
 	decodeHtmlEntities = decodeHtmlEntities;
 	constructor() {}
 }
