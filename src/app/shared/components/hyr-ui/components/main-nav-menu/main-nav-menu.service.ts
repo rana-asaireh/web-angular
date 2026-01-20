@@ -650,6 +650,11 @@ export class MainNavMenuService {
 										hasPermission: true,
 									},
 									{
+										title: 'settings.dropdown_values.cancellation_reasons',
+										link: '/admin/dropdown-values/job-post/cancellation-reasons',
+										hasPermission: true,
+									},
+									{
 										title: 'settings.dropdown_values.hospitals',
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,

@@ -667,6 +667,7 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "Rejection Reason",
+        "cancellation_reason": "Cancellation Reason",
         "caused_by": "Caused By",
         "on_site_candidate_signature_v2":"on-site candidate signature",
         "disclaimer": "Disclaimer",
