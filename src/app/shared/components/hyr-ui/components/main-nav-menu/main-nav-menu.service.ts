@@ -391,11 +391,6 @@ export class MainNavMenuService {
 				// TODO:: this need to be discussed
 				children: [
 					{
-						title: 'settings.admin.users.user_roles',
-						link: '/admin/roles',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
-					},
-					{
 						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
@@ -406,6 +401,11 @@ export class MainNavMenuService {
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
 									hasPermission: true,
+								},
+								{
+									title: 'settings.admin.users.user_roles',
+									link: '/admin/roles',
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 								},
 								{
 									title: 'settings.admin.granted_delegation',
