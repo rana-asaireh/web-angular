@@ -83,6 +83,8 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	AGENCY_LIST: '/admin/agency/list',
+	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 };
 
 export const NEW_PATHS = {
@@ -168,6 +170,8 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 	AGENCY_LIST: '/agency/list',
+	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -254,4 +258,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.AGENCY_LIST]: NEW_PATHS.AGENCY_LIST,
+	[OLD_PATHS.SALARY_SCALE_STRUCTURE]: NEW_PATHS.SALARY_SCALE_STRUCTURE,
+	[OLD_PATHS.SALARY_SCALE_UNITS]: NEW_PATHS.SALARY_SCALE_UNITS,
 };
