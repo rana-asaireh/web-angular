@@ -370,6 +370,9 @@
         "DOCX": "Docx",
         "IMAGE": "Images",
         "VIDEO": "Videos",
-        "limited_alignment": "مطابقة محدودة"
+        "limited_alignment": "مطابقة محدودة",
+        "Summary": "ملخّص",
+        "Current job type": "نوع الوظيفة الحالية"
+ 
     }
 }
