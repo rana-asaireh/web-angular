@@ -7,8 +7,9 @@ import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Observable } from 'rxjs';
-import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import { EvaluationFormLayoutPreviewModalComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,6 +31,71 @@ export class EvaluationResultsService {
 		interviewers: Interviewer[],
 		interview?: InterviewGETModel,
 	): void {
+		const {
+			candidateName,
+			categories,
+			markingCriteria,
+			recommendationOptions,
+			formValue,
+			totalScore,
+			showComment,
+			candidateReferenceNo,
+			layoutVariables,
+			positionId,
+			positionTitle,
+			level,
+		} = this.prepareEvaluationFormData({
+			application,
+			evaluationResult,
+			interview,
+		});
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+		});
+		modal.componentInstance.categories = categories;
+		modal.componentInstance.markingCriteria = markingCriteria;
+		modal.componentInstance.recommendationOptions = recommendationOptions;
+		modal.componentInstance.isPreview = isPreview;
+		modal.componentInstance.formValue = formValue;
+		modal.componentInstance.disableForm = disableForm;
+		modal.componentInstance.totalScore = totalScore; // convert the score to out of 5
+		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.showComment = showComment;
+		modal.componentInstance.candidateName = candidateName;
+		modal.componentInstance.interviewers = interviewers;
+		modal.componentInstance.candidate_reference_no = candidateReferenceNo;
+		modal.componentInstance.jobseeker = application.jobseeker;
+		modal.componentInstance.layoutVariables = layoutVariables;
+		modal.componentInstance.interview = interview;
+		modal.componentInstance.position_id = positionId;
+		modal.componentInstance.position_title = positionTitle;
+		modal.componentInstance.level = level;
+	}
+
+	prepareEvaluationFormData({
+		application,
+		evaluationResult,
+		interview,
+	}: {
+		evaluationResult: Evaluation;
+		application: Applicant;
+		interview?: InterviewGETModel;
+	}): {
+		categories: Category[];
+		markingCriteria: EvaluationMarkingCriterion[];
+		recommendationOptions: RecommendationOption[];
+		formValue: any;
+		totalScore: number;
+		showComment: boolean;
+		candidateName: string;
+		candidateReferenceNo: string;
+		layoutVariables: { [key: string]: string };
+		positionId: number;
+		positionTitle: string;
+		level: string;
+	} {
 		const { evaluation_form, score } = evaluationResult;
 		const {
 			categories,
@@ -43,7 +109,7 @@ export class EvaluationResultsService {
 		const { first_name, last_name, jssi } = jobseeker;
 		const { basic_details, extra_details } = job_post || {};
 		const { title: positionTitle } = basic_details || {};
-		const { job_post_number = '', basic_details: interviewBasicDetails, extra_details: interviewExtraDetails } =
+		const { job_post_number, basic_details: interviewBasicDetails, extra_details: interviewExtraDetails } =
 			interview?.job_post || job_post || {};
 
 		const formValue: any = {
@@ -59,34 +125,26 @@ export class EvaluationResultsService {
 				formValue[category._id][criterion._id + 'skip'] = !!criterion?.not_calculated;
 			});
 		});
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
-			centered: true,
-			scrollable: true,
-			size: 'xl',
-		});
-		modal.componentInstance.categories = categories;
-		modal.componentInstance.markingCriteria = evaluation_marking_criteria;
-		modal.componentInstance.recommendationOptions = recommendation_options;
-		modal.componentInstance.isPreview = isPreview;
-		modal.componentInstance.formValue = formValue;
-		modal.componentInstance.disableForm = disableForm;
-		modal.componentInstance.totalScore = score / 20.0; // convert the score to out of 5
-		modal.componentInstance.content = evaluationFormLayoutContent;
-		modal.componentInstance.showComment = show_comment;
-		modal.componentInstance.candidateName = `${first_name} ${last_name}`;
-		modal.componentInstance.interviewers = interviewers;
-		modal.componentInstance.candidate_reference_no = `${jssi}`;
-		modal.componentInstance.jobseeker = application.jobseeker;
-		modal.componentInstance.layoutVariables = {
-			position: positionTitle,
-			full_name: `${first_name} ${last_name}`,
+
+		return {
+			categories,
+			markingCriteria: evaluation_marking_criteria,
+			recommendationOptions: recommendation_options,
+			formValue,
+			totalScore: score / 20.0, // convert the score to out of 5
+			showComment: show_comment,
+			candidateName: `${first_name} ${last_name}`,
+			candidateReferenceNo: jssi + '',
+			layoutVariables: {
+				position: positionTitle,
+				full_name: `${first_name} ${last_name}`,
+			},
+			positionId: job_post_number,
+			positionTitle: interviewBasicDetails?.title || '',
+			level: this.getFieldTranslation.transform(
+				extra_details?.salary_scale_units?.[0] || interviewExtraDetails?.salary_scale_units?.[0] || '',
+			),
 		};
-		modal.componentInstance.interview = interview;
-		modal.componentInstance.position_id = job_post_number || '';
-		modal.componentInstance.position_title = interviewBasicDetails?.title || '';
-		modal.componentInstance.level = this.getFieldTranslation.transform(
-			extra_details?.salary_scale_units?.[0] || interviewExtraDetails?.salary_scale_units?.[0] || '',
-		);
 	}
 
 	getEvaluationFormsHistory(data: { interviewId: string; interviewerId: string }): Observable<Evaluation[]> {

@@ -22,6 +22,8 @@ import { ContentViewerComponent } from './dynamic-content-viewer';
 import { EvaluationFormThemeListComponent } from './evaluation-form-theme/evaluation-form-theme-list/evaluation-form-theme-list.component';
 import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/evaluation-form-theme-submit/evaluation-form-theme-submit.component';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
+import { EvaluationFormLayoutPreviewModalComponent } from './evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
+import { EvaluationFormLayoutPreviewScoreComponent } from './evaluation-form-layout-list/evaluation-form-layout-preview-score/evaluation-form-layout-preview-score.component';
 
 @NgModule({
 	declarations: [
@@ -41,6 +43,8 @@ import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 		ContentViewerComponent,
 		EvaluationFormThemeListComponent,
 		EvaluationFormThemeSubmitComponent,
+		EvaluationFormLayoutPreviewModalComponent,
+		EvaluationFormLayoutPreviewScoreComponent,
 	],
 	imports: [
 		CommonModule,
@@ -52,6 +56,10 @@ import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 		NgbTooltipModule,
 		SettingsV2Module,
 	],
-	exports: [StandardEvaluationFormComponent],
+	exports: [
+		StandardEvaluationFormComponent,
+		EvaluationFormLayoutPreviewComponent,
+		EvaluationFormLayoutPreviewScoreComponent,
+	],
 })
 export class EvaluationFormModule {}
