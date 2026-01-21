@@ -12,6 +12,7 @@ import { EvaluationFormLayoutCreateGuard } from './guards/evaluation-form-layout
 import { EvaluationFormLayoutUpdateGuard } from './guards/evaluation-form-layout-update.guard';
 import { EvaluationFormThemeListComponent } from './evaluation-form-theme/evaluation-form-theme-list/evaluation-form-theme-list.component';
 import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/evaluation-form-theme-submit/evaluation-form-theme-submit.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -21,7 +22,7 @@ const routes: Routes = [
 			{
 				path: 'list',
 				component: EvaluationFormsListComponent,
-				canActivate: [ListGuard],
+				canActivate: [ListGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'layout',
