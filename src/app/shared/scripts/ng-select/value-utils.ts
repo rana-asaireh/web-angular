@@ -1,6 +1,8 @@
 const unescapedHTMLExp = /[&<>"']/g;
 const hasUnescapedHTMLExp = RegExp(unescapedHTMLExp.source);
-const htmlEscapes = {
+const unescapedAmperSandExp = /[&]/g;
+const hasUnescapedAmperSandExp = RegExp(unescapedAmperSandExp.source);
+const htmlEscapes: { [key: string]: string } = {
 	'&': '&amp;',
 	'<': '&lt;',
 	'>': '&gt;',
@@ -10,6 +12,12 @@ const htmlEscapes = {
 
 export function escapeHTML(value: string) {
 	return value && hasUnescapedHTMLExp.test(value) ? value.replace(unescapedHTMLExp, chr => htmlEscapes[chr]) : value;
+}
+
+export function escapeAmperSand(value: string) {
+	return value && hasUnescapedAmperSandExp.test(value)
+		? value.replace(unescapedAmperSandExp, chr => htmlEscapes[chr])
+		: value;
 }
 
 export function isDefined(value: any) {
