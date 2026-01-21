@@ -16,6 +16,7 @@ export const OLD_PATHS = {
 	DICTIONARY: '/admin/dictionary',
 	AUDIT_LOG: '/admin/audit-log',
 	VISA_MANAGEMENT: '/admin/visa-management',
+	CHANGE_PASSWORD: '/user-settings/change-password',
 
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/admin/dropdown-values/job-seeker/sectors',
@@ -88,6 +89,8 @@ export const NEW_PATHS = {
 	DICTIONARY: '/settings/dictionary',
 	AUDIT_LOG: '/settings/audit-log',
 	VISA_MANAGEMENT: '/settings/visa-management',
+	CHANGE_PASSWORD: '/admin/account-settings/change-password',
+
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/settings/lookups/job_seeker/sectors',
 	JOB_SEEKER_FUNCTIONAL_AREAS: '/settings/lookups/job_seeker/functional-areas',
@@ -159,6 +162,8 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.DICTIONARY]: NEW_PATHS.DICTIONARY,
 	[OLD_PATHS.AUDIT_LOG]: NEW_PATHS.AUDIT_LOG,
 	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
+	[OLD_PATHS.CHANGE_PASSWORD]: NEW_PATHS.CHANGE_PASSWORD,
+
 	// Job Seeker Lookups
 	[OLD_PATHS.JOB_SEEKER_SECTORS]: NEW_PATHS.JOB_SEEKER_SECTORS,
 	[OLD_PATHS.JOB_SEEKER_FUNCTIONAL_AREAS]: NEW_PATHS.JOB_SEEKER_FUNCTIONAL_AREAS,
