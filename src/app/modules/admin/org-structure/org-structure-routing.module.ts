@@ -7,11 +7,12 @@ import { CreateGuard } from './guards/create.guard';
 import { UpdateGuard } from './guards/update.guard';
 import { OrgUnitsListGuard } from './org-structure-units/guards/org-units-list.guard';
 import { OrgStructureListGuard } from './guards/list.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{ path: 'create', component: SubmitOrgStructureComponent, canActivate: [CreateGuard] },
 	{ path: 'units/:id', component: OrgUnitsListComponent, canActivate: [OrgUnitsListGuard] },
-	{ path: '', component: OrgListComponent, canActivate: [OrgStructureListGuard] },
+	{ path: '', component: OrgListComponent, canActivate: [OrgStructureListGuard, NewVersionNavigationGuard] },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent, canActivate: [UpdateGuard] },
 ];
 
