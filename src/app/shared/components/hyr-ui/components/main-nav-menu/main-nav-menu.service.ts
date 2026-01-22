@@ -1194,7 +1194,6 @@ export class MainNavMenuService {
 		if (settingsNavItem) {
 			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
 			settingsNavItem.link = this.getFirstPermissionLink({ children: settingsNavItem.children }) || '';
-			console.log(settingsNavItem);
 		}
 		return mainNavItems;
 	}
