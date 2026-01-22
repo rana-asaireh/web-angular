@@ -385,7 +385,7 @@ export class ListComponent implements OnInit, OnChanges {
 					},
 				];
 			}
-			const clonedExtraFields = this.extraFields ? JSON.parse(JSON.stringify(this.extraFields)) : [];
+			const clonedExtraFields = JSON.parse(JSON.stringify(this.extraFields));
 			clonedExtraFields?.forEach((field: DynamicInput) => {
 				field.value = item[field.key];
 			});
