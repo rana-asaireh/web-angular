@@ -1,7 +1,7 @@
 {
     "technical_settings": {
-        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات", 
-        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات", 
+        "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
+        "enable_multi_level_approvals_hint" :"بعد تفعيل الموافقات متعددة المستويات، إيقافها لاحقًا قد يسبب مشاكل في البيانات",
         "preferred_currency":"العملة المفضلة",
         "disable_automatic_currency_exchange" : "التبديل إلى وضع التحديث التلقائي لسعر الصرف",
         "enable_cv_confirmation_on_apply" : "تمكين تأكيد السيرة الذاتية عند التقديم",
@@ -368,6 +368,7 @@
             "view": "عرض",
             "delivered": "تم الإرسال",
             "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
             "pending": "قيد الانتظار",
             "export_to_excel": "تصدير إلى اكسل",
             "content": "المحتوى"

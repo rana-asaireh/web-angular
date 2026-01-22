@@ -1,7 +1,7 @@
 {
     "technical_settings": {
-        "enable_multi_level_approvals" :"Enable Multi-Level Approvals", 
-        "enable_multi_level_approvals_hint" :"After enabling multi-level approvals, disabling it later may cause data issues", 
+        "enable_multi_level_approvals" :"Enable Multi-Level Approvals",
+        "enable_multi_level_approvals_hint" :"After enabling multi-level approvals, disabling it later may cause data issues",
         "preferred_currency":"Preferred Currency",
         "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
         "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
@@ -368,6 +368,7 @@
             "view": "View",
             "delivered": "Delivered",
             "failed": "Failed",
+            "cancelled": "Cancelled",
             "pending": "Pending",
             "export_to_excel": "Export to Excel",
             "content": "Content"
