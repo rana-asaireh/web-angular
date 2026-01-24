@@ -1,0 +1,49 @@
+<div
+	class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-1"
+	*ngIf="shouldDisplayBanner && subscriptionExpiry"
+>
+	<div class="subscription-expiry__card">
+		<span class="subscription-expiry__corner"></span>
+		<div>
+			<div>
+				<span class="d-flex fs-14 font-weight-bolder">{{ 'settings.subscription_details' | translate }}</span>
+			</div>
+			<hr class="m-0" style="width: 123px" />
+			<div class="d-flex flex-row fs-12">
+				<span>{{ 'settings.start_date' | translate }}:</span>
+				<span style="padding: 0 2px" class="text-secondary">
+					<hyr-date [date]="subscriptionExpiry.start_date" formatType="date"></hyr-date>
+				</span>
+			</div>
+			<div class="d-flex flex-row fs-12">
+				<span>{{ 'settings.expiry_date' | translate }}:</span>
+				<span style="padding: 0 2px" class="text-secondary">
+					<hyr-date [date]="subscriptionExpiry.end_date" formatType="date"></hyr-date>
+				</span>
+				<span class="d-flex flex-row">
+					<span>(</span>
+					<span class="text-danger">
+						{{ 'settings.value_days_remaining' | translate: { value: daysRemaining } }}
+					</span>
+					<span>)</span>
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="d-flex flex-column">
+		<span class="d-flex fs-14 font-weight-bolder">{{ 'settings.account_manager' | translate }}</span>
+		<span class="d-flex fs-12">
+			{{ subscriptionExpiry.account_manager.name }}
+		</span>
+		<div class="d-flex flex-row fs-12">
+			<span>{{ 'settings.mob' | translate }}:</span>
+			<span style="padding: 0 2px" class="text-secondary text-ltr">{{
+				subscriptionExpiry.account_manager.phone
+			}}</span>
+			<span>|</span>
+			<span style="padding: 0 2px">{{ 'settings.email' | translate }}:</span>
+			<span class="text-secondary">{{ subscriptionExpiry.account_manager.email }}</span>
+		</div>
+	</div>
+</div>

@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
-import { User, UserData } from '@shared/models/user.model';
+import { Role, User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -169,6 +169,17 @@ export class CurrentUserService {
 			);
 		}
 		return false;
+	}
+
+	hasAnyRequiredRole({ roles }: { roles?: string[] }): boolean {
+		if (!roles?.length) {
+			return true;
+		}
+		const currentUserRoles = (this.getUserData()?.user?.roles || []) as Role[];
+		const roleKeys = currentUserRoles
+			.map(role => role._id)
+			.filter((roleKey): roleKey is string => Boolean(roleKey));
+		return roles.some(roleKey => roleKeys.includes(roleKey));
 	}
 
 	isSuperAdmin(user?: User): boolean {

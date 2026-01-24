@@ -67,6 +67,9 @@ export const OLD_PATHS = {
 	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	INVIEWS: '/admin/inviews',
+
+	// System Admin
+	SYSTEM_ADMIN: 'system-admin/subscription-expiry',
 };
 
 export const NEW_PATHS = {
@@ -137,6 +140,9 @@ export const NEW_PATHS = {
 	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
 	INVIEWS: '/settings/inviews',
+
+	// System Admin
+	SYSTEM_ADMIN: 'system-admin/subscription-expiry',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -207,4 +213,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.OFFER_REQUISITION]: NEW_PATHS.OFFER_REQUISITION,
 	[OLD_PATHS.ASSESSMENT_BUILDER]: NEW_PATHS.ASSESSMENT_BUILDER,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
+	[OLD_PATHS.SYSTEM_ADMIN]: NEW_PATHS.SYSTEM_ADMIN,
 };

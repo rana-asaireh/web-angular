@@ -27,3 +27,15 @@
 		}
 	}
 }
+
+@media (min-width: 992px) {
+	.responsive-width {
+		width: 100%;
+	}
+}
+
+@media (min-width: 1200px) {
+	.responsive-width {
+		width: auto;
+	}
+}

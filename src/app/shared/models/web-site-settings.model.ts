@@ -7,6 +7,7 @@ import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { SelectedDate } from '@shared/models/dynamic-input.model';
+import { SubscriptionExpiry } from './subscription-expiry.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -124,6 +125,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	subscription_expiry?: SubscriptionExpiry;
 	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
 	hide_evaluation_question_weight: boolean;

@@ -32,6 +32,7 @@ import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employe
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -342,6 +343,11 @@ const routes: Routes = [
 					import('./modules/technical-settings/technical-settings.module').then(
 						m => m.TechnicalSettingsModule,
 					),
+			},
+			{
+				path: 'subscription-expiry',
+				canActivate: [NewVersionNavigationGuard],
+				children: [],
 			},
 			{
 				path: 'landing',

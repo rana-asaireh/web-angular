@@ -1,0 +1,57 @@
+.subscription-expiry__card {
+	position: relative;
+	padding: 8px;
+	border-radius: 16px;
+	background: linear-gradient(90deg, rgba(225, 240, 255, 0.88) 0%, rgba(225, 240, 255, 0.44) 100%);
+}
+
+.subscription-expiry__corner {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 35%;
+	height: 55%;
+	background: #fff;
+	border-bottom-left-radius: 16px;
+	&:after {
+		content: '';
+		width: 10px;
+		height: 13px;
+		background: url('/src/assets/svg/corner-background.svg');
+		top: 0;
+		left: -10px;
+		position: absolute;
+	}
+	&:before {
+		content: '';
+		width: 10px;
+		height: 13px;
+		background: url('/src/assets/svg/corner-background.svg');
+		bottom: -13px;
+		right: 0;
+		position: absolute;
+	}
+}
+
+[dir='rtl'] :host-context([dir='rtl']) {
+	.subscription-expiry__card {
+		background: linear-gradient(270deg, rgba(225, 240, 255, 0.88) 0%, rgba(225, 240, 255, 0.44) 100%);
+		direction: rtl;
+	}
+	.subscription-expiry__corner {
+		right: auto;
+		left: 0;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 16px;
+		&:after {
+			left: auto;
+			right: -10px;
+			transform: scaleX(-1);
+		}
+		&:before {
+			right: auto;
+			left: 0;
+			transform: scaleX(-1);
+		}
+	}
+}

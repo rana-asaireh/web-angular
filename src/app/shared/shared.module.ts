@@ -117,6 +117,7 @@ import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/upd
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
 import { RegistrationFormSectionFormComponent } from '@modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { HelpPanelComponent } from './components/help-panel/help-panel.component';
+import { SubscriptionExpiryComponent } from './components/subscription-expiry/subscription-expiry.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
 import { AgencyCandidateModalComponent } from '@modules/agency/agency-candidate-modal/agency-candidate-modal.component';
@@ -310,6 +311,7 @@ const components = [
 	ProfileImageComponent,
 	AgencyApplicantInfoComponent,
 	HelpPanelComponent,
+	SubscriptionExpiryComponent,
 	LanguagesTabsComponent,
 	SignatureFormComponent,
 	FilesViewerComponent,
