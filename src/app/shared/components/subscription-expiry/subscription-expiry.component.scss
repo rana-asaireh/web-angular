@@ -1,57 +1,49 @@
-.subscription-expiry__card {
-	position: relative;
-	padding: 8px;
-	border-radius: 16px;
-	background: linear-gradient(90deg, rgba(225, 240, 255, 0.88) 0%, rgba(225, 240, 255, 0.44) 100%);
+.subscription-expiry-card {
+	/* ------------------------ CSS Variables ------------------------ */
+	--w: 100px; /* Width of the corner inner box */
+	--h: 25px; /* Height of the corner inner box */
+	--o: 8px; /* Outline thickness for inner corner */
+	--r: 8px; /* Border-radius of the outer card */
+	min-width: 250px;
+	--ofs: calc(-1 * var(--o)); /* Offset used for radial gradient positioning */
+	--sz: calc(var(--r) + var(--o)); /* Size of the radial gradient circles */
+	--bg-color: white; /* Base background color */
+	--cnr: left bottom; /* Corner position for LTR gradients */
+	position: relative; /* Allows absolute positioning of inner corner */
+	overflow: hidden; /* Clip overflowing parts of inner box */
+	border-radius: var(--r);
+	/* Rounded corners for the card */
+	/*
+	1. Radial gradient to create a transparent cutout effect
+	2. Duplicate radial gradient for additional visual depth
+	3. Linear gradient for main card background
+	*/
+	background-image: radial-gradient(circle at var(--cnr), transparent var(--r), var(--bg-color) var(--r)),
+		radial-gradient(circle at var(--cnr), transparent var(--r), var(--bg-color) var(--r)),
+		linear-gradient(90deg, rgba(225, 240, 255, 0.88) 0%, rgba(225, 240, 255, 0.44) 100%);
+	background-repeat: no-repeat; /* Set size of each gradient layer */
+	background-size: var(--sz) var(--sz), var(--sz) var(--sz), cover; /* Set position of each gradient layer */
+	background-position: calc(100% - var(--ofs)) var(--h),
+		/* Bottom right corner for first radial gradient */ calc(100% - var(--w)) calc(var(--ofs)),
+		/* Top right corner for second radial gradient */ 0 0; /* Linear gradient covers entire card */ /* ------------------------ Inner corner box (cutout effect) ------------------------ */
+	.subscription-expiry-corner {
+		position: absolute; /* Position relative to outer card */
+		right: 0; /* Place in top-right corner for LTR */
+		width: var(--w);
+		height: var(--h);
+		border-radius: inherit; /* Match outer card radius */
+		outline: var(--o) solid var(--bg-color); /* Outline for depth */
+		background-color: var(--bg-color); /* Matches card background */
+	}
 }
 
-.subscription-expiry__corner {
-	position: absolute;
-	top: 0;
-	right: 0;
-	width: 35%;
-	height: 55%;
-	background: #fff;
-	border-bottom-left-radius: 16px;
-	&:after {
-		content: '';
-		width: 10px;
-		height: 13px;
-		background: url('/assets/svg/corner-background.svg');
-		top: 0;
-		left: -10px;
-		position: absolute;
-	}
-	&:before {
-		content: '';
-		width: 10px;
-		height: 13px;
-		background: url('/assets/svg/corner-background.svg');
-		bottom: -13px;
-		right: 0;
-		position: absolute;
-	}
-}
-
-[dir='rtl'] :host-context([dir='rtl']) {
-	.subscription-expiry__card {
-		background: linear-gradient(270deg, rgba(225, 240, 255, 0.88) 0%, rgba(225, 240, 255, 0.44) 100%);
-		direction: rtl;
-	}
-	.subscription-expiry__corner {
+:dir(rtl) .subscription-expiry-card {
+	--cnr: right bottom;
+	--w: 80px;
+	min-width: 225px;
+	.subscription-expiry-corner {
 		right: auto;
 		left: 0;
-		border-bottom-left-radius: 0;
-		border-bottom-right-radius: 16px;
-		&:after {
-			left: auto;
-			right: -10px;
-			transform: scaleX(-1);
-		}
-		&:before {
-			right: auto;
-			left: 0;
-			transform: scaleX(-1);
-		}
 	}
+	background-position: var(--ofs) var(--h), var(--w) var(--ofs), 0 0;
 }

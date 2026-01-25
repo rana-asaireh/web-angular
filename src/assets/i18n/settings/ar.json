@@ -2193,6 +2193,12 @@
         "copied": "نُسخ",
         "unable_to_copy_link": "لا يمكن نسخ الربط",
         "unable_to_copy": "غير قادر على النسخ",
-        "update": "تحديث"
+        "update": "تحديث",
+        "subscription_details": "تفاصيل الاشتراك",
+        "expiry_date": "تاريخ الانتهاء",
+        "mob": "الجوال",
+        "account_manager": "مدير الحساب",
+        "start_date": "وقت البدء",
+        "value_days_remaining": "متبقي {{value}} يوم"
     }
 }
