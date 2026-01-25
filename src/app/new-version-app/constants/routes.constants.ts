@@ -70,6 +70,7 @@ export const OLD_PATHS = {
 	INVIEWS: '/admin/inviews',
 	USERS_LIST: '/admin/users/list',
 	USERS: '/admin/users',
+	GRANTED_USERS: '/admin/users/granted-users',
 };
 
 export const NEW_PATHS = {
@@ -142,6 +143,7 @@ export const NEW_PATHS = {
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
 	INVIEWS: '/settings/inviews',
 	USERS_LIST: '/settings/users/list',
+	GRANTED_USERS: '/settings/users/granted-users',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -215,4 +217,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
 	[OLD_PATHS.USERS_LIST]: NEW_PATHS.USERS_LIST,
 	[OLD_PATHS.USERS]: NEW_PATHS.USERS_LIST,
+	[OLD_PATHS.GRANTED_USERS]: NEW_PATHS.GRANTED_USERS,
 };
