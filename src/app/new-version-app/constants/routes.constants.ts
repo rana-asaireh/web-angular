@@ -68,6 +68,10 @@ export const OLD_PATHS = {
 	OFFER_REQUISITION: '/admin/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/admin/assessment-builder',
 	INVIEWS: '/admin/inviews',
+	// employer lookups 
+	COMPANY_SIZE: '/admin/dropdown-values/multi-employer/company-sizes',
+	COMPANY_CLASSIFICATION: '/admin/dropdown-values/multi-employer/company-classifications',
+	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
 };
 
 export const NEW_PATHS = {
@@ -139,6 +143,10 @@ export const NEW_PATHS = {
 	OFFER_REQUISITION: '/settings/offer-settings/offer-requisition',
 	ASSESSMENT_BUILDER: '/settings/assessment-builder',
 	INVIEWS: '/settings/inviews',
+	// employer lookups 
+	COMPANY_SIZE: '/settings/lookups/employer/company-sizes',
+	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
+	COMPANY_TYPE: '/settings/lookups/employer/company-types',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -210,4 +218,8 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.OFFER_REQUISITION]: NEW_PATHS.OFFER_REQUISITION,
 	[OLD_PATHS.ASSESSMENT_BUILDER]: NEW_PATHS.ASSESSMENT_BUILDER,
 	[OLD_PATHS.INVIEWS]: NEW_PATHS.INVIEWS,
+	// employer lookups 
+	[OLD_PATHS.COMPANY_SIZE]: NEW_PATHS.COMPANY_SIZE,
+	[OLD_PATHS.COMPANY_CLASSIFICATION]: NEW_PATHS.COMPANY_CLASSIFICATION,
+	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
 };
