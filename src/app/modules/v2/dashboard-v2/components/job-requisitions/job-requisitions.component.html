@@ -222,16 +222,19 @@
 				<ng-template #itemTemplate>
 					<div
 						class="d-flex align-items-center"
-						[ngClass]="{ 'py-2': formGroup.value.selectedJobsType !== 'single_jobs' }"
+						[ngClass]="{
+							'py-2': formGroup.value.selectedJobsType !== JOB_REQUISITION_TIME_TYPES.SINGLE_JOBS
+						}"
 					>
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="selectedJobsType"
+							(checkboxUpdated)="selectedJobsTypeUpdated({ selectedJobsType: $event.event.value })"
 							size="sm"
 						></hyr-dynamic-input-painter>
 						<div
 							class="d-flex align-items-center ml-5 no-gutters flex-grow-1"
-							*ngIf="formGroup.value.selectedJobsType === 'single_jobs'"
+							*ngIf="formGroup.value.selectedJobsType === JOB_REQUISITION_TIME_TYPES.SINGLE_JOBS"
 						>
 							<span class="mr-3">{{ 'dashboard.selected_jobs' | translate }}</span>
 							<div class="d-block col-4 col-xl-3">
@@ -249,7 +252,7 @@
 			</hyr-primary-card-wrapper>
 			<div
 				class="d-flex flex-wrap row-cols-1 row-cols-xl-3 mx-n2 row-gap-2"
-				*ngIf="formGroup.value.selectedJobsType !== 'single_jobs'"
+				*ngIf="formGroup.value.selectedJobsType !== JOB_REQUISITION_TIME_TYPES.SINGLE_JOBS"
 			>
 				<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false" class="px-2" [withH100]="true">
 					<ng-template #itemTemplate>

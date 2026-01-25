@@ -12,6 +12,7 @@ export function getPaginationInitials(): Pagination {
 export const JOB_TITLE_LENGTH_THRESHOLD = 10;
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
+export const OTHER_ID_CANCELLATION_REASONS = '000000000000000000000001';
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_LONG_TIME = 5000;
 export const REDIRECT_AFTER_TIME = 1000;

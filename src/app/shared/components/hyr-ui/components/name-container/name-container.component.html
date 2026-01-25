@@ -5,14 +5,18 @@
 			[ngClass]="[background, size, curveType, textColor]"
 			*ngFor="let name of names"
 		>
-			{{ name }}
+			<hyr-text [text]="name"></hyr-text>
 		</span>
 		<span
 			*ngIf="user"
 			class="name-container text-capitalize py-1 px-2 mr-2 text-center"
 			[ngClass]="[background, size, curveType, textColor]"
 		>
-			<hyr-user-full-name [user]="user" [delegatee]="delegatee"></hyr-user-full-name>
+			<hyr-user-full-name
+				[user]="user"
+				[delegatee]="delegatee"
+				[withTruncate]="withTruncate"
+			></hyr-user-full-name>
 		</span>
 	</span>
 </div>

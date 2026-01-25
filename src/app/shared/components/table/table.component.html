@@ -4,7 +4,13 @@
 		<table class="table-container w-100 text-left">
 			<thead>
 				<tr>
-					<th scope="col" *ngFor="let col of columnDefinitions" class="text-headings table-header-item w-25">
+					<th
+						scope="col"
+						*ngFor="let col of columnDefinitions"
+						class="text-headings table-header-item"
+						[ngClass]="{ 'w-25': !col.width }"
+						[width]="col.width"
+					>
 						{{ col.header | translate }}
 					</th>
 					<th scope="col" *ngIf="actions.length > 0" class="text-headings text-right table-header-item">
@@ -19,8 +25,10 @@
 						class="text-body break-word-all fs-16 table-truncate-cell"
 					>
 						<ng-container *ngIf="getColumnValue({ col, row }) as cellValue">
-							<span [title]="cellValue">
-								{{ cellValue }}
+							<span
+								[title]="col.tooltip ? col.tooltip(row) : cellValue"
+								[innerHTML]="cellValue | safeHtml"
+							>
 							</span>
 						</ng-container>
 					</td>

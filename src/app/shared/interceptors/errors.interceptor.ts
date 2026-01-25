@@ -58,6 +58,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 			errorMessage = translatedErrorMessage;
 		}
 		errorMessage = errorMessage || this.translateService?.instant('others.api_error');
+		if (!this.shouldShowError(errorMessage)) {
+			return;
+		}
 
 		if (this.isShowErrorMessage) {
 			this.toastService.show(errorMessage, {
