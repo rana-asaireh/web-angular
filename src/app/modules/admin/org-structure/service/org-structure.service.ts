@@ -148,4 +148,22 @@ export class OrgStructureService {
 		}
 		return Array.from(hiringManagers);
 	}
+
+	fillBusinessPartners({ jobPost }: { jobPost: JobPostGETModel | JobPost }): string[] {
+		const partners = jobPost?.basic_details?.business_partners ?? [];
+		if (!partners.length) {
+			return [];
+		}
+		const fullNamePipe = new FullNamePipe();
+		const partnersNames = new Set<string>();
+		partners.forEach(partner =>
+			partner?.admins?.forEach(admin => {
+				const name = fullNamePipe.transform(admin);
+				if (name) {
+					partnersNames.add(name);
+				}
+			}),
+		);
+		return Array.from(partnersNames);
+	}
 }

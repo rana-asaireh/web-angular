@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EvaluationFormLayoutPreviewComponent } from './evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EvaluationFormLayoutService } from '../evaluation-form-layout.service';
@@ -15,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { EvaluationFormLayoutPreviewModalComponent } from './evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -107,7 +107,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	preview(): void {
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',

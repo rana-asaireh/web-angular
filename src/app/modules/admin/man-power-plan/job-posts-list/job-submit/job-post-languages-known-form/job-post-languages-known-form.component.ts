@@ -15,6 +15,7 @@ export class JobPostLanguagesKnownFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() languagesKnownData?: LanguageWithLevel[];
 	@Input() isDisabled = false;
+	@Input() showLanguagesVisible = true;
 	languagesKnownFormArray: FormArray = new FormArray([]);
 	isLanguagesVisible: DynamicInput = {
 		key: 'isLanguagesVisible',

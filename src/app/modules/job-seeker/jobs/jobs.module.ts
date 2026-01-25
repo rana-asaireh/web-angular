@@ -26,6 +26,7 @@ import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 import { PublicJobListItemComponent } from './public-job-list-item/public-job-list-item.component';
 import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my-jobs/my-job-offer-stage/onsite-invitation/my-job-offer-onsite-invitation.component';
+import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
 
 @NgModule({
 	declarations: [
@@ -66,6 +67,7 @@ import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my
 		AnalyticsModule,
 		ManPowerPlanModule,
 		ApplicantActionsModule,
+		ShlIntegrationModule,
 	],
 })
 export class JobsModule {}

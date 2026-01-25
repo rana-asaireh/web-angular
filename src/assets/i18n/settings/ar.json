@@ -371,6 +371,7 @@
             "specialties-types": "انواع التخصصات",
             "specialties-levels": "مستويات التخصصات",
             "rejection_reasons": "أسباب الرفض",
+            "cancellation_reasons": "سبب الالغاء",
             "hospitals": "المستشفيات",
             "email": "الإيميل",
             "contract_types": "نوع العقود",
@@ -1234,6 +1235,7 @@
             "unit.parent_v1": "أصل الوحدة",
             "unit.hiring_manager": "مدير التوظيف",
             "unit.approvers": "المعتمدين",
+            "unit.BusinessPartner":"شركاء اعمال",
             "unit.you_can_select_multiple": "يمكنك اختيار متعددة",
             "unit.created_successfully": "تم إنشاؤه بنجاح",
             "add_new_unit": "إضافة منظمة جديدة",
@@ -1250,6 +1252,7 @@
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
             "no_hiring_managers": "لا يوجد مدراء تسجيل",
             "no_approvers": "لا يوجد معتمدين",
+            "no_business_partners": "لا يوجد شركاء اعمال",
             "offer_approvers": "المعتمدين على العرض",
             "job_vacancy_approvers": "المعتمدين على الشواغر الوظيفية"
         },

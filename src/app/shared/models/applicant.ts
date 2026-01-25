@@ -23,6 +23,7 @@ import { ApproversData, OnsiteInvitationModel } from '@shared/models/hiring-offe
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
+import { ShlIntegrationItemResponse } from '@modules/v2/jobs-v2/shl-integration/models/shl.interface';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -111,6 +112,13 @@ export interface JobSeeker {
 	account_deleted: boolean;
 	joining_date: Date;
 	is_internal?: boolean;
+	career_fair_events?: CareerFairEvents[];
+}
+
+export interface CareerFairEvents {
+	_id?: string;
+	career_fair_event?: string;
+	field_of_study?: DropdownListItem;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -258,6 +266,7 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	shl_integration?: ShlIntegrationItemResponse[];
 	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
 }

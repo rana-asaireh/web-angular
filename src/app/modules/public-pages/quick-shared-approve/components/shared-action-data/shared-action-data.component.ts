@@ -6,7 +6,7 @@ import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { EducationInformation } from '@shared/models/profile.model';
-import { OfferDocument } from '@shared/models/public-action-modal';
+import { OfferDocument, PublicAction } from '@shared/models/public-action-modal';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -19,6 +19,7 @@ import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-l
 	styleUrls: ['./shared-action-data.component.scss'],
 })
 export class SharedActionDataComponent implements OnInit {
+	@Input() publicActionData!: PublicAction;
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() offer!: HireOfferModel;

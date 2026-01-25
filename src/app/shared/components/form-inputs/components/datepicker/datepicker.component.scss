@@ -37,7 +37,7 @@
 			margin: 0.5px;
 		}
 		.custom-day {
-			padding-top: 6px;
+			padding-top: 7px;
 		}
 	}
 	[dir='rtl'] {
@@ -296,23 +296,26 @@
 		}
 		.ngb-dp-day .custom-day {
 			text-align: center !important;
-			font-size: 16px !important;
-			font-weight: 300 !important;
+			font-size: $font-size-sm !important;
+			font-weight: 400 !important;
+			width: 2rem;
 		}
 		.ngb-dp-day {
 			&.disabled {
 				color: $gray-light !important;
 			}
+			display: flex;
+			justify-content: center;
 		}
 		ngb-datepicker-month {
 			border: 0px !important;
-			padding: 16px !important;
+			padding: 6px !important;
 			.ngb-dp-weekdays {
 				border-bottom: 0 !important;
 				.ngb-dp-weekday {
-					font-size: large !important;
+					font-size: $font-size-sm !important;
 					font-style: normal !important;
-					font-weight: 400 !important;
+					font-weight: bold !important;
 				}
 			}
 			.ngb-dp-week {

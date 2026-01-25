@@ -133,16 +133,12 @@
 			<div
 				class="d-flex gap-1 mb-3"
 				*ngIf="
-					(section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
-						section.type === INPUTS_TYPES.MULTIPLE_CHOICES) ||
-					section?.schemaConfig?.abilityToShowDeletedItems
+					section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+					section.type === INPUTS_TYPES.MULTIPLE_CHOICES
 				"
 			>
 				<p
-					*ngIf="
-						section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
-						section.type === INPUTS_TYPES.MULTIPLE_CHOICES
-					"
+					*ngIf="section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT"
 					[id]="section.key"
 					(click)="showMoreHandler(section, filter, true)"
 					class="text-primary cursor-pointer pl-1 text-left text-capitalize"

@@ -370,6 +370,7 @@
         "specialties-types": "Specialties Types",
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
+        "cancellation_reasons": "Cancellation Reasons",
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",
@@ -1218,6 +1219,7 @@
         "unit.add_extra_approvers": "Add Extra Approvers",
         "unit.edit_extra_approvers": "Edit Extra Approvers",
         "unit.name": "Name",
+        "unit.BusinessPartner": "Business Partner",
         "unit.ogr_structure": "Ogr Structure",
         "unit.levels": "Levels",
         "unit.parent_v1": "Parent",
@@ -1240,6 +1242,7 @@
         "no_units_found": "No Units Found",
         "no_approvers": "No Approvers",
         "no_hiring_managers": "No Hiring Managers",
+        "no_business_partners": "No Business Partners",
         "organization_settings": "Organization Settings",
         "offer_approvers": "Offer Approvers",
         "job_vacancy_approvers": "Job Vacancy Approvers"

@@ -10,12 +10,13 @@
 			[ngClass]="[
 				input.config?.textInputSize || '',
 				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : '',
-				size
+				size,
+				input.type === 'password' ? 'password-input' : ''
 			]"
 			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"
 			autocomplete="off"
-			[type]="input['type'] || 'text'"
+			[type]="input.type === 'password' ? (isPasswordVisible ? 'text' : 'password') : input['type'] || 'text'"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
 			[placeholder]="
 				input['placeholder']
@@ -33,6 +34,7 @@
 			(change)="onChange()"
 			(blur)="onBlur()"
 			(focus)="onFocus()"
+			(paste)="onPaste($event)"
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
@@ -42,6 +44,12 @@
 			[pattern]="input?.validation?.pattern || '.*'"
 			[maxlength]="input?.validation?.maxNumberLength ? input?.validation?.maxNumberLength : null"
 		/>
+		<i
+			*ngIf="input.type === 'password'"
+			class="password-icon cursor-pointer"
+			[ngClass]="isPasswordVisible ? 'ri-eye-line' : 'ri-eye-off-line'"
+			(click)="togglePasswordVisibility()"
+		></i>
 	</div>
 	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>
 </div>

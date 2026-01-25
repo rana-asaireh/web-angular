@@ -57,7 +57,7 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 					config: {
 						translationsPrefix: 'talent_acquisition',
 						hideTopLabel: true,
-						isFilterField: true,
+
 						canClearAll: false,
 					},
 					key: 'status',

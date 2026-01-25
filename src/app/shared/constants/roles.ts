@@ -185,6 +185,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	JOB_APPLICATION_CAN_MANAGE_ON_HOLD: 'jobApplication_can_manage_on_hold',
+	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
@@ -320,6 +321,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
 	JOB_APPLICATION_UPDATE_APPROVERS: 'jobApplication_update_approvers',
+	JOB_APPLICATION_BULK_CV_DOWNLOAD: 'jobApplication_bulk_cv_download',
 	SCORING_CRITERIA: 'scoringCriteria',
 	HOSPITALS_LIST: 'hospitals_list',
 	HOSPITALS_CREATE: 'hospitals_create',
@@ -418,6 +420,12 @@ export const FIXED_ROLES = {
 		fixed: true,
 		key: 'approver',
 	},
+	business_partner: {
+		name: 'Business Partner',
+		permissions: [],
+		fixed: true,
+		key: 'business_partner',
+	},
 	officer: {
 		name: 'Onboarding officer',
 		permissions: [],
@@ -440,6 +448,7 @@ export const FIXED_ROLES_KEYS = {
 	INTERVIEWER: 'interviewer',
 	SUPER_ADMIN: 'super_admin',
 	APPROVER: 'approver',
+	BUSINESS_PARTNER: 'business_partner',
 	OFFICER: 'onboarding_officer',
 };
 

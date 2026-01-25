@@ -4,9 +4,9 @@
 	"scripts": {
 		"ng": "ng",
 		"start": "ng serve --host 0.0.0.0",
-		"build": "ng build --configuration production && node src/prepare-sync-dictionary.script.js && node  src/remove-versions.js",
+		"build": "ng build --configuration production && node src/prepare-sync-dictionary.script.js && node  src/remove-versions.js && node src/update-env-version.js",
 		"build-validation": "ng build --aot=false --source-map=false --build-optimizer=false --optimization=false",
-		"buildProd": "node src/prepare-sync-dictionary.script.js && ng build --configuration=production --configuration production --aot=true --output-path=dist && node  src/remove-versions.js",
+		"buildProd": "node src/prepare-sync-dictionary.script.js && ng build --configuration=production --configuration production --aot=true --output-path=dist && node  src/remove-versions.js && node src/update-env-version.js",
 		"test": "ng test",
 		"lint": "ng lint",
 		"lint:files": "ng lint hyrdd --files",
@@ -14,7 +14,7 @@
 		"prettier:write": "prettier --write",
 		"dev:ssr": "ng run hyrdd:serve-ssr",
 		"serve:ssr": "node dist/hyrdd/server/main.js",
-		"build:ssr": "ng build --configuration production && ng run hyrdd:server:production && node src/prepare-sync-dictionary.script.js && node  src/remove-versions.js",
+		"build:ssr": "ng build --configuration production && ng run hyrdd:server:production && node src/prepare-sync-dictionary.script.js && node  src/remove-versions.js && node src/update-env-version.js",
 		"prerender": "ng run hyrdd:prerender"
 	},
 	"private": true,

@@ -80,6 +80,7 @@ export interface WebsiteSettings {
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
 	zoom_settings: ActiveService;
+	power_bi_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
@@ -129,6 +130,7 @@ export interface WebsiteSettings {
 	upload_cv_years_of_experience_required: boolean;
 	upload_cv_educational_qualification_required: boolean;
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
+	enable_business_partner: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
 	sms_settings: ActiveService;
@@ -146,7 +148,6 @@ export interface WebsiteSettings {
 	enable_multi_level_approvals: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
-	ai_powered_cv_download: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
@@ -208,12 +209,14 @@ export interface WebsiteSettings {
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
+	selected_evaluation_form_stages_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
+	shl_settings: ActiveService;
 }
 
 export type WebsiteSettingsTranslationsFields = {

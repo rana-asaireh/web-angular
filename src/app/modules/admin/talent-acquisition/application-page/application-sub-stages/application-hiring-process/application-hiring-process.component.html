@@ -132,6 +132,12 @@
 		(downloadReport)="downloadInviewsReport()"
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
+	<hyr-shl-stage
+		*ngIf="isShlStage"
+		[applicantId]="application._id"
+		[shlIntegration]="application?.shl_integration"
+		(refreshApplicant)="refreshApplicant.emit()"
+	></hyr-shl-stage>
 	<hyr-shared-action
 		*ngIf="isProfileApprovalActionVisible"
 		[application]="application"

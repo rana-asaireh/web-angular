@@ -100,9 +100,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
-				filterInput.config
-					? (filterInput.config.isFilterField = true)
-					: (filterInput.config = { isFilterField: true });
+				filterInput.config = {
+					...filterInput.config,
+					isFilterField: true,
+					...(filterInput.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && { isStandalone: true }),
+				};
 				filterInput.keyReference = Math.random();
 				// to hide deleted items on reset
 				if (
@@ -129,7 +131,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						filterInput.key !== this.filtersV2Service.latestActiveFilter
 					) {
 						this.handleFilterOptionsTypes(aggregation || { buckets: [] }, filterInput);
-						this.filtersV2Service.filterOptionsCountController(filterInput);
+						if (filterInput.type === this.INPUTS_TYPES.MULTIPLE_CHOICES) {
+							this.filtersV2Service.filterOptionsCountController(filterInput);
+						}
 					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
@@ -324,7 +328,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					hideTopLabel: true,
 					custom_hint: '',
 					custom_hint_variable: '',
-					isFilterField: true,
 				};
 
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
@@ -351,7 +354,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
-		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
+		if (event.filterInput?.dataSource) {
+			this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
+		}
 	}
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
