@@ -1,0 +1,10 @@
+<ng-container *ngFor="let interview of interviews">
+	<hyr-shared-evaluation-form-item-preview
+		*ngFor="let evaluation of interview.evaluation || []"
+		[interview]="interview"
+		[evaluation]="evaluation"
+		[application]="application"
+		[evaluationFormLayoutContent]="evaluationFormLayoutContent"
+		[scoreFullMark]="scoreFullMark"
+	></hyr-shared-evaluation-form-item-preview>
+</ng-container>

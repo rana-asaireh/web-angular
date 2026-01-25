@@ -50,7 +50,6 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	jobseekerId = '';
 	isPopulatingCv = false;
 	isDraftRegistration = false;
-	previousSections: RegistrationFormSection[] = [];
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -110,8 +109,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 	}): void {
 		const currentUserData = this.currentUserService.getUserData();
 		currentUserData.user = { ...currentUserData.user, ...queueCvPopulatingMessageContent.jobseeker };
-		this.currentUserService.setUserData(currentUserData, true);
-		location.reload();
+		this.currentUserService.setUserData(currentUserData, true, true, true, () => location.reload());
 	}
 
 	navigateToProfile(): void {
@@ -157,7 +155,7 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			case back:
 				return currentStep - 1;
 			case next:
-				return completeStep;
+				return currentStep + 1;
 			case draft:
 				return currentStep;
 			default:
@@ -178,7 +176,13 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 			? data?.draft_registration?.find(({ step_index }) => step_index - 1 === this.activeStepNumber)
 			: null;
 		this.isDraftRegistration = !!registrationDraft;
-		return Object.assign({}, data, registrationDraft?.draft, registrationDraft?.draft?.custom_fields) as Profile;
+		return Object.assign(
+			{},
+			data,
+			data?.ai_parsed_data,
+			registrationDraft?.draft,
+			registrationDraft?.draft?.custom_fields,
+		);
 	}
 	getRegistrationFormSteps(): void {
 		this.registrationFormService.getRegistrationFormSteps().subscribe((steps: RegistrationFormStep[]) => {
@@ -273,7 +277,8 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 						this.isDraftRegistration = true;
 						this.isSubmitDisabled = false;
 					} else {
-						this.activeStepNumber = data.complete_step;
+						this.activeStepNumber =
+							data.complete_step > this.activeStepNumber ? this.activeStepNumber : data.complete_step;
 						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 						this.getRegistrationFormData({ actionType: this.formActionTypes.next });
 					}
@@ -284,8 +289,9 @@ export class RegistrationFormComponent implements OnInit, CanComponentDeactivate
 					userData.user.first_name = data.first_name;
 					userData.user.middle_name = data.middle_name ?? '';
 					userData.user.last_name = data.last_name;
-					this.currentUserService.setUserData(userData, true);
-					this.onCompleteRegistration();
+					this.currentUserService.setUserData(userData, true, false, true, () =>
+						this.onCompleteRegistration(),
+					);
 				}
 			},
 			() => {

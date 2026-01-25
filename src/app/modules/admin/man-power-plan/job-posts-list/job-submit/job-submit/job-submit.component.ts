@@ -12,6 +12,7 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
+	BusinessPartner,
 	FieldsTranslations,
 	FinalApprovers,
 	HiringManager,
@@ -77,6 +78,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 	jobHiringManagers: HiringManager[] | undefined;
+	jobBusinessPartners?: BusinessPartner[];
 	jobApprovers: Approver[] | undefined;
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
@@ -340,10 +342,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			});
 			const levelsApprovers: any = [];
 			const hiringManagers: any[] = [];
+			const businessPartners: UnitApprover[] = [];
 			if (orgStructure) {
 				orgStructure.levels.forEach(level => {
 					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
 						'orgStructureLevelHiringManagers',
+						level,
+					);
+					const levelBusinessPartnersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelBusinessPartners',
 						level,
 					);
 					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
@@ -377,9 +384,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 								unit_id: levelSelectedUnitId,
 							});
 						}
+						if (
+							formData.orgStructureLevelBusinessPartners &&
+							formData.orgStructureLevelBusinessPartners[levelBusinessPartnersControlName]?.length
+						) {
+							businessPartners.push({
+								admins: formData.orgStructureLevelBusinessPartners[levelBusinessPartnersControlName],
+								unit_id: levelSelectedUnitId,
+							});
+						}
 					}
 				});
 			}
+			formData.businessPartners = businessPartners;
 
 			const isCreate = this.isCurrentProcessCreateJob();
 
@@ -1034,6 +1051,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					);
 					this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 					this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
+					this.jobBusinessPartners = this.jobPost?.basic_details?.business_partners;
 					this.jobApprovers = this.jobPost.basic_details.approvers;
 					this.numberOfApplications = this.jobPost.applicants_count;
 					if (this.isFullDetails) {
@@ -1085,7 +1103,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	onRegistrationFormValueExists({ value }: { value: boolean }): void {
-		this.registrationFormIncludesMissingValues = value;
+		// if user cleared the registration form, then force "false"
+		const hasSelectedForms = this.formInitialValue.jobseeker_registration_form?.length > 0;
+		this.registrationFormIncludesMissingValues = value && !hasSelectedForms;
 	}
 
 	ngOnDestroy(): void {

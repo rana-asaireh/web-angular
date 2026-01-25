@@ -23,11 +23,6 @@ export class EditApproversCheckItemComponent implements OnInit {
 		return this.formGroup.get('approversList') as FormArray;
 	}
 
-	get lastInchargeOfficerLevel(): string[] {
-		const inchargeLevels = this.checkItem.incharge_levels;
-		return inchargeLevels?.[inchargeLevels.length - 1].incharge_officers;
-	}
-
 	ngOnInit(): void {
 		this.intializeApprovers();
 		this.createApproversListFormArray();

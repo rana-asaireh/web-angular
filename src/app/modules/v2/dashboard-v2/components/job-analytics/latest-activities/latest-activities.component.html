@@ -2,10 +2,10 @@
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withShadow]="false">
 		<ng-template #itemTemplate>
 			<div
-				class="d-flex no-gutters flex-wrap bg-primary-100 p-3 rounded-top"
+				class="d-flex no-gutters flex-wrap flex-lg-nowrap bg-primary-100 p-3 rounded-top row-gap-2"
 				[ngClass]="showProcessLog ? 'border-bottom' : ''"
 			>
-				<div class="col-9">
+				<div class="col-12 col-lg-6 col-xl-8">
 					<p class="font-weight-bold text-wrap">
 						{{ titleJobPost }}
 					</p>
@@ -20,13 +20,11 @@
 							formatType="date"
 						></hyr-date>
 					</p>
-
 					<p class="color-text font-weight-lighter">
 						<span class="font-weight-bold">
 							{{"dashboard.stage_name_stage" |translate :{stageName:item?.stage?.translations?.[currentLang]?.name} }}
 						</span>
 					</p>
-
 					<div class="d-contents">
 						<div class="d-contents">
 							<div *ngIf="item?.comments?.comment" class="color-text font-weight-lighter d-contents">
@@ -47,9 +45,9 @@
 					</div>
 				</div>
 				<hyr-button
+					class="col-12 col-lg-6 col-xl-4 d-flex align-items-start justify-content-end"
 					type="btn-secondary"
 					label="man_power_plan.view_details"
-					class="ml-auto"
 					[icon]="showProcessLog ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
 					(clicked)="showProcessLog = !showProcessLog"
 					iconPosition="right"

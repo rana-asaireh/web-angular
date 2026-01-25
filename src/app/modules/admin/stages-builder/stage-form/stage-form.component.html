@@ -2,7 +2,7 @@
 	<h2 class="fs-20 text-capitalize mb-2 mb-lg-0">
 		{{ 'settings.stages_builder.stages_builder' | translate }}
 	</h2>
-	<hyr-back class="w-lg-100"></hyr-back>
+	<hyr-back class="w-lg-100" [url]="{ link: this.backUrl }"></hyr-back>
 </div>
 <div *ngIf="form" class="bg-white rounded p-3 mt-3">
 	<div class="row">
@@ -65,11 +65,13 @@
 							[formGroup]="form"
 							[itemDetails]="stageDetails"
 							[canAddEmail]="true"
+							[showOfficerOption]="isChecklistWithUploadStageAction"
 						></hyr-cc-stakeholder>
 						<hyr-bcc-stakeholder
 							[formGroup]="form"
 							[itemDetails]="stageDetails"
 							[canAddEmail]="true"
+							[showOfficerOption]="isChecklistWithUploadStageAction"
 						></hyr-bcc-stakeholder>
 						<ng-container *ngIf="!stageDetails?.fixed">
 							<hyr-form-input
@@ -121,8 +123,16 @@
 									stageFlagValueChanged(
 										allApproversSignaturesRequired.key,
 										finalApproverSignatureRequired.key
-									)
+									);
+									allApproversSignatureUpdated({ value: $event.event.control.value })
 								"
+							></hyr-dynamic-input-painter>
+
+							<hyr-dynamic-input-painter
+								*ngIf="form.value.all_approvers_signature_required"
+								class="col-12 col-md-3 min-width-fit-content px-0"
+								[inputData]="numberOfLastApproversSignaturesRequired"
+								[formGroup]="form"
 							></hyr-dynamic-input-painter>
 							<hyr-form-input
 								[input]="finalApproverSignatureRequired"

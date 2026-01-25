@@ -1,5 +1,5 @@
 <div class="d-flex flex-column flex-md-row row-gap-2 align-items-md-center">
-	<div class="mr-3 fit-height-content">
+	<div class="mr-3 align-self-start fit-height-content">
 		<hyr-image [url]="this.applicantData?.profile_picture"></hyr-image>
 	</div>
 
@@ -8,12 +8,18 @@
 			>{{ 'talent_acquisition.reference_id' | translate }}:
 			<span class="text-primary">{{ applicantData?.jssi }}</span></span
 		>
-		<span
-			class="font-weight-bolder text-heading text-truncate-sm-one-line"
-			*ngIf="applicantData?.full_name || (applicantData?.first_name && applicantData?.last_name)"
-		>
-			{{ applicantData?.full_name || applicantData.first_name + ' ' + applicantData.last_name }}
-		</span>
+		<div class="d-flex align-items-center gap-2" *ngIf="applicantName || canShowCv">
+			<span class="font-weight-bolder text-heading text-truncate-sm-one-line" *ngIf="applicantName">
+				{{ applicantName }}
+			</span>
+			<div
+				*ngIf="canShowCv"
+				class="px-1 fs-16 text-primary bg-primary-100 rounded cursor-pointer"
+				(click)="downloadCV($event)"
+			>
+				{{ 'man_power_plan.cv' | translate }} <i class="ri-link fs-19 ml-1"></i>
+			</div>
+		</div>
 		<span *ngIf="showJobTitle && currentCompany?.job">
 			{{ currentCompany.job }}
 		</span>
@@ -23,6 +29,20 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

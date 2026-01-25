@@ -63,23 +63,42 @@
 			</div>
 		</div>
 
-		<hyr-dropdown
-			*ngSwitchCase="CONTROLLER_TYPES.DROPDOWN"
-			[input]="input"
-			[form]="form"
-			[size]="size"
-			[controlName]="controlName"
-			(dropdownSearch)="onSearchDropDown($event)"
-			(dropdownChanged)="dropdownChanged.emit($event)"
-			(dropdownOpened)="dropdownOpened.emit($event)"
-			(dropdownCleared)="dropdownCleared.emit($event)"
-			(dropdownRemove)="dropdownRemove.emit($event)"
-			(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoad.emit($event)"
-			(addTag)="addTag.emit($event)"
-			(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
-			(dropdownScrolled)="dropdownScrolled.emit($event)"
-		>
-		</hyr-dropdown>
+		<ng-container *ngSwitchCase="CONTROLLER_TYPES.DROPDOWN">
+			<hyr-dropdown
+				*ngIf="!input.config?.isStandalone"
+				[input]="input"
+				[form]="form"
+				[size]="size"
+				[controlName]="controlName"
+				(dropdownSearch)="onSearchDropDown($event)"
+				(dropdownChanged)="dropdownChanged.emit($event)"
+				(dropdownOpened)="dropdownOpened.emit($event)"
+				(dropdownCleared)="dropdownCleared.emit($event)"
+				(dropdownRemove)="dropdownRemove.emit($event)"
+				(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoad.emit($event)"
+				(addTag)="addTag.emit($event)"
+				(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
+				(dropdownScrolled)="dropdownScrolled.emit($event)"
+			>
+			</hyr-dropdown>
+			<hyr-dropdown-standalone
+				*ngIf="input.config?.isStandalone"
+				[input]="input"
+				[form]="form"
+				[size]="size"
+				[controlName]="controlName"
+				(dropdownSearch)="onSearchDropDown($event)"
+				(dropdownChanged)="dropdownChanged.emit($event)"
+				(dropdownOpened)="dropdownOpened.emit($event)"
+				(dropdownCleared)="dropdownCleared.emit($event)"
+				(dropdownRemove)="dropdownRemove.emit($event)"
+				(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoad.emit($event)"
+				(addTag)="addTag.emit($event)"
+				(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
+				(dropdownScrolled)="dropdownScrolled.emit($event)"
+			>
+			</hyr-dropdown-standalone>
+		</ng-container>
 
 		<hyr-checkbox
 			*ngSwitchCase="CONTROLLER_TYPES.CHECKBOX"
@@ -181,9 +200,12 @@
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
 	<!-- Hint translations message -->
-	<div *ngIf="this.input.config?.hint as inputHint" class="text-secondary fs-11 mt-1 text-pre-line">
-		{{ inputHint | getFieldTranslation }}
-	</div>
+	<hyr-text
+		*ngIf="this.input.config?.hint?.name"
+		[text]="this.input.config?.hint | getFieldTranslation"
+		[withTruncate]="false"
+		class="text-secondary fs-11 mt-1 text-pre-line"
+	></hyr-text>
 	<!--Validation messages-->
 	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div

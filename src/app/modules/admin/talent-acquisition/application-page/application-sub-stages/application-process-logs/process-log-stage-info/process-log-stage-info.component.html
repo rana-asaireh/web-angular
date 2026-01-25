@@ -2,6 +2,7 @@
 	<hyr-interview-process-log
 		*ngIf="currentAction === STAGE_ACTIONS.INTERVIEW"
 		[processLog]="processLog"
+		[application]="application"
 	></hyr-interview-process-log>
 	<hyr-checklist-process-log
 		*ngIf="currentAction === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD"

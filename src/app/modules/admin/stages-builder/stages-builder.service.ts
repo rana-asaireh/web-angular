@@ -4,6 +4,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { IN_CHARGE, STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DynamicInput, Option, SelectedDate } from '@shared/models/dynamic-input.model';
 import {
@@ -162,7 +163,7 @@ export class StagesBuilderService {
 		criteriaFields,
 	}: {
 		form: FormGroup;
-		customEmails: { email: string; action: string }[];
+		customEmails: { email: string[]; action: string }[];
 		templateId?: string;
 		joiningDates?: SelectedDate[];
 		criteriaFields?: CriteriaField[][];
@@ -196,6 +197,8 @@ export class StagesBuilderService {
 			salary_scale_approvers: !!formValue.salary_scale_approvers,
 			skip_candidate_action: !!formValue.skip_candidate_action,
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
+			number_of_last_approvers_signature_required:
+				formValue.number_of_last_approvers_signature_required || undefined,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 			selected_joining_dates: joiningDates,
@@ -257,7 +260,7 @@ export class StagesBuilderService {
 		};
 	}
 
-	prepareCustomEmailsForPayload(customEmails: { email: string; action: string }[]): CustomEmail[] {
+	prepareCustomEmailsForPayload(customEmails: { email: string[]; action: string }[]): CustomEmail[] {
 		return customEmails.map(customEmail => {
 			return {
 				action: CUSTOM_EMAIL_ACTION[customEmail.action].action,
@@ -470,5 +473,36 @@ export class StagesBuilderService {
 	isInchargeHasValidUsers({ incharges }: { incharges: string[] }): boolean {
 		const inchargeRoles = Object.values(IN_CHARGE);
 		return incharges?.some((incharge: string) => inchargeRoles.includes(incharge));
+	}
+
+	getDocumentChecklistItems(params: {
+		term?: string;
+		ids?: string[];
+	}): Observable<{ docs: { _id: string; name: string }[] }> {
+		return this.http.get<{ docs: { _id: string; name: string }[] }>(
+			apiPaths.admin.stagesBuilder.documentChecklistItems,
+			{
+				params,
+			},
+		);
+	}
+
+	getStagesByAction({ stageAction }: { stageAction: string }): Observable<Stage[]> {
+		return this.http.get<any[]>(apiPaths.admin.stagesBuilder.stagesByAction, {
+			params: { stage_action: stageAction },
+		});
+	}
+
+	mapStagesToOptions({ stages }: { stages: Stage[] }): Option[] {
+		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+		return stages.map(({ _id, name, translations, stage_template }) => ({
+			_id,
+			option: [
+				stage_template?.translations[lang]?.name || stage_template?.name,
+				translations?.[lang]?.name || name,
+			]
+				.filter(Boolean)
+				.join(' - '),
+		}));
 	}
 }

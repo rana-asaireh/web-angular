@@ -67,16 +67,25 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	 */
 	getApproverHeader(approver: any): string {
 		const waitingText = this.translateService.instant('talent_acquisition.waiting_approver_action');
-		const role = approver.type || (approver.approvers?.length ? approver.approvers[0] : '');
-		return `${waitingText}: ${this.translateService.instant('settings.stages_builder.' + role.toLowerCase())}`;
+		const roles = approver.type || (approver.approvers?.length ? approver.approvers : '');
+		const approvers = roles
+			.map((role: string) => this.translateService.instant('settings.stages_builder.' + role.toLowerCase()))
+			.join(this.translateService.instant('others.comma_v4'));
+		return `${waitingText}: ${approvers}`;
 	}
 
 	/**
 	 * Returns names line: "Fatima Hiring, Abdelrahman Hiring, Samer Hmg"
 	 */
 	getApproverNames(approver: any): string {
-		const role = approver?.type || (approver?.approvers?.length ? approver.approvers[0] : '');
+		const roles = [approver?.type, ...(approver?.approvers || [])].filter(Boolean);
 
+		return roles
+			?.map(role => this.processApproverRole(role, approver))
+			?.filter(role => !!role)
+			.join(this.translateService.instant('others.comma_v4'));
+	}
+	private processApproverRole(role: string, approver: any): string {
 		switch (role) {
 			case SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER:
 				const hiringManagerNames = this.getHiringManagerNames();

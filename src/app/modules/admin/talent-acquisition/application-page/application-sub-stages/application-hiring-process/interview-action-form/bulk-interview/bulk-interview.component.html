@@ -40,19 +40,13 @@
 						[block]="true"
 					></hyr-button>
 					<hyr-button
-						*ngIf="
-							(websiteSettings?.job_seeker_can_reschedule_interview ||
-								websiteSettings?.enable_candidate_suggested_interview_dates) &&
-							activeInterview?.reschedule_suggestions &&
-							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
-						"
+						*ngIf="canShowRescheduleRequestButton"
 						type="btn-secondary"
 						label="talent_acquisition.reschedule_request"
-						[disabled]="isLoading"
 						(clicked)="openRescheduleRequestModal()"
 						icon="ri-restart-line"
 						class="w-lg-100"
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isLoading"
 						[block]="true"
 					></hyr-button>
 				</div>
@@ -85,6 +79,16 @@
 							icon="ri-chat-history-line"
 							class="col-12 col-sm-auto p-0 ml-sm-auto"
 							blockOn="lg"
+						></hyr-button>
+						<hyr-button
+							*ngIf="canShowRescheduleRequestButton"
+							type="btn-secondary"
+							label="talent_acquisition.reschedule_request"
+							icon="ri-restart-line"
+							class="col-12 col-sm-auto p-0 ml-sm-auto"
+							blockOn="lg"
+							[disabled]="!editableMode || isLoading"
+							(clicked)="openRescheduleRequestModal()"
 						></hyr-button>
 					</div>
 				</div>
@@ -258,7 +262,7 @@
 						[ngClass]="[isInterviewersSuggestedDatesEnabled ? 'row-cols-3' : 'row-cols-2']"
 						*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 					>
-						<div class="px-2">
+						<div class="col-12 col-md-4 px-2">
 							<div class="d-flex flex-column bg-gray-600 p-2 rounded-lg">
 								<div class="d-flex justify-content-between flex-wrap gap-2">
 									<label class="text-black font-weight-bold">{{ interviewersLabels[i] }}</label>
@@ -281,7 +285,7 @@
 								></hyr-dynamic-input-painter>
 							</div>
 						</div>
-						<div class="px-2">
+						<div class="col-12 col-md-4 px-2">
 							<hyr-dynamic-input-painter
 								[inputData]="evaluationFormInput"
 								[formGroup]="evaluationFromGroup"
@@ -291,11 +295,15 @@
 								size="md"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="px-2 suggested-dates-container" *ngIf="isInterviewersSuggestedDatesEnabled">
+						<div
+							class="col-12 col-md-4 px-2 suggested-dates-container"
+							*ngIf="isInterviewersSuggestedDatesEnabled"
+						>
 							<hyr-button
 								*ngIf="!interviewersSuggestedDatesList?.[i]?.status"
 								label="talent_acquisition.request_suggested_dates"
 								(clicked)="requestSuggestedDates({ index: i })"
+								blockOn="md"
 							></hyr-button>
 							<hyr-button
 								*ngIf="
@@ -304,6 +312,7 @@
 								"
 								label="talent_acquisition.show_suggested_dates"
 								(clicked)="openSuggestedDatesModal({ index: i })"
+								blockOn="md"
 							></hyr-button>
 
 							<div

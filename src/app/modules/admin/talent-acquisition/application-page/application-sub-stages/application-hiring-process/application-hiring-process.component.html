@@ -52,6 +52,7 @@
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
+		(interviewActionState)="setCheckIsStageReadyToClickMainAction({ value: $event })"
 		class="h-100"
 	>
 	</hyr-bulk-interview>
@@ -131,6 +132,12 @@
 		(downloadReport)="downloadInviewsReport()"
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
+	<hyr-shl-stage
+		*ngIf="isShlStage"
+		[applicantId]="application._id"
+		[shlIntegration]="application?.shl_integration"
+		(refreshApplicant)="refreshApplicant.emit()"
+	></hyr-shl-stage>
 	<hyr-shared-action
 		*ngIf="isProfileApprovalActionVisible"
 		[application]="application"
@@ -193,7 +200,7 @@
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
-							[disabled]="isLoading || inviteBtnDisabled"
+							[disabled]="isLoading || inviteBtnDisabled || !checkIsStageReadyToClickMainAction"
 							[label]="
 								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview

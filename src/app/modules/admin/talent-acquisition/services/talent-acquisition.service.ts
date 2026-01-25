@@ -4,6 +4,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import {
+	ApplicantsWeightedForm,
 	BULK_SHORTLIST_PAGES_TYPE,
 	BulkBodyModel,
 	InterviewSlot,
@@ -53,7 +54,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
-import { ExportableFieldsType } from '@shared/models/job-post.model';
+import { ExportableFieldsType, JobPostGETModel } from '@shared/models/job-post.model';
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
@@ -67,7 +68,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { BulkCvDownloadPayload, JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -76,6 +77,8 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
+import { Params } from '@angular/router';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -128,6 +131,15 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	getApplicantsWeightedFormsScores(params: Params = {}): Observable<ApplicantsWeightedForm> {
+		return this.http.get<ApplicantsWeightedForm>(
+			apiPaths.admin.talentAcquisition.applicantsWeightedFormsScores.replace('{id}', params.job_post),
+			{
+				params,
+			},
+		);
+	}
+
 	/**
 	 * move candidate to shortlist
 	 * @return Observable
@@ -148,7 +160,13 @@ export class TalentAcquisitionService {
 	 */
 	rejectCandidate(
 		applicationId: string,
-		reason: { reason?: string; caused_by: string; rejection_reason: string; notify_candidate: boolean },
+		reason: {
+			reason?: string;
+			caused_by: string;
+			rejection_reason: string;
+			notify_candidate: boolean;
+			share_rejection_reason?: boolean;
+		},
 	): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
@@ -938,7 +956,7 @@ export class TalentAcquisitionService {
 
 	acceptRejectInterview(
 		id: string,
-		data: { status: number; reason: string; approver?: string },
+		data: { status: number; reason?: string; approver?: string },
 	): Observable<InterviewGETModel> {
 		return this.http.put<InterviewGETModel>(
 			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),
@@ -1268,6 +1286,7 @@ export class TalentAcquisitionService {
 		reference_company_name,
 		reference_job_title,
 		reference_phone_number,
+		submitted_by_reference = false,
 	}: {
 		applicationId: string;
 		reference_email: string;
@@ -1276,6 +1295,7 @@ export class TalentAcquisitionService {
 		reference_company_name?: string;
 		reference_job_title?: string;
 		reference_phone_number?: string;
+		submitted_by_reference?: boolean;
 	}) {
 		return this.http.post<ReferenceCheckEasyApprovalDetails>(
 			apiPaths.admin.talentAcquisition.getReferenceCheckEasyApproval.replace('{application_id}', applicationId),
@@ -1286,6 +1306,7 @@ export class TalentAcquisitionService {
 				reference_job_title,
 				reference_phone_number,
 				reference_feedback,
+				submitted_by_reference,
 			},
 		);
 	}
@@ -1391,5 +1412,17 @@ export class TalentAcquisitionService {
 
 	isOnHoldApplication({ application }: { application: Applicant | sharedApplicant }): boolean {
 		return !!application?.on_hold?.active;
+	}
+
+	hasWeightedFormStage({ jobPost }: { jobPost: JobPostGETModel }): boolean {
+		return !!jobPost?.stages_clone?.some(stage => stage?.actions?.[0]?.name === STAGE_ACTIONS.WEIGHTED_FORM);
+	}
+
+	downloadBulkCvs({ payload }: { payload: BulkCvDownloadPayload }) {
+		this.http.post(apiPaths.admin.talentAcquisition.bulkCvDownload, payload).subscribe(() => {
+			this.toastService.showToastMessage({
+				message: this.translateService.instant('man_power_plan.generating_report'),
+			});
+		});
 	}
 }

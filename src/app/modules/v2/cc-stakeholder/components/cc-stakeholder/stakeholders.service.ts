@@ -43,6 +43,7 @@ export class StakeholdersService {
 			config: {
 				hideTopLabel: true,
 				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholder_hint' }),
+				removeControllerOnDestroy: true,
 			},
 		};
 	}
@@ -51,24 +52,37 @@ export class StakeholdersService {
 		itemDetails,
 		showStakeholderCheckbox,
 		canAddEmail,
+		showOfficerOption,
+		stakeHoldersControlValue,
 	}: {
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
 		canAddEmail: boolean;
+		showOfficerOption: boolean;
+		stakeHoldersControlValue?: string[];
 	}): DynamicInput {
 		return {
 			key: CC_STAKEHOLDERS_DROPDOWN_KEY,
 			label: canAddEmail
 				? 'settings.stages_builder.select_or_type_new_mail'
 				: 'settings.stages_builder.notifying',
-			answer: this.initializeStakeholdersValue({ itemDetails, showStakeholderCheckbox }),
+			answer: this.initializeStakeholdersValue({
+				itemDetails,
+				showStakeholderCheckbox,
+				stakeHoldersControlValue,
+				isOfficerAllowed: showOfficerOption,
+			}),
 			config: {
 				multiple: true,
 				addTag: canAddEmail ? this.userService.validateEmail : false,
 				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
+				removeControllerOnDestroy: true,
 			},
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.cc_stakeholders_emails || [] }),
+			options: this.generateStakeholdersDropdownOptions({
+				emails: itemDetails?.cc_stakeholders_emails || [],
+				showOfficerOption,
+			}),
 			validations: {
 				exists: !!(itemDetails?.cc_stakeholders && showStakeholderCheckbox),
 			},
@@ -93,6 +107,7 @@ export class StakeholdersService {
 			config: {
 				hideTopLabel: true,
 				...(showMainHint && { mainHint: 'settings.stages_builder.cc_stakeholder_hint' }),
+				removeControllerOnDestroy: true,
 			},
 		};
 	}
@@ -101,31 +116,50 @@ export class StakeholdersService {
 		itemDetails,
 		showStakeholderCheckbox,
 		canAddEmail,
+		showOfficerOption,
+		bccStakeholderControlValue,
 	}: {
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
 		canAddEmail: boolean;
+		showOfficerOption: boolean;
+		bccStakeholderControlValue?: string[];
 	}): DynamicInput {
 		return {
 			key: BCC_STAKEHOLDERS_DROPDOWN_KEY,
 			label: canAddEmail
 				? 'settings.stages_builder.select_or_type_new_mail'
 				: 'settings.stages_builder.notifying',
-			answer: this.initializeBccStakeholdersValue({ itemDetails, showStakeholderCheckbox }),
+			answer: this.initializeBccStakeholdersValue({
+				itemDetails,
+				showStakeholderCheckbox,
+				bccStakeholderControlValue,
+				isOfficerAllowed: showOfficerOption,
+			}),
 			config: {
 				multiple: true,
 				addTag: canAddEmail ? this.userService.validateEmail : false,
 				customTagHint: 'settings.stages_builder.press_enter_to_add_email',
+				removeControllerOnDestroy: true,
 			},
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			options: this.generateStakeholdersDropdownOptions({ emails: itemDetails?.bcc_stakeholders_emails || [] }),
+			options: this.generateStakeholdersDropdownOptions({
+				emails: itemDetails?.bcc_stakeholders_emails || [],
+				showOfficerOption,
+			}),
 			validations: {
 				exists: !!(itemDetails?.bcc_stakeholders && showStakeholderCheckbox),
 			},
 		};
 	}
 
-	generateStakeholdersDropdownOptions({ emails }: { emails: string[] }): Option[] {
+	generateStakeholdersDropdownOptions({
+		emails,
+		showOfficerOption,
+	}: {
+		emails: string[];
+		showOfficerOption: boolean;
+	}): Option[] {
 		//prepare Email options for the dropdown
 		const selectedEmailsoptions: Option[] =
 			emails?.map(email => {
@@ -134,7 +168,9 @@ export class StakeholdersService {
 		return [
 			{ _id: STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER, option: 'talent_acquisition.hiring_manager' },
 			{ _id: STAKEHOLDERS_USERS_TYPES.RECRUITER, option: 'talent_acquisition.recruiter' },
-			{ _id: STAKEHOLDERS_USERS_TYPES.OFFICER, option: 'talent_acquisition.onboarding_officer' },
+			...(showOfficerOption
+				? [{ _id: STAKEHOLDERS_USERS_TYPES.OFFICER, option: 'talent_acquisition.onboarding_officer' }]
+				: []),
 			...selectedEmailsoptions,
 		];
 	}
@@ -142,12 +178,18 @@ export class StakeholdersService {
 	initializeStakeholdersValue({
 		showStakeholderCheckbox,
 		itemDetails,
+		stakeHoldersControlValue,
+		isOfficerAllowed = true,
 	}: {
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
+		stakeHoldersControlValue?: string[];
+		isOfficerAllowed?: boolean;
 	}): string[] {
 		const stakeholdersValue = itemDetails ? this.stageBuilderService.combineStakeholders(itemDetails) : [];
-		return stakeholdersValue.length
+		return (stakeHoldersControlValue
+			? stakeHoldersControlValue
+			: stakeholdersValue.length
 			? stakeholdersValue
 			: !showStakeholderCheckbox
 			? []
@@ -155,18 +197,25 @@ export class StakeholdersService {
 					STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
 					STAKEHOLDERS_USERS_TYPES.RECRUITER,
 					STAKEHOLDERS_USERS_TYPES.OFFICER,
-			  ];
+			  ]
+		).filter(stakeholder => isOfficerAllowed || stakeholder !== STAKEHOLDERS_USERS_TYPES.OFFICER);
 	}
 
 	initializeBccStakeholdersValue({
 		showStakeholderCheckbox,
 		itemDetails,
+		bccStakeholderControlValue,
+		isOfficerAllowed,
 	}: {
 		itemDetails: Stage | CheckListItem | null;
 		showStakeholderCheckbox: boolean;
+		bccStakeholderControlValue?: string[];
+		isOfficerAllowed?: boolean;
 	}): string[] {
 		const stakeholdersValue = itemDetails ? this.stageBuilderService.combineBccStakeholders(itemDetails) : [];
-		return stakeholdersValue.length
+		return (bccStakeholderControlValue
+			? bccStakeholderControlValue
+			: stakeholdersValue.length
 			? stakeholdersValue
 			: !showStakeholderCheckbox
 			? []
@@ -174,7 +223,8 @@ export class StakeholdersService {
 					STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
 					STAKEHOLDERS_USERS_TYPES.RECRUITER,
 					STAKEHOLDERS_USERS_TYPES.OFFICER,
-			  ];
+			  ]
+		).filter(stakeholder => isOfficerAllowed && stakeholder !== STAKEHOLDERS_USERS_TYPES.OFFICER);
 	}
 
 	updatePermissionForStakeholdersDropdown({

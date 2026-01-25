@@ -9,6 +9,8 @@ import { DynamicDocument, DynamicDocumentVariable } from '@shared/models/dynamic
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-submit-dynamic-document',
@@ -19,7 +21,6 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	isLoading = false;
 	dynamicDocument!: DynamicDocument;
 	formGroup: FormGroup = new FormGroup({});
-	editorContent = '';
 	dynamicDocumentVariables: DynamicDocumentVariable[] = [];
 	checklistVariables: string[] = [];
 	name: InputBase<string> = new TextBox({
@@ -30,6 +31,12 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 			required: true,
 		},
 	});
+	editorInput: DynamicInput = {
+		key: 'content',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		validations: { exists: true },
+	};
 
 	constructor(
 		private activatedRoute: ActivatedRoute,
@@ -72,16 +79,10 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 			this.formGroup.patchValue({
 				...this.dynamicDocument,
 			});
-			this.editorContent = this.dynamicDocument.content || '';
 		}
 	}
 
-	editorInputChanged(editorContent: string): void {
-		this.editorContent = editorContent;
-	}
-
 	submitForm(): void {
-		this.formGroup.value.content = this.editorContent;
 		this.isLoading = true;
 		if (!this.dynamicDocument?._id) {
 			this.dynamicDocumentService.createDocument(this.formGroup.value).subscribe(

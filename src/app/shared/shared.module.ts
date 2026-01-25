@@ -29,6 +29,7 @@ import {
 	RadioComponent,
 	TextareaComponent,
 	TextBoxComponent,
+	DropdownStandaloneComponent,
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
@@ -186,6 +187,8 @@ import { RegistrationFormNameComponent } from './components/registration-form-na
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
+import { AdminFullNamePipe } from './pipes/admin-full-name';
+import { FileUrlPipe } from './services/cache/file-url.pipe';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -201,10 +204,12 @@ const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
 	DropdownComponent,
+	DropdownStandaloneComponent,
 	RadioComponent,
 	CheckboxComponent,
 	TextareaComponent,
 	DatepickerComponent,
+	AdminFullNamePipe,
 	TimePickerComponent,
 	ButtonComponent,
 	ToastsContainerComponent,
@@ -359,6 +364,7 @@ const components = [
 	UserFullNameComponent,
 	OnHoldStatusComponent,
 	OrgStructureDetailsComponent,
+	FileUrlPipe,
 ];
 
 @NgModule({
@@ -386,13 +392,16 @@ const components = [
 		NgbAlert,
 		FullNamePipe,
 		ReverseArrayPipe,
+		AdminFullNamePipe,
 		JoinArrayPipe,
 		ConvertScorePipe,
 		getFieldTranslationPipe,
 		DecimalPipe,
+		FileUrlPipe,
 		LocalizedDatePipe,
+		SafeHtmlPipe,
 		{ provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' },
 	],
-	exports: [...components, TranslateModule, SafeHtmlPipe],
+	exports: [...components, TranslateModule, SafeHtmlPipe, NgxDocViewerModule],
 })
 export class SharedModule {}

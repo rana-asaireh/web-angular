@@ -58,6 +58,10 @@
 	border-top-right-radius: 0 !important;
 	border-bottom-right-radius: 0 !important;
 }
+.rounded-top-lg {
+	border-top-left-radius: $border-radius-lg !important;
+	border-top-right-radius: $border-radius-lg !important;
+}
 
 .border-gray-light {
 	border: $border-width solid $gray-light !important;

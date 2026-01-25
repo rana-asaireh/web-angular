@@ -31,7 +31,10 @@
 	</div>
 
 	<div *ngIf="activeInterview?.evaluation?.length" class="bg-body">
-		<hyr-evaluation-results [evaluationResults]="activeInterview.evaluation"></hyr-evaluation-results>
+		<hyr-evaluation-results
+			[evaluationResults]="activeInterview.evaluation"
+			[application]="application"
+		></hyr-evaluation-results>
 	</div>
 
 	<div *ngIf="activeInterview?.evaluation?.length && activeInterview?.approvers?.length" class="bg-body py-3">

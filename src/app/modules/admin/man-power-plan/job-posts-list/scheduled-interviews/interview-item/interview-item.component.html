@@ -98,6 +98,10 @@
 						[onHold]="interview?.job_application?.on_hold"
 						[withBorder]="false"
 					></hyr-on-hold-status>
+					<div>
+						{{ 'talent_acquisition.stage_name' | translate }}:
+						<span class="text-primary">{{ stageName }}</span>
+					</div>
 					<span
 						class="font-weight-bold text-success"
 						*ngIf="evaluationFilled || interview.shared_with_approvers"

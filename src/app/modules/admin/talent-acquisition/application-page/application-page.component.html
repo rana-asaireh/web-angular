@@ -48,6 +48,7 @@
 						[applicantData]="application"
 						[jobDetails]="jobPost"
 						[checklistValues]="checklistValues"
+						[websiteSettings]="websiteSettings"
 						(actionPerformed)="loadApplication()"
 						*ngIf="isAdmin && jobPost"
 						[actions]="actions"
@@ -116,46 +117,6 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -249,7 +210,6 @@
 										*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
 									>
 										<hyr-skills-languages-form-item
-											*ngIf="field.skill && field.level"
 											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 										>
 										</hyr-skills-languages-form-item>
@@ -265,7 +225,6 @@
 													*ngFor="let field of profile.skills; let last = last"
 												>
 													<hyr-skills-languages-form-item
-														*ngIf="field.skill && field.level"
 														[field]="{
 															primaryLabel: field.skill,
 															secondaryLabel: field.level

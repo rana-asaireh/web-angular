@@ -2,6 +2,7 @@ import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 
 export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobType: boolean }): FiltersSchema[] => {
 	return [
@@ -17,12 +18,16 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 								label: 'vacancy_type',
 								answer: ['planned'],
 								options: [
-									{ _id: 'planned', option: 'man_power_plan.planned' },
-									{ _id: 'suggested', option: 'man_power_plan.suggested' },
+									{
+										_id: 'planned',
+										option: 'man_power_plan.planned',
+									},
+									{
+										_id: 'suggested',
+										option: 'man_power_plan.suggested',
+									},
 								],
 								config: {
-									checkboxListClasses: 'flex-column filter-style-wrapper',
-									cachedOptions: [],
 									hideTopLabel: true,
 								},
 							},
@@ -30,48 +35,59 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					: []),
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'sector',
 					label: 'sector',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'functional_area',
 					label: 'functional_area',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'job_type',
 					label: 'job_type',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
 						affectedFiltersToReset: ['contract_period'],
 					},
 				},
 				{
+					config: { hideTopLabel: true, multiple: true },
+					key: 'job_post',
+					label: 'job_title',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES_KEYS.JOB_POST,
+					searchable: true,
+					schemaConfig: {
+						customDropdownSearchKey: 'title',
+						includeUrlQueryParams: true,
+						defaultParams: {},
+					},
+					options: [],
+					answer: [],
+				},
+				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					schemaConfig: {
 						fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -79,32 +95,30 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					key: 'contract_period',
 					label: 'contract_periods',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'by_user',
 					label: 'by_users',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'org_structure',
 					label: 'org_structure',
 					placeholder: 'fields_list.org_structure',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
 						affectedFiltersToReset: ['org_structure_levels'],
@@ -114,9 +128,8 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					schemaConfig: {
 						fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -126,14 +139,13 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					key: 'org_structure_levels',
 					label: 'org_structure_levels',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					schemaConfig: {
 						fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -142,19 +154,18 @@ export const getJobsBudgetVacanciesSchema = ({ canShowJobType }: { canShowJobTyp
 					key: 'org_structure_units',
 					label: 'org_structure_units',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'contract_type',
 					label: 'contract_type',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
 						dependsOnWebsiteSettingKeys: ['enable_contract_type'],

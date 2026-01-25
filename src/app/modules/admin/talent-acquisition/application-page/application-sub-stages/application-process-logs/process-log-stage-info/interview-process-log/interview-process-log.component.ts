@@ -3,6 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { ProcessLog } from '@shared/models/process-logs.model';
 import { InterviewListHistoryModalComponent } from '../../../application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
+import { Applicant } from '@shared/models/applicant';
 @Component({
 	selector: 'hyr-interview-process-log',
 	templateUrl: './interview-process-log.component.html',
@@ -10,6 +11,7 @@ import { InterviewListHistoryModalComponent } from '../../../application-hiring-
 })
 export class InterviewProcessLogComponent implements OnInit {
 	@Input() processLog!: ProcessLog;
+	@Input() application!: Applicant;
 	// Latest interview
 	activeInterview!: InterviewGETModel;
 	interviewHistory: InterviewGETModel[] = [];

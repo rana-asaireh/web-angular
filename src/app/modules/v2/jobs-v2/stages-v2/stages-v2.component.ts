@@ -148,6 +148,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	canShowQuestionnairesFilters = false;
 	canShowFillFormTypeSelection = false;
 	isPopulatingCv = false;
+	isBulkFeedbackSubmitting = false;
 	jobTitle = '';
 	jobOrgStructure?: OrgStructure;
 	hasAtleastOneApplicantSelected = false;
@@ -536,7 +537,12 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		return this.stagesList.find(({ _id, order }) => _id === selectedStageId && order === STAGE_ORDER.SUCCESSFUL);
 	}
 
+	bulkFeedbackSubmitStateChanged(isSubmitting: boolean): void {
+		this.isBulkFeedbackSubmitting = isSubmitting;
+	}
+
 	bulkFeedbackSubmitted({ $event }: { $event: BulkFeedbackEvent }): void {
+		this.bulkFeedbackSubmitStateChanged(true);
 		const setModalRefLoading = ({ isLoading }: { isLoading: boolean }) => {
 			const modalRef = $event.modal_ref;
 			if (modalRef) {
@@ -561,6 +567,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					classname: 'bg-danger text-light',
 				},
 			);
+			this.bulkFeedbackSubmitStateChanged(false);
 			return;
 		}
 
@@ -580,16 +587,22 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					hiringManagers: this.jobDetails?.basic_details?.hiring_managers || [],
 					confirmationMessage: 'talent_acquisition.close_job_confirmation_message',
 					isMoveCandidateAction: true,
+					shareRejectionReasonEnabled: this.websiteSettings.share_rejection_reason_enabled,
 				})
-				.subscribe((closeJobFormValues: JobCloseOptions) => {
-					this.executeBulkFeedback({
-						$event,
-						params,
-						closeJobOnNoMoreVacancies: 'move_to_unsuccessful_stage' in closeJobFormValues,
-						closeJobFormValues,
-						setModalRefLoading,
-					});
-				});
+				.subscribe(
+					(closeJobFormValues: JobCloseOptions) => {
+						this.executeBulkFeedback({
+							$event,
+							params,
+							closeJobOnNoMoreVacancies: 'move_to_unsuccessful_stage' in closeJobFormValues,
+							closeJobFormValues,
+							setModalRefLoading,
+						});
+					},
+					() => {
+						this.bulkFeedbackSubmitStateChanged(false);
+					},
+				);
 		} else {
 			this.executeBulkFeedback({
 				$event,
@@ -632,11 +645,14 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 					: this.selectedApplicantsIds,
 			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
-			rejection_reason: $event.rejection_reason,
-			reason: $event.reason,
+			reason: {
+				rejection_reason: $event.rejection_reason,
+				reason: $event.reason,
+			},
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
 			bulk_back_to_stage: $event.bulk_back_to_stage,
+			limited_alignment: $event.limited_alignment,
 			check_list_items_approvers: $event.check_list_items_approvers,
 			cc_stakeholders: $event.cc_stakeholders ?? false,
 			...($event?.cc_stakeholders && {
@@ -650,6 +666,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				bcc_stakeholders_emails: $event.bcc_stakeholders_emails ?? [],
 				bcc_stakeholders_roles: $event.bcc_stakeholders_roles ?? [],
 			}),
+			share_rejection_reason: $event.share_rejection_reason,
 		};
 		setModalRefLoading({ isLoading: true });
 		this.talentAcquisitionService
@@ -668,7 +685,10 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 				});
 				this.selectedApplicantsIds = [];
 			})
-			.add(() => setModalRefLoading({ isLoading: false }));
+			.add(() => {
+				setModalRefLoading({ isLoading: false });
+				this.bulkFeedbackSubmitStateChanged(false);
+			});
 	}
 	initializeUpdateJobDetailsListener(): void {
 		const sub = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe((jobPostId: string) => {
@@ -815,6 +835,9 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		actionModalInstance.bulkInterview = true;
 		actionModalInstance.fullWidth = true;
 		actionModalInstance.selectedInterviewees = allowedSelectedIds;
+		actionModalInstance.viewInterviewersCalendarClicked.subscribe((interviewers: string[]) => {
+			this.interviewService.openCalenderModal({ interviewers });
+		});
 		actionModalInstance.submitInterviewSlots = ({
 			interviewData,
 		}: {

@@ -67,6 +67,7 @@ export interface DynamicInput {
 	add_signature?: boolean;
 	accepted_upload_types?: string[];
 	sectionKey?: string;
+	default_value?: string;
 }
 
 export interface DynamicInputConfigs {
@@ -140,6 +141,7 @@ export interface DynamicInputConfigs {
 	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
+	isStandalone?: boolean;
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
@@ -269,6 +271,12 @@ export interface SchemaConfig {
 	isWithTextTruncate?: boolean;
 	action?: string;
 	params?: Params;
+	defaultParams?: Record<string, string | boolean | string[]>;
+	includeUrlQueryParams?: boolean;
+	customDropdownSearchKey?: string;
+	isAggregationInput?: boolean;
+	hideFilterSection?: boolean;
+	hidesAndResetsFiltersWhenHasValue?: string[];
 }
 
 export interface DateObjectFormat {

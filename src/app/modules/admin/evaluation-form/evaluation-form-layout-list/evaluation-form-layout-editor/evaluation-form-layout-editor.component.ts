@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EvaluationFormLayoutPreviewComponent } from './evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EvaluationFormLayoutService } from '../evaluation-form-layout.service';
@@ -13,6 +12,9 @@ import { EvaluationFormLayout } from '@shared/models/evaluation-form-layout.mode
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { EvaluationFormLayoutPreviewModalComponent } from './evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -39,7 +41,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		'${Job_Grade}',
 		'${Candidate_Application_Id}',
 	];
-	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.theme.name_of_layout_v1',
@@ -59,6 +60,13 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	});
 	layoutId = '';
 	isLoading = false;
+
+	editorInput: DynamicInput = {
+		key: 'content',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		validations: { exists: true },
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -89,26 +97,22 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	getLayout(id: string): void {
-		this.evaluationFormLayoutService.getLayout(id).subscribe(data => {
+		this.evaluationFormLayoutService.getLayout(id).subscribe(({ name, active, content }) => {
 			this.formGroup.patchValue({
-				name: data.name,
-				active: data.active,
+				name,
+				active,
+				content,
 			});
-			this.editorContent = data.content;
 		});
 	}
 
-	editorInputChanged(editorContent: string): void {
-		this.editorContent = editorContent;
-	}
-
 	preview(): void {
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
 		});
-		modal.componentInstance.content = this.editorContent;
+		modal.componentInstance.content = this.formGroup.value.content;
 		modal.result
 			.then(
 				() => {},
@@ -122,13 +126,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
-			if (!this.editorContent) {
-				this.toastService.show(
-					this.translateService.instant('settings.theme.please_fill_in_the_layout_editor'),
-					{ classname: 'bg-danger text-light' },
-				);
-				return;
-			}
 			if (this.layoutId) {
 				// update
 				this.updateEvaluationFormLayout(this.layoutId);
@@ -140,10 +137,11 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	createEvaluationFormLayout(): void {
+		const { name, content, active } = this.formGroup.value;
 		const evaluationFormLayout: EvaluationFormLayout = {
-			name: this.formGroup.value.name,
-			content: this.editorContent,
-			active: this.formGroup.value.active || false,
+			name,
+			content,
+			active: active || false,
 			variables: this.layoutVariables,
 		};
 		this.isLoading = true;
@@ -164,10 +162,11 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	updateEvaluationFormLayout(id: string): void {
+		const { name, content, active } = this.formGroup.value;
 		const layoutData: EvaluationFormLayout = {
-			name: this.formGroup.value.name,
-			content: this.editorContent,
-			active: this.formGroup.value.active || false,
+			name,
+			content,
+			active: active || false,
 			variables: this.layoutVariables,
 		};
 		this.isLoading = true;

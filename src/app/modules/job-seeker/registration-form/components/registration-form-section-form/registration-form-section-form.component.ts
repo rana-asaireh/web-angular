@@ -120,8 +120,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} = this.websiteSettings?.default_values || {};
 		// loop on sections fields schema to generate the form
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
+			// if no value for field and there is a default value in field then init the field with the default
+			if (field.default_value && !this.profileData[field.key] && !this.isDraftRegistration) {
+				field.value = field.default_value;
+				field.answer = [field.default_value];
+			}
 			// if no value for field and there is default value for sector then init the field with the default
-			if (
+			else if (
 				this.assignDefaultValuesFromTechnicalSettings &&
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 				!this.profileData[field.key] &&
@@ -194,14 +199,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 							field: compositeField,
 						});
 					}
-					compositeField.value = this.inputsGenerator.getDynamicInputValue(
+
+					const fieldValue = this.inputsGenerator.getDynamicInputValue(
 						this.profileData[compositeField.key],
 						compositeField,
 					);
-					compositeField.answer = this.inputsGenerator.getDynamicInputValue(
-						this.profileData[compositeField.key],
-						compositeField,
-					);
+
+					if (compositeField.default_value && !fieldValue && !this.isDraftRegistration) {
+						compositeField.value = compositeField.default_value;
+						compositeField.answer = [compositeField.default_value];
+					} else {
+						compositeField.value = fieldValue;
+						compositeField.answer = fieldValue;
+					}
 				});
 				// will handle field dont have children
 			} else if (field?.config?.is_disabled_from_integration) {

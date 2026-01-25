@@ -160,13 +160,22 @@ export class DashboardModalComponent implements OnInit {
 		this.generateParams(searchParams, false);
 		this.searchButtonClicked.emit(searchParams);
 	}
+	inputsFilterCheckboxUpdated() {
+		if (this.isShowJobTitleInput && this.jobTitle) {
+			this.formGroup.get('job_title')?.reset();
+			this.jobTitleList();
+		}
+	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
 		this.jobListService
 			.getOfferJobTitles({
 				term: event?.data?.term || '',
-				rejected: this.isRejectedOfferType,
+				offer_status: this.isRejectedOfferType ? 0 : 1,
 				...this.activatedRoute.snapshot.queryParams,
+				...(this.formGroup?.value?.active && {
+					active: true,
+				}),
 			})
 			.subscribe((data: { docs: { title: string }[] }) => {
 				this.jobTitle = {
@@ -185,5 +194,12 @@ export class DashboardModalComponent implements OnInit {
 					}),
 				};
 			});
+	}
+	reset() {
+		this.formGroup.reset();
+		this.searchClicked(true);
+		if (this.isShowJobTitleInput && this.jobTitle) {
+			this.jobTitleList();
+		}
 	}
 }

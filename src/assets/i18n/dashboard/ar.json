@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "applied_date": "تاريخ التقديم",
         "sign_offer_date":"تاريخ توقيع العرض",
         "interview_date" :"تاريخ المقابلة",
         "job_code" : "رمز الوظيفة",
@@ -110,7 +111,7 @@
         "total_number_of_sourcing": "عدد الوظائف قيد العمل",
         "total_number_of_published": "عدد الوظائف المنشورة",
         "total_number_of_open_vacancies": "عدد الوظائف الشاغرة المفتوحة",
-        "total_no_of_referred_candidates": "إجمالي عدد المرشحين الموصى بهم",        
+        "total_no_of_referred_candidates": "إجمالي عدد المرشحين الموصى بهم",
         "job_number": "رقم الوظيفة",
         "job_title": "عنوان الوظيفة",
         "number_of_vacancies": "عدد الشواغر",
@@ -219,6 +220,7 @@
         "city_name": "اسم المدينة",
         "filled_vacancies_v1": "الشواغر المشغولة",
         "unfilled_vacancies": "الوظائف الشاغرة",
+        "status":"الحالة",
         "male": "ذكر",
         "female": "انثى",
         "by_gender": "حسب الجنس",
@@ -285,7 +287,7 @@
         "summary": "ملخص مصادر التوظيف",
         "linkedin": "لينكد ان",
         "facebook" :"فيسبوك",
-        "twitter": "تويتر",
+        "twitter": "اكس",
         "whatsapp": "واتس اب",
         "email": "البريد الالكتروني",
         "gulf": "نوكري غلف"

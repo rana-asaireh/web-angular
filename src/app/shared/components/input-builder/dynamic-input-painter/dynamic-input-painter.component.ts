@@ -286,6 +286,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isSearchable: true,
 						...this.inputData?.config,
 					},
+					...(this.inputData?.schemaConfig && { schemaConfig: this.inputData.schemaConfig }),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -326,12 +327,21 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					options: this.inputData?.options?.map(
-						(option1: { _id: string; option: string; count?: number; disabled?: boolean }, index) => {
+						(
+							option1: {
+								_id: string;
+								option: string;
+								count?: number;
+								disabled?: boolean;
+								secondary_label?: string | number;
+							},
+							index,
+						) => {
 							return {
 								id: index,
 								key: this.inputData?.config?.enum ? option1.option : option1._id,
 								value: option1.option,
-								secondary_label: option1.count,
+								secondary_label: option1.count || option1.secondary_label,
 								disabled: option1.disabled,
 							};
 						},
@@ -551,8 +561,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
 		const item = inputData.options?.find((option: Option) => {
-			return option.option === $event.id;
+			return (
+				option.option === $event.value || // matches on "1st"
+				option._id === $event.key || // matches on db _id
+				option._id === $event.id // matches if dropdown passed numeric id
+			);
 		});
+
 		if (item?.with_comment) {
 			this.addCommentControl();
 		} else {

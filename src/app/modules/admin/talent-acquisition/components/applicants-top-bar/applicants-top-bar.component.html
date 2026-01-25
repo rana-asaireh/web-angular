@@ -23,6 +23,15 @@
 		(clicked)="openShareWithClientModal()"
 	></hyr-button>
 	<hyr-button
+		*ngIf="isSuccessfulStage"
+		type="btn-primary"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		label="talent_acquisition.download_successful_candidates_cvs"
+		(clicked)="submitBulkCvDownload()"
+	></hyr-button>
+	<hyr-button
 		type="btn-outline-dark-border-primary-icon"
 		size="btn-lg"
 		class="col-12 col-lg-auto"
@@ -63,6 +72,7 @@
 		label="talent_acquisition.eligible_candidates"
 		[ngbTooltip]="'talent_acquisition.eligible_candidates' | translate"
 		[block]="true"
+		class="w-lg-100"
 		[routerLink]="['/admin/talent-acquisition/eligible-candidates/' + jobId]"
 		[disabled]="isPopulatingCv"
 	></hyr-button>
@@ -155,6 +165,7 @@
 		[jobPostId]="jobId"
 		[jobDetails]="jobDetails"
 		[selectedApplicantsIds]="selectedApplicantsIds"
+		[bulkFeedbackSubmitting]="isLoading"
 		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
 		(closeModal)="closeModal(false)"
 	></hyr-bulk-feedback-modal>

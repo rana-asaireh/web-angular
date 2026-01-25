@@ -4,7 +4,9 @@
 	(closeButtonClicked)="closeModal()"
 >
 	<ng-template #itemTemplate>
-		<div *ngIf="confirmationMessage" class="mb-4" [innerHTML]="confirmationMessage | translate | safeHtml"></div>
+		<div *ngIf="confirmationMessage">
+			<hyr-html-preview [HTML]="confirmationMessage | translate" classes="mb-4"></hyr-html-preview>
+		</div>
 		<hyr-dynamic-input-painter
 			[inputData]="sendToUnsuccessfulToggle"
 			[formGroup]="formGroup"
@@ -14,8 +16,15 @@
 				'man_power_plan.close_job_post_hint' | translate
 			}}</span>
 		</div>
+		<div class="py-2" *ngIf="this.formGroup.value?.send_to_unsuccessful">
+			<hyr-rejection-form [formGroup]="formGroup"> </hyr-rejection-form>
+		</div>
 		<div class="mt-2" *ngIf="formGroup.controls['send_to_unsuccessful']?.value">
 			<hyr-dynamic-input-painter [inputData]="sendEmail" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+		</div>
+		<div class="mt-2" *ngIf="formGroup.value?.send_to_unsuccessful && formGroup.value?.send_email">
+			<hyr-dynamic-input-painter [inputData]="sendRejectionReasonInput" [formGroup]="formGroup">
+			</hyr-dynamic-input-painter>
 		</div>
 		<div *ngIf="hiringManagers?.length" class="mt-2">
 			<hyr-dynamic-input-painter

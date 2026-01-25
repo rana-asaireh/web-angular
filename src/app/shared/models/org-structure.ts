@@ -25,6 +25,12 @@ export interface OrgStructure {
 	logo: LogoTheme;
 	translations: OrgStructureFieldsTranslations;
 }
+
+export interface StepModel {
+	name?: string;
+	levelName?: string;
+	unitName?: string;
+}
 export interface OrgStructureDocs {
 	docs: OrgStructure[];
 	totalDocs: number;
@@ -65,6 +71,7 @@ export interface HiringManager {
 export interface Unit {
 	approvers?: any;
 	hiring_managers?: Admin[];
+	business_partners?: Admin[];
 	level?: { name: string; _id: string };
 	parent?: string;
 	name?: string;

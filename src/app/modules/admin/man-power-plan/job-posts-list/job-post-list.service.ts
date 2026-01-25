@@ -24,6 +24,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
+import { Approver as ApproverCheckListItem } from '@shared/models/stages.model';
 import { Admin } from '@shared/models/admin.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
@@ -41,6 +42,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -77,7 +79,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
 			label: 'man_power_plan.generate_report',
-			roles: [],
+			roles: [FIXED_ROLES.business_partner.key],
 			permission: [ADMIN_ROLES.JOB_POST_REPORT],
 			confirmationLabel: 'man_power_plan.generate_report',
 			icon: 'ri-file-list-line',
@@ -127,6 +129,13 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			icon: 'ri-briefcase-4-fill',
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT,
+			label: 'man_power_plan.generate_accepted_applicants_report',
+			roles: [FIXED_ROLES.super_admin.key],
+			icon: 'ri-file-download-line',
+			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT_APPLICANTS_REPORT,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
@@ -209,6 +218,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			permission: ADMIN_ROLES.JOB_POST_UPDATE,
 		},
+
 		this.cancelApprovalAction,
 	];
 
@@ -406,7 +416,13 @@ export class JobPostListService {
 		);
 	}
 
-	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+	getAllPendingJobs(body: {
+		ids: string[];
+		lang?: string;
+		reason?: string;
+		fetch_only: boolean;
+		org_structure?: string;
+	}): Observable<any> {
 		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
 			map((data: any) => {
 				return data;
@@ -532,6 +548,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT ||
 					(jobPost?.is_pinned
 						? action.key === JOB_POST_ITEM_ACTIONS.UNPIN
 						: action.key === JOB_POST_ITEM_ACTIONS.PIN)
@@ -546,7 +563,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
@@ -558,7 +576,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
@@ -568,7 +587,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
-					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.SUGGESTED_JOB) {
@@ -712,6 +732,16 @@ export class JobPostListService {
 		return !!approvers?.some(({ _id }) => _id === currentUserId);
 	}
 
+	isUserCurrentApproverHasCanConfirm({
+		approvers,
+		currentUserId,
+	}: {
+		approvers?: ApproverCheckListItem[];
+		currentUserId: string;
+	}): boolean {
+		return !!approvers?.some(({ action_by }) => action_by?._id === currentUserId);
+	}
+
 	getActionsByKeys({ keys }: { keys: string[] }): JobPostAction[] {
 		return this.allJobPostActions.filter(({ key }) => keys.includes(key));
 	}
@@ -838,6 +868,9 @@ export class JobPostListService {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
+	generateAcceptedApplicantsReport({ id }: { id: string }): Observable<object> {
+		return this.http.get(apiPaths.admin.jobPosting.generateAcceptedApplicantsReportFile.replace('{id}', id));
+	}
 	generateJobReport(id: string): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.jobReport.replace('{id}', id));
 	}
@@ -1213,5 +1246,18 @@ export class JobPostListService {
 		jobDetails: JobPost | JobPostItem;
 	}): { currentSuccessfulCount: number; totalVacancies: number } {
 		return this.getSuccessfulStageInfo({ jobDetails });
+	}
+
+	setJobPostDefaultParams({
+		schema,
+		params,
+	}: {
+		schema: FiltersSchema[];
+		params: Record<string, string | boolean | string[]>;
+	}) {
+		const jobPostInput = schema[0]?.filter_inputs?.find(input => input.key === 'job_post');
+		if (jobPostInput?.schemaConfig) {
+			jobPostInput.schemaConfig.defaultParams = { ...params };
+		}
 	}
 }

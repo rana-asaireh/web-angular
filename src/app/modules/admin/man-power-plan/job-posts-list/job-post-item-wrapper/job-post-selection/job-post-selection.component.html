@@ -40,7 +40,8 @@
 					*ngIf="isAllPagesSelected && numberOfSelectedPendingJobs > 0"
 					[ngbTooltip]="'man_power_plan.all_pages_selected_tooltip' | translate"
 				>
-					{{ 'man_power_plan.all_pages_selected' | translate }}
+					{{ 'man_power_plan.all_pages_selected' | translate }}{{ ':' }}
+					{{ numberOfSelectedPendingJobs }}
 				</span>
 			</div>
 		</div>

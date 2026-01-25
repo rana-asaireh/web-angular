@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
-import { from, Observable, throwError } from 'rxjs';
-import { catchError, switchMap } from 'rxjs/operators';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,9 +17,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
 	isShowErrorMessage = true;
 
-	// used only for blob errors
+	// used for preventing duplication (especially 429)
 	showErrors = new Map<string, number>();
-	deduplicationToastWindowTime = 5000; // 5s
+	toastWindowMessageTime = 5000; // 5s
 
 	constructor(
 		private toastService: ToastService,
@@ -58,6 +58,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 			errorMessage = translatedErrorMessage;
 		}
 		errorMessage = errorMessage || this.translateService?.instant('others.api_error');
+		if (!this.shouldShowError(errorMessage)) {
+			return;
+		}
 
 		if (this.isShowErrorMessage) {
 			this.toastService.show(errorMessage, {
@@ -71,13 +74,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		}
 	}
 
-	/**
-	 * Determines if a blob error message should be shown again (5s cooldown)
-	 */
 	private shouldShowError(message: string): boolean {
 		const now = Date.now();
 		const lastShown = this.showErrors.get(message);
-		if (lastShown && now - lastShown < this.deduplicationToastWindowTime) {
+		if (lastShown && now - lastShown < this.toastWindowMessageTime) {
 			return false;
 		}
 		this.showErrors.set(message, now);
@@ -85,36 +85,44 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	}
 
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-		let suppressErrors = false;
 		// do not send suppressErrors param to backend, we need to use it here only
-		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
+		let suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				// to handle when error is Blob (happens when downloading a file and get error)
-				if (error.error instanceof Blob) {
-					return from(error.error.text()).pipe(
-						switchMap(text => {
-							let message = 'others.api_error';
+				// ⚠️ Handle "Too Many Requests" (429) with deduplication (works for both Blob and non-Blob)
+				if (error.status === 429) {
+					const dedupKey = 'too_many_requests';
+
+					// if already shown recently → skip immediately
+					if (!this.shouldShowError(dedupKey)) {
+						return throwError(() => error);
+					}
+
+					if (error.error instanceof Blob) {
+						error.error.text().then(text => {
+							let blobMessage = 'others.api_error';
 							try {
 								const json = JSON.parse(text);
-								message = json?.message || message;
+								blobMessage = json?.message || blobMessage;
 							} catch {
-								message = 'others.api_error';
+								blobMessage = 'others.api_error';
 							}
 
-							// show only once every 5 seconds for same message
-							if (this.shouldShowError(message)) {
-								this.sendToastMessage({
-									errorMessage: message,
-									isHandleShowingMultipleErrorMessages: false,
-									messageType: 'danger',
-								});
-							}
+							this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
+								classname: 'bg-danger text-light',
+								html: true,
+							});
+						});
+						return throwError(() => error);
+					}
 
-							return throwError(error);
-						}),
-					);
+					const textMessage = error.error?.message || 'others.api_error';
+					this.toastService.show(this.translateService?.instant(textMessage) || textMessage, {
+						classname: 'bg-danger text-light',
+						html: true,
+					});
+					return throwError(() => error);
 				}
 
 				if (!navigator.onLine) {
@@ -140,6 +148,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						`${window.location.pathname}${window.location.search}`,
 					);
 				}
+
 				// to handle when user session is interrupted or expired system
 				if (
 					[
@@ -192,7 +201,6 @@ export class ErrorsInterceptor implements HttpInterceptor {
 									messageType,
 								});
 							}
-							return;
 						});
 					} else {
 						this.sendToastMessage({
@@ -203,7 +211,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					}
 				}
 
-				return throwError(error);
+				return throwError(() => error);
 			}),
 		);
 	}

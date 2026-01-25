@@ -12,13 +12,18 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials } from '@shared/constants/general';
-import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
+import {
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	INPUT_BUILDER_TYPES,
+} from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { UNIVERSITY_REGEX } from '@shared/constants/regex';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -281,38 +286,54 @@ export class CountriesAndCitiesComponent implements OnInit {
 						fields: translationFields,
 					},
 				],
-				undefined,
+				this.getNationalityInputs({}),
 				'others.submit',
 			)
 			.result.then(
 				(result: any) => {
 					this.loading = true;
 					const translations = {};
+					const nationality_translations = {};
 					Object.keys(result.translations)?.forEach((key: string) => {
 						translations[key] = {
 							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
 							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
 						};
+						nationality_translations[key] = {
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]:
+								result?.[this.getNationalityKey({ languageAbbreviation: key })],
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]:
+								result?.[this.getNationalityKey({ languageAbbreviation: key })],
+						};
 					});
+
 					result.name = result.translations?.EN || '';
-					this.countriesAndCitiesService.createCountry(result.name, this.type, 0, translations).subscribe(
-						() => {
-							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.created_successfully'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
-							this.loading = false;
-							this.loadCountries(this.countriesPagination.page);
-						},
-						() => {
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
-					);
+					this.countriesAndCitiesService
+						.createCountry({
+							name: result.name,
+							type: this.type,
+							order: 0,
+							translations,
+							nationality_translations,
+						})
+						.subscribe(
+							() => {
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.created_successfully'),
+									{
+										classname: 'bg-success text-light',
+									},
+								);
+								this.loading = false;
+								this.loadCountries(this.countriesPagination.page);
+							},
+							() => {
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
 				},
 				() => {},
 			);
@@ -326,24 +347,38 @@ export class CountriesAndCitiesComponent implements OnInit {
 			};
 		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				{
-					inputName: 'translations',
-					inputValue: '',
-					fields: translationFields,
-				},
-			])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.update'),
+				[
+					{
+						inputName: 'translations',
+						inputValue: '',
+						fields: translationFields,
+					},
+				],
+				this.getNationalityInputs({ data: item }),
+			)
 			.result.then(
 				(result: any) => {
 					this.loading = true;
 					result.name = result.translations?.EN || '';
 					const translations = { ...item.translations };
+					const nationalityTranslations = { ...item.nationality_translations };
 					Object.keys(result.translations)?.forEach((key: string) => {
 						translations[key][this.type] = result.translations[key];
+						nationalityTranslations[key][this.type] =
+							result?.[this.getNationalityKey({ languageAbbreviation: key })];
 					});
 
 					this.countriesAndCitiesService
-						.updateCountry(item._id, result.name, this.type, item.order, translations)
+						.updateCountry({
+							id: item._id,
+							name: result.name,
+							type: this.type,
+							order: item.order,
+							translations,
+							nationality_translations: nationalityTranslations,
+						})
 						.subscribe(
 							() => {
 								this.toastService.show(
@@ -615,5 +650,22 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.citiesSelectedFilter = FilterStatusOptions.ACTIVE;
 			this.submitCitiesSearch({ term: '', status: this.citySearchQuery.status });
 		}
+	}
+
+	getNationalityInputs({ data }: { data?: Country }): DynamicInput[] {
+		return this.languages?.map(language => {
+			const value = data?.nationality_translations?.[language.abbreviation]?.[this.type] || '';
+			return {
+				key: this.getNationalityKey({ languageAbbreviation: language.abbreviation }),
+				label: `settings.dropdown_values.nationality_${language.abbreviation}`,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				value,
+				validations: { exists: true },
+			};
+		});
+	}
+
+	getNationalityKey({ languageAbbreviation }: { languageAbbreviation: string }): string {
+		return `nationality_${languageAbbreviation}`;
 	}
 }

@@ -42,6 +42,7 @@
 							(dropDownSearch)="orgStructureSearch($event)"
 						></hyr-form-input>
 					</div>
+
 					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.number_of_vacancies">
 						<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
 					</div>
@@ -86,12 +87,13 @@
 						*ngFor="let schema of orgStructureLevelSchemas; index as i"
 						class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
 					>
-						<div *ngIf="enableVisibiltyBoxOrgStructureUnits" class="d-flex justify-content-between">
-							<label>
-								{{ schema.label | translate
-								}}<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
-							</label>
+						<div class="d-flex justify-content-between">
+							<div class="d-flex">
+								<hyr-text [text]="schema.label"></hyr-text>
+								<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
+							</div>
 							<div
+								*ngIf="enableVisibiltyBoxOrgStructureUnits"
 								class="d-flex mt-1 visibility-input-container"
 								[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
 							>
@@ -256,9 +258,9 @@
 								class="w-100 col-lg-4 col-xxl-3 px-2"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
-								<label class="mb-2">
-									{{ level.name }}
-								</label>
+								<div class="mb-2">
+									<hyr-text [text]="level.name"></hyr-text>
+								</div>
 								<div>
 									<hyr-form-input
 										[input]="orgStructureLevelHiringManagersSchemas[i]"
@@ -270,6 +272,32 @@
 						</div>
 						<div *ngIf="!isHiringManagersSelected" class="px-3 mb-2">
 							{{ 'man_power_plan.no_hiring_managers_selected' | translate }}
+						</div>
+					</div>
+					<div
+						class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3"
+						*ngIf="visibilityFormStatus?.org_structure && websiteSettings.enable_business_partner"
+					>
+						<span class="text-capitalize font-weight-bolder px-3">
+							{{ 'man_power_plan.business_partners' | translate }}
+						</span>
+
+						<div class="w-100 d-md-flex flex-md-wrap align-items-stretch row-gap-2 px-2">
+							<div
+								class="w-100 col-lg-4 col-xxl-3 px-2"
+								*ngFor="let level of selectedOrgStructure.levels; index as i"
+							>
+								<div class="mb-2">
+									<hyr-text [text]="level.name"></hyr-text>
+								</div>
+								<div>
+									<hyr-form-input
+										[input]="orgStructureLevelBusinessPartnersSchemas[i]"
+										[form]="orgStructureLevelBusinessPartners"
+										(dropDownSearch)="businessPartnersDropdownSearch($event, level)"
+									></hyr-form-input>
+								</div>
+							</div>
 						</div>
 					</div>
 					<!-- ------------------------------------------------------------------------------- -->
@@ -335,9 +363,7 @@
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
 								<div class="d-flex justify-content-between align-items-center pb-2">
-									<span>
-										{{ level.name }}
-									</span>
+									<hyr-text [text]="level.name"></hyr-text>
 									<hyr-button
 										*ngIf="jobPostSubmitService.canEditApprovers && !checkIfCantEditBeforePublish()"
 										type="btn-outline-dark"
@@ -725,7 +751,15 @@
 						visibilityFormStatus?.jobseeker_registration_form && registrationFormsDropdown?.options?.length
 					"
 				>
-					<hyr-form-input [form]="form" [input]="registrationFormsDropdown"></hyr-form-input>
+					<hyr-form-input
+						[form]="form"
+						[input]="registrationFormsDropdown"
+						(dropdownChanged)="
+							registrationFormIncludesMissingValues.emit(
+								!isEmptyValue({ value: registrationFormsDropdown?.value })
+							)
+						"
+					></hyr-form-input>
 				</div>
 				<div class="mb-3 col-12 col-md-6 col-lg-3" *ngIf="visibilityFormStatus?.criteriaAgeGroup">
 					<hyr-dynamic-input-painter [formGroup]="form" [inputData]="ageGroup"></hyr-dynamic-input-painter>
@@ -789,16 +823,20 @@
 							class="ri-checkbox-circle-fill text-primary align-self-end fs-28 position-absolute"
 						></i>
 
-						<div class="benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
+						<div
+							class="benefit-icon"
+							*ngIf="benefit.icon | fileUrl | async as iconUrl"
+							[class.invisible]="!benefit.imageLoaded"
+						>
 							<img
 								draggable="false"
-								[src]="getBenefitsIconSrc({ fileKey: benefit.icon })"
+								[src]="iconUrl"
 								[alt]="benefitsCheckBoxes[i].label"
-								(error)="benefit.imageLoadError = true"
+								(load)="benefit.imageLoaded = true"
 							/>
 						</div>
 						<div
-							*ngIf="benefit.icon && benefit.imageLoadError"
+							*ngIf="benefit.icon && !benefit.imageLoaded"
 							class="benefit-icon d-flex justify-content-center align-items-center"
 						>
 							<i

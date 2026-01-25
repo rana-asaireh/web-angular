@@ -114,6 +114,10 @@
 				<div>
 					<div class="d-flex flex-column gap-1 mt-1 mb-3">
 						<hyr-dynamic-input-painter
+							[inputData]="businessPartner"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
 							[inputData]="internalDatabase"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
@@ -330,6 +334,10 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
+						[inputData]="shareRejectionReasonEnabled"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
 						[inputData]="mustViewProfileBeforeAction"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -346,6 +354,10 @@
 					</div>
 					<hyr-dynamic-input-painter
 						[inputData]="enableAutoBccRecruitersOnCandidateEmails"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="advancedAiMatchingEnabled"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
@@ -458,6 +470,28 @@
 					<div class="d-flex">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
+							[inputData]="enableReminderWorkingDaysManagement"
+							(checkboxUpdated)="enableReminderWorkingDaysManagementUpdated()"
+						>
+						</hyr-dynamic-input-painter>
+					</div>
+					<ng-container *ngIf="formGroup.value.enable_reminder_working_days_management">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectSpecificDaysToSkipReminders"
+						>
+						</hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="selectSpecificDatesToSkipReminders"
+							[formGroup]="formGroup"
+							(dateChanged)="selectSpecificDatesToSkipRemindersChanged({ date: $event.event.date })"
+						>
+						</hyr-dynamic-input-painter>
+					</ng-container>
+
+					<div class="d-flex">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
 							[inputData]="enableCandidateSuggestedInterviewDates"
 						>
 						</hyr-dynamic-input-painter>
@@ -531,11 +565,6 @@
 						[inputData]="enableCvConfirmationOnApply"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						class="d-flex w-100"
-						[inputData]="aiPoweredCvDownload"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 					<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
@@ -572,7 +601,10 @@
 						[inputData]="disableSkillsValidation"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
-
+					<hyr-dynamic-input-painter
+						[inputData]="hideExpectedMonthlySalaryForInternalCandidates"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>
 					<hyr-form-input [input]="canUpdateJobSeekerJoiningDate" [form]="formGroup"></hyr-form-input>
 					<div class="d-flex w-100 my-2">
@@ -601,7 +633,13 @@
 						[formGroup]="formGroup"
 						[websiteSettings]="websiteSettings"
 					></hyr-ms-teams-settings>
-
+					<div class="my-3">
+						<hr />
+						<hyr-power-bi-settings
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-power-bi-settings>
+					</div>
 					<div class="my-3">
 						<hr />
 						<hyr-zoom-settings
@@ -631,6 +669,13 @@
 					</div>
 					<div class="my-3">
 						<hr />
+						<hyr-shl-settings
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-shl-settings>
+					</div>
+					<div class="my-3">
+						<hr />
 						<hyr-webex-settings
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
@@ -642,6 +687,13 @@
 							[formGroup]="formGroup"
 							[websiteSettings]="websiteSettings"
 						></hyr-linkedin-settings>
+					</div>
+					<div class="my-3">
+						<hr />
+						<hyr-google-ai-cv-parser
+							[formGroup]="formGroup"
+							[websiteSettings]="websiteSettings"
+						></hyr-google-ai-cv-parser>
 					</div>
 					<hr />
 					<h6>
@@ -720,6 +772,13 @@
 					<hyr-dynamic-input-painter
 						[inputData]="weightedForm"
 						[formGroup]="formGroup"
+						(checkboxUpdated)="weightedFormUpdated({ value: $event?.event?.control?.value })"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="w-100 my-3" *ngIf="formGroup?.value?.weighted_form_enabled">
+					<hyr-dynamic-input-painter
+						[inputData]="enableAllApplicantsScoreView"
+						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
 				<div class="my-3">
@@ -762,6 +821,12 @@
 							[formGroup]="formGroup"
 							[inputData]="multiFactorAuthenticationEmail"
 							(checkboxUpdated)="multiFactorAuthenticationEmailUpdated()"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3 ml-4" *ngIf="formGroup?.value.enable_multi_factor_authentication_through_email">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="multiFactorAuthenticationUserTypes"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100 my-3">
@@ -933,6 +998,44 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="enableSalaryPosition"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="displaySelectedDocumentsUnderOfferEnabledInput"
+							(checkboxUpdated)="
+								documentsUnderOfferEnabledChanged({ value: $event?.event?.control?.value })
+							"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectedDocumentsUnderOffer"
+							(checkboxUpdated)="selectedDocumentsUnderOfferChanged({ value: $event?.input?.answer })"
+							[disabled]="!formGroup.value[displaySelectedDocumentsUnderOfferEnabledInput.key]"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectedChecklistItemsUnderOffer"
+							[disabled]="
+								!formGroup.value[displaySelectedDocumentsUnderOfferEnabledInput.key] ||
+								!isOnboardingDocumentsSelected
+							"
+							(dropDownSearch)="loadChecklistItems({ term: $event?.data?.term })"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectedEvaluationFormStagesUnderOffer"
+							[disabled]="
+								!formGroup.value[displaySelectedDocumentsUnderOfferEnabledInput.key] ||
+								!isEvaluationFormSelected
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

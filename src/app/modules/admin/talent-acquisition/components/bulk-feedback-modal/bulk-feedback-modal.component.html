@@ -25,6 +25,16 @@
 					[inputData]="filter"
 					(checkboxUpdated)="filterChanged()"
 				></hyr-dynamic-input-painter>
+				<div class="mt-2 mb-3">
+					<hyr-dynamic-input-painter
+						*ngIf="
+							canShowNotAllignedCheckbox &&
+							formGroup.getRawValue().filter === BULK_FEEDBACK_FILTER_BY.MATCHING_SCORE
+						"
+						[formGroup]="formGroup"
+						[inputData]="limitedAlignmentCheckbox"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 
 			<div
@@ -52,9 +62,13 @@
 			</div>
 			<div
 				class="col-12 mt-3 mb-4"
-				*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
+				*ngIf="
+					formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
+					!formGroup.getRawValue()?.limited_alignment
+				"
 			>
 				<hyr-slider-range
+					*ngIf="!formGroup.getRawValue()?.limited_alignment"
 					[fromValue]="sliderRange.from"
 					[toValue]="sliderRange.to"
 					[min]="0"
@@ -77,6 +91,7 @@
 								[itemDetails]="nextStage"
 								[isDropdownWithFullWidth]="true"
 								[showMainHint]="false"
+								[showOfficerOption]="isNextStageOnboardingStage"
 							></hyr-cc-stakeholder>
 						</div>
 						<div *ngIf="canShowNotifyBccStakeholders">
@@ -84,6 +99,7 @@
 								[formGroup]="formGroup"
 								[itemDetails]="nextStage"
 								[isDropdownWithFullWidth]="true"
+								[showOfficerOption]="isNextStageOnboardingStage"
 								[showMainHint]="false"
 							></hyr-bcc-stakeholder>
 						</div>
@@ -117,7 +133,8 @@
 					(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
 						!formGroup.value.filter) ||
 					(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD &&
-						!isFileUploadedSuccessfully)
+						!isFileUploadedSuccessfully) ||
+					bulkFeedbackSubmitting
 				"
 				label="talent_acquisition.send"
 			></hyr-button>

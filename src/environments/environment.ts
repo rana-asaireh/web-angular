@@ -9,6 +9,7 @@ export const environment = {
 	cloudFlareRecaptchaSiteKey: '0x4AAAAAAAitm_NAAYvPHU1G',
 	googleTagManagerId: 'GTM-PFGKJSV5',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
+	ADVANCED_AI_MATCHING_THRESHOLD: 70,
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
 	appearInSearchEngine: 'false',
 };

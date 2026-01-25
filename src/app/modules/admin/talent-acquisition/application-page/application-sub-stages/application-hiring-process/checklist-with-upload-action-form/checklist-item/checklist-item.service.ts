@@ -267,12 +267,18 @@ export class ChecklistItemService {
 			}
 
 			let isCurrentUserInchargeOrApprover = false;
+			const isUserCurrentApproverHasCanConfirm = this.jobPostListService.isUserCurrentApproverHasCanConfirm({
+				approvers: item?.can_confirm,
+				currentUserId: this.userId,
+			});
 
 			// check for recruiter
 			if (withFilteration && isRecruiter) {
 				const recruiterKey = IN_CHARGE.RECRUITER;
 				isCurrentUserInchargeOrApprover ||=
-					item?.incharge?.includes(recruiterKey) || item?.current_approver?.approvers?.includes(recruiterKey);
+					isUserCurrentApproverHasCanConfirm ||
+					item?.incharge?.includes(recruiterKey) ||
+					item?.current_approver?.approvers?.includes(recruiterKey);
 			}
 			// check for agency
 			if (isAgency) {
@@ -290,6 +296,7 @@ export class ChecklistItemService {
 			// check for officer
 			if (isOfficer) {
 				isCurrentUserInchargeOrApprover ||=
+					isUserCurrentApproverHasCanConfirm ||
 					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
 						!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
 					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
@@ -301,6 +308,7 @@ export class ChecklistItemService {
 			// check for hiring manager
 			if (isHiringManager) {
 				isCurrentUserInchargeOrApprover ||=
+					isUserCurrentApproverHasCanConfirm ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
 					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
 			}
@@ -316,12 +324,14 @@ export class ChecklistItemService {
 		jobPost,
 		checklistValues,
 		withFilteration,
+		isPreFiltered = false,
 	}: {
 		category: ActionCategory;
 		application: Applicant;
 		jobPost: JobPostGETModel;
 		checklistValues: ChecklistResponse[];
 		withFilteration?: boolean;
+		isPreFiltered?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const {
@@ -363,7 +373,9 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-					return this.showChecklistItem({ item, jobPost, application, withFilteration });
+					return isPreFiltered
+						? true
+						: this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
 		};
 		return category;
@@ -578,16 +590,14 @@ export class ChecklistItemService {
 			  ]
 			: checklistItem.incharge_levels || [];
 		return new FormArray(
-			levels.map(
-				({ incharge, incharge_officers }) =>
-					new FormGroup({
-						incharge: new FormControl(incharge || [], Validators.required),
-						incharge_officers: new FormControl(
-							incharge_officers || [],
-							incharge_officers && incharge_officers.length ? Validators.required : undefined,
-						),
+			levels.map(({ incharge, incharge_officers }) => {
+				return new FormGroup({
+					incharge: new FormControl(incharge || [], Validators.required),
+					...(incharge_officers.length && {
+						incharge_officers: new FormControl(incharge_officers || [], [Validators.required]),
 					}),
-			),
+				});
+			}),
 		);
 	}
 

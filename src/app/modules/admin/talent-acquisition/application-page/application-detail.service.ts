@@ -24,12 +24,19 @@ import { Stage } from '@shared/models/stages.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	EXCEL_EXTENSIONS,
+	INPUT_BUILDER_TYPES,
+} from '@shared/constants/inputs';
 import { adjustDateByDays, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { SalaryPosition } from '@shared/models/salary-scale.model';
+import { OfferDocument, PublicAction } from '@shared/models/public-action-modal';
 @Injectable({
 	providedIn: 'root',
 })
@@ -113,8 +120,32 @@ export class ApplicationDetailService {
 			);
 	}
 
-	getSharedActionDetails(id: string): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.getPublicSharedAction.replace('{id}', id));
+	getSharedActionDetails(id: string): Observable<PublicAction> {
+		return this.http
+			.get<PublicAction>(apiPaths.admin.talentAcquisition.getPublicSharedAction.replace('{id}', id))
+			.pipe(
+				map((data: PublicAction) => {
+					if (data?.selected_offer_documents) {
+						data.selected_offer_documents = this.mapOfferDocuments({
+							id,
+							offerDocuments: data.selected_offer_documents,
+						});
+					}
+					return data;
+				}),
+			);
+	}
+
+	mapOfferDocuments({ offerDocuments, id }: { offerDocuments: OfferDocument[]; id: string }): OfferDocument[] {
+		return offerDocuments.map(doc => {
+			return {
+				...doc,
+				fileKey: doc.file,
+				file: `${apiPaths.files.getFile.replace('{file_key}', doc.file)}&public_action_id=${id}`,
+				viewer: [...EXCEL_EXTENSIONS, ...DOC_EXTENSIONS].includes(doc.type) ? 'office' : 'google',
+				isImg: doc.mimetype?.startsWith('image'),
+			};
+		});
 	}
 
 	/**
@@ -280,6 +311,24 @@ export class ApplicationDetailService {
 					return data;
 				}),
 			);
+	}
+
+	onSiteCandidateAction({
+		offerId,
+		action,
+		reason,
+	}: {
+		offerId: string;
+		action: number;
+		reason?: string;
+	}): Observable<JobOffer> {
+		return this.http.put<JobOffer>(
+			apiPaths.admin.talentAcquisition.onSiteCandidateAction.replace('{id}', offerId),
+			{
+				action,
+				...(reason && { reason }),
+			},
+		);
 	}
 
 	/**

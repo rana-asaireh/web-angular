@@ -15,7 +15,7 @@ import {
 	JobsTitlesList,
 	LastStageJobsResponse,
 } from '@shared/models/dashboard-data.model';
-import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
+import { DASHBOARD_JOB_SECTIONS, DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { map, takeUntil } from 'rxjs/operators';
@@ -365,7 +365,11 @@ export class DashboardV2Service {
 			window.open(`/admin/man-power-plan/published-jobs`);
 		}
 	}
-	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
+	mapJobsDetailsToDashboardColumns(
+		jobsDetails: ElasticResponse,
+		status?: string,
+		section?: string,
+	): DashboardTableRow[] {
 		return jobsDetails.hits.hits.map((data: Hit) => {
 			const numberOfVacancies = data._source.basic_details.number_of_vacancies;
 			const orgStructure = data._source?.basic_details?.org_structure;
@@ -378,17 +382,28 @@ export class DashboardV2Service {
 					?.join(','),
 				org_structure: this.getFieldTranslation.transform(orgStructure),
 				number_of_vacancies: numberOfVacancies,
-				number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
-				salary_range:
-					data._source.extra_details?.expected_monthly_salary_from !== undefined
-						? data._source.extra_details?.expected_monthly_salary_from +
-						  ' - ' +
-						  data._source.extra_details?.expected_monthly_salary_to
-						: '',
+				...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS &&
+					(status === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || status === DASHBOARD_JOB_STATUS.EXPIRED) && {
+						filled_Vacancies: data._source.closed_vacancies,
+						unfilled_Vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
+					}),
+				...(section !== DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS && {
+					number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
+					salary_range:
+						data._source.extra_details?.expected_monthly_salary_from !== undefined
+							? data._source.extra_details?.expected_monthly_salary_from +
+							  ' - ' +
+							  data._source.extra_details?.expected_monthly_salary_to
+							: '',
+				}),
 				creation_date: this.localizedDatePipe.transform(data._source.created_at, DEFAULT_DATE_FORMAT) ?? '',
 				expiration_date:
 					this.localizedDatePipe.transform(data._source.extra_details?.expiry_date, DEFAULT_DATE_FORMAT) ??
 					'',
+				...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS &&
+					status === DASHBOARD_JOB_STATUS.PUBLISHED && {
+						status: this.getFieldTranslation.transform(data._source.latest_status?.status),
+					}),
 				job_details: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -400,12 +415,12 @@ export class DashboardV2Service {
 		});
 	}
 
-	openJobDetailsModal(title: string): NgbModalRef {
+	openJobDetailsModal({ title, section, status }: { title: string; section?: string; status: string }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
-		modal.componentInstance.title = `dashboard.${title}_jobs${title === 'canceled' ? '_v1' : ''}`;
+		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
 			{
@@ -432,19 +447,38 @@ export class DashboardV2Service {
 				header: 'dashboard.number_of_vacancies',
 				key: 'number_of_vacancies',
 			},
-			...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === title
+			...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS &&
+			(status === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || status === DASHBOARD_JOB_STATUS.EXPIRED)
 				? [
 						{
-							header: 'dashboard.number_of_open_vacancies',
-							key: 'number_of_open_vacancies',
+							header: 'dashboard.filled_vacancies_v1',
+							key: 'filled_Vacancies',
+						},
+						{
+							header: 'dashboard.unfilled_vacancies',
+							key: 'unfilled_Vacancies',
 						},
 				  ]
 				: []),
 
-			{
-				header: 'dashboard.salary_range',
-				key: 'salary_range',
-			},
+			...(section !== DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS
+				? [
+						...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === status
+							? [
+									{
+										header: 'dashboard.number_of_open_vacancies',
+										key: 'number_of_open_vacancies',
+									},
+							  ]
+							: []),
+
+						{
+							header: 'dashboard.salary_range',
+							key: 'salary_range',
+						},
+				  ]
+				: []),
+
 			{
 				header: 'dashboard.job_creation_date',
 				key: 'creation_date',
@@ -453,6 +487,14 @@ export class DashboardV2Service {
 				header: 'dashboard.job_expiration_date',
 				key: 'expiration_date',
 			},
+			...(section === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS && status === DASHBOARD_JOB_STATUS.PUBLISHED
+				? [
+						{
+							header: 'dashboard.status',
+							key: 'status',
+						},
+				  ]
+				: []),
 			{
 				header: 'dashboard.job_details',
 				key: 'job_details',
@@ -580,7 +622,7 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 
 			if (canShowTemplatesList) {
-				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
+				this.templateApi(apiPaths.admin.stagesBuilder.templates.list, { limit: '1000' }, 'template_list');
 			}
 
 			if (userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_JOB_SOURCING_CHANNELS]) {
@@ -1001,6 +1043,10 @@ export class DashboardV2Service {
 			{
 				header: 'dashboard.referred_by',
 				key: 'referred_by',
+			},
+			{
+				header: 'dashboard.applied_date',
+				key: 'creation_date',
 			},
 			{
 				header: 'dashboard.job_title',

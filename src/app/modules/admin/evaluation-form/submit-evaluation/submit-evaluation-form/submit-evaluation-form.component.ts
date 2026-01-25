@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import {
 	Category,
@@ -25,6 +24,7 @@ import {
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 import { lowerCaseTrim } from '@shared/utilities/string';
 import { correctPrecision } from '@shared/utilities/math-utils';
+import { EvaluationFormLayoutPreviewModalComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -342,7 +342,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.prepareCategoriesForPreview();
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',

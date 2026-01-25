@@ -2,11 +2,14 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { SHARED_ITEM_STATUS, OFFER_APPROVAL_STATUS } from '@shared/constants/general';
+import { DROPDOWN_VALUES_KEYS } from '@shared/constants/dynamic-input-options';
 
 export const getJobsSharedOffersOrProfilesSchema = ({
 	isSharedProfile = false,
+	isSharedWithCandidate = false,
 }: {
 	isSharedProfile?: boolean;
+	isSharedWithCandidate?: boolean;
 }): FiltersSchema[] => {
 	return [
 		{
@@ -54,7 +57,7 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 					config: {
 						translationsPrefix: 'talent_acquisition',
 						hideTopLabel: true,
-						isFilterField: true,
+
 						canClearAll: false,
 					},
 					key: 'status',
@@ -70,7 +73,12 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 								];
 								return !excludedForShared.includes(value);
 							}
-							return value !== SHARED_ITEM_STATUS.WAITING && value !== SHARED_ITEM_STATUS.SKIPPED;
+
+							const exclude = [SHARED_ITEM_STATUS.WAITING, SHARED_ITEM_STATUS.SKIPPED];
+							if (isSharedWithCandidate) {
+								exclude.push(OFFER_APPROVAL_STATUS.ACCEPTED);
+							}
+							return !exclude.includes(value);
 						})
 						.map(([key, value]: [string, number]) => {
 							return {
@@ -89,9 +97,9 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 								},
 								key: 'org_structure',
 								label: 'org_structure',
-								dataSource: 'orgStructure',
 								options: [],
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+								dropdown_values_key: DROPDOWN_VALUES_KEYS.ORG_STRUCTURE,
 								answer: [],
 							},
 					  ]

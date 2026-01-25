@@ -46,6 +46,14 @@
 						<span>{{ salaryScale.label }}</span>
 					</div>
 
+					<div
+						*ngIf="offerInformation && salaryScale.mid"
+						class="d-flex flex-column border-bottom px-3 pb-3 my-3"
+					>
+						<span class="font-weight-bold mb-2">{{ 'talent_acquisition.mid_basic' | translate }}</span>
+						<span>{{ salaryScale.mid }}</span>
+					</div>
+
 					<div class="d-flex flex-column row-gap-1 border-bottom px-3 pb-3 my-3 text-capitalize">
 						<span class="font-weight-bold mb-2">
 							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: stageName } }}
@@ -150,7 +158,8 @@
 							*ngIf="
 								application.jobseeker?.preferred_currency?.abbreviation &&
 								application.jobseeker?.preferred_currency?.abbreviation !==
-									websiteSettings.default_currency_obj?.abbreviation
+									websiteSettings.default_currency_obj?.abbreviation &&
+								editableMode
 							"
 							class="mt-3"
 						>
@@ -164,7 +173,8 @@
 							*ngIf="
 								application.job_post?.extra_details?.salary_currency?.abbreviation &&
 								application.job_post?.extra_details?.salary_currency?.abbreviation !==
-									websiteSettings.default_currency_obj?.abbreviation
+									websiteSettings.default_currency_obj?.abbreviation &&
+								editableMode
 							"
 							class="mt-2"
 						>
@@ -306,12 +316,12 @@
 						{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
 					</span>
 
-					<div
-						#benefitsEditor
-						class="p-3 primary-border primary-radius benefits-area word-break-all"
-						contenteditable
-						[innerHTML]="benefits.value | safeHtml"
-					></div>
+					<div #benefitsEditor contenteditable>
+						<hyr-html-preview
+							[HTML]="benefits.value"
+							classes="p-3 primary-border primary-radius benefits-area word-break-all"
+						></hyr-html-preview>
+					</div>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>

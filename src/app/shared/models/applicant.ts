@@ -6,7 +6,7 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
 import { Admin, JobPostGETModel } from './job-post.model';
-import { Stage, StageAction } from './stages.model';
+import { Stage, StageAction, WeightedFormField } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
@@ -19,10 +19,11 @@ import { Item } from './dropdown-values.model';
 import { User } from './user.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
-import { ApproversData } from '@shared/models/hiring-offer.model';
+import { ApproversData, OnsiteInvitationModel } from '@shared/models/hiring-offer.model';
 import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
+import { ShlIntegrationItemResponse } from '@modules/v2/jobs-v2/shl-integration/models/shl.interface';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -54,7 +55,7 @@ export interface JobSeeker {
 	facebook_url: string;
 	linkedin_url: string;
 	twitter_url: string;
-	skype_id: string;
+	microsoft_teams_url: string;
 	sector_experience: Item;
 	job_title: string;
 	functional_area: Item;
@@ -111,6 +112,13 @@ export interface JobSeeker {
 	account_deleted: boolean;
 	joining_date: Date;
 	is_internal?: boolean;
+	career_fair_events?: CareerFairEvents[];
+}
+
+export interface CareerFairEvents {
+	_id?: string;
+	career_fair_event?: string;
+	field_of_study?: DropdownListItem;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -210,6 +218,7 @@ export interface JobOffer {
 	stage: string;
 	salary_to_be_offered?: number;
 	approvers?: ApproversData[];
+	onsite_invitation?: OnsiteInvitationModel;
 }
 
 export interface Applicant {
@@ -257,7 +266,18 @@ export interface Applicant {
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
 	total_score?: number;
+	shl_integration?: ShlIntegrationItemResponse[];
+	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
+}
+
+export interface AdvancedMatchingScore {
+	total_score: number;
+	educations_score: number;
+	work_experiences_score: number;
+	skills_score: number;
+	overall_score_reason: string;
+	translations?: Translation;
 }
 
 export interface OnHold {
@@ -283,6 +303,10 @@ export interface Applicants {
 	hasNextPage?: boolean;
 	prevPage?: any;
 	nextPage?: any;
+}
+
+export interface ApplicantsWeightedForm extends PaginatedResponse {
+	docs: ApplicantWeightedForm[];
 }
 
 export interface AgencyCandidates {
@@ -412,3 +436,23 @@ export enum BULK_SHORTLIST_PAGES_TYPE {
 }
 
 export type UploadCandidateCVForJobResponse = { jobseeker: string; job_application: string };
+
+export interface ApplicantWeightedForm {
+	_id: string;
+	jobseeker: JobSeeker;
+	sector: string;
+	department: string;
+	section: string;
+	division: string;
+	weighted_form_fields: WeightedFormFieldsItem;
+	total_score: number;
+}
+
+export interface WeightedFormFieldsItem {
+	_id: string;
+	job_application: string;
+	stage: string;
+	weighted_form_fields: WeightedFormField[];
+	created_at: string;
+	updated_at: string;
+}

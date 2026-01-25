@@ -5,23 +5,19 @@ import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUE
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { OrgStructure } from '@shared/models/org-structure';
-import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { Role, UsersList, User } from '@shared/models/user.model';
+import { UsersList, User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { RolesService } from 'src/app/modules/admin/roles/services/roles.service';
 import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { INTERVIEW_TYPES } from '@shared/constants/general';
+import { INTERVIEW_TYPES, SHARED_OFFERS_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
-import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
 
@@ -69,16 +65,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
-		private orgStructureService: OrgStructureService,
 		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
-		private rolesService: RolesService,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private translateService: TranslateService,
 		private usersService: UsersService,
 		private jobPostListService: JobPostListService,
-		private getFieldTranslation: getFieldTranslationPipe,
 		private auditLogService: AuditLogService,
 	) {}
 
@@ -107,9 +100,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
-				filterInput.config
-					? (filterInput.config.isFilterField = true)
-					: (filterInput.config = { isFilterField: true });
+				filterInput.config = {
+					...filterInput.config,
+					isFilterField: true,
+					...(filterInput.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && { isStandalone: true }),
+				};
 				filterInput.keyReference = Math.random();
 				// to hide deleted items on reset
 				if (
@@ -130,9 +125,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, filter);
-					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
-						this.handleFilterOptionsTypes(aggregation, filterInput);
-						this.filtersV2Service.filterOptionsCountController(filterInput);
+					// added isAggregationInput to schemaConfig to reset options , if it were not sent from the api
+					if (
+						(aggregation || filterInput?.schemaConfig?.isAggregationInput) &&
+						filterInput.key !== this.filtersV2Service.latestActiveFilter
+					) {
+						this.handleFilterOptionsTypes(aggregation || { buckets: [] }, filterInput);
+						if (filterInput.type === this.INPUTS_TYPES.MULTIPLE_CHOICES) {
+							this.filtersV2Service.filterOptionsCountController(filterInput);
+						}
 					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
@@ -143,16 +144,82 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.updateRelatedSliderFilter(filter, filterInput.config.relatedRangeFilterKey, filterInput);
 				}
 				/*for resitting affected filters on case of hide condition*/
-				if (!filterInput.answer?.length && filterInput?.schemaConfig?.affectedFiltersToReset?.length) {
+				if (
+					this.isInputFieldVisible({ filterInput }) &&
+					!filterInput.answer?.length &&
+					filterInput?.schemaConfig?.affectedFiltersToReset?.length
+				) {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
 						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-							filterName: filterKey,
+							filterNames: [filterKey],
 						});
 					});
+				}
+				if (filterInput.schemaConfig?.hidesAndResetsFiltersWhenHasValue?.length) {
+					this.handleDynamicFilterDependencies({ filter, filterInput });
 				}
 				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 			});
 		});
+	}
+
+	handleDynamicFilterDependencies({
+		filter,
+		filterInput,
+	}: {
+		filter: FiltersSchema;
+		filterInput: DynamicInput;
+	}): void {
+		const hasValue = !!filterInput.answer?.length;
+		const affectedFilters = filterInput.schemaConfig?.hidesAndResetsFiltersWhenHasValue;
+
+		if (!affectedFilters?.length) {
+			return;
+		}
+
+		filter.filter_inputs.forEach(targetInput => {
+			if (!affectedFilters.includes(targetInput.key)) {
+				return;
+			}
+
+			targetInput.schemaConfig = {
+				...targetInput.schemaConfig,
+				hideFilterSection: hasValue,
+			};
+
+			if (hasValue) {
+				const paramsToDelete = [];
+
+				// only delete range params if slider
+				if (targetInput.type === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+					paramsToDelete.push(`${targetInput.key}_from`, `${targetInput.key}_to`);
+				} else {
+					paramsToDelete.push(targetInput.key);
+				}
+
+				this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+					filterNames: paramsToDelete,
+				});
+
+				targetInput.answer = [];
+			}
+		});
+	}
+
+	// this function is same as ngif condition in the html to check if the field is visible
+	isInputFieldVisible({ filterInput }: { filterInput: DynamicInput }): boolean {
+		return (
+			!(
+				filterInput?.schemaConfig?.fieldVisibilityDependsOn ||
+				(this.customizedFilter && this.listOfCustomizedFilters)
+			) ||
+			this.filtersV2Service.canShowSectionFilter({
+				fieldVisibilityDependsOn: filterInput.schemaConfig?.fieldVisibilityDependsOn,
+				websiteSettings: this.websiteSettings,
+				section: filterInput,
+				listOfCustomizedFilters: this.listOfCustomizedFilters,
+			})
+		);
 	}
 
 	handleFilterOptionsTypes(aggregation: Aggregations, filterInput: DynamicInput): void {
@@ -261,7 +328,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					hideTopLabel: true,
 					custom_hint: '',
 					custom_hint_variable: '',
-					isFilterField: true,
 				};
 
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
@@ -288,34 +354,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
-		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
+		if (event.filterInput?.dataSource) {
+			this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
+		}
 	}
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
 		const loadData = {
-			orgStructure: () => {
-				const param = { search: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
-
-				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
-					const filterOptions = filterInput.options;
-					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
-						return {
-							_id: orgStructure._id,
-							label: orgStructure.name,
-							option: this.getFieldTranslation.transform(orgStructure),
-						};
-					});
-					this.loadDataOnScroll({
-						filterInput,
-						page: param.page,
-						loadMoreContent,
-						nextPage: data.nextPage,
-						filterOptions,
-					});
-					filterInput.keyReference = Math.random();
-				});
-			},
-
 			interviewJobTitle: () => {
 				return this.jobListService
 					.getInterviewJobTitles({
@@ -349,7 +394,20 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			sharedOffersJobTitles: () => {
-				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const queryParams = this.route.snapshot.queryParams;
+				const sharedOffersType = this.route.snapshot.data?.sharedType;
+				const offer_status = queryParams.status;
+				const param = {
+					term: name,
+					...(!!sharedOffersType && {
+						active: true,
+						shared_with_candidate: sharedOffersType === SHARED_OFFERS_TYPES.WITH_CANDIDATE,
+					}),
+					page: this.getPageForScroll(filterInput, loadMoreContent),
+					...(offer_status && {
+						offer_status,
+					}),
+				};
 				return this.jobListService.getOfferJobTitles(param).subscribe(data => {
 					const filterOptions = filterInput.options;
 					filterInput.options = data.docs.map((option: { title: string }) => {
@@ -390,38 +448,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
-			userRole: () => {
-				const param = {
-					...filterInput.schemaConfig?.params,
-					name,
-					page: this.getPageForScroll(filterInput, loadMoreContent),
-				};
-
-				return this.rolesService.get(param).subscribe(data => {
-					const filterOptions = filterInput.options;
-					filterInput.options = data.docs?.map((role: Role) => {
-						return {
-							_id: role._id,
-							option:
-								role?.fixed && role?.translations
-									? role.translations?.[this.userLanguage]?.name
-									: role.name,
-							label:
-								role?.fixed && role?.translations
-									? role.translations?.[this.userLanguage]?.name
-									: role.name,
-						};
-					});
-					this.loadDataOnScroll({
-						filterInput,
-						page: param.page,
-						loadMoreContent,
-						nextPage: data.nextPage,
-						filterOptions,
-					});
-					filterInput.keyReference = Math.random();
-				});
-			},
 			// userOrganizationStructure: () => {
 			// 	return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
 			// 		(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
@@ -444,29 +470,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					});
 					filterInput.keyReference = Math.random();
 				});
-			},
-			recruiterName: () => {
-				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
-				return this.usersService
-					.getUsersList({ role_key: 'recruiter', status: 'all', ...param })
-					.subscribe((usersList: UsersList) => {
-						const filterOptions = filterInput.options;
-						filterInput.options = usersList?.docs?.map((user: User) => {
-							return {
-								_id: user._id,
-								option: user.full_name || '',
-								label: user.full_name,
-							};
-						});
-						this.loadDataOnScroll({
-							filterInput,
-							page: param.page,
-							loadMoreContent,
-							nextPage: usersList.nextPage,
-							filterOptions,
-						});
-						filterInput.keyReference = Math.random();
-					});
 			},
 			jobStatus: () => {
 				return this.jobPostListService.getStatuses().subscribe(data => {

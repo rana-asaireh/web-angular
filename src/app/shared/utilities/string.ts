@@ -1,4 +1,5 @@
 import { URL_REGEX } from '@shared/constants/regex';
+import { escapeAmperSand } from '@shared/scripts/ng-select/value-utils';
 
 export function lowerCase(str: string): string {
 	return str.toLowerCase();
@@ -134,8 +135,11 @@ export function replaceAllTemplateVariablesOccurrences(
 	if (!stringToBeReplaced) {
 		return '';
 	}
+
+	const stringEncoded =
+		typeof stringToBeReplaced === 'string' ? escapeAmperSand(stringToBeReplaced) : stringToBeReplaced;
 	// Escape any special characters in the stringToBeReplaced to ensure that they are treated as literal characters in the regex.
-	const regex = toGlobalRegex({ regex: stringToBeReplaced });
+	const regex = toGlobalRegex({ regex: stringEncoded });
 	return content.replace(regex, valueToReplace || '');
 }
 
@@ -193,4 +197,24 @@ export function decodeHtmlEntities({ str }: { str: string }) {
 	const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
 
 	return doc.body.textContent || doc.body.innerText || '';
+}
+
+/**
+ * Removes any HTML tags from a string value while preserving the plain text content.
+ *
+ * This utility is intentionally lightweight and DOM-independent:
+ * - It ONLY strips HTML tags (`<tag>` / `</tag>`).
+ *
+ * Usage intent:
+ * - Protect form submissions from accidental or malicious HTML injection.
+ * - Preserve user-entered text without altering regex-validated or structured inputs.
+ *
+ * Important:
+ * - Should NOT be used on fields that rely on pattern-based (regex) validation.
+ *
+ * @param value - Raw input string that may contain HTML tags
+ * @returns Plain text string with all HTML tags removed and trimmed
+ */
+export function stripHtmlTags({ value }: { value: string }): string {
+	return value.replace(/<\/?[^>]+(>|$)/g, '').trim();
 }

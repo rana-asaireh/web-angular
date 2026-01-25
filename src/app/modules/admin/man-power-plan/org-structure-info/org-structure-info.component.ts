@@ -7,6 +7,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
+import { OrgUnitsFormatService } from '@shared/services/org-units-format.service';
 
 @Component({
 	selector: 'hyr-org-structure-info',
@@ -31,6 +32,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 		public translateService: TranslateService,
 		private modal: NgbModal,
 		private getFieldTranslation: getFieldTranslationPipe,
+		private orgUnitsFormatService: OrgUnitsFormatService,
 	) {}
 
 	ngOnChanges(change: SimpleChanges): void {
@@ -63,14 +65,8 @@ export class OrgStructureInfoComponent implements OnChanges {
 
 	formatUnits(): void {
 		if (this.showAs === 'withCommas') {
-			this.formattedUnits = this.jobPost?.basic_details?.org_structure_units.map((unit, i, unitsArr) =>
-				(
-					(unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) ||
-					unit.name
-				)
-					.trim()
-					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma_v4')),
-			);
+			const orgUnits = this.jobPost?.basic_details?.org_structure_units || [];
+			this.formattedUnits = this.orgUnitsFormatService.formatUnits(orgUnits);
 		} else {
 			this.jobPost?.basic_details?.org_structure_units.forEach(unit =>
 				this.formattedUnitsAndLevels?.push({

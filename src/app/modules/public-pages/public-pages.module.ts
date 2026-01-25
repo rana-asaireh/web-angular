@@ -25,6 +25,10 @@ import { ReferenceCheckFeedbackFormComponent } from './reference-check-feedback-
 import { EducationInformationEasyApprovalSchemaComponent } from './quick-shared-approve/components/easy-approval-education-information/education-information-easy-approval-schema.component';
 import { AdminAccessRequestInfoComponent } from '../v2/admin-access-requests/components/admin-access-request-info/admin-access-request-info.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FileViewerComponent } from './quick-shared-approve/components/shared-action-data/file-viewer/file-viewer.component';
+import { SharedEvaluationFormPreviewComponent } from './quick-shared-approve/components/shared-action-data/shared-evaluation-form-preview/shared-evaluation-form-preview.component';
+import { SharedEvaluationFormItemPreviewComponent } from './quick-shared-approve/components/shared-action-data/shared-evaluation-form-item-preview/shared-evaluation-form-item-preview.component';
+import { EvaluationFormModule } from '@modules/admin/evaluation-form/evaluation-form.module';
 
 @NgModule({
 	declarations: [
@@ -43,6 +47,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 		ReferenceCheckFeedbackFormComponent,
 		EducationInformationEasyApprovalSchemaComponent,
 		AdminAccessRequestInfoComponent,
+		FileViewerComponent,
+		SharedEvaluationFormPreviewComponent,
+		SharedEvaluationFormItemPreviewComponent,
 	],
 	imports: [
 		CommonModule,
@@ -58,6 +65,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 		ProfileV2Module,
 		FormsModule,
 		ReactiveFormsModule,
+		EvaluationFormModule,
 	],
 })
 export class PublicPagesModule {}

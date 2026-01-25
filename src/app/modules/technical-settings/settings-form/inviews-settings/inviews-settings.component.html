@@ -9,10 +9,13 @@
 			(checkboxUpdated)="inviewsEnabledChanged($event.event.control.value)"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-4">
 		<hyr-dynamic-input-painter [inputData]="inviewsApiLink" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter [inputData]="inviewsPublicLink" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
 		<hyr-dynamic-input-painter [inputData]="inviewsClientId" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 	</div>
 </div>

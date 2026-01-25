@@ -9,6 +9,7 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { SharedCardsModule } from '../interviews/components/cards/cards.module';
 
 @NgModule({
 	declarations: [SharedProfileV2Component, SharedProfileHeaderV2Component],
@@ -21,6 +22,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		AnalyticsModule,
 		TranslateModule,
 		NgbTooltipModule,
+		SharedCardsModule,
 	],
 })
 export class SharedProfileV2Module {}

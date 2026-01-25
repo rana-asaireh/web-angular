@@ -21,7 +21,7 @@ import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
-import { NextJsIntegrationService } from '../integrations/next-js-integration.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 
 declare global {
 	interface Window {
@@ -46,7 +46,7 @@ export class CurrentUserService {
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	hostname = window.location.hostname;
-	previousUserDataSetId?: number;
+	currentUserDataSetId?: number;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -56,7 +56,7 @@ export class CurrentUserService {
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
-		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
+		this.currentUserDataSetId = this.getUserData()?.userDataSetId;
 	}
 
 	async switchPreferredLanguage(lang: string): Promise<void> {
@@ -235,30 +235,62 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(userData: UserData, rememberUser: boolean | string, isWithHandlingUserDataSetId = true): void {
-		this.clearUserDataAndSessionFromLocalStorage();
-		if (isWithHandlingUserDataSetId) {
-			this.handleUserDataSetId(userData);
-		}
-		if (rememberUser) {
-			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
-			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
+	setUserData(
+		userData: UserData,
+		rememberUser: boolean | string,
+		isWithHandlingUserDataSetId = true,
+		setUserCookie = true,
+		callback?: () => void,
+	): void {
+		const shouldRemember = Boolean(rememberUser);
+		const handleUserDataProcess = () => {
+			this.clearUserDataAndSessionFromLocalStorage();
+			if (isWithHandlingUserDataSetId) {
+				this.handleUserDataSetId(userData);
+			}
+
+			if (shouldRemember) {
+				this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
+				this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
+			} else {
+				this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
+				this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
+			}
+			callback?.();
+		};
+		if (setUserCookie) {
+			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember, callback: handleUserDataProcess });
 		} else {
-			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
-			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
+			handleUserDataProcess();
 		}
+
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
 	handleUserDataSetId(userData: UserData): void {
 		const random = Math.random();
-		if (!this.previousUserDataSetId) {
-			this.previousUserDataSetId = random;
-			userData.userDataSetId = random;
-		} else {
-			this.previousUserDataSetId = userData.userDataSetId;
-			userData.userDataSetId = random;
-		}
+		this.currentUserDataSetId = random;
+		userData.userDataSetId = random;
+	}
+
+	/**
+	 * Sets user cookie for Next.js integration with automatic error handling
+	 * Uses finalize to ensure it doesn't affect the main login process
+	 */
+	private setUserCookieForNextJs({
+		userData,
+		rememberMe,
+		callback,
+	}: {
+		userData: UserData;
+		rememberMe: boolean;
+		callback?: () => void;
+	}): void {
+		this.nextJsIntegrationService.setCurrentUserCookie({ userData, rememberMe }).subscribe(() => {
+			if (callback) {
+				callback();
+			}
+		});
 	}
 
 	// clear user data and session from localStorage
@@ -300,8 +332,9 @@ export class CurrentUserService {
 		const currentUserData = this.getUserData();
 		currentUserData.user.profile_picture = profilePicture;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe, false);
-		this.profilePictureObservable.next(profilePicture);
+		this.setUserData(currentUserData, rememberMe, false, true, () =>
+			this.profilePictureObservable.next(profilePicture),
+		);
 	}
 
 	// publish user data to subscribers
@@ -399,6 +432,7 @@ export class CurrentUserService {
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {
+		const userData = this.getUserData()?.user;
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (
@@ -417,16 +451,22 @@ export class CurrentUserService {
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					return 'admin/man-power-plan/shared-profiles';
+					if (userData?.can_receive_applicant) {
+						return 'admin/man-power-plan/shared-profiles';
+					} else {
+						return '/admin/man-power-plan/jobs-requisitions';
+					}
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
 				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
-					return 'admin/man-power-plan/shared-applicants';
+					return 'admin/man-power-plan/shared-applicants/pending';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
+				} else if (this.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+					return 'admin/man-power-plan/published-jobs';
 				} else {
 					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
 						this.hasPermission(role[0]),
@@ -434,16 +474,17 @@ export class CurrentUserService {
 					if (path) {
 						return path;
 					} else {
-						const link: string | undefined = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
+						const link = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
 							role =>
 								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
 								this.hasPermission(role[0]),
 						)?.[1].link;
+
 						return link || 'admin/no-permission';
 					}
 				}
+
 			case USER_TYPES.JOB_SEEKER:
-				const userData = this.getUserData().user;
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
 				} else if (userData.completed) {
@@ -511,11 +552,18 @@ export class CurrentUserService {
 	 * set user's multi-factor authentication true or false
 	 * @returns void
 	 */
-	setMultiFactorAuthentication(isMfaEnabled: boolean): void {
+	setMultiFactorAuthentication({
+		isMfaEnabled,
+		isWithHandlingUserDataSetId = true,
+	}: {
+		isMfaEnabled: boolean;
+		isWithHandlingUserDataSetId?: boolean;
+	}): void {
 		const currentUserData = this.getUserData();
 		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe);
+
+		this.setUserData(currentUserData, rememberMe, isWithHandlingUserDataSetId);
 	}
 
 	canDoActionOnJobApplication(): boolean {
@@ -668,6 +716,7 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
+		return;
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');

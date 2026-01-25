@@ -32,7 +32,7 @@
         "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
         "comparison_order": "Allowed Grade Difference",
-        "job_level_mismatch_comparison_order": "Allowed Grade Difference (job level mismatch)",
+        "job_level_mismatch_comparison_order": "Allow Job Grade Mismatch",
         "is_job_level_related": "Is Job Level Related"
         },
     "sorting_criteria": {
@@ -258,6 +258,8 @@
         }
     },
     "dropdown_values": {
+        "nationality_AR":"Nationality (Arabic)",
+        "nationality_EN":"Nationality (English)",
         "coordinator_name" :"Coordinator’s Name",
         "coordinator_phone_number" :"Coordinator’s Phone Number",
         "logo":"Logo",
@@ -368,6 +370,7 @@
         "specialties-types": "Specialties Types",
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
+        "cancellation_reasons": "Cancellation Reasons",
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",
@@ -673,6 +676,7 @@
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
+        "jobOffer_show_hiring_process_documents_under_offer": "View Documents Under Offer",
         "stageBuilder_create": "Stage Builder - Create",
         "stageBuilder_forJobPost": "Stage Builder - List for Job Post",
         "stageBuilder_manage_cc_stakeholder": "Stage Builder - Manage CC Stakeholders",
@@ -799,7 +803,7 @@
         "hospitals":"Hospitals",
         "hospitals_list":"Hospital - List",
         "hospital":"Hospital",
-        "hospital_create":"Hospital - Create",
+        "hospitals_create":"Hospital - Create",
         "hospitals_update":"Hospital - Update",
         "hospitals_delete":"Hospital - Delete",
         "stageTemplate_list":"Stage Template - List",
@@ -920,7 +924,6 @@
         "noticePeriods_delete": "Notice Periods Delete ",
         "exportableFields": "Exportable Fields",
         "exportableFields_list": "Exportable Fields List",
-        "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
         "jobApplication_share_with_agency":"Job Applications - Share with Agency",
         "jobApplication_team_feeds" : "Job Applications - Team Feeds",
@@ -994,7 +997,7 @@
         "companyType_delete":"company Type - delete",
         "companyType_update":"company Type - update",
         "companyType_create":"company Type - create",
-        "jobApplication_bulk_feedback_check_excel_payload":"jobApplication bulk feedback check excel payload",
+        "jobApplication_bulk_feedback_check_excel_payload":"job Application bulk feedback check excel payload",
         "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
         "companyType":"Company Type",
         "companySize":"Company Size",
@@ -1216,6 +1219,7 @@
         "unit.add_extra_approvers": "Add Extra Approvers",
         "unit.edit_extra_approvers": "Edit Extra Approvers",
         "unit.name": "Name",
+        "unit.BusinessPartner": "Business Partner",
         "unit.ogr_structure": "Ogr Structure",
         "unit.levels": "Levels",
         "unit.parent_v1": "Parent",
@@ -1238,6 +1242,7 @@
         "no_units_found": "No Units Found",
         "no_approvers": "No Approvers",
         "no_hiring_managers": "No Hiring Managers",
+        "no_business_partners": "No Business Partners",
         "organization_settings": "Organization Settings",
         "offer_approvers": "Offer Approvers",
         "job_vacancy_approvers": "Job Vacancy Approvers"
@@ -1489,7 +1494,8 @@
         "email_trigger_based_on": "Email Trigger Based On",
         "num_of_days": "Number of Days",
         "num_of_hours": "Number of Hours",
-        "configure_timing_for_email": "Configure Timing for Email"
+        "configure_timing_for_email": "Configure Timing for Email",
+        "rejection_reason_prefix": "We’d like to share that this decision was based on:"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1578,6 +1584,7 @@
         "skip_candidate_action_v2": "Skip Candidate Action (No Action Required from Candidates)",
         "salary_scale_approvers_v2":"Use Salary Scale Approvers (This Will Override Offer Requisition Workflow)",
         "all_approvers_signature_required_v3": "Signature of All Approvers in Offer Requisition Required",
+        "number_of_last_approvers_signature_required": "Number of Required Last Approvers Signatures",
         "salary_to_be_offered_v2":"Use Basic Salary Offered in Previous Stage",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
@@ -1932,7 +1939,8 @@
         "minimum_number_of_references": "Minimum Number Of References",
         "form_description_en_label": "Description - English",
         "form_description_ar_label": "Description - Arabic",
-        "click_here": "Click Here"
+        "click_here": "Click Here",
+        "default_value": "Default Value"
     },
     "dictionary": {
         "Multi employer":"Multi Employer",

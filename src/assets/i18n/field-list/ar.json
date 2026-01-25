@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "stage_templates": "قالب المراحل",
+        "last_stage": "آخر مرحلة",
         "Is Internal": "مرشح داخلي",
         "on_hold":"قائمة التعليق",
         "from_internal_data_hub" : "من مركز البيانات الداخلي",
@@ -50,7 +52,6 @@
         "show_more": "المزيد",
         "show_less_v1": "عرض اقل",
         "search": "ابحث",
-        "budget_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "budgeted_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "jobs_requisitions_v2": "طلبات العمل",
         "published_jobs": "الوظائف المنشورة",
@@ -360,7 +361,8 @@
         "country_of_issue": "بلد الاصدار",
         "action_type": "نوع اﻹجراء",
         "module": "الوحدة",
-        "budget_vacancy_approval": "الموافقة على الوظائف الشاغرة",
+        "requisition_type": "نوع الطلب",
+        "budgeted_vacancy_approval": "الموافقة على الوظائف الشاغرة",
         "XLSX": "Xlsx",
         "XLS": "Xls",
         "PDF": "Pdf",
@@ -368,6 +370,7 @@
         "DOCX": "Docx",
         "IMAGE": "Images",
         "VIDEO": "Videos",
-        "subject": "الموضوع"
+        "subject": "الموضوع",
+        "limited_alignment": "مطابقة محدودة"
     }
 }

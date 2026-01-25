@@ -53,7 +53,11 @@
 			{{ 'talent_acquisition.reason_v2' | translate }}
 		</p>
 		<span *ngIf="lastActionResponse?.by" class="fs-14 mb-1">
-			{{ 'talent_acquisition.by' | translate }}: {{ lastActionResponse?.by?.name }}
+			{{ 'talent_acquisition.by' | translate }}:
+			<hyr-user-full-name
+				[user]="lastActionResponse?.by"
+				[delegatee]="lastActionResponse?.delegatee"
+			></hyr-user-full-name>
 		</span>
 		<hyr-date class="font-italic fs-14" [date]="lastActionResponse?.at"></hyr-date>
 	</div>

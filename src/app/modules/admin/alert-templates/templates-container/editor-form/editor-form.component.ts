@@ -22,7 +22,6 @@ import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { cloneTemplateDataObject } from '@shared/utilities/helpers';
 import { Subscription } from 'rxjs';
-import { EditorConfig } from '@shared/models/editor.model';
 import { DateTimeCounterModalComponent } from '../date-time-counter-modal/date-time-counter-modal.component';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
@@ -52,7 +51,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() checklistVariables: string[] = [];
 	@Output() selectedLanguageChange = new EventEmitter<string>();
 	isDelayShown?: Boolean;
-	editorContent = '';
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
 	logo!: LogoTheme;
@@ -133,10 +131,18 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	ALERT_TYPE = ALERT_TYPE;
 	templateDataClone: AlertTemplate | null = null;
 	subscriptions: Subscription[] = [];
-	editorConfig: EditorConfig = {
-		shouldConvertUrl: true,
-		excludedPlugins: ['fullpage'],
-		removeScriptHost: false,
+	editorInput: DynamicInput = {
+		key: 'content',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		validations: { exists: true },
+		config: {
+			editorConfig: {
+				shouldConvertUrl: true,
+				excludedPlugins: ['fullpage'],
+				removeScriptHost: false,
+			},
+		},
 	};
 
 	constructor(
@@ -255,6 +261,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			schedule_email_enabled,
 			schedule_email_config,
 		} = this.templateData || {};
+
 		const {
 			subject,
 			name: nameControl,
@@ -265,6 +272,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			delay_enabled_toggle: delayEnabledToggleControl,
 			enable_send_email: enableSendEmailControl,
 			emailTiming: emailTimingControl,
+			content: editorContentControl,
 			dateTime,
 		} = this.formGroup.controls;
 		const currentFormValues = this.formGroup.getRawValue();
@@ -277,11 +285,15 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			notification_translations?.[this.selectedLanguage]?.notification_title || '',
 		);
 		notificationEnabledControl?.patchValue(!!notification_enabled);
-		this.editorContent = this.getEditorContent({
+		const editorContent = this.getEditorContent({
 			templateData: this.templateData,
 			alertType: this.alertType,
 			lang: this.selectedLanguage,
 		});
+		editorContentControl?.markAsUntouched();
+		editorContentControl?.patchValue(editorContent);
+		this.editorInput.answer = editorContent ? [editorContent] : [];
+
 		this.subjectValue =
 			this.alertType === ALERT_TYPE.NOTIFICATION
 				? this.formGroup.controls.notification_title?.value || ''
@@ -313,13 +325,14 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 	}
 
 	preview(): void {
+		const { content, subject } = this.formGroup.value;
 		this.previewEmailClicked.emit({
 			...this.templateData,
 			translations: {
 				...this.templateData.translations,
 				[this.selectedLanguage]: {
-					content: this.editorContent,
-					subject: this.formGroup.controls.subject?.value,
+					content,
+					subject,
 				},
 			},
 		});
@@ -356,11 +369,13 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 					this.templateData.notification_content = res.notification_content;
 					this.templateData.translations = res.translations;
 					this.templateData.notification_translations = res.notification_translations;
-					this.editorContent = this.getEditorContent({
-						templateData: this.templateData,
-						alertType: this.alertType,
-						lang: this.selectedLanguage,
-					});
+					this.formGroup.controls.content?.patchValue(
+						this.getEditorContent({
+							templateData: this.templateData,
+							alertType: this.alertType,
+							lang: this.selectedLanguage,
+						}),
+					);
 					this.formGroup.controls.subject?.patchValue(
 						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
 					);
@@ -395,10 +410,6 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		return editorContent;
 	}
 
-	editorContentChanged(editorContent: string): void {
-		this.editorContent = editorContent;
-	}
-
 	onSubmit(): void {
 		const updateData = {
 			...this.templateData,
@@ -412,7 +423,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			}
 			updateData.notification_translations[this.selectedLanguage] = {
 				...updateData.notification_translations[this.selectedLanguage],
-				notification_content: this.editorContent,
+				notification_content: this.formGroup.controls.content?.value,
 				notification_title: this.formGroup.controls.notification_title?.value,
 			};
 		} else {
@@ -422,11 +433,11 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 			}
 			updateData.translations[this.selectedLanguage] = {
 				...updateData.translations[this.selectedLanguage],
-				content: this.editorContent,
+				content: this.formGroup.controls.content?.value,
 				subject: this.formGroup.controls.subject?.value,
 			};
 			if (!this.templateData._id) {
-				updateData.content = this.editorContent;
+				updateData.content = this.formGroup.controls.content?.value;
 				updateData.subject = this.formGroup.controls.subject?.value;
 			}
 		}
@@ -463,14 +474,14 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		}
 		const { EMAIL, NOTIFICATION } = ALERT_TYPE;
 		const { translations, notification_translations } = this.templateData;
-
+		const editorContent = this.formGroup.controls?.content?.value || '';
 		if (this.alertType === EMAIL) {
 			this.templateData.translations = {
 				...translations,
 				[this.selectedLanguage]: {
 					...translations?.[this.selectedLanguage],
 					subject: this.subjectValue,
-					content: this.editorContent,
+					content: editorContent,
 				},
 			};
 			if (this.formGroup.get('enable_send_email')?.value) {
@@ -482,7 +493,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 				[this.selectedLanguage]: {
 					...notification_translations?.[this.selectedLanguage],
 					notification_title: this.subjectValue,
-					notification_content: this.editorContent,
+					notification_content: editorContent,
 				},
 			};
 		}
@@ -538,7 +549,7 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 
 		Object.assign(this.templateData, {
 			subject: this.subjectValue,
-			content: this.editorContent,
+			content: this.formGroup.controls?.content?.value,
 		});
 	}
 

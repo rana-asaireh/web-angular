@@ -13,6 +13,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { SurveyLayoutPreviewModalComponent } from './survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-survey-layout-editor',
@@ -22,7 +24,6 @@ import { SurveyLayoutPreviewModalComponent } from './survey-layout-preview/surve
 export class SurveyLayoutEditorComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	layoutVariables = ['${logo}', '${company_name}', '${content}'];
-	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.theme.name_of_layout_v1',
@@ -40,6 +41,12 @@ export class SurveyLayoutEditorComponent implements OnInit {
 			additionalClasses: 'd-flex justify-content-end',
 		},
 	});
+	editorInput: DynamicInput = {
+		key: 'content',
+		label: '',
+		type: INPUT_BUILDER_TYPES.EDITOR,
+		validations: { exists: true },
+	};
 	layoutId = '';
 	isLoading = false;
 
@@ -72,22 +79,17 @@ export class SurveyLayoutEditorComponent implements OnInit {
 	}
 
 	getLayout(id: string): void {
-		this.surveyLayoutService.getLayout(id).subscribe(data => {
+		this.surveyLayoutService.getLayout(id).subscribe(({ name, active, content }) => {
 			this.formGroup.patchValue({
-				name: data.name,
-				active: data.active,
+				name,
+				active,
+				content,
 			});
-			this.editorContent = data.content;
 		});
 	}
-
-	editorInputChanged(editorContent: string): void {
-		this.editorContent = editorContent;
-	}
-
 	preview(): void {
 		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, { size: 'xl', centered: true });
-		modal.componentInstance.content = this.editorContent;
+		modal.componentInstance.content = this.formGroup.value.content;
 		modal.result
 			.then(
 				() => {},
@@ -101,13 +103,6 @@ export class SurveyLayoutEditorComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
-			if (!this.editorContent) {
-				this.toastService.show(
-					this.translateService.instant('settings.theme.please_fill_in_the_layout_editor'),
-					{ classname: 'bg-danger text-light' },
-				);
-				return;
-			}
 			if (this.layoutId) {
 				// update
 				this.updateSurveyLayout(this.layoutId);
@@ -120,10 +115,11 @@ export class SurveyLayoutEditorComponent implements OnInit {
 
 	createSurveyLayout(): void {
 		this.isLoading = true;
+		const { name, content, active } = this.formGroup.value;
 		const surveyLayout: SurveyLayout = {
-			name: this.formGroup.value.name,
-			content: this.editorContent,
-			active: this.formGroup.value.active || false,
+			name,
+			content,
+			active: active || false,
 			variables: this.layoutVariables,
 		};
 		this.surveyLayoutService.createLayout(surveyLayout).subscribe(
@@ -144,10 +140,11 @@ export class SurveyLayoutEditorComponent implements OnInit {
 
 	updateSurveyLayout(id: string): void {
 		this.isLoading = true;
+		const { name, content, active } = this.formGroup.value;
 		const layoutData: SurveyLayout = {
-			name: this.formGroup.value.name,
-			content: this.editorContent,
-			active: this.formGroup.value.active || false,
+			name,
+			content,
+			active: active || false,
 			variables: this.layoutVariables,
 		};
 		this.surveyLayoutService.updateLayout(id, layoutData).subscribe(

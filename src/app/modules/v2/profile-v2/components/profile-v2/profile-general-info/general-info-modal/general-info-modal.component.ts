@@ -219,6 +219,7 @@ export class GeneralInfoModalComponent implements OnInit {
 				validations: {
 					...this.cv.validations,
 					...cvField.validations,
+					isIn: this.cv.validations?.isIn,
 				},
 			};
 		}

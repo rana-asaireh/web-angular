@@ -97,7 +97,7 @@
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
 	</div>
 </div>
-<div *ngIf="!interview && !interviewSlot" class="text-headings fs-16">
+<div *ngIf="!interview && !interviewSlot && isLoading" class="text-headings fs-16">
 	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 </div>
 <hyr-interview-details

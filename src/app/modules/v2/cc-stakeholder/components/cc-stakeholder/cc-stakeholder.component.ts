@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
-import { CC_STAKEHOLDERS_DROPDOWN_KEY } from '@shared/constants/stages';
+import { CC_STAKEHOLDERS_DROPDOWN_KEY, CC_STAKEHOLDERS_KEY } from '@shared/constants/stages';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { StakeholdersService } from './stakeholders.service';
@@ -19,6 +19,7 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 	@Input() isDropdownWithFullWidth = false;
 	@Input() showMainHint = true;
 	@Input() showStakeholderDropdown = false;
+	@Input() showOfficerOption = true;
 	isCcStakeholderDropdownVisible = false;
 
 	keyReference = 0;
@@ -34,10 +35,10 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.itemDetails?.currentValue) {
+		if (changes.itemDetails?.currentValue || changes?.showOfficerOption) {
 			this.initializeCcStakeholderCheckbox();
 			this.initializeCcStakeholderDropdown();
-			this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: true });
+			this.updatePermissionForStakeholdersDropdown({ firstTimeLoad: false });
 		}
 	}
 
@@ -52,8 +53,11 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 	}
 
 	initializeCcStakeholderCheckbox(): void {
+		const currentCCstakeHolderValue = this.formGroup?.value?.[CC_STAKEHOLDERS_KEY];
 		this.ccStakeholders = this.stakeholderService.initializeCcStakeholderCheckbox({
-			ccStakeholderValue: !!this.itemDetails?.cc_stakeholders,
+			ccStakeholderValue: [false, true].includes(currentCCstakeHolderValue)
+				? currentCCstakeHolderValue
+				: !!this.itemDetails?.cc_stakeholders,
 			formGroup: this.formGroup,
 			showMainHint: this.showMainHint,
 		});
@@ -64,6 +68,8 @@ export class CcStakeholderComponent implements OnInit, OnChanges {
 			itemDetails: this.itemDetails,
 			showStakeholderCheckbox: this.showStakeholderCheckbox,
 			canAddEmail: this.canAddEmail,
+			showOfficerOption: this.showOfficerOption,
+			stakeHoldersControlValue: this.formGroup.value?.[CC_STAKEHOLDERS_DROPDOWN_KEY],
 		});
 	}
 

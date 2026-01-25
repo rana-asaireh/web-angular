@@ -15,7 +15,6 @@ export class EditApproversApproverItemComponent implements OnInit {
 	@Input() officerOptions: Option[] = [];
 	@Input() approverIndex = 0;
 	@Input() allowedApprovers: string[] = [];
-	@Input() inchargeOfficers: string[] = [];
 	approverInput!: DynamicInput;
 	officerApproverInput?: DynamicInput;
 	approversList!: Option[];
@@ -29,7 +28,6 @@ export class EditApproversApproverItemComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.filterOfficerApproversOptions();
 		this.createApproverList();
 		this.initializeInputs();
 	}
@@ -40,14 +38,6 @@ export class EditApproversApproverItemComponent implements OnInit {
 			return;
 		}
 		this.createOfficerApproverInput({ answer: this.getOfficerApproverInputDefaultAnswer() });
-	}
-
-	filterOfficerApproversOptions() {
-		// only for first approver
-		if (this.approverIndex) {
-			return;
-		}
-		this.officerOptions = this.officerOptions.filter(({ _id }) => !this.inchargeOfficers?.includes(_id));
 	}
 
 	onApproverChanged({ value }: { value: string[] }): void {

@@ -24,7 +24,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
@@ -37,7 +37,6 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
-import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -74,6 +73,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
 	@Output() rejectAcceptInterviewDefault: EventEmitter<any> = new EventEmitter();
 	@Output() interviewModalClosed: EventEmitter<void> = new EventEmitter();
+	@Output() setIsInterviewLoading: EventEmitter<boolean> = new EventEmitter<boolean>();
 	@Output() suggestDatesSubmitted: EventEmitter<void> = new EventEmitter();
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	selectedInterview: InterviewGETModel | null = null;
@@ -222,25 +222,31 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 	}
 
 	loadInterview(jobApplicationId: string): void {
+		this.setIsInterviewLoading.emit(true);
 		this.jobsService
 			.getActiveInterview(jobApplicationId, {
 				active_interview: 'active',
 				stage: this.jobItem.current_stage.stage._id,
 			})
-			.subscribe(data => {
-				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
-				this.interview = responseData.docs[0];
-				if (this.interview) {
-					this.fillInterviewData();
-				}
-				this.isLoading = false;
+			.subscribe({
+				next: data => {
+					const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
+					this.interview = responseData.docs[0];
+					if (this.interview) {
+						this.fillInterviewData();
+					}
+					this.setIsInterviewLoading.emit(false);
+					this.isLoading = false;
+				},
+				error: () => {
+					this.setIsInterviewLoading.emit(false);
+					this.isLoading = false;
+				},
 			});
 	}
 
 	fillInterviewData(): void {
-		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
-		this.timeZoneOffset =
-			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+		this.timeZoneOffset = this.timeZoneService.getTimezoneOffset(this.interview.details.timezone);
 		this.interviewEndTime = new Date(this.interview.details.time);
 		this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
 		this.slots = this.interview.slots.sort(
@@ -412,13 +418,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		this.interviewActionModal.result.finally(() => {
 			this.resetAndCloseInterviewLoading();
 		});
-	}
-
-	reasonFormSubmitted(modal: NgbActiveModal): void {
-		this.reasonForm.markAllAsTouched();
-		if (this.reasonForm.valid) {
-			modal.close();
-		}
 	}
 
 	selectInterviewTime(): void {

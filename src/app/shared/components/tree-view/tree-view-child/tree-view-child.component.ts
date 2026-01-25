@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Admin } from '@shared/models/admin.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-tree-view-child',
@@ -14,10 +15,13 @@ export class TreeViewChildComponent implements OnInit {
 	@Output() deleteBtnClicked = new EventEmitter<any>();
 	isApproverCycleForOfferRequisitionEnabled!: boolean;
 	isJobVacancyApproverCycleEnabled!: boolean;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+
 		this.loadWebsiteSettings();
 	}
 
@@ -75,7 +79,7 @@ export class TreeViewChildComponent implements OnInit {
 			this.toggleBtnClicked.emit({ item, expand: true });
 		}
 	}
-	getHiringApproversNames(list: Admin[]): string[] {
+	getUsersFullNames(list: Admin[]): string[] {
 		return list.map(item => {
 			return item.full_name;
 		});

@@ -62,15 +62,15 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
-			canShowJobType: this.jobPermissions.canSuggest || this.jobPermissions.canSeeVacancyDropDown,
-		});
 	}
 
 	getWebsiteSettings(): void {
 		let subscriptionGotData = false;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
+		this.budgetVacanciesSchema = getJobsBudgetVacanciesSchema({
+			canShowJobType: this.jobPermissions.canSuggest || this.jobPermissions.canSeeVacancyDropDown,
+		});
 		// To not call listener twice.
 		if (Object.keys(this.websiteSettings).length && !subscriptionGotData) {
 			subscriptionGotData = true;
@@ -193,6 +193,13 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		} else {
 			delete this.params?.suggested;
 		}
+
+		this.jobPostListService.setJobPostDefaultParams({
+			schema: this.budgetVacanciesSchema,
+			params: {
+				[this.vacancyType]: true,
+			},
+		});
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,

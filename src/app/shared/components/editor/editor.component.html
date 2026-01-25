@@ -2,9 +2,7 @@
 	<editor
 		[init]="config"
 		[disabled]="isDisabled || !!customConfigurations?.readOnly"
-		[(ngModel)]="editorData"
 		[formControlName]="inputSchema.key"
-		(ngModelChange)="inputChanged()"
 	></editor>
 </form>
 

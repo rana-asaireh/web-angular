@@ -225,6 +225,7 @@
         "type_something_and_search_for_candidates": "Type something and search for candidates",
         "mb_are_accepted":"MB are accepted.",
         "comma_v4":", ",
+        "comma_arabic": "، ",
         "export_to_excel_message": "Generating report is in progress, It will be send to your email",
         "mb_are_accepted_v1":"MB are accepted",
         "approved": "Approved",
@@ -250,6 +251,12 @@
         "delete_banned_candidate_modal_body":"Are You Sure You Want to Delete This Ban?",
         "candidate_banned_successfully": "Candidate was successfully banned",
         "banned_candidate_updated_successfully": "Ban record updated successfully",
-        "candidate_unbanned_successfully": "Candidate was successfully unbanned"
+        "candidate_unbanned_successfully": "Candidate was successfully unbanned",
+        "user_type":{
+            "Jobseeker": "Jobseeker",
+            "Admin": "Admin",
+            "Agency": "Agency",
+            "SystemUser": "System User"
+        }
     }
 }

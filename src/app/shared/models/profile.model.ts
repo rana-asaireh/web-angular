@@ -117,6 +117,7 @@ export interface Profile {
 	type: string;
 	_id: string;
 	draft_registration: DraftRegistrationStep[];
+	ai_parsed_data?: DraftRegistrationProfile;
 	first_name: string;
 	last_name: string;
 	full_name: string;
@@ -176,7 +177,7 @@ export interface Profile {
 	from_internal_database?: boolean;
 	blacklisted: boolean;
 	uae_pass_profile_id?: string;
-	skype_id?: string;
+	microsoft_teams_url?: string;
 	linkedin_url?: string;
 	facebook_url?: string;
 	twitter_url?: string;

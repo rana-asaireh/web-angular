@@ -17,6 +17,7 @@ export const APPLICATION_STAGES = {
 	UNDER: 'Under Offer',
 	HIRED: 'Hired',
 	ON: 'On Boarding',
+	SUCCESSFUL: 'Successful',
 	UNSUCCESSFUL: 'Unsuccessful',
 	JUNK: 'Junk',
 };
@@ -46,6 +47,7 @@ export const STAGE_ACTIONS = {
 	ASSESSMENT: 'assessment',
 	WEIGHTED_FORM: 'weighted_form',
 	HR_AVATAR_INTEGRATION: 'hr_avatar_integration',
+	SHL: 'Shl',
 };
 
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';

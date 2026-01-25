@@ -62,6 +62,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusRejected = false;
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
+	isOfferApproverStatusPending = false;
 	isCandidateOfferStatusExpired = false;
 	isLoading = false;
 	isRequiredApproveOfferFieldsLoading = false;
@@ -365,6 +366,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			isCandidateStatusRejected,
 			isCandidateStatusAccepted,
 			isCandidateStatusPending,
+			isOfferApproverStatusPending,
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
@@ -387,6 +389,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isCandidateStatusRejected = isCandidateStatusRejected;
 			this.isCandidateStatusAccepted = isCandidateStatusAccepted;
 			this.isCandidateStatusPending = isCandidateStatusPending;
+			this.isOfferApproverStatusPending = isOfferApproverStatusPending;
 			this.isCandidateOfferStatusExpired = isCandidateOfferStatusExpired;
 		}
 		this.isCandidateStatusesNotFound = isCandidateStatusesNotFound;

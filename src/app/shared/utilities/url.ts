@@ -12,3 +12,7 @@ export function getCurrentUrl(router: Router): string {
 	});
 	return currentUrl;
 }
+
+export function openLinkInNewTab({ link }: { link: string }): void {
+	window.open(link, '_blank');
+}

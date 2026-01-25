@@ -21,9 +21,12 @@
 							>{{ 'others.on' | translate }}
 							<hyr-date [date]="actionDate"></hyr-date>
 						</span>
-						<span class="text-capitalize font-weight-bold" *ngIf="shared.by?.full_name as userFullName">
+						<span class="text-capitalize font-weight-bold" *ngIf="shared.by?.full_name">
 							<span>{{ 'others.by' | translate }}</span>
-							{{ userFullName }}
+							<hyr-user-full-name
+								[user]="shared?.by"
+								[delegatee]="shared?.delegatee"
+							></hyr-user-full-name>
 						</span>
 					</div>
 				</div>

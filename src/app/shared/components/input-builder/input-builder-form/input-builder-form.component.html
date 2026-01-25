@@ -289,6 +289,16 @@
 				(dropdownChanged)="dropDownValueChanged($event)"
 			></hyr-form-input>
 		</div>
+		<hyr-dynamic-input-painter
+			*ngIf="
+				showDropdownDefaultValueInput &&
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES &&
+				selectedDropDownValue
+			"
+			[formGroup]="formGroup"
+			[inputData]="defaultValueInput"
+			[keyReference]="defaultValueKeyReference"
+		></hyr-dynamic-input-painter>
 	</div>
 
 	<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.UPLOAD" class="mt-3">

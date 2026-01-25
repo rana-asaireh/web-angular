@@ -126,6 +126,7 @@ export class ReferenceCheckFeedbackFormComponent implements OnInit {
 				reference_email: this.referenceEmail,
 				reference_feedback: this.feedbacksArray.value,
 				checklist_id: this.checklistId,
+				submitted_by_reference: true,
 			})
 			.subscribe(
 				() => {

@@ -38,6 +38,7 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
@@ -80,12 +81,12 @@ export class MainNavMenuService {
 
 				children: [
 					{
-						title: 'fields_list.budget_vacancies',
+						title: 'fields_list.budgeted_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
 						hasPermission: canViewBudgetedVacancies,
 					},
 					{
-						title: 'fields_list.budget_vacancy_approval',
+						title: 'fields_list.budgeted_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
 						hasPermission:
 							websiteSettings.job_vacancy_approver_cycle_enabled &&
@@ -110,6 +111,7 @@ export class MainNavMenuService {
 						title: 'fields_list.published_jobs',
 						link: '/admin/man-power-plan/published-jobs',
 						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.isSuperAdmin() ||
@@ -201,7 +203,10 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: !this.currentUserService.isSiteManager() && havePermissionToViewJobsTabs,
+						hasPermission:
+							!this.currentUserService.isSiteManager() &&
+							havePermissionToViewJobsTabs &&
+							this.canBusinessPartnerViewSharedOffers(),
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -642,6 +647,11 @@ export class MainNavMenuService {
 									{
 										title: 'settings.dropdown_values.rejection_reasons',
 										link: '/admin/dropdown-values/job-post/rejection-reasons',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.cancellation_reasons',
+										link: '/admin/dropdown-values/job-post/cancellation-reasons',
 										hasPermission: true,
 									},
 									{
@@ -1199,7 +1209,10 @@ export class MainNavMenuService {
 
 	//TODO: to try unify with getUserDefaultPage function
 	getJobsDefaultPage(): string {
-		if (
+		const budgetVacanciesPage = `/admin/man-power-plan/budget-vacancies`;
+		if (this.currentUserService.isSuperAdmin()) {
+			return budgetVacanciesPage;
+		} else if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
 		) {
@@ -1208,13 +1221,15 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
-			return '/admin/man-power-plan/budget-vacancies';
+			return budgetVacanciesPage;
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
 			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+			return '/admin/man-power-plan/published-jobs';
 		}
-		return '/admin/man-power-plan/budget-vacancies';
+		return budgetVacanciesPage;
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {
@@ -1227,5 +1242,21 @@ export class MainNavMenuService {
 	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());
+	}
+
+	canBusinessPartnerViewSharedOffers(): boolean {
+		const isBusinessPartner = this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key);
+		const hasOtherRoles =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+		if (isBusinessPartner && !hasOtherRoles) {
+			return false;
+		}
+		return true;
 	}
 }

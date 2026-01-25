@@ -44,11 +44,14 @@ export class JobTemplatesSubmitComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isLoading = true;
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
 		if (this.id) {
 			this.loadTemplateData();
+		} else {
+			this.isLoading = false;
 		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -61,9 +64,15 @@ export class JobTemplatesSubmitComponent implements OnInit {
 	}
 
 	loadTemplateData(): void {
-		this.templateService.getTemplate(this.id).subscribe((data: JobTemplate) => {
-			this.data = data;
-			this.translations = data.translations;
+		this.templateService.getTemplate(this.id).subscribe({
+			next: (data: JobTemplate) => {
+				this.data = data;
+				this.translations = data.translations;
+				this.isLoading = false;
+			},
+			error: () => {
+				this.isLoading = false;
+			},
 		});
 	}
 
@@ -89,6 +98,12 @@ export class JobTemplatesSubmitComponent implements OnInit {
 				return {
 					unit_id: event.org_structure_units[levelId],
 					admins: event.hiring_managers[levelId],
+				};
+			}),
+			business_partners: Object.keys(event.business_partners).map(levelId => {
+				return {
+					unit_id: event.org_structure_units[levelId],
+					admins: event.business_partners[levelId],
 				};
 			}),
 			approvers: Object.keys(event.approvers).map(levelId => {
@@ -164,9 +179,11 @@ export class JobTemplatesSubmitComponent implements OnInit {
 		this.formGroup.get('job_title')?.patchValue(this.translations[this.selectedLanguage]?.job_title);
 		this.formGroup.get('job_description')?.patchValue(this.translations[this.selectedLanguage]?.job_description);
 		this.formGroup.get('job_requirements')?.patchValue(this.translations[this.selectedLanguage]?.job_requirements);
+		this.isLoading = false;
 	}
 
 	changeLanguage(language: string): void {
+		this.isLoading = true;
 		if (language !== this.defaultLanguage) {
 			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(MAX_INPUT_CHARACTERS_LIMIT));
 		} else {

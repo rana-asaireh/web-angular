@@ -55,11 +55,14 @@ export class ApplicationProfileComponent implements OnInit {
 	}
 
 	getProfileSchema(): void {
+		const shouldHideExpectedMonthlySalary =
+			!!this.fields?.is_internal && this.websiteSettings?.hide_expected_monthly_salary_for_internal_candidates;
 		this.schema = this.profileSchemaService.getProfileSchema({
 			isHiringProcessProfile: true,
 			profileData: this.fields,
 			extendedFields: this.extendedFields,
 			pipeUtils: this.schemaUtils.pipe,
+			shouldHideExpectedMonthlySalary,
 		});
 	}
 

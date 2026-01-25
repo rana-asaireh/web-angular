@@ -57,6 +57,26 @@
 				style="border: none; height: 500px"
 			></iframe>
 		</ng-container>
+		<ng-container
+			*ngIf="offer?.offer_letter_content && offer.routing_doc && publicActionData?.can_view_offer_document"
+		>
+			<h5 class="pt-5 text-left font-weight-bold">
+				{{ 'talent_acquisition.preview_offer_stage' | translate: { stageName: currentStageName } }}
+			</h5>
+			<iframe
+				class="w-100 py-3 rounded overflow-auto bg-white"
+				[srcdoc]="offer.offer_letter_content | safeHtml"
+				style="border: none; height: 500px"
+			></iframe>
+		</ng-container>
+		<ng-container *ngIf="applicationDocuments?.length">
+			<hyr-file-viewer *ngFor="let document of applicationDocuments" [document]="document"></hyr-file-viewer>
+		</ng-container>
+		<hyr-shared-evaluation-form-preview
+			*ngIf="publicActionData?.evaluation_form_interviews?.length"
+			[interviews]="publicActionData.evaluation_form_interviews || []"
+			[application]="jobItem"
+		></hyr-shared-evaluation-form-preview>
 	</div>
 </div>
 <div class="px-0" *ngIf="actionType === pageActions.PROFILE_ACTION">

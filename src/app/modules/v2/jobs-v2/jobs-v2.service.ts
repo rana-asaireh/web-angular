@@ -3,7 +3,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { DOC_EXTENSIONS, INPUT_BUILDER_TYPES, PDF_EXTENSIONS } from '@shared/constants/inputs';
+import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -15,9 +15,7 @@ import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { JobCloseOptions, JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { Observable } from 'rxjs';
-import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { CloseJobPostModalComponent } from '@modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
-import { TranslateService } from '@ngx-translate/core';
 import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
 
 @Injectable({
@@ -25,11 +23,7 @@ import { MIME_TYPES, TEXT_DIRECTIONS } from '@shared/constants/general';
 })
 export class JobsV2Service {
 	currentUserId = '';
-	constructor(
-		private currentUserService: CurrentUserService,
-		public modalService: NgbModal,
-		private translateService: TranslateService,
-	) {
+	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {
 		this.currentUserId = this.currentUserService.getUserId();
 	}
 
@@ -151,8 +145,9 @@ export class JobsV2Service {
 		isCandidateStatusesNotFound: boolean;
 		isCanAcceptRejectOffer: boolean;
 		isAcceptedByApprovers: boolean;
+		isOfferApproverStatusPending: boolean;
 	} {
-		const { approved_by_jobseeker, approved_by_approvers, current_approver } = sharedOffersItem || {};
+		const { approved_by_jobseeker, approved_by_approvers, current_approver, approvers } = sharedOffersItem || {};
 		const jobseekerApprovalStatus = approved_by_jobseeker?.approved;
 		const approversApprovalStatus = approved_by_approvers;
 
@@ -172,6 +167,7 @@ export class JobsV2Service {
 		let isCandidateStatusRejected = false;
 		let isCandidateStatusAccepted = false;
 		let isCandidateStatusPending = false;
+		let isOfferApproverStatusPending = false;
 		let isCandidateOfferStatusExpired = false;
 		let isCandidateStatusesNotFound = false;
 		let isCanAcceptRejectOffer = false;
@@ -192,6 +188,7 @@ export class JobsV2Service {
 			isCandidateStatusRejected = isRejectedByJobseeker;
 			isCandidateStatusAccepted = isAcceptedByJobseeker;
 			isCandidateStatusPending = isPendingByJobseeker;
+			isOfferApproverStatusPending = isPendingByApprovers && !!approvers?.length;
 			isCandidateOfferStatusExpired = isExpiredByJobseeker;
 		}
 		isCandidateStatusesNotFound =
@@ -208,6 +205,7 @@ export class JobsV2Service {
 			isCandidateStatusRejected,
 			isCandidateStatusAccepted,
 			isCandidateStatusPending,
+			isOfferApproverStatusPending,
 			isCandidateOfferStatusExpired,
 			isCandidateStatusesNotFound,
 			isCanAcceptRejectOffer,
@@ -234,57 +232,23 @@ export class JobsV2Service {
 		);
 	}
 
-	openCancelJobPostModal({
-		hiringManagers,
-	}: {
-		hiringManagers: JobPostHiringManager[];
-	}): Observable<{ notify_hiring_managers?: boolean }> {
-		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(ModalComponent);
-			modalReference.componentInstance.type = MODAL_TYPES.FORM;
-			modalReference.componentInstance.confirmationType = 'submit';
-			modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.cancel');
-			modalReference.componentInstance.body = this.translateService.instant(
-				'man_power_plan.cancel_job_post_confirmation',
-			);
-
-			if (hiringManagers.length) {
-				modalReference.componentInstance.inputs = [
-					{
-						key: 'notify_hiring_managers',
-						label: 'man_power_plan.notify_hiring_managers',
-						type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-						value: false,
-						config: {
-							hideTopLabel: true,
-							isSwitch: true,
-						},
-					},
-				];
-			}
-			modalReference.result
-				.then(({ notify_hiring_managers }: { notify_hiring_managers?: boolean }) => {
-					subscribe.next({ notify_hiring_managers: !!notify_hiring_managers });
-					subscribe.complete();
-				})
-				.catch(() => subscribe.complete());
-		});
-	}
-
 	openCloseJobPostModal({
 		hiringManagers,
 		confirmationMessage,
 		isMoveCandidateAction = false,
+		shareRejectionReasonEnabled,
 	}: {
 		hiringManagers: JobPostHiringManager[];
 		confirmationMessage?: string;
 		isMoveCandidateAction?: boolean;
+		shareRejectionReasonEnabled?: boolean;
 	}): Observable<JobCloseOptions> {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(CloseJobPostModalComponent);
 			modalReference.componentInstance.hiringManagers = hiringManagers ?? [];
 			modalReference.componentInstance.confirmationMessage = confirmationMessage ?? '';
 			modalReference.componentInstance.isMoveCandidateAction = isMoveCandidateAction;
+			modalReference.componentInstance.shareRejectionReasonEnabled = shareRejectionReasonEnabled;
 			modalReference.result
 				.then((formValue: JobCloseOptions) => {
 					subscribe.next(formValue);

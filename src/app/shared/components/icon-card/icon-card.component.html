@@ -1,4 +1,4 @@
-<hyr-primary-card-wrapper [showHeader]="false" class="w-100" [withH100]="true">
+<hyr-primary-card-wrapper [showHeader]="false" [withShadow]="withShadow" class="w-100" [withH100]="true">
 	<ng-template #itemTemplate>
 		<div class="d-flex">
 			<div class="d-flex align-items-center justify-content-center bg-primary-100 icon-container p-3">
@@ -15,8 +15,11 @@
 					</span>
 					<ng-template #elseBlock>{{ 'others.not_found' | translate }}</ng-template>
 				</div>
-				<div *ngIf="type === 'currency'" class="d-flex text-color">
-					<span *ngIf="value; else notFound" dir="ltr"> {{ valueSecondaryLabel }} {{ value }} </span>
+				<div *ngIf="type === 'currency'" class="d-flex flex-column text-color">
+					<span *ngIf="value; else notFound" dir="ltr">
+						{{ valueSecondaryLabel }} {{ value }}
+						<span *ngIf="hint" class="fs-13 font-italic"> {{ hint }}</span>
+					</span>
 				</div>
 				<ng-template #notFound>
 					{{ 'others.not_found' | translate }}

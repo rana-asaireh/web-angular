@@ -10,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { decodeHtmlEntities } from '@shared/utilities/string';
 import { CUSTOM_FIELDS } from '@shared/constants/profile';
+import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 
 @Component({
 	selector: 'hyr-profile-schema-builder-singular',
@@ -34,7 +35,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	currentLanguage = this.currentUserService.getCurrentLanguage();
 	LANGUAGE = LANGUAGE;
 
-	constructor(public currentUserService: CurrentUserService) {}
+	constructor(public currentUserService: CurrentUserService, private getFieldTranslation: getFieldTranslationPipe) {}
 
 	ngOnInit(): void {
 		if (this.field.seconderyInputs) {
@@ -47,8 +48,10 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 
 		if (this.field.formatterKey === 'salary') {
 			const value = this.fields[this.field.key];
-			const currency = this.field.currency || '';
-			this.fieldValue = `${currency} ${value}`;
+
+			const currencyName = this.getFieldTranslation.transform(this.field, 'name') || this.field.currency || '';
+
+			this.fieldValue = `${currencyName} ${value}`;
 		} else {
 			this.fieldValue = this.fields?.[this.field.key];
 		}
@@ -57,11 +60,12 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 			input.subLabel = input.subLabel ? ` (${decodeHtmlEntities({ str: input.subLabel })})` : '';
 
 			const value = this.fields[input.key];
-			const currency = input.currency || '';
+
+			const currencyName = this.getFieldTranslation.transform(input, 'name') || input.currency || '';
 
 			const formatted =
 				input?.formatterKey === 'salary'
-					? `${currency} ${value}`
+					? `${currencyName} ${value}`
 					: this.schemaUtils.pipe[input?.formatterKey || 'text'](value);
 
 			this.seconderyInputsValues.push(formatted);

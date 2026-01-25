@@ -11,6 +11,8 @@ import { CreatedBy } from './created-by.model';
 import { JobQuestionsGroup } from './job-questions.model';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { Params } from '@angular/router';
 
 export interface Recruiter {
 	roles: string[];
@@ -43,12 +45,19 @@ export interface JobPostHiringManager {
 	unit_id: string;
 }
 
+export interface JobPostBusinessPartner {
+	admins: Admin[];
+	_id: string;
+	unit_id?: string;
+}
+
 export interface JobPostBasicDetails {
 	org_structure_units: Unit[];
 	recruiters: Recruiter[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
+	business_partners?: JobPostBusinessPartner[];
 	title: string;
 	org_structure: OrgStructure;
 	budgeted: boolean;
@@ -70,6 +79,7 @@ export interface Status {
 export interface StatusHistory {
 	_id: string;
 	status: Status;
+	cancellation_reason?: DropdownItem;
 	by: Admin;
 	at: Date;
 	reason?: string;
@@ -185,11 +195,18 @@ export interface JobPostList {
 	totalPages: number;
 }
 
-export interface JobCloseOptions {
+export interface JobCloseOptions extends JobRejectionOptions {
 	closeJob?: boolean;
 	send_email?: boolean;
 	move_to_unsuccessful_stage?: boolean;
 	notify_hiring_managers?: boolean;
+	share_rejection_reason: boolean;
+}
+export interface JobRejectionOptions {
+	caused_by?: string;
+	rejection_reason?: string;
+	cancellation_reason?: string;
+	reason?: string;
 }
 
 export interface CloseJobPost {
@@ -217,4 +234,14 @@ export interface BulkFeedbackEvent {
 	cc_stakeholders_emails?: string[];
 	cc_stakeholders_roles?: string[];
 	modal_ref?: NgbModalRef;
+	limited_alignment?: boolean;
+	share_rejection_reason?: boolean;
+}
+
+export interface BulkCvDownloadPayload {
+	current_application_stage?: string;
+	job_post: string;
+	selected_applications: string[];
+	all_applications: boolean;
+	search_query: Params;
 }
