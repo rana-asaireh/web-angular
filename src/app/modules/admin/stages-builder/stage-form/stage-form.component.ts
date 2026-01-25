@@ -228,6 +228,7 @@ export class StageFormComponent implements OnInit {
 	canDeleteCheckListItem = true;
 	canAddNewCheckListItem = true;
 	creatingNewStage = false;
+	isReorderingCategory = false;
 	stageDetails: Stage | null = null;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	websiteSettings!: WebsiteSettings;
@@ -411,7 +412,9 @@ export class StageFormComponent implements OnInit {
 	}
 
 	fillCategories(): void {
-		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
+		this.categories = this.stageDetails
+			? this.parseCategoriesFromAPIToFormModel({ stageDetails: this.stageDetails })
+			: [];
 	}
 
 	loadStageInfo(id: string): Observable<Stage> {
@@ -469,13 +472,14 @@ export class StageFormComponent implements OnInit {
 		return item?.translations?.[this.lang]?.name || item?.name || '';
 	}
 
-	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
+	parseCategoriesFromAPIToFormModel({ stageDetails }: { stageDetails: Stage }): any[] {
 		const currentLang = this.translate.currentLang?.toUpperCase();
 		return (
 			stageDetails.categories?.map(category => {
 				return {
 					_id: category._id,
 					name: category.name,
+					order: category.order,
 					check_list: category.check_list
 						?.map(
 							({
@@ -789,6 +793,49 @@ export class StageFormComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	moveCategory({ index, direction }: { index: number; direction: 'up' | 'down' | 'first' | 'last' }): void {
+		if (this.isReorderingCategory) {
+			return;
+		}
+
+		let newIndex = index;
+		if (direction === 'up') {
+			newIndex = index - 1;
+		} else if (direction === 'down') {
+			newIndex = index + 1;
+		} else if (direction === 'first') {
+			newIndex = 0;
+		} else if (direction === 'last') {
+			newIndex = this.categories.length - 1;
+		}
+
+		if (newIndex < 0 || newIndex >= this.categories.length || newIndex === index) {
+			return;
+		}
+
+		const category = this.categories[index];
+		this.categories.splice(index, 1);
+		this.categories.splice(newIndex, 0, category);
+
+		if (this.stageDetails?._id) {
+			this.isReorderingCategory = true;
+			this.stagesBuilderService
+				.reOrderStageCategory({ id: this.stageDetails._id, categoryId: category._id, order: newIndex })
+				.subscribe(
+					() => {
+						this.loadCategories();
+						this.isReorderingCategory = false;
+						this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
+							classname: 'bg-success text-light',
+						});
+					},
+					() => {
+						this.isReorderingCategory = false;
+					},
+				);
+		}
 	}
 
 	getCategoryPayload(category: any, removeId = false): any {

@@ -693,6 +693,7 @@ export const apiPaths = {
 			reOrderChecklistItem:
 				environment.apiPath +
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
+			reOrderCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
 			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,

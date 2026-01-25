@@ -193,6 +193,7 @@ export interface ActionCategory {
 	__v: number;
 	created_at: Date;
 	updated_at: Date;
+	order?: number;
 }
 
 export interface StageTemplate {
