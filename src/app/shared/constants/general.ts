@@ -213,6 +213,7 @@ export const STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
+	COMPLETED: 3,
 };
 
 export const OFFER_INVITATION_STATUS = {
