@@ -771,4 +771,8 @@ export class CurrentUserService {
 	isLoggedInAndNotJobSeeker(): boolean {
 		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
 	}
+
+	isSystemUser(): boolean {
+		return this.getUserType() === USER_TYPES.SYSTEM;
+	}
 }

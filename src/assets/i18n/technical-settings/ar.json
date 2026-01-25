@@ -379,9 +379,12 @@
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
         "display_selected_documents_under_offer_enabled": "تفعيل عرض المستندات المحددة أسفل العرض الوظيفي",
         "selected_checklist_items_under_offer": "عناصر القائمة",
+        "selected_evaluation_form_stages_under_offer": "مراحل نموذج التقييم",
         "selected_documents": {
             "cv": "عرض السيرة الذاتية أسفل العرض الوظيفي",
-            "onboarding_documents": "عرض مستندات التوظيف أسفل العرض الوظيفي"
+            "onboarding_documents": "عرض مستندات التوظيف أسفل العرض الوظيفي",
+            "offer_document": "عرض مستند العرض الوظيفي أسفل العرض الوظيفي",
+            "evaluation_form": "عرض نموذج التقييم أسفل العرض الوظيفي"
         },
         "apply_to": "تطبيق على",
         "currency_exchange": {
@@ -409,5 +412,20 @@
             "download_report": "تنزيل التقرير"
         },
         "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
+        "email_log": {
+            "title": "سجل البريد الإلكتروني",
+            "subject": "الموضوع",
+            "receiver_name": "اسم المستلم",
+            "email": "البريد الإلكتروني",
+            "status": "الحالة",
+            "sent_at": "تاريخ الإرسال",
+            "view": "عرض",
+            "delivered": "تم الإرسال",
+            "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
+            "pending": "قيد الانتظار",
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
+        }
     }
 }

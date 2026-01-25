@@ -1,4 +1,5 @@
 import { URL_REGEX } from '@shared/constants/regex';
+import { escapeAmperSand } from '@shared/scripts/ng-select/value-utils';
 
 export function lowerCase(str: string): string {
 	return str.toLowerCase();
@@ -134,8 +135,11 @@ export function replaceAllTemplateVariablesOccurrences(
 	if (!stringToBeReplaced) {
 		return '';
 	}
+
+	const stringEncoded =
+		typeof stringToBeReplaced === 'string' ? escapeAmperSand(stringToBeReplaced) : stringToBeReplaced;
 	// Escape any special characters in the stringToBeReplaced to ensure that they are treated as literal characters in the regex.
-	const regex = toGlobalRegex({ regex: stringToBeReplaced });
+	const regex = toGlobalRegex({ regex: stringEncoded });
 	return content.replace(regex, valueToReplace || '');
 }
 

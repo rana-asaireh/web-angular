@@ -7,3 +7,8 @@ export const JOB_SOURCING_DATA = {
 };
 
 export const MOBILE_NUMBER = 'mobile_number';
+
+export const JOB_REQUISITION_TIME_TYPES = {
+	SINGLE_JOBS: 'single_jobs',
+	ALL_JOBS: 'all_jobs',
+};

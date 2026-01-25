@@ -34,6 +34,7 @@
 			(change)="onChange()"
 			(blur)="onBlur()"
 			(focus)="onFocus()"
+			(paste)="onPaste($event)"
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"

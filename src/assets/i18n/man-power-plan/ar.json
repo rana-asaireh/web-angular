@@ -269,6 +269,7 @@
         "success": "تمت العملية بنجاح",
         "publish_job_post_confirmation_title_v2": "تأكيد نشر الوظيفة",
         "publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذه الوظيفة؟",
+        "copy_job_success": "تم نسخ إعلان الوظيفة وإرسال الطلب بنجاح",
         "is_visible_on_job_seeker_side_v1": "ظاهر للباحث عن عمل",
         "visibility":"ظاهر",
         "is_job_request_limited": "طلب الوظيفة محدود",

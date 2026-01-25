@@ -8,9 +8,11 @@ export interface TableAction {
 	canShow?: (row: any) => boolean;
 }
 
-export interface TableColumnDefinition {
+export interface TableColumnDefinition<T = any> {
 	header: string;
-	key: string;
+	key: string | ((row: T) => string);
+	tooltip?: (row: T) => string;
 	dateFormat?: string;
 	placeholder?: string;
+	width?: string;
 }

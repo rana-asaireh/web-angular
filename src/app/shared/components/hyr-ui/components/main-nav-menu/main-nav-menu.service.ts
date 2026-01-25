@@ -650,6 +650,11 @@ export class MainNavMenuService {
 										hasPermission: true,
 									},
 									{
+										title: 'settings.dropdown_values.cancellation_reasons',
+										link: '/admin/dropdown-values/job-post/cancellation-reasons',
+										hasPermission: true,
+									},
+									{
 										title: 'settings.dropdown_values.hospitals',
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,
@@ -982,7 +987,7 @@ export class MainNavMenuService {
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
-						link: '',
+						link: '/admin/exportable-fields/',
 						children: [
 							{
 								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
@@ -1140,6 +1145,16 @@ export class MainNavMenuService {
 				link: '/system-admin/languages',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'email-log',
+				title: 'technical_settings.email_log.title',
+				id: '23',
+				icon: 'ri-mail-line',
+				children: [],
+				link: '/system-admin/email-log',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.isSystemUser(),
 			},
 			{
 				section: 'subscription-expiry',

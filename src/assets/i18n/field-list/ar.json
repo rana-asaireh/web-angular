@@ -370,6 +370,7 @@
         "DOCX": "Docx",
         "IMAGE": "Images",
         "VIDEO": "Videos",
+        "subject": "الموضوع",
         "limited_alignment": "مطابقة محدودة"
     }
 }

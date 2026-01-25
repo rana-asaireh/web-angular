@@ -356,6 +356,11 @@ const routes: Routes = [
 						m => m.TechnicalSettingsModule,
 					),
 			},
+			{
+				path: 'email-log',
+				loadChildren: () =>
+					import('./modules/technical-settings/email-log/email-log.module').then(m => m.EmailLogModule),
+			},
 		],
 	},
 	{
