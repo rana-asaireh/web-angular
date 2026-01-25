@@ -16,7 +16,6 @@ export const OLD_PATHS = {
 	DICTIONARY: '/admin/dictionary',
 	AUDIT_LOG: '/admin/audit-log',
 	VISA_MANAGEMENT: '/admin/visa-management',
-	// CHANGE_PASSWORD: '/user-settings/change-password',
 	CHANGE_PASSWORD: '/user-settings',
 
 	// Job Seeker Lookups
@@ -90,7 +89,6 @@ export const NEW_PATHS = {
 	DICTIONARY: '/settings/dictionary',
 	AUDIT_LOG: '/settings/audit-log',
 	VISA_MANAGEMENT: '/settings/visa-management',
-	// CHANGE_PASSWORD: '/admin/account-settings/change-password',
 	CHANGE_PASSWORD: '/admin/account-settings',
 
 	// Job Seeker Lookups
