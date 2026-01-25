@@ -844,14 +844,14 @@ export class MainNavMenuService {
 								title: 'settings.extra_fields.interview_fields',
 								link: '/admin/extra-fields/interview-form',
 								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
+									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
 								),
 							},
 							{
 								title: 'settings.extra_fields.face_to_face_interview',
 								link: '/admin/extra-fields/face-to-face-interview',
 								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
+									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
 								),
 							},
 						],
