@@ -11,10 +11,12 @@
 	</div>
 	<form [formGroup]="schemaBuilderFormGroup">
 		<div *ngFor="let filter of searchSchema">
-			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
-				<!-- TODO:move this code to a separate component to unify checks  -->
-				<ngb-accordion
-					*ngIf="
+			<ng-container *ngIf="!filter.config?.isPanelGroup">
+				<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+					<!-- TODO:move this code to a separate component to unify checks  -->
+					<!-- ngIf condition is same as isInputFieldVisible function -->
+					<ngb-accordion
+						*ngIf="
 						section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
 							? filtersV2Service.canShowSectionFilter({
 									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibilityDependsOn,
@@ -24,89 +26,86 @@
 							  })
 							: true
 					"
-					[activeIds]="expandedPanelsIds"
-				>
-					<ngb-panel
-						[disabled]="
-							!section?.options?.length &&
-							(section.type === INPUTS_TYPES.MULTIPLE_CHOICES ||
-								section.type === INPUTS_TYPES.SINGLE_CHOICES)
-						"
-						[id]="section.key"
+						[activeIds]="expandedPanelsIds"
 					>
+						<ngb-panel
+							[disabled]="
+								!section?.options?.length &&
+								(section.type === INPUTS_TYPES.MULTIPLE_CHOICES ||
+									section.type === INPUTS_TYPES.SINGLE_CHOICES)
+							"
+							[id]="section.key"
+						>
+							<ng-template ngbPanelHeader let-opened="opened">
+								<button
+									class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
+									[ngClass]="{
+										'text-muted':
+											!section?.options?.length &&
+											(section.type === INPUTS_TYPES.MULTIPLE_CHOICES ||
+												section.type === INPUTS_TYPES.SINGLE_CHOICES)
+									}"
+									ngbPanelToggle
+								>
+									{{ 'fields_list.' + section.label | translate }}
+
+									<div
+										*ngIf="
+											section?.options?.length ||
+											(section.type !== INPUTS_TYPES.MULTIPLE_CHOICES &&
+												section.type !== INPUTS_TYPES.SINGLE_CHOICES)
+										"
+									>
+										<span class="ri-add-line" *ngIf="!opened"> </span>
+										<span class="ri-subtract-line" *ngIf="opened"></span>
+									</div>
+								</button>
+							</ng-template>
+							<ng-template ngbPanelContent>
+								<ng-container
+									[ngTemplateOutlet]="filterContent"
+									[ngTemplateOutletContext]="{ section: section, filter: filter }"
+								></ng-container>
+							</ng-template>
+						</ngb-panel>
+					</ngb-accordion>
+				</ng-container>
+			</ng-container>
+			<ng-container *ngIf="filter.config?.isPanelGroup">
+				<ngb-accordion [activeIds]="expandedPanelsIds">
+					<ngb-panel [id]="filter.key">
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
 								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
-								[ngClass]="{
-									'text-muted':
-										!section?.options?.length &&
-										(section.type === INPUTS_TYPES.MULTIPLE_CHOICES ||
-											section.type === INPUTS_TYPES.SINGLE_CHOICES)
-								}"
 								ngbPanelToggle
 							>
-								{{ 'fields_list.' + section.label | translate }}
+								{{ 'fields_list.' + filter.label | translate }}
 
-								<div
-									*ngIf="
-										section?.options?.length ||
-										(section.type !== INPUTS_TYPES.MULTIPLE_CHOICES &&
-											section.type !== INPUTS_TYPES.SINGLE_CHOICES)
-									"
-								>
+								<div>
 									<span class="ri-add-line" *ngIf="!opened"> </span>
 									<span class="ri-subtract-line" *ngIf="opened"></span>
 								</div>
 							</button>
 						</ng-template>
 						<ng-template ngbPanelContent>
-							<hyr-filters-v2
-								[searchData]="section"
-								[formGroup]="schemaBuilderFormGroup"
-								(filterDropDownSearched)="
-									!section?.config?.isSearchableByApiDisabled &&
-										dropDownSearched({ data: $event.data, filterInput: section })
-								"
-								(dropdownScrolledToEnd)="
-									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
-										? dropdownScrolledToEnd(section, $event)
-										: ''
-								"
-							></hyr-filters-v2>
-							<div class="d-flex gap-1 mb-3">
-								<p
-									*ngIf="
-										section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
-										section.type === INPUTS_TYPES.MULTIPLE_CHOICES
-									"
-									[id]="section.key"
-									(click)="showMoreHandler(section, filter, true)"
-									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
-								>
-									{{
-										(section?.isShowMore ? 'fields_list.show_less_v1' : 'fields_list.show_all_v1')
-											| translate
-									}}
-									<i
-										[ngClass]="[
-											section?.isShowMore ? 'ri-indeterminate-circle-line' : 'ri-add-circle-line'
-										]"
-									></i>
-								</p>
-								<p
-									*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
-									(click)="showDeletedFilterOptions(section, filter)"
-									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
-								>
-									{{
-										(section?.isShowDeleted
-											? 'fields_list.hide_deleted'
-											: 'fields_list.show_deleted'
-										) | translate
-									}}
-									<i class="ri-delete-bin-line"></i>
-								</p>
-							</div>
+							<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+								<!-- ngIf condition is same as isInputFieldVisible function -->
+								<ng-container
+									*ngIf="section?.schemaConfig?.hideFilterSection
+    ? false
+    : section?.schemaConfig?.fieldVisibilityDependsOn || (customizedFilter && listOfCustomizedFilters)
+      ? filtersV2Service.canShowSectionFilter({
+          fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibilityDependsOn,
+          websiteSettings: this.websiteSettings,
+          section,
+          listOfCustomizedFilters
+        })
+      : true
+					"
+									[ngTemplateOutlet]="filterContent"
+									[ngTemplateOutletContext]="{ section: section, filter: filter }"
+								></ng-container>
+							</ng-container>
 						</ng-template>
 					</ngb-panel>
 				</ngb-accordion>
@@ -116,6 +115,47 @@
 			*ngIf="advancedSchemaFilterTemplate"
 			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
 		></ng-container>
+
+		<ng-template #filterContent let-section="section" let-filter="filter">
+			<hyr-filters-v2
+				[searchData]="section"
+				[formGroup]="schemaBuilderFormGroup"
+				(filterDropDownSearched)="
+					!section?.config?.isSearchableByApiDisabled &&
+						dropDownSearched({ data: $event.data, filterInput: section })
+				"
+				(dropdownScrolledToEnd)="
+					section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
+						? dropdownScrolledToEnd(section, $event)
+						: ''
+				"
+			></hyr-filters-v2>
+			<div
+				class="d-flex gap-1 mb-3"
+				*ngIf="
+					section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+					section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+				"
+			>
+				<p
+					*ngIf="section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT"
+					[id]="section.key"
+					(click)="showMoreHandler(section, filter, true)"
+					class="text-primary cursor-pointer pl-1 text-left text-capitalize"
+				>
+					{{ (section?.isShowMore ? 'fields_list.show_less_v1' : 'fields_list.show_all_v1') | translate }}
+					<i [ngClass]="[section?.isShowMore ? 'ri-indeterminate-circle-line' : 'ri-add-circle-line']"></i>
+				</p>
+				<p
+					*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
+					(click)="showDeletedFilterOptions(section, filter)"
+					class="text-primary cursor-pointer pl-1 text-left text-capitalize"
+				>
+					{{ (section?.isShowDeleted ? 'fields_list.hide_deleted' : 'fields_list.show_deleted') | translate }}
+					<i class="ri-delete-bin-line"></i>
+				</p>
+			</div>
+		</ng-template>
 	</form>
 	<div
 		class="d-flex justify-content-center sticky gap-1 mx-n4 px-4"

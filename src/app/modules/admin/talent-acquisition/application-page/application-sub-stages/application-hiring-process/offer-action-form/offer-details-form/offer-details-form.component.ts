@@ -182,12 +182,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		label: string;
 		from: number;
 		to: number;
+		mid: number;
 		showSalaryOutOfRangeWarning: boolean;
 		salaryPosition?: SalaryPosition;
 	} = {
 		label: '-',
 		from: 0,
 		to: 0,
+		mid: 0,
 		showSalaryOutOfRangeWarning: false,
 	};
 
@@ -996,25 +998,47 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return this.benefitsList;
 	}
 
-	// previousSalary , salaryPercentage are used as id tags to calculate salaryPercentage
-	// and do the calculation , then sit the result inside salaryPercentage id tag
+	// previousSalary , salaryPercentage, salaryDifference are used as id tags to calculate salaryPercentage and salaryDifference
+	// and do the calculation , then sit the result inside salaryPercentage and salaryDifference id tag
 	// this feature is supported only for INMAA client
-	calculatePercentageSalary({ offer }: { offer: string }): string {
+	calculateSalaryValues({ offer }: { offer: string }): string {
 		const generatedDomElement = this.parser.parseFromString(offer, 'text/html');
 		const salaryPercentageItem = generatedDomElement.getElementById('salaryPercentage');
+		const salaryDifferenceItem = generatedDomElement.getElementById('salaryDifference');
 		const previousSalaryItem = generatedDomElement.getElementById('previousSalary');
 		const totalCurrentSalary = Number(this.totalBenefitsValue || this.formGroup?.value?.salaryToBeOffer);
+		let salaryPercentageValue;
+		let salaryDifferenceValue;
 
-		if (!salaryPercentageItem || !previousSalaryItem || !totalCurrentSalary) {
+		if (!previousSalaryItem || !totalCurrentSalary || isNaN(totalCurrentSalary)) {
 			return offer;
 		}
-		const salaryPercentageValue = salaryPercentageItem.textContent;
+
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
 
-		salaryPercentageItem.textContent = this.calculatePercentageIncrease(previousSalaryValue, totalCurrentSalary);
+		if (isNaN(previousSalaryValue)) {
+			return offer;
+		}
 
+		if (salaryPercentageItem) {
+			salaryPercentageValue = salaryPercentageItem.textContent;
+			salaryPercentageItem.textContent = this.calculatePercentageIncrease(
+				previousSalaryValue,
+				totalCurrentSalary,
+			);
+		}
+		if (salaryDifferenceItem) {
+			salaryDifferenceValue = salaryDifferenceItem.textContent;
+			salaryDifferenceItem.textContent = this.calculateSalaryDifference({
+				previousSalaryValue,
+				totalCurrentSalary,
+			});
+		}
 		// to avoid scroll issue in ckeditor , in case if there is no edition on previous salary
-		if (salaryPercentageValue === salaryPercentageItem?.textContent) {
+		if (
+			salaryPercentageValue === salaryPercentageItem?.textContent &&
+			salaryDifferenceValue === salaryDifferenceItem?.textContent
+		) {
 			return offer;
 		}
 
@@ -1023,6 +1047,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
+	}
+
+	calculateSalaryDifference({
+		previousSalaryValue,
+		totalCurrentSalary,
+	}: {
+		previousSalaryValue: number;
+		totalCurrentSalary: number;
+	}): string {
+		const isPreviousSalaryValidPositiveNumber = !isNaN(previousSalaryValue) && previousSalaryValue > 0;
+		return isPreviousSalaryValidPositiveNumber
+			? parseFloat(String(totalCurrentSalary - previousSalaryValue)).toFixed(2)
+			: //  160 is ascii code for (no space break).
+			  String.fromCharCode(160);
 	}
 
 	calculatePercentageIncrease(previousSalary: number, totalSalary: number): string {
@@ -1167,6 +1205,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						label: `${data.range_from} - ${data.range_to}`,
 						from: data.range_from,
 						to: data.range_to,
+						mid: (data.range_from + data.range_to) / 2,
 						showSalaryOutOfRangeWarning: false,
 						salaryPosition: data.salary_position || {},
 					};
@@ -1185,13 +1224,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	offerEditorInputChanged(offerEditorContent: string): void {
 		this.offerEditorContent = this.websiteSettings.enable_salary_percentage_calculation
-			? this.calculatePercentageSalary({ offer: offerEditorContent })
+			? this.calculateSalaryValues({ offer: offerEditorContent })
 			: offerEditorContent;
 	}
 
 	routingDocEditorInputChanged(routingDocEditorContent: string): void {
 		this.routingDocEditorContent = this.websiteSettings.enable_salary_percentage_calculation
-			? this.calculatePercentageSalary({ offer: routingDocEditorContent })
+			? this.calculateSalaryValues({ offer: routingDocEditorContent })
 			: routingDocEditorContent;
 	}
 
@@ -1690,11 +1729,44 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					roleDescription: this.jobPost?.extra_details?.job_description,
 				}),
 			},
+			{
+				name: '${Current_Monthly_Salary}',
+				value: this.application?.jobseeker?.last_month_salary,
+			},
 			...this.documentHelperVariablesService.generateReferenceCheckVariables({
 				referenceCheckList: this.referenceCheckList,
 			}),
 			...this.checklistVariables,
 		];
+
+		const { quartilePosition, quartileReference } = this.offerDetailsFormService.calculateSalaryScaleQuartiles({
+			minSalary: this.salaryScale.from,
+			maxSalary: this.salaryScale.to,
+			basicSalary: this.formGroup?.get('salaryToBeOffer')?.value,
+		});
+
+		variablesToReplace.push(
+			{
+				name: '${Salary_Scale_Min_Salary}',
+				value: this.salaryScale.from,
+			},
+			{
+				name: '${Salary_Scale_Max_Salary}',
+				value: this.salaryScale.to,
+			},
+			{
+				name: '${Salary_Scale_Mid_Salary}',
+				value: this.salaryScale.mid,
+			},
+			{
+				name: '${Salary_Scale_Quartile_Position}',
+				value: quartilePosition,
+			},
+			{
+				name: '${Salary_Scale_Quartile_Reference}',
+				value: quartileReference,
+			},
+		);
 
 		const orgStructureUnits = this.application.job_post.basic_details.org_structure_units;
 		const helperVariablesToReplace = this.documentHelperVariablesService.generateHelperVariables({
@@ -1714,7 +1786,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				content: offer,
 			});
 			if (this.websiteSettings.enable_salary_percentage_calculation) {
-				offer = this.calculatePercentageSalary({ offer });
+				offer = this.calculateSalaryValues({ offer });
 			}
 			return offer;
 		}
@@ -1801,6 +1873,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			label: '-',
 			from: 0,
 			to: 0,
+			mid: 0,
 			showSalaryOutOfRangeWarning: false,
 		};
 	}

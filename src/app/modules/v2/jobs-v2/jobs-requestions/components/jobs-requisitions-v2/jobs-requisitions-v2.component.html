@@ -148,14 +148,17 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<hyr-pagination
-			*ngIf="jobPostList"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-		>
-		</hyr-pagination>
 	</div>
 </ng-container>
+<div *ngIf="isLoading" class="mt-4 mb-2">
+	<hyr-spinner></hyr-spinner>
+</div>
+<hyr-pagination
+	*ngIf="jobPostList?.docs?.length"
+	(valueChange)="changePage($event)"
+	[page]="paginationService.pagination.page"
+	[collectionSize]="paginationService.pagination.collectionSize"
+	[pageSize]="paginationService.pagination.pageSize"
+	class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+>
+</hyr-pagination>

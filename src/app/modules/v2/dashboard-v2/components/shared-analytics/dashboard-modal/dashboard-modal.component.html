@@ -25,7 +25,12 @@
 					class="col-12 col-xl-auto px-1"
 					[ngClass]="{ 'flex-grow-1': !last }"
 				>
-					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"> </hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="input"
+						(checkboxUpdated)="inputsFilterCheckboxUpdated()"
+					>
+					</hyr-dynamic-input-painter>
 				</div>
 				<div class="d-flex px-xl-2">
 					<hyr-button
@@ -39,7 +44,7 @@
 						label="others.reset"
 						type="btn-secondary"
 						size="btn-lg"
-						(clicked)="formGroup.reset(); searchClicked(true)"
+						(clicked)="reset()"
 					></hyr-button>
 				</div>
 			</div>
@@ -60,11 +65,8 @@
 				</div>
 			</div>
 		</div>
-		<div class="mx-n4 pt-3">
-			<div
-				class="border-top border-bottom table-responsive modal-table-scroll overflow-auto"
-				*ngIf="!loading && rows.length"
-			>
+		<div class="pt-3">
+			<div class="table-responsive modal-table-scroll overflow-auto" *ngIf="!loading && rows.length">
 				<table class="w-100 table-container m-0">
 					<thead>
 						<tr>

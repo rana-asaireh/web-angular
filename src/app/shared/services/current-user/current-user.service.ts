@@ -47,7 +47,7 @@ export class CurrentUserService {
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
 	hostname = window.location.hostname;
-	previousUserDataSetId?: number;
+	currentUserDataSetId?: number;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -58,7 +58,7 @@ export class CurrentUserService {
 		private nextJsIntegrationService: NextJsIntegrationService,
 		private globalSync: GlobalSyncService,
 	) {
-		this.previousUserDataSetId = this.getUserData()?.userDataSetId;
+		this.currentUserDataSetId = this.getUserData()?.userDataSetId;
 	}
 
 	async switchPreferredLanguage(lang: string): Promise<void> {
@@ -266,6 +266,12 @@ export class CurrentUserService {
 		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
+	handleUserDataSetId(userData: UserData): void {
+		const random = Math.random();
+		this.currentUserDataSetId = random;
+		userData.userDataSetId = random;
+	}
+
 	/**
 	 * Sets user cookie for Next.js integration with automatic error handling
 	 * Uses finalize to ensure it doesn't affect the main login process
@@ -453,9 +459,11 @@ export class CurrentUserService {
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
 				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
-					return 'admin/man-power-plan/shared-applicants';
+					return 'admin/man-power-plan/shared-applicants/pending';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 					return 'admin/man-power-plan/interviews/upcoming';
+				} else if (this.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+					return 'admin/man-power-plan/published-jobs';
 				} else {
 					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
 						this.hasPermission(role[0]),
@@ -699,6 +707,7 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer({ event, stack_trace, error_occurred_message, click_text, platform, language }: DataLayer) {
+		return;
 		const { email, date_of_birth, driving_license, mobile_number, full_name, _id: userId } =
 			this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');

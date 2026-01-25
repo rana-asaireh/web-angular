@@ -9,7 +9,8 @@ export class NgItemLabelDirective implements OnChanges {
 	constructor(private element: ElementRef<HTMLElement>) {}
 
 	ngOnChanges() {
-		this.element.nativeElement.innerHTML = this.escape ? escapeHTML(this.ngItemLabel) : this.ngItemLabel;
+		const rawValue = this.escape ? escapeHTML(this.ngItemLabel) : this.ngItemLabel;
+		this.element.nativeElement.innerHTML = rawValue;
 	}
 }
 

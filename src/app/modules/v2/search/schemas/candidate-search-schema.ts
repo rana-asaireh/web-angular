@@ -11,15 +11,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'registration_form',
 				label: 'registration_form',
-				multiple: true,
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -30,14 +28,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'referred_by',
 				label: 'referred_by',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['show_referred_candidates_from_candidate_side'],
@@ -52,26 +49,24 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'country',
 				label: 'Country',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'city',
 				label: 'City',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -82,18 +77,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'job_by_title',
 				label: 'job_title',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'company_name',
 				label: 'company_name',
 				options: [],
@@ -106,26 +100,24 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'sector',
 				label: 'sector',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'functional_area',
 				label: 'functional_area',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -137,37 +129,35 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'experience_level',
 				label: 'Experience Level',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'candidate_type',
 				label: 'candidate_type',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -188,14 +178,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'notice_period',
 				label: 'notice_period',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -206,57 +195,53 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'education',
 				label: 'Highest Education',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'university',
 				label: 'universities',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'language',
 				label: 'Languages',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
 					hideTopLabel: true,
 					relatedRangeFilterKey: 'education_grade',
-					isFilterField: true,
+
 					vertical: true,
 				},
 				key: 'grading_system',
@@ -309,38 +294,35 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'nationality',
 				label: 'Nationality',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'visa_status',
 				label: 'Visa Status',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'gender',
 				label: 'Gender',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
@@ -352,14 +334,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'marital_status',
 				label: 'Marital Status',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -369,7 +350,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Personal Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'name',
 				label: 'name',
 				options: [],
@@ -377,7 +358,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'mobile_number',
 				label: 'Mobile Number',
 				options: [],
@@ -385,7 +366,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'email',
 				label: 'Email',
 				options: [],
@@ -393,7 +374,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'reference_id_number',
 				label: 'reference_id_number',
 				options: [],
@@ -407,7 +388,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Other Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'last_active',
 				label: 'last_active',
 				placeholder: 'fields_list.enter_last_active_in_days',
@@ -418,35 +399,35 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'other_search',
 				label: 'other_search',
 				options: [
 					{
-						_id: 'profile_pi',
+						_id: 'profile_pic',
 						label: 'fields_list.profile_pic',
-						option: 'profile_pic',
+						option: 'fields_list.profile_pic',
 					},
 					{
 						_id: 'elevator_pitch',
 						label: 'fields_list.elevator_pitch',
-						option: 'elevator_pitch',
+						option: 'fields_list.elevator_pitch',
 					},
 					{
 						_id: 'driving_license',
 						label: 'fields_list.driving_license',
-						option: 'driving_license',
+						option: 'fields_list.driving_license',
 					},
 					{
-						_id: '4',
+						_id: 'blacklisted',
 						label: 'fields_list.blacklisted',
-						option: 'blacklisted',
+						option: 'fields_list.blacklisted',
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -457,26 +438,26 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'status',
 				label: 'status',
 				options: [
 					{
 						_id: 'active_complete',
-						option: 'active_complete',
+						option: 'fields_list.active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
 						_id: 'active_incomplete',
-						option: 'active_incomplete',
+						option: 'fields_list.active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
 						_id: 'inactive',
-						option: 'inactive',
+						option: 'fields_list.inactive',
 						label: 'fields_list.inactive',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
@@ -484,7 +465,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					},
 					{
 						_id: 'from_internal_database',
-						option: 'from_internal_database',
+						option: 'fields_list.internal_database',
 						label: 'fields_list.internal_database',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -492,14 +473,14 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					},
 					{
 						_id: 'from_internal_data_hub',
-						option: 'from_internal_data_hub',
+						option: 'fields_list.internal_data_hub',
 						label: 'fields_list.internal_data_hub',
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['enable_internal_data_hub'],
 						},
 					},
 				],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 				schemaConfig: {
 					fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -512,7 +493,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Internal Database',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'current_project',
 				label: 'current_project',
 				placeholder: 'fields_list.current_project',
@@ -525,7 +506,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'latest_position',
 				label: 'latest_position',
 				placeholder: 'fields_list.latest_position',
@@ -538,7 +519,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'grade',
 				label: 'Grade',
 				placeholder: 'fields_list.Grade',
@@ -551,7 +532,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
+				config: { hideTopLabel: true, isSearchableByApiDisabled: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -565,7 +546,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
+				config: { hideTopLabel: true, isSearchableByApiDisabled: true },
 				key: 'performance_result',
 				label: 'performance_result',
 				dataSource: 'evaluationRating',
@@ -591,7 +572,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true, vertical: true },
+				config: { hideTopLabel: true, vertical: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -695,7 +676,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
-					isFilterField: true,
 				},
 				key: 'performance_measurement_from',
 				label: 'performance_measurement_from',
@@ -711,7 +691,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
-					isFilterField: true,
 				},
 				key: 'performance_measurement_to',
 				label: 'performance_measurement_to',
@@ -732,14 +711,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
+					multiple: true,
 				},
 				key: 'agency',
 				label: 'agencies',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 		] as DynamicInput[],

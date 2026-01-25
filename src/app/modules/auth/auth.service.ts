@@ -872,24 +872,25 @@ export class AuthService {
 			);
 	}
 
-	confirmConsentUser(): Observable<UserData> {
+	confirmConsentUser(): Observable<void> {
 		return this.http
 			.post<ConsestUserPravicy>(apiPaths.auth.confirmConsentUser, {
 				confirmation_date: yearMonthDay(generateDateObject(new Date())),
 			})
 			.pipe(
 				map((data: ConsestUserPravicy) => {
-					return this.updateUserConfirmationDate(data);
+					this.updateUserConfirmationDate(data);
 				}),
 			);
 	}
 
-	updateUserConfirmationDate(data: ConsestUserPravicy): UserData {
+	updateUserConfirmationDate(data: ConsestUserPravicy): void {
 		const userData = this.currentUserService.getUserData();
 		userData.user.confirmation_date = data.confirmation_date;
 		userData.user.consent_withdrawal_date = undefined;
-		this.currentUser.setUserData(userData, true);
-		return userData;
+		this.currentUser.setUserData(userData, true, true, true, () =>
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]),
+		);
 	}
 
 	getCryptoSettings(): Observable<CryptoSettings> {

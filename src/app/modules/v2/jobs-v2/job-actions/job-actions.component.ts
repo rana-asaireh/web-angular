@@ -24,6 +24,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 import { Router } from '@angular/router';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
+import { CancelJobPostModalComponent } from '@v2/jobs-v2/job-actions/cancel-job-post-modal/cancel-job-post-modal.component';
 
 @Component({
 	selector: 'hyr-job-actions',
@@ -95,6 +96,7 @@ export class JobActionsComponent implements OnInit {
 			this.canPublishJob();
 		}
 		this.canShareJob();
+		this.canGenerateAcceptedApplicantsReport();
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.actions = this.actions.filter(action => {
 				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
@@ -165,6 +167,18 @@ export class JobActionsComponent implements OnInit {
 		);
 	}
 
+	generateAcceptedApplicantsReport(): void {
+		this.jobPostListService.generateAcceptedApplicantsReport({ id: this.jobPost._id }).subscribe({
+			next: () => {
+				this.toastService.showToastMessage({
+					message: this.translate.instant(
+						'man_power_plan.the_accepted_applicants_report_will_be_sent_to_your_email',
+					),
+				});
+			},
+		});
+	}
+
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe({
 			next: () => {
@@ -215,15 +229,40 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	openCancelJobPostModal(): void {
-		this.jobsV2Service
-			.openCancelJobPostModal({ hiringManagers: this.jobPost?.basic_details?.hiring_managers })
-			.subscribe(formValue => {
+		const modalReference = this.modalService.open(CancelJobPostModalComponent);
+		modalReference.componentInstance.header = this.translate.instant('talent_acquisition.cancel');
+		modalReference.componentInstance.hasHiringManagers = this.jobPost?.basic_details?.hiring_managers;
+		modalReference.componentInstance.isJobPublished = this.type === JOBS_TABS.PUBLISHED_JOBS;
+		modalReference.componentInstance.formSubmitted.subscribe(
+			({
+				notify_hiring_managers,
+				cancellation_reason,
+				reason,
+			}: {
+				notify_hiring_managers?: boolean;
+				cancellation_reason?: string;
+				reason?: string;
+			}) => {
+				modalReference.componentInstance.isLoading = true;
+				const bodyOptions = {
+					reason,
+					cancellation_reason,
+				};
+
 				this.performActionOnJob({
 					action: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
-					params: formValue,
+					params: {
+						notify_hiring_managers: !!notify_hiring_managers,
+					},
+					bodyOptions,
 					toastMessage: 'man_power_plan.job_cancelled_successfully',
+					modalReference,
 				});
-			});
+			},
+			() => {
+				modalReference.componentInstance.isLoading = false;
+			},
+		);
 	}
 	// preform an action on job post like: approve, publish or cancel
 	performActionOnJob({
@@ -233,6 +272,7 @@ export class JobActionsComponent implements OnInit {
 		isReloadListOnSuccess = true,
 		toastMessage,
 		bodyOptions,
+		modalReference,
 	}: {
 		action: string;
 		data?: string;
@@ -240,6 +280,7 @@ export class JobActionsComponent implements OnInit {
 		isReloadListOnSuccess?: boolean;
 		toastMessage?: string;
 		bodyOptions?: JobRejectionOptions;
+		modalReference?: NgbModalRef;
 	}): void {
 		let body = {};
 		if ([JOB_POST_ITEM_ACTIONS.REJECT_JOB, JOB_POST_ITEM_ACTIONS.REJECT_VACANCY].includes(action)) {
@@ -250,24 +291,32 @@ export class JobActionsComponent implements OnInit {
 		if (bodyOptions) {
 			body = { ...body, ...bodyOptions };
 		}
-		this.jobPostListService.performAction(this.jobPost._id, action, body, params).subscribe(res => {
-			this.jobPost = res;
-			if (
-				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
-				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
-				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
-			) {
-				this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
-			} else {
-				this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
-			}
-			if (!isReloadListOnSuccess) {
-				this.init();
-			}
-			this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
-				classname: 'bg-success text-light',
-			});
-		});
+		this.jobPostListService.performAction(this.jobPost._id, action, body, params).subscribe(
+			res => {
+				this.jobPost = res;
+				if (
+					action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
+					action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
+					action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
+				) {
+					this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
+				} else {
+					this.jobPostActionClicked.emit({ action: 'update', isReloadListOnSuccess });
+				}
+				if (!isReloadListOnSuccess) {
+					this.init();
+				}
+				this.modalService.dismissAll();
+				this.toastService.show(this.translate.instant(toastMessage || 'man_power_plan.success'), {
+					classname: 'bg-success text-light',
+				});
+			},
+			() => {
+				if (modalReference) {
+					modalReference.componentInstance.isLoading = false;
+				}
+			},
+		);
 	}
 
 	initApproverArr(): void {
@@ -438,8 +487,8 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
 			this.exportApplications();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
-			this.generateReport();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT) {
+			this.generateAcceptedApplicantsReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
 			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
@@ -506,6 +555,14 @@ export class JobActionsComponent implements OnInit {
 		) {
 			this.actions = this.actions.filter((action: JobAction) => {
 				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
+			});
+		}
+	}
+
+	canGenerateAcceptedApplicantsReport(): void {
+		if (this.type !== JOBS_TABS.PUBLISHED_JOBS) {
+			this.actions = this.actions.filter(action => {
+				return action.key !== JOB_POST_ITEM_ACTIONS.GENERATE_ACCEPTED_APPLICANTS_REPORT;
 			});
 		}
 	}

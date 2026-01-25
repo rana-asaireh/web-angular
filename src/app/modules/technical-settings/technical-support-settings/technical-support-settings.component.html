@@ -2,17 +2,18 @@
 	<h2 class="fs-20 text-capitalize">{{ 'technical_settings.technical_support_settings' | translate }}</h2>
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
-			<div class="p-4 my-3 d-flex flex-column gap-2 col-8">
+			<h6 class="p-3 border-bottom">{{ 'technical_settings.change_email' | translate }}</h6>
+			<div class="my-3 d-flex flex-column gap-2 col-8">
 				<hyr-dynamic-input-painter
 					class="col-8 p-0"
 					[inputData]="currentEmail"
-					[formGroup]="formGroup"
+					[formGroup]="EmailFormGroup"
 					[keyReference]="keyReference"
 					(dropDownSearch)="loadUserEmails({ term: $event?.data?.term || '' })"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					[inputData]="email"
-					[formGroup]="formGroup"
+					[formGroup]="EmailFormGroup"
 					class="col-8 p-0"
 				></hyr-dynamic-input-painter>
 				<hyr-button
@@ -21,6 +22,32 @@
 					[block]="true"
 					[disabled]="isLoading"
 					(clicked)="changeUserEmail()"
+				></hyr-button>
+			</div>
+			<h6 class="p-3 border-top border-bottom">{{ 'technical_settings.delete_records' | translate }}</h6>
+			<div class="my-3 d-flex flex-column gap-2 col-8">
+				<hyr-dynamic-input-painter
+					class="col-8 p-0"
+					[inputData]="modelsDropdown"
+					[formGroup]="modelsFormGroup"
+					(dropDownChanged)="modelChanged({ model: $event?.event?.id })"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="idsDropdown"
+					[formGroup]="modelsFormGroup"
+					[disabled]="isLoadingIds"
+					[keyReference]="idsDropdown.keyReference"
+					(dropDownSearch)="
+						loadIds({ model: modelsFormGroup.get('model')?.value || '', term: $event.data?.term })
+					"
+					class="col-8 p-0"
+				></hyr-dynamic-input-painter>
+				<hyr-button
+					label="{{ 'technical_settings.delete_records_by_ids' | translate }}"
+					class="col-2 p-0 pr-3"
+					[block]="true"
+					[disabled]="isSubmittingDeleteQuery"
+					(clicked)="deleteIds()"
 				></hyr-button>
 			</div>
 		</ng-template>

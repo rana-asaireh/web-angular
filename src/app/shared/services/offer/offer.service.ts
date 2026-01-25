@@ -24,6 +24,7 @@ export class OfferService {
 		isApproversFirstFromActiveOffer,
 		offerStageName,
 		isReshareOfferWithCandidate = false,
+		isSharedWithApprovers = false,
 	}: {
 		approversList: HiringApprover[] | Approver[];
 		approvers_updated?: boolean;
@@ -31,6 +32,7 @@ export class OfferService {
 		isApproversFirstFromActiveOffer: boolean;
 		offerStageName: string;
 		isReshareOfferWithCandidate?: boolean;
+		isSharedWithApprovers?: boolean;
 	}) {
 		const modal = this.modalService.open(ShareOfferModalComponent);
 		modal.componentInstance.approversList = approversList;
@@ -39,6 +41,7 @@ export class OfferService {
 		modal.componentInstance.isApproversFirstFromActiveOffer = isApproversFirstFromActiveOffer;
 		modal.componentInstance.stageName = offerStageName;
 		modal.componentInstance.isReshareOfferWithCandidate = isReshareOfferWithCandidate;
+		modal.componentInstance.isSharedWithApprovers = isSharedWithApprovers;
 		return modal;
 	}
 
@@ -49,19 +52,33 @@ export class OfferService {
 		currentStageClone?: Stage;
 		activeOffer: HiringOfferModel | SharedOffersModel;
 	}): boolean {
-		const { approvers_first, approved_by_approvers, approved_by_jobseeker } = activeOffer;
+		const {
+			approvers_first,
+			approved_by_approvers,
+			approved_by_jobseeker,
+			onsite_invitation: onsiteInvitation,
+		} = activeOffer;
 		const jobseekerApprovalStatus = approved_by_jobseeker.approved;
 		const isWaitingStatusFromJobseekerSide = jobseekerApprovalStatus === SHARED_ITEM_STATUS.WAITING;
 
 		return (
 			!currentStageClone?.skip_candidate_action &&
 			isWaitingStatusFromJobseekerSide &&
-			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED)
+			(!approvers_first || approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED) &&
+			!onsiteInvitation
 		);
 	}
 
 	checkIfCanReShareOfferToCandidate({ activeOffer }: { activeOffer: HiringOfferModel | SharedOffersModel }): boolean {
 		const isOfferRejectedByCandidate = activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.REJECTED;
-		return this.reShareOfferTechnicalSettingEnabled && isOfferRejectedByCandidate;
+		const isOfferAcceptedByCandidate = activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.ACCEPTED;
+		const todayDate = new Date();
+		todayDate.setHours(0, 0, 0, 0);
+		const isOfferExpired =
+			!!activeOffer.expiry_date && new Date(activeOffer.expiry_date).getTime() < todayDate.getTime();
+		return (
+			this.reShareOfferTechnicalSettingEnabled &&
+			(isOfferRejectedByCandidate || (isOfferExpired && !isOfferAcceptedByCandidate))
+		);
 	}
 }

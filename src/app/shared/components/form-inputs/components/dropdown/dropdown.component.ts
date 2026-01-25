@@ -81,7 +81,6 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		// scroll all the way up before firing the dropdownSearch event
 		const scrollContainer = this.select?.element?.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
-
 		if (this.searchChanged.observers.length === 0) {
 			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
@@ -191,7 +190,8 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
-			if (this.input.config?.markForCheck) {
+			// isStandalone indicates an OnPush context (DropdownStandaloneComponent), requiring manual change detection.
+			if (this.input.config?.markForCheck || this.input.config?.isStandalone) {
 				this.cdr.markForCheck();
 			}
 		}, this.maxTimeToHideLoader);

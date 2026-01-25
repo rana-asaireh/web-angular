@@ -5,6 +5,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { convertEvaluationScoreFrom100 } from '@shared/utilities/math-utils';
 import { UsersService } from '@modules/admin/users/services/users.service';
+import { SafeHtmlPipe } from '@shared/pipes/safe-html.pipe';
 
 @Injectable({ providedIn: 'root' })
 export class OfferDetailsFormService {
@@ -19,7 +20,8 @@ export class OfferDetailsFormService {
 		const roleDocument = domParser.parseFromString(roleDescription, 'text/html');
 
 		const wrapperDiv = document.createElement('div');
-		wrapperDiv.innerHTML = roleDocument.body.innerHTML;
+		const safeHtmlPipe = new SafeHtmlPipe();
+		wrapperDiv.innerHTML = safeHtmlPipe.transform(roleDocument.body.innerHTML) || '';
 		wrapperDiv.setAttribute('dir', document.dir);
 
 		return wrapperDiv.outerHTML;
@@ -115,5 +117,50 @@ export class OfferDetailsFormService {
         <td>${comment}</td>
       </tr>
     `;
+	}
+
+	calculateSalaryScaleQuartiles({
+		basicSalary,
+		maxSalary,
+		minSalary,
+	}: {
+		maxSalary: number;
+		minSalary: number;
+		basicSalary: number;
+	}): {
+		quartilePosition: string;
+		quartileReference: string;
+	} {
+		if (!maxSalary || !minSalary) {
+			return {
+				quartilePosition: '',
+				quartileReference: '',
+			};
+		}
+
+		const quartileReference = (basicSalary - minSalary) / (maxSalary - minSalary);
+		const quartiles = [
+			{ max: 0.25, key: 'q1' },
+			{ max: 0.5, key: 'q2' },
+			{ max: 0.75, key: 'q3' },
+			{ max: 1, key: 'q4' },
+		];
+
+		let quartilePosition = '';
+		if (quartileReference < 0) {
+			quartilePosition = this.translateService.instant('talent_acquisition.below_scale');
+		} else if (quartileReference > 1) {
+			quartilePosition = this.translateService.instant('talent_acquisition.above_scale');
+		} else {
+			const matchedQuartile =
+				quartiles.find(({ max }) => quartileReference <= max) ?? quartiles[quartiles.length - 1];
+
+			quartilePosition = this.translateService.instant(`talent_acquisition.${matchedQuartile.key}`);
+		}
+
+		return {
+			quartilePosition,
+			quartileReference: quartileReference.toFixed(2),
+		};
 	}
 }

@@ -20,7 +20,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() actions: SelectionAction[] = [];
 	@Input() showSelectFirstPage = true;
 	@Input() showSelectAllPages = true;
-	@Input() canShowTooltip = true;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() fullWidth?: boolean;
 	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
@@ -28,6 +27,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
 	@Input() activeStage!: Stage;
+
 	allSelected = false;
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
