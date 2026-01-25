@@ -17,6 +17,7 @@ import { Subject } from 'rxjs';
 })
 export class NgOptionComponent implements OnChanges, AfterViewChecked, OnDestroy {
 	@Input() value: any;
+	@Input() searchKeywords = '';
 	@Input()
 	get disabled() {
 		return this._disabled;
@@ -25,7 +26,7 @@ export class NgOptionComponent implements OnChanges, AfterViewChecked, OnDestroy
 		this._disabled = this._isDisabled(value);
 	}
 
-	readonly stateChange$ = new Subject<{ value: any; disabled: boolean; label?: string }>();
+	readonly stateChange$ = new Subject<{ value: any; disabled: boolean; label?: string; searchKeywords?: string }>();
 
 	private _disabled = false;
 	private _previousLabel: any;
@@ -52,6 +53,7 @@ export class NgOptionComponent implements OnChanges, AfterViewChecked, OnDestroy
 				value: this.value,
 				disabled: this._disabled,
 				label: this.elementRef.nativeElement.innerHTML,
+				searchKeywords: this.searchKeywords,
 			});
 		}
 	}
