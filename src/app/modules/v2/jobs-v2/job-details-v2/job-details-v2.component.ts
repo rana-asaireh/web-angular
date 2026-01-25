@@ -121,7 +121,7 @@ export class JobDetailsV2Component implements OnInit {
 		} = this.websiteSettingsData || {};
 
 		this.isRecruiter = this.currentUserService.isRecruiter();
-		this.isHiringManager = this.currentUserService.isHiringManager();
+		this.isHiringManager = this.currentUserService.isHiringManager() && !this.currentUserService.isSuperAdmin();
 		this.canShowDetails =
 			this.isHiringManager ||
 			this.currentUserService.isSuperAdmin() ||
