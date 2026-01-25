@@ -68,6 +68,7 @@ export const OLD_PATHS = {
 	USERS: '/admin/users',
 	GRANTED_USERS: '/admin/users/granted-users',
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/admin/extra-fields/interview-form',
 };
 
 export const NEW_PATHS = {
@@ -138,6 +139,7 @@ export const NEW_PATHS = {
 	USERS_LIST: '/settings/users/list',
 	GRANTED_USERS: '/settings/users/granted-users',
 	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs',
+	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/settings/interview-settings/customizing-interview-fields',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -209,4 +211,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.USERS]: NEW_PATHS.USERS_LIST,
 	[OLD_PATHS.GRANTED_USERS]: NEW_PATHS.GRANTED_USERS,
 	[OLD_PATHS.ROUTING_DOCS_LIST]: NEW_PATHS.ROUTING_DOCS_LIST,
+	[OLD_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS]: NEW_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS,
 };
