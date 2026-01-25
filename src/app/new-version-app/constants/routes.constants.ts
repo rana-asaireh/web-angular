@@ -70,6 +70,7 @@ export const OLD_PATHS = {
 	ROUTING_DOCS_LIST: '/admin/offer-settings/routing-docs',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/admin/extra-fields/interview-form',
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
+	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 };
 
 export const NEW_PATHS = {
@@ -142,6 +143,7 @@ export const NEW_PATHS = {
 	ROUTING_DOCS_LIST: '/settings/offer-settings/routing-docs',
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/settings/interview-settings/customizing-interview-fields',
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
+	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -215,4 +217,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ROUTING_DOCS_LIST]: NEW_PATHS.ROUTING_DOCS_LIST,
 	[OLD_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS]: NEW_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS,
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
+	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 };
