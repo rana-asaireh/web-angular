@@ -61,19 +61,20 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		type: 'text',
 		label: 'settings.job_templates.title',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 	});
 	code: InputBase<string> = new TextBox({
 		key: 'job_code',
 		type: 'text',
 		label: 'settings.job_templates.job_code',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 	});
 	functionalArea: InputBase<any> = new Dropdown({
 		key: 'functional_area',
 		value: '',
 		label: 'job_seeker.functional_area',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -84,7 +85,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'sector',
 		value: '',
 		label: 'job_seeker.sector',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -104,6 +104,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	jobTitle: InputBase<string> = new TextBox({
 		key: 'job_title',
 		type: 'text',
+		placeholder: 'others.enter_v2',
 		label: 'settings.job_templates.job_title',
 		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 	});
@@ -121,7 +122,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'minimum_education',
 		value: '',
 		label: 'man_power_plan.minimum_education',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -132,7 +132,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'skills',
 		value: '',
 		label: 'man_power_plan.skills',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
