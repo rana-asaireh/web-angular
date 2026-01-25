@@ -1024,7 +1024,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 
-		const previousSalaryValue = Number(previousSalaryItem.textContent?.replace(/[^\d.-]/g, ''));
+		const previousSalaryValue = Number(previousSalaryItem.textContent);
 
 		if (isNaN(previousSalaryValue)) {
 			return offer;
