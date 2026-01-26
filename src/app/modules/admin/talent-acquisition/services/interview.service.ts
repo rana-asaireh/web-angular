@@ -494,7 +494,7 @@ export class InterviewService {
 			full_name: `${first_name} ${last_name}`,
 			position: interview.job_application.job_post.basic_details.title,
 		};
-		modal.componentInstance.isPreview = !!currentEvaluation?.submitted;
+		modal.componentInstance.isPreview = interview.shared_with_approvers;
 		modal.componentInstance.content = evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = name;
 		modal.componentInstance.interviewId = interview._id;
@@ -502,12 +502,13 @@ export class InterviewService {
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.isApproverView = isApproverView;
 		modal.componentInstance.interview = interview;
+		modal.componentInstance.isSubmitted = !!currentEvaluation?.submitted;
 
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
 		}
 		if (score) {
-			modal.componentInstance.disableForm = !!currentEvaluation?.submitted;
+			modal.componentInstance.disableForm = interview.shared_with_approvers;
 			modal.componentInstance.totalScore = (score / 100.0) * scoreFullMark; // convert the score to out of 5
 		}
 

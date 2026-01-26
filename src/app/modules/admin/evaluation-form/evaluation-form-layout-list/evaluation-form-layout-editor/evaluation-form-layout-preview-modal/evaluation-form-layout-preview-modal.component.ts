@@ -48,6 +48,7 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
+	@Input() isSubmitted = false;
 	score = 0;
 	scoreFullMark = 5;
 	modalSchema: ModalWrapper = {
