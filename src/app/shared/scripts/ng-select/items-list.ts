@@ -288,8 +288,11 @@ export class ItemsList {
 	}
 
 	private _defaultSearchFn(search: string, opt: any) {
-		const label = searchHelper.stripSpecialChars(`${opt.label} ${opt.searchKeywords || ''}`).toLowerCase();
-		return label.indexOf(search) > -1;
+		const label = searchHelper.stripSpecialChars(opt.label).toLocaleLowerCase();
+		const searchKeywordsHelper = opt.searchKeywords
+			? searchHelper.stripSpecialChars(opt.searchKeywords).toLocaleLowerCase()
+			: '';
+		return label.indexOf(search) > -1 || (searchKeywordsHelper && searchKeywordsHelper.indexOf(search) > -1);
 	}
 
 	private _getNextItemIndex(steps: number) {
