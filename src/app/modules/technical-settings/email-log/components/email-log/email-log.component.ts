@@ -21,6 +21,7 @@ export class EmailLogComponent implements OnInit {
 		[EMAIL_LOG_STATUS.PENDING]: 'text-warning',
 		[EMAIL_LOG_STATUS.FAILED]: 'text-danger',
 		[EMAIL_LOG_STATUS.DELIVERED]: 'text-success',
+		[EMAIL_LOG_STATUS.CANCELLED]: 'text-danger',
 	};
 	columnDefinitions: TableColumnDefinition<EmailLog>[] = [
 		{ header: 'technical_settings.email_log.subject', key: 'subject', width: '40%' },

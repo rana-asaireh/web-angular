@@ -425,6 +425,7 @@
             "view": "View",
             "delivered": "Delivered",
             "failed": "Failed",
+            "cancelled": "Cancelled",
             "pending": "Pending",
             "export_to_excel": "Export to Excel",
             "content": "Content"

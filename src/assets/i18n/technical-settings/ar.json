@@ -425,6 +425,7 @@
             "view": "عرض",
             "delivered": "تم الإرسال",
             "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
             "pending": "قيد الانتظار",
             "export_to_excel": "تصدير إلى اكسل",
             "content": "المحتوى"
