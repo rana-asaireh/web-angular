@@ -1,0 +1,45 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-evaluation-form-layout-preview
+			[categories]="categories"
+			[form]="form"
+			[isPreview]="isPreview"
+			[formValue]="formValue"
+			[disableForm]="disableForm"
+			[totalScore]="totalScore"
+			[markingCriteria]="markingCriteria"
+			[recommendationOptions]="recommendationOptions"
+			[evaluationFormName]="evaluationFormName"
+			[interviewId]="interviewId"
+			[themeContent]="themeContent"
+			[showComment]="showComment"
+			[content]="content"
+			(scoreChanged)="totalScoreEvent($event)"
+		></hyr-evaluation-form-layout-preview>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-evaluation-form-layout-preview-score
+			[score]="score"
+			[scoreFullMark]="scoreFullMark"
+		></hyr-evaluation-form-layout-preview-score>
+		<hyr-button
+			class="mr-auto"
+			icon="ri-printer-fill"
+			(clicked)="print()"
+			label="others.print"
+			type="btn-secondary"
+		></hyr-button>
+		<div
+			class="d-flex justify-content-end align-items-center my-3 hide-on-print gap-1"
+			*ngIf="!isPreview && !disableForm"
+		>
+			<hyr-button
+				*ngIf="!isSubmitted"
+				label="settings.evaluation_form.save_as_draft"
+				(clicked)="submitEvaluationForm(false)"
+			>
+			</hyr-button>
+			<hyr-button label="settings.evaluation_form.submit" (clicked)="submitEvaluationForm(true)"> </hyr-button>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

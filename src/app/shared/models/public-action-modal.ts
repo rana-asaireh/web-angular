@@ -19,6 +19,8 @@ export interface PublicAction {
 	documents?: ApplicantDocument[];
 	admin_access_request?: AdminAccessRequestItem;
 	selected_offer_documents?: OfferDocument[];
+	can_view_offer_document?: boolean;
+	evaluation_form_interviews?: InterviewGETModel[];
 }
 export interface Approvers {
 	apprverName: string;

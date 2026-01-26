@@ -32,7 +32,7 @@
         "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
         "comparison_order": "Allowed Grade Difference",
-        "job_level_mismatch_comparison_order": "Allowed Grade Difference (job level mismatch)",
+        "job_level_mismatch_comparison_order": "Allow Job Grade Mismatch",
         "is_job_level_related": "Is Job Level Related"
         },
     "sorting_criteria": {
@@ -370,6 +370,7 @@
         "specialties-types": "Specialties Types",
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
+        "cancellation_reasons": "Cancellation Reasons",
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",

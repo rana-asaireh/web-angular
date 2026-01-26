@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -59,7 +59,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
-	@Input() isSubmitted = false;
+	@Output() scoreChanged = new EventEmitter<number>();
 	score = 0;
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
@@ -244,7 +244,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		print({ areaIdName: 'evaluation-form' });
 	}
 
-	submitEvaluationForm(submit: boolean): void {
+	submitEvaluationForm({ submit }: { submit: boolean }): void {
 		const haveFreeQuestionsUniqueName = this.evaluationFormService.isFreeQuestionsNamesValid(
 			this.categories,
 			this.form,
@@ -265,17 +265,17 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 				modalReference.result.then(
 					() => {
-						this.submitEvaluationRequest(submit);
+						this.submitEvaluationRequest({ submit });
 					},
 					() => {},
 				);
 			}
 		} else {
-			this.submitEvaluationRequest(submit);
+			this.submitEvaluationRequest({ submit });
 		}
 	}
 
-	submitEvaluationRequest(submit: boolean): void {
+	submitEvaluationRequest({ submit }: { submit: boolean }): void {
 		if (this.interviewId && this.evaluationFormName) {
 			// submit evaluation form
 			const evaluationData = this.evaluationFormService.formatSubmitEvaluationData(
@@ -286,11 +286,17 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				this.markingCriteria,
 			);
 			evaluationData.submitted = submit;
-			this.submitEvaluation(this.interviewId, evaluationData);
+			this.submitEvaluation({ interviewId: this.interviewId, evaluationData });
 		}
 	}
 
-	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
+	submitEvaluation({
+		interviewId,
+		evaluationData,
+	}: {
+		interviewId: string;
+		evaluationData: EvaluationSubmitModel;
+	}): void {
 		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant(
@@ -308,5 +314,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	totalScoreEvent(totalScore: number): void {
 		this.score = totalScore;
+		this.scoreChanged.emit(this.score);
 	}
 }
