@@ -87,6 +87,7 @@ export const OLD_PATHS = {
 	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
 	FOLDERS: '/admin/talent-acquisition/folders',
+	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
 };
 
 export const NEW_PATHS = {
@@ -176,6 +177,7 @@ export const NEW_PATHS = {
 	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
 	FOLDERS: '/folders',
+	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -266,4 +268,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SALARY_SCALE_UNITS]: NEW_PATHS.SALARY_SCALE_UNITS,
 	[OLD_PATHS.ORG_STRUCTURE_SETTINGS]: NEW_PATHS.ORG_STRUCTURE_SETTINGS,
 	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
+	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 };
