@@ -414,7 +414,7 @@
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
         },
-        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول",
         "email_log": {
             "title": "سجل البريد الإلكتروني",
             "subject": "الموضوع",

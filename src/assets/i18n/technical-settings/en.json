@@ -414,7 +414,7 @@
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
         },
-        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
+        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email",
         "email_log": {
             "title": "Email Log",
             "subject": "Subject",
