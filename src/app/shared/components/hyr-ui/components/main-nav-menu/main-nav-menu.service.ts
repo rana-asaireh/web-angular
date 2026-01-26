@@ -1147,6 +1147,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'email-log',
+				title: 'technical_settings.email_log.title',
+				id: '23',
+				icon: 'ri-mail-line',
+				children: [],
+				link: '/system-admin/email-log',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.isSystemUser(),
+			},
+			{
 				section: 'customization',
 				title: 'technical_settings.customization',
 				id: '20',

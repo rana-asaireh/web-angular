@@ -320,3 +320,10 @@ export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), 
 
 export const FILE_UPLOAD_EXCEL_ACCEPT_VALUES =
 	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel';
+
+export const EMAIL_LOG_STATUS = {
+	PENDING: 'pending',
+	FAILED: 'failed',
+	DELIVERED: 'delivered',
+	CANCELLED: 'cancelled',
+};

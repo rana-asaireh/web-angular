@@ -415,5 +415,20 @@
             "download_report": "تنزيل التقرير"
         },
         "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
+        "email_log": {
+            "title": "سجل البريد الإلكتروني",
+            "subject": "الموضوع",
+            "receiver_name": "اسم المستلم",
+            "email": "البريد الإلكتروني",
+            "status": "الحالة",
+            "sent_at": "تاريخ الإرسال",
+            "view": "عرض",
+            "delivered": "تم الإرسال",
+            "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
+            "pending": "قيد الانتظار",
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
+        }
     }
 }
