@@ -18,7 +18,6 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES, SHARED_OFFERS_TYPES } from '@shared/constants/general';
 import { Subscription } from 'rxjs';
-import { AuditLogService } from 'src/app/modules/admin/audit-log/services/audit-log.service';
 import { isMobileView } from '@shared/utilities/mobile-utils';
 
 @Component({
@@ -72,7 +71,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private translateService: TranslateService,
 		private usersService: UsersService,
 		private jobPostListService: JobPostListService,
-		private auditLogService: AuditLogService,
 	) {}
 
 	ngOnChanges(): void {
@@ -524,17 +522,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							filterInput.keyReference = Math.random();
 						});
 				}
-			},
-			auditModule: () => {
-				return this.auditLogService.getModules().subscribe((data: string[]) => {
-					filterInput.options = data.map(module => {
-						return {
-							_id: module,
-							option: module,
-						};
-					});
-					filterInput.keyReference = Math.random();
-				});
 			},
 		};
 

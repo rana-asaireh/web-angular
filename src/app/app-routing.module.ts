@@ -175,13 +175,6 @@ const routes: Routes = [
 					),
 			},
 			{
-				path: 'job-question-builder',
-				loadChildren: () =>
-					import('./modules/admin/job-questions-builder/job-questions-builder.module').then(
-						m => m.JobQuestionsBuilderModule,
-					),
-			},
-			{
 				path: 'reminders',
 				loadChildren: () => import('./modules/v2/reminder-v2/reminder-v2.module').then(m => m.RemindersModule),
 				canActivate: [IsNotEmployerSystemGuard],
@@ -191,13 +184,6 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/job-extra-fields/job-extra-fields.module').then(
 						m => m.JobExtraFieldsModule,
-					),
-			},
-			{
-				path: 'exportable-fields',
-				loadChildren: () =>
-					import('./modules/admin/exportable-fields/exportable-fields.module').then(
-						m => m.JobExportableFieldsModule,
 					),
 			},
 			{
@@ -236,25 +222,6 @@ const routes: Routes = [
 					import('./modules/admin/dynamic-document/dynamic-documents.module').then(
 						m => m.DynamicDocumentsModule,
 					),
-			},
-			{
-				path: 'assessment-builder',
-				loadChildren: () =>
-					import('./modules/admin/assessment-builder/assessment-builder.module').then(
-						m => m.AssessmentBuilderModule,
-					),
-			},
-			{
-				path: 'sorting-criteria',
-				loadChildren: () =>
-					import('./modules/admin/sorting-criteria/sorting-criteria.module').then(
-						m => m.SortingCriteriaModule,
-					),
-			},
-			{
-				path: 'audit-log',
-				loadChildren: () => import('./modules/admin/audit-log/audit-log.module').then(m => m.AuditLogModule),
-				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
 				path: 'career-fair-events',
