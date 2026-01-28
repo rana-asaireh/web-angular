@@ -458,6 +458,7 @@ export class InterviewService {
 		evaluationFormActionSubmitted,
 		formValue,
 		score,
+		viewOnly = false,
 	}: {
 		evaluationForm: EvaluationFormGetModel;
 		evaluationFormLayoutContent: string;
@@ -468,6 +469,7 @@ export class InterviewService {
 		evaluationFormActionSubmitted: EventEmitter<void>;
 		formValue?: { [key: string]: string };
 		score?: number;
+		viewOnly?: boolean;
 	}): void {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 		const form: FormGroup = new FormGroup({});
@@ -494,7 +496,7 @@ export class InterviewService {
 			full_name: `${first_name} ${last_name}`,
 			position: interview.job_application.job_post.basic_details.title,
 		};
-		modal.componentInstance.isPreview = interview.shared_with_approvers;
+		modal.componentInstance.isPreview = interview.shared_with_approvers || viewOnly;
 		modal.componentInstance.content = evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = name;
 		modal.componentInstance.interviewId = interview._id;
@@ -508,7 +510,7 @@ export class InterviewService {
 			modal.componentInstance.formValue = formValue;
 		}
 		if (score) {
-			modal.componentInstance.disableForm = interview.shared_with_approvers;
+			modal.componentInstance.disableForm = interview.shared_with_approvers || viewOnly;
 			modal.componentInstance.totalScore = (score / 100.0) * scoreFullMark; // convert the score to out of 5
 		}
 
