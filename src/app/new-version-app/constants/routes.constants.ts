@@ -3,6 +3,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/admin/evaluation-form/layout',
 	SORTING_CRITERIA: '/admin/sorting-criteria',
 	ACCESS_REQUESTS: '/admin/access-requests',
 	AUDIT_LOG: '/admin/audit-log',
@@ -92,6 +93,7 @@ export const OLD_PATHS = {
 };
 
 export const NEW_PATHS = {
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/settings/evaluation-form/layout/list',
 	LIST_DYNAMIC_DOCUMENTS: '/settings/dynamic-documents/list',
 	BRANDING_THEME: '/settings/branding-theme/logo-and-theme',
 	REMINDERS: '/settings/reminders',
@@ -183,6 +185,7 @@ export const NEW_PATHS = {
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
