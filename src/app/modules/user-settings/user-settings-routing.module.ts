@@ -17,28 +17,44 @@ const routes: Routes = [
 	{
 		path: '',
 		component: UserSettingsComponent,
-		canActivate: [NewVersionNavigationGuard],
 		children: [
 			{
 				path: 'change-password',
 				component: ChangePasswordComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{
+				path: 'change-profile-picture',
+				component: ChangeProfilePictureComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{
+				path: 'change-security-settings',
+				component: ChangeSecuritySettingsComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{
+				path: 'change-privacy-settings',
+				component: JobseekerPrivacySettingsComponent,
+				canActivate: [IsJobSeekerGuard, NewVersionNavigationGuard],
+			},
+			{
+				path: 'integration-settings',
+				component: IntegrationSettingsComponent,
+				canActivate: [IsAdminGuard, NewVersionNavigationGuard],
+			},
+			{
+				path: 'update-employer-profile',
+				component: UpdateEmployerProfileComponent,
+				canActivate: [IsEmployerGuard, NewVersionNavigationGuard],
+			},
+			{
+				path: 'login-activity',
+				component: LoginActivityListComponent,
+				canActivate: [NewVersionNavigationGuard],
 			},
 		],
 	},
-	{ path: 'change-profile-picture', component: ChangeProfilePictureComponent },
-	{ path: 'change-security-settings', component: ChangeSecuritySettingsComponent },
-	{
-		path: 'change-privacy-settings',
-		component: JobseekerPrivacySettingsComponent,
-		canActivate: [IsJobSeekerGuard],
-	},
-	{ path: 'integration-settings', canActivate: [IsAdminGuard], component: IntegrationSettingsComponent },
-	{
-		path: 'update-employer-profile',
-		canActivate: [IsEmployerGuard],
-		component: UpdateEmployerProfileComponent,
-	},
-	{ path: 'login-activity', component: LoginActivityListComponent },
 ];
 
 @NgModule({

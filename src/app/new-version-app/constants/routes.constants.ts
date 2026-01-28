@@ -16,7 +16,13 @@ export const OLD_PATHS = {
 	DICTIONARY: '/admin/dictionary',
 	AUDIT_LOG: '/admin/audit-log',
 	VISA_MANAGEMENT: '/admin/visa-management',
-	CHANGE_PASSWORD: '/user-settings',
+	CHANGE_PASSWORD: '/user-settings/change-password',
+	CHANGE_SECURITY_SETTINGS: '/user-settings/change-security-settings',
+	CHANGE_PROFILE_PICTURE: '/user-settings/change-profile-picture',
+	LOGIN_ACTIVITY: '/user-settings/login-activity',
+	CHANGE_PRIVACY_SETTINGS: '/user-settings/change-privacy-settings',
+	INTEGRATION_SETTINGS: '/user-settings/integration-settings',
+	UPDATE_EMPLOYER_PROFILE: '/user-settings/update-employer-profile',
 
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/admin/dropdown-values/job-seeker/sectors',
@@ -89,7 +95,13 @@ export const NEW_PATHS = {
 	DICTIONARY: '/settings/dictionary',
 	AUDIT_LOG: '/settings/audit-log',
 	VISA_MANAGEMENT: '/settings/visa-management',
-	CHANGE_PASSWORD: '/admin/account-settings',
+	CHANGE_PASSWORD: '/account-settings/change-password',
+	CHANGE_SECURITY_SETTINGS: '/account-settings/change-security-settings',
+	CHANGE_PROFILE_PICTURE: '/account-settings/change-profile-picture',
+	LOGIN_ACTIVITY: '/account-settings/login-activity',
+	CHANGE_PRIVACY_SETTINGS: '/account-settings/change-privacy-settings',
+	INTEGRATION_SETTINGS: '/account-settings/integration-settings',
+	UPDATE_EMPLOYER_PROFILE: '/account-settings/update-employer-profile',
 
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/settings/lookups/job_seeker/sectors',
