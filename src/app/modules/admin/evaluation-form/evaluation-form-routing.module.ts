@@ -41,12 +41,12 @@ const routes: Routes = [
 	{
 		path: 'layout/create',
 		component: EvaluationFormLayoutEditorComponent,
-		canActivate: [EvaluationFormLayoutCreateGuard, NewVersionNavigationGuard],
+		canActivate: [EvaluationFormLayoutCreateGuard],
 	},
 	{
 		path: 'layout/update/:id',
 		component: EvaluationFormLayoutEditorComponent,
-		canActivate: [EvaluationFormLayoutUpdateGuard, NewVersionNavigationGuard],
+		canActivate: [EvaluationFormLayoutUpdateGuard],
 	},
 	{
 		path: 'theme/create',
