@@ -696,13 +696,16 @@ export const apiPaths = {
 			reOrderChecklistItem:
 				environment.apiPath +
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
+			reOrderCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
 			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,
+			stagesByAction: `${environment.apiPath}/application-stages/by-action`,
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,
 				create: `${environment.apiPath}/stage-templates`,
+				copy: `${environment.apiPath}/stage-templates/copy-stage-template`,
 				update: `${environment.apiPath}/stage-templates/{id}`,
 				delete: `${environment.apiPath}/stage-templates/{id}`,
 			},
@@ -1087,6 +1090,11 @@ export const apiPaths = {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
 		getModules: `${environment.apiPath}/audit/modules`,
+	},
+	emailLog: {
+		getAll: `${environment.apiPath}/email-logs`,
+		getById: `${environment.apiPath}/email-logs/{id}`,
+		exportExcel: `${environment.apiPath}/email-logs/export`,
 	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,

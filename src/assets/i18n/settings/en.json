@@ -32,7 +32,7 @@
         "job_post_dropdown": "Job Post Dropdown",
         "salary_scale_level": "Salary Scale Level",
         "comparison_order": "Allowed Grade Difference",
-        "job_level_mismatch_comparison_order": "Allowed Grade Difference (job level mismatch)",
+        "job_level_mismatch_comparison_order": "Allow Job Grade Mismatch",
         "is_job_level_related": "Is Job Level Related"
         },
     "sorting_criteria": {
@@ -371,6 +371,7 @@
         "specialties-types": "Specialties Types",
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
+        "cancellation_reasons": "Cancellation Reasons",
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",
@@ -1596,6 +1597,10 @@
         "candidate_signature_required": "Candidate Signature Required",
         "final_approver_signature_required_v3":"Signature of Final Approver in Offer Requisition Required Only",
         "manage_notifications" : "Manage Notifications",
+        "move_to_first": "Move to First",
+        "move_up": "Move Up",
+        "move_down": "Move Down",
+        "move_to_last": "Move to Last",
         "stages_builder": "Stages builder",
         "stages_builder_settings": "Stages Builder",
         "create_new": "Create New",
@@ -1689,7 +1694,8 @@
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English",
-            "edit_template_details_v1" :"Edit Template Details"
+            "edit_template_details_v1" :"Edit Template Details",
+            "copy_template": "Copy Template"
         },
         "static_approvers":"Static Approvers",
          "number_of_approvers_v1":"Number of Approvers",

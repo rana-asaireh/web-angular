@@ -1,0 +1,24 @@
+<div class="bg-white p-4 rounded-lg mt-4">
+	<h4>{{ evaluation?.by?.full_name }} - {{ positionTitle }}</h4>
+	<hyr-evaluation-form-layout-preview
+		[interview]="interview"
+		[categories]="categories"
+		[markingCriteria]="markingCriteria"
+		[recommendationOptions]="recommendationOptions"
+		[totalScore]="totalScore"
+		[showComment]="showComment"
+		[formValue]="formValue"
+		[candidateName]="candidateName"
+		[candidate_reference_no]="candidateReferenceNo"
+		[layoutVariables]="layoutVariables"
+		[position_id]="positionId"
+		[position_title]="positionTitle"
+		[level]="level"
+		[isPreview]="true"
+		[disableForm]="true"
+	></hyr-evaluation-form-layout-preview>
+	<hyr-evaluation-form-layout-preview-score
+		[score]="totalScore"
+		[scoreFullMark]="scoreFullMark"
+	></hyr-evaluation-form-layout-preview-score>
+</div>

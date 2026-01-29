@@ -61,19 +61,20 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		type: 'text',
 		label: 'settings.job_templates.title',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 	});
 	code: InputBase<string> = new TextBox({
 		key: 'job_code',
 		type: 'text',
 		label: 'settings.job_templates.job_code',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 	});
 	functionalArea: InputBase<any> = new Dropdown({
 		key: 'functional_area',
 		value: '',
 		label: 'job_seeker.functional_area',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -84,7 +85,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'sector',
 		value: '',
 		label: 'job_seeker.sector',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -104,6 +104,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	jobTitle: InputBase<string> = new TextBox({
 		key: 'job_title',
 		type: 'text',
+		placeholder: 'others.enter_v2',
 		label: 'settings.job_templates.job_title',
 		validation: { required: true, max: MAX_INPUT_CHARACTERS_LIMIT },
 	});
@@ -121,7 +122,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'minimum_education',
 		value: '',
 		label: 'man_power_plan.minimum_education',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -132,7 +132,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'skills',
 		value: '',
 		label: 'man_power_plan.skills',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -446,6 +445,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					};
 				});
 				this.ref.detectChanges();
+				this.updateYearsOfExperienceValidation();
 				this.formGroup.patchValue({
 					hiring_managers: hiringManagers,
 					business_partners: businessPartners,
@@ -895,7 +895,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	yearsOfExperienceUpdated(event: any): void {
+	yearsOfExperienceUpdated(event?: any): void {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (!this.formGroup.value.years_of_experience_from && !this.formGroup.value.years_of_experience_to) {
@@ -915,6 +915,43 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
 			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
+		this.updateYearsOfExperienceValidation();
+	}
+
+	updateYearsOfExperienceValidation(): void {
+		const { yearsOfExperienceFromValue, yearsOfExperienceToValue } = this.getExperienceControlsAndValues();
+		this.yearsOfExperienceFrom = {
+			...this.yearsOfExperienceFrom,
+			validation: {
+				...this.yearsOfExperienceFrom.validation,
+				min: 0,
+				max: yearsOfExperienceToValue ? yearsOfExperienceToValue - 1 : undefined,
+			},
+		};
+		this.yearsOfExperienceTo = {
+			...this.yearsOfExperienceTo,
+			validation: {
+				...this.yearsOfExperienceTo.validation,
+				min: yearsOfExperienceFromValue ? yearsOfExperienceFromValue + 1 : undefined,
+			},
+		};
+	}
+
+	getExperienceControlsAndValues(): {
+		yearsOfExperienceFromValue: number | null;
+		yearsOfExperienceToValue: number | null;
+	} {
+		const yearsOfExperienceFromControl = this.formGroup.get('years_of_experience_from');
+		const yearsOfExperienceToControl = this.formGroup.get('years_of_experience_to');
+
+		return {
+			yearsOfExperienceFromValue: yearsOfExperienceFromControl?.value
+				? Number(yearsOfExperienceFromControl.value)
+				: null,
+			yearsOfExperienceToValue: yearsOfExperienceToControl?.value
+				? Number(yearsOfExperienceToControl.value)
+				: null,
+		};
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {

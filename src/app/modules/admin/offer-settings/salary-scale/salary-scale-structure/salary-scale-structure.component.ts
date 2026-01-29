@@ -36,7 +36,9 @@ export class SalaryScaleStructureComponent implements OnInit {
 	getSalaryScalesLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(
 			data => {
-				this.salaryScaleLevels = data;
+				if (data.length) {
+					this.salaryScaleLevels = data;
+				}
 			},
 			() => {},
 		);

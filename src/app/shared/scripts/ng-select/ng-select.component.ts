@@ -531,7 +531,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	}
 
 	focus() {
-		this.searchInput.nativeElement.focus();
+		this.searchInput.nativeElement.focus({ preventScroll: true });
 	}
 
 	blur() {
@@ -726,6 +726,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 				$ngOptionValue: option.value,
 				$ngOptionLabel: option.elementRef.nativeElement.innerHTML,
 				disabled: option.disabled,
+				searchKeywords: option.searchKeywords,
 			}));
 			this.itemsList.setItems(this.items);
 			if (this.hasValue) {
@@ -743,6 +744,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 					item.disabled = option.disabled;
 					item.label = option.label || item.label;
 					this._cd.detectChanges();
+					item.searchKeywords = option.searchKeywords || item.searchKeywords;
 				});
 		};
 

@@ -1,0 +1,47 @@
+<div class="h-100 text-left">
+	<h1 class="text-headings fs-24 mb-2">{{ 'technical_settings.email_log.title' | translate }}</h1>
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		[searchInputValue]="searchInputValue"
+		[withDynamicFilter]="false"
+		[searchSchema]="emailLogSchema"
+		[websiteSettings]="websiteSettings"
+	>
+		<ng-template #item>
+			<hyr-button
+				*ngIf="hasEmailDocs && !isLoading"
+				label="technical_settings.email_log.export_to_excel"
+				icon="ri-file-excel-2-fill"
+				size="btn-lg"
+				(clicked)="exportToExcel()"
+				[block]="true"
+				type="btn-outline-primary"
+				[loading]="isExporting"
+				[disabled]="isExporting"
+			></hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div class="table-responsive mt-3" *ngIf="hasEmailDocs && !isLoading">
+		<hyr-table
+			[columnDefinitions]="columnDefinitions"
+			[rows]="emailLogList?.docs || []"
+			[actions]="actions"
+			(actionClicked)="viewDetails($event)"
+		></hyr-table>
+	</div>
+
+	<hyr-no-results-found
+		*ngIf="!hasEmailDocs && !isLoading as noDataStatus"
+		[noResultsFound]="noDataStatus"
+	></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="emailLogList"
+		(valueChange)="paginationService.changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex justify-content-end text-capitalize"
+	></hyr-pagination>
+</div>

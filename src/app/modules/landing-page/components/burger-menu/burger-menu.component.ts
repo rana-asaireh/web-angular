@@ -6,6 +6,7 @@ import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 import { User } from '@shared/models/user.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { GlobalSyncService } from '@shared/services/global-sync.service';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -32,6 +33,7 @@ export class BurgerMenuComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private socketService: SocketService,
+		private globalSync: GlobalSyncService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,6 +64,7 @@ export class BurgerMenuComponent implements OnInit {
 	logout(): void {
 		this.socketService?.disconnectSocket();
 		this.currentUserService.handleUserLoggingOut({ path: this.currentUserService.getUserAuthenticationPage() });
+		this.globalSync.broadcast('auth-change', { redirectTo: '/auth' });
 	}
 
 	userInit(): void {

@@ -36,7 +36,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { EvaluationFormLayoutPreviewComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewersCalendarViewModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
 import { UserGroup, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
@@ -50,6 +49,7 @@ import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/i
 import { ReasonForRejectionComponent } from '@modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { UserGroupService } from '@modules/admin/users/user-group.service';
+import { EvaluationFormLayoutPreviewModalComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -455,6 +455,7 @@ export class InterviewService {
 		evaluationFormActionSubmitted,
 		formValue,
 		score,
+		viewOnly = false,
 	}: {
 		evaluationForm: EvaluationFormGetModel;
 		evaluationFormLayoutContent: string;
@@ -465,10 +466,11 @@ export class InterviewService {
 		evaluationFormActionSubmitted: EventEmitter<void>;
 		formValue?: { [key: string]: string };
 		score?: number;
+		viewOnly?: boolean;
 	}): void {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewModalComponent, {
 			size: 'xl',
 		});
 		const { first_name, last_name, jssi } = interview.job_application.jobseeker;
@@ -491,7 +493,7 @@ export class InterviewService {
 			full_name: `${first_name} ${last_name}`,
 			position: interview.job_application.job_post.basic_details.title,
 		};
-		modal.componentInstance.isPreview = !!currentEvaluation?.submitted;
+		modal.componentInstance.isPreview = interview.shared_with_approvers || viewOnly;
 		modal.componentInstance.content = evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = name;
 		modal.componentInstance.interviewId = interview._id;
@@ -499,12 +501,13 @@ export class InterviewService {
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.isApproverView = isApproverView;
 		modal.componentInstance.interview = interview;
+		modal.componentInstance.isSubmitted = !!currentEvaluation?.submitted;
 
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
 		}
 		if (score) {
-			modal.componentInstance.disableForm = !!currentEvaluation?.submitted;
+			modal.componentInstance.disableForm = interview.shared_with_approvers || viewOnly;
 			modal.componentInstance.totalScore = (score / 100.0) * scoreFullMark; // convert the score to out of 5
 		}
 
