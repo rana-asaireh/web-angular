@@ -1,9 +1,0 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()" [isLoading]="loading">
-	<ng-template #itemTemplate>
-		<div class="d-flex flex-column gap-1">
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="candidateIdInput"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="banEndDateInput"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="banReasonInput"></hyr-dynamic-input-painter>
-		</div>
-	</ng-template>
-</hyr-modal-wrapper>
