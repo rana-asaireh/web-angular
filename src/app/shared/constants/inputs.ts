@@ -159,8 +159,8 @@ export enum DROPDOWN_VALUES {
 	COMMUNICATION_CHANNEL = 'communication_channel',
 	COMPANY = 'company',
 	REFERRED_BY = 'referred_by',
-	CANCELLATION_REASON = 'cancellation_reason',
 	REFERRAL_RELATIONSHIP = 'referralRelationship',
+	CANCELLATION_REASON = 'cancellation_reason',
 }
 
 export enum DROPDOWN_VALUES_INPUTS {
