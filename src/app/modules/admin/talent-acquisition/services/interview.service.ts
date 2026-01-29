@@ -766,6 +766,14 @@ export class InterviewService {
 		);
 	}
 
+	isSpecialGroup({
+		interviewersGroup,
+	}: {
+		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem | UserGroup;
+	}): boolean {
+		return (interviewersGroup as UserGroup).type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP;
+	}
+
 	openInterviewersGroupsModal({
 		jobPost,
 		interviewersGroup,
@@ -778,7 +786,7 @@ export class InterviewService {
 		const groupId = interviewersGroup?.interviewer_group?._id || interviewersGroup?._id;
 		const interviewersObject = interviewersGroup?.interviewer_group || interviewersGroup;
 
-		if ((interviewersObject as UserGroup).type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP) {
+		if (this.isSpecialGroup({ interviewersGroup })) {
 			const { hiringManagersOptions, hiringManagers } = this.usersService.getHiringManagersFromJobPost({
 				jobPost,
 			});
@@ -828,13 +836,14 @@ export class InterviewService {
 		});
 
 		modalReference.result
-			.then(({ admins }) => {
+			.then(({ admins, require_all_interviewers_to_submit_evaluation }) => {
 				interviewersObject.admins = this.getSelectedInterviewers({
 					interviewersObject,
 					userGroup,
 					hiringManagers,
 					selectedAdminIds: admins,
 				});
+				interviewersObject.require_all_interviewers_to_submit_evaluation = !!require_all_interviewers_to_submit_evaluation;
 				isSubmitted();
 			})
 			.catch(() => {});
@@ -873,8 +882,20 @@ export class InterviewService {
 		const currentOption = interviewersGroup?.admins?.map(({ _id, full_name }) => {
 			return { key: _id, value: full_name || '' };
 		});
-
 		return [
+			...(this.isSpecialGroup({ interviewersGroup })
+				? [
+						{
+							key: 'require_all_interviewers_to_submit_evaluation',
+							value: interviewersGroup.require_all_interviewers_to_submit_evaluation ?? true,
+							label: 'talent_acquisition.require_all_interviewers_to_submit_evaluation',
+							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							config: {
+								isSwitch: true,
+							},
+						},
+				  ]
+				: []),
 			{
 				key: 'admins',
 				answer: interviewersGroup?.admins?.map(({ _id }) => _id),
