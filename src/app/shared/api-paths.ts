@@ -389,7 +389,7 @@ export const apiPaths = {
 				update: environment.apiPath + '/company-types/{id}?type={type}',
 			},
 			referralRelationship: {
-				list: environment.apiPath + '/referral-relationship',
+				list: environment.apiPath + '/referral-relationship?type={type}',
 			},
 			companyClassification: {
 				get: environment.apiPath + '/company-classifications/{id}?type={type}',
