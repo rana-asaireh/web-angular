@@ -116,10 +116,6 @@ const routes: Routes = [
 				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
-				path: 'settings',
-				loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule),
-			},
-			{
 				path: 'org-structure',
 				loadChildren: () =>
 					import('./modules/admin/org-structure/org-structure.module').then(m => m.OrgStructureModule),
@@ -175,18 +171,6 @@ const routes: Routes = [
 					),
 			},
 			{
-				path: 'reminders',
-				loadChildren: () => import('./modules/v2/reminder-v2/reminder-v2.module').then(m => m.RemindersModule),
-				canActivate: [IsNotEmployerSystemGuard],
-			},
-			{
-				path: 'job-extra-fields',
-				loadChildren: () =>
-					import('./modules/admin/job-extra-fields/job-extra-fields.module').then(
-						m => m.JobExtraFieldsModule,
-					),
-			},
-			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
@@ -196,11 +180,6 @@ const routes: Routes = [
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
 				canActivate: [IsDefaultSystemGuard],
-			},
-			{
-				path: 'visa-management',
-				loadChildren: () =>
-					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
 			},
 			{
 				path: 'internal-database',
@@ -214,13 +193,6 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/v2/internal-data-hub/internal-data-hub.module').then(
 						m => m.InternalDataHubModule,
-					),
-			},
-			{
-				path: 'dynamic-documents',
-				loadChildren: () =>
-					import('./modules/admin/dynamic-document/dynamic-documents.module').then(
-						m => m.DynamicDocumentsModule,
 					),
 			},
 			{
@@ -242,12 +214,7 @@ const routes: Routes = [
 					import('./modules/v2/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
 				canActivate: [IsSiteManagerGuard],
 			},
-			{
-				path: 'extra-fields',
-				loadChildren: () =>
-					import('./modules/v2/extra-fields-v2/extra-fields-v2.module').then(m => m.ExtraFieldsV2Module),
-				canActivate: [IsNotEmployerSystemGuard],
-			},
+
 			// TODO:Delegation Transactions
 			// {
 			// 	path: 'delegation-transactions',
@@ -258,11 +225,6 @@ const routes: Routes = [
 			// 	canActivate: [DelegationFeatureGuard, false],
 			// },
 
-			{
-				path: 'job-settings',
-				loadChildren: () =>
-					import('./modules/v2/jobs-v2/job-settings/job-settings.module').then(m => m.JobSettingsModule),
-			},
 			{
 				path: 'no-permission',
 				component: PermissionWarningComponent,
