@@ -73,7 +73,8 @@
 
 	<div class="d-flex flex-wrap flex-xl-nowrap row-gap-2 no-gutters">
 		<div class="user-info-container w-xl-100">
-			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+			<hyr-skeleton-loader [minHeight]="'100%'" *ngIf="!application"></hyr-skeleton-loader>
+			<hyr-primary-card-wrapper *ngIf="application" [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column flex-md-row gap-1 p-3">
 						<div>
@@ -118,6 +119,7 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
 
 
 
