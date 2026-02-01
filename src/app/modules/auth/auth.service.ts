@@ -1048,4 +1048,7 @@ export class AuthService {
 			this.onLoginPassed();
 		});
 	}
+	getSignupRoute({ isMultiEmployerEnabled }: { isMultiEmployerEnabled: boolean }): string {
+		return isMultiEmployerEnabled ? '/auth/signup' : '/auth/jobseeker/signup';
+	}
 }
