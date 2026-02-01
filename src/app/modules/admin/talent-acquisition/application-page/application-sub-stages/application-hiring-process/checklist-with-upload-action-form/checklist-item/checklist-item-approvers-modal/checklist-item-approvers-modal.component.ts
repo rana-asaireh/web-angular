@@ -66,12 +66,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	 * Returns header line: "Waiting approver action: Hiring Manager"
 	 */
 	getApproverHeader(approver: any): string {
-		const waitingText = this.translateService.instant('talent_acquisition.waiting_approver_action');
 		const roles = approver.type || (approver.approvers?.length ? approver.approvers : '');
 		const approvers = roles
 			.map((role: string) => this.translateService.instant('settings.stages_builder.' + role.toLowerCase()))
 			.join(this.translateService.instant('others.comma_v4'));
-		return `${waitingText}: ${approvers}`;
+		return `${approvers}`;
 	}
 
 	/**
