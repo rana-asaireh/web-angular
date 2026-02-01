@@ -29,6 +29,7 @@ export class HeaderComponent implements OnInit {
 	isSignupPage = false;
 	onBehalfUser?: User;
 	isDelegationFeatureEnabled = false;
+	isMultiEmployerEnabled = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -98,6 +99,7 @@ export class HeaderComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		const settings = this.websiteSettingsService.getWebsiteSettings();
+		this.isMultiEmployerEnabled = settings.multi_employer_enabled;
 		this.isJobseekerViewShown =
 			settings?.jobseeker_view_enabled &&
 			!(

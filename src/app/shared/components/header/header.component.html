@@ -15,9 +15,12 @@
 				<a *ngIf="!isAuthenticationPage" routerLink="/auth" class="mr-3 text-dark">{{
 					'login.login' | translate
 				}}</a>
-				<a *ngIf="!isSignupPage" routerLink="/auth/jobseeker/signup" class="mr-3 text-dark">{{
-					'login.sign_up' | translate
-				}}</a>
+				<a
+					*ngIf="!isSignupPage"
+					[routerLink]="isMultiEmployerEnabled ? '/auth/signup' : '/auth/jobseeker/signup'"
+					class="mr-3 text-dark"
+					>{{ 'login.sign_up' | translate }}</a
+				>
 			</div>
 			<ngb-alert
 				*ngIf="isDelegationFeatureEnabled && isAuthenticated && onBehalfUser"
