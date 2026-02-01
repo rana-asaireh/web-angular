@@ -887,11 +887,12 @@ export class InterviewService {
 				? [
 						{
 							key: 'require_all_interviewers_to_submit_evaluation',
-							value: interviewersGroup.require_all_interviewers_to_submit_evaluation ?? true,
+							value: interviewersGroup.require_all_interviewers_to_submit_evaluation,
 							label: 'talent_acquisition.require_all_interviewers_to_submit_evaluation',
 							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 							config: {
 								isSwitch: true,
+								hideTopLabel: true,
 							},
 						},
 				  ]
