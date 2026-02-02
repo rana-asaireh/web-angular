@@ -395,7 +395,8 @@ export class MainNavMenuService {
 						link: '/admin/users',
 						hasPermission:
 							this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST) ||
+							canViewUsersGroupTab,
 
 						...((delegation_feature ||
 							canViewUsersGroupTab ||
