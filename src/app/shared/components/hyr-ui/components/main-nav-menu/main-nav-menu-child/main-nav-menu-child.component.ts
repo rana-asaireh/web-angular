@@ -40,6 +40,11 @@ export class MainNavMenuChildComponent implements OnInit {
 	}
 	toggleChild($event: MouseEvent, child: MainNavChild): void {
 		$event.stopPropagation();
+		if (child.children && child.children.length) {
+			$event.preventDefault();
+			child.expanded = !child.expanded;
+			return;
+		}
 		const link = child.link || '';
 		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER?.[link] || null;
 		if (newVersionRoute) {
@@ -48,10 +53,6 @@ export class MainNavMenuChildComponent implements OnInit {
 			return;
 		}
 		this.activeChild = child;
-		if (child.children && child.children.length) {
-			$event.preventDefault();
-			child.expanded = !child.expanded;
-		}
 	}
 
 	isActiveChild(child: MainNavChild): boolean {
