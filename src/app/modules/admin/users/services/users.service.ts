@@ -254,13 +254,15 @@ export class UsersService {
 		const specialGroup = specialGroupIndex !== -1 ? response.docs[specialGroupIndex] : undefined;
 		const { hiringManagers } = this.getHiringManagersFromJobPost({ jobPost });
 
-		if (specialGroup && hiringManagers.length > 0) {
-			if (!specialGroup.admins) {
-				specialGroup.admins = [];
+		if (specialGroup) {
+			if (hiringManagers.length > 0) {
+				if (!specialGroup.admins) {
+					specialGroup.admins = [];
+				}
+				specialGroup.admins.push(...hiringManagers);
+			} else {
+				response.docs.splice(specialGroupIndex, 1);
 			}
-			specialGroup.admins.push(...hiringManagers);
-		} else {
-			response.docs.splice(specialGroupIndex, 1);
 		}
 	}
 

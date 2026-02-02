@@ -644,6 +644,8 @@ export class TalentAcquisitionService {
 								admins: interviewerGroupValue.admins?.map(({ _id }) => _id),
 								_id: interviewerGroupValue._id,
 								name: (interviewerGroupValue as UserGroup).name,
+								require_all_interviewers_to_submit_evaluation:
+									interviewerGroupValue.require_all_interviewers_to_submit_evaluation,
 							},
 					  }
 					: { interviewer };

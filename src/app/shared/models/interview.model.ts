@@ -78,6 +78,7 @@ export interface Interviewer {
 	admins?: Admin[];
 	interviewer: Admin;
 	type?: string;
+	require_all_interviewers_to_submit_evaluation?: boolean;
 	interviewer_group: UserGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
@@ -181,6 +182,7 @@ export type InterviewerSuggestedDatesItem = {
 	admins?: Admin[];
 	status: number;
 	type?: string;
+	require_all_interviewers_to_submit_evaluation?: boolean;
 	suggested_dates: InterviewerSuggestedDate[];
 	listener: boolean;
 	evaluation_form: {
