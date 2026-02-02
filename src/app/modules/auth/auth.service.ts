@@ -1041,6 +1041,14 @@ export class AuthService {
 		});
 	}
 
+	getUserSettingsDefaultRoute(): string {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const defaultSegment = websiteSettings?.login_and_signup_section_visibility
+			? 'change-password'
+			: 'change-profile-picture';
+
+		return `/user-settings/${defaultSegment}`;
+	}
 	handleLoginSuccess({ userData }: { userData: UserData }): void {
 		const preparedUserData = this.prepareUserData(userData);
 		this.currentUser.setUserData(preparedUserData, true, true, () => {
