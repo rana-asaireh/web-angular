@@ -14,7 +14,6 @@ export class MainNavMenuChildComponent implements OnInit {
 	@Input() isSubChild = false;
 	@Input() levelNumber = 1;
 	@Output() clicked = new EventEmitter();
-	activeChild: MainNavItem | MainNavChild | null = null;
 	itemClassesDependingOnLevelNumber = {
 		1: 'pl-3',
 		2: 'pl-4',
@@ -52,7 +51,6 @@ export class MainNavMenuChildComponent implements OnInit {
 			window.location.href = `/${lang}${newVersionRoute}`;
 			return;
 		}
-		this.activeChild = child;
 	}
 
 	isActiveChild(child: MainNavChild): boolean {
