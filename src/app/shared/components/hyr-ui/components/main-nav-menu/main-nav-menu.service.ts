@@ -414,7 +414,9 @@ export class MainNavMenuService {
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: delegation_feature,
+									hasPermission:
+										delegation_feature &&
+										this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 								},
 								{
 									title: 'settings.admin.users_group.title',
