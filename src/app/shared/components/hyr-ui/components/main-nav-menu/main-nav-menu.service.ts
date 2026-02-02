@@ -393,14 +393,18 @@ export class MainNavMenuService {
 					{
 						title: 'settings.admin.users',
 						link: '/admin/users',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 
-						...((delegation_feature || canViewUsersGroupTab) && {
+						...((delegation_feature ||
+							canViewUsersGroupTab ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST)) && {
 							children: [
 								{
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
-									hasPermission: true,
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 								},
 								{
 									title: 'settings.admin.users.user_roles',
