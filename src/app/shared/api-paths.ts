@@ -515,12 +515,6 @@ export const apiPaths = {
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
-		internalBenchmarking: {
-			getAll: `${environment.apiPath}/internal-benchmark`,
-			delete: `${environment.apiPath}/internal-benchmark/{id}`,
-			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
-			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
-		},
 		talentAcquisition: {
 			foldersList: `${environment.apiPath}/folders?page={page}&limit={limit}`,
 			getFolder: `${environment.apiPath}/folders/{id}`,

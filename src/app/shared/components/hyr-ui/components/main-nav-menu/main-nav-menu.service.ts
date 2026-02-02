@@ -770,7 +770,6 @@ export class MainNavMenuService {
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_REQUISITION_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 						children: [
 							{
@@ -797,7 +796,6 @@ export class MainNavMenuService {
 								link: '/admin/offer-settings/salary-scale',
 								hasPermission:
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 								children: [
 									{
@@ -807,14 +805,6 @@ export class MainNavMenuService {
 											ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE,
 										),
 									},
-									// hide internal benchmarking for all clients based on Salah request
-									/* {
-										title: 'settings.offer_settings.internal_benchmarking',
-										link: '/admin/offer-settings/salary-scale/internal-benchmarking',
-										hasPermission: this.currentUserService.hasPermission(
-											ADMIN_ROLES.INTERNAL_BENCHMARK_LIST,
-										),
-									}, */
 									{
 										title: 'settings.offer_settings.salary_range',
 										link: '/admin/offer-settings/salary-scale/salary-range',

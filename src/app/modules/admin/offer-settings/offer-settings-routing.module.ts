@@ -10,11 +10,9 @@ import { OfferRequisitionComponent } from './offer-requisition/offer-requisition
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
 import { SharedModule } from '@shared/shared.module';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
-import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmarking/internal-benchmarking.component';
 import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';
 import { OfferLetterListGuard } from './offer-letter/guards/list.guard';
 import { OfferRequisitionCreateGuard } from './offer-requisition/guards/create.guard';
-import { InternalBenchmarkListGuard } from './salary-scale/guards/internal-benchmark-list.guard';
 import { SalaryRangeListGuard } from './salary-scale/guards/salary-range-list.guard';
 import { SalaryScaleUnitsListGuard } from './salary-scale/guards/salary-scale-units-list.guard';
 import { SubmitSalaryBenefitsComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits.component';
@@ -67,11 +65,6 @@ const routes: Routes = [
 	},
 	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
 	{ path: 'salary-scale/structure', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
-	{
-		path: 'salary-scale/internal-benchmarking',
-		component: InternalBenchmarkingComponent,
-		canActivate: [InternalBenchmarkListGuard],
-	},
 	{ path: 'salary-scale/salary-range', component: SalaryRangeComponent, canActivate: [SalaryRangeListGuard] },
 	{ path: 'salary-scale/benefits', component: SalaryBenefitsListComponent, canActivate: [SalaryBenefitsListGuard] },
 	{
