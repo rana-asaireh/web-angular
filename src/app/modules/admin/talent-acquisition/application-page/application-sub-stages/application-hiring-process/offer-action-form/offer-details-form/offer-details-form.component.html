@@ -285,6 +285,7 @@
 						<div *ngIf="!currentOfferLetter?.is_document">
 							<hyr-editor
 								[customConfigurations]="editorConfig"
+								(editorInitialized)="offerEditorInit({ editor: $event })"
 								(changed)="offerEditorInputChanged($event)"
 								[editorData]="offerEditorContent"
 								[isDisabled]="!isOfferEditModeActive"
@@ -298,7 +299,7 @@
 					<ng-container *ngIf="activeOfferTypeTab === 'routing_doc'">
 						<div *ngIf="!currentRoutingDoc?.is_document">
 							<hyr-editor
-								(changed)="routingDocEditorInputChanged($event)"
+								(editorInitialized)="routingDocEditorInit({ editor: $event })"
 								[editorData]="routingDocEditorContent"
 								[isDisabled]="!isOfferEditModeActive"
 							></hyr-editor>
