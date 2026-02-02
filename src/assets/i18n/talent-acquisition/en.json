@@ -304,6 +304,7 @@
         "feeds": "Feeds",
         "add_new_notes": "Add New Notes",
         "press_enter_to_post": "Press Enter To Post",
+        "criteria_validation_skipped_recruiter_upload":"Candidate was not moved to Junk because the CV was uploaded manually by a recruiter",
         "post": "Post",
         "logs": "Logs",
         "download": "Download",
