@@ -109,6 +109,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
+	previousSalaryPreviousValue = -1;
 	parser = new DOMParser();
 	offerTinyMceEditor: Editor | undefined;
 	routingDocTinyMceEditor: Editor | undefined;
@@ -1026,9 +1027,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
 
-		if (isNaN(previousSalaryValue)) {
+		if (isNaN(previousSalaryValue) || previousSalaryValue === this.previousSalaryPreviousValue) {
 			return offer;
 		}
+
+		this.previousSalaryPreviousValue = previousSalaryValue;
 
 		if (salaryPercentageItem) {
 			salaryPercentageItem.textContent = this.calculatePercentageIncrease(
