@@ -90,6 +90,7 @@ export const OLD_PATHS = {
 	FOLDERS: '/admin/talent-acquisition/folders',
 	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
+	STAGES_BUILDER: '/admin/stages-builder',
 };
 
 export const NEW_PATHS = {
@@ -182,6 +183,7 @@ export const NEW_PATHS = {
 	FOLDERS: '/folders',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
+	STAGES_BUILDER: '/settings/stages-builder',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -275,4 +277,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
+	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 };
