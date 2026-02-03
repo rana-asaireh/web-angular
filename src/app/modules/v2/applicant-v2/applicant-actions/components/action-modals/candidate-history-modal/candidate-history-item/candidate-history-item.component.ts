@@ -41,6 +41,13 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.translateCommentStageName();
 	}
 
+	getApplicationDetailsRoute({ applicationId }: { applicationId?: string }): string | null {
+		if (!applicationId) {
+			return null;
+		}
+		return `/admin/talent-acquisition/application-details/${applicationId}`;
+	}
+
 	translateField(item?: Stage): string {
 		return (
 			item?.translations?.[this.currentLanguage]?.job_post ||
