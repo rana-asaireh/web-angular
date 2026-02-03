@@ -154,7 +154,10 @@
 																		stageName: getCurrentStageName(log),
 																		job_title: titleJobPost,
 																		candidate_name: fullNameCandidate,
-																		createdBy: log?.created_by?.full_name || ''
+																		createdBy:
+																			log?.created_by?.name ||
+																			log?.created_by?.full_name ||
+																			''
 																  },
 														'd MMM, y'
 													)
