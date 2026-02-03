@@ -15,7 +15,7 @@
 				<a *ngIf="!isAuthenticationPage" routerLink="/auth" class="mr-3 text-dark">{{
 					'login.login' | translate
 				}}</a>
-				<a *ngIf="!isSignupPage" routerLink="/auth/jobseeker/signup" class="mr-3 text-dark">{{
+				<a *ngIf="!isSignupPage" [routerLink]="signupRoute" class="mr-3 text-dark">{{
 					'login.sign_up' | translate
 				}}</a>
 			</div>
