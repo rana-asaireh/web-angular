@@ -903,7 +903,9 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'settings.stages_builder.stages_builder_settings',
-						link: '/admin/stages-builder',
+						link: websiteSettings.stage_templates_enabled
+							? '/admin/stages-builder/templates'
+							: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||

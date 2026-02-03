@@ -90,7 +90,7 @@ export const OLD_PATHS = {
 	FOLDERS: '/admin/talent-acquisition/folders',
 	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
-	STAGES_BUILDER: '/admin/stages-builder',
+	STAGES_BUILDER: '/admin/stages-builder/templates',
 };
 
 export const NEW_PATHS = {
