@@ -117,6 +117,7 @@
         "offer_letters_settings": "Offer Letters Settings",
         "prevent_salary_range_in_offer_latters": "Prevent out of range salaries",
         "rejected_and_expired_offers_reshare_enabled": "Enable Re-Share of Rejected & Expired Offers",
+        "recruiter_notification_offer_approval": "Enable Recruiter Notification on Offer Approval",
         "allow_move_to_previous_stage_v1": "Allow move to previous stage",
         "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head_v1": "Scripts to be added to head",

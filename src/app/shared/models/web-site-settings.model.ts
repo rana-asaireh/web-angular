@@ -217,6 +217,7 @@ export interface WebsiteSettings {
 		excluded_dates: SelectedDate[];
 	};
 	shl_settings: ActiveService;
+	recruiter_notification_offer_approval: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
