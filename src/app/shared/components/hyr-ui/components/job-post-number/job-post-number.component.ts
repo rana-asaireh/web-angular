@@ -7,4 +7,5 @@ import { Component, Input } from '@angular/core';
 })
 export class JobPostNumberComponent {
 	@Input() jobPostNumber: number | undefined;
+	@Input() fontColor = 'text-color';
 }

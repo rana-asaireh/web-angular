@@ -11,6 +11,7 @@ import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general
 import { transformDate } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { ProcessLog } from '@shared/models/process-logs.model';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -31,6 +32,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	isProcessLogCollapsed: { [key in number]: boolean } = {};
+	canAccessApplicationHiringProcess = false;
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -38,6 +40,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.jobPostTitle =
 			this.historyItem?.job_post?.translations?.[this.currentLanguage]?.title ||
 			this.historyItem?.job_post?.basic_details?.title;
+		this.canAccessApplicationHiringProcess = this.applicationHiringProcessAccess();
 		this.translateCommentStageName();
 	}
 
@@ -45,7 +48,9 @@ export class CandidateHistoryItemComponent implements OnInit {
 		if (!applicationId) {
 			return null;
 		}
-		return `/admin/talent-acquisition/application-details/${applicationId}`;
+		const url = `/admin/talent-acquisition/application-details/${applicationId}`;
+		window.open(url, '_blank');
+		return url;
 	}
 
 	translateField(item?: Stage): string {
@@ -83,6 +88,17 @@ export class CandidateHistoryItemComponent implements OnInit {
 			({ name }) => name?.toLowerCase() === targetStageName?.toLowerCase(),
 		);
 	}
+
+	applicationHiringProcessAccess(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		);
+	}
+
 	customComments({ comment, stage }: { comment: Comment; stage: Stage }): string {
 		if (isString(comment?.comment)) {
 			return this.translateService.instant(comment.comment);
