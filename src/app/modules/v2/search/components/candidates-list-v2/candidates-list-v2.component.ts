@@ -12,12 +12,18 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TranslateService } from '@ngx-translate/core';
 import { BULK_ACTIONS } from '@shared/constants/stages';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
+import { CandidateData } from '@shared/models/agency.model';
+import { User } from '@shared/models/user.model';
+import { UploadCvSelectionModalComponent } from './upload-cv-selection-modal/upload-cv-selection-modal.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-candidates-list-v2',
 	templateUrl: './candidates-list-v2.component.html',
@@ -66,6 +72,8 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
 	canExportToExcel = false;
+	isPopulatingCv = false;
+	canUploadCV = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -77,6 +85,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
+		private jobsV2Service: JobsV2Service,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -93,6 +104,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 			this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		}
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
+		this.canUploadCV = this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_UPLOAD_CV);
 		if (this.showExportToExcel) {
 			this.canExportToExcel = this.candidateSearchService.hasCandidateSearchExportToExcelPermission();
 		}
@@ -161,6 +173,79 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 					);
 				},
 			);
+	}
+
+	setIsPopulatingCvValue({ value }: { value: boolean }): void {
+		this.isPopulatingCv = value;
+	}
+
+	handleUploadingCandidateCv(): void {
+		if (this.websiteSettings.automatic_parsing_cv_enabled) {
+			const modalRef = this.modalService.open(UploadCvSelectionModalComponent, { size: 'lg' });
+			modalRef.componentInstance.shouldOpenManualUpload.subscribe(() => {
+				modalRef.close();
+				this.openUploadingCandidateCvModal({});
+			});
+			modalRef.componentInstance.cvPopulated.subscribe((event: any) => {
+				modalRef.close();
+				this.openUploadingCandidateCvModal({
+					jobseekerParsedData: event?.queueCvPopulatingMessageContent?.jobseeker,
+				});
+			});
+			modalRef.componentInstance.isPopulatingCv.subscribe((value: boolean) => {
+				this.setIsPopulatingCvValue({ value });
+			});
+			modalRef.componentInstance.closeModal.subscribe(() => {
+				modalRef.close();
+			});
+		} else {
+			this.openUploadingCandidateCvModal({});
+		}
+	}
+
+	openUploadingCandidateCvModal({ jobseekerParsedData }: { jobseekerParsedData?: User }): void {
+		const modalReference = this.jobsV2Service.openUploadingCandidateCvModal({
+			websiteSettings: this.websiteSettings,
+			isLoading: this.isLoading,
+			jobseekerParsedData,
+		});
+		modalReference.componentInstance.formSubmitted.subscribe((candidateData: CandidateData) => {
+			this.cvUploaded({ candidateData, uploadCvModalReference: modalReference, jobseekerParsedData });
+		});
+	}
+
+	cvUploaded({
+		candidateData,
+		uploadCvModalReference,
+		jobseekerParsedData,
+	}: {
+		candidateData: CandidateData;
+		uploadCvModalReference: NgbModalRef;
+		jobseekerParsedData?: User;
+	}): void {
+		const candidateCvData = {
+			jobseeker: candidateData,
+			...(jobseekerParsedData && { ai_parsed_data: jobseekerParsedData }),
+		};
+		this.isLoading = true;
+		this.talentAcquisitionService.uploadJobseekerCV(candidateCvData).subscribe(
+			() => {
+				this.onUploadCandidateCVSuccess();
+			},
+			() => {
+				this.isLoading = false;
+				uploadCvModalReference.componentInstance.isLoading = false;
+			},
+		);
+	}
+
+	onUploadCandidateCVSuccess(): void {
+		this.isLoading = false;
+		this.toastService.show(this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'), {
+			classname: 'bg-success text-light',
+		});
+		this.modalService.dismissAll();
+		this.resetFilter();
 	}
 
 	onSelectPage({ checked, isSelectAllPagesEvent }: { checked: boolean; isSelectAllPagesEvent: boolean }): void {

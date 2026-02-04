@@ -451,6 +451,20 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadJobseekerCV(cvFormData: { jobseeker: CandidateData }): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadJobseekerCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {
