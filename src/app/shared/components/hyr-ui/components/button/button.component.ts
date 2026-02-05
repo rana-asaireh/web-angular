@@ -15,6 +15,7 @@ export class ButtonComponent {
 	@Input() size: buttonSize = 'btn-md';
 	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
+	@Input() tablerIcon = '';
 	@Input() curve = false;
 	@Input() hideLabelOn = '';
 	@Input() isIconBold = false;
