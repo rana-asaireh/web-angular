@@ -8,6 +8,8 @@ import {
 	IconUser,
 	IconSchool,
 	IconSettings,
+	IconHelp,
+	IconBell,
 } from 'angular-tabler-icons/icons';
 
 const icons = {
@@ -18,6 +20,8 @@ const icons = {
 	IconUser,
 	IconSchool,
 	IconSettings,
+	IconHelp,
+	IconBell,
 };
 
 @NgModule({
