@@ -42,6 +42,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 	@Input() showExportToExcel = true;
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
+	@Output() cvUploaded = new EventEmitter();
 	@Output() bulkActionSubmitted = new EventEmitter<BulkBodyModel>();
 	isPageSelected = false;
 	isAllPagesSelected = false;
@@ -210,11 +211,11 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 			jobseekerParsedData,
 		});
 		modalReference.componentInstance.formSubmitted.subscribe((candidateData: CandidateData) => {
-			this.cvUploaded({ candidateData, uploadCvModalReference: modalReference, jobseekerParsedData });
+			this.uploadCV({ candidateData, uploadCvModalReference: modalReference, jobseekerParsedData });
 		});
 	}
 
-	cvUploaded({
+	uploadCV({
 		candidateData,
 		uploadCvModalReference,
 		jobseekerParsedData,
@@ -227,13 +228,11 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 			jobseeker: candidateData,
 			...(jobseekerParsedData && { ai_parsed_data: jobseekerParsedData }),
 		};
-		this.isLoading = true;
 		this.talentAcquisitionService.uploadJobseekerCV(candidateCvData).subscribe(
 			() => {
 				this.onUploadCandidateCVSuccess();
 			},
 			() => {
-				this.isLoading = false;
 				uploadCvModalReference.componentInstance.isLoading = false;
 			},
 		);
@@ -246,6 +245,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		});
 		this.modalService.dismissAll();
 		this.resetFilter();
+		this.cvUploaded.emit();
 	}
 
 	onSelectPage({ checked, isSelectAllPagesEvent }: { checked: boolean; isSelectAllPagesEvent: boolean }): void {
