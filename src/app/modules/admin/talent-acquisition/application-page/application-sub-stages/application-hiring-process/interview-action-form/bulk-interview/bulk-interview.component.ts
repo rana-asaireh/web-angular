@@ -1117,6 +1117,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 							name: group?.name || '',
 							admins: group?.admins?.map((admin: Admin) => admin._id) || [],
 							type: group?.type,
+							require_all_interviewers_to_submit_evaluation:
+								group?.require_all_interviewers_to_submit_evaluation,
 							_id: group?._id,
 						},
 				  }

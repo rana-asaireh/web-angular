@@ -774,7 +774,11 @@ export class InterviewService {
 	}: {
 		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem | UserGroup;
 	}): boolean {
-		return (interviewersGroup as UserGroup).type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP;
+		return (
+			((interviewersGroup as UserGroup)?.type ||
+				(interviewersGroup as InterviewerSuggestedDatesItem).interviewer_group?.type) ===
+			INTERVIEW_GROUP_TYPE.SPECIAL_GROUP
+		);
 	}
 
 	openInterviewersGroupsModal({
