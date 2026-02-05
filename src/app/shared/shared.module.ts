@@ -189,6 +189,7 @@ import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-statu
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
+import { IconsModule } from '../tabler-icons.module';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -386,6 +387,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
+		IconsModule,
 	],
 	providers: [
 		NgbActiveModal,
