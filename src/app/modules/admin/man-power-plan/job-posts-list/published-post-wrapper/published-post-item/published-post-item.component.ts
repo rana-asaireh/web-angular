@@ -41,9 +41,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	type = JOBS_TABS.PUBLISHED_JOBS;
 	jobPostingServices: string[] = [];
 	isShowPinIcon = false;
-	LINKEDIN_SERVICE_ACTIONS = LINKEDIN_SERVICE_ACTIONS;
 	applicationRatio = 0;
 	NUMBER_ROUND_1_DIGITS = NUMBER_ROUND_1_DIGITS;
+	LINKEDIN_SERVICE_ACTIONS = LINKEDIN_SERVICE_ACTIONS;
 	OTHER_ID_CANCELLATION_REASONS = OTHER_ID_CANCELLATION_REASONS;
 	constructor(
 		private jobPostListService: JobPostListService,

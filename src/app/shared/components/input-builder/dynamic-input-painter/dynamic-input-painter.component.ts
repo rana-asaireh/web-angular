@@ -26,6 +26,7 @@ import {
 import { isNotNullable } from '@shared/utilities/object';
 import { formInputSize } from '@shared/models/form-input.model';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Editor } from '@shared/components/editor/editor';
 
 @Component({
@@ -68,6 +69,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
+	@Output() inputIncremented: EventEmitter<any> = new EventEmitter();
+	@Output() inputDecremented: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -291,13 +294,16 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					...(this.inputData?.dropdown_values_options_exist && {
-						options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
-							return {
-								id: index,
-								key: option1._id,
-								value: option1.option,
-							};
-						}),
+						options: this.inputData?.options?.map(
+							(option1: { _id: string; option: string; searchKeywords?: string }, index) => {
+								return {
+									id: index,
+									key: option1._id,
+									value: option1.option,
+									searchKeywords: option1.searchKeywords,
+								};
+							},
+						),
 					}),
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
@@ -334,6 +340,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								count?: number;
 								disabled?: boolean;
 								secondary_label?: string | number;
+								searchKeywords?: string;
 							},
 							index,
 						) => {
@@ -342,6 +349,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								key: this.inputData?.config?.enum ? option1.option : option1._id,
 								value: option1.option,
 								secondary_label: option1.count || option1.secondary_label,
+								searchKeywords: option1.searchKeywords,
 								disabled: option1.disabled,
 							};
 						},
@@ -442,6 +450,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key,
 					label: this.inputData.label,
 					value: this.inputData.answer?.[0] || '50',
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.COUNTER:
+				this.inputSchema = new Counter({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: Number(this.inputData?.answer?.[0]) || 0,
 				});
 				this.addSchemaControl();
 				break;
@@ -638,5 +654,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 	fileInputupdated(event: any): void {
 		this.uploadEnded.emit();
 		this.fileUpdated.emit(event);
+	}
+
+	counterInputIncremented(): void {
+		this.inputIncremented.emit();
+	}
+
+	counterInputDecremented(): void {
+		this.inputDecremented.emit();
 	}
 }

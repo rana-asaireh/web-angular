@@ -19,7 +19,7 @@ export class ModalService {
 	openConfirmationModal({ body }: { body: string }): NgbModalRef {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.confirmationType = 'submit';
-		modalReference.componentInstance.body = this.translateService.instant(body);
+		modalReference.componentInstance.body = body;
 		return modalReference;
 	}
 }

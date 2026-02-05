@@ -42,7 +42,7 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
 
-export const INPUT_BUILDER_TYPES = {
+export const FORM_INPUT_BUILDER_TYPES = {
 	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
 	MULTIPLE_CHOICES: 'multiple_choices',
@@ -54,6 +54,11 @@ export const INPUT_BUILDER_TYPES = {
 	PHONE: 'phone',
 	TIME_PICKER: 'timePicker',
 	EDITOR: 'editor',
+};
+
+export const INPUT_BUILDER_TYPES = {
+	...FORM_INPUT_BUILDER_TYPES,
+	COUNTER: 'counter',
 };
 export const EXTENDED_INPUT_BUILDER_TYPES = {
 	SLIDER: 'slider',
@@ -128,7 +133,8 @@ export enum DROPDOWN_VALUES {
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
 	JOBTYPE = 'jobType',
-	COTRACT_PERIOD = 'contractPeriod',
+	CONTRACT_PERIOD = 'contractPeriod',
+	CONTRACT_PERIODS = 'contract_periods',
 	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
 	MINIMUM_EDUCATION = 'minimumEducation',
@@ -142,7 +148,8 @@ export enum DROPDOWN_VALUES {
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
-	CONTRACT_TYPES = 'contract_type',
+	CONTRACT_TYPE = 'contract_type',
+	CONTRACT_TYPES = 'contract_types',
 	COMPANY_SIZE = 'companySize',
 	COMPANY_ClASSIFICATION = 'companyClassification',
 	COMPANY_TYPE = 'companyType',
@@ -152,6 +159,7 @@ export enum DROPDOWN_VALUES {
 	COMMUNICATION_CHANNEL = 'communication_channel',
 	COMPANY = 'company',
 	REFERRED_BY = 'referred_by',
+	REFERRAL_RELATIONSHIP = 'referralRelationship',
 	CANCELLATION_REASON = 'cancellation_reason',
 }
 
@@ -320,3 +328,10 @@ export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), 
 
 export const FILE_UPLOAD_EXCEL_ACCEPT_VALUES =
 	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel';
+
+export const EMAIL_LOG_STATUS = {
+	PENDING: 'pending',
+	FAILED: 'failed',
+	DELIVERED: 'delivered',
+	CANCELLED: 'cancelled',
+};

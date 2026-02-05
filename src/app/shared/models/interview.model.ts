@@ -9,6 +9,7 @@ import { ExtraFieldValue } from './extra-field.model';
 import { JobPostGETModel } from './job-post.model';
 import { Pagination } from './pagination.model';
 import { UserGroup } from './user.model';
+import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -77,6 +78,7 @@ export interface Interviewer {
 	admins?: Admin[];
 	interviewer: Admin;
 	type?: string;
+	require_all_interviewers_to_submit_evaluation?: boolean;
 	interviewer_group: UserGroup;
 	listener: boolean;
 	refill_reasons_history?: { reason: string; date: Date }[];
@@ -93,7 +95,7 @@ export interface InterviewerGroup {
 export interface InterviewApprover {
 	approver: Admin;
 	by?: Admin;
-	status: number;
+	status: EVALUATION_APPROVAL_STATUS;
 	reason?: string;
 	at?: Date;
 	delegatee?: Admin;
@@ -179,6 +181,8 @@ export type InterviewerSuggestedDatesItem = {
 	interviewer_group?: UserGroup;
 	admins?: Admin[];
 	status: number;
+	type?: string;
+	require_all_interviewers_to_submit_evaluation?: boolean;
 	suggested_dates: InterviewerSuggestedDate[];
 	listener: boolean;
 	evaluation_form: {

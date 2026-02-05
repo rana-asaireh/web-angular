@@ -108,7 +108,7 @@ export class DictionaryService {
 			.pipe(
 				map((data: CategoryDictionaryItemsGetModel) => {
 					data.docs.forEach((value: DictionaryItemGetModel) => {
-						value.category = sentenceCase(removeNonWord(value.category, ' '));
+						value.category_name = sentenceCase(removeNonWord(value.category, ' '));
 					});
 					return data;
 				}),

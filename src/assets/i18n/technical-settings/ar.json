@@ -1,5 +1,11 @@
 {
     "technical_settings": {
+        
+        "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
+        "power_bi": "Power BI",
+        "power_bi_api_key_successfully_generated": "تم إنشاء مفتاح Power BI API بنجاح",
+        "power_bi_api_key_generate_confirmation": "هل أنت متأكد من رغبتك في إنشاء مفتاح API جديد لـ Power BI؟ هذا الإجراء سيقوم بإلغاء صلاحية المفتاح الحالي",
+        "api_key_generated": "إنشاء مفتاح جديد",
         "client_email":"البريد الإلكتروني للعميل",
         "project_id":"معرف المشروع",
         "private_key":"المفتاح السري",
@@ -12,11 +18,7 @@
         "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",
         "you_are_about_to_permanently_delete":"أنت على وشك حذف العناصر من النظام بشكل دائم. لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد عن طريق إدخال كلمة المرور الخاصة بك أدناه",
         "enable_all_applicants_score_view" :"تفعيل عرض درجات جميع المتقدمين",
-        "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
-        "power_bi": "Power BI",
-        "power_bi_api_key_successfully_generated": "تم إنشاء مفتاح Power BI API بنجاح",
-         "power_bi_api_key_generate_confirmation": "هل أنت متأكد من رغبتك في إنشاء مفتاح API جديد لـ Power BI؟ هذا الإجراء سيقوم بإلغاء صلاحية المفتاح الحالي",
-        "api_key_generated": "إنشاء مفتاح جديد",
+        "allow_hiring_managers_group_as_interviewers" : "السماح لمسؤولي التوظيف باختيار مجموعة مديري التوظيف كمقابلين",
         "enable_multi_level_approvals" :"تفعيل الموافقات متعددة المستويات",
         "delete_ids" :"حذف المعرفات",
         "models": "النماذج",
@@ -32,13 +34,13 @@
         "external_posting_page_update": "تحديث الأحكام العامة (خارجي)",
         "internal_posting_page_update": "تحديث الأحكام العامة (داخلي)",
         "enable_internal_data_hub" :"تفعيل مركز البيانات الداخلي",
+        "hiring_program_enabled":"تفعيل برامج التوظيف",
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
         "advanced_ai_matching_threshold" :"الحد المتقدم لمطابقة الذكاء الاصطناعي",
-        "hiring_program_enabled":"تفعيل برامج التوظيف",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",
         "landing_page": "صفحة البداية",
@@ -379,7 +381,6 @@
         "testing_mode": "وضع الاختبار",
         "enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
         "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين",
-        "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
         "display_selected_documents_under_offer_enabled": "تفعيل عرض المستندات المحددة أسفل العرض الوظيفي",
         "selected_checklist_items_under_offer": "عناصر القائمة",
         "selected_evaluation_form_stages_under_offer": "مراحل نموذج التقييم",
@@ -414,6 +415,22 @@
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
         },
+        "email_log": {
+            "title": "سجل البريد الإلكتروني",
+            "subject": "الموضوع",
+            "receiver_name": "اسم المستلم",
+            "email": "البريد الإلكتروني",
+            "status": "الحالة",
+            "sent_at": "تاريخ الإرسال",
+            "view": "عرض",
+            "delivered": "تم الإرسال",
+            "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
+            "pending": "قيد الانتظار",
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
+        },
+        "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
         "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
     }
 }

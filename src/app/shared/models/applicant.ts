@@ -233,7 +233,7 @@ export interface Applicant {
 	process_logs: Stage2[];
 	stages?: Stage2[];
 	shared: any[];
-	shared_with?: { agency: string; name: string; shared_stage: string; at: Date };
+	shared_with?: SharedWithAgency;
 	created_at: Date;
 	updated_at: Date;
 	job_offers?: JobOffer[];
@@ -267,8 +267,15 @@ export interface Applicant {
 	application_reference_id?: string;
 	total_score?: number;
 	shl_integration?: ShlIntegrationItemResponse[];
-	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
+	advanced_matching_score: AdvancedMatchingScore;
+}
+
+export interface SharedWithAgency {
+	agency: string;
+	name: string;
+	shared_stage: string;
+	at: Date;
 }
 
 export interface AdvancedMatchingScore {
@@ -382,6 +389,7 @@ export interface ApplicantDocument {
 	roles: string;
 	translations: Translation;
 	updated_at: Date;
+	status: number;
 }
 
 export interface InterviewerInfo {

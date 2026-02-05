@@ -10,17 +10,17 @@ import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-n
 const routes: Routes = [
 	{
 		path: '',
-		canActivate: [AdminsListGuard],
+		canActivate: [AdminsListGuard, NewVersionNavigationGuard],
 		component: UsersListComponent,
 	},
 	{
 		path: 'list',
-		canActivate: [AdminsListGuard],
+		canActivate: [AdminsListGuard, NewVersionNavigationGuard],
 		component: UsersListComponent,
 	},
 	{
 		path: 'granted-users',
-		canActivate: [GrantedAdminsListGuard],
+		canActivate: [GrantedAdminsListGuard, NewVersionNavigationGuard],
 		component: UsersListComponent,
 		data: { isGrantedUsersListType: true },
 	},

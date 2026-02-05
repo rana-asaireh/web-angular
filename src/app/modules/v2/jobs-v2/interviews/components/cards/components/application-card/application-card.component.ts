@@ -33,8 +33,8 @@ export class ApplicationCardComponent implements OnInit {
 	currentLanguage = '';
 	actions: string[] = [];
 	BREAKING_SPACE = BREAKING_SPACE;
-	currentStage?: Stage;
 	weightedFormTotalScore = '';
+	currentStage?: Stage;
 	hasWeightedFormStage = false;
 
 	constructor(
@@ -42,9 +42,9 @@ export class ApplicationCardComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		private modalService: NgbModal,
-		private sharedApplicationService: SharedApplicationService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private weightedActionFormService: WeightedActionFormService,
+		private sharedApplicationService: SharedApplicationService,
 	) {}
 
 	ngOnInit(): void {
@@ -136,6 +136,7 @@ export class ApplicationCardComponent implements OnInit {
 			application: this.applicantData,
 		});
 	}
+
 	openOnboardingHistoryModal({ applicant, currentStage }: { applicant: Applicant; currentStage: Stage }): void {
 		this.sharedApplicationService.openOnboardingModal({
 			applicant,

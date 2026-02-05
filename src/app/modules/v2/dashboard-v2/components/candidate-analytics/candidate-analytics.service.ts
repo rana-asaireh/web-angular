@@ -15,12 +15,12 @@ import {
 import { GenderResponse } from '@shared/models/analytics-model';
 import { Observable } from 'rxjs';
 import { ChartData, ChartDataset } from 'chart.js';
+import { ThemeService } from '@settings/theme/theme.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { ThemeService } from '@modules/admin/settings/theme/theme.service';
 
 @Injectable({ providedIn: 'root' })
 export class CandidateAnalyticsService {

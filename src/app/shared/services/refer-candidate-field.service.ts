@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
 import { CandidateData } from '@shared/models/agency.model';
 import { UploadCandidateCVForJobResponse } from '@shared/models/applicant';
@@ -45,6 +45,16 @@ export class ReferCandidateFieldService {
 		validations: { exists: true },
 	};
 
+	referralRelationshipField: DynamicInput = {
+		key: 'referral_relationship',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.REFERRAL_RELATIONSHIP,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		label: 'job_seeker.referral_relationship',
+		placeholder: 'job_seeker.referral_relationship',
+		validations: { exists: true },
+	};
+
 	summaryField: DynamicInput = {
 		key: 'summary',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
@@ -62,11 +72,17 @@ export class ReferCandidateFieldService {
 	constructor(private http: HttpClient) {}
 
 	getPersonalInfoFields(): DynamicInput[] {
-		return [this.firstNameField, this.lastNameField, this.emailField, this.phoneField];
+		return [
+			this.firstNameField,
+			this.lastNameField,
+			this.emailField,
+			this.phoneField,
+			this.referralRelationshipField,
+		];
 	}
 
 	addCandidateReferral({ payload }: addCandidateReferralPayload): Observable<UploadCandidateCVForJobResponse> {
-		const { firstName, lastName, email, phone, summary, cv, jobPostId } = payload;
+		const { firstName, lastName, email, phone, summary, cv, jobPostId, referral_relationship } = payload;
 		const candidateData = objectWithoutNullableData({
 			first_name: firstName,
 			last_name: lastName,
@@ -74,6 +90,7 @@ export class ReferCandidateFieldService {
 			mobile_number: phone,
 			summary,
 			cv_link: cv,
+			referral_relationship,
 			cvs: cv ? [{ file: cv, default: true }] : [],
 		});
 

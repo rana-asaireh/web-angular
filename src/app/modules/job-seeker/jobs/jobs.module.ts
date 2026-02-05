@@ -25,8 +25,8 @@ import { ManPowerPlanModule } from '../../admin/man-power-plan/man-power-plan.mo
 import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 import { PublicJobListItemComponent } from './public-job-list-item/public-job-list-item.component';
-import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my-jobs/my-job-offer-stage/onsite-invitation/my-job-offer-onsite-invitation.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
+import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my-jobs/my-job-offer-stage/onsite-invitation/my-job-offer-onsite-invitation.component';
 
 @NgModule({
 	declarations: [

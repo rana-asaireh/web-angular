@@ -78,6 +78,7 @@ import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
 import { Params } from '@angular/router';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Injectable({
@@ -643,6 +644,8 @@ export class TalentAcquisitionService {
 								admins: interviewerGroupValue.admins?.map(({ _id }) => _id),
 								_id: interviewerGroupValue._id,
 								name: (interviewerGroupValue as UserGroup).name,
+								require_all_interviewers_to_submit_evaluation:
+									interviewerGroupValue.require_all_interviewers_to_submit_evaluation,
 							},
 					  }
 					: { interviewer };
@@ -1337,7 +1340,12 @@ export class TalentAcquisitionService {
 	}
 
 	getInterviewerLabel({ interviewer }: { interviewer: Interviewer | InterviewerSuggestedDatesItem }): string {
-		if (interviewer?.interviewer_group || ('type' in interviewer && interviewer?.type === 'admin_group')) {
+		if (
+			interviewer?.interviewer_group ||
+			('type' in interviewer &&
+				(interviewer?.type === INTERVIEW_GROUP_TYPE.ADMIN_GROUP ||
+					interviewer?.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP))
+		) {
 			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
 			return `${groupName} (${this.translateService.instant('interview.group')})`;
 		}

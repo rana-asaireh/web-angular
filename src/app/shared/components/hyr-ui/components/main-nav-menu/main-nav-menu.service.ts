@@ -43,6 +43,10 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+
+		const isHiringManagerAllowedAsInterviewers =
+			websiteSettings.allow_hiring_managers_group_as_interviewers &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
 		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
 
 		const shouldShowAllJobs = !websiteSettings?.hide_jobs_from_candidate_side;
@@ -127,7 +131,9 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin() ||
 							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE) ||
+							isHiringManagerAllowedAsInterviewers,
+
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -158,7 +164,8 @@ export class MainNavMenuService {
 									websiteSettings.enable_interviewer_suggested_dates &&
 									(this.currentUserService.isSuperAdmin() ||
 										this.currentUserService.isSiteEmployer() ||
-										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
+										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+										isHiringManagerAllowedAsInterviewers),
 							},
 							{
 								title: 'talent_acquisition.pending_interview_scheduling',
@@ -401,26 +408,33 @@ export class MainNavMenuService {
 				// TODO:: this need to be discussed
 				children: [
 					{
-						title: 'settings.admin.users.user_roles',
-						link: '/admin/roles',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
-					},
-					{
 						title: 'settings.admin.users',
 						link: '/admin/users',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST) ||
+							canViewUsersGroupTab,
 
-						...((delegation_feature || canViewUsersGroupTab) && {
+						...((delegation_feature ||
+							canViewUsersGroupTab ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST)) && {
 							children: [
 								{
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
-									hasPermission: true,
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+								},
+								{
+									title: 'settings.admin.users.user_roles',
+									link: '/admin/roles',
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 								},
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: delegation_feature,
+									hasPermission:
+										delegation_feature &&
+										this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 								},
 								{
 									title: 'settings.admin.users_group.title',
@@ -552,6 +566,11 @@ export class MainNavMenuService {
 										link: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
 										hasPermission:
 											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
+									},
+									{
+										title: 'settings.dropdown_values.referral_relationship',
+										link: '/admin/dropdown-values/job-seeker/referral-relationship',
+										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
 									},
 								],
 							},
@@ -780,7 +799,6 @@ export class MainNavMenuService {
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_REQUISITION_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 						children: [
 							{
@@ -807,7 +825,6 @@ export class MainNavMenuService {
 								link: '/admin/offer-settings/salary-scale',
 								hasPermission:
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 								children: [
 									{
@@ -817,14 +834,6 @@ export class MainNavMenuService {
 											ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE,
 										),
 									},
-									// hide internal benchmarking for all clients based on Salah request
-									/* {
-										title: 'settings.offer_settings.internal_benchmarking',
-										link: '/admin/offer-settings/salary-scale/internal-benchmarking',
-										hasPermission: this.currentUserService.hasPermission(
-											ADMIN_ROLES.INTERNAL_BENCHMARK_LIST,
-										),
-									}, */
 									{
 										title: 'settings.offer_settings.salary_range',
 										link: '/admin/offer-settings/salary-scale/salary-range',
@@ -854,14 +863,14 @@ export class MainNavMenuService {
 								title: 'settings.extra_fields.interview_fields',
 								link: '/admin/extra-fields/interview-form',
 								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
+									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
 								),
 							},
 							{
 								title: 'settings.extra_fields.face_to_face_interview',
 								link: '/admin/extra-fields/face-to-face-interview',
 								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
+									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
 								),
 							},
 						],
@@ -894,7 +903,9 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'settings.stages_builder.stages_builder_settings',
-						link: '/admin/stages-builder',
+						link: websiteSettings.stage_templates_enabled
+							? '/admin/stages-builder/templates'
+							: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
@@ -1157,6 +1168,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'email-log',
+				title: 'technical_settings.email_log.title',
+				id: '23',
+				icon: 'ri-mail-line',
+				children: [],
+				link: '/system-admin/email-log',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.isSystemUser(),
+			},
+			{
 				section: 'customization',
 				title: 'technical_settings.customization',
 				id: '20',
@@ -1203,8 +1224,25 @@ export class MainNavMenuService {
 		);
 		if (settingsNavItem) {
 			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
+			settingsNavItem.link = this.getFirstPermissionLink({ children: settingsNavItem.children }) || '';
 		}
 		return mainNavItems;
+	}
+
+	private getFirstPermissionLink({ children }: { children: any[] }): string | undefined {
+		for (const child of children) {
+			if (child.hasPermission) {
+				if (!child?.children?.length) {
+					return child.link;
+				} else {
+					const link = this.getFirstPermissionLink({ children: child.children });
+					if (link) {
+						return link;
+					}
+				}
+			}
+		}
+		return undefined;
 	}
 
 	//TODO: to try unify with getUserDefaultPage function

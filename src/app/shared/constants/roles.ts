@@ -1,5 +1,8 @@
 import { EXPORTABLE_FIELD_TYPE } from './general';
 
+export const DASHBOARD_CATEGORY_KEY = 'Dashboard';
+export const DASHBOARD_SECTION_NAME = 'dashboardItems';
+
 export const ADMIN_ROLES = {
 	JOB_EXTRA_FIELDS_LIST: 'job-extra-fields_list',
 	JOB_EXTRA_FIELDS_CREATE: 'job-extra-fields_create',
@@ -48,9 +51,6 @@ export const ADMIN_ROLES = {
 	ROUTING_DOC_CREATE: 'routingDoc_create',
 	ROUTING_DOC_DELETE: 'routingDoc_delete',
 	ROUTING_DOC_UPDATE: 'routingDoc_update',
-	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
-	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
-	INTERNAL_BENCHMARK_IMPORT: 'internalBenchmark_import',
 	OFFER_LETTER_CREATE: 'offerLetter_create',
 	OFFER_LETTER_UPDATE: 'offerLetter_update',
 	OFFER_LETTER_DELETE: 'offerLetter_delete',
@@ -376,12 +376,14 @@ export const ADMIN_ROLES = {
 	INVIEWS_TARGETED_PROFILE_CREATE: 'inviewsTargetedProfile_create',
 	INVIEWS_TARGETED_PROFILE_UPDATE: 'inviewsTargetedProfile_update',
 	INVIEWS_TARGETED_PROFILE_DELETE: 'inviewsTargetedProfile_delete',
-	EXTRA_FIELDS_LIST: 'ExtraFields_list',
-	EXTRA_FIELDS_CREATE: 'ExtraFields_create',
-	EXTRA_FIELDS_UPDATE: 'ExtraFields_update',
-	EXTRA_FIELDS_DELETE: 'ExtraFields_delete',
-	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewExtraFields_list',
+	INTERVIEW_EXTRA_FIELDS_LIST: 'interviewFormExtraFields_list',
+	INTERVIEW_EXTRA_FIELDS_UPDATE: 'interviewFormExtraFields_update',
+	INTERVIEW_EXTRA_FIELDS_CREATE: 'interviewFormExtraFields_create',
+	INTERVIEW_EXTRA_FIELDS_DELETE: 'interviewFormExtraFields_delete',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST: 'faceToFaceInterviewExtraFields_list',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_UPDATE: 'faceToFaceInterviewExtraFields_update',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE: 'faceToFaceInterviewExtraFields_create',
+	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE: 'faceToFaceInterviewExtraFields_delete',
 	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
@@ -519,6 +521,8 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.SURVEY_LIST]: '/admin/survey-builder',
 	[ADMIN_ROLES.VISA_MANAGEMENT_LIST]: '/admin/visa-management',
 	[ADMIN_ROLES.SLA_REMINDER_LIST]: '/admin/reminders',
+	[ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST]: '/admin/extra-fields/face-to-face-interview',
+	[ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST]: '/admin/extra-fields/interview-form',
 	[ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST]: '/admin/job-extra-fields',
 	[ADMIN_ROLES.EXPORTABLE_FIELDS_LIST]: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_POST,
 	[ADMIN_ROLES.SCORING_CRITERIA]: '/admin/sorting-criteria',

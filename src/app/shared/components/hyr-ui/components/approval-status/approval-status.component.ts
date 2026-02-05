@@ -22,7 +22,6 @@ export class ApprovalStatusComponent implements OnChanges {
 	APPROVAL_STATUS = APPROVAL_STATUS;
 
 	constructor(private joinArrayPipe: JoinArrayPipe, private translateService: TranslateService) {}
-
 	ngOnChanges(): void {
 		if (this.approver) {
 			this.generateApproverName();
@@ -35,7 +34,6 @@ export class ApprovalStatusComponent implements OnChanges {
 			this.approverNameKey,
 			this.translateService.instant('others.comma_v4'),
 		);
-
 		if (this.delegatee) {
 			this.approverName = this.delegatee.full_name;
 			this.onBehalfName = approversName;

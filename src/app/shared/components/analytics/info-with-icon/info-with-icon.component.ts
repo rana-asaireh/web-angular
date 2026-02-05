@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { InfoWithIconCardData } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-info-with-icon',
@@ -6,12 +7,5 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./info-with-icon.component.scss'],
 })
 export class InfoWithIconComponent {
-	@Input() info?: {
-		count: number;
-		description: string;
-		icon: string;
-		backgroundClass: string;
-		textColor: string;
-		isLargeContainer?: boolean;
-	};
+	@Input() info?: InfoWithIconCardData;
 }

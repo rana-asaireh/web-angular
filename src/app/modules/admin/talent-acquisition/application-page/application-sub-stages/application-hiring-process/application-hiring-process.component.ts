@@ -69,10 +69,10 @@ import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.se
 import { EXTRA_FIELD_GROUP } from '@shared/constants/extra-fields';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
-import { HrAvatarIntegrationService } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.service';
+import { ShlIntegrationService } from '@modules/v2/jobs-v2/shl-integration/shl-integration.service';
 import { JobCloseOptions } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { ShlIntegrationService } from '@modules/v2/jobs-v2/shl-integration/shl-integration.service';
+import { HrAvatarIntegrationService } from '@modules/v2/jobs-v2/custom-stages/hr-avatar/hr-avatar-integration.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -158,9 +158,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	isWeightedFormActionVisible = false;
 	getWeightedFormSubscription: Subscription = new Subscription();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isShlStage = false;
 	isHrAvatarStage = false;
 	checkIsStageReadyToClickMainAction = false;
-	isShlStage = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -181,9 +181,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		private inviewsService: InviewsService,
 		private router: Router,
 		private extraFieldsService: ExtraFieldsService,
-		private hrAvatarIntegrationService: HrAvatarIntegrationService,
-		private jobPostListService: JobPostListService,
 		private shlIntegrationService: ShlIntegrationService,
+		private jobPostListService: JobPostListService,
+		private hrAvatarIntegrationService: HrAvatarIntegrationService,
 	) {}
 
 	loadChecklistValues(): void {

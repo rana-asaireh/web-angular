@@ -128,11 +128,6 @@ export interface JobDetailsItem {
 	vacation?: number;
 }
 
-export interface InternalBenchmarkItem {
-	percentage: number;
-	value?: number;
-}
-
 export interface SpecialtyItem {
 	_id?: string;
 	specialty?: DropdownItem;

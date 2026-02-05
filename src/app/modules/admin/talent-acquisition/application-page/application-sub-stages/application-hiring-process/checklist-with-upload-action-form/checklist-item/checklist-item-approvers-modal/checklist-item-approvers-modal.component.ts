@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Recruiter } from '@shared/models/job-post-item.model';
 import { HiringManager } from '@shared/models/job-post.model';
 import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
+import { SharedWithAgency } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-checklist-item-approvers-modal',
@@ -20,6 +21,7 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	@Input() approvers: Approver[] = [];
 	@Input() recruiters: Recruiter[] = [];
 	@Input() hiringManagers: HiringManager[] = [];
+	@Input() agency?: SharedWithAgency;
 	generatedApprovers: Approver[] = [];
 
 	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
@@ -66,12 +68,11 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 	 * Returns header line: "Waiting approver action: Hiring Manager"
 	 */
 	getApproverHeader(approver: any): string {
-		const waitingText = this.translateService.instant('talent_acquisition.waiting_approver_action');
 		const roles = approver.type || (approver.approvers?.length ? approver.approvers : '');
 		const approvers = roles
 			.map((role: string) => this.translateService.instant('settings.stages_builder.' + role.toLowerCase()))
 			.join(this.translateService.instant('others.comma_v4'));
-		return `${waitingText}: ${approvers}`;
+		return `${approvers}`;
 	}
 
 	/**
@@ -101,6 +102,8 @@ export class ChecklistItemApproversModalComponent implements OnInit {
 
 			case SURVEY_USER_ROLES_OPTIONS.OFFICER:
 				return this.getOfficerNames(approver).join(this.separator);
+			case SURVEY_USER_ROLES_OPTIONS.AGENCY:
+				return this.agency?.name || '';
 
 			default:
 				return '';

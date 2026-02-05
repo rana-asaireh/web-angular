@@ -344,7 +344,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	updateOrgStructure(changes: SimpleChanges): void {
 		this.setupDropDownOptions(this.orgStructureList, this.orgStructure);
-		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }).subscribe({
+		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }, true).subscribe({
 			next: () => {
 				this.ref.detectChanges();
 				const orgStructureLevels = {};
@@ -381,7 +381,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_requirements ||
 						changes.formValue.currentValue?.job_requirements,
 				});
-
 				this.recruiters = {
 					...this.recruiters,
 					config: {
@@ -398,6 +397,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				const hiringManagers = {};
 				const businessPartners = {};
 				const approvers = {};
+
 				this.selectedOrgStructure?.levels.forEach((level, index) => {
 					const businessPartnerAdmins = this.formValue.business_partners?.[index]?.admins || [];
 					this.onOrgStructureLevelUnitSelected({ level, levelIndex: index, firstCall: true });

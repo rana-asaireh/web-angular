@@ -242,6 +242,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				id: index,
 				key: hiringManger._id,
 				value: this.fullNamePipe.transform(hiringManger),
+				searchKeywords: hiringManger.email,
 			};
 		});
 	}

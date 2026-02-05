@@ -30,6 +30,8 @@
 						[canEdit]="canEdit && !template.deleted"
 						(edit)="updateTemplate(template)"
 						(delete)="deleteTemplate(template)"
+						[canClone]="canCreate && !template.deleted"
+						(clone)="copyTemplate(template)"
 						iconClass="ri-organization-chart"
 						[createdOn]="template?.created_at"
 					></hyr-list-card>

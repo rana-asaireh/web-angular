@@ -231,6 +231,34 @@ export interface UserDelegationPayload {
 	not_specified: boolean;
 }
 
+export interface PermissionCategory {
+	key: string;
+	label: string;
+	permissions: Permission[];
+	icon: string;
+}
+
+export interface Permission {
+	_id: string;
+	name: string;
+}
+
+export interface CategoryFormGroup {
+	id: string;
+	checked: boolean;
+	groups: CategorySectionsFormGroup[];
+}
+
+export interface CategorySectionsFormGroup {
+	key: string;
+	permissions: PermissionFormGroup[];
+}
+
+export interface PermissionFormGroup {
+	permission: string;
+	checked: boolean;
+}
+
 export interface UserGroupItem {
 	_id: string;
 	label: string;
@@ -250,10 +278,13 @@ export interface UserGroup {
 	phone_number: string;
 	profile_picture?: string;
 	role?: Role;
+	require_all_interviewers_to_submit_evaluation?: boolean;
+
 	users?: UserGroupItem[];
 	admins?: Admin[];
 	created_at?: Date;
 	deleted: boolean;
+	type?: string;
 }
 export interface UserGroupList extends PaginatedResponse {
 	docs: UserGroup[];

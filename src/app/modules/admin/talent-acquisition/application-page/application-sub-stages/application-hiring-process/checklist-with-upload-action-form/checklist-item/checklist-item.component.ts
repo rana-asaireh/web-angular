@@ -57,8 +57,8 @@ import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.comp
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
-import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { SignatureData } from '@shared/models/dynamic-document.model';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { Admin } from '@shared/models/admin.model';
@@ -139,9 +139,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
-	currentUserId = '';
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
+	currentUserId = '';
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -1395,6 +1395,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.approvers = this.item.can_confirm || [];
 		modal.componentInstance.recruiters = this.jobPost?.basic_details?.recruiters || [];
 		modal.componentInstance.hiringManagers = this.jobPost?.basic_details?.hiring_managers || [];
+		modal.componentInstance.agency = this.application?.shared_with;
 	}
 
 	openReasonModal(): void {

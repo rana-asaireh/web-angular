@@ -53,15 +53,14 @@
 					>
 						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
 
-						<span class="text-color ml-1">
-							{{
+						<span class="text-color ml-1"
+							>{{
 								jobDetails?.extra_details?.job_city?.length
 									? (jobDetails?.extra_details?.job_city | joinArray) +
-									  ('others.comma_v4' | translate) +
-									  (jobDetails?.extra_details?.job_country?.job_post || '')
-									: jobDetails?.extra_details?.job_country?.job_post ||
-									  ('others.not_found' | translate)
+									  ('others.comma_v4' | translate)
+									: ''
 							}}
+							{{ jobDetails?.extra_details?.job_country?.job_post }}
 						</span>
 					</div>
 					<div *ngIf="canShowDetails" class="d-flex mt-2">

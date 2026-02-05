@@ -4,6 +4,8 @@ import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
+import { ADMIN_ROLES, DASHBOARD_CATEGORY_KEY, DASHBOARD_SECTION_NAME } from '@shared/constants/roles';
+import { Permission, PermissionCategory } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-permissions-list',
@@ -15,6 +17,9 @@ export class PermissionsListComponent implements OnInit {
 	@Input() categoriesList: any[] = [];
 	@Input() permissionsList: string[] = [];
 	@Input() isViewMode = false;
+	dashboardSectionFormGroup!: FormArray;
+	categoryIndecies: { [key: string]: number } = {};
+	dashboardViewId = '';
 	checkBox = new Checkbox({
 		key: 'perm._id',
 		label: `settings.roles.${'perm.name'}`,
@@ -36,13 +41,18 @@ export class PermissionsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.rolesService.getPermissions().subscribe((result: any) => {
-			result.map((category: any, catIndex: number) => {
+		this.rolesService.getPermissions().subscribe((result: PermissionCategory[]) => {
+			this.setupPermissionsInputs(result);
+			result.forEach((category: PermissionCategory, catIndex: number) => {
 				this.addCategory(this.newCategory(category.key));
+				this.categoryIndecies[category.key] = catIndex;
 				this.setupGroups(category, catIndex);
 			});
-			this.setupPermissionsInputs(result);
 			this.setupCategoriesInputs(result);
+			this.dashboardSectionFormGroup = this.groupPermissions(
+				this.categoryIndecies[DASHBOARD_CATEGORY_KEY],
+				DASHBOARD_SECTION_NAME,
+			);
 			this.patchPreSelectedPermissions();
 			if (this.isViewMode) {
 				this.formGroup.disable();
@@ -84,9 +94,14 @@ export class PermissionsListComponent implements OnInit {
 	}
 
 	// setup permissions inputs
-	setupPermissionsInputs(result: any): void {
-		result.forEach((item: any) => {
-			item?.permissions?.forEach((perm: any) => {
+	setupPermissionsInputs(result: PermissionCategory[]): void {
+		this.dashboardViewId = this.rolesService.getPermissionId({
+			permissionCategories: result,
+			permissionName: ADMIN_ROLES.DASHBOARD_VIEW,
+			categoryKey: DASHBOARD_CATEGORY_KEY,
+		});
+		result.forEach((item: PermissionCategory) => {
+			item?.permissions?.forEach((perm: Permission) => {
 				this.permissionsControls[perm._id] = new Checkbox({
 					key: perm._id,
 					label: `settings.roles.${perm.name}`,
@@ -100,6 +115,7 @@ export class PermissionsListComponent implements OnInit {
 			});
 		});
 	}
+
 	// setup categories checkboxes
 	setupCategoriesInputs(result: any): void {
 		this.categoriesList = result?.map((item: any) => {
@@ -129,6 +145,10 @@ export class PermissionsListComponent implements OnInit {
 				});
 			});
 		});
+		// Disable dashboard sections if dashboard view is checked
+		if (this.permissionsList.includes(this.dashboardViewId)) {
+			this.dashboardSectionFormGroup?.disable();
+		}
 	}
 
 	categories(): FormArray {
@@ -192,13 +212,7 @@ export class PermissionsListComponent implements OnInit {
 		) as FormGroup;
 	}
 
-	checkboxUpdated(formControl: AbstractControl): void {
-		const targetFormControl = formControl.get('checked');
-		const hasChecked = (formControl.get('groups') as FormArray)?.controls?.some((group: AbstractControl) => {
-			return (group?.get('permissions') as FormArray)?.controls?.some(
-				(permission: AbstractControl) => permission.get('checked')?.value,
-			);
-		});
-		targetFormControl?.patchValue(hasChecked);
+	checkboxUpdated({ checked }: { checked: boolean }): void {
+		checked ? this.dashboardSectionFormGroup?.disable() : this.dashboardSectionFormGroup?.enable();
 	}
 }

@@ -140,7 +140,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.officers',
 		options: [],
-
 		config: {
 			hideTopLabel: true,
 			multiple: true,

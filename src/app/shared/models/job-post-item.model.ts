@@ -11,8 +11,8 @@ import { CreatedBy } from './created-by.model';
 import { JobQuestionsGroup } from './job-questions.model';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
-import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { Params } from '@angular/router';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 
 export interface Recruiter {
 	roles: string[];

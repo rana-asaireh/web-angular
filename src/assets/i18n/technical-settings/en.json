@@ -1,5 +1,10 @@
 {
     "technical_settings": {
+        "power_bi_api_key": "Power BI API Key",
+        "power_bi": "Power BI",
+        "power_bi_api_key_generate_confirmation": "Are you sure you want to generate a new Power BI API key? This action will invalidate the current key",
+        "power_bi_api_key_successfully_generated": "Power BI API Key has been successfully generated",
+        "api_key_generated": "Generate New Key",
         "client_email":"Client Email",
         "project_id":"Project ID",
         "private_key":"Private Key",
@@ -12,11 +17,7 @@
         "ids_deleted_successfully" : "IDs deleted successfully",
         "you_are_about_to_permanently_delete":"You are about to permanently delete items from the system. This action cannot be undone. Please confirm by entering your password below",
         "enable_all_applicants_score_view" :"Enable All Applicants Score View",
-        "power_bi_api_key": "Power BI API Key",
-        "power_bi": "Power BI",
-        "power_bi_api_key_generate_confirmation": "Are you sure you want to generate a new Power BI API key? This action will invalidate the current key",
-        "power_bi_api_key_successfully_generated": "Power BI API Key has been successfully generated",
-        "api_key_generated": "Generate New Key",
+        "allow_hiring_managers_group_as_interviewers" : "Allow Recruiters to Select Hiring Managers Group as Interviewers",
         "enable_multi_level_approvals" :"Enable Multi-Level Approvals",
         "delete_ids" :"Delete IDs",
         "models": "Models",
@@ -26,13 +27,13 @@
         "disable_automatic_currency_exchange" : "Switch to Automatic Currency Exchange Mode",
         "enable_cv_confirmation_on_apply" : "Enable CV Confirmation on Apply",
         "enable_internal_data_hub" :"Enable Internal Data Hub",
+        "hiring_program_enabled":"Enable Hiring Programs",
         "enable_banned_candidate_screen": "Enable Banned Candidates screen",
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "enable_advanced_ai_matching" : "Enable Advanced AI Matching",
         "advanced_ai_matching_threshold" :"Advanced AI Matching Threshold",
-        "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",
         "terms_and_conditions": "Terms & Conditions",
         "landing_page": "Landing Page",
@@ -382,7 +383,7 @@
         "selected_evaluation_form_stages_under_offer": "Evaluation Form Stages",
         "selected_documents": {
             "cv": "Show CV Under Offer",
-            "onboarding_documents": "Show Hiring process Documents Under Offer",
+            "onboarding_documents": "Show Onboarding Documents Under Offer",
             "offer_document": "Show Offer Document Under Offer",
             "evaluation_form": "Show Evaluation Form Under Offer"
         },
@@ -413,6 +414,22 @@
             "score": "Score",
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
+        },
+        "email_log": {
+            "title": "Email Log",
+            "subject": "Subject",
+            "receiver_name": "Receiver Name",
+            "email": "Email",
+            "status": "Status",
+            "sent_at": "Sent At",
+            "view": "View",
+            "delivered": "Delivered",
+            "failed": "Failed",
+            "cancelled": "Cancelled",
+            "pending": "Pending",
+            "export_to_excel": "Export to Excel",
+            "content": "Content"
+
         },
         "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
     }
