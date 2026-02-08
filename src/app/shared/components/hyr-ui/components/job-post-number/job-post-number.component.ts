@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
 	selector: 'hyr-job-post-number',
@@ -7,5 +7,6 @@ import { Component, Input } from '@angular/core';
 })
 export class JobPostNumberComponent {
 	@Input() jobPostNumber: number | undefined;
-	@Input() fontColor = 'text-color';
+	@Input() clickabil = false;
+	@Output() viewApplication = new EventEmitter<string>();
 }

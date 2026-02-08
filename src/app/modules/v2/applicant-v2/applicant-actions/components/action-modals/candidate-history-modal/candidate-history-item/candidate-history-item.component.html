@@ -1,25 +1,11 @@
 <div class="d-flex justify-content-between w-100 pb-3 text-left">
 	<div class="d-flex flex-column text-capitalize">
 		<div class="d-flex gap-1">
-			<ng-template #jobPostNumberTemplate>
-				<hyr-job-post-number
-					[fontColor]="canAccessApplicationHiringProcess ? '' : 'text-color'"
-					[jobPostNumber]="historyItem?.job_post?.job_post_number"
-				></hyr-job-post-number>
-			</ng-template>
-			<ng-container *ngIf="canAccessApplicationHiringProcess; else plainJobPostNumber">
-				<a
-					class="text-links cursor-pointer text-underlined"
-					(click)="getApplicationDetailsRoute({ applicationId: historyItem._id })"
-				>
-					<ng-container *ngTemplateOutlet="jobPostNumberTemplate"></ng-container>
-				</a>
-			</ng-container>
-			<ng-template #plainJobPostNumber>
-				<span>
-					<ng-container *ngTemplateOutlet="jobPostNumberTemplate"></ng-container>
-				</span>
-			</ng-template>
+			<hyr-job-post-number
+				[clickabil]="canAccessApplicationHiringProcess"
+				(viewApplication)="getApplicationDetailsRoute({ applicationId: historyItem._id })"
+				[jobPostNumber]="historyItem?.job_post?.job_post_number"
+			></hyr-job-post-number>
 			<span
 				class="font-weight-bold text-truncate-lg-one-line tooltip-lg-none word-break-all align-self-center"
 				[ngbTooltip]="historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title"
