@@ -131,8 +131,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.dashboardV2Service
 			.getJobstitles({
 				term: event?.data?.term || '',
-				has_closed_vacancies: true,
-				has_recruiters: true,
+				requested_approved: true,
 			})
 			.subscribe(data => {
 				this.selectedSingleJobs = {
