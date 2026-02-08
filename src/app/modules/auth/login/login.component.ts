@@ -130,6 +130,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 				() => {},
 			);
 		} else if (this.currentUserService.isCurrentUserLoggedIn()) {
+			console.log('logout');
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
 		const type = this.activatedRoute.snapshot.queryParams.type;

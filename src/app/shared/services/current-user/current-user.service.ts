@@ -503,6 +503,7 @@ export class CurrentUserService {
 			case USER_TYPES.SYSTEM:
 				return 'system-admin/website-settings';
 		}
+		console.log('route');
 		return '';
 	}
 
