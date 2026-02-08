@@ -934,12 +934,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				numberOfDecimalDigits: this.numberOfDecimalDigits,
 				targetLanguage: LANGUAGE.EN,
 			});
-			if (language === LANGUAGE.AR) {
-				const currencyName = defaultCurrency
-					? this.defaultCurrency?.translations?.AR?.name
-					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${formattedValue}`;
-			}
 
 			const currencySource = defaultCurrency
 				? this.defaultCurrency?.abbreviation ?? ''
