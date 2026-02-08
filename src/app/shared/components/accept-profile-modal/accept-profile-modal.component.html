@@ -6,6 +6,13 @@
 				[inputData]="comment"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+			<div class="mt-4">
+				<hyr-dynamic-input-painter
+					*ngIf="websiteSettings.enable_interview_type_selection_for_hiring_manager"
+					[inputData]="interviewType"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 			<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
 				<div *ngFor="let suggestDate of suggestedDates?.controls; let index = index">
 					<hr class="mt-4 mx-n4" />

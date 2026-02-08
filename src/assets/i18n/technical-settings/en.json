@@ -12,6 +12,7 @@
         "ids_deleted_successfully" : "IDs deleted successfully",
         "you_are_about_to_permanently_delete":"You are about to permanently delete items from the system. This action cannot be undone. Please confirm by entering your password below",
         "enable_all_applicants_score_view" :"Enable All Applicants Score View",
+        "enable_interview_type_selection_for_hiring_manager" :"Enable Interview Type Selection for Hiring Manager",
         "power_bi_api_key": "Power BI API Key",
         "power_bi": "Power BI",
         "power_bi_api_key_generate_confirmation": "Are you sure you want to generate a new Power BI API key? This action will invalidate the current key",

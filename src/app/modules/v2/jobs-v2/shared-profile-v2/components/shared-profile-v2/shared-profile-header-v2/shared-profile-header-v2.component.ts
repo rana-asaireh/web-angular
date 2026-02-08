@@ -170,9 +170,14 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.sharedApplication) {
 			// accept
 			this.talentAcquisitionService
-				.acceptApplicant(this.sharedApplication._id, event.comment, {
-					dates: event.dates,
-					timezone: event.timezone,
+				.acceptApplicant({
+					applicant: this.sharedApplication._id,
+					reason: event.comment,
+					dates: {
+						dates: event.dates,
+						timezone: event.timezone,
+					},
+					interviewType: (event as AcceptProfileModalPayload).interviewType,
 				})
 				.subscribe(() => {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {

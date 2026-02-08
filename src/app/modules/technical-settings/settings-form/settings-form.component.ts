@@ -1416,6 +1416,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enabledInterviewTypeSelection: DynamicInput = {
+		key: 'enable_interview_type_selection_for_hiring_manager',
+		label: 'technical_settings.enable_interview_type_selection_for_hiring_manager',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -2035,6 +2045,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database,
 				enable_internal_data_hub,
 				enable_all_applicants_score_view,
+				enable_interview_type_selection_for_hiring_manager,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
 				attach_inviews_report_to_regret_email,
@@ -2250,6 +2261,7 @@ export class SettingsFormComponent implements OnInit {
 				value: enable_jobseeker_view_as_internal,
 			};
 			formValue.enable_all_applicants_score_view = enable_all_applicants_score_view;
+			formValue.enable_interview_type_selection_for_hiring_manager = enable_interview_type_selection_for_hiring_manager;
 			this.enableAllApplicantsScoreView = {
 				...this.enableAllApplicantsScoreView,
 				value: enable_all_applicants_score_view,
@@ -2831,6 +2843,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
 				enable_all_applicants_score_view,
+				enable_interview_type_selection_for_hiring_manager,
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
@@ -2929,6 +2942,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
+				enable_interview_type_selection_for_hiring_manager,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,

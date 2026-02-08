@@ -800,13 +800,26 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(
-		applicant: string,
-		reason: string,
-		dates?: { dates?: Date[]; timezone?: string },
-		approverId: string = '',
-	): Observable<any> {
-		const data: { reason?: string; approver_id?: string; dates?: Date[]; timezone?: string } = {};
+	acceptApplicant({
+		applicant,
+		reason,
+		dates,
+		approverId = '',
+		interviewType,
+	}: {
+		applicant: string;
+		reason: string;
+		dates?: { dates?: Date[]; timezone?: string };
+		approverId?: string;
+		interviewType?: string;
+	}): Observable<any> {
+		const data: {
+			reason?: string;
+			approver_id?: string;
+			dates?: Date[];
+			timezone?: string;
+			interview_type?: string;
+		} = {};
 		if (reason) {
 			data.reason = reason;
 		}
@@ -817,6 +830,11 @@ export class TalentAcquisitionService {
 		if (approverId !== '') {
 			data.approver_id = approverId;
 		}
+
+		if (interviewType) {
+			data.interview_type = interviewType;
+		}
+
 		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), data).pipe(
 			map((res: any) => {
 				return res;

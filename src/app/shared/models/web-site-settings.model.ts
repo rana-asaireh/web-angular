@@ -74,6 +74,7 @@ export interface WebsiteSettings {
 	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
+	enable_interview_type_selection_for_hiring_manager: boolean;
 	interview_evaluation_approval_enabled: boolean;
 	evaluation_form_refill_enabled: boolean;
 	stage_templates_enabled: boolean;
