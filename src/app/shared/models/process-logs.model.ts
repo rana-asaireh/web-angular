@@ -21,6 +21,7 @@ export interface By {
 	first_name: string;
 	last_name: string;
 	full_name: string;
+	name: string;
 	at: Date;
 	delegatee: Admin;
 }
