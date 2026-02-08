@@ -29,7 +29,6 @@ import { EditApproversCategoryComponent } from './components/action-modals/edit-
 import { EditApproversCheckItemComponent } from './components/action-modals/edit-approvers-modal/components/check-list-item-approvers/edit-approvers-checkitem.component';
 import { EditApproversApproverItemComponent } from './components/action-modals/edit-approvers-modal/components/approver-item/edit-approvers-approver-item.component';
 import { CandidateHistoryInfoModule } from './components/action-modals/candidate-history-modal/candidate-history-info/candidate-history-info.module';
-import { RouterModule } from '@angular/router';
 
 const declarations = [
 	ApplicantActionsListComponent,
@@ -72,7 +71,6 @@ const declarations = [
 		CcStakeholderModule,
 		SalaryScaleModule,
 		CandidateHistoryInfoModule,
-		RouterModule,
 	],
 	exports: [declarations],
 })
