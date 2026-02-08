@@ -184,7 +184,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 		if (this.websiteSettings.automatic_parsing_cv_enabled) {
 			const modalRef = this.modalService.open(UploadCvSelectionModalComponent, { size: 'lg' });
 			modalRef.componentInstance.shouldOpenManualUpload.subscribe(() => {
-				modalRef.close();
 				this.openUploadingCandidateCvModal({});
 			});
 			modalRef.componentInstance.cvPopulated.subscribe((event: any) => {
@@ -244,7 +243,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges, OnDestroy {
 			classname: 'bg-success text-light',
 		});
 		this.modalService.dismissAll();
-		this.resetFilter();
 		this.cvUploaded.emit();
 	}
 

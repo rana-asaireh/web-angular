@@ -5,8 +5,8 @@
 				[canShowCancelButton]="false"
 				[canDismissAllModals]="false"
 				(fillFormManuallyClicked)="handleManualFill()"
-				(setIsPopulatingCvValue)="handleIsPopulatingCv($any($event))"
-				(populatingCvActionCompleted)="handleCvPopulated($any($event))"
+				(setIsPopulatingCvValue)="handleIsPopulatingCv($event)"
+				(populatingCvActionCompleted)="handleCvPopulated($event)"
 			>
 			</hyr-fill-form-type-selection>
 		</div>

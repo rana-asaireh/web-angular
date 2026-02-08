@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { QueueCvPopulatingMessageContent } from '@shared/models/socket.model';
 
 @Component({
 	selector: 'hyr-upload-cv-selection-modal',
@@ -8,7 +9,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class UploadCvSelectionModalComponent {
 	@Output() shouldOpenManualUpload = new EventEmitter();
-	@Output() cvPopulated = new EventEmitter<any>();
+	@Output() cvPopulated = new EventEmitter();
 	@Output() isPopulatingCv = new EventEmitter<boolean>();
 	@Output() closeModal = new EventEmitter();
 
@@ -23,7 +24,7 @@ export class UploadCvSelectionModalComponent {
 		this.shouldOpenManualUpload.emit();
 	}
 
-	handleCvPopulated(event: any): void {
+	handleCvPopulated(event: { queueCvPopulatingMessageContent: QueueCvPopulatingMessageContent }): void {
 		this.cvPopulated.emit(event);
 	}
 
