@@ -8,5 +8,5 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class JobPostNumberComponent {
 	@Input() jobPostNumber: number | undefined;
 	@Input() clickabil = false;
-	@Output() viewApplication = new EventEmitter<string>();
+	@Output() handleClick = new EventEmitter<string>();
 }

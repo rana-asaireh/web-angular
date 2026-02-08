@@ -1,6 +1,6 @@
 <div
 	[ngClass]="[clickabil ? 'cursor-pointer clickable-style' : '']"
-	(click)="clickabil && viewApplication.emit()"
+	(click)="clickabil && handleClick.emit()"
 	class="d-flex align-items-center text-color bg-body border rounded px-2 py-1 fit-width-content"
 	*ngIf="jobPostNumber"
 >

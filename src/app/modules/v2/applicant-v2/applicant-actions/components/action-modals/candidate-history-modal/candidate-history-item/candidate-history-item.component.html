@@ -3,7 +3,7 @@
 		<div class="d-flex gap-1">
 			<hyr-job-post-number
 				[clickabil]="canAccessApplicationHiringProcess"
-				(viewApplication)="getApplicationDetailsRoute({ applicationId: historyItem._id })"
+				(handleClick)="getApplicationDetailsRoute({ applicationId: historyItem._id })"
 				[jobPostNumber]="historyItem?.job_post?.job_post_number"
 			></hyr-job-post-number>
 			<span
