@@ -381,9 +381,7 @@ export class CurrentUserService {
 				.deleteCookie({ cookieName: 'CURRENT_USER' })
 				.pipe(
 					finalize(() => {
-						console.log('path', path);
 						if (withNavigationToAuth) {
-							console.log('path2', path);
 							window.location.href = `${window.location.origin}${path}`;
 						}
 					}),
@@ -505,8 +503,7 @@ export class CurrentUserService {
 			case USER_TYPES.SYSTEM:
 				return 'system-admin/website-settings';
 		}
-		console.log('route');
-		return 'auth';
+		return '';
 	}
 
 	/**
