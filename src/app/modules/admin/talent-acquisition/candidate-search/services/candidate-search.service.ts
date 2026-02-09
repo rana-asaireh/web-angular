@@ -36,7 +36,6 @@ export class CandidateSearchService {
 		if (Object.keys(this.processFilterService.getAllAggregations()).length) {
 			this.allFiltersAggregations = this.processFilterService.getAllAggregations();
 		}
-		console.log(this.allFiltersAggregations);
 
 		return this.http.get(`${apiPaths.candidate_search.get}?page_load=${!this.allFiltersAggregations}`, { params });
 	}
