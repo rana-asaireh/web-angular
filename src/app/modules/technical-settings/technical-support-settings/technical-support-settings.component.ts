@@ -172,7 +172,7 @@ export class TechnicalSupportSettingsComponent implements OnInit {
 	}
 
 	loadUserEmails({ term = '' }: { term?: string }): void {
-		this.technicalSettingsService.getSystemUsersEmails(term).subscribe(emails => {
+		this.technicalSettingsService.getSystemUsersEmails({ term }).subscribe(emails => {
 			this.currentEmail.options = emails.docs.map((email: UserEmail) => {
 				return {
 					_id: email.email,
