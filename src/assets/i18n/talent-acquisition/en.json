@@ -2,6 +2,7 @@
     "talent_acquisition": {
         "all_applicants_scores": "All Applicants Scores",
         "upload_document" : "Upload Document",
+        "document": "Document",
         "document_name": "Document Name",
         "document_uploaded_successfully": "Document uploaded successfully!",
         "delete_document" : "Delete Document",

@@ -1463,7 +1463,7 @@ export class TalentAcquisitionService {
 			{
 				key: 'file',
 				type: INPUT_BUILDER_TYPES.UPLOAD,
-				label: '',
+				label: 'talent_acquisition.document',
 				config: {
 					hideTopLabel: true,
 				},

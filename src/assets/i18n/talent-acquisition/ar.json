@@ -3,6 +3,7 @@
         "all_applicants_scores": "درجات جميع المتقدمين",
         "ai_analyzing" :"جار التحليل بالذكاء الاصطناعي",
         "upload_document" : "رفع ملف",
+        "document": "الملف",
         "document_name": "اسم الملف",
         "document_uploaded_successfully": "تم رفع الملف بنجاح",
         "delete_document" : "حذف الملف",
