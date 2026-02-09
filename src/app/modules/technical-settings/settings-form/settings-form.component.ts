@@ -2266,6 +2266,7 @@ export class SettingsFormComponent implements OnInit {
 				...this.enableAllApplicantsScoreView,
 				value: enable_all_applicants_score_view,
 			};
+			this.enabledInterviewTypeSelection.value = enable_interview_type_selection_for_hiring_manager;
 			formValue.can_recruiter_accept_interview = can_recruiter_accept_interview;
 			formValue.on_hold_email_enabled = on_hold_email_enabled;
 			formValue.head_scripts = head_scripts;
@@ -2942,7 +2943,8 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
-				enable_interview_type_selection_for_hiring_manager,
+				enable_interview_type_selection_for_hiring_manager:
+					!!(suggest_interview_date && enable_interview_type_selection_for_hiring_manager) || false,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,
