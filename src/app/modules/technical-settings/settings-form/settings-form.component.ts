@@ -2150,7 +2150,7 @@ export class SettingsFormComponent implements OnInit {
 				shl_settings,
 				enable_multi_level_approvals,
 				share_rejection_reason_enabled,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_evaluation_form_stages_under_offer,
@@ -2209,7 +2209,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
 					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
-					google_ai_cv_parser,
+					groq_ai_cv_parser,
 				};
 			}
 
@@ -2859,7 +2859,7 @@ export class SettingsFormComponent implements OnInit {
 				shl_enabled,
 				enable_multi_level_approvals,
 				share_rejection_reason_enabled,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_evaluation_form_stages_under_offer,
@@ -3155,7 +3155,7 @@ export class SettingsFormComponent implements OnInit {
 				shl_password,
 				shl_pushback_base_url,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				linkedin_job_posting_url,
 				share_rejection_reason_enabled,
 				display_selected_documents_under_offer_enabled,
