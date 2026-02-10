@@ -385,7 +385,6 @@ export interface ApplicantDocument {
 	updated_at: Date;
 	status: number;
 	is_deletable: boolean;
-	canDelete?: boolean;
 }
 
 export interface InterviewerInfo {

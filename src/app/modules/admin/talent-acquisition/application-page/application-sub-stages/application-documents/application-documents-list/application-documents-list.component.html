@@ -31,7 +31,11 @@
 		</span>
 		<div class="d-flex flex-wrap gap-1">
 			<hyr-button
-				*ngIf="document.canDelete"
+				*ngIf="
+					isDeleteDocumentsAllowed &&
+					document?.is_deletable &&
+					(isSuperAdmin || currentUserId === document.created_by._id)
+				"
 				type="btn-outline-danger"
 				icon="ri-delete-bin-fill"
 				(clicked)="deleteDocument.emit({ documentId: document._id })"
