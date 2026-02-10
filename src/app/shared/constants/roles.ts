@@ -530,6 +530,8 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
 	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+	[ADMIN_ROLES.USER_GROUP_LIST]: '/admin/users/group-users',
+	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
