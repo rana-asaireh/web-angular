@@ -14,6 +14,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { AcceptProfileModalPayload } from '@shared/models/accept-profile-modal.model';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
+import { INTERVIEW_CHANNEL_OPTIONS } from '@shared/constants/interviews';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -38,17 +39,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		label: 'talent_acquisition.interview_channel',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		config: {
-			values: [
-				{ value: INTERVIEW_CHANNEL.ONLINE, label: 'talent_acquisition.interview_channel.online_interview' },
-				{
-					value: INTERVIEW_CHANNEL.FACE_TO_FACE,
-					label: 'talent_acquisition.interview_channel.face_to_face_interview',
-				},
-				{
-					value: INTERVIEW_CHANNEL.TELEPHONIC,
-					label: 'talent_acquisition.interview_channel.telephonic',
-				},
-			],
+			values: INTERVIEW_CHANNEL_OPTIONS,
 		},
 		validations: { exists: true },
 	};

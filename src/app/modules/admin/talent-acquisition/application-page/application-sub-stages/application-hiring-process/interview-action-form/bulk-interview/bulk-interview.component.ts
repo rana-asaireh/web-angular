@@ -67,7 +67,7 @@ import { InterviewListHistoryModalComponent } from '../interview-list-history-mo
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
+import { INTERVIEW_CHANNEL_OPTIONS, INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { ExtraFieldValue } from '@shared/models/extra-field.model';
@@ -503,15 +503,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewChannel = new Radio({
 			key: 'interviewChannel',
 			value: INTERVIEW_CHANNEL.ONLINE,
-			label: 'talent_acquisition.interview_channel.',
+			label: '',
 			config: {
 				hideTopLabel: true,
 				isDisabled: !this.editableMode,
-				values: [
-					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
-					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
-					{ value: INTERVIEW_CHANNEL.TELEPHONIC, label: 'telephonic' },
-				],
+				values: INTERVIEW_CHANNEL_OPTIONS,
 			},
 			validation: { required: true },
 		});

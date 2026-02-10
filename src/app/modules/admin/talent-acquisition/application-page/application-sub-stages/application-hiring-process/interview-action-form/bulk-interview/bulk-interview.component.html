@@ -499,7 +499,7 @@
 					<div class="p-3" *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
 						<hyr-interview-suggested-dates
 							[suggestedDates]="suggestedDates"
-							[suggestedInterviewType]="application?.interview_type || 'zaid'"
+							[suggestedInterviewType]="application?.interview_type"
 							headerClass="fs-16"
 						></hyr-interview-suggested-dates>
 					</div>
