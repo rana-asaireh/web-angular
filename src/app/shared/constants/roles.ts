@@ -538,25 +538,9 @@ export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
 	[ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST]: { link: '/admin/career-fair-events', key: 'career_fair_enabled' },
 	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
 	[ADMIN_ROLES.ROUTING_DOC_LIST]: { link: '/admin/offer-settings/routing-docs', key: 'show_routing_docs' },
-	[ADMIN_ROLES.THEME_SETTINGS_LIST]: { link: '/admin/settings/theme', key: 'branding_theme_enabled' },
-	[ADMIN_ROLES.SLA_REMINDER_LIST]: { link: '/admin/reminders', key: 'sla_reminders_enabled' },
-	[ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST]: { link: '/admin/job-extra-fields', key: 'job_extra_fields' },
-	[ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST]: {
-		link: '/admin/extra-fields/interview-form',
-		key: 'interview_extra_fields',
-	},
-	[ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST]: {
-		link: '/admin/extra-fields/face-to-face-interview',
-		key: 'face_to_face_interview_extra_fields',
-	},
-	[ADMIN_ROLES.HIRING_PROGRAM_LIST]: { link: '/admin/settings/hiring-programs', key: 'hiring_programs_enabled' },
-	[ADMIN_ROLES.USER_GROUP_LIST]: { link: '/admin/settings/user-groups', key: 'user_groups_enabled' },
-	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: {
-		link: '/admin/settings/access-requests',
-		key: 'access_requests_enabled',
-	},
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: { link: '/admin/inviews', key: 'inviews_settings' },
-} as const;
+	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
+};
 
 export const ROLE_TRANSLATIONS = {
 	[SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER]: 'talent_acquisition.hiring_managers',
