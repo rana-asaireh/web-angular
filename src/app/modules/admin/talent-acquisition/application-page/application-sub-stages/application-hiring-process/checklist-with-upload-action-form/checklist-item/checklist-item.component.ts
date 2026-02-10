@@ -65,6 +65,7 @@ import { Admin } from '@shared/models/admin.model';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
 import { snakeCase } from '@shared/utilities/string';
+import { ARABIC_ENGLISH_ALPHANUMERIC_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -1282,7 +1283,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	get inputKey(): string {
-		return snakeCase(this.item.input_definition?.label || '')?.replace(/[^أ-يa-zA-Z0-9_]/g, '');
+		return `${snakeCase(this.item.input_definition?.label || '')?.replace(ARABIC_ENGLISH_ALPHANUMERIC_REGEX, '')}_${
+			this.item?._id
+		}`;
 	}
 
 	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
