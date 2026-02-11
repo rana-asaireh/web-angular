@@ -21,11 +21,11 @@ export class TechnicalSettingsService {
 		);
 	}
 
-	getSystemUsersEmails(params?: { exclude_switched_users?: boolean; term?: string }): Observable<UsersEmailsData> {
+	getSystemUsersEmails(term?: string): Observable<UsersEmailsData> {
 		return this.http
-			.get<UsersEmailsData>(apiPaths.technical_settings.UsersEmailsList, {
-				params: { include_deleted: false, ...params },
-			})
+			.get<UsersEmailsData>(
+				`${apiPaths.technical_settings.UsersEmailsList}?email=${term || ''}&include_deleted=false`,
+			)
 			.pipe(
 				map(data => {
 					return data;

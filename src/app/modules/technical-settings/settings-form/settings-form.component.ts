@@ -1778,7 +1778,6 @@ export class SettingsFormComponent implements OnInit {
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
 			this.loadUsersEmails(),
-			this.loadUsersEmails({ exclude_switched_users: true }),
 			this.loadMinimumEducation({ type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }),
 			this.loadJobTypes({ type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }),
 		]).subscribe(
@@ -1791,7 +1790,6 @@ export class SettingsFormComponent implements OnInit {
 				currencies,
 				currencyExchangeService,
 				usersEmailsData,
-				usersEmailsDataWithoutDuplication,
 				minimumEducationJobPost,
 				jobTypesJobPost,
 			]) => {
@@ -1827,7 +1825,7 @@ export class SettingsFormComponent implements OnInit {
 					'email',
 				);
 				this.sessionsLimitationExceptedUsers.options = populateDropDownItems(
-					(usersEmailsDataWithoutDuplication as UsersEmailsData).docs,
+					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
 				this.multiFactorAuthenticationExcludedUsers.options = populateDropDownItems(
@@ -2568,8 +2566,8 @@ export class SettingsFormComponent implements OnInit {
 		this.expiredDate = now.unixFmt('d MMM, y');
 	}
 
-	loadUsersEmails(params?: { exclude_switched_users?: boolean; term?: string }): Observable<UsersEmailsData> {
-		return this.technicalSettingsService.getSystemUsersEmails(params);
+	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
+		return this.technicalSettingsService.getSystemUsersEmails(term);
 	}
 
 	loadSectors(type: string, term?: string): Observable<List> {
@@ -2658,15 +2656,15 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadCurrencies(event.data.term);
 				break;
 			case this.passwordLifeTimeExceptedUsers.key:
-				loadData = this.loadUsersEmails({ term: event.data.term });
+				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
 			case this.sessionsLimitationExceptedUsers.key:
-				loadData = this.loadUsersEmails({ term: event.data.term, exclude_switched_users: true });
+				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
 			case this.multiFactorAuthenticationExcludedUsers.key:
-				loadData = this.loadUsersEmails({ term: event.data.term });
+				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
 			case this.jobPostMinimumEducation.key:
