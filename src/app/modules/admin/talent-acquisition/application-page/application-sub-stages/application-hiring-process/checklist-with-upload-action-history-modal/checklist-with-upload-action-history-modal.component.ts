@@ -60,7 +60,7 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 		const indexCurrentStage = stagesClone.findIndex(stage => stage._id === this.currentStage._id);
 		this.stagesBeforeCurrentStageWithChecklist = stagesClone.filter(
 			({ actions }, index) =>
-				index < indexCurrentStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
+				index <= indexCurrentStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
 		this.checkIfAnyStageHasVisibleChecklists();
 	}
