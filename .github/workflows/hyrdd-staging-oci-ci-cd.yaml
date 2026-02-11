@@ -160,23 +160,6 @@ jobs:
           echo "=== Recent Events ==="
           kubectl get events -n multiemployer-stg --sort-by='.lastTimestamp' | tail -10
 
-
-      # hyrdd-atlas
-      - name: Restart hyrdd-atlas web deployment
-        run: |
-          kubectl rollout restart deployment/web -n hyrdd-atlas
-          kubectl rollout status deployment/web -n hyrdd-atlas --timeout=500s
-          
-      # Verify deployment
-      - name: Verify deployment
-        run: |
-          echo "=== Deployment Status ==="
-          kubectl get deployment web -n hyrdd-atlas -o wide
-          echo "=== Pods Status ==="
-          kubectl get pods -n hyrdd-atlas -l app=web
-          echo "=== Recent Events ==="
-          kubectl get events -n multiemployer-stg --sort-by='.lastTimestamp' | tail -10
-
    
       - name: Notify slack success
         if: success()
