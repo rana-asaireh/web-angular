@@ -19,7 +19,7 @@
    📦src
 
 ┣ 📂app
-
+ 
 ┃ ┣ 📂layout
 
 ┃ ┃ ┣ 📂authenticated-layout
