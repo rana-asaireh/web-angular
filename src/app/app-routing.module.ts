@@ -31,6 +31,7 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -93,6 +94,7 @@ const routes: Routes = [
 
 			{
 				path: 'access-requests',
+				canActivate: [NewVersionNavigationGuard],
 				loadChildren: () =>
 					import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
 						m => m.AdminAccessRequestsModule,
