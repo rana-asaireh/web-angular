@@ -11,6 +11,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
+import { FORCE_LOGOUT, TOO_MANY_REQUESTS } from '@shared/constants/error';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -31,6 +33,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		private modalService: NgbModal,
 		private localStorageService: LocalStorageService,
 		private socketService: SocketService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
@@ -91,7 +94,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
 				// ⚠️ Handle "Too Many Requests" (429) with deduplication (works for both Blob and non-Blob)
-				if (error.status === 429) {
+				if (error.status === TOO_MANY_REQUESTS) {
 					const dedupKey = 'too_many_requests';
 
 					// if already shown recently → skip immediately
@@ -139,7 +142,29 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					'session_interrupted',
 					'user_not_found',
 					'account_banned',
+					'force_logout',
 				].includes(error?.error?.message);
+
+				if (error.status === FORCE_LOGOUT) {
+					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
+					this.nextJsIntegrationService
+						.deleteCookie({ cookieName: 'CURRENT_USER' })
+						.subscribe({ error: () => {} });
+
+					this.socketService?.disconnectSocket();
+					this.modalService.dismissAll();
+
+					this.router.navigate(['auth'], {
+						relativeTo: this.activatedRoute,
+						queryParams: { isSessionInterrupted: true },
+					});
+					this.sendToastMessage({
+						errorMessage: error.error?.message,
+						isHandleShowingMultipleErrorMessages,
+						messageType: error?.error?.message_type,
+					});
+					return throwError(() => error);
+				}
 
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
