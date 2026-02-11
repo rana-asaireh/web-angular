@@ -19,6 +19,7 @@
         "ids_deleted_successfully" : "IDs deleted successfully",
         "you_are_about_to_permanently_delete":"You are about to permanently delete items from the system. This action cannot be undone. Please confirm by entering your password below",
         "enable_all_applicants_score_view" :"Enable All Applicants Score View",
+        "enable_interview_type_selection_for_hiring_manager" :"Enable Interview Type Selection for Hiring Manager",
         "allow_hiring_managers_group_as_interviewers" : "Allow Recruiters to Select Hiring Managers Group as Interviewers",
         "enable_multi_level_approvals" :"Enable Multi-Level Approvals",
         "delete_ids" :"Delete IDs",

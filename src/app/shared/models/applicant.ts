@@ -255,6 +255,7 @@ export interface Applicant {
 	documents_count: number;
 	inviews_invitations: InviewsInvitation[];
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
+	interview_type: string;
 	org_structure?: string;
 	recruiter?: string[];
 	shared_status?: SharedStatus;
