@@ -79,6 +79,8 @@ import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant
 import { UserGroup } from '@shared/models/user.model';
 import { Params } from '@angular/router';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { StepModel } from '@shared/models/org-structure';
+import { SalaryScaleUnit } from '@shared/models/salary-scale-units.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -1416,6 +1418,15 @@ export class TalentAcquisitionService {
 
 	hasWeightedFormStage({ jobPost }: { jobPost: JobPostGETModel }): boolean {
 		return !!jobPost?.stages_clone?.some(stage => stage?.actions?.[0]?.name === STAGE_ACTIONS.WEIGHTED_FORM);
+	}
+
+	getSalaryScaleStepperDetails({ salaryScaleUnits }: { salaryScaleUnits: SalaryScaleUnit[] }): StepModel[] {
+		return salaryScaleUnits?.map(salaryScaleUnit => {
+			return {
+				levelName: salaryScaleUnit?.level?.name,
+				unitName: this.getFieldTranslation?.transform(salaryScaleUnit),
+			};
+		});
 	}
 
 	downloadBulkCvs({ payload }: { payload: BulkCvDownloadPayload }) {

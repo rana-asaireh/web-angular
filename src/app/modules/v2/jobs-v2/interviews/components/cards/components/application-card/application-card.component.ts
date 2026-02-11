@@ -15,6 +15,7 @@ import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/serv
 import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
 import { AllApplicantsWeightedScoreModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
+import { StepModel } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -36,6 +37,7 @@ export class ApplicationCardComponent implements OnInit {
 	currentStage?: Stage;
 	weightedFormTotalScore = '';
 	hasWeightedFormStage = false;
+	salaryScaleUnitSteps!: StepModel[];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -50,6 +52,9 @@ export class ApplicationCardComponent implements OnInit {
 	ngOnInit(): void {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
+		this.salaryScaleUnitSteps = this.talentAcquisitionService.getSalaryScaleStepperDetails({
+			salaryScaleUnits: this.applicantData.salary_scale_units,
+		});
 		this.generateSharedApplicantActions();
 		this.hasWeightedFormStage = this.talentAcquisitionService.hasWeightedFormStage({
 			jobPost: this.applicantData.job_post,
