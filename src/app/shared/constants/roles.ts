@@ -384,7 +384,7 @@ export const ADMIN_ROLES = {
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_UPDATE: 'faceToFaceInterviewExtraFields_update',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE: 'faceToFaceInterviewExtraFields_create',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE: 'faceToFaceInterviewExtraFields_delete',
-	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
@@ -532,6 +532,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
 	[ADMIN_ROLES.USER_GROUP_LIST]: '/admin/users/group-users',
 	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
+	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: '/admin/job-settings/job-vacancy-requisition',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
@@ -540,6 +541,11 @@ export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
 	[ADMIN_ROLES.ROUTING_DOC_LIST]: { link: '/admin/offer-settings/routing-docs', key: 'show_routing_docs' },
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: { link: '/admin/inviews', key: 'inviews_settings' },
 	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
+	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: { link: '/admin/access-requests', key: 'sso_enabled' },
+	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: {
+		link: '/admin/job-settings/job-vacancy-requisition',
+		key: 'job_vacancy_approver_cycle_enabled',
+	},
 };
 
 export const ROLE_TRANSLATIONS = {
