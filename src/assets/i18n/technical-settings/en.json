@@ -3,6 +3,7 @@
         "client_email":"Client Email",
         "project_id":"Project ID",
         "private_key":"Private Key",
+        "display_salary_scale_in_shared_applications" : "Display Salary Scale in Shared Applications",
         "processor_id":"Processor ID",
         "location":"Location",
         "google_ai_cv_parser":"Google AI CV Parser",
