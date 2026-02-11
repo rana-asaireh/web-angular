@@ -29,13 +29,25 @@
 		<span *ngIf="statusMap[document.status] as status" [ngClass]="[status.class || '', 'font-weight-bold mb-1']">
 			{{ status.label | translate }}
 		</span>
-
-		<hyr-button
-			type="btn-secondary"
-			icon="ri-download-line"
-			(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
-		>
-		</hyr-button>
+		<div class="d-flex flex-wrap gap-1">
+			<hyr-button
+				*ngIf="
+					isDeleteDocumentsAllowed &&
+					document?.is_deletable &&
+					(isSuperAdmin || currentUserId === document.created_by._id)
+				"
+				type="btn-outline-danger"
+				icon="ri-delete-bin-fill"
+				(clicked)="deleteDocument.emit({ documentId: document._id })"
+			>
+			</hyr-button>
+			<hyr-button
+				type="btn-secondary"
+				icon="ri-download-line"
+				(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
+			>
+			</hyr-button>
+		</div>
 	</div>
 
 	<ng-template #documentDate let-actionDate="actionDate">

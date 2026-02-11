@@ -44,7 +44,7 @@ import {
 	interviewerSuggestedDatesList,
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, MODAL_TYPE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -80,6 +80,7 @@ import { UserGroup } from '@shared/models/user.model';
 import { Params } from '@angular/router';
 import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -1445,6 +1446,105 @@ export class TalentAcquisitionService {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('man_power_plan.generating_report'),
 			});
+		});
+	}
+
+	deleteApplicationDocument({
+		applicationId,
+		documentId,
+	}: {
+		applicationId: string;
+		documentId: string;
+	}): Observable<{}> {
+		return this.http.delete(
+			apiPaths.admin.talentAcquisition.deleteDocument
+				.replace('{id}', applicationId)
+				.replace('{documentId}', documentId),
+		);
+	}
+
+	uploadDocument({ applicationId, payload }: { applicationId: string; payload: FormData }): Observable<{}> {
+		return this.http.post(apiPaths.admin.talentAcquisition.uploadDocument.replace('{id}', applicationId), payload);
+	}
+
+	openUploadDocumentModal({ applicationId, isSubmitted }: { applicationId: string; isSubmitted: () => void }): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		const componentInstance = modalRef.componentInstance;
+		componentInstance.header = 'talent_acquisition.upload_document';
+		componentInstance.submitLabel = 'others.upload';
+		componentInstance.type = MODAL_TYPES.FORM;
+		componentInstance.closeModalOnSubmit = false;
+		componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
+		componentInstance.inputs = [
+			{
+				key: 'name',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'talent_acquisition.document_name',
+				validations: { exists: true },
+			},
+			{
+				key: 'file',
+				type: INPUT_BUILDER_TYPES.UPLOAD,
+				label: 'talent_acquisition.document',
+				config: {
+					hideTopLabel: true,
+				},
+				validations: { exists: true },
+			},
+		];
+
+		componentInstance.formSubmitted.subscribe((payload: FormData) => {
+			componentInstance.isLoading = true;
+			this.uploadDocument({
+				applicationId,
+				payload,
+			}).subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.document_uploaded_successfully'),
+					});
+					isSubmitted();
+					modalRef.close();
+				},
+				() => {
+					componentInstance.isLoading = false;
+				},
+			);
+		});
+	}
+
+	openDeleteDocumentModal({
+		applicationId,
+		documentId,
+		isSubmitted,
+	}: {
+		applicationId: string;
+		documentId: string;
+		isSubmitted: () => void;
+	}): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		const componentInstance = modalRef.componentInstance;
+		componentInstance.header = 'talent_acquisition.delete_document';
+		componentInstance.body = this.translateService.instant('talent_acquisition.delete_document_confirmation');
+		componentInstance.closeModalOnSubmit = false;
+
+		componentInstance.formSubmitted.subscribe(() => {
+			componentInstance.isLoading = true;
+			this.deleteApplicationDocument({
+				applicationId,
+				documentId,
+			}).subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.document_deleted_successfully'),
+					});
+					isSubmitted();
+					modalRef.close();
+				},
+				() => {
+					componentInstance.isLoading = false;
+				},
+			);
 		});
 	}
 }
