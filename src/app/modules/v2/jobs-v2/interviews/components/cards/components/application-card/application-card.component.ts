@@ -37,7 +37,7 @@ export class ApplicationCardComponent implements OnInit {
 	currentStage?: Stage;
 	weightedFormTotalScore = '';
 	hasWeightedFormStage = false;
-	salaryScaleUnitSteps!: StepModel[];
+	salaryScaleUnitSteps?: StepModel[];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -52,9 +52,11 @@ export class ApplicationCardComponent implements OnInit {
 	ngOnInit(): void {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
-		this.salaryScaleUnitSteps = this.talentAcquisitionService.getSalaryScaleStepperDetails({
-			application: this.applicantData,
-		});
+		this.salaryScaleUnitSteps = this.websiteSettings.display_salary_scale_in_shared_applications
+			? this.talentAcquisitionService.getSalaryScaleStepperDetails({
+					application: this.applicantData,
+			  })
+			: [];
 		this.generateSharedApplicantActions();
 		this.hasWeightedFormStage = this.talentAcquisitionService.hasWeightedFormStage({
 			jobPost: this.applicantData.job_post,

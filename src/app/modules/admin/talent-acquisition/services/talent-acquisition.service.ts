@@ -1421,7 +1421,9 @@ export class TalentAcquisitionService {
 
 	getSalaryScaleStepperDetails({ application }: { application: Applicant }): StepModel[] {
 		return (application?.salary_scale_units?.length
-			? application.salary_scale_units
+			? // this salary scale units will be fetched from job offers and stored in application salary_scale_units
+			  // if salary_scale_units is empty, then fetch from job_post
+			  application.salary_scale_units
 			: application.job_post?.extra_details?.salary_scale_units
 		)?.map(salaryScaleUnit => {
 			return {

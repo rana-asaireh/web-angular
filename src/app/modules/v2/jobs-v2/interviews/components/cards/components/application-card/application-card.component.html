@@ -70,10 +70,7 @@
 				></hyr-org-structure-details>
 			</div>
 		</div>
-		<div
-			class="border-bottom p-3 text-left"
-			*ngIf="websiteSettings?.display_salary_scale_in_shared_applications && salaryScaleUnitSteps?.length"
-		>
+		<div class="border-bottom p-3 text-left" *ngIf="salaryScaleUnitSteps?.length">
 			<div class="font-weight-bolder mb-3">{{ 'talent_acquisition.salary_scale' | translate }}</div>
 			<hyr-secondary-stepper [steps]="salaryScaleUnitSteps"></hyr-secondary-stepper>
 		</div>
