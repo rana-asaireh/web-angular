@@ -91,6 +91,7 @@ export const OLD_PATHS = {
 	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
+	ALERT_TEMPLATES: '/admin/alert-templates',
 };
 
 export const NEW_PATHS = {
@@ -184,6 +185,7 @@ export const NEW_PATHS = {
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
 	STAGES_BUILDER: '/settings/stages-builder',
+	ALERT_TEMPLATES: '/settings/alert-templates',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -278,4 +280,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
+	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
 };
