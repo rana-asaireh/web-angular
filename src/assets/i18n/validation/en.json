@@ -1,6 +1,7 @@
 {
     "validation": {
         "user_not_found":"User Not Found",
+        "force_logout": "Your session has expired. Please log in again",
         "session_interrupted": "Session interrupted, please login again",
         "account_banned":"This profile has been restricted. Please contact support for further information.",
         "should_be_at_least_characters" : "should be at least {{value}} characters",

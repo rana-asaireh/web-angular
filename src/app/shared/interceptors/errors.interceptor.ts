@@ -11,6 +11,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { SocketService } from '@shared/services/socket/socket.service';
+import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -31,6 +32,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		private modalService: NgbModal,
 		private localStorageService: LocalStorageService,
 		private socketService: SocketService,
+		private nextJsIntegrationService: NextJsIntegrationService,
 	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
@@ -139,6 +141,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					'session_interrupted',
 					'user_not_found',
 					'account_banned',
+					'force_logout',
 				].includes(error?.error?.message);
 
 				if (error?.error?.message === 'login.needed') {
@@ -158,29 +161,35 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						'login.needed',
 						'user_not_found',
 						'account_banned',
+						'force_logout',
 					].includes(error?.error?.message)
 				) {
+					this.modalService.dismissAll();
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.socketService?.disconnectSocket();
-					this.router
-						.navigate(['auth'], {
-							relativeTo: this.activatedRoute,
-							...(['session_interrupted'].includes(error?.error?.message) && {
-								queryParams: { ['isSessionInterrupted']: true },
-							}),
-							...(['account_banned'].includes(error?.error?.message) && {
-								queryParams: { ['isAccountBanned']: true },
-							}),
-						})
-						.then(() => {
-							// because there is a delayed requests and we need to show expired error message one time
-							if (isHandleShowingMultipleErrorMessages) {
-								setTimeout(() => {
-									this.isShowErrorMessage = true;
-								}, 5000);
-							}
-						});
-					this.modalService.dismissAll();
+					this.nextJsIntegrationService.deleteCookie({ cookieName: 'CURRENT_USER' }).subscribe({
+						error: () => {},
+						complete: () => {
+							this.router
+								.navigate(['auth'], {
+									relativeTo: this.activatedRoute,
+									...(['session_interrupted'].includes(error?.error?.message) && {
+										queryParams: { ['isSessionInterrupted']: true },
+									}),
+									...(['account_banned'].includes(error?.error?.message) && {
+										queryParams: { ['isAccountBanned']: true },
+									}),
+								})
+								.then(() => {
+									// because there is a delayed requests and we need to show expired error message one time
+									if (isHandleShowingMultipleErrorMessages) {
+										setTimeout(() => {
+											this.isShowErrorMessage = true;
+										}, 5000);
+									}
+								});
+						},
+					});
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors && error.error?.message !== 'login_account_banned') {
