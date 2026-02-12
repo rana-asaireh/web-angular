@@ -168,27 +168,8 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.socketService?.disconnectSocket();
 					this.nextJsIntegrationService.deleteCookie({ cookieName: 'CURRENT_USER' }).subscribe({
-						error: () => {},
-						complete: () => {
-							this.router
-								.navigate(['auth'], {
-									relativeTo: this.activatedRoute,
-									...(['session_interrupted'].includes(error?.error?.message) && {
-										queryParams: { ['isSessionInterrupted']: true },
-									}),
-									...(['account_banned'].includes(error?.error?.message) && {
-										queryParams: { ['isAccountBanned']: true },
-									}),
-								})
-								.then(() => {
-									// because there is a delayed requests and we need to show expired error message one time
-									if (isHandleShowingMultipleErrorMessages) {
-										setTimeout(() => {
-											this.isShowErrorMessage = true;
-										}, 5000);
-									}
-								});
-						},
+						next: () => this.handleFinish({ error, isHandleShowingMultipleErrorMessages }),
+						error: () => this.handleFinish({ error, isHandleShowingMultipleErrorMessages }),
 					});
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
@@ -224,4 +205,31 @@ export class ErrorsInterceptor implements HttpInterceptor {
 			}),
 		);
 	}
+	handleFinish = ({
+		error,
+		isHandleShowingMultipleErrorMessages,
+	}: {
+		error: HttpErrorResponse;
+		isHandleShowingMultipleErrorMessages: boolean;
+	}) => {
+		const messageError = error?.error?.message;
+		this.router
+			.navigate(['auth'], {
+				relativeTo: this.activatedRoute,
+				...(['session_interrupted'].includes(messageError) && {
+					queryParams: { ['isSessionInterrupted']: true },
+				}),
+				...(['account_banned'].includes(messageError) && {
+					queryParams: { ['isAccountBanned']: true },
+				}),
+			})
+			.then(() => {
+				// because there is a delayed requests and we need to show expired error message one time
+				if (isHandleShowingMultipleErrorMessages) {
+					setTimeout(() => {
+						this.isShowErrorMessage = true;
+					}, 5000);
+				}
+			});
+	};
 }
