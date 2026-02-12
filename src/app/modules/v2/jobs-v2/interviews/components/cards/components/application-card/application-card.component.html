@@ -62,13 +62,6 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div
-			class="border-bottom p-3 text-left"
-			*ngIf="websiteSettings?.display_salary_scale_in_shared_applications && salaryScaleUnitSteps?.length"
-		>
-			<div class="font-weight-bolder mb-3">{{ 'man_power_plan.salary_scale_levels' | translate }}</div>
-			<hyr-secondary-stepper [steps]="salaryScaleUnitSteps"></hyr-secondary-stepper>
-		</div>
 		<div class="border-bottom py-3" *ngIf="showOrgStructureDetails">
 			<div class="px-3">
 				<hyr-org-structure-details
@@ -76,6 +69,13 @@
 					[orgStructureUnits]="applicantData?.job_post?.basic_details?.org_structure_units || []"
 				></hyr-org-structure-details>
 			</div>
+		</div>
+		<div
+			class="border-bottom p-3 text-left"
+			*ngIf="websiteSettings?.display_salary_scale_in_shared_applications && salaryScaleUnitSteps?.length"
+		>
+			<div class="font-weight-bolder mb-3">{{ 'talent_acquisition.salary_scale' | translate }}</div>
+			<hyr-secondary-stepper [steps]="salaryScaleUnitSteps"></hyr-secondary-stepper>
 		</div>
 		<hyr-shared-jobseeker-card
 			*ngIf="!websiteSettings.enable_advanced_ai_matching"
