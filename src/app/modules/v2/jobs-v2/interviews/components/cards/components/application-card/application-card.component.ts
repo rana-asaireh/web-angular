@@ -53,7 +53,7 @@ export class ApplicationCardComponent implements OnInit {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
 		this.salaryScaleUnitSteps = this.talentAcquisitionService.getSalaryScaleStepperDetails({
-			salaryScaleUnits: this.applicantData.salary_scale_units,
+			application: this.applicantData,
 		});
 		this.generateSharedApplicantActions();
 		this.hasWeightedFormStage = this.talentAcquisitionService.hasWeightedFormStage({
