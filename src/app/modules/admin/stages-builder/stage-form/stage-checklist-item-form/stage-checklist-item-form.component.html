@@ -542,14 +542,33 @@
 				[itemDetails]="itemObject"
 			></hyr-bcc-stakeholder>
 		</div>
-		<div class="col-12 p-4 border-top" *ngIf="form && form.value?.inputTypes === DYNAMIC_DOCUMENT">
+		<div
+			class="col-12 p-4 border-top"
+			*ngIf="form && currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)"
+		>
 			<label class="font-weight-bolder mb-2">
 				{{ 'settings.stages_builder.send_by_email' | translate }}
 			</label>
-			<hyr-dynamic-input-painter
-				[inputData]="dynamicDocEmailsInput"
-				[formGroup]="form"
-			></hyr-dynamic-input-painter>
+			<div class="d-flex flex-column">
+				<hyr-dynamic-input-painter
+					*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT || form.value.document"
+					class="col-auto px-0 d-flex justify-content-end"
+					[inputData]="sendDynamicDocAttachmentInput"
+					[formGroup]="form"
+				></hyr-dynamic-input-painter>
+				<div class="d-flex flex-column gap-2">
+					<hyr-dynamic-input-painter
+						[inputData]="dynamicDocEmailsInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
+					<!--                    <hyr-dynamic-input-painter-->
+					<!--                        [inputData]="yazan"-->
+					<!--                        [formGroup]="form"-->
+					<!--                    ></hyr-dynamic-input-painter>-->
+					<hyr-dynamic-input-painter [inputData]="sendByEmailTemplateInput" [formGroup]="form">
+					</hyr-dynamic-input-painter>
+				</div>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

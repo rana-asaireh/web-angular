@@ -117,6 +117,12 @@ export class EditApproversModalComponent implements OnInit {
 				({
 					approvers: approver?.approvers || [],
 					officer_approvers: approver?.officer_approvers || [],
+					send_by_email: {
+						send_dynamic_doc_attachment: !!approver?.send_by_email?.send_dynamic_doc_attachment,
+						roles: approver?.send_by_email?.roles || [],
+						emails: approver?.send_by_email?.emails || [],
+						custom_email: approver?.send_by_email?.custom_email || null,
+					},
 				} as Approver),
 		);
 	}
