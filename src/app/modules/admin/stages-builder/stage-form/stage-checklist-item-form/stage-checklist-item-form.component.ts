@@ -1645,15 +1645,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 				formValue.available_for_job_seeker = false;
 			}
 			const dynamicDocValues: string[] = formValue[this.dynamicDocEmailsInput.key] || [];
-			const fixedRoleKeys = new Set(Object.keys(FIXED_ROLES));
+			const fixedOptions = this.stagesBuilderService.buildSendByEmailOptions();
+			const fixedRoleKeys = new Set<string>(fixedOptions.map(option => option._id));
 			const { roles, emails } = dynamicDocValues.reduce(
-				(acc, role) => {
-					if (fixedRoleKeys.has(role)) {
-						acc.roles.push(role);
+				(result, item) => {
+					if (fixedRoleKeys.has(item)) {
+						result.roles.push(item);
 					} else {
-						acc.emails.push(role);
+						result.emails.push(item);
 					}
-					return acc;
+					return result;
 				},
 				{ roles: [] as string[], emails: [] as string[] },
 			);
