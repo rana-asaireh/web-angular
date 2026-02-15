@@ -40,7 +40,7 @@ import {
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
-import { IN_CHARGE, IN_CHARGE_REFERENCE, STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
+import { IN_CHARGE, IN_CHARGE_REFERENCE } from '@shared/constants/users';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
@@ -470,7 +470,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			multiple: true,
 			isSearchable: true,
 		},
-		options: this.buildSendByEmailOptions(),
+		options: this.stagesBuilderService.buildSendByEmailOptions(),
 	};
 	isMultiLevelInchargeUsers: DynamicInput = {
 		key: 'is_multi_levels_incharge',
@@ -760,36 +760,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 	}
 
-	updateDynamicDocEmailsInput({ values }: { values?: string[] }): void {
-		const initialValues = values?.filter(Boolean) || [];
-		const fixedOptions = this.buildSendByEmailOptions();
-		const customOptions: Option[] = initialValues
-			.filter(value => !fixedOptions.some(option => option._id === value))
-			.map(value => ({
-				_id: value,
-				option: value,
-			}));
-
-		this.dynamicDocEmailsInput = {
-			...this.dynamicDocEmailsInput,
-			options: [...fixedOptions, ...customOptions],
-			answer: initialValues.length ? initialValues : undefined,
-		};
-	}
-
-	buildSendByEmailOptions(): Option[] {
-		const roles = [
-			STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
-			STAKEHOLDERS_USERS_TYPES.RECRUITER,
-			STAKEHOLDERS_USERS_TYPES.OFFICER,
-		];
-
-		return roles.map(role => ({
-			_id: role,
-			option: `settings.stages_builder.${role}`,
-		}));
-	}
-
 	fillFormWithCheckListItem({
 		can_confirm,
 		custom_emails,
@@ -943,7 +913,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			...(this.itemObject?.send_by_email?.roles || []),
 			...(this.itemObject?.send_by_email?.emails || []),
 		];
-		this.updateDynamicDocEmailsInput({ values: sendByEmailValues });
+		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput(
+			sendByEmailValues,
+			this.dynamicDocEmailsInput,
+		);
 		this.sendDynamicDocAttachmentInput = {
 			...this.sendDynamicDocAttachmentInput,
 			value: !!this.itemObject?.send_by_email?.send_attachment,
@@ -1673,7 +1646,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			}
 			const dynamicDocValues: string[] = formValue[this.dynamicDocEmailsInput.key] || [];
 			const fixedRoleKeys = new Set(Object.keys(FIXED_ROLES));
-
 			const { roles, emails } = dynamicDocValues.reduce(
 				(acc, role) => {
 					if (fixedRoleKeys.has(role)) {

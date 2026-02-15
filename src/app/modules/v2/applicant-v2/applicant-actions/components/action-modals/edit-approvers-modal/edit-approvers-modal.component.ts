@@ -14,6 +14,8 @@ import {
 	EditApprovalsModalPayloadItem,
 } from './edit-approvers-modal.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { AlertTemplatesService } from '@modules/admin/alert-templates/service/alert-templates.service';
+import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-edit-approvers-modal',
@@ -28,14 +30,33 @@ export class EditApproversModalComponent implements OnInit {
 	form!: FormGroup;
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
+	customEmailOptions: Option[] = [];
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.update_approvers',
 		withPadding: false,
 	};
-	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
+	constructor(
+		private fb: FormBuilder,
+		private usersService: UsersService,
+		private alertTemplatesService: AlertTemplatesService,
+		public activeModal: NgbActiveModal,
+	) {}
 
 	ngOnInit(): void {
+		this.loadCustomEmails();
 		this.loadOfficers();
+	}
+
+	loadCustomEmails(): void {
+		this.alertTemplatesService.getCustomEmails().subscribe((customEmails: AlertTemplatesResponse) => {
+			this.customEmailOptions =
+				customEmails?.docs?.map(
+					(email: AlertTemplate): Option => ({
+						_id: email._id,
+						option: email.name,
+					}),
+				) || [];
+		});
 	}
 
 	initForm(): void {
@@ -70,7 +91,6 @@ export class EditApproversModalComponent implements OnInit {
 		}
 		const formValue = this.form.getRawValue();
 		const categories = this.mapCategories({ formCategories: formValue.categories });
-
 		const payload = {
 			categories,
 			applications: this.applicantIds,
@@ -78,7 +98,7 @@ export class EditApproversModalComponent implements OnInit {
 		this.formSubmitted.emit(payload);
 	}
 
-	private mapCategories({
+	mapCategories({
 		formCategories,
 	}: {
 		formCategories: EditApprovalsModalFormCategory[];
@@ -101,10 +121,11 @@ export class EditApproversModalComponent implements OnInit {
 		checkLists: EditApprovalsModalFormCheckList[];
 		originalCheckListItem?: CheckListItem[];
 	}): EditApprovalsModalPayloadItem[] {
-		return checkLists.map(({ approversList }: EditApprovalsModalFormCheckList, checkListIndex) => {
-			const canConfirm = this.mapApproversList({ approversList });
+		return checkLists.map((approversList: EditApprovalsModalFormCheckList, checkListIndex) => {
+			const currentCheckList = approversList || ({} as EditApprovalsModalFormCheckList);
+			const canConfirm = this.mapApproversList({ approversList: currentCheckList?.approversList });
 			const checklistItem = originalCheckListItem?.[checkListIndex];
-			const sendByEmailPayload = this.buildSendByEmailPayload({ checklistItem });
+			const sendByEmailPayload = this.buildSendByEmailPayload({ formCheckList: currentCheckList });
 			return {
 				item_id: checklistItem?._id,
 				can_confirm: canConfirm,
@@ -115,8 +136,8 @@ export class EditApproversModalComponent implements OnInit {
 		});
 	}
 
-	private mapApproversList({ approversList }: { approversList: Approver[] }): Approver[] {
-		return approversList?.map(
+	private mapApproversList({ approversList }: { approversList?: Approver[] }): Approver[] {
+		return (approversList || []).map(
 			approver =>
 				({
 					approvers: approver?.approvers || [],
@@ -126,16 +147,50 @@ export class EditApproversModalComponent implements OnInit {
 	}
 
 	buildSendByEmailPayload({
-		checklistItem,
+		formCheckList,
 	}: {
-		checklistItem?: CheckListItem;
+		formCheckList: EditApprovalsModalFormCheckList;
 	}): CheckListItem['send_by_email'] | undefined {
-		const sendByEmail = checklistItem?.send_by_email;
+		const dynamicDocEmails = this.normalizeDynamicDocEmails(formCheckList?.dynamic_doc_emails);
+		const { roles, emails } = this.splitRolesAndEmails(dynamicDocEmails);
+		const customEmail = this.normalizeCustomEmailValue(formCheckList?.send_by_email_template);
 		return {
-			send_attachment: !!sendByEmail?.send_attachment,
-			roles: sendByEmail?.roles ?? [],
-			emails: sendByEmail?.emails ?? [],
-			custom_email: sendByEmail?.custom_email ?? null,
+			send_attachment: !!formCheckList?.send_attachment,
+			roles,
+			emails,
+			custom_email: customEmail,
 		};
+	}
+
+	private splitRolesAndEmails(values: string[] = []): { roles: string[]; emails: string[] } {
+		const fixedRoleKeys = new Set([
+			...Object.keys(FIXED_ROLES),
+			...Object.values(FIXED_ROLES).map(role => role.key),
+		]);
+		return values.reduce(
+			(acc, value) => {
+				if (fixedRoleKeys.has(value)) {
+					acc.roles.push(value);
+				} else {
+					acc.emails.push(value);
+				}
+				return acc;
+			},
+			{ roles: [] as string[], emails: [] as string[] },
+		);
+	}
+
+	private normalizeCustomEmailValue(value?: string | string[] | null): string | null {
+		if (Array.isArray(value)) {
+			return value[0] ?? null;
+		}
+		return value ?? null;
+	}
+
+	private normalizeDynamicDocEmails(values?: string[] | string | null): string[] {
+		if (Array.isArray(values)) {
+			return values.filter(Boolean);
+		}
+		return values ? [values] : [];
 	}
 }

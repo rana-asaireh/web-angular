@@ -11,6 +11,7 @@ export class EditApproversCategoryComponent implements OnInit {
 	@Input() category!: ActionCategory;
 	@Input() formGroup!: FormGroup;
 	@Input() officerOptions: Option[] = [];
+	@Input() customEmailOptions: Option[] = [];
 
 	ngOnInit(): void {
 		this.createCheckListFormArray();

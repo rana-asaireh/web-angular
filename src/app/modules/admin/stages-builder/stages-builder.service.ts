@@ -519,4 +519,64 @@ export class StagesBuilderService {
 				.join(' - '),
 		}));
 	}
+
+	buildSendByEmailOptions(): Option[] {
+		const roles = [
+			STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
+			STAKEHOLDERS_USERS_TYPES.RECRUITER,
+			STAKEHOLDERS_USERS_TYPES.OFFICER,
+		];
+
+		return roles.map(role => ({
+			_id: role,
+			option: `settings.stages_builder.${role}`,
+		}));
+	}
+
+	initializeSendByEmailInputs(
+		formGroup: FormGroup,
+		sendDynamicDocAttachmentInput: DynamicInput,
+		dynamicDocEmailsInput: DynamicInput,
+		sendByEmailTemplateInput: DynamicInput,
+	) {
+		const sendAttachmentValue = !!formGroup?.get('send_attachment')?.value;
+		const rawValue = formGroup?.get('dynamic_doc_emails')?.value;
+		const dynamicDocValues: string[] = Array.isArray(rawValue) ? rawValue : rawValue ? [rawValue] : [];
+		const templateValue = formGroup?.get('send_by_email_template')?.value;
+
+		return {
+			sendDynamicDocAttachmentInput: {
+				...sendDynamicDocAttachmentInput,
+				value: sendAttachmentValue,
+			},
+			dynamicDocEmailsInput: this.buildDynamicDocEmailsInput(dynamicDocValues, dynamicDocEmailsInput),
+			sendByEmailTemplateInput: this.buildTemplateAnswer(templateValue, sendByEmailTemplateInput),
+		};
+	}
+
+	buildDynamicDocEmailsInput(values: string[], currentInput: any) {
+		const fixedOptions = this.buildSendByEmailOptions();
+
+		const selectedValues = (values || []).filter(Boolean);
+
+		const customOptions: Option[] = selectedValues
+			.filter(value => !fixedOptions.some(option => option._id === value))
+			.map(value => ({
+				_id: value,
+				option: value,
+			}));
+
+		return {
+			...currentInput,
+			options: [...fixedOptions, ...customOptions],
+			answer: selectedValues.length ? selectedValues : undefined,
+		};
+	}
+
+	buildTemplateAnswer(value: string | string[] | null | undefined, currentInput: any) {
+		return {
+			...currentInput,
+			answer: Array.isArray(value) ? (value.length ? value : undefined) : value ? [value] : undefined,
+		};
+	}
 }
