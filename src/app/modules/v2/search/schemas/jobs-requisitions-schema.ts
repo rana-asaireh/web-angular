@@ -14,7 +14,7 @@ export const jobsRequisitionsSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 					multiple: true,
 				},
-				key: 'by_user',
+				key: 'requested_by',
 				label: 'requested_by',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
