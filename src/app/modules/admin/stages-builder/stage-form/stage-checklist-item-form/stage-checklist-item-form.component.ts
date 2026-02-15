@@ -1672,12 +1672,19 @@ export class StageChecklistItemFormComponent implements OnInit {
 				formValue.available_for_job_seeker = false;
 			}
 			const dynamicDocValues: string[] = formValue[this.dynamicDocEmailsInput.key] || [];
-			const dynamicDocEmails = dynamicDocValues
-				.map(value => value?.trim())
-				.filter(value => value && value.includes('@'));
-			const dynamicDocRoles = dynamicDocValues
-				.map(value => value?.trim())
-				.filter(value => value && !value.includes('@'));
+			const fixedRoleKeys = new Set(Object.keys(FIXED_ROLES));
+
+			const { roles, emails } = dynamicDocValues.reduce(
+				(acc, role) => {
+					if (fixedRoleKeys.has(role)) {
+						acc.roles.push(role);
+					} else {
+						acc.emails.push(role);
+					}
+					return acc;
+				},
+				{ roles: [] as string[], emails: [] as string[] },
+			);
 			const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
 				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
 				salaryScaleLevels: this.salaryScaleLevels,
@@ -1718,10 +1725,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				send_by_email: {
 					send_attachment: !!formValue.send_attachment,
-					roles: dynamicDocRoles,
-					emails: dynamicDocEmails,
+					roles,
+					emails,
 					custom_email: formValue.send_by_email_template,
-					// custom_email_enabled: !!formValue.send_by_email_template_enabled,
 				},
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,
