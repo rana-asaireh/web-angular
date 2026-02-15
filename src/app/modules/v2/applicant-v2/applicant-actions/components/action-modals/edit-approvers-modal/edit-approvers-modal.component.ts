@@ -3,7 +3,7 @@ import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { Option } from '@shared/models/dynamic-input.model';
-import { Approver, CheckListItem, Stage } from '@shared/models/stages.model';
+import { Approver, CheckListItem, SendByEmail, Stage } from '@shared/models/stages.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
 import { UsersList } from '@shared/models/user.model';
 import {
@@ -136,8 +136,8 @@ export class EditApproversModalComponent implements OnInit {
 		});
 	}
 
-	private mapApproversList({ approversList }: { approversList?: Approver[] }): Approver[] {
-		return (approversList || []).map(
+    private mapApproversList({ approversList }: { approversList: Approver[] }): Approver[] {
+        return approversList?.map(
 			approver =>
 				({
 					approvers: approver?.approvers || [],
@@ -150,9 +150,9 @@ export class EditApproversModalComponent implements OnInit {
 		formCheckList,
 	}: {
 		formCheckList: EditApprovalsModalFormCheckList;
-	}): CheckListItem['send_by_email'] | undefined {
+	}): SendByEmail | undefined {
 		const dynamicDocEmails = this.normalizeDynamicDocEmails(formCheckList?.dynamic_doc_emails);
-		const { roles, emails } = this.splitRolesAndEmails(dynamicDocEmails);
+		const { roles, emails } = this.splitRolesAndEmails({ values: dynamicDocEmails });
 		const customEmail = this.normalizeCustomEmailValue(formCheckList?.send_by_email_template);
 		return {
 			send_attachment: !!formCheckList?.send_attachment,
@@ -162,7 +162,7 @@ export class EditApproversModalComponent implements OnInit {
 		};
 	}
 
-	private splitRolesAndEmails(values: string[] = []): { roles: string[]; emails: string[] } {
+	splitRolesAndEmails({ values }: { values: string[] }): { roles: string[]; emails: string[] } {
 		const fixedRoleKeys = new Set([
 			...Object.keys(FIXED_ROLES),
 			...Object.values(FIXED_ROLES).map(role => role.key),
@@ -180,14 +180,14 @@ export class EditApproversModalComponent implements OnInit {
 		);
 	}
 
-	private normalizeCustomEmailValue(value?: string | string[] | null): string | null {
+	normalizeCustomEmailValue(value?: string | string[] | null): string | null {
 		if (Array.isArray(value)) {
 			return value[0] ?? null;
 		}
 		return value ?? null;
 	}
 
-	private normalizeDynamicDocEmails(values?: string[] | string | null): string[] {
+	normalizeDynamicDocEmails(values?: string[]): string[] {
 		if (Array.isArray(values)) {
 			return values.filter(Boolean);
 		}

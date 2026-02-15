@@ -3,8 +3,8 @@ import { Approver, SendByEmail } from '@shared/models/stages.model';
 export interface EditApprovalsModalFormCheckList {
 	approversList: Approver[];
 	send_attachment?: boolean;
-	send_by_email_template?: string | string[] | null;
-	dynamic_doc_emails?: string[] | string | null;
+	send_by_email_template?: string[];
+	dynamic_doc_emails?: string[];
 }
 
 export interface EditApprovalsModalFormCategory {
