@@ -139,9 +139,7 @@ export interface CheckListItem {
 	is_exportable?: boolean;
 	salary_scale_units?: SalaryScaleUnit[];
 	is_sensitive_data?: boolean;
-	send_dynamic_doc_attachment?: boolean;
-	send_by_email_template?: string[];
-	custom_email_enabled?: boolean;
+	send_by_email?: SendByEmail;
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
@@ -228,12 +226,6 @@ export interface Approver {
 	action_at?: Date;
 	shared_at?: Date;
 	delegatee?: Admin;
-	send_by_email?: {
-		send_dynamic_doc_attachment: boolean;
-		roles: string[];
-		emails: string[];
-		custom_email: string;
-	};
 }
 
 export interface StageDto {
@@ -358,4 +350,11 @@ export interface CriteriaField {
 export interface WeightedFormFieldValue {
 	value: string | number;
 	weight: string | number;
+}
+
+export interface SendByEmail {
+	send_attachment: boolean;
+	roles: string[];
+	emails: string[];
+	custom_email: string | null;
 }

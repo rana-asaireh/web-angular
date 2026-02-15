@@ -510,8 +510,7 @@ export class StageFormComponent implements OnInit {
 								custom_emails,
 								is_exportable,
 								salary_scale_units,
-								dynamic_doc_emails,
-								send_dynamic_doc_attachment,
+								send_by_email,
 								order,
 								cc_stakeholders,
 								cc_stakeholders_emails,
@@ -573,8 +572,7 @@ export class StageFormComponent implements OnInit {
 									is_exportable,
 									salary_scale_units,
 									is_sensitive_data,
-									dynamic_doc_emails,
-									send_dynamic_doc_attachment,
+									send_by_email,
 									incharge_levels,
 									order,
 									cc_stakeholders,
@@ -921,6 +919,12 @@ export class StageFormComponent implements OnInit {
 			bcc_stakeholders: !!(
 				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
 			),
+			send_by_email: {
+				send_attachment: !!checkListItem?.send_by_email?.send_attachment,
+				roles: checkListItem?.send_by_email?.roles || [],
+				emails: checkListItem?.send_by_email?.emails || [],
+				custom_email: checkListItem?.send_by_email?.custom_email || null,
+			},
 		};
 	}
 

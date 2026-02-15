@@ -350,13 +350,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: { hideTopLabel: true },
 	};
-	yazan: DynamicInput = {
-		key: 'custom_email_enabled',
-		label: 'technical_settings.custom_email_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: { hideTopLabel: true },
-	};
-
 	documentFileUpload: DynamicInput = {
 		key: 'document_upload',
 		label: 'settings.stages_builder.default_template',
@@ -450,7 +443,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	};
 	sendDynamicDocAttachmentInput: DynamicInput = {
-		key: 'send_dynamic_doc_attachment',
+		key: 'send_attachment',
 		label: 'settings.stages_builder.include_attachments',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -767,7 +760,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 	}
 
-	updateDynamicDocEmailsInput(values?: string[]): void {
+	updateDynamicDocEmailsInput({ values }: { values?: string[] }): void {
 		const initialValues = values?.filter(Boolean) || [];
 		const fixedOptions = this.buildSendByEmailOptions();
 		const customOptions: Option[] = initialValues
@@ -946,7 +939,21 @@ export class StageChecklistItemFormComponent implements OnInit {
 			use_as_variable,
 			accepted_upload_types,
 		});
-		this.updateDynamicDocEmailsInput(this.itemObject?.dynamic_doc_emails);
+		const sendByEmailValues = [
+			...(this.itemObject?.send_by_email?.roles || []),
+			...(this.itemObject?.send_by_email?.emails || []),
+		];
+		this.updateDynamicDocEmailsInput({ values: sendByEmailValues });
+		this.sendDynamicDocAttachmentInput = {
+			...this.sendDynamicDocAttachmentInput,
+			value: !!this.itemObject?.send_by_email?.send_attachment,
+		};
+		this.sendByEmailTemplateInput = {
+			...this.sendByEmailTemplateInput,
+			answer: this.itemObject?.send_by_email?.custom_email
+				? [this.itemObject?.send_by_email?.custom_email]
+				: undefined,
+		};
 		this.dynamicDocument = {
 			...this.dynamicDocument,
 			value: this.itemObject?.input_definition?.dynamic_document,
@@ -1710,7 +1717,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
 				send_by_email: {
-					send_dynamic_doc_attachment: !!formValue.send_dynamic_doc_attachment,
+					send_attachment: !!formValue.send_attachment,
 					roles: dynamicDocRoles,
 					emails: dynamicDocEmails,
 					custom_email: formValue.send_by_email_template,

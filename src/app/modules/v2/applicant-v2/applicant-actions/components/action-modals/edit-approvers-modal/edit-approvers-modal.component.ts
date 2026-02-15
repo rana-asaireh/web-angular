@@ -103,10 +103,14 @@ export class EditApproversModalComponent implements OnInit {
 	}): EditApprovalsModalPayloadItem[] {
 		return checkLists.map(({ approversList }: EditApprovalsModalFormCheckList, checkListIndex) => {
 			const canConfirm = this.mapApproversList({ approversList });
-
+			const checklistItem = originalCheckListItem?.[checkListIndex];
+			const sendByEmailPayload = this.buildSendByEmailPayload({ checklistItem });
 			return {
-				item_id: originalCheckListItem?.[checkListIndex]?._id,
+				item_id: checklistItem?._id,
 				can_confirm: canConfirm,
+				...(sendByEmailPayload && {
+					send_by_email: sendByEmailPayload,
+				}),
 			};
 		});
 	}
@@ -117,13 +121,21 @@ export class EditApproversModalComponent implements OnInit {
 				({
 					approvers: approver?.approvers || [],
 					officer_approvers: approver?.officer_approvers || [],
-					send_by_email: {
-						send_dynamic_doc_attachment: !!approver?.send_by_email?.send_dynamic_doc_attachment,
-						roles: approver?.send_by_email?.roles || [],
-						emails: approver?.send_by_email?.emails || [],
-						custom_email: approver?.send_by_email?.custom_email || null,
-					},
 				} as Approver),
 		);
+	}
+
+	buildSendByEmailPayload({
+		checklistItem,
+	}: {
+		checklistItem?: CheckListItem;
+	}): CheckListItem['send_by_email'] | undefined {
+		const sendByEmail = checklistItem?.send_by_email;
+		return {
+			send_attachment: !!sendByEmail?.send_attachment,
+			roles: sendByEmail?.roles ?? [],
+			emails: sendByEmail?.emails ?? [],
+			custom_email: sendByEmail?.custom_email ?? null,
+		};
 	}
 }
