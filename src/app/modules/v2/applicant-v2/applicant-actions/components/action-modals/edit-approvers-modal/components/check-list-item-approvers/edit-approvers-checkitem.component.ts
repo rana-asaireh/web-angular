@@ -5,7 +5,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Admin } from '@shared/models/admin.model';
 import { Option } from '@shared/models/dynamic-input.model';
 import { Approver, CheckListItem } from '@shared/models/stages.model';
-import { DYNAMIC_DOCUMENT } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-edit-approvers-checkitem',
@@ -74,18 +73,11 @@ export class EditApproversCheckItemComponent implements OnInit {
 		);
 	}
 
-	private initializeSendByEmailFormControls(): void {
-		if (!this.supportsSendByEmail() || this.formGroup.get('send_attachment')) {
-			return;
-		}
+	initializeSendByEmailFormControls(): void {
 		const sendByEmail = this.checkItem?.send_by_email;
 		const dynamicDocEmails = [...(sendByEmail?.roles || []), ...(sendByEmail?.emails || [])];
 		this.formGroup.addControl('send_attachment', new FormControl(!!sendByEmail?.send_attachment));
 		this.formGroup.addControl('dynamic_doc_emails', new FormControl(dynamicDocEmails));
 		this.formGroup.addControl('send_by_email_template', new FormControl(sendByEmail?.custom_email || null));
-	}
-
-	private supportsSendByEmail(): boolean {
-		return !!this.checkItem?.document || this.checkItem?.input_definition?.type === DYNAMIC_DOCUMENT;
 	}
 }
