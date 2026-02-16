@@ -13,11 +13,13 @@
 								<hyr-text
 									[text]="
 										jobBenefit.name +
-										' : ' +
-										currency +
-										' ' +
-										(jobBenefit.value | number: '1.0-2') +
-										(jobBenefit.percentage ? ' (' + jobBenefit.percentage + ')' : '')
+										(benefit.type !== SALARY_BENEFITS_TYPES.FREE_TEXT
+											? ' : ' +
+											  currency +
+											  ' ' +
+											  (jobBenefit.value | number: '1.0-2') +
+											  (jobBenefit.percentage ? ' (' + jobBenefit.percentage + ')' : '')
+											: '')
 									"
 									[bold]="true"
 									[capitalize]="true"

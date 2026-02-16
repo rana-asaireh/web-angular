@@ -43,6 +43,7 @@ export interface CalculatedBenefits {
 	benefits: CalculatedBenefit[];
 	name: string;
 	sum: number;
+	type?: string;
 }
 
 export interface CalculatedBenefit {

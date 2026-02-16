@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { SALARY_BENEFITS_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-offer-benefits-modal',
@@ -16,6 +17,7 @@ export class OfferBenefitsModalComponent {
 		isSubmitButtonShown: false,
 		isHeaderWithBorder: true,
 	};
+	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 
 	constructor(public activeModal: NgbActiveModal) {}
 }
