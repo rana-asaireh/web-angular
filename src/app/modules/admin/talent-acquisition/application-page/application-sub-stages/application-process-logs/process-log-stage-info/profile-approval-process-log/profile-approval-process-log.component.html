@@ -40,6 +40,7 @@
 				*ngFor="let date of interview_suggested_date.dates"
 				[date]="date"
 				[timezone]="interview_suggested_date.timezone"
+				[suggestedInterviewType]="processLog.shared.interview_type"
 			></hyr-suggested-date-item>
 		</div>
 	</div>
