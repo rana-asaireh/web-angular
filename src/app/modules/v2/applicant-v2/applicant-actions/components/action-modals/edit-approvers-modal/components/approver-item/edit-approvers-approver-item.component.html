@@ -15,19 +15,9 @@
 	>
 		<label class="font-weight-bold mb-2">{{ 'settings.stages_builder.send_by_email' | translate }}</label>
 		{{ formGroup.value?.inputTypes }}
-		<hyr-dynamic-input-painter
-			*ngIf="formGroup.value?.inputTypes === DYNAMIC_DOCUMENT || formGroup.value.document"
-			class="col-auto px-0"
-			[inputData]="sendDynamicDocAttachmentInput"
-			[formGroup]="checkListFormGroup"
-		></hyr-dynamic-input-painter>
 		<div class="d-flex flex-column gap-2 mt-2">
 			<hyr-dynamic-input-painter
 				[inputData]="dynamicDocEmailsInput"
-				[formGroup]="checkListFormGroup"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[inputData]="sendByEmailTemplateInput"
 				[formGroup]="checkListFormGroup"
 			></hyr-dynamic-input-painter>
 		</div>

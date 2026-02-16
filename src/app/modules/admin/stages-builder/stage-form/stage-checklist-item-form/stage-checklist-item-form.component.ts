@@ -451,6 +451,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	sendCustomEmailToggleInput: DynamicInput = {
+		key: 'send_custom_email_enabled',
+		label: 'settings.stages_builder.custom_email',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	sendByEmailTemplateInput: DynamicInput = {
 		key: 'send_by_email_template',
 		label: 'settings.stages_builder.custom_email',
@@ -859,10 +867,21 @@ export class StageChecklistItemFormComponent implements OnInit {
 			),
 		});
 		// this for patch  officer approvers because there is ngif on the input
+		const sendByEmailValues = [
+			...(this.itemObject?.send_by_email?.roles || []),
+			...(this.itemObject?.send_by_email?.emails || []),
+		];
+		const hasCustomEmail = !!this.itemObject?.send_by_email?.custom_email;
 		this.ref.detectChanges();
+		const sendAttachmentValue = !!this.itemObject?.send_by_email?.send_attachment;
+		const customEmailValue = this.itemObject?.send_by_email?.custom_email || null;
 		this.form?.patchValue({
 			level1_incharge,
 			level2_incharge,
+			send_attachment: sendAttachmentValue,
+			send_by_email_template: customEmailValue,
+			send_custom_email_enabled: hasCustomEmail,
+			dynamic_doc_emails: sendByEmailValues,
 		});
 		if (this.itemObject?.document_upload?.checked) {
 			this.form?.patchValue({
@@ -909,10 +928,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			use_as_variable,
 			accepted_upload_types,
 		});
-		const sendByEmailValues = [
-			...(this.itemObject?.send_by_email?.roles || []),
-			...(this.itemObject?.send_by_email?.emails || []),
-		];
 		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput(
 			sendByEmailValues,
 			this.dynamicDocEmailsInput,
@@ -920,6 +935,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.sendDynamicDocAttachmentInput = {
 			...this.sendDynamicDocAttachmentInput,
 			value: !!this.itemObject?.send_by_email?.send_attachment,
+		};
+		this.sendCustomEmailToggleInput = {
+			...this.sendCustomEmailToggleInput,
+			value: hasCustomEmail,
 		};
 		this.sendByEmailTemplateInput = {
 			...this.sendByEmailTemplateInput,
@@ -1016,6 +1035,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.dynamicDocument,
 			this.dynamicInputLevelsCounter,
 		]);
+		this.form.addControl('send_attachment', new FormControl(false));
+		this.form.addControl('send_custom_email_enabled', new FormControl(false));
+		this.form.addControl('send_by_email_template', new FormControl(null));
+		this.form.addControl('dynamic_doc_emails', new FormControl([]));
 		const { is_joining_date, is_joining_date_time } = this.itemObject?.input_definition || {};
 		if (is_joining_date || is_joining_date_time) {
 			this.form.addControl('allowed_joining_days', new FormControl([]));
@@ -1558,6 +1581,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.allowedUploadTypesChanged();
 	}
 
+	onSendCustomEmailCheckboxUpdated(event: { event: { control: FormControl } }): void {
+		if (!event?.event?.control?.value) {
+			this.form?.get(this.sendByEmailTemplateInput.key)?.setValue(null);
+		}
+	}
+
 	getInchargeLevels(): InchargeLevels[] {
 		const inchargeLevelsValue = this.form?.getRawValue()?.inchargeLevels;
 		const inchargeLevels: InchargeLevels[] = [];
@@ -1662,6 +1691,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
 				salaryScaleLevels: this.salaryScaleLevels,
 			});
+			const customEmailValue = formValue.send_custom_email_enabled ? formValue.send_by_email_template : null;
 			const formGroupStageChecklistItem = {
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -1700,7 +1730,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					send_attachment: !!formValue.send_attachment,
 					roles,
 					emails,
-					custom_email: formValue.send_by_email_template,
+					custom_email: customEmailValue,
 				},
 				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
 				order: this.itemObject?.order,

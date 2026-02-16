@@ -561,8 +561,16 @@
 						[inputData]="dynamicDocEmailsInput"
 						[formGroup]="form"
 					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter [inputData]="sendByEmailTemplateInput" [formGroup]="form">
-					</hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="sendCustomEmailToggleInput"
+						[formGroup]="form"
+						(checkboxUpdated)="onSendCustomEmailCheckboxUpdated($event)"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="form.value?.send_custom_email_enabled"
+						[inputData]="sendByEmailTemplateInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 		</div>

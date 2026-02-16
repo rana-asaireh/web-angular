@@ -533,24 +533,12 @@ export class StagesBuilderService {
 		}));
 	}
 
-	initializeSendByEmailInputs(
-		formGroup: FormGroup,
-		sendDynamicDocAttachmentInput: DynamicInput,
-		dynamicDocEmailsInput: DynamicInput,
-		sendByEmailTemplateInput: DynamicInput,
-	) {
-		const sendAttachmentValue = !!formGroup?.get('send_attachment')?.value;
+	initializeSendByEmailInputs(formGroup: FormGroup, dynamicDocEmailsInput: DynamicInput) {
 		const rawValue = formGroup?.get('dynamic_doc_emails')?.value;
 		const dynamicDocValues: string[] = Array.isArray(rawValue) ? rawValue : rawValue ? [rawValue] : [];
-		const templateValue = formGroup?.get('send_by_email_template')?.value;
 
 		return {
-			sendDynamicDocAttachmentInput: {
-				...sendDynamicDocAttachmentInput,
-				value: sendAttachmentValue,
-			},
 			dynamicDocEmailsInput: this.buildDynamicDocEmailsInput(dynamicDocValues, dynamicDocEmailsInput),
-			sendByEmailTemplateInput: this.buildTemplateAnswer(templateValue, sendByEmailTemplateInput),
 		};
 	}
 
@@ -570,13 +558,6 @@ export class StagesBuilderService {
 			...currentInput,
 			options: [...fixedOptions, ...customOptions],
 			answer: selectedValues.length ? selectedValues : undefined,
-		};
-	}
-
-	buildTemplateAnswer(value: string | string[] | null | undefined, currentInput: any) {
-		return {
-			...currentInput,
-			answer: Array.isArray(value) ? (value.length ? value : undefined) : value ? [value] : undefined,
 		};
 	}
 }

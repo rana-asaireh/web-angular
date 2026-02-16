@@ -14,8 +14,6 @@ import {
 	EditApprovalsModalPayloadItem,
 } from './edit-approvers-modal.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { AlertTemplatesService } from '@modules/admin/alert-templates/service/alert-templates.service';
-import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-edit-approvers-modal',
@@ -30,33 +28,14 @@ export class EditApproversModalComponent implements OnInit {
 	form!: FormGroup;
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
-	customEmailOptions: Option[] = [];
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.update_approvers',
 		withPadding: false,
 	};
-	constructor(
-		private fb: FormBuilder,
-		private usersService: UsersService,
-		private alertTemplatesService: AlertTemplatesService,
-		public activeModal: NgbActiveModal,
-	) {}
+	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {
-		this.loadCustomEmails();
 		this.loadOfficers();
-	}
-
-	loadCustomEmails(): void {
-		this.alertTemplatesService.getCustomEmails().subscribe((customEmails: AlertTemplatesResponse) => {
-			this.customEmailOptions =
-				customEmails?.docs?.map(
-					(email: AlertTemplate): Option => ({
-						_id: email._id,
-						option: email.name,
-					}),
-				) || [];
-		});
 	}
 
 	initForm(): void {
@@ -136,8 +115,8 @@ export class EditApproversModalComponent implements OnInit {
 		});
 	}
 
-    private mapApproversList({ approversList }: { approversList: Approver[] }): Approver[] {
-        return approversList?.map(
+	private mapApproversList({ approversList }: { approversList: Approver[] }): Approver[] {
+		return approversList?.map(
 			approver =>
 				({
 					approvers: approver?.approvers || [],

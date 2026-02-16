@@ -14,7 +14,6 @@ export class EditApproversCheckItemComponent implements OnInit {
 	@Input() checkItem!: CheckListItem;
 	@Input() formGroup!: FormGroup;
 	@Input() officerOptions: Option[] = [];
-	@Input() customEmailOptions: Option[] = [];
 	counterInput!: Counter;
 	approversLevels!: Approver[];
 

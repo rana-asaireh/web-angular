@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
@@ -13,7 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	selector: 'hyr-edit-approvers-approver-item',
 	templateUrl: './edit-approvers-approver-item.component.html',
 })
-export class EditApproversApproverItemComponent implements OnInit, OnChanges {
+export class EditApproversApproverItemComponent implements OnInit {
 	@Input() approver!: Approver;
 	@Input() formGroup!: FormGroup;
 	@Input() officerOptions: Option[] = [];
@@ -21,32 +21,9 @@ export class EditApproversApproverItemComponent implements OnInit, OnChanges {
 	@Input() allowedApprovers: string[] = [];
 	@Input() checkItem!: CheckListItem;
 	@Input() checkListFormGroup!: FormGroup;
-	@Input() customEmailOptions: Option[] = [];
 	approverInput!: DynamicInput;
 	officerApproverInput?: DynamicInput;
 	approversList!: Option[];
-	sendDynamicDocAttachmentInput: DynamicInput = {
-		key: 'send_attachment',
-		label: 'settings.stages_builder.include_attachments',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			isSwitch: true,
-			hideTopLabel: true,
-			removeControllerOnDestroy: true,
-		},
-	};
-	sendByEmailTemplateInput: DynamicInput = {
-		key: 'send_by_email_template',
-		label: 'settings.stages_builder.custom_email',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: [],
-		config: {
-			isSearchable: true,
-			appendToRelativeWrapper: true,
-			dropdownPosition: 'auto',
-			removeControllerOnDestroy: true,
-		},
-	};
 	dynamicDocEmailsInput: DynamicInput = {
 		key: 'dynamic_doc_emails',
 		label: 'settings.stages_builder.dynamic_doc_emails',
@@ -81,13 +58,6 @@ export class EditApproversApproverItemComponent implements OnInit, OnChanges {
 		this.initializeInputs();
 		this.initializeSendByEmailInputs();
 		this.dynamicDocEmailsInput.options = this.stagesBuilderService.buildSendByEmailOptions();
-	}
-
-	ngOnChanges(): void {
-		this.sendByEmailTemplateInput = {
-			...this.sendByEmailTemplateInput,
-			options: this.customEmailOptions ?? [],
-		};
 	}
 
 	initializeInputs() {
@@ -183,12 +153,8 @@ export class EditApproversApproverItemComponent implements OnInit, OnChanges {
 	initializeSendByEmailInputs(): void {
 		const result = this.stagesBuilderService.initializeSendByEmailInputs(
 			this.checkListFormGroup,
-			this.sendDynamicDocAttachmentInput,
 			this.dynamicDocEmailsInput,
-			this.sendByEmailTemplateInput,
 		);
-		this.sendDynamicDocAttachmentInput = result.sendDynamicDocAttachmentInput;
 		this.dynamicDocEmailsInput = result.dynamicDocEmailsInput;
-		this.sendByEmailTemplateInput = result.sendByEmailTemplateInput;
 	}
 }
