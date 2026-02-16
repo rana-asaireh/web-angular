@@ -21,3 +21,15 @@ export const INTERVIEW_CHANNEL_OPTIONS = [
 	},
 	{ value: INTERVIEW_CHANNEL.TELEPHONIC, label: 'talent_acquisition.interview_channel.telephonic' },
 ];
+
+export const INTERVIEW_TRANSLATION_KEYS = {
+	[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
+	[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
+	[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
+};
+
+export const INTERVIEW_TYPE_ICONS = {
+	[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'ri-map-pin-fill',
+	[INTERVIEW_CHANNEL.ONLINE]: 'ri-mac-fill',
+	[INTERVIEW_CHANNEL.TELEPHONIC]: 'ri-phone-fill',
+};

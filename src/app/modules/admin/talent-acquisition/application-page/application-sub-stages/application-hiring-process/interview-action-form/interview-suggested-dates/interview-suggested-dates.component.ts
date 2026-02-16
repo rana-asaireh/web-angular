@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
+import { INTERVIEW_TRANSLATION_KEYS, INTERVIEW_TYPE_ICONS } from '@shared/constants/interviews';
 import { SuggestedDate } from '@shared/models/interview.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
@@ -14,16 +14,8 @@ export class InterviewSuggestedDatesComponent {
 	@Input() headerClass = '';
 	@Input() suggestedInterviewType? = '';
 	@Input() ShowHeader = true;
-	interviewTranslationKeys = {
-		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
-		[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
-		[INTERVIEW_CHANNEL.TELEPHONIC]: 'talent_acquisition.interview_channel.telephonic',
-	};
-	interviewTypeIcons = {
-		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'ri-map-pin-fill',
-		[INTERVIEW_CHANNEL.ONLINE]: 'ri-mac-fill',
-		[INTERVIEW_CHANNEL.TELEPHONIC]: 'ri-phone-fill',
-	};
+	interviewTranslationKeys = INTERVIEW_TRANSLATION_KEYS;
+	interviewTypeIcons = INTERVIEW_TYPE_ICONS;
 
 	constructor(public timeZoneService: TimezonesService) {}
 
