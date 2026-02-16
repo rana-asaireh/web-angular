@@ -928,10 +928,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			use_as_variable,
 			accepted_upload_types,
 		});
-		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput(
-			sendByEmailValues,
-			this.dynamicDocEmailsInput,
-		);
+		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput({
+			values: sendByEmailValues,
+			currentInput: this.dynamicDocEmailsInput,
+		});
 		this.sendDynamicDocAttachmentInput = {
 			...this.sendDynamicDocAttachmentInput,
 			value: !!this.itemObject?.send_by_email?.send_attachment,
@@ -1035,10 +1035,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.dynamicDocument,
 			this.dynamicInputLevelsCounter,
 		]);
-		this.form.addControl('send_attachment', new FormControl(false));
-		this.form.addControl('send_custom_email_enabled', new FormControl(false));
-		this.form.addControl('send_by_email_template', new FormControl(null));
-		this.form.addControl('dynamic_doc_emails', new FormControl([]));
 		const { is_joining_date, is_joining_date_time } = this.itemObject?.input_definition || {};
 		if (is_joining_date || is_joining_date_time) {
 			this.form.addControl('allowed_joining_days', new FormControl([]));
@@ -1579,12 +1575,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		ducumentUploadControl?.updateValueAndValidity();
 		this.allowedUploadTypesChanged();
-	}
-
-	onSendCustomEmailCheckboxUpdated(event: { event: { control: FormControl } }): void {
-		if (!event?.event?.control?.value) {
-			this.form?.get(this.sendByEmailTemplateInput.key)?.setValue(null);
-		}
 	}
 
 	getInchargeLevels(): InchargeLevels[] {

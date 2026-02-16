@@ -538,11 +538,14 @@ export class StagesBuilderService {
 		const dynamicDocValues: string[] = Array.isArray(rawValue) ? rawValue : rawValue ? [rawValue] : [];
 
 		return {
-			dynamicDocEmailsInput: this.buildDynamicDocEmailsInput(dynamicDocValues, dynamicDocEmailsInput),
+			dynamicDocEmailsInput: this.buildDynamicDocEmailsInput({
+				values: dynamicDocValues,
+				currentInput: dynamicDocEmailsInput,
+			}),
 		};
 	}
 
-	buildDynamicDocEmailsInput(values: string[], currentInput: any) {
+	buildDynamicDocEmailsInput({ values, currentInput }: { values: string[]; currentInput: DynamicInput }) {
 		const fixedOptions = this.buildSendByEmailOptions();
 
 		const selectedValues = (values || []).filter(Boolean);
