@@ -43,7 +43,6 @@ export interface CalculatedBenefits {
 	benefits: CalculatedBenefit[];
 	name: string;
 	sum: number;
-	type?: number;
 }
 
 export interface CalculatedBenefit {
@@ -52,6 +51,7 @@ export interface CalculatedBenefit {
 	percentage?: string;
 	sub_benefits?: CalculatedBenefit[];
 	translations: Translation;
+	type?: number;
 }
 
 export interface BenefitFormValue {
