@@ -23,7 +23,7 @@ function processFiles(directory) {
 			const fullPath = path.join(directory, file.name);
 			if (file.isDirectory()) {
 				processFiles(fullPath);
-			} else if (path.extname(file.name) === '.js' && file.name !== 'msal-browser.min.js') {
+			} else if (path.extname(file.name) === '.js') {
 				fs.readFile(fullPath, 'utf8', (err, data) => {
 					if (err) {
 						console.error(`Error reading file ${fullPath}:`, err);
