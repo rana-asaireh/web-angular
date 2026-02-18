@@ -9,6 +9,7 @@
         "client_email":"البريد الإلكتروني للعميل",
         "project_id":"معرف المشروع",
         "private_key":"المفتاح السري",
+        "display_salary_scale_in_shared_applications" : "عرض هيكل سلم الرواتب في الطلبات المشتركة",
         "processor_id":"معرف المعالج",
         "location":"الموقع",
         "groq_ai_cv_parser":"محلل السيرة الذاتية لذكاء جروك الاصطناعي",

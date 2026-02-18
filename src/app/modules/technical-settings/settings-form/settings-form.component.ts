@@ -541,6 +541,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	displaySalaryScaleInSharedApplications: DynamicInput = {
+		key: 'display_salary_scale_in_shared_applications',
+		label: 'technical_settings.display_salary_scale_in_shared_applications',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	multiFactorAuthentication: DynamicInput = {
 		key: 'multi_factor_authentication',
 		label: 'technical_settings.mfa_enable',
@@ -2057,6 +2068,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
 				multi_factor_authentication_through_email_user_types,
@@ -2346,6 +2358,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_full_job_details = show_full_job_details;
 			formValue.hide_salary_scale = hide_salary_scale;
 			formValue.hide_salary_expectations_in_shared_applicants = !!hide_salary_expectations_in_shared_applicants;
+			formValue.display_salary_scale_in_shared_applications = !!display_salary_scale_in_shared_applications;
 			formValue.multi_factor_authentication = multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
@@ -2796,6 +2809,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -3084,6 +3098,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,

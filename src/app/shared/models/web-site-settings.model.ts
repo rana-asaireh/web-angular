@@ -208,6 +208,7 @@ export interface WebsiteSettings {
 	enable_cv_lookup_auto_population: boolean;
 	shl_settings: ActiveService;
 	hide_salary_expectations_in_shared_applicants: boolean;
+	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
