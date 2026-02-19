@@ -7,6 +7,7 @@ import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { SelectedDate } from '@shared/models/dynamic-input.model';
+import { Translations } from './job-post.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -206,6 +207,7 @@ export interface WebsiteSettings {
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	screen_visibility: ScreenVisibility[];
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
@@ -218,6 +220,14 @@ export interface WebsiteSettings {
 	};
 	shl_settings: ActiveService;
 }
+
+export type ScreenVisibility = {
+	_id: string;
+	key: string;
+	translations: Translations;
+	visible: boolean;
+	sub_screens: ScreenVisibility[];
+};
 
 export type WebsiteSettingsTranslationsFields = {
 	[key in string]: { company_name: string };
