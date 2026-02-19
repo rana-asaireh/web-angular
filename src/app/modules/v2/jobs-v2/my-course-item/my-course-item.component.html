@@ -1,22 +1,22 @@
 <hyr-primary-card-wrapper [withPadding]="false" class="text-left">
 	<ng-template #headerTemplate>
-		<h6 class="font-weight-bolder mb-3">{{ jobPostTitle }}</h6>
+		<h6 class="font-weight-bolder">{{ jobPostTitle }}</h6>
 		<div class="d-flex w-100 flex-wrap row-gap-2 justify-content-between">
 			<div class="col-12 col-lg-4 p-0">
-				<span class="d-flex fs-14 mb-2 text-secondary">
+				<span class="d-flex fs-14 mb-1 text-secondary">
 					{{ jobItem?.job_post?.extra_details?.job_city | joinArray
 					}}<span *ngIf="jobItem?.job_post?.extra_details?.job_country?.job_post">{{
 						'others.comma_v4' | translate
 					}}</span>
 					{{ jobItem?.job_post?.extra_details?.job_country?.translations?.[language]?.job_post }}
 				</span>
-				<span class="d-flex mb-2 d-flex fs-14 text-secondary">
+				<span class="d-flex mb-1 d-flex fs-14 text-secondary">
 					{{ 'job_seeker.posted_on_v1' | translate }}
 					<span class="ml-1">
 						<hyr-date [date]="jobItem?.job_post?.publishing_date" [formatType]="'date'"></hyr-date>
 					</span>
 				</span>
-				<span class="d-flex mb-2 fs-14 text-secondary">
+				<span class="d-flex mb-1 fs-14 text-secondary">
 					{{ 'job_seeker.closes_on_v1' | translate }}
 					<span class="ml-1">
 						<hyr-date
