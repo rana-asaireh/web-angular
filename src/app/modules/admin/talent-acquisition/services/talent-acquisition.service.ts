@@ -66,7 +66,7 @@ import { CandidateData } from '@shared/models/agency.model';
 import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CHECKLIST_FILE_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { BulkCvDownloadPayload, JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
@@ -82,6 +82,7 @@ import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { StepModel } from '@shared/models/org-structure';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -107,6 +108,7 @@ export class TalentAcquisitionService {
 		private extraFieldsService: ExtraFieldsService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private fullNamePipe: FullNamePipe,
+		private inputsGenertaorService: InputsGeneratorService,
 	) {
 		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
 	}
@@ -1521,6 +1523,10 @@ export class TalentAcquisitionService {
 				label: 'talent_acquisition.document',
 				config: {
 					hideTopLabel: true,
+					accept: Object.values(CHECKLIST_FILE_TYPES).join(','),
+					extensions: this.inputsGenertaorService.generateFileExtensions({
+						acceptTypes: Object.values(CHECKLIST_FILE_TYPES),
+					}),
 				},
 				validations: { exists: true },
 			},
