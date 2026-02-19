@@ -2,6 +2,9 @@
     "man_power_plan": {
         "multi_approval": "الموافقة المتعددة",
         "send_to_unsuccessful":"ارسال الى الطلبات غير الناجحة",
+        "courses": "الدورات",
+		"my_courses": "دوراتي",
+		"all_courses": "جميع الدورات",
         "perform_action_on_jobs_message_hint": "النظام سينفّذ الإجراء فقط للوظائف التي يمكنك {{action}}.",
         "approve_action": "الموافقة عليها",
         "reject_action": "رفضها",

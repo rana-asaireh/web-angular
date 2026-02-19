@@ -2,6 +2,9 @@
     "man_power_plan": {
         "multi_approval": "Multi Approval",
         "inviews_interview": "AI Technical Interview",
+        "courses": "Courses",
+		"my_courses": "My Courses",
+		"all_courses": "All Courses",
         "send_to_unsuccessful":"Send to Unsuccessful",
         "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
         "approve_action": "approve",
