@@ -545,18 +545,15 @@ export class StagesBuilderService {
 	}
 
 	splitRolesAndEmails({ values }: { values: string[] }): { roles: string[]; emails: string[] } {
-		const fixedRoleKeys = new Set([
-			...Object.keys(FIXED_ROLES),
-			...Object.values(FIXED_ROLES).map(role => role.key),
-		]);
+		const fixedRoleKeys = new Set([...Object.values(FIXED_ROLES).map(role => role.key)]);
 		return values.reduce(
-			(acc, value) => {
-				if (fixedRoleKeys.has(value)) {
-					acc.roles.push(value);
+			(result, currentItem) => {
+				if (fixedRoleKeys.has(currentItem)) {
+					result.roles.push(currentItem);
 				} else {
-					acc.emails.push(value);
+					result.emails.push(currentItem);
 				}
-				return acc;
+				return result;
 			},
 			{ roles: [] as string[], emails: [] as string[] },
 		);
