@@ -449,6 +449,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			isSwitch: true,
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 	sendCustomEmailToggleInput: DynamicInput = {
@@ -457,6 +458,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
 		},
 	};
 	sendByEmailTemplateInput: DynamicInput = {
@@ -466,6 +468,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		options: this.customEmailsOptions,
 		config: {
 			isSearchable: true,
+			removeControllerOnDestroy: true,
+			dropdownPosition: 'auto',
+			appendToRelativeWrapper: true,
 		},
 	};
 	sendByEmailValues: DynamicInput = {
@@ -478,6 +483,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 			multiple: true,
 			isSearchable: true,
 			hideTopLabel: true,
+			dropdownPosition: 'auto',
+			appendToRelativeWrapper: true,
 		},
 		options: this.stagesBuilderService.buildSendByEmailOptions(),
 	};

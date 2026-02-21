@@ -33,6 +33,8 @@ export class EditApproversApproverItemComponent implements OnInit {
 			addTag: this.usersService.validateEmail,
 			multiple: true,
 			isSearchable: true,
+			dropdownPosition: 'auto',
+			appendToRelativeWrapper: true,
 		},
 		options: this.stagesBuilderService.buildSendByEmailOptions(),
 	};
