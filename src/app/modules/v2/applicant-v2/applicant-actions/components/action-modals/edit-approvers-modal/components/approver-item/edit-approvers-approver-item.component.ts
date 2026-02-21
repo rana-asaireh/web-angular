@@ -25,7 +25,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 	officerApproverInput?: DynamicInput;
 	approversList!: Option[];
 	dynamicDocEmailsInput: DynamicInput = {
-		key: 'dynamic_doc_emails',
+		key: 'send_by_email_values',
 		label: 'settings.stages_builder.dynamic_doc_emails',
 		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -56,8 +56,10 @@ export class EditApproversApproverItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.createApproverList();
 		this.initializeInputs();
-		this.initializeSendByEmailInputs();
-		this.dynamicDocEmailsInput.options = this.stagesBuilderService.buildSendByEmailOptions();
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			this.initializeSendByEmailInputs();
+			this.dynamicDocEmailsInput.options = this.stagesBuilderService.buildSendByEmailOptions();
+		}
 	}
 
 	initializeInputs() {

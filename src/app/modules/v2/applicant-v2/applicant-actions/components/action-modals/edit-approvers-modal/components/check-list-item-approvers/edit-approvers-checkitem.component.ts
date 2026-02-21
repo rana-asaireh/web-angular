@@ -80,7 +80,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 		const sendByEmail = this.checkItem?.send_by_email;
 		const dynamicDocEmails = [...(sendByEmail?.roles || []), ...(sendByEmail?.emails || [])];
 		this.formGroup.addControl('send_attachment', new FormControl(!!sendByEmail?.send_attachment));
-		this.formGroup.addControl('dynamic_doc_emails', new FormControl(dynamicDocEmails));
+		this.formGroup.addControl('send_by_email_values', new FormControl(dynamicDocEmails));
 		this.formGroup.addControl('send_by_email_template', new FormControl(sendByEmail?.custom_email || null));
 	}
 }

@@ -535,7 +535,7 @@ export class StagesBuilderService {
 	}
 
 	initializeSendByEmailInputs(formGroup: FormGroup, dynamicDocEmailsInput: DynamicInput) {
-		const rawValue = formGroup?.get('dynamic_doc_emails')?.value;
+		const rawValue = formGroup?.get('send_by_email_values')?.value;
 		const dynamicDocValues: string[] = Array.isArray(rawValue) ? rawValue : rawValue ? [rawValue] : [];
 
 		return {
