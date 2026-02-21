@@ -534,34 +534,13 @@ export class StagesBuilderService {
 		}));
 	}
 
-	initializeSendByEmailInputs(formGroup: FormGroup, dynamicDocEmailsInput: DynamicInput) {
-		const rawValue = formGroup?.get('send_by_email_values')?.value;
-		const dynamicDocValues: string[] = Array.isArray(rawValue) ? rawValue : rawValue ? [rawValue] : [];
-
-		return {
-			dynamicDocEmailsInput: this.buildDynamicDocEmailsInput({
-				values: dynamicDocValues,
-				currentInput: dynamicDocEmailsInput,
-			}),
-		};
-	}
-
 	buildDynamicDocEmailsInput({ values, currentInput }: { values: string[]; currentInput: DynamicInput }) {
 		const fixedOptions = this.buildSendByEmailOptions();
-
 		const selectedValues = (values || []).filter(Boolean);
-
-		const customOptions: Option[] = selectedValues
-			.filter(value => !fixedOptions.some(option => option._id === value))
-			.map(value => ({
-				_id: value,
-				option: value,
-			}));
-
 		return {
 			...currentInput,
-			options: [...fixedOptions, ...customOptions],
-			answer: selectedValues.length ? selectedValues : undefined,
+			options: [...fixedOptions],
+			answer: selectedValues.length ? selectedValues : [],
 		};
 	}
 

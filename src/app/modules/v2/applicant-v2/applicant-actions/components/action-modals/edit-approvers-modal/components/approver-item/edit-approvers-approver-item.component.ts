@@ -153,10 +153,16 @@ export class EditApproversApproverItemComponent implements OnInit {
 	}
 
 	initializeSendByEmailInputs(): void {
-		const result = this.stagesBuilderService.initializeSendByEmailInputs(
-			this.checkListFormGroup,
-			this.dynamicDocEmailsInput,
-		);
-		this.dynamicDocEmailsInput = result.dynamicDocEmailsInput;
+		const sendByEmailValues = this.checkListFormGroup?.get('send_by_email_values')?.value;
+		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput({
+			values: [
+				...(sendByEmailValues
+					? Array.isArray(sendByEmailValues)
+						? sendByEmailValues
+						: [sendByEmailValues]
+					: []),
+			].filter(Boolean),
+			currentInput: this.dynamicDocEmailsInput,
+		});
 	}
 }
