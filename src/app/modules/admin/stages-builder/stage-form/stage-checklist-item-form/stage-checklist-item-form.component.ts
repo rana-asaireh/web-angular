@@ -468,15 +468,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	};
-	dynamicDocEmailsInput: DynamicInput = {
-		key: 'dynamic_doc_emails',
-		label: 'settings.stages_builder.dynamic_doc_emails',
+	sendByEmailValues: DynamicInput = {
+		key: 'send_by_email_values',
+		label: '',
 		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			addTag: this.usersService.validateEmail,
 			multiple: true,
 			isSearchable: true,
+			hideTopLabel: true,
 		},
 		options: this.stagesBuilderService.buildSendByEmailOptions(),
 	};
@@ -744,10 +745,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 					option: email.name,
 				};
 			});
-			this.sendByEmailTemplateInput = {
-				...this.sendByEmailTemplateInput,
-				options: this.customEmailsOptions,
-			};
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE) &&
+				(this.sendByEmailTemplateInput = {
+					...this.sendByEmailTemplateInput,
+					options: this.customEmailsOptions,
+				});
 			this.approveCustomEmail.options = this.customEmailsOptions;
 			this.rejectCustomEmail.options = this.customEmailsOptions;
 			this.keyReference = Math.random();
@@ -867,21 +869,29 @@ export class StageChecklistItemFormComponent implements OnInit {
 			),
 		});
 		// this for patch  officer approvers because there is ngif on the input
-		const sendByEmailValues = [
-			...(this.itemObject?.send_by_email?.roles || []),
-			...(this.itemObject?.send_by_email?.emails || []),
-		];
-		const hasCustomEmail = !!this.itemObject?.send_by_email?.custom_email;
+		let sendByEmailValues: string[] = [];
+		let hasCustomEmail = false;
+		let sendAttachmentValue = false;
+		let customEmailValue: string | null = null;
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			sendByEmailValues = [
+				...(this.itemObject?.send_by_email?.roles || []),
+				...(this.itemObject?.send_by_email?.emails || []),
+			];
+			hasCustomEmail = !!this.itemObject?.send_by_email?.custom_email;
+			sendAttachmentValue = !!this.itemObject?.send_by_email?.send_attachment;
+			customEmailValue = this.itemObject?.send_by_email?.custom_email || null;
+		}
 		this.ref.detectChanges();
-		const sendAttachmentValue = !!this.itemObject?.send_by_email?.send_attachment;
-		const customEmailValue = this.itemObject?.send_by_email?.custom_email || null;
 		this.form?.patchValue({
 			level1_incharge,
 			level2_incharge,
-			send_attachment: sendAttachmentValue,
-			send_by_email_template: customEmailValue,
-			send_custom_email_enabled: hasCustomEmail,
-			dynamic_doc_emails: sendByEmailValues,
+			...(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE) && {
+				send_attachment: sendAttachmentValue,
+				send_by_email_template: customEmailValue,
+				send_custom_email_enabled: hasCustomEmail,
+				send_by_email_values: sendByEmailValues,
+			}),
 		});
 		if (this.itemObject?.document_upload?.checked) {
 			this.form?.patchValue({
@@ -928,24 +938,26 @@ export class StageChecklistItemFormComponent implements OnInit {
 			use_as_variable,
 			accepted_upload_types,
 		});
-		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput({
-			values: sendByEmailValues,
-			currentInput: this.dynamicDocEmailsInput,
-		});
-		this.sendDynamicDocAttachmentInput = {
-			...this.sendDynamicDocAttachmentInput,
-			value: !!this.itemObject?.send_by_email?.send_attachment,
-		};
-		this.sendCustomEmailToggleInput = {
-			...this.sendCustomEmailToggleInput,
-			value: hasCustomEmail,
-		};
-		this.sendByEmailTemplateInput = {
-			...this.sendByEmailTemplateInput,
-			answer: this.itemObject?.send_by_email?.custom_email
-				? [this.itemObject?.send_by_email?.custom_email]
-				: undefined,
-		};
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			this.sendByEmailValues = this.stagesBuilderService.buildDynamicDocEmailsInput({
+				values: sendByEmailValues,
+				currentInput: this.sendByEmailValues,
+			});
+			this.sendDynamicDocAttachmentInput = {
+				...this.sendDynamicDocAttachmentInput,
+				value: !!this.itemObject?.send_by_email?.send_attachment,
+			};
+			this.sendCustomEmailToggleInput = {
+				...this.sendCustomEmailToggleInput,
+				value: hasCustomEmail,
+			};
+			this.sendByEmailTemplateInput = {
+				...this.sendByEmailTemplateInput,
+				answer: this.itemObject?.send_by_email?.custom_email
+					? [this.itemObject?.send_by_email?.custom_email]
+					: undefined,
+			};
+		}
 		this.dynamicDocument = {
 			...this.dynamicDocument,
 			value: this.itemObject?.input_definition?.dynamic_document,
@@ -1663,25 +1675,20 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if (this.hasInchargeCandidateOrIsTwoWayUpload({ inchargeLevels: incharge })) {
 				formValue.available_for_job_seeker = false;
 			}
-			const dynamicDocValues: string[] = formValue[this.dynamicDocEmailsInput.key] || [];
-			const fixedOptions = this.stagesBuilderService.buildSendByEmailOptions();
-			const fixedRoleKeys = new Set<string>(fixedOptions.map(option => option._id));
-			const { roles, emails } = dynamicDocValues.reduce(
-				(result, item) => {
-					if (fixedRoleKeys.has(item)) {
-						result.roles.push(item);
-					} else {
-						result.emails.push(item);
-					}
-					return result;
-				},
-				{ roles: [] as string[], emails: [] as string[] },
-			);
+			let roles: string[] = [];
+			let emails: string[] = [];
+			let customEmailValue: string | null = null;
+			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+				const sendByEmail = formValue[this.sendByEmailValues.key] || [];
+				({ roles, emails } = this.stagesBuilderService.splitRolesAndEmails({
+					values: sendByEmail,
+				}));
+				customEmailValue = formValue.send_custom_email_enabled ? formValue.send_by_email_template : null;
+			}
 			const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
 				salaryScaleUnitsformGroupValue: formValue.salary_scale_units,
 				salaryScaleLevels: this.salaryScaleLevels,
 			});
-			const customEmailValue = formValue.send_custom_email_enabled ? formValue.send_by_email_template : null;
 			const formGroupStageChecklistItem = {
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -1716,13 +1723,17 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_exportable: !!formValue.is_exportable,
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
-				send_by_email: {
-					send_attachment: !!formValue.send_attachment,
-					roles,
-					emails,
-					custom_email: customEmailValue,
-				},
-				[this.dynamicDocEmailsInput.key]: formValue[this.dynamicDocEmailsInput.key] || [],
+				...(this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
+				) && {
+					send_by_email: {
+						send_attachment: !!formValue.send_attachment,
+						roles,
+						emails,
+						custom_email: customEmailValue,
+					},
+				}),
+				[this.sendByEmailValues.key]: formValue[this.sendByEmailValues.key] || [],
 				order: this.itemObject?.order,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				request_on_demand: !!formValue.request_on_demand,

@@ -550,17 +550,20 @@
 				{{ 'settings.stages_builder.send_by_email' | translate }}
 			</label>
 			<div class="d-flex flex-column">
-				<hyr-dynamic-input-painter
-					*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT || form.value.document"
-					class="col-auto px-0 d-flex justify-content-end"
-					[inputData]="sendDynamicDocAttachmentInput"
-					[formGroup]="form"
-				></hyr-dynamic-input-painter>
-				<div class="d-flex flex-column gap-2">
+				<div class="d-flex align-items-start mb-2">
+					<div class="col-3 p-0">{{ 'settings.stages_builder.dynamic_doc_emails' | translate }}</div>
 					<hyr-dynamic-input-painter
-						[inputData]="dynamicDocEmailsInput"
+						*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT || form.value.document"
+						class="col-9 px-0 d-flex justify-content-end"
+						[inputData]="sendDynamicDocAttachmentInput"
 						[formGroup]="form"
 					></hyr-dynamic-input-painter>
+				</div>
+				<hyr-dynamic-input-painter
+					[inputData]="sendByEmailValues"
+					[formGroup]="form"
+				></hyr-dynamic-input-painter>
+				<div class="d-flex flex-column gap-2 mt-2">
 					<hyr-dynamic-input-painter
 						[inputData]="sendCustomEmailToggleInput"
 						[formGroup]="form"

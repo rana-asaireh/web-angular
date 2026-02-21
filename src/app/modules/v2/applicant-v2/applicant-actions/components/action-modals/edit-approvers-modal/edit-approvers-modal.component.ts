@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { Option } from '@shared/models/dynamic-input.model';
 import { Approver, CheckListItem, SendByEmail, Stage } from '@shared/models/stages.model';
 import { UsersService } from '@modules/admin/users/services/users.service';
@@ -14,6 +14,8 @@ import {
 	EditApprovalsModalPayloadItem,
 } from './edit-approvers-modal.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-edit-approvers-modal',
@@ -32,7 +34,13 @@ export class EditApproversModalComponent implements OnInit {
 		title: 'talent_acquisition.update_approvers',
 		withPadding: false,
 	};
-	constructor(private fb: FormBuilder, private usersService: UsersService, public activeModal: NgbActiveModal) {}
+	constructor(
+		private fb: FormBuilder,
+		private usersService: UsersService,
+		public activeModal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
+		private stagesBuilderService: StagesBuilderService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadOfficers();
@@ -104,11 +112,16 @@ export class EditApproversModalComponent implements OnInit {
 			const currentCheckList = approversList || ({} as EditApprovalsModalFormCheckList);
 			const canConfirm = this.mapApproversList({ approversList: currentCheckList?.approversList });
 			const checklistItem = originalCheckListItem?.[checkListIndex];
-			const sendByEmailPayload = this.buildSendByEmailPayload({ formCheckList: currentCheckList });
+			let sendByEmailPayload: SendByEmail | undefined;
+			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+				sendByEmailPayload = this.buildSendByEmailPayload({ formCheckList: currentCheckList });
+			}
 			return {
 				item_id: checklistItem?._id,
 				can_confirm: canConfirm,
-				...(sendByEmailPayload && {
+				...(this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
+				) && {
 					send_by_email: sendByEmailPayload,
 				}),
 			};
@@ -130,46 +143,24 @@ export class EditApproversModalComponent implements OnInit {
 	}: {
 		formCheckList: EditApprovalsModalFormCheckList;
 	}): SendByEmail | undefined {
-		const dynamicDocEmails = this.normalizeDynamicDocEmails(formCheckList?.dynamic_doc_emails);
-		const { roles, emails } = this.splitRolesAndEmails({ values: dynamicDocEmails });
-		const customEmail = this.normalizeCustomEmailValue(formCheckList?.send_by_email_template);
+		let roles: string[] = [];
+		let emails: string[] = [];
+		const sendByEmail: string[] = Array.isArray(formCheckList?.send_by_email)
+			? formCheckList.send_by_email.filter(Boolean)
+			: formCheckList?.send_by_email
+			? [formCheckList.send_by_email]
+			: [];
+		({ roles, emails } = this.stagesBuilderService.splitRolesAndEmails({
+			values: sendByEmail,
+		}));
+		const customEmail: string | null = Array.isArray(formCheckList?.send_by_email_template)
+			? formCheckList.send_by_email_template[0] ?? null
+			: formCheckList?.send_by_email_template ?? null;
 		return {
 			send_attachment: !!formCheckList?.send_attachment,
 			roles,
 			emails,
 			custom_email: customEmail,
 		};
-	}
-
-	splitRolesAndEmails({ values }: { values: string[] }): { roles: string[]; emails: string[] } {
-		const fixedRoleKeys = new Set([
-			...Object.keys(FIXED_ROLES),
-			...Object.values(FIXED_ROLES).map(role => role.key),
-		]);
-		return values.reduce(
-			(acc, value) => {
-				if (fixedRoleKeys.has(value)) {
-					acc.roles.push(value);
-				} else {
-					acc.emails.push(value);
-				}
-				return acc;
-			},
-			{ roles: [] as string[], emails: [] as string[] },
-		);
-	}
-
-	normalizeCustomEmailValue(value?: string | string[] | null): string | null {
-		if (Array.isArray(value)) {
-			return value[0] ?? null;
-		}
-		return value ?? null;
-	}
-
-	normalizeDynamicDocEmails(values?: string[]): string[] {
-		if (Array.isArray(values)) {
-			return values.filter(Boolean);
-		}
-		return values ? [values] : [];
 	}
 }

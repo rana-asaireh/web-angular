@@ -24,6 +24,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -562,5 +563,23 @@ export class StagesBuilderService {
 			options: [...fixedOptions, ...customOptions],
 			answer: selectedValues.length ? selectedValues : undefined,
 		};
+	}
+
+	splitRolesAndEmails({ values }: { values: string[] }): { roles: string[]; emails: string[] } {
+		const fixedRoleKeys = new Set([
+			...Object.keys(FIXED_ROLES),
+			...Object.values(FIXED_ROLES).map(role => role.key),
+		]);
+		return values.reduce(
+			(acc, value) => {
+				if (fixedRoleKeys.has(value)) {
+					acc.roles.push(value);
+				} else {
+					acc.emails.push(value);
+				}
+				return acc;
+			},
+			{ roles: [] as string[], emails: [] as string[] },
+		);
 	}
 }

@@ -5,6 +5,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Admin } from '@shared/models/admin.model';
 import { Option } from '@shared/models/dynamic-input.model';
 import { Approver, CheckListItem } from '@shared/models/stages.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-edit-approvers-checkitem',
@@ -17,7 +19,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	counterInput!: Counter;
 	approversLevels!: Approver[];
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
 	get approversListFormArray(): FormArray {
 		return this.formGroup.get('approversList') as FormArray;
@@ -27,7 +29,9 @@ export class EditApproversCheckItemComponent implements OnInit {
 		this.intializeApprovers();
 		this.createApproversListFormArray();
 		this.initializeCounterInput();
-		this.initializeSendByEmailFormControls();
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			this.initializeSendByEmailFormControls();
+		}
 	}
 
 	intializeApprovers() {
