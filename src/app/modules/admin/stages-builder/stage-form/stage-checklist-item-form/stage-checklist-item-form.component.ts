@@ -470,6 +470,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isSearchable: true,
 			removeControllerOnDestroy: true,
 			dropdownPosition: 'auto',
+			appendToRelativeWrapper: true,
 		},
 	};
 	sendByEmailValues: DynamicInput = {
@@ -483,6 +484,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			isSearchable: true,
 			hideTopLabel: true,
 			dropdownPosition: 'auto',
+			appendToRelativeWrapper: true,
 		},
 		options: this.stagesBuilderService.buildSendByEmailOptions(),
 	};
