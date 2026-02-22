@@ -442,7 +442,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	sendDynamicDocAttachmentInput: DynamicInput = {
+	sendAttachmentInput: DynamicInput = {
 		key: 'send_attachment',
 		label: 'settings.stages_builder.include_attachments',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -476,7 +476,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	sendByEmailValues: DynamicInput = {
 		key: 'send_by_email_values',
 		label: '',
-		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
+		placeholder: 'settings.stages_builder.emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			addTag: this.usersService.validateEmail,
@@ -610,7 +610,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		'officer_approvers',
 	];
 	ADMIN_ROLES = ADMIN_ROLES;
-
+	canUpdateApprovers = false;
 	constructor(
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -629,6 +629,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 	) {}
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.canUpdateApprovers = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
+		);
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_check_list_item_v1'
 			: 'settings.stages_builder.add_new_check_list_item_v1';
@@ -752,11 +755,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 					option: email.name,
 				};
 			});
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE) &&
-				(this.sendByEmailTemplateInput = {
+			if (this.canUpdateApprovers) {
+				this.sendByEmailTemplateInput = {
 					...this.sendByEmailTemplateInput,
 					options: this.customEmailsOptions,
-				});
+				};
+				console.log('sssssss');
+			}
 			this.approveCustomEmail.options = this.customEmailsOptions;
 			this.rejectCustomEmail.options = this.customEmailsOptions;
 			this.keyReference = Math.random();
@@ -880,7 +885,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		let hasCustomEmail = false;
 		let sendAttachmentValue = false;
 		let customEmailValue: string | null = null;
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+		console.log(this.canUpdateApprovers);
+		if (this.canUpdateApprovers) {
 			sendByEmailValues = [
 				...(this.itemObject?.send_by_email?.roles || []),
 				...(this.itemObject?.send_by_email?.emails || []),
@@ -893,7 +899,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.form?.patchValue({
 			level1_incharge,
 			level2_incharge,
-			...(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE) && {
+			...(this.canUpdateApprovers && {
 				send_attachment: sendAttachmentValue,
 				send_by_email_template: customEmailValue,
 				send_custom_email_enabled: hasCustomEmail,
@@ -945,13 +951,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			use_as_variable,
 			accepted_upload_types,
 		});
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
-			this.sendByEmailValues = this.stagesBuilderService.buildDynamicDocEmailsInput({
+		if (this.canUpdateApprovers) {
+			this.sendByEmailValues = this.stagesBuilderService.buildSendByEmailsInput({
 				values: sendByEmailValues,
 				currentInput: this.sendByEmailValues,
 			});
-			this.sendDynamicDocAttachmentInput = {
-				...this.sendDynamicDocAttachmentInput,
+			this.sendAttachmentInput = {
+				...this.sendAttachmentInput,
 				value: !!this.itemObject?.send_by_email?.send_attachment,
 			};
 			this.sendCustomEmailToggleInput = {
@@ -1685,7 +1691,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			let roles: string[] = [];
 			let emails: string[] = [];
 			let customEmailValue: string | null = null;
-			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			if (this.canUpdateApprovers) {
 				const sendByEmail = formValue[this.sendByEmailValues.key] || [];
 				({ roles, emails } = this.stagesBuilderService.splitRolesAndEmails({
 					values: sendByEmail,

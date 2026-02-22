@@ -534,13 +534,13 @@ export class StagesBuilderService {
 		}));
 	}
 
-	buildDynamicDocEmailsInput({ values, currentInput }: { values: string[]; currentInput: DynamicInput }) {
+	buildSendByEmailsInput({ values, currentInput }: { values: string[]; currentInput: DynamicInput }) {
 		const fixedOptions = this.buildSendByEmailOptions();
 		const selectedValues = (values || []).filter(Boolean);
 		return {
 			...currentInput,
 			options: [...fixedOptions],
-			answer: selectedValues.length ? selectedValues : [],
+			answer: selectedValues.length ? selectedValues : undefined,
 		};
 	}
 

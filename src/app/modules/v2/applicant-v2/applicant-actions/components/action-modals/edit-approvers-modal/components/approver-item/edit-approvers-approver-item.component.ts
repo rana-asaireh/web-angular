@@ -24,10 +24,10 @@ export class EditApproversApproverItemComponent implements OnInit {
 	approverInput!: DynamicInput;
 	officerApproverInput?: DynamicInput;
 	approversList!: Option[];
-	dynamicDocEmailsInput: DynamicInput = {
+	sendByEmailValues: DynamicInput = {
 		key: 'send_by_email_values',
-		label: 'settings.stages_builder.dynamic_doc_emails',
-		placeholder: 'settings.stages_builder.dynamic_doc_emails_placeholder',
+		label: 'settings.stages_builder.emails',
+		placeholder: 'settings.stages_builder.emails_placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			addTag: this.usersService.validateEmail,
@@ -60,7 +60,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 		this.initializeInputs();
 		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
 			this.initializeSendByEmailInputs();
-			this.dynamicDocEmailsInput.options = this.stagesBuilderService.buildSendByEmailOptions();
+			this.sendByEmailValues.options = this.stagesBuilderService.buildSendByEmailOptions();
 		}
 	}
 
@@ -156,7 +156,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 
 	initializeSendByEmailInputs(): void {
 		const sendByEmailValues = this.checkListFormGroup?.get('send_by_email_values')?.value;
-		this.dynamicDocEmailsInput = this.stagesBuilderService.buildDynamicDocEmailsInput({
+		this.sendByEmailValues = this.stagesBuilderService.buildSendByEmailsInput({
 			values: [
 				...(sendByEmailValues
 					? Array.isArray(sendByEmailValues)
@@ -164,7 +164,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 						: [sendByEmailValues]
 					: []),
 			].filter(Boolean),
-			currentInput: this.dynamicDocEmailsInput,
+			currentInput: this.sendByEmailValues,
 		});
 	}
 }

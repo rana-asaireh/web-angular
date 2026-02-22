@@ -78,9 +78,9 @@ export class EditApproversCheckItemComponent implements OnInit {
 
 	initializeSendByEmailFormControls(): void {
 		const sendByEmail = this.checkItem?.send_by_email;
-		const dynamicDocEmails = [...(sendByEmail?.roles || []), ...(sendByEmail?.emails || [])];
+		const sendByEmailValues = [...(sendByEmail?.roles || []), ...(sendByEmail?.emails || [])];
 		this.formGroup.addControl('send_attachment', new FormControl(!!sendByEmail?.send_attachment));
-		this.formGroup.addControl('send_by_email_values', new FormControl(dynamicDocEmails));
+		this.formGroup.addControl('send_by_email_values', new FormControl(sendByEmailValues));
 		this.formGroup.addControl('send_by_email_template', new FormControl(sendByEmail?.custom_email || null));
 	}
 }
