@@ -542,10 +542,7 @@
 				[itemDetails]="itemObject"
 			></hyr-bcc-stakeholder>
 		</div>
-		<div
-			class="col-12 p-4 border-top"
-			*ngIf="form && currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)"
-		>
+		<div class="col-12 p-4 border-top" *ngIf="form && canUpdateApprovers">
 			<label class="font-weight-bolder mb-2">
 				{{ 'settings.stages_builder.send_by_email' | translate }}
 			</label>
