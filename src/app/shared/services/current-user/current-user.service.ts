@@ -480,6 +480,8 @@ export class CurrentUserService {
 						return link || 'admin/no-permission';
 					}
 				}
+			case USER_TYPES.COMPANY:
+				return '/graduate-search';
 
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {

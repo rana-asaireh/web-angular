@@ -3,6 +3,7 @@
         "client_email":"Client Email",
         "project_id":"Project ID",
         "private_key":"Private Key",
+        "graduated_candidates": "Graduated Candidates",
         "processor_id":"Processor ID",
         "location":"Location",
         "google_ai_cv_parser":"Google AI CV Parser",

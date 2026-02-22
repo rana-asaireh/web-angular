@@ -4,6 +4,7 @@
         "project_id":"معرف المشروع",
         "private_key":"المفتاح السري",
         "processor_id":"معرف المعالج",
+        "graduated_candidates": "مرشحون متخرجون",
         "location":"الموقع",
         "google_ai_cv_parser":"محلل السيرة الذاتية لذكاء جوجل الاصطناعي",
         "use_google_ai_as_primary":"استخدام ذكاء جوجل الاصطناعي أولًا",
