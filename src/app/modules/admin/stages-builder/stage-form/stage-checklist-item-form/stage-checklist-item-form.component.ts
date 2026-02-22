@@ -1734,17 +1734,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 				is_exportable: !!formValue.is_exportable,
 				salary_scale_units: selectedUnits,
 				is_sensitive_data: !!formValue.is_sensitive_data,
-				...(this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
-				) && {
+				...(this.canUpdateApprovers && {
 					send_by_email: {
 						send_attachment: !!formValue.send_attachment,
 						roles,
 						emails,
 						custom_email: customEmailValue,
 					},
+					[this.sendByEmailValues.key]: formValue[this.sendByEmailValues.key] || [],
 				}),
-				[this.sendByEmailValues.key]: formValue[this.sendByEmailValues.key] || [],
 				order: this.itemObject?.order,
 				...(this.hasApprovers && this.stagesBuilderService.splitStakeholdersEmailsAndRoles(formValue)),
 				request_on_demand: !!formValue.request_on_demand,

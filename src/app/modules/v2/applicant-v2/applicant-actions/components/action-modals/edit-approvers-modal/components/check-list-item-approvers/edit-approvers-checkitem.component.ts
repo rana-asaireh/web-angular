@@ -76,6 +76,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 		);
 	}
 
+	//as Back end need
 	initializeSendByEmailFormControls(): void {
 		const sendByEmail = this.checkItem?.send_by_email;
 		const sendByEmailValues = [...(sendByEmail?.roles || []), ...(sendByEmail?.emails || [])];
