@@ -238,6 +238,14 @@ export class DropdownComponent implements OnInit, OnChanges, OnDestroy {
 		this.select.filter(event.target.value);
 	}
 
+	searchInputKeyDown(event: KeyboardEvent): void {
+		if (!this.input?.config?.appendToRelativeWrapper) {
+			return;
+		}
+
+		this.select?.handleKeyDown(event);
+	}
+
 	/**
 	 * Recursively traverses up the DOM tree to find the first parent element that is scrollable.
 	 * This is necessary because the dropdown might be inside a modal or other container

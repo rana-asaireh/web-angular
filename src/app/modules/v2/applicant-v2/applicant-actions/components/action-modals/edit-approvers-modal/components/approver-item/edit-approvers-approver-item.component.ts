@@ -1,9 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { Approver } from '@shared/models/stages.model';
+import { Approver, CheckListItem } from '@shared/models/stages.model';
+import { UsersService } from '@modules/admin/users/services/users.service';
+import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-edit-approvers-approver-item',
@@ -15,10 +19,34 @@ export class EditApproversApproverItemComponent implements OnInit {
 	@Input() officerOptions: Option[] = [];
 	@Input() approverIndex = 0;
 	@Input() allowedApprovers: string[] = [];
+	@Input() checkItem!: CheckListItem;
+	@Input() checkListFormGroup!: FormGroup;
 	approverInput!: DynamicInput;
 	officerApproverInput?: DynamicInput;
 	approversList!: Option[];
+	sendByEmailValues: DynamicInput = {
+		key: 'send_by_email_values',
+		label: 'settings.stages_builder.emails',
+		placeholder: 'settings.stages_builder.emails_placeholder',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			addTag: this.usersService.validateEmail,
+			multiple: true,
+			isSearchable: true,
+			dropdownPosition: 'auto',
+			appendToRelativeWrapper: true,
+		},
+		options: this.stagesBuilderService.buildSendByEmailOptions(),
+	};
 	isOfficerInputExists = false;
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	ADMIN_ROLES = ADMIN_ROLES;
+
+	constructor(
+		private usersService: UsersService,
+		private stagesBuilderService: StagesBuilderService,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	get hasOfficerApprover(): boolean {
 		return (
@@ -30,6 +58,10 @@ export class EditApproversApproverItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.createApproverList();
 		this.initializeInputs();
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			this.initializeSendByEmailInputs();
+			this.sendByEmailValues.options = this.stagesBuilderService.buildSendByEmailOptions();
+		}
 	}
 
 	initializeInputs() {
@@ -120,5 +152,19 @@ export class EditApproversApproverItemComponent implements OnInit {
 	removeOfficerApproverInput() {
 		this.officerApproverInput = undefined;
 		this.isOfficerInputExists = false;
+	}
+
+	initializeSendByEmailInputs(): void {
+		const sendByEmailValues = this.checkListFormGroup?.get('send_by_email_values')?.value;
+		this.sendByEmailValues = this.stagesBuilderService.buildSendByEmailsInput({
+			values: [
+				...(sendByEmailValues
+					? Array.isArray(sendByEmailValues)
+						? sendByEmailValues
+						: [sendByEmailValues]
+					: []),
+			].filter(Boolean),
+			currentInput: this.sendByEmailValues,
+		});
 	}
 }
