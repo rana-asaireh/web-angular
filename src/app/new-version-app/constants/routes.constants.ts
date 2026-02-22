@@ -74,6 +74,7 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
+	ALL_COURSES: '/job-seeker/courses/all-courses',
 };
 
 export const NEW_PATHS = {
@@ -150,9 +151,11 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
+	ALL_COURSES: '/jobseeker/courses/all-courses',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.ALL_COURSES]: NEW_PATHS.ALL_COURSES,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
