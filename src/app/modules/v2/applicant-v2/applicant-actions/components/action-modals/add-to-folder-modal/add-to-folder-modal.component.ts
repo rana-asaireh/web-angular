@@ -56,7 +56,10 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.folderList) {
 			this.setPagination(this.folderList.page || 0, this.folderList.totalDocs || 0, this.folderList.limit || 0);
-			this.folderItems = [...this.folderItems, ...this.folderList.docs];
+			this.folderItems = [
+				...this.folderItems,
+				...this.folderList.docs.filter(newFolder => !this.folderItems.some(({ _id }) => _id === newFolder._id)),
+			];
 		}
 	}
 
