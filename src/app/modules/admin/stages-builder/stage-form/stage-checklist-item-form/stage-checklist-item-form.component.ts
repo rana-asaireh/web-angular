@@ -760,7 +760,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 					...this.sendByEmailTemplateInput,
 					options: this.customEmailsOptions,
 				};
-				console.log('sssssss');
 			}
 			this.approveCustomEmail.options = this.customEmailsOptions;
 			this.rejectCustomEmail.options = this.customEmailsOptions;
@@ -885,7 +884,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		let hasCustomEmail = false;
 		let sendAttachmentValue = false;
 		let customEmailValue: string | null = null;
-		console.log(this.canUpdateApprovers);
 		if (this.canUpdateApprovers) {
 			sendByEmailValues = [
 				...(this.itemObject?.send_by_email?.roles || []),
