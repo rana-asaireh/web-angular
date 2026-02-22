@@ -197,7 +197,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	automaticallyNavigateToDefaultUserPage(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.timeoutNavigation = setTimeout(() => {
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				this.currentUserService.redirectToDefaultPage();
 			}, REDIRECT_AFTER_LONG_TIME);
 		}
 	}

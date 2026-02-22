@@ -23,6 +23,9 @@ import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { GlobalSyncService } from '../global-sync.service';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
+import { Router } from '@angular/router';
 
 declare global {
 	interface Window {
@@ -53,6 +56,7 @@ export class CurrentUserService {
 		private localStorageService: LocalStorageService,
 		private injector: Injector,
 		private http: HttpClient,
+		private router: Router,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
@@ -420,6 +424,20 @@ export class CurrentUserService {
 				return data;
 			}),
 		);
+	}
+
+	handelNavigation({ route }: { route: string }): void {
+		const newVersionRouteForStatic = NEW_VERSION_ROUTES_MAPPER[route];
+		if (newVersionRouteForStatic) {
+			const lang = getCurrentLanguage();
+			window.location.href = `/${lang}${newVersionRouteForStatic}`;
+			return;
+		}
+		this.router.navigate([route]);
+	}
+	redirectToDefaultPage(): void {
+		const defaultPage = this.getUserDefaultPage();
+		this.handelNavigation({ route: defaultPage });
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {

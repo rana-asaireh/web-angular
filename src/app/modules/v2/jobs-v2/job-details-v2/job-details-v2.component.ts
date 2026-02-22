@@ -354,7 +354,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
 				this.setRedirectUrlAfterRegistration();
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				this.currentUserService.redirectToDefaultPage();
 				return;
 			}
 			this.openApplyingJobsProcessModal();

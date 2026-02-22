@@ -122,7 +122,7 @@ export class SignupFormComponent implements OnInit, OnDestroy {
 		this.registrationFormId = this.route.snapshot.queryParamMap.get('id');
 		this.recaptchaService.loadScript();
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
-			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			this.currentUserService.redirectToDefaultPage();
 		}
 		if (this.registrationFormId) {
 			this.getRegistrationFormMainData(this.registrationFormId);
