@@ -60,14 +60,14 @@
 					<li
 						class="p-4 font-weight-bold d-flex flex-row align-items-center"
 						*ngIf="isUserLoggedIn && !isJobseeker"
-						[routerLink]="currentUserService.getUserDefaultPage()"
+						(click)="redirectToDefaultPage()"
 					>
 						<span class="fs-16 text-dark font-weight-600">{{ 'others.to_the_system' | translate }}</span>
 					</li>
 					<li
 						class="p-4 font-weight-bold d-flex flex-row align-items-center"
 						*ngIf="isUserLoggedIn && isJobseeker"
-						[routerLink]="currentUserService.getUserDefaultPage()"
+						(click)="redirectToDefaultPage()"
 					>
 						<span class="fs-16 text-dark font-weight-600">{{ 'others.profile' | translate }}</span>
 					</li>

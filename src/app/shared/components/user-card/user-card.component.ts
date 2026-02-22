@@ -162,6 +162,6 @@ export class UserCardComponent implements OnInit {
 	}
 
 	redirectUserToDefaultPage(): void {
-		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
 	}
 }

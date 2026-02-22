@@ -93,4 +93,8 @@ export class BurgerMenuComponent implements OnInit {
 			}
 		});
 	}
+
+	redirectToDefaultPage(): void {
+		this.currentUserService.redirectToDefaultPage();
+	}
 }

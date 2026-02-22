@@ -130,7 +130,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 				() => {},
 			);
 		} else if (this.currentUserService.isCurrentUserLoggedIn()) {
-			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			this.currentUserService.redirectToDefaultPage();
 		}
 		const type = this.activatedRoute.snapshot.queryParams.type;
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
