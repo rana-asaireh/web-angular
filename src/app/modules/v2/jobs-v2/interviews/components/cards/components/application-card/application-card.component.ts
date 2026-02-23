@@ -92,6 +92,7 @@ export class ApplicationCardComponent implements OnInit {
 		modal.componentInstance.currentStage = currentStage;
 		modal.componentInstance.application = applicantData;
 		modal.componentInstance.withFilteration = true;
+		modal.componentInstance.status = 'pending';
 		modal.componentInstance.jobPost = applicantData.job_post;
 		modal.componentInstance.actionPerformed.subscribe(() => {
 			this.actionPerformed.emit();
