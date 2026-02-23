@@ -1704,6 +1704,7 @@
             "level1_incharge": "المستوى 1",
             "level2_incharge": "المستوى 2",
             "send_by_email": "ارسال عن طريق البريد الالكتروني",
+            "notify_employees": "إخطار الموظفين",
             "include_attachments": "إرسال المرفقات",
             "emails": "عناوين البريد الالكتروني",
             "emails_placeholder": "اكتب عناوين البريد الالكتروني ثم اضغط زر 'الادخال'",

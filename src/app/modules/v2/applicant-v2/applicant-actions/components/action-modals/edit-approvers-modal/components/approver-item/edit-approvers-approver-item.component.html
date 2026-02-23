@@ -9,15 +9,4 @@
 		[inputData]="officerApproverInput"
 		[formGroup]="formGroup"
 	></hyr-dynamic-input-painter>
-	<div
-		*ngIf="formGroup && currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)"
-	>
-		<label class="font-weight-bold mb-2">{{ 'settings.stages_builder.send_by_email' | translate }}</label>
-		<div class="d-flex flex-column gap-2 mt-2">
-			<hyr-dynamic-input-painter
-				[inputData]="sendByEmailValues"
-				[formGroup]="checkListFormGroup"
-			></hyr-dynamic-input-painter>
-		</div>
-	</div>
 </div>

@@ -15,8 +15,26 @@
 			[formGroup]="geApproversListFormGroup({ approverIndex: i })"
 			[approverIndex]="i"
 			[officerOptions]="officerOptions"
-			[checkItem]="checkItem"
-			[checkListFormGroup]="formGroup"
 		></hyr-edit-approvers-approver-item>
+	</div>
+	<div
+		class="mt-3"
+		*ngIf="currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)"
+	>
+		<hyr-dynamic-input-painter
+			*ngIf="notifyEmployeesInput"
+			[inputData]="notifyEmployeesInput"
+			[formGroup]="formGroup"
+		></hyr-dynamic-input-painter>
+		<div *ngIf="formGroup?.get('notify_employees')?.value" class="mt-3">
+			<label class="font-weight-bold mb-2">{{ 'settings.stages_builder.send_by_email' | translate }}</label>
+			<div class="d-flex flex-column gap-2 mt-2">
+				<hyr-dynamic-input-painter
+					*ngIf="sendByEmailValuesInput"
+					[inputData]="sendByEmailValuesInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
 	</div>
 </div>
