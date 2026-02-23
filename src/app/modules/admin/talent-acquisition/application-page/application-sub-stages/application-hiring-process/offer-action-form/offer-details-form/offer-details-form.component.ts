@@ -1257,7 +1257,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.formSubmitted.emit({
 				offer_letter: this.formGroup.value.offerLetters,
 				routing_doc: this.formGroup.value.routingDocs,
-				salary_scale_units: this.salaryScaleUnits,
+				salary_scale_units: this.salaryRangeService.getSelectedUnitsFromFormValue({
+					salaryScaleUnitsformGroupValue: this.formGroup.value.salaryScaleLevels,
+					salaryScaleLevels: this.salaryScaleLevels,
+				}),
 				offer_letter_content: this.offerEditorContent,
 				routing_doc_content: this.routingDocEditorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
