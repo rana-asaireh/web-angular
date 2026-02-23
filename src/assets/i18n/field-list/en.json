@@ -371,6 +371,7 @@
         "IMAGE": "Images",
         "VIDEO": "Videos",
         "subject": "Subject",
-        "limited_alignment": "Limited Alignment"
+        "limited_alignment": "Limited Alignment",
+        "courses": "Courses"
     }
 }
