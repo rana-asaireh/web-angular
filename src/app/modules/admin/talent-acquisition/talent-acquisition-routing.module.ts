@@ -17,6 +17,8 @@ import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 import { EligibleCandidatesComponent } from '@modules/v2/search/components/eligible-candidates/eligible-candidates.component';
 import { EligibleCandidatesGuard } from './guards/eligible-candidates.guard';
+import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
 const routes: Routes = [
 	{
@@ -29,12 +31,17 @@ const routes: Routes = [
 		component: EligibleCandidatesComponent,
 		canActivate: [EligibleCandidatesGuard],
 	},
-	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
+	{
+		path: 'folders',
+		component: FoldersComponent,
+		canActivate: [FoldersListGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.FOLDERS },
+	},
 	{
 		path: 'folders/folder/:id',
 		component: CandidateSearchV2Component,
-		canActivate: [FoldersListGuard],
-		data: { isFolderRelated: true, isShowCandidatesByDefault: true },
+		canActivate: [FoldersListGuard, ScreenVisibilityGuard],
+		data: { isFolderRelated: true, isShowCandidatesByDefault: true, screenKey: SCREEN_KEYS.FOLDERS },
 	},
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{
@@ -50,7 +57,8 @@ const routes: Routes = [
 	},
 	{
 		path: 'candidate-search',
-		canActivate: [CandidateSearchGuard],
+		canActivate: [CandidateSearchGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.CANDIDATES },
 		component: CandidateSearchV2Component,
 	},
 	{

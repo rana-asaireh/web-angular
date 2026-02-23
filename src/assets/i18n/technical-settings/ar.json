@@ -2,6 +2,7 @@
     "technical_settings": {
         "client_email":"البريد الإلكتروني للعميل",
         "project_id":"معرف المشروع",
+        "screen_visibility":"رؤية الشاشة",
         "private_key":"المفتاح السري",
         "processor_id":"معرف المعالج",
         "location":"الموقع",

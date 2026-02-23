@@ -10,6 +10,8 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES, ROUTES_JOBS } from '@shared/con
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
+import { isScreenVisible } from '@shared/utilities/screen-visibility.util';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,7 +28,7 @@ export class MainNavMenuService {
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
-		const { delegation_feature } = websiteSettings;
+		const { delegation_feature, screen_visibility } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
 		const canViewBudgetedVacancies =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -63,12 +65,13 @@ export class MainNavMenuService {
 				link: this.currentUserService.getDashboardDefaultPage(),
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.isSiteEmployer() ||
-					this.currentUserService.isSiteManager() ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS) ||
-					this.currentUserService.haveDashboardPermissions(),
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.DASHBOARD }) &&
+					(this.currentUserService.isSuperAdmin() ||
+						this.currentUserService.isSiteEmployer() ||
+						this.currentUserService.isSiteManager() ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS) ||
+						this.currentUserService.haveDashboardPermissions()),
 			},
 			{
 				section: 'man-power-plan',
@@ -83,12 +86,15 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.budgeted_vacancies',
 						link: '/admin/man-power-plan/budget-vacancies',
-						hasPermission: canViewBudgetedVacancies,
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							canViewBudgetedVacancies,
 					},
 					{
 						title: 'fields_list.budgeted_vacancy_approval',
 						link: '/admin/man-power-plan/budget-vacancy-approval',
 						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
 							websiteSettings.job_vacancy_approver_cycle_enabled &&
 							(canViewBudgetedVacancies ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -99,33 +105,39 @@ export class MainNavMenuService {
 						title: 'fields_list.jobs_requisitions_v2',
 						link: '/admin/man-power-plan/jobs-requisitions',
 						hasPermission:
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteEmployer() ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)),
 					},
 					{
 						title: 'fields_list.published_jobs',
 						link: '/admin/man-power-plan/published-jobs',
 						hasPermission:
-							this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+								this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteEmployer() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)),
 					},
 					{
 						title: 'fields_list.interviews',
 						link: `/admin/man-power-plan/interviews`,
 						hasPermission:
-							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
+							isScreenVisible({
+								screenVisibility: screen_visibility,
+								key: SCREEN_KEYS.INTERVIEWS_SCREEN,
+							}) &&
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+								this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteEmployer() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE)),
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -194,16 +206,24 @@ export class MainNavMenuService {
 						title: 'fields_list.shared_profiles',
 						link: '/admin/man-power-plan/shared-profiles',
 						hasPermission:
-							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+							isScreenVisible({
+								screenVisibility: screen_visibility,
+								key: SCREEN_KEYS.SHARED_PROFILE_SCREEN,
+							}) &&
+							((this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 								this.currentUserService.getUserData().user.can_receive_applicant) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+								this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteEmployer() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
 					},
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
 						hasPermission:
+							isScreenVisible({
+								screenVisibility: screen_visibility,
+								key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+							}) &&
 							!this.currentUserService.isSiteManager() &&
 							havePermissionToViewJobsTabs &&
 							this.canBusinessPartnerViewSharedOffers(),
@@ -224,11 +244,15 @@ export class MainNavMenuService {
 						title: 'fields_list.shared_applicants_v2',
 						link: '/admin/man-power-plan/shared-applicants',
 						hasPermission:
-							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteEmployer(),
+							isScreenVisible({
+								screenVisibility: screen_visibility,
+								key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+							}) &&
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+								this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteEmployer()),
 						children: [
 							{
 								title: 'fields_list.pending_shared_applicants',
@@ -245,6 +269,7 @@ export class MainNavMenuService {
 				],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB }) &&
 					!this.currentUserService.isSiteManager() &&
 					(havePermissionToViewJobsTabs ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE)),
@@ -308,7 +333,9 @@ export class MainNavMenuService {
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_LIST),
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.FOLDERS }) &&
+					this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_LIST),
 			},
 			{
 				section: 'agency',
@@ -319,6 +346,7 @@ export class MainNavMenuService {
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.AGENCIES }) &&
 					!websiteSettings?.multi_employer_enabled &&
 					this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 				otherIncludedLinksInsideSection: ['/admin/agency/details/'],
@@ -332,8 +360,9 @@ export class MainNavMenuService {
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES }) &&
+					(this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
+						this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)),
 				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
 			},
 			{
@@ -388,6 +417,7 @@ export class MainNavMenuService {
 				icon: 'ri-settings-2-line',
 				link: `/admin/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.SETTINGS }),
 				// TODO:: this need to be discussed
 				children: [
 					{
@@ -1067,6 +1097,16 @@ export class MainNavMenuService {
 				icon: 'ri-settings-6-line',
 				children: [],
 				link: '/system-admin/technical-support',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'settings',
+				title: 'technical_settings.screen_visibility',
+				id: 'screen-visibility',
+				icon: 'ri-layout-row-line',
+				children: [],
+				link: '/system-admin/screen-visibility',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
