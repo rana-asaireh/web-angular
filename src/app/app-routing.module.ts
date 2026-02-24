@@ -33,7 +33,6 @@ import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-pro
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
-import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
 const routes: Routes = [
