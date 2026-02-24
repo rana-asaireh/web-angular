@@ -31,7 +31,7 @@ export class EditApproversModalComponent implements OnInit {
 	isFormInitalized = false;
 	officerOptions: Option[] = [];
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.update_approvers',
+		title: 'talent_acquisition.update_approvers_notify_users',
 		withPadding: false,
 	};
 	constructor(
@@ -114,17 +114,19 @@ export class EditApproversModalComponent implements OnInit {
 			const canConfirm = this.mapApproversList({ approversList: currentCheckList?.approversList });
 			const checklistItem = originalCheckListItem?.[checkListIndex];
 			let sendByEmailPayload: SendByEmail | undefined;
-			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)) {
+			const canUpdateApprovers = this.currentUserService.hasPermission(
+				ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
+			);
+			if (canUpdateApprovers && currentCheckList?.notify_users) {
 				sendByEmailPayload = this.buildSendByEmailPayload({ formCheckList: currentCheckList });
 			}
 			return {
 				item_id: checklistItem?._id,
 				can_confirm: canConfirm,
-				...(this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
-				) && {
-					send_by_email: sendByEmailPayload,
-				}),
+				...(canUpdateApprovers &&
+					currentCheckList?.notify_users && {
+						send_by_email: sendByEmailPayload,
+					}),
 			};
 		});
 	}
@@ -146,10 +148,11 @@ export class EditApproversModalComponent implements OnInit {
 	}): SendByEmail | undefined {
 		let roles: string[] = [];
 		let emails: string[] = [];
-		const sendByEmail: string[] = Array.isArray(formCheckList?.send_by_email)
-			? formCheckList.send_by_email.filter(Boolean)
-			: formCheckList?.send_by_email
-			? [formCheckList.send_by_email]
+		const sendByEmailFormValues = formCheckList?.send_by_email_values;
+		const sendByEmail: string[] = Array.isArray(sendByEmailFormValues)
+			? sendByEmailFormValues.filter(Boolean)
+			: sendByEmailFormValues
+			? [sendByEmailFormValues].filter(Boolean)
 			: [];
 		({ roles, emails } = this.stagesBuilderService.splitRolesAndEmails({
 			values: sendByEmail,

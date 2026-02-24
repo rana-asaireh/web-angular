@@ -1682,6 +1682,7 @@
          "level1_incharge": "Level 1",
          "level2_incharge": "Level 2",
         "send_by_email": "Send by Email",
+        "notify_users": "Notify Users",
         "include_attachments": "Include attachments",
         "emails": "Emails",
         "emails_placeholder": "Type email addresses and press 'Enter'",

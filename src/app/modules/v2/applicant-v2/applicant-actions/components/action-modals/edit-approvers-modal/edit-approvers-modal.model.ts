@@ -4,7 +4,8 @@ export interface EditApprovalsModalFormCheckList {
 	approversList: Approver[];
 	send_attachment?: boolean;
 	send_by_email_template?: string[];
-	send_by_email?: string[];
+	send_by_email_values?: string[];
+	notify_users?: boolean;
 }
 
 export interface EditApprovalsModalFormCategory {
