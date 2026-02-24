@@ -116,14 +116,14 @@ export class EditApproversModalComponent implements OnInit {
 			const canUpdateApprovers = this.currentUserService.hasPermission(
 				ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE,
 			);
-			if (canUpdateApprovers && currentCheckList?.notify_employees) {
+			if (canUpdateApprovers && currentCheckList?.notify_users) {
 				sendByEmailPayload = this.buildSendByEmailPayload({ formCheckList: currentCheckList });
 			}
 			return {
 				item_id: checklistItem?._id,
 				can_confirm: canConfirm,
 				...(canUpdateApprovers &&
-					currentCheckList?.notify_employees && {
+					currentCheckList?.notify_users && {
 						send_by_email: sendByEmailPayload,
 					}),
 			};

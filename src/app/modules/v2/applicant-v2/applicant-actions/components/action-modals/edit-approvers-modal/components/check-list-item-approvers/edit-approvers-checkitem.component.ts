@@ -21,7 +21,7 @@ export class EditApproversCheckItemComponent implements OnInit {
 	@Input() officerOptions: Option[] = [];
 	counterInput!: Counter;
 	approversLevels!: Approver[];
-	notifyEmployeesInput?: DynamicInput;
+	notifyUsersInput?: DynamicInput;
 	sendByEmailValuesInput?: DynamicInput;
 	ADMIN_ROLES = ADMIN_ROLES;
 
@@ -92,18 +92,18 @@ export class EditApproversCheckItemComponent implements OnInit {
 		const sendByEmail = this.checkItem?.send_by_email;
 		const sendByEmailValues = [...(sendByEmail?.roles || []), ...(sendByEmail?.emails || [])].filter(Boolean);
 		const notifyEmployeesDefault = !!sendByEmailValues.length;
-		this.formGroup.addControl('notify_employees', new FormControl(notifyEmployeesDefault));
+		this.formGroup.addControl('notify_users', new FormControl(notifyEmployeesDefault));
 		this.formGroup.addControl('send_attachment', new FormControl(!!sendByEmail?.send_attachment));
 		this.formGroup.addControl('send_by_email_values', new FormControl(sendByEmailValues));
 		this.formGroup.addControl('send_by_email_template', new FormControl(sendByEmail?.custom_email || null));
-		this.initNotifyEmployeesInput({ defaultValue: notifyEmployeesDefault });
+		this.initNotifyUsersInput({ defaultValue: notifyEmployeesDefault });
 		this.initSendByEmailValuesInput({ values: sendByEmailValues });
 	}
 
-	initNotifyEmployeesInput({ defaultValue }: { defaultValue: boolean }): void {
-		this.notifyEmployeesInput = {
-			key: 'notify_employees',
-			label: 'settings.stages_builder.notify_employees',
+	initNotifyUsersInput({ defaultValue }: { defaultValue: boolean }): void {
+		this.notifyUsersInput = {
+			key: 'notify_users',
+			label: 'settings.stages_builder.notify_users',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			value: defaultValue,
 			config: {

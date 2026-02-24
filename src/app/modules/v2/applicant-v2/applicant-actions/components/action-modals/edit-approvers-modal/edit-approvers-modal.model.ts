@@ -5,7 +5,7 @@ export interface EditApprovalsModalFormCheckList {
 	send_attachment?: boolean;
 	send_by_email_template?: string[];
 	send_by_email_values?: string[];
-	notify_employees?: boolean;
+	notify_users?: boolean;
 }
 
 export interface EditApprovalsModalFormCategory {
