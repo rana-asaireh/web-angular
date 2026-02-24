@@ -6,6 +6,8 @@ export const SCREEN_KEYS = {
 	JOB: 'job',
 	CANDIDATES: 'candidates',
 	AGENCIES: 'agencies',
+	GRADUATES: 'graduates',
+	COMPANIES: 'companies',
 	FOLDERS: 'folders',
 	SETTINGS: 'settings',
 	INTERVIEWS_SCREEN: 'interviews_screen',
