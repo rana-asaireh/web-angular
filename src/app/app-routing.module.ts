@@ -383,11 +383,6 @@ const routes: Routes = [
 		],
 	},
 	{
-		path: 'system-admin/screen-visibility',
-		canActivate: [AuthenticatedGuard, IsSystemUserGuard, NewVersionNavigationGuard],
-		children: [],
-	},
-	{
 		path: 'system-admin',
 		canActivate: [AuthenticatedGuard, IsSystemUserGuard],
 		component: TechnicalSettingsLayoutComponent,
@@ -410,11 +405,6 @@ const routes: Routes = [
 				path: 'email-log',
 				loadChildren: () =>
 					import('./modules/technical-settings/email-log/email-log.module').then(m => m.EmailLogModule),
-			},
-			{
-				path: 'screen-visibility',
-				canActivate: [NewVersionNavigationGuard],
-				children: [],
 			},
 		],
 	},
