@@ -82,6 +82,7 @@ export const OLD_PATHS = {
 	//Offer Settings
 
 	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
+	FOLDERS: '/admin/talent-acquisition/folders',
 };
 
 export const NEW_PATHS = {
@@ -165,6 +166,7 @@ export const NEW_PATHS = {
 
 	//Offer Settings
 	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	FOLDERS: '/folders',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -249,4 +251,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	//Offer Settings
 	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
+	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
 };
