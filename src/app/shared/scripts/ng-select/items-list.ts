@@ -238,6 +238,7 @@ export class ItemsList {
 			value,
 			disabled: item.disabled,
 			htmlId: `${this._ngSelect.dropdownId}-${index}`,
+			searchKeywords: item.searchKeywords || item.value?.searchKeywords,
 		};
 	}
 
@@ -288,7 +289,10 @@ export class ItemsList {
 
 	private _defaultSearchFn(search: string, opt: any) {
 		const label = searchHelper.stripSpecialChars(opt.label).toLocaleLowerCase();
-		return label.indexOf(search) > -1;
+		const searchKeywordsHelper = opt.searchKeywords
+			? searchHelper.stripSpecialChars(opt.searchKeywords).toLocaleLowerCase()
+			: '';
+		return label.indexOf(search) > -1 || (searchKeywordsHelper && searchKeywordsHelper.indexOf(search) > -1);
 	}
 
 	private _getNextItemIndex(steps: number) {

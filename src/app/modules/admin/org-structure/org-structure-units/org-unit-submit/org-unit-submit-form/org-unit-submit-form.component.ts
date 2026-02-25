@@ -24,6 +24,7 @@ import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AdminsList } from '@shared/models/admin.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -35,6 +36,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
+	@Input() businessPartnersList?: AdminsList;
 	@Input() adminsList!: AdminsList;
 	@Input() availableLanguages: Language[] = [];
 	@Output() formSubmitted = new EventEmitter();
@@ -65,6 +67,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
+		placeholder: 'others.select',
+		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
+		config: {
+			multiple: true,
+			isSearchable: true,
+		},
+	});
+	BusinessPartner: InputBase<string[]> = new Dropdown({
+		key: 'business_partners',
+		label: 'settings.org_structure.unit.BusinessPartner',
 		placeholder: 'others.select',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
@@ -112,6 +124,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	currentLanguage = '';
 	isApproverCycleForOfferRequisitionEnabled!: boolean;
 	isJobVacancyApproverCycleEnabled!: boolean;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -123,20 +136,23 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		this.initializeForm();
 	}
 
 	initializeForm(): void {
-		const { level, parent, can_assign_recruiter, hiring_managers } = this.unit || {};
+		const { level, parent, can_assign_recruiter, hiring_managers, business_partners } = this.unit || {};
 		this.level.value = (level as any) || '';
 		this.parent.value = (parent as any) || '';
+		this.BusinessPartner.value = business_partners?.map(({ _id }) => _id) || [];
 		this.canAssignRecruiter.value = can_assign_recruiter || false;
 		this.hiringManagers.value = hiring_managers?.map(({ _id }) => _id) || [];
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.level,
 			this.parent,
+			this.BusinessPartner,
 			this.hiringManagers,
 			this.canAssignRecruiter,
 		]);
@@ -214,7 +230,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapHiringMangersToDropOptions(
+	mapHiringManagersToDropOptions(
 		hiringMangers: any[],
 	): {
 		id: number;
@@ -226,6 +242,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				id: index,
 				key: hiringManger._id,
 				value: this.fullNamePipe.transform(hiringManger),
+				searchKeywords: hiringManger.email,
 			};
 		});
 	}
@@ -249,11 +266,14 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			}
 		}
 		if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
-			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+			this.hiringManagers.options = this.mapHiringManagersToDropOptions(this.hiringManagersList.docs);
+		}
+		if (changes.businessPartnersList && this.businessPartnersList?.docs?.length) {
+			this.BusinessPartner.options = this.mapHiringManagersToDropOptions(this.businessPartnersList.docs);
 		}
 		const admins = this.adminsList?.docs;
 		if (changes.adminsList) {
-			this.approvers.options = this.mapHiringMangersToDropOptions([...admins]);
+			this.approvers.options = this.mapHiringManagersToDropOptions([...admins]);
 			this.adminsOptionsList = this.usersService.mapUsersToOptions(admins);
 		}
 	}

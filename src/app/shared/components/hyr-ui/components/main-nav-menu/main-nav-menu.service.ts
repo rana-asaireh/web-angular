@@ -38,6 +38,7 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
@@ -114,6 +115,7 @@ export class MainNavMenuService {
 						title: 'fields_list.published_jobs',
 						link: '/admin/man-power-plan/published-jobs',
 						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.isSuperAdmin() ||
@@ -208,7 +210,10 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission: !this.currentUserService.isSiteManager() && havePermissionToViewJobsTabs,
+						hasPermission:
+							!this.currentUserService.isSiteManager() &&
+							havePermissionToViewJobsTabs &&
+							this.canBusinessPartnerViewSharedOffers(),
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
@@ -393,26 +398,33 @@ export class MainNavMenuService {
 				// TODO:: this need to be discussed
 				children: [
 					{
-						title: 'settings.admin.users.user_roles',
-						link: '/admin/roles',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
-					},
-					{
 						title: 'settings.admin.users',
 						link: '/admin/users',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST) ||
+							canViewUsersGroupTab,
 
-						...((delegation_feature || canViewUsersGroupTab) && {
+						...((delegation_feature ||
+							canViewUsersGroupTab ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST)) && {
 							children: [
 								{
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
-									hasPermission: true,
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+								},
+								{
+									title: 'settings.admin.users.user_roles',
+									link: '/admin/roles',
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 								},
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: delegation_feature,
+									hasPermission:
+										delegation_feature &&
+										this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 								},
 								{
 									title: 'settings.admin.users_group.title',
@@ -545,6 +557,11 @@ export class MainNavMenuService {
 										hasPermission:
 											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
 									},
+									{
+										title: 'settings.dropdown_values.referral_relationship',
+										link: '/admin/dropdown-values/job-seeker/referral-relationship',
+										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
+									},
 								],
 							},
 							{
@@ -649,6 +666,11 @@ export class MainNavMenuService {
 									{
 										title: 'settings.dropdown_values.rejection_reasons',
 										link: '/admin/dropdown-values/job-post/rejection-reasons',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.cancellation_reasons',
+										link: '/admin/dropdown-values/job-post/cancellation-reasons',
 										hasPermission: true,
 									},
 									{
@@ -841,14 +863,14 @@ export class MainNavMenuService {
 								title: 'settings.extra_fields.interview_fields',
 								link: '/admin/extra-fields/interview-form',
 								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
+									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
 								),
 							},
 							{
 								title: 'settings.extra_fields.face_to_face_interview',
 								link: '/admin/extra-fields/face-to-face-interview',
 								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.INTERVIEW_EXTRA_FIELDS_LIST,
+									ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST,
 								),
 							},
 						],
@@ -984,7 +1006,7 @@ export class MainNavMenuService {
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
-						link: '',
+						link: '/admin/exportable-fields/',
 						children: [
 							{
 								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
@@ -1144,6 +1166,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'email-log',
+				title: 'technical_settings.email_log.title',
+				id: '23',
+				icon: 'ri-mail-line',
+				children: [],
+				link: '/system-admin/email-log',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.isSystemUser(),
+			},
+			{
 				section: 'customization',
 				title: 'technical_settings.customization',
 				id: '20',
@@ -1213,6 +1245,8 @@ export class MainNavMenuService {
 			return '/admin/man-power-plan/shared-applicants';
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)) {
 			return '/admin/man-power-plan/interviews/upcoming';
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+			return '/admin/man-power-plan/published-jobs';
 		}
 		return budgetVacanciesPage;
 	}
@@ -1227,5 +1261,21 @@ export class MainNavMenuService {
 	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());
+	}
+
+	canBusinessPartnerViewSharedOffers(): boolean {
+		const isBusinessPartner = this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key);
+		const hasOtherRoles =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+		if (isBusinessPartner && !hasOtherRoles) {
+			return false;
+		}
+		return true;
 	}
 }

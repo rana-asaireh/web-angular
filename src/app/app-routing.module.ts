@@ -29,7 +29,6 @@ import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-
 import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submission/talent-hub-submission.component';
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
-import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
 
@@ -101,7 +100,6 @@ const routes: Routes = [
 			},
 			{
 				path: 'hiring-program',
-				canActivate: [HiringProgramGuard],
 				loadChildren: () =>
 					import('./modules/v2/hiring-program/hiring-program.module').then(m => m.HiringProgramModule),
 			},
@@ -349,6 +347,11 @@ const routes: Routes = [
 					import('./modules/technical-settings/technical-settings.module').then(
 						m => m.TechnicalSettingsModule,
 					),
+			},
+			{
+				path: 'email-log',
+				loadChildren: () =>
+					import('./modules/technical-settings/email-log/email-log.module').then(m => m.EmailLogModule),
 			},
 		],
 	},

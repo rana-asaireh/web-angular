@@ -9,19 +9,24 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DEFAULT_LIST_LIMIT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { ShareWithClientModalComponent } from '@v2/company/_lib/components/share-with-client-modal/share-with-client-modal.component';
 import { CompanyService } from '@v2/company/_lib/services/company.service';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { Params } from '@angular/router';
+
 @Component({
 	selector: 'hyr-applicants-top-bar',
 	templateUrl: './applicants-top-bar.component.html',
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
+	@Input() isAllPagesSelected = false;
+	@Input() applicationsLimits = DEFAULT_LIST_LIMIT;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() jobDetails?: JobPost;
@@ -52,6 +57,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Input() questionnairesFilters?: JobQuestionsFilterResult[];
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
+	@Output() bulkFeedbackSubmitStateChanged = new EventEmitter<boolean>();
 	@Output() shareWithClientSubmitted = new EventEmitter();
 	@Output() uploadCandidateCvActionClicked = new EventEmitter();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
@@ -61,13 +67,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
-	ShareWithClientModalComponent = ShareWithClientModalComponent;
 	canViewUploadedByAgency = false;
 	interviewStage = false;
 	sortType = 'desc';
 	sortBy = '';
 	// TODO:: here this should be refactored to depend on stages actions
-	applicationStages = APPLICATION_STAGES;
 	canAccessSuggestedCandidates = false;
 	canUploadCV = false;
 	canBulkFeedback = false;
@@ -104,6 +108,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	};
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	canBulkCvDownload = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -113,9 +118,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		private filtersV2Service: FiltersV2Service,
 		private router: Router,
 		public companyService: CompanyService,
+		public talentAcquisitionService: TalentAcquisitionService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
+		this.canBulkCvDownload = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_BULK_CV_DOWNLOAD);
 		this.initRoles();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.splitAndSortApplicantsParams(params);
@@ -217,6 +225,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	closeModal(isWithCallActionPerformed: boolean = true): void {
+		this.bulkFeedbackSubmitStateChanged.emit(false);
 		this.isLoading = false;
 		if (isWithCallActionPerformed) {
 			this.actionPerformed.emit();
@@ -317,5 +326,38 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
 			this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
 		}
+	}
+	get isSuccessfulStage(): boolean {
+		return (
+			this.hasAtleastOneApplicantSelected &&
+			this.activeStage?.name === APPLICATION_STAGES.SUCCESSFUL &&
+			this.canBulkCvDownload
+		);
+	}
+
+	generateSearchQuery(): Params {
+		const { pagination } = this.paginationService;
+		const { _id: stageId, name: stageName } = this.activeStage || {};
+
+		const searchQuery: Params = {
+			page: pagination.page || 1,
+			limit: this.applicationsLimits,
+			job_post: this.jobId,
+			...this.route.snapshot.queryParams,
+			...(stageId ? { stages: stageId, stage_action: stageName } : {}),
+		};
+
+		return searchQuery;
+	}
+
+	submitBulkCvDownload(): void {
+		const payload = {
+			current_application_stage: this.activeStage?._id,
+			job_post: this.jobId,
+			selected_applications: this.selectedApplicantsIds || [],
+			all_applications: this.isAllPagesSelected,
+			search_query: this.generateSearchQuery(),
+		};
+		this.talentAcquisitionService.downloadBulkCvs({ payload });
 	}
 }

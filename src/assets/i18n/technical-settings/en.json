@@ -1,11 +1,25 @@
 {
     "technical_settings": {
+        "client_email":"Client Email",
+        "project_id":"Project ID",
+        "private_key":"Private Key",
+        "processor_id":"Processor ID",
+        "location":"Location",
+        "groq_ai_cv_parser":"Groq AI CV Parser",
+        "use_groq_ai_as_primary":"Use Groq AI as primary",
+        "api_link": "API Link",
+        "api_key": "API Key",
         "delete_records_by_ids" : "Delete Records by IDs",
         "delete_records" : "Delete Records",
         "ids_deleted_successfully" : "IDs deleted successfully",
         "you_are_about_to_permanently_delete":"You are about to permanently delete items from the system. This action cannot be undone. Please confirm by entering your password below",
         "enable_all_applicants_score_view" :"Enable All Applicants Score View",
         "allow_hiring_managers_group_as_interviewers" : "Allow Recruiters to Select Hiring Managers Group as Interviewers",
+        "power_bi_api_key": "Power BI API Key",
+        "power_bi": "Power BI",
+        "power_bi_api_key_generate_confirmation": "Are you sure you want to generate a new Power BI API key? This action will invalidate the current key",
+        "power_bi_api_key_successfully_generated": "Power BI API Key has been successfully generated",
+        "api_key_generated": "Generate New Key",
         "enable_multi_level_approvals" :"Enable Multi-Level Approvals",
         "delete_ids" :"Delete IDs",
         "models": "Models",
@@ -226,7 +240,6 @@
         "targeted_org_structure_enabled": "Targeted organization structure enabled",
         "performance_measurement_enabled": "Performance Measurement Enabled",
         "hide_jobs_filter_from_candidate_side": "Hide Jobs Filter From Candidate Side",
-        "ai_powered_cv_download": "AI-Powered CV Generation",
         "internal_database": "Internal Database",
         "can_see_all_uploaded_documents": "Can see all uploaded documents",
         "google_meet": "Google Meet",
@@ -295,6 +308,25 @@
             "secret_key": "Secret Key",
             "inviews_public_link": "Public API Link"
         },
+        "shl": {
+            "title": "SHL Integration",
+            "api_link": "API Link",
+            "code": "SHL Code",
+            "password": "SHL Password",
+            "pushback_base_url": "Pushback Base URL",
+            "assessment_packages": "Assessment Packages",
+            "invite": "Invite",
+            "applicant_invited_successfully": "Applicant has been Invited Successfully into Assessment",
+            "assessment_name": "Assessment Name",
+            "assessment_link": "Assessment Link",
+            "report_link": "Report Link",
+            "score_value": "Score Value",
+            "score_type": "Score Type",
+            "scale_tag": "Scale Tag",
+            "scores": "Scores",
+            "completed": "Completed",
+            "pending": "Pending"
+        },
         "hide_question_weight": "Hide question weight",
         "multi_employer_enabled": "Multi employer enabled",
         "enable_multi_employer_confirmation": "Enable Multi Employer Confirmation",
@@ -325,6 +357,7 @@
         "customization": "Customization",
         "registration_form_settings": "Registration Form Settings",
         "registration_form_categories_enabled": "Registration form categories enabled",
+        "enable_business_partner":"Enable Business Partner",
         "restrict_job_post_visibility_by_registration_form": "Restrict Job Post Visibility by Registration Form",
         "automatic_parsing_cv_enabled": "Automatic Parsing CV Enabled",
         "enable_cv_lookup_auto_population": "Enable CV Lookup Auto-Population",
@@ -349,9 +382,12 @@
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails",
         "display_selected_documents_under_offer_enabled": "Enable Display of Selected Documents Under Offer",
         "selected_checklist_items_under_offer": "Checklist Items",
+        "selected_evaluation_form_stages_under_offer": "Evaluation Form Stages",
         "selected_documents": {
             "cv": "Show CV Under Offer",
-            "onboarding_documents": "Show Hiring process Documents Under Offer"
+            "onboarding_documents": "Show Hiring process Documents Under Offer",
+            "offer_document": "Show Offer Document Under Offer",
+            "evaluation_form": "Show Evaluation Form Under Offer"
         },
         "apply_to": "Apply To",
         "currency_exchange": {
@@ -381,6 +417,21 @@
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
         },
-        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
+        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email",
+        "email_log": {
+            "title": "Email Log",
+            "subject": "Subject",
+            "receiver_name": "Receiver Name",
+            "email": "Email",
+            "status": "Status",
+            "sent_at": "Sent At",
+            "view": "View",
+            "delivered": "Delivered",
+            "failed": "Failed",
+            "cancelled": "Cancelled",
+            "pending": "Pending",
+            "export_to_excel": "Export to Excel",
+            "content": "Content"
+        }
     }
 }

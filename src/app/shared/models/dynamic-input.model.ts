@@ -141,6 +141,7 @@ export interface DynamicInputConfigs {
 	block?: boolean;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
+	isStandalone?: boolean;
 	isSearchable?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
@@ -207,6 +208,7 @@ export interface Option {
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
 	schemaConfig?: SchemaConfig;
+	searchKeywords?: string;
 	details?: any;
 	translations?: Translation;
 }

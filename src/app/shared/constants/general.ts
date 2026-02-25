@@ -12,6 +12,7 @@ export function getPaginationInitials(): Pagination {
 export const JOB_TITLE_LENGTH_THRESHOLD = 10;
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 export const ALL_OPTIONS_ID = '000000000000000000000000';
+export const OTHER_ID_CANCELLATION_REASONS = '000000000000000000000001';
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_LONG_TIME = 5000;
 export const REDIRECT_AFTER_TIME = 1000;
@@ -31,6 +32,7 @@ export const SWITCH_TO_DELEGATED_USER_DELAY_ON_ERROR = 3000;
 export const LONG_DEBOUNCE_TIME = 800;
 export const NUMBER_ROUND_1_DIGITS = '1.0-0';
 export const NUMBER_ROUND_3_DIGITS = '1.1-2';
+export const BUSINESS_PARTNER_ROLE = 'Business Partner';
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
@@ -52,6 +54,10 @@ export const SALARY_BENEFITS_TYPES = {
 	PERCENTAGE: 'percentage',
 };
 
+export const SHARED_OFFERS_TYPES = {
+	OFFER_REQUISITION: 'offer-requisitions',
+	WITH_CANDIDATE: 'with-candidates',
+};
 export const SALARY_BENEFITS_VALUES = {
 	PERCENTAGE: 1,
 	AMOUNT: 2,
@@ -208,6 +214,7 @@ export const STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
+	COMPLETED: 3,
 };
 
 export const OFFER_INVITATION_STATUS = {

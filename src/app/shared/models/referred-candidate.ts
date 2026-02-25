@@ -14,6 +14,7 @@ export interface addCandidateReferralPayload {
 		summary?: string;
 		cv?: string;
 		jobPostId: string;
+		referral_relationship: string;
 	};
 }
 

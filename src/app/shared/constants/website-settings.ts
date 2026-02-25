@@ -61,4 +61,6 @@ export const ENABLE_SHARE_WTIH_CLIENT_KEY = 'enable_share_with_client';
 export const OFFER_DOCUMENT_TYPES = {
 	CV: 'cv',
 	ONBOARDING_DOCUMENTS: 'onboarding_documents',
+	OFFER_DOCUMENT: 'offer_document',
+	EVALUATION_FORM: 'evaluation_form',
 };

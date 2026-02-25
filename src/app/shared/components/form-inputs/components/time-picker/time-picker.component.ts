@@ -6,6 +6,8 @@ import { INPUT_BUILDER_TYPES, TIME_PICKER_KEYS } from '@shared/constants/inputs'
 import { isNotNullable } from '@shared/utilities/object';
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { convertTo12HFormat } from '@shared/utilities/dates';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-time-picker',
 	templateUrl: './time-picker.component.html',
@@ -25,8 +27,9 @@ export class TimePickerComponent implements OnInit, OnChanges {
 	valueIsFromCurrentTime = false;
 	hours?: DynamicInput;
 	minutes?: DynamicInput;
+	isRTL = false;
 
-	constructor() {
+	constructor(private currentUserService: CurrentUserService) {
 		this.initializeTimeModel();
 		this.input = {
 			value: '',
@@ -49,6 +52,7 @@ export class TimePickerComponent implements OnInit, OnChanges {
 		if (!this.valueIsFromCurrentTime) {
 			this.patchValue();
 		}
+		this.setLayoutDirection();
 	}
 
 	ngOnChanges(): void {
@@ -187,5 +191,10 @@ export class TimePickerComponent implements OnInit, OnChanges {
 
 	getHourIn12Format({ hour }: { hour: number }): number {
 		return hour % 12 === 0 ? 12 : hour % 12;
+	}
+
+	setLayoutDirection(): void {
+		const currentLang = this.currentUserService.getCurrentLanguage();
+		this.isRTL = currentLang === LANGUAGE.AR;
 	}
 }

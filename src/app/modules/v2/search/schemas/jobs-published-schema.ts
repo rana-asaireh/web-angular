@@ -17,39 +17,36 @@ export const jobsPublishedSchema = ({
 			filter_inputs: [
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
 						translationsPrefix: 'man_power_plan',
+						multiple: true,
 					},
 					key: 'requisition_type',
 					label: 'requisition_type',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'sector',
 					label: 'sector',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'functional_area',
 					label: 'functional_area',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 			],
@@ -97,14 +94,13 @@ export const jobsPublishedSchema = ({
 			filter_inputs: [
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'job_type',
 					label: 'job_type',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
 						affectedFiltersToReset: ['contract_period'],
@@ -112,9 +108,8 @@ export const jobsPublishedSchema = ({
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					schemaConfig: {
 						fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -122,31 +117,29 @@ export const jobsPublishedSchema = ({
 					key: 'contract_period',
 					label: 'contract_periods',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'by_user',
 					label: 'by_users',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'org_structure',
 					label: 'org_structure',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
 						affectedFiltersToReset: ['org_structure_levels'],
@@ -156,9 +149,8 @@ export const jobsPublishedSchema = ({
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					schemaConfig: {
 						fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -168,14 +160,13 @@ export const jobsPublishedSchema = ({
 					key: 'org_structure_levels',
 					label: 'org_structure_levels',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					schemaConfig: {
 						fieldVisibilityDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
@@ -184,19 +175,18 @@ export const jobsPublishedSchema = ({
 					key: 'org_structure_units',
 					label: 'org_structure_units',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'contract_type',
 					label: 'contract_type',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
 						dependsOnWebsiteSettingKeys: ['enable_contract_type'],
@@ -205,7 +195,6 @@ export const jobsPublishedSchema = ({
 				},
 			] as DynamicInput[],
 		},
-
 		{
 			key: 'published_date',
 			label: 'Date Published',
@@ -250,14 +239,13 @@ export const jobsPublishedSchema = ({
 			filter_inputs: [
 				{
 					config: {
-						checkboxListClasses: 'flex-column filter-style-wrapper',
-						cachedOptions: [],
 						hideTopLabel: true,
+						multiple: true,
 					},
 					key: 'availability_status',
 					label: 'status',
 					options: [],
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 				},
 			] as DynamicInput[],

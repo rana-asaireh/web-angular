@@ -291,13 +291,16 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					...(this.inputData?.dropdown_values_options_exist && {
-						options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
-							return {
-								id: index,
-								key: option1._id,
-								value: option1.option,
-							};
-						}),
+						options: this.inputData?.options?.map(
+							(option1: { _id: string; option: string; searchKeywords?: string }, index) => {
+								return {
+									id: index,
+									key: option1._id,
+									value: option1.option,
+									searchKeywords: option1.searchKeywords,
+								};
+							},
+						),
 					}),
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
@@ -327,12 +330,23 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					options: this.inputData?.options?.map(
-						(option1: { _id: string; option: string; count?: number; disabled?: boolean }, index) => {
+						(
+							option1: {
+								_id: string;
+								option: string;
+								count?: number;
+								disabled?: boolean;
+								secondary_label?: string | number;
+								searchKeywords?: string;
+							},
+							index,
+						) => {
 							return {
 								id: index,
 								key: this.inputData?.config?.enum ? option1.option : option1._id,
 								value: option1.option,
-								secondary_label: option1.count,
+								secondary_label: option1.count || option1.secondary_label,
+								searchKeywords: option1.searchKeywords,
 								disabled: option1.disabled,
 							};
 						},

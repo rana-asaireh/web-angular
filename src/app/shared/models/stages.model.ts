@@ -49,6 +49,7 @@ export interface Stage {
 	bcc_stakeholders_emails?: string[];
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
+	stage_template?: StageTemplate;
 }
 
 export interface CustomEmail {
@@ -193,6 +194,7 @@ export interface ActionCategory {
 	__v: number;
 	created_at: Date;
 	updated_at: Date;
+	order?: number;
 }
 
 export interface StageTemplate {

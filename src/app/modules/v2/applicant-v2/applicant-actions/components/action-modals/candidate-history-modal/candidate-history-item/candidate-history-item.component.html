@@ -214,6 +214,7 @@
 						*ngIf="getTranslatedAndFormattedComment({item,stage:stage.stage.stage}) as translatedComment"
 					>
 						<span
+							class="text-isolate"
 							[ngClass]="{
 								'mr-1': !lastComment,
 								'text-primary':

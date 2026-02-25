@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import {
+	InterviewActions,
 	InterviewApprover,
 	Interviewer,
 	InterviewerSuggestedDate,
@@ -32,7 +33,6 @@ import {
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LocationsService } from '../../../../dropdown-values/locations/locations.service';
-import spacetime from 'spacetime';
 import { getClickableLink } from '@shared/utilities/url';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 import { ReminderFormModalComponent } from '@v2/reminder-v2/components/reminder-form-modal/reminder-form-modal.component';
@@ -45,10 +45,10 @@ import { Subscription } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
-import { InterviewActions } from '@shared/models/interview.model';
 import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { FilesService } from '@shared/services/files.service';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -149,15 +149,14 @@ export class InterviewItemComponent implements OnInit {
 		public talentAcquisitionService: TalentAcquisitionService,
 		private extraFieldsService: ExtraFieldsService,
 		private filesService: FilesService,
+		private timezonesService: TimezonesService,
 	) {}
 
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.currentUserId = this.currentUserService.getUserData().user._id;
-		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
-		this.timeZoneOffset =
-			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+		this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
 		this.loadWebsiteSettings();
 		this.checkPermissions();
 		this.formatInterviewerStr();
@@ -262,7 +261,7 @@ export class InterviewItemComponent implements OnInit {
 				disabled:
 					!(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers) ||
 					this.isOnHoldApplication,
-				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
+				conditions: this.hasPermission && !this.interview.shared_with_approvers && !this.isApplicationMoved,
 				popover: true,
 				withText: true,
 				type: 'btn-primary',
@@ -310,7 +309,7 @@ export class InterviewItemComponent implements OnInit {
 				this.acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED);
 				break;
 			case INTERVIEWS_ACTION.FILL_EVALUATION:
-				this.openEvaluationFormModal();
+				this.openEvaluationFormModal({});
 				break;
 			default:
 				break;
@@ -348,7 +347,7 @@ export class InterviewItemComponent implements OnInit {
 			});
 		if (
 			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
-			!this.evaluationFilled &&
+			!this.interview.shared_with_approvers &&
 			canInterviewerCheckEvaluation
 		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
@@ -388,10 +387,20 @@ export class InterviewItemComponent implements OnInit {
 		return false;
 	}
 
-	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: EvaluationFormGetModel): void {
+	openEvaluationFormModal({
+		formValue,
+		score,
+		evaluationForm,
+		viewOnly,
+	}: {
+		formValue?: any;
+		score?: number;
+		evaluationForm?: EvaluationFormGetModel;
+		viewOnly?: boolean;
+	}): void {
 		if (!evaluationForm) {
-			if (this.currentEvaluation && !this.currentEvaluation.submitted) {
-				this.viewEvaluationForm(this.evaluationForm);
+			if (this.currentEvaluation && !this.interview.shared_with_approvers && !viewOnly) {
+				this.viewEvaluationForm({ evaluationForm: this.evaluationForm, viewOnly });
 			} else {
 				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
 					// If not super admin find the corresponded form
@@ -453,21 +462,27 @@ export class InterviewItemComponent implements OnInit {
 				}
 			}
 		} else {
-			this.viewEvaluationFormContent(evaluationForm, formValue, score);
+			this.viewEvaluationFormContent({ evaluationForm, formValue, score, viewOnly });
 		}
 	}
 
 	loadEvaluationFormDetails(evaluationFormId: string): void {
 		this.evaluationFormService.getItem(evaluationFormId).subscribe(data => {
-			this.viewEvaluationFormContent(data);
+			this.viewEvaluationFormContent({ evaluationForm: data });
 		});
 	}
 
-	viewEvaluationFormContent(
-		evaluationForm: EvaluationFormGetModel,
-		formValue?: { [key: string]: string },
-		score?: number,
-	): void {
+	viewEvaluationFormContent({
+		evaluationForm,
+		formValue,
+		score,
+		viewOnly,
+	}: {
+		evaluationForm: EvaluationFormGetModel;
+		formValue?: { [key: string]: string };
+		score?: number;
+		viewOnly?: boolean;
+	}): void {
 		this.interviewService.viewEvaluationFormContent({
 			evaluationForm,
 			evaluationFormLayoutContent: this.evaluationFormLayoutContent,
@@ -478,6 +493,7 @@ export class InterviewItemComponent implements OnInit {
 			evaluationFormActionSubmitted: this.evaluationFormActionSubmitted,
 			formValue,
 			score,
+			viewOnly,
 		});
 	}
 
@@ -517,11 +533,17 @@ export class InterviewItemComponent implements OnInit {
 				},
 			);
 		} else {
-			this.viewEvaluationForm(this.evaluationForm);
+			this.viewEvaluationForm({ evaluationForm: this.evaluationForm, viewOnly: true });
 		}
 	}
 
-	viewEvaluationForm(evaluationForm: EvaluationFormGetModel | undefined): void {
+	viewEvaluationForm({
+		evaluationForm,
+		viewOnly = false,
+	}: {
+		evaluationForm: EvaluationFormGetModel | undefined;
+		viewOnly?: boolean;
+	}): void {
 		if (evaluationForm) {
 			const formValue: any = {
 				general_comments: evaluationForm.comment || '',
@@ -539,7 +561,7 @@ export class InterviewItemComponent implements OnInit {
 						: false;
 				});
 			});
-			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, evaluationForm);
+			this.openEvaluationFormModal({ formValue, score: this.currentEvaluation?.score, evaluationForm, viewOnly });
 		}
 	}
 
@@ -706,5 +728,9 @@ export class InterviewItemComponent implements OnInit {
 
 	get isOnHoldApplication(): boolean {
 		return this.talentAcquisitionService.isOnHoldApplication({ application: this.interview.job_application });
+	}
+
+	get isApplicationMoved(): boolean {
+		return this.interview.job_application.current_stage?.stage + '' !== this.interview.stage;
 	}
 }

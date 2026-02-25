@@ -37,6 +37,7 @@
         "pending_interview_scheduling" : "جدولة المقابلات المعلقة",
         "detailed_matching_criteria":"معايير المطابقة بالتفصيل",
         "share_with_client" : "مشاركة مع العميل",
+        "download_successful_candidates_cvs" : "تحميل السير الذاتية للمتقدّمين",
         "profile_accept_reason" : "نقلت تلقائيا لقبول مدير التوظيف الملف الشخصي.",
         "profile_reject_reason" : "نقلت تلقائيا لرفض مدير التوظيف الملف الشخصي.",
         "bulk_invite_candidate_success_message" : "تم دعوة المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
@@ -253,7 +254,7 @@
         "notice_period": "فترة الإشعار",
         "back": "عودة",
         "actively_looking": "يبحث بنشاط",
-        "casually_looking": "يبحث أحياناً",
+        "casually_looking": "يبحث أحيانًا",
         "not_looking_but_open": "لا يبحث ولكنه متاح",
         "select_first_page": "حدد الصفحة الأولى",
         "select_all_pages": "حدد كل الصفحات",
@@ -538,7 +539,6 @@
         "evaluation_draft_saved_successfully": "تم حفظ المسودة بنجاح!",
         "evaluation_submitted_successfully": "تم إرسال التقييم بنجاح",
         "submit_evaluation_confirmation_header": "هل أنت متأكد أنك تريد تقديم تقييمك؟",
-        "submit_evaluation_confirmation_body": "لن تتمكن من إعادة إرسال هذا التقييم",
         "interview_durations": "مدة المقابلة مطلوبة",
         "score": "نتيجة",
         "from": "من",
@@ -665,6 +665,7 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "سبب الرفض",
+        "cancellation_reason": "سبب الالغاء",
         "caused_by": "تمت بسبب",
         "on_site_candidate_signature_v2":"التوقيع في الموقع مطلوب",
         "disclaimer": "إخلاء مسؤولية",
@@ -921,6 +922,13 @@
         "contact_date": "تاريخ التواصل",
         "employer": "جهة العمل",
         "save_reference": "حفظ الملاحظات",
-        "share_rejection_reason": "تضمين سبب الرفض في البريد الإلكتروني"
+        "share_rejection_reason": "تضمين سبب الرفض في البريد الإلكتروني",
+        "mid_basic": "متوسط الراتب الأساسي",
+        "below_scale": "تحت المقياس",
+        "above_scale": "فوق المقياس",
+        "q1": "Q1",
+        "q2": "Q2",
+        "q3": "Q3",
+        "q4": "Q4"
     }
 }

@@ -140,16 +140,19 @@ export class FiltersV2Service {
 			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
 				return;
 			}
-			if (aggregation?.[key] && !skippedKeysFromAggregation.includes(key)) {
-				if (aggregation[key].buckets) {
-					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
-				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
-					handleBucketsHelper({ key, buckets: aggregation[key]?.value.buckets });
+			const fieldAggregation = aggregation?.[key];
+			if (fieldAggregation && !skippedKeysFromAggregation.includes(key)) {
+				if (fieldAggregation?.filter_out?.value?.buckets) {
+					handleBucketsHelper({ key, buckets: fieldAggregation?.filter_out?.value?.buckets });
+				} else if (fieldAggregation.buckets) {
+					handleBucketsHelper({ key, buckets: fieldAggregation?.buckets });
+				} else if (!fieldAggregation.buckets && fieldAggregation.value instanceof Object) {
+					handleBucketsHelper({ key, buckets: fieldAggregation?.value.buckets });
 				} else {
 					formattedTags.push({
 						key,
-						label: aggregation[key].value,
-						id: aggregation[key].value,
+						label: fieldAggregation.value,
+						id: fieldAggregation.value,
 					});
 				}
 			} else {
@@ -177,9 +180,11 @@ export class FiltersV2Service {
 		formattedTags.forEach(formattedTag => {
 			const field = this.translateService.instant('fields_list.' + formattedTag.label);
 			if (
-				[INPUT_BUILDER_TYPES.MULTIPLE_CHOICES, INPUT_BUILDER_TYPES.SINGLE_CHOICES].includes(
-					schemaFilterTag[formattedTag.key],
-				) &&
+				[
+					INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+					INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				].includes(schemaFilterTag[formattedTag.key]) &&
 				field !== 'fields_list.' + formattedTag.label
 			) {
 				formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);

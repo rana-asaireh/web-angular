@@ -33,7 +33,7 @@
             "job_post_dropdown": "القائمة المنسدلة للوظيفة",
             "salary_scale_level": "مستويات سلم الرواتب",
             "comparison_order": "الفارق المسموح للدرجة",
-            "job_level_mismatch_comparison_order": "الفارق المسموح للدرجة (إذا لم يطابق مستوى الوظيفة)",
+            "job_level_mismatch_comparison_order": "السماح بعدم تطابق الدرجة الوظيفية",
             "is_job_level_related": "هل المستوى الوظيفي ذو علاقة"
         },
         "sorting_criteria": {
@@ -202,7 +202,7 @@
             "status.active": "مفعل",
             "status.deleted": "تم الحذف",
             "status.all": "الجميع",
-            "status.casually_looking": "يبحث أحياناً",
+            "status.casually_looking": "يبحث أحيانًا",
             "status.not_looking": "لا يبحث ولكنه متاح",
             "status.actively_looking": "يبحث بنشاط",
             "status.inactive": "غير فعال",
@@ -264,6 +264,7 @@
             "logo": "الشعار",
             "theme": "لون الموضوع",
             "company": "الشركة",
+            "referral_relationship": "نوع العلاقة مع المرشح",
             "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
             "contract_type": "نوع العقود",
             "hospital": "مستشفى",
@@ -371,6 +372,7 @@
             "specialties-types": "انواع التخصصات",
             "specialties-levels": "مستويات التخصصات",
             "rejection_reasons": "أسباب الرفض",
+            "cancellation_reasons": "سبب الالغاء",
             "hospitals": "المستشفيات",
             "email": "الإيميل",
             "contract_types": "نوع العقود",
@@ -1234,6 +1236,7 @@
             "unit.parent_v1": "أصل الوحدة",
             "unit.hiring_manager": "مدير التوظيف",
             "unit.approvers": "المعتمدين",
+            "unit.BusinessPartner":"شركاء اعمال",
             "unit.you_can_select_multiple": "يمكنك اختيار متعددة",
             "unit.created_successfully": "تم إنشاؤه بنجاح",
             "add_new_unit": "إضافة منظمة جديدة",
@@ -1250,6 +1253,7 @@
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
             "no_hiring_managers": "لا يوجد مدراء تسجيل",
             "no_approvers": "لا يوجد معتمدين",
+            "no_business_partners": "لا يوجد شركاء اعمال",
             "offer_approvers": "المعتمدين على العرض",
             "job_vacancy_approvers": "المعتمدين على الشواغر الوظيفية"
         },
@@ -1582,6 +1586,10 @@
             "onboarding_officer": "اخصائي التهيئة",
             "candidate_signature_required": "توقيع المرشح مطلوب",
             "manage_notifications": "إدارة الإشعارات",
+            "move_to_first": "نقل إلى الأول",
+            "move_up": "نقل للأعلى",
+            "move_down": "نقل للأسفل",
+            "move_to_last": "نقل إلى الأخير",
             "stages_builder": "منشئ المراحل",
             "stages_builder_settings": "منشئ المراحل",
             "create_new": "انشاء جديد",
@@ -1684,7 +1692,9 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية",
-                "edit_template_details_v1": "تعديل تفاصيل القالب"
+                "edit_template_details_v1": "تعديل تفاصيل القالب",
+                "copy_template": "نسخ القالب"
+
             },
             "static_approvers": "الموافقون الثابتون",
             "number_of_approvers": "عدد الموافقين",

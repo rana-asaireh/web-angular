@@ -333,8 +333,8 @@ export const apiPaths = {
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
 			currencies: {
-				list: `${environment.apiPath}/currency`,
-				get: environment.apiPath + '/currency/{id}',
+				list: `${environment.apiPath}/currencies`,
+				get: environment.apiPath + '/currencies/{id}',
 			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
@@ -387,6 +387,9 @@ export const apiPaths = {
 				create: environment.apiPath + '/company-types',
 				delete: environment.apiPath + '/company-types/{id}?type={type}',
 				update: environment.apiPath + '/company-types/{id}?type={type}',
+			},
+			referralRelationship: {
+				list: environment.apiPath + '/referral-relationship?type={type}',
 			},
 			companyClassification: {
 				get: environment.apiPath + '/company-classifications/{id}?type={type}',
@@ -571,6 +574,7 @@ export const apiPaths = {
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			shareWithClient: `${environment.apiPath}/job-applications/share-with-client/`,
+			bulkCvDownload: `${environment.apiPath}/job-applications/bulk-cv-download`,
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			downloadApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents/download`,
@@ -665,6 +669,7 @@ export const apiPaths = {
 			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
+			generateAcceptedApplicantsReportFile: `${environment.apiPath}/job-post/{id}/accepted-applicants-report`,
 			actionViaLinkedInProvider: `${environment.apiPath}/job-post/{id}/linkedin-job-posting`,
 			exportApplications: `${environment.apiPath}/job-post/export`,
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
@@ -691,13 +696,16 @@ export const apiPaths = {
 			reOrderChecklistItem:
 				environment.apiPath +
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
+			reOrderCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
 			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,
+			stagesByAction: `${environment.apiPath}/application-stages/by-action`,
 			templates: {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,
 				create: `${environment.apiPath}/stage-templates`,
+				copy: `${environment.apiPath}/stage-templates/copy-stage-template`,
 				update: `${environment.apiPath}/stage-templates/{id}`,
 				delete: `${environment.apiPath}/stage-templates/{id}`,
 			},
@@ -714,12 +722,12 @@ export const apiPaths = {
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
-			create: `${environment.apiPath}/evaluation-from-layouts`,
-			getAll: `${environment.apiPath}/evaluation-from-layouts`,
-			delete: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
-			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
+			create: `${environment.apiPath}/evaluation-form-layouts`,
+			getAll: `${environment.apiPath}/evaluation-form-layouts`,
+			delete: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			update: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			getItem: `${environment.apiPath}/evaluation-form-layouts/{id}`,
+			getActiveLayout: `${environment.apiPath}/evaluation-form-layouts/active-layout`,
 		},
 		evaluationFormThemes: {
 			create: `${environment.apiPath}/evaluation-form-themes`,
@@ -874,8 +882,6 @@ export const apiPaths = {
 		summary: `${environment.apiPath}/job-seeker/summary`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
-		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
-		checkDownloadAiCVStatus: `${environment.apiPath}/job-seeker/{jobSeekerId}/ai-cv-status`,
 		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
 		cancelPopulatingCv: `${environment.apiPath}/job-seeker/cancel-populating-cv`,
 	},
@@ -1019,6 +1025,7 @@ export const apiPaths = {
 			updateJobTemplate: `${environment.apiPath}/field-customization`,
 			getListOfDisabledFields: `${environment.apiPath}/field-customization/fields-disabled`,
 		},
+		regeneratePowerBiApiKey: `${environment.apiPath}/technical-settings/regenerate-power-bi-api-key`,
 	},
 	technicalSupport: {
 		changeUserEmail: `${environment.apiPath}/technical-support/change-email`,
@@ -1029,7 +1036,7 @@ export const apiPaths = {
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
-		getAll: `${environment.apiPath}/currency`,
+		getAll: `${environment.apiPath}/currencies`,
 	},
 	currencyExchange: {
 		getAll: `${environment.apiPath}/currency-exchange`,
@@ -1084,6 +1091,11 @@ export const apiPaths = {
 		getById: `${environment.apiPath}/audit/{id}`,
 		getModules: `${environment.apiPath}/audit/modules`,
 	},
+	emailLog: {
+		getAll: `${environment.apiPath}/email-logs`,
+		getById: `${environment.apiPath}/email-logs/{id}`,
+		exportExcel: `${environment.apiPath}/email-logs/export`,
+	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,
 		getById: `${environment.apiPath}/career-fair-events/{id}`,
@@ -1121,5 +1133,9 @@ export const apiPaths = {
 	},
 	nextJsIntegration: {
 		cookie: `${window.location.origin}/next-api/cookie`,
+	},
+	shl: {
+		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
+		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
 	},
 };
