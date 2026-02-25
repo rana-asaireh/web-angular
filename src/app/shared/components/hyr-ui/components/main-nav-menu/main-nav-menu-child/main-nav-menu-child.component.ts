@@ -14,7 +14,6 @@ export class MainNavMenuChildComponent implements OnInit {
 	@Input() isSubChild = false;
 	@Input() levelNumber = 1;
 	@Output() clicked = new EventEmitter();
-	activeChild: MainNavItem | MainNavChild | null = null;
 	itemClassesDependingOnLevelNumber = {
 		1: 'pl-3',
 		2: 'pl-4',
@@ -40,17 +39,17 @@ export class MainNavMenuChildComponent implements OnInit {
 	}
 	toggleChild($event: MouseEvent, child: MainNavChild): void {
 		$event.stopPropagation();
+		if (child.children && child.children.length) {
+			$event.preventDefault();
+			child.expanded = !child.expanded;
+			return;
+		}
 		const link = child.link || '';
 		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER?.[link] || null;
 		if (newVersionRoute) {
 			const lang = getCurrentLanguage();
 			window.location.href = `/${lang}${newVersionRoute}`;
 			return;
-		}
-		this.activeChild = child;
-		if (child.children && child.children.length) {
-			$event.preventDefault();
-			child.expanded = !child.expanded;
 		}
 	}
 
