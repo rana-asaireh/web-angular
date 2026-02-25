@@ -62,7 +62,7 @@ export class ApplicationCardComponent implements OnInit {
 			APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 			APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 			APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
-			...(this.isCompletedSharedApplicant ? [] : [APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE]),
+			...(this.isOnboardingStage ? [APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE] : []),
 		];
 	}
 
@@ -92,6 +92,7 @@ export class ApplicationCardComponent implements OnInit {
 		modal.componentInstance.currentStage = currentStage;
 		modal.componentInstance.application = applicantData;
 		modal.componentInstance.withFilteration = true;
+		modal.componentInstance.status = 'pending';
 		modal.componentInstance.jobPost = applicantData.job_post;
 		modal.componentInstance.actionPerformed.subscribe(() => {
 			this.actionPerformed.emit();
