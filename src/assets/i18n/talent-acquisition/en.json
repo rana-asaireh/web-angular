@@ -1,6 +1,7 @@
 {
     "talent_acquisition": {
         "all_applicants_scores": "All Applicants Scores",
+        "require_all_interviewers_to_submit_evaluation":"Require All Interviewers to Submit Evaluation",
         "upload_document" : "Upload Document",
         "document": "Document",
         "document_name": "Document Name",

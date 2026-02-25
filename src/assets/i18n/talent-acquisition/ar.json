@@ -1,6 +1,7 @@
 {
     "talent_acquisition": {
         "all_applicants_scores": "درجات جميع المتقدمين",
+        "require_all_interviewers_to_submit_evaluation":"إلزام جميع المقابلين بتقديم التقييم",
         "ai_analyzing" :"جار التحليل بالذكاء الاصطناعي",
         "upload_document" : "رفع ملف",
         "document": "الملف",
