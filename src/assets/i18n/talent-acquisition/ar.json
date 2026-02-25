@@ -352,6 +352,8 @@
         "candidate_has_been_rejected_by": "تم رفض المرشح من قبل",
         "candidate_has_been_shared_to_hiring_manager_by": "تمت مشاركة المرشح لمدير التوظيف بواسطة",
         "candidate_has_been_sent_to_junk": "تم إرسال المرشح إلى البريد غير المرغوب فيه",
+        "criteria_validation_skipped_recruiter_upload":"لم يتم إرسال المرشح إلى البريد غير المرغوب فيه لأن السيرة الذاتية تم رفعها يدويًا بواسطة مسؤول التوظيف",
+        "criteria_validation_skipped_agency_upload":"لم يتم نقل المرشح إلى البريد غير المرغوب فيه لأن السيرة الذاتية تم رفعها يدويًا بواسطة وكالة {{createdBy}}",
         "candidate_has_been_sent_to": "تم إرسال المرشح إلى",
         "by": "بواسطة",
         "add_new": "إضافة",
