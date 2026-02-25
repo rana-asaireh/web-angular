@@ -32,7 +32,7 @@ const routes: Routes = [
 	{
 		path: 'offer-letter',
 		component: OfferLettersListComponent,
-		canActivate: [OfferLetterListGuard],
+		canActivate: [OfferLetterListGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
