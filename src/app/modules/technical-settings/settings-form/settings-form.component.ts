@@ -1022,6 +1022,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	recruiterNotificationOfferApproval: DynamicInput = {
+		key: 'enable_recruiter_notification_on_offer_approval',
+		label: 'technical_settings.recruiter_notification_offer_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
 		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
@@ -2072,6 +2082,7 @@ export class SettingsFormComponent implements OnInit {
 				translations,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				allow_skip_evaluation_question,
@@ -2366,6 +2377,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = company_website;
 			formValue.enable_salary_range = enable_salary_range;
 			formValue.rejected_offers_reshare_enabled = rejected_offers_reshare_enabled;
+			formValue.enable_recruiter_notification_on_offer_approval = enable_recruiter_notification_on_offer_approval;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
@@ -2766,6 +2778,7 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
 				display_salary_scale_in_shared_applications,
@@ -3050,6 +3063,7 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
 				display_salary_scale_in_shared_applications,

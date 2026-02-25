@@ -18,6 +18,7 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 	@Input() jobPostId = '';
 	@Input() jobseekerId = '';
 	@Input() canShowCancelButton = false;
+	@Input() canDismissAllModals = true;
 	@Output() fillFormManuallyClicked = new EventEmitter();
 	@Output() populatingCvActionCompleted = new EventEmitter();
 	@Output() cancelShowFillFormTypeSelectionClicked = new EventEmitter();
@@ -86,7 +87,10 @@ export class FillFormTypeSelectionComponent implements OnInit, OnDestroy {
 				cvTraceId: this.aiCvParsingService.uploadedCvFileKey,
 			})
 			.subscribe(queueCvPopulatingMessageContent => {
-				this.modalService.dismissAll();
+				if (this.canDismissAllModals) {
+					this.modalService.dismissAll();
+				}
+
 				this.takeActionsDependingOnPopulationCvStatus[queueCvPopulatingMessageContent.status]?.({
 					queueCvPopulatingMessageContent,
 				});

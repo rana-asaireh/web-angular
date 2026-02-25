@@ -377,6 +377,7 @@ export interface InterviewSlotGET {
 	status?: number;
 }
 export interface ApplicantDocument {
+	_id: string;
 	name: string;
 	file: string;
 	created_at: Date;
@@ -385,6 +386,7 @@ export interface ApplicantDocument {
 	translations: Translation;
 	updated_at: Date;
 	status: number;
+	is_deletable: boolean;
 }
 
 export interface InterviewerInfo {

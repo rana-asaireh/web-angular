@@ -2,14 +2,23 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex justify-content-between align-items-center w-100">
 			<span class="font-weight-bold text-capitalize">{{ 'others.all_documents' | translate }}</span>
-			<hyr-button
-				*ngIf="documents.length > 0"
-				label="others.download_all"
-				type="btn-secondary"
-				icon="ri-download-line"
-				(clicked)="downloadAllFiles()"
-			>
-			</hyr-button>
+			<div class="d-flex justify-content-center align-items-center flex-wrap gap-1">
+				<hyr-button
+					*ngIf="documents.length > 0"
+					label="others.download_all"
+					type="btn-secondary"
+					icon="ri-download-line"
+					(clicked)="downloadAllFiles()"
+				>
+				</hyr-button>
+				<hyr-button
+					*ngIf="isUploadDocumentAllowed"
+					label="talent_acquisition.upload_document"
+					icon="ri-upload-2-line"
+					(clicked)="openUploadDocumentModal()"
+				>
+				</hyr-button>
+			</div>
 		</div>
 	</ng-template>
 
@@ -17,7 +26,11 @@
 		<hyr-no-results-found [noResultsFound]="!documents?.length && !isLoading" wraperClasses="min-vh-100">
 		</hyr-no-results-found>
 		<div class="p-3" *ngIf="documents?.length && !isLoading">
-			<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
+			<hyr-application-documents-list
+				[isDeleteDocumentsAllowed]="true"
+				[documents]="documents"
+				(deleteDocument)="openDeleteDocumentModal($event)"
+			></hyr-application-documents-list>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
