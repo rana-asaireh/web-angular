@@ -564,6 +564,7 @@ export const apiPaths = {
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
+			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
 			referredCandidates: `${environment.apiPath}/job-seeker/referred-candidates`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
