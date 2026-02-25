@@ -195,7 +195,7 @@ export const NEW_PATHS = {
 	COMPANY_SIZE: '/settings/lookups/employer/company-sizes',
 	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
-	COMPANIES: '/settings/company',
+	COMPANIES: '/settings/companies',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
