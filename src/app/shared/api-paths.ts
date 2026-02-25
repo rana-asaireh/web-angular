@@ -543,6 +543,8 @@ export const apiPaths = {
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
 			cancelInterview: `${environment.apiPath}/interviews/{id}/cancel`,
+			uploadDocument: `${environment.apiPath}/job-applications/{id}/documents`,
+			deleteDocument: `${environment.apiPath}/job-applications/{id}/documents/{documentId}`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,

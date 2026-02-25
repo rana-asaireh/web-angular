@@ -697,6 +697,7 @@
             "jobApplication": "طلبات التوظيف",
             "jobApplication_list": "قائمة طلبات التوظيف",
             "jobApplication_add_tag": "إضافة إشارة",
+            "jobApplication_upload_candidate_documents" : "رفع مستندات المرشح",
             "jobApplication_show_profile": "عرض الملف الشخصي ",
             "jobApplication_profile_video": "عرض الفيديو الشخصي ",
             "jobApplication_show_job_Details": "عرض تفاصيل الوظيفة",

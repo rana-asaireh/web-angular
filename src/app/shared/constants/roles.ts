@@ -68,6 +68,7 @@ export const ADMIN_ROLES = {
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	EMAIL_TEMPLATES_RESET: 'emailTemplates_reset',
 	JOB_APPLICATION_LIST: 'jobApplication_list',
+	JOB_APPLICATION_UPLOAD_CANDIDATE_DOCUMENTS: 'jobApplication_upload_candidate_documents',
 	JOB_APPLICATION_ADD_TAG: 'jobApplication_add_tag',
 	JOB_APPLICATION_SHOW_PROFILE: 'jobApplication_show_profile',
 	JOB_APPLICATION_PROFILE_VIDEO: 'jobApplication_profile_video',
