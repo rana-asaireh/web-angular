@@ -77,6 +77,7 @@ export const OLD_PATHS = {
 	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/admin/hiring-program',
 };
 
 export const NEW_PATHS = {
@@ -156,6 +157,7 @@ export const NEW_PATHS = {
 	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/settings/hiring-program',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -236,4 +238,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SALARY_SCALE_STRUCTURE]: NEW_PATHS.SALARY_SCALE_STRUCTURE,
 	[OLD_PATHS.SALARY_SCALE_UNITS]: NEW_PATHS.SALARY_SCALE_UNITS,
 	[OLD_PATHS.SALARY_RANGE]: NEW_PATHS.SALARY_RANGE,
+	[OLD_PATHS.HIRING_PROGRAM]: NEW_PATHS.HIRING_PROGRAM,
 };
