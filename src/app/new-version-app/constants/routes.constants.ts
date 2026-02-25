@@ -84,6 +84,7 @@ export const OLD_PATHS = {
 	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
 	FOLDERS: '/admin/talent-acquisition/folders',
 	AGENCY_LIST: '/admin/agency/list',
+	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
 };
 
 export const NEW_PATHS = {
@@ -169,6 +170,7 @@ export const NEW_PATHS = {
 	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
 	FOLDERS: '/folders',
 	AGENCY_LIST: '/agency/list',
+	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -255,4 +257,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
 	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
 	[OLD_PATHS.AGENCY_LIST]: NEW_PATHS.AGENCY_LIST,
+	[OLD_PATHS.SURVEY_BUILDER_LAYOUT]: NEW_PATHS.SURVEY_BUILDER_LAYOUT,
 };
