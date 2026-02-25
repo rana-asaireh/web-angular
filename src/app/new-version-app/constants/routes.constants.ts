@@ -151,7 +151,7 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
-	COMPANIES: '/settings/company',
+	COMPANIES: '/settings/companies',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
