@@ -65,8 +65,16 @@ const routes: Routes = [
 		canActivate: [RoutingDocUpdateGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
-	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
-	{ path: 'salary-scale/structure', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
+	{
+		path: 'salary-scale/units',
+		component: SalaryScaleUnitsComponent,
+		canActivate: [SalaryScaleUnitsListGuard, NewVersionNavigationGuard],
+	},
+	{
+		path: 'salary-scale/structure',
+		component: SalaryScaleStructureComponent,
+		canActivate: [UpdateSalaryScaleGuard, NewVersionNavigationGuard],
+	},
 	{
 		path: 'salary-scale/internal-benchmarking',
 		component: InternalBenchmarkingComponent,

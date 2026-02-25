@@ -74,6 +74,8 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
+	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 };
 
 export const NEW_PATHS = {
@@ -150,6 +152,8 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
+	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -227,4 +231,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
 	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 	[OLD_PATHS.ORG_STRUCTURE_SETTINGS]: NEW_PATHS.ORG_STRUCTURE_SETTINGS,
+	[OLD_PATHS.SALARY_SCALE_STRUCTURE]: NEW_PATHS.SALARY_SCALE_STRUCTURE,
+	[OLD_PATHS.SALARY_SCALE_UNITS]: NEW_PATHS.SALARY_SCALE_UNITS,
 };
