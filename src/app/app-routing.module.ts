@@ -32,7 +32,6 @@ import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employe
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
-import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -300,11 +299,6 @@ const routes: Routes = [
 			{
 				path: 'no-permission',
 				component: PermissionWarningComponent,
-			},
-			{
-				path: 'courses',
-				canActivate: [AuthenticatedGuard, NewVersionNavigationGuard],
-				children: [],
 			},
 		],
 	},
