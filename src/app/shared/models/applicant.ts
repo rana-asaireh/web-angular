@@ -24,6 +24,7 @@ import { InviewsInvitation } from './inviews.model';
 import { Rating } from './ratings.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
 import { ShlIntegrationItemResponse } from '@modules/v2/jobs-v2/shl-integration/models/shl.interface';
+import { SalaryScaleUnit } from './salary-scale-units.model';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -255,6 +256,7 @@ export interface Applicant {
 	documents_count: number;
 	inviews_invitations: InviewsInvitation[];
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
+	interview_type: string;
 	org_structure?: string;
 	recruiter?: string[];
 	shared_status?: SharedStatus;
@@ -269,6 +271,7 @@ export interface Applicant {
 	shl_integration?: ShlIntegrationItemResponse[];
 	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
+	salary_scale_units: SalaryScaleUnit[];
 }
 
 export interface SharedWithAgency {
@@ -382,6 +385,7 @@ export interface InterviewSlotGET {
 	status?: number;
 }
 export interface ApplicantDocument {
+	_id: string;
 	name: string;
 	file: string;
 	created_at: Date;
@@ -390,6 +394,7 @@ export interface ApplicantDocument {
 	translations: Translation;
 	updated_at: Date;
 	status: number;
+	is_deletable: boolean;
 }
 
 export interface InterviewerInfo {
