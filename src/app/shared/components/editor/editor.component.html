@@ -12,4 +12,5 @@
 	[disabled]="isDisabled || !!customConfigurations?.readOnly"
 	[(ngModel)]="editorData"
 	(ngModelChange)="inputChanged()"
+	(onInit)="handleInit({ event: $event })"
 ></editor>
