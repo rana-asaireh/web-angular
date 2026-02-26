@@ -85,9 +85,9 @@
 								[defaultUserImageFont]="45"
 							>
 							</hyr-profile-image>
-
-							<hyr-rating [showText]="true" [classes]="['fs-25']" [rate]="profile?.total_rating || 0">
-							</hyr-rating>
+							<div class="d-block d-xl-none d-xxl-block">
+								<ng-container *ngTemplateOutlet="profileRatingTemplate"></ng-container>
+							</div>
 						</div>
 
 						<div class="d-flex flex-column">
@@ -157,6 +157,9 @@
 								<hyr-social-media-buttons [profile]="profile"></hyr-social-media-buttons>
 							</div>
 						</div>
+					</div>
+					<div class="d-none d-xl-block d-xxl-none px-3 pb-3 mt-n3">
+						<ng-container *ngTemplateOutlet="profileRatingTemplate"></ng-container>
 					</div>
 					<h5 class="p-3 border-top border-bottom m-0">
 						{{ 'talent_acquisition.contact_information' | translate }}
@@ -263,3 +266,7 @@
 		</div>
 	</div>
 </div>
+
+<ng-template #profileRatingTemplate>
+	<hyr-rating [showText]="true" [classes]="['fs-25']" [rate]="profile?.total_rating || 0"> </hyr-rating>
+</ng-template>
