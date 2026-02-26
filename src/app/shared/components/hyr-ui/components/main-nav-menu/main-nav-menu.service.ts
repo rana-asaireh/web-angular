@@ -10,6 +10,7 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES, ROUTES_JOBS } from '@shared/con
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
+import { AuthService } from '@modules/auth/auth.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,13 +22,18 @@ export class MainNavMenuService {
 	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		public jobSeekerJobsService: JobSeekerJobsService,
+		private authService: AuthService,
+	) {}
 
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		const { delegation_feature } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
+		const userSettingsLink = this.authService.getUserSettingsDefaultRoute();
 		const canViewBudgetedVacancies =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
@@ -300,7 +306,8 @@ export class MainNavMenuService {
 				icon: 'ri-settings-2-line',
 				tablerIcon: 'settings',
 				children: [],
-				link: '/user-settings/change-password',
+
+				link: userSettingsLink,
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
