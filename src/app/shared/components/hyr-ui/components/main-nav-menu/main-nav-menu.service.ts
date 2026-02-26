@@ -1225,8 +1225,25 @@ export class MainNavMenuService {
 		);
 		if (settingsNavItem) {
 			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
+			settingsNavItem.link = this.getFirstPermissionLink({ children: settingsNavItem.children }) || '';
 		}
 		return mainNavItems;
+	}
+
+	private getFirstPermissionLink({ children }: { children: any[] }): string | undefined {
+		for (const child of children) {
+			if (child.hasPermission) {
+				if (!child?.children?.length) {
+					return child.link;
+				} else {
+					const link = this.getFirstPermissionLink({ children: child.children });
+					if (link) {
+						return link;
+					}
+				}
+			}
+		}
+		return undefined;
 	}
 
 	//TODO: to try unify with getUserDefaultPage function
