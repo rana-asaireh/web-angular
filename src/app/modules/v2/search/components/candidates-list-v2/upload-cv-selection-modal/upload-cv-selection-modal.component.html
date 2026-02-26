@@ -1,0 +1,14 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column justify-content-center align-items-center py-4">
+			<hyr-fill-form-type-selection
+				[canShowCancelButton]="false"
+				[canDismissAllModals]="false"
+				(fillFormManuallyClicked)="handleManualFill()"
+				(setIsPopulatingCvValue)="handleIsPopulatingCv($event)"
+				(populatingCvActionCompleted)="handleCvPopulated($event)"
+			>
+			</hyr-fill-form-type-selection>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

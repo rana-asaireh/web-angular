@@ -17,6 +17,7 @@ import { AgencyApplicationsListItemsComponent } from '@v2/agency-v2/components/a
 import { AgencyCandidatesComponent } from './agency-candidates/agency-candidates.component';
 import { AgencyCandidateGuard } from './guards/agencyCandidate.guard';
 import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const sharedApplicationsRoutes = [
 	{
@@ -32,7 +33,7 @@ const sharedApplicationsRoutes = [
 ];
 
 const routes: Routes = [
-	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
+	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard, NewVersionNavigationGuard] },
 	{
 		path: 'details/:id',
 		component: AgencyWrapperComponent,

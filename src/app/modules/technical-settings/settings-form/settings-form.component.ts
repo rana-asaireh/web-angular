@@ -540,6 +540,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	displaySalaryScaleInSharedApplications: DynamicInput = {
+		key: 'display_salary_scale_in_shared_applications',
+		label: 'technical_settings.display_salary_scale_in_shared_applications',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	multiFactorAuthentication: DynamicInput = {
 		key: 'multi_factor_authentication',
 		label: 'technical_settings.mfa_enable',
@@ -1011,6 +1022,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	recruiterNotificationOfferApproval: DynamicInput = {
+		key: 'enable_recruiter_notification_on_offer_approval',
+		label: 'technical_settings.recruiter_notification_offer_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
 		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
@@ -1437,6 +1458,18 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	allowHiringManagersGroupAsInterviewers: DynamicInput = {
+		key: 'allow_hiring_managers_group_as_interviewers',
+		label: 'technical_settings.allow_hiring_managers_group_as_interviewers',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	pictureSize: DynamicInput = {
 		key: 'picture_size',
 		label: 'technical_settings.picture_size',
@@ -2034,6 +2067,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
 				multi_factor_authentication_through_email_user_types,
@@ -2071,6 +2105,7 @@ export class SettingsFormComponent implements OnInit {
 				translations,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				allow_skip_evaluation_question,
@@ -2107,6 +2142,7 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_general_comments_required,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				registration_form_categories_enabled,
@@ -2143,7 +2179,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
@@ -2204,7 +2240,7 @@ export class SettingsFormComponent implements OnInit {
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
 					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
-					google_ai_cv_parser,
+					groq_ai_cv_parser,
 				};
 			}
 
@@ -2321,6 +2357,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_full_job_details = show_full_job_details;
 			formValue.hide_salary_scale = hide_salary_scale;
 			formValue.hide_salary_expectations_in_shared_applicants = !!hide_salary_expectations_in_shared_applicants;
+			formValue.display_salary_scale_in_shared_applications = !!display_salary_scale_in_shared_applications;
 			formValue.multi_factor_authentication = multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
@@ -2366,6 +2403,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = company_website;
 			formValue.enable_salary_range = enable_salary_range;
 			formValue.rejected_offers_reshare_enabled = rejected_offers_reshare_enabled;
+			formValue.enable_recruiter_notification_on_offer_approval = enable_recruiter_notification_on_offer_approval;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
@@ -2418,6 +2456,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_general_comments_required = evaluation_form_general_comments_required;
 			formValue.outlook_provider_url = outlook_provider_url;
 			formValue.enable_automatic_years_of_experience_calculation = enable_automatic_years_of_experience_calculation;
+			formValue.allow_hiring_managers_group_as_interviewers = allow_hiring_managers_group_as_interviewers;
 			formValue.hide_jobs_status_from_candidate_side = hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = hide_job_request_action;
 			formValue.registration_form_categories_enabled = registration_form_categories_enabled;
@@ -2766,8 +2805,10 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -2812,6 +2853,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,
@@ -2853,7 +2895,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
@@ -3052,8 +3094,10 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				notify_candidate,
@@ -3110,6 +3154,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time: !!token_refresh_enabled ? token_expiry_time : SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,
@@ -3146,7 +3191,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				linkedin_job_posting_url,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,

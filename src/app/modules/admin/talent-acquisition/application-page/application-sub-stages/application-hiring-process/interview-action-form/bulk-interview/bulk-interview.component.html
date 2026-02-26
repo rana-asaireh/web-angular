@@ -272,7 +272,14 @@
 												selectedInterviewerObject: selectedInterviewersObject[i]
 											})
 										"
-										label="talent_acquisition.interviewers"
+										[label]="
+											selectedInterviewersObject[i]?.type ===
+												INTERVIEW_GROUP_TYPE.SPECIAL_GROUP ||
+											selectedInterviewersObject[i]?.interviewer_group?.type ===
+												INTERVIEW_GROUP_TYPE.SPECIAL_GROUP
+												? 'talent_acquisition.hiring_managers'
+												: 'talent_acquisition.interviewers'
+										"
 										class="mb-2"
 										(clicked)="openInterviewersGroupModal({ index: i })"
 									></hyr-button>

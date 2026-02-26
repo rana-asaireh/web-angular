@@ -33,3 +33,8 @@ export const INTERVIEW_TYPE_ICONS = {
 	[INTERVIEW_CHANNEL.ONLINE]: 'ri-mac-fill',
 	[INTERVIEW_CHANNEL.TELEPHONIC]: 'ri-phone-fill',
 };
+
+export const INTERVIEW_GROUP_TYPE = {
+	SPECIAL_GROUP: 'special_group',
+	ADMIN_GROUP: 'admin_group',
+};

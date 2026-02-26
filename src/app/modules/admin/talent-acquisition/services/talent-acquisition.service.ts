@@ -44,7 +44,7 @@ import {
 	interviewerSuggestedDatesList,
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, MODAL_TYPE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -66,7 +66,7 @@ import { CandidateData } from '@shared/models/agency.model';
 import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CHECKLIST_FILE_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { BulkCvDownloadPayload, JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
@@ -78,7 +78,11 @@ import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
 import { Params } from '@angular/router';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { StepModel } from '@shared/models/org-structure';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -104,6 +108,7 @@ export class TalentAcquisitionService {
 		private extraFieldsService: ExtraFieldsService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private fullNamePipe: FullNamePipe,
+		private inputsGenertaorService: InputsGeneratorService,
 	) {
 		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
 	}
@@ -451,6 +456,20 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadJobseekerCV(cvFormData: { jobseeker: CandidateData }): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadJobseekerCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {
@@ -643,6 +662,8 @@ export class TalentAcquisitionService {
 								admins: interviewerGroupValue.admins?.map(({ _id }) => _id),
 								_id: interviewerGroupValue._id,
 								name: (interviewerGroupValue as UserGroup).name,
+								require_all_interviewers_to_submit_evaluation:
+									interviewerGroupValue.require_all_interviewers_to_submit_evaluation,
 							},
 					  }
 					: { interviewer };
@@ -1355,7 +1376,12 @@ export class TalentAcquisitionService {
 	}
 
 	getInterviewerLabel({ interviewer }: { interviewer: Interviewer | InterviewerSuggestedDatesItem }): string {
-		if (interviewer?.interviewer_group || ('type' in interviewer && interviewer?.type === 'admin_group')) {
+		if (
+			interviewer?.interviewer_group ||
+			('type' in interviewer &&
+				(interviewer?.type === INTERVIEW_GROUP_TYPE.ADMIN_GROUP ||
+					interviewer?.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP))
+		) {
 			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
 			return `${groupName} (${this.translateService.instant('interview.group')})`;
 		}
@@ -1436,11 +1462,128 @@ export class TalentAcquisitionService {
 		return !!jobPost?.stages_clone?.some(stage => stage?.actions?.[0]?.name === STAGE_ACTIONS.WEIGHTED_FORM);
 	}
 
+	getSalaryScaleStepperDetails({ application }: { application: Applicant }): StepModel[] {
+		return (application?.salary_scale_units?.length
+			? // this salary scale units will be fetched from job offers and stored in application salary_scale_units
+			  // if salary_scale_units is empty, then fetch from job_post
+			  application.salary_scale_units
+			: application.job_post?.extra_details?.salary_scale_units
+		)?.map(salaryScaleUnit => {
+			return {
+				levelName: salaryScaleUnit?.level?.name,
+				unitName: this.getFieldTranslation?.transform(salaryScaleUnit),
+			};
+		});
+	}
+
 	downloadBulkCvs({ payload }: { payload: BulkCvDownloadPayload }) {
 		this.http.post(apiPaths.admin.talentAcquisition.bulkCvDownload, payload).subscribe(() => {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('man_power_plan.generating_report'),
 			});
+		});
+	}
+
+	deleteApplicationDocument({
+		applicationId,
+		documentId,
+	}: {
+		applicationId: string;
+		documentId: string;
+	}): Observable<{}> {
+		return this.http.delete(
+			apiPaths.admin.talentAcquisition.deleteDocument
+				.replace('{id}', applicationId)
+				.replace('{documentId}', documentId),
+		);
+	}
+
+	uploadDocument({ applicationId, payload }: { applicationId: string; payload: FormData }): Observable<{}> {
+		return this.http.post(apiPaths.admin.talentAcquisition.uploadDocument.replace('{id}', applicationId), payload);
+	}
+
+	openUploadDocumentModal({ applicationId, isSubmitted }: { applicationId: string; isSubmitted: () => void }): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		const componentInstance = modalRef.componentInstance;
+		componentInstance.header = 'talent_acquisition.upload_document';
+		componentInstance.submitLabel = 'others.upload';
+		componentInstance.type = MODAL_TYPES.FORM;
+		componentInstance.closeModalOnSubmit = false;
+		componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
+		componentInstance.inputs = [
+			{
+				key: 'name',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'talent_acquisition.document_name',
+				validations: { exists: true },
+			},
+			{
+				key: 'file',
+				type: INPUT_BUILDER_TYPES.UPLOAD,
+				label: 'talent_acquisition.document',
+				config: {
+					hideTopLabel: true,
+					accept: Object.values(CHECKLIST_FILE_TYPES).join(','),
+					extensions: this.inputsGenertaorService.generateFileExtensions({
+						acceptTypes: Object.values(CHECKLIST_FILE_TYPES),
+					}),
+				},
+				validations: { exists: true },
+			},
+		];
+
+		componentInstance.formSubmitted.subscribe((payload: FormData) => {
+			componentInstance.isLoading = true;
+			this.uploadDocument({
+				applicationId,
+				payload,
+			}).subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.document_uploaded_successfully'),
+					});
+					isSubmitted();
+					modalRef.close();
+				},
+				() => {
+					componentInstance.isLoading = false;
+				},
+			);
+		});
+	}
+
+	openDeleteDocumentModal({
+		applicationId,
+		documentId,
+		isSubmitted,
+	}: {
+		applicationId: string;
+		documentId: string;
+		isSubmitted: () => void;
+	}): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		const componentInstance = modalRef.componentInstance;
+		componentInstance.header = 'talent_acquisition.delete_document';
+		componentInstance.body = this.translateService.instant('talent_acquisition.delete_document_confirmation');
+		componentInstance.closeModalOnSubmit = false;
+
+		componentInstance.formSubmitted.subscribe(() => {
+			componentInstance.isLoading = true;
+			this.deleteApplicationDocument({
+				applicationId,
+				documentId,
+			}).subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.document_deleted_successfully'),
+					});
+					isSubmitted();
+					modalRef.close();
+				},
+				() => {
+					componentInstance.isLoading = false;
+				},
+			);
 		});
 	}
 }

@@ -43,6 +43,10 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
+
+		const isHiringManagerAllowedAsInterviewers =
+			websiteSettings.allow_hiring_managers_group_as_interviewers &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
 		const canViewUsersGroupTab = this.currentUserService.hasPermission(ADMIN_ROLES.USER_GROUP_LIST);
 
 		const shouldShowAllJobs = !websiteSettings?.hide_jobs_from_candidate_side;
@@ -125,7 +129,9 @@ export class MainNavMenuService {
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin() ||
 							this.currentUserService.isSiteEmployer() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE),
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE) ||
+							isHiringManagerAllowedAsInterviewers,
+
 						children: [
 							{
 								title: 'fields_list.upcoming_interviews',
@@ -156,7 +162,8 @@ export class MainNavMenuService {
 									websiteSettings.enable_interviewer_suggested_dates &&
 									(this.currentUserService.isSuperAdmin() ||
 										this.currentUserService.isSiteEmployer() ||
-										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
+										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+										isHiringManagerAllowedAsInterviewers),
 							},
 							{
 								title: 'talent_acquisition.pending_interview_scheduling',
@@ -391,26 +398,33 @@ export class MainNavMenuService {
 				// TODO:: this need to be discussed
 				children: [
 					{
-						title: 'settings.admin.users.user_roles',
-						link: '/admin/roles',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
-					},
-					{
 						title: 'settings.admin.users',
 						link: '/admin/users',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST) ||
+							canViewUsersGroupTab,
 
-						...((delegation_feature || canViewUsersGroupTab) && {
+						...((delegation_feature ||
+							canViewUsersGroupTab ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST)) && {
 							children: [
 								{
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
-									hasPermission: true,
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+								},
+								{
+									title: 'settings.admin.users.user_roles',
+									link: '/admin/roles',
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 								},
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: delegation_feature,
+									hasPermission:
+										delegation_feature &&
+										this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 								},
 								{
 									title: 'settings.admin.users_group.title',

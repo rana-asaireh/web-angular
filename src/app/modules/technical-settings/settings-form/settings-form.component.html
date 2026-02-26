@@ -210,6 +210,13 @@
 							<hyr-dynamic-input-painter [inputData]="enableInterviewPdfExport" [formGroup]="formGroup">
 							</hyr-dynamic-input-painter>
 						</div>
+						<div class="my-3 d-flex">
+							<hyr-dynamic-input-painter
+								[inputData]="allowHiringManagersGroupAsInterviewers"
+								[formGroup]="formGroup"
+							>
+							</hyr-dynamic-input-painter>
+						</div>
 						<div class="my-3">
 							<hyr-form-input
 								[input]="interviewTimeZone"
@@ -418,6 +425,10 @@
 					<hyr-dynamic-input-painter
 						[formGroup]="formGroup"
 						[inputData]="hideSalaryExpectationsInSharedApplicants"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="displaySalaryScaleInSharedApplications"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
 						[formGroup]="formGroup"
@@ -697,10 +708,7 @@
 					</div>
 					<div class="my-3">
 						<hr />
-						<hyr-google-ai-cv-parser
-							[formGroup]="formGroup"
-							[websiteSettings]="websiteSettings"
-						></hyr-google-ai-cv-parser>
+						<hyr-groq-ai-cv-parser [formGroup]="formGroup"></hyr-groq-ai-cv-parser>
 					</div>
 					<hr />
 					<h6>
@@ -953,6 +961,12 @@
 					<h6 class="fs-16">
 						{{ 'technical_settings.offer_letters_settings' | translate }}
 					</h6>
+					<div class="my-3">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="recruiterNotificationOfferApproval"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="my-3">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"

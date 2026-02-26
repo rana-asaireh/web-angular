@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -80,7 +90,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private offerDetailsFormService: OfferDetailsFormService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private ref: ChangeDetectorRef,
 	) {}
+
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -934,12 +946,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				numberOfDecimalDigits: this.numberOfDecimalDigits,
 				targetLanguage: LANGUAGE.EN,
 			});
-			if (language === LANGUAGE.AR) {
-				const currencyName = defaultCurrency
-					? this.defaultCurrency?.translations?.AR?.name
-					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${formattedValue}`;
-			}
 
 			const currencySource = defaultCurrency
 				? this.defaultCurrency?.abbreviation ?? ''
@@ -1167,6 +1173,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelChanged(): void {
 		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
+		this.ref.detectChanges();
 		const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
 			salaryScaleUnitsformGroupValue: this.formGroup.value.salaryScaleLevels,
 			salaryScaleLevels: this.salaryScaleLevels,
@@ -1779,6 +1786,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (offer) {
 			// replace offer variables
+			offer = `<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } </style>${offer}`;
 			variablesToReplace.forEach((item: { name: string | RegExp; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});

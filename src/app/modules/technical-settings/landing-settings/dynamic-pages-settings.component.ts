@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,7 +17,7 @@ import { DynamicPageService } from '@v2/static-pages/services/dynamic-page.servi
 	templateUrl: './dynamic-pages-settings.component.html',
 	styleUrls: ['./dynamic-pages-settings.component.scss'],
 })
-export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
+export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit, OnDestroy {
 	@ViewChild('htmlEditor') private htmlEditor!: ElementRef<HTMLElement>;
 	@ViewChild('javascriptEditor') private javascriptEditor!: ElementRef<HTMLElement>;
 	formGroup: FormGroup = new FormGroup({});
@@ -75,18 +75,29 @@ export class DynamicPagesSettingsComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		if (this.htmlEditor && this.javascriptEditor) {
-			ace.config.set('fontSize', '14px');
 			ace.config.set('basePath', '/assets/ace');
 			ace.config.set('workerPath', '/assets/ace');
 
 			this.htmlEditorContent = ace.edit(this.htmlEditor.nativeElement);
 			this.javascriptEditorContent = ace.edit(this.javascriptEditor.nativeElement);
 
-			[this.htmlEditorContent, this.javascriptEditorContent].forEach((editor: Editor) => {
-				editor.setTheme('ace/theme/twilight');
-				editor.session.setMode('ace/mode/html');
+			this.htmlEditorContent.setOptions({
+				theme: 'ace/theme/twilight',
+				mode: 'ace/mode/html',
+				fontSize: '14px',
+			});
+
+			this.javascriptEditorContent.setOptions({
+				theme: 'ace/theme/twilight',
+				mode: 'ace/mode/javascript',
+				fontSize: '14px',
 			});
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.htmlEditorContent?.destroy();
+		this.javascriptEditorContent?.destroy();
 	}
 
 	getDynamicPages({ isFirstLoad = false }: { isFirstLoad?: boolean }): void {
