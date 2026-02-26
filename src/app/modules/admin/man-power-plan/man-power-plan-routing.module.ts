@@ -29,54 +29,75 @@ import { JobsBudgetVacancyApprovalGuard } from './job-posts-list/guards/job-budg
 import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
 import { SHARED_OFFERS_TYPES } from '@shared/constants/general';
 import { PublishedJobsGuard } from '@modules/admin/man-power-plan/job-posts-list/guards/business-partner-jobs.guard';
+import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
 const routes: Routes = [
 	{
 		path: '',
 		component: JobsRoutingListComponent,
-		canActivate: [],
+		canActivate: [ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB },
 		children: [
-			{ path: '', component: JobsBudgetVacanciesV2Component, canActivate: [JobTabsGuard, JobsGuard] },
+			{
+				path: '',
+				component: JobsBudgetVacanciesV2Component,
+				canActivate: [JobTabsGuard, JobsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+			},
 			{
 				path: 'budget-vacancies',
 				component: JobsBudgetVacanciesV2Component,
-				canActivate: [JobTabsGuard, JobsGuard],
+				canActivate: [JobTabsGuard, JobsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 			},
 			{
 				path: 'budget-vacancy-approval',
 				component: JobsBudgetVacancyApprovalV2Component,
-				canActivate: [JobsBudgetVacancyApprovalGuard],
+				canActivate: [JobsBudgetVacancyApprovalGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 			},
 			{
 				path: 'jobs-requisitions',
 				component: JobsRequisitionsV2Component,
-				canActivate: [JobTabsGuard, JobsRequisitionsGuard],
+				canActivate: [JobTabsGuard, JobsRequisitionsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 			},
 			{
 				path: 'published-jobs',
 				component: PublishedPostWrapperV2Component,
-				canActivate: [JobTabsGuard, PublishedJobsGuard],
+				canActivate: [JobTabsGuard, PublishedJobsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 			},
 			{
 				path: 'interviews/suggested-dates-request',
 				component: SuggestionDateRequestListComponent,
-				canActivate: [JobTabsGuard, SuggestionDateRequestGuard],
+				canActivate: [JobTabsGuard, SuggestionDateRequestGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.INTERVIEWS_SCREEN },
 			},
 			{
 				path: 'interviews/pending-interviews-scheduling',
 				component: PendingInterviewsSchedulingComponent,
-				canActivate: [PendingInterviewSchedulingGuard],
+				canActivate: [PendingInterviewSchedulingGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.INTERVIEWS_SCREEN },
 			},
-			{ path: 'interviews/:interviewType', component: InterviewsV2Component, canActivate: [JobTabsGuard] },
+			{
+				path: 'interviews/:interviewType',
+				component: InterviewsV2Component,
+				canActivate: [JobTabsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.INTERVIEWS_SCREEN },
+			},
 
 			{
 				path: 'shared-profiles',
 				component: SharedProfileV2Component,
-				canActivate: [JobTabsGuard, ViewSharedProfilesGuard],
+				canActivate: [JobTabsGuard, ViewSharedProfilesGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.SHARED_PROFILE_SCREEN },
 			},
 			{
 				path: 'shared-offers',
-				canActivate: [JobTabsGuard],
+				canActivate: [JobTabsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.SHARED_OFFERS_SCREEN },
 				children: [
 					{
 						path: 'offer-requisitions',
@@ -92,7 +113,8 @@ const routes: Routes = [
 			},
 			{
 				path: 'shared-applicants',
-				canActivate: [JobTabsGuard],
+				canActivate: [JobTabsGuard, ScreenVisibilityGuard],
+				data: { screenKey: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN },
 				children: [
 					{
 						path: 'pending',
@@ -108,14 +130,31 @@ const routes: Routes = [
 			},
 		],
 	},
-	{ path: 'new/add-vacancy', component: JobSubmitV2Component, canActivate: [JobCreateGuard] },
-	{ path: 'new/suggest-vacancy', component: JobSubmitV2Component, canActivate: [JobSuggestGuard] },
-	{ path: 'new/suggest-vacancy/:id', component: JobSubmitV2Component, canActivate: [JobConvertGuard] },
-	{ path: 'new/edit-vacancy/:id', component: JobSubmitV2Component, canActivate: [JobUpdateGuard] },
-	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
-	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
-	{ path: 'suggest-vacancy', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
-	{ path: 'suggest-vacancy/:id', component: JobSubmitComponent, canActivate: [JobConvertGuard] },
+
+	{
+		path: 'add-vacancy',
+		component: JobSubmitComponent,
+		canActivate: [JobSuggestGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
+	{
+		path: 'edit-vacancy/:id',
+		component: JobSubmitComponent,
+		canActivate: [JobUpdateGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
+	{
+		path: 'suggest-vacancy',
+		component: JobSubmitComponent,
+		canActivate: [JobSuggestGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
+	{
+		path: 'suggest-vacancy/:id',
+		component: JobSubmitComponent,
+		canActivate: [JobUpdateGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
 
 	{ path: 'details', component: JobDetailsV2Component },
 	{ path: 'job-details/:id', component: JobDetailsComponent },

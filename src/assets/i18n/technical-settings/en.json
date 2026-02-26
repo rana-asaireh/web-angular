@@ -6,6 +6,7 @@
         "power_bi_api_key_successfully_generated": "Power BI API Key has been successfully generated",
         "api_key_generated": "Generate New Key",
         "client_email":"Client Email",
+        "screen_visibility":"Screen Visibility",
         "project_id":"Project ID",
         "private_key":"Private Key",
         "display_salary_scale_in_shared_applications" : "Display Salary Scale in Shared Applications",
