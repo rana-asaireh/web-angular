@@ -481,7 +481,7 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.COMPANY:
-				return '/graduate-search';
+				return '/graduates';
 
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
