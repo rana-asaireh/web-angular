@@ -11,15 +11,21 @@ import { DropdownListGuard } from './dropdown-list.guard';
 import { DropdownValuesListGuard } from './dropdown-values-list.guard';
 import { MultiEmployerComponent } from './multi-employer/multi-employer.component';
 import { IsSiteManagerGuard } from 'src/app/app-guards/is-site-manager-guard/is-site-manager-guard.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
 		path: 'job-seeker',
 		component: JobSeekerComponent,
 		children: JobSeekerRoutes,
-		canActivate: [DropdownValuesListGuard],
+		canActivate: [DropdownValuesListGuard, NewVersionNavigationGuard],
 	},
-	{ path: 'job-post', component: JobPostComponent, children: JobPostRoutes, canActivate: [DropdownValuesListGuard] },
+	{
+		path: 'job-post',
+		component: JobPostComponent,
+		children: JobPostRoutes,
+		canActivate: [DropdownValuesListGuard, NewVersionNavigationGuard],
+	},
 	{
 		path: 'internal-database',
 		component: JobPostComponent,

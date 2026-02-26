@@ -10,6 +10,7 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES, ROUTES_JOBS } from '@shared/con
 import { User } from '@shared/models/user.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { JobSeekerJobsService } from '@modules/job-seeker/jobs/job-seeker-jobs.service';
+import { AuthService } from '@modules/auth/auth.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,13 +22,18 @@ export class MainNavMenuService {
 	userData?: User;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService, public jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		public jobSeekerJobsService: JobSeekerJobsService,
+		private authService: AuthService,
+	) {}
 
 	dictionaryCategories: string[] = [];
 
 	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		const { delegation_feature } = websiteSettings;
 		this.userData = this.currentUserService?.getUserData()?.user;
+		const userSettingsLink = this.authService.getUserSettingsDefaultRoute();
 		const canViewBudgetedVacancies =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
@@ -59,6 +65,7 @@ export class MainNavMenuService {
 				title: 'dashboard.dashboard',
 				id: '1',
 				icon: 'ri-dashboard-3-line',
+				tablerIcon: 'dashboard',
 				children: [],
 				link: this.currentUserService.getDashboardDefaultPage(),
 				userType: USER_TYPES.ADMIN,
@@ -75,6 +82,7 @@ export class MainNavMenuService {
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-line',
+				tablerIcon: 'briefcase',
 				link: this.getJobsDefaultPage(),
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
@@ -264,6 +272,7 @@ export class MainNavMenuService {
 				title: 'man_power_plan.jobs',
 				id: '4',
 				icon: 'ri-briefcase-line',
+				tablerIcon: 'briefcase',
 				children: [
 					{
 						title: 'job_seeker.all_jobs',
@@ -295,8 +304,10 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '5',
 				icon: 'ri-settings-2-line',
+				tablerIcon: 'settings',
 				children: [],
-				link: '/user-settings/change-password',
+
+				link: userSettingsLink,
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -305,6 +316,7 @@ export class MainNavMenuService {
 				title: 'talent_acquisition.folders',
 				id: '6',
 				icon: 'ri-folder-line',
+				tablerIcon: 'folder',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -315,6 +327,7 @@ export class MainNavMenuService {
 				title: 'agency.agencies',
 				id: '7',
 				icon: 'ri-building-4-line',
+				tablerIcon: 'building',
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
@@ -328,6 +341,7 @@ export class MainNavMenuService {
 				title: 'candidate_search.candidate_search',
 				id: '8',
 				icon: 'ri-user-3-line',
+				tablerIcon: 'user',
 				children: [],
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
@@ -341,6 +355,7 @@ export class MainNavMenuService {
 				title: 'career_fair_events.career_fair_events',
 				id: '9',
 				icon: 'ri-graduation-cap-line',
+				tablerIcon: 'school',
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
@@ -357,6 +372,7 @@ export class MainNavMenuService {
 				title: 'multi_employer.employers',
 				id: '17',
 				icon: 'ri-building-4-line',
+				tablerIcon: 'building',
 				children: [],
 				link: '/admin/multi-employer/company',
 				userType: USER_TYPES.ADMIN,
@@ -386,31 +402,39 @@ export class MainNavMenuService {
 				title: 'others.settings',
 				id: '10',
 				icon: 'ri-settings-2-line',
+				tablerIcon: 'settings',
 				link: `/admin/users${delegation_feature || canViewUsersGroupTab ? '/list' : ''}`,
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
 				children: [
 					{
-						title: 'settings.admin.users.user_roles',
-						link: '/admin/roles',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
-					},
-					{
 						title: 'settings.admin.users',
 						link: '/admin/users',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST) ||
+							canViewUsersGroupTab,
 
-						...((delegation_feature || canViewUsersGroupTab) && {
+						...((delegation_feature ||
+							canViewUsersGroupTab ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST)) && {
 							children: [
 								{
 									title: 'settings.admin.users',
 									link: '/admin/users/list',
-									hasPermission: true,
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
+								},
+								{
+									title: 'settings.admin.users.user_roles',
+									link: '/admin/roles',
+									hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 								},
 								{
 									title: 'settings.admin.granted_delegation',
 									link: '/admin/users/granted-users',
-									hasPermission: delegation_feature,
+									hasPermission:
+										delegation_feature &&
+										this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 								},
 								{
 									title: 'settings.admin.users_group.title',
@@ -542,6 +566,11 @@ export class MainNavMenuService {
 										link: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
 										hasPermission:
 											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
+									},
+									{
+										title: 'settings.dropdown_values.referral_relationship',
+										link: '/admin/dropdown-values/job-seeker/referral-relationship',
+										hasPermission: websiteSettings.show_referred_candidates_from_candidate_side,
 									},
 								],
 							},
@@ -1193,8 +1222,25 @@ export class MainNavMenuService {
 		);
 		if (settingsNavItem) {
 			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
+			settingsNavItem.link = this.getFirstPermissionLink({ children: settingsNavItem.children }) || '';
 		}
 		return mainNavItems;
+	}
+
+	private getFirstPermissionLink({ children }: { children: any[] }): string | undefined {
+		for (const child of children) {
+			if (child.hasPermission) {
+				if (!child?.children?.length) {
+					return child.link;
+				} else {
+					const link = this.getFirstPermissionLink({ children: child.children });
+					if (link) {
+						return link;
+					}
+				}
+			}
+		}
+		return undefined;
 	}
 
 	//TODO: to try unify with getUserDefaultPage function

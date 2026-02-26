@@ -333,8 +333,8 @@ export const apiPaths = {
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
 			currencies: {
-				list: `${environment.apiPath}/currency`,
-				get: environment.apiPath + '/currency/{id}',
+				list: `${environment.apiPath}/currencies`,
+				get: environment.apiPath + '/currencies/{id}',
 			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
@@ -387,6 +387,9 @@ export const apiPaths = {
 				create: environment.apiPath + '/company-types',
 				delete: environment.apiPath + '/company-types/{id}?type={type}',
 				update: environment.apiPath + '/company-types/{id}?type={type}',
+			},
+			referralRelationship: {
+				list: environment.apiPath + '/referral-relationship?type={type}',
 			},
 			companyClassification: {
 				get: environment.apiPath + '/company-classifications/{id}?type={type}',
@@ -1025,7 +1028,7 @@ export const apiPaths = {
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
-		getAll: `${environment.apiPath}/currency`,
+		getAll: `${environment.apiPath}/currencies`,
 	},
 	currencyExchange: {
 		getAll: `${environment.apiPath}/currency-exchange`,

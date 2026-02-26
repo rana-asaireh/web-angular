@@ -30,7 +30,7 @@ const routes: Routes = [
 	{
 		path: 'offer-letter',
 		component: OfferLettersListComponent,
-		canActivate: [OfferLetterListGuard],
+		canActivate: [OfferLetterListGuard, NewVersionNavigationGuard],
 		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
 	},
 	{
@@ -63,9 +63,21 @@ const routes: Routes = [
 		canActivate: [RoutingDocUpdateGuard],
 		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
 	},
-	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
-	{ path: 'salary-scale/structure', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
-	{ path: 'salary-scale/salary-range', component: SalaryRangeComponent, canActivate: [SalaryRangeListGuard] },
+	{
+		path: 'salary-scale/units',
+		component: SalaryScaleUnitsComponent,
+		canActivate: [SalaryScaleUnitsListGuard, NewVersionNavigationGuard],
+	},
+	{
+		path: 'salary-scale/structure',
+		component: SalaryScaleStructureComponent,
+		canActivate: [UpdateSalaryScaleGuard, NewVersionNavigationGuard],
+	},
+	{
+		path: 'salary-scale/salary-range',
+		component: SalaryRangeComponent,
+		canActivate: [SalaryRangeListGuard, NewVersionNavigationGuard],
+	},
 	{ path: 'salary-scale/benefits', component: SalaryBenefitsListComponent, canActivate: [SalaryBenefitsListGuard] },
 	{
 		path: 'salary-scale/benefits/submit',

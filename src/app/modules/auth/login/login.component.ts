@@ -84,6 +84,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	uaePassLoginProvider?: ServiceProvider;
 	isUaePass = false;
 	SSO = LOGIN_PROVIDERS.SSO;
+	signupRoute = '';
 
 	constructor(
 		private authService: AuthService,
@@ -137,6 +138,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.signupRoute = this.authService.getSignupRoute({
+			isMultiEmployerEnabled: this.websiteSettings?.multi_employer_enabled,
+		});
 		this.isDefaultAuthVisible =
 			this.websiteSettings.login_and_signup_section_visibility ||
 			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
