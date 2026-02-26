@@ -15,6 +15,7 @@
         "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",
         "you_are_about_to_permanently_delete":"أنت على وشك حذف العناصر من النظام بشكل دائم. لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد عن طريق إدخال كلمة المرور الخاصة بك أدناه",
         "enable_all_applicants_score_view" :"تفعيل عرض درجات جميع المتقدمين",
+        "enable_interview_type_selection_for_hiring_manager" :"تمكين اختيار نوع المقابلة لمدير التوظيف",
         "allow_hiring_managers_group_as_interviewers" : "السماح لمسؤولي التوظيف باختيار مجموعة مديري التوظيف كمقابلين",
         "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
         "power_bi": "Power BI",

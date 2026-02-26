@@ -304,12 +304,13 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 		this.setSharedProfileActionModalLoading({ isLoading: true });
 		if (action) {
 			this.talentAcquisitionService
-				.acceptApplicant(
-					this.application._id,
-					data.comment,
-					{ dates: data.dates, timezone: data.timezone },
-					this.approver._id,
-				)
+				.acceptApplicant({
+					applicant: this.application._id,
+					reason: data.comment,
+					dates: { dates: data.dates, timezone: data.timezone },
+					approverId: this.approver._id,
+					interviewType: data.interviewType,
+				})
 				.subscribe(() => {
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.profile_accepted_successfully'),

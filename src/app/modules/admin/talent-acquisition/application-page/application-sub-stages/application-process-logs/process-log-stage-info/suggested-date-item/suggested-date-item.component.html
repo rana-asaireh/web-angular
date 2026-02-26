@@ -1,4 +1,12 @@
-<div class="d-flex p-2 fs-12 border-solid-green bg-success-10 text-darker-green rounded">
+<div class="d-flex align-items-center p-2 fs-12 border-solid-green bg-success-10 text-darker-green rounded">
+	<i
+		*ngIf="suggestedInterviewType"
+		[ngClass]="interviewTypeIcons[suggestedInterviewType]"
+		class="p-1 bg-white rounded text-darker-green text-darker-green cursor-pointer mr-1"
+		[ngbPopover]="interviewTranslationKeys[suggestedInterviewType] | translate"
+		triggers="mouseenter:mouseleave"
+		popoverClass="popover-sm"
+	></i>
 	<hyr-date [date]="date"></hyr-date>
 	<span>
 		{{ ('others.comma_v4' | translate) + ('interview.timezone.' + timezone | translate) }}
