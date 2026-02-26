@@ -211,7 +211,6 @@ export interface WebsiteSettings {
 	hide_salary_expectations_in_shared_applicants: boolean;
 	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
-	screen: ScreenVisibility[];
 	screen_visibility: Record<string, boolean>;
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
