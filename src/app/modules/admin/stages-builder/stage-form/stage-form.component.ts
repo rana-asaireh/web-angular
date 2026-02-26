@@ -653,6 +653,7 @@ export class StageFormComponent implements OnInit {
 					customEmails: this.customEmails,
 					criteriaFields: this.criteriaFields,
 					joiningDates: this.selectedJoiningDates,
+					templateId: this.templateId,
 				}),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(

@@ -648,7 +648,6 @@
         "confirm_move_to_internal_data_hub": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى مركز البيانات الداخلي؟",
         "moved_to_internal_data_hub_successfully": "تم النقل إلى مركز البيانات الداخلي بنجاح!",
         "moved_to_internal_database_successfully": "تم النقل إلى قاعدة البيانات الداخلية بنجاح!",
-        "calculate_benchmark": "حساب المعيار",
         "project": "المشروع",
         "job_title": "المسمى الوظيفي",
         "calculate": "احسب",

@@ -372,6 +372,9 @@
         "IMAGE": "Images",
         "VIDEO": "Videos",
         "subject": "الموضوع",
-        "limited_alignment": "مطابقة محدودة"
+        "limited_alignment": "مطابقة محدودة",
+        "Summary": "ملخّص",
+        "Current job type": "نوع الوظيفة الحالية"
+ 
     }
 }

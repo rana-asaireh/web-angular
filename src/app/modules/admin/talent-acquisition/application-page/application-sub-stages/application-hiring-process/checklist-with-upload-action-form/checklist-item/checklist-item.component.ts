@@ -1395,6 +1395,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.approvers = this.item.can_confirm || [];
 		modal.componentInstance.recruiters = this.jobPost?.basic_details?.recruiters || [];
 		modal.componentInstance.hiringManagers = this.jobPost?.basic_details?.hiring_managers || [];
+		modal.componentInstance.agency = this.application?.shared_with;
 	}
 
 	openReasonModal(): void {

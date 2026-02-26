@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-vacancy-analysis',
@@ -22,7 +21,7 @@ export class VacancyAnalysisComponent implements OnInit {
 		public paginationService: PaginationService,
 		private route: ActivatedRoute,
 		private dashboardV2Service: DashboardV2Service,
-		private filtersV2Service: FiltersV2Service,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -54,7 +53,7 @@ export class VacancyAnalysisComponent implements OnInit {
 
 	reset($event: FormGroup): void {
 		$event.reset();
-		this.filtersV2Service.deleteQueryParameterFromCurrentRoute({ filterNames: ['term'] });
+		this.router.navigate([], { queryParams: {} });
 	}
 
 	changePage(event: any): void {
