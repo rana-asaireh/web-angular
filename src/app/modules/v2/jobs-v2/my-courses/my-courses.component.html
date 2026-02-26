@@ -20,9 +20,9 @@
 				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
 			<hyr-my-course-item
-				[jobItem]="jobItem"
-				*ngFor="let jobItem of myJobsList?.docs"
-				(myJobsUpdated)="loadMyJobs(paginationService.pagination.page)"
+				[courseItem]="courseItem"
+				*ngFor="let courseItem of myJobsList?.docs"
+				(myJobsUpdated)="loadMyCourses(paginationService.pagination.page)"
 			></hyr-my-course-item>
 			<hyr-pagination
 				*ngIf="myJobsList"

@@ -1,28 +1,25 @@
 <hyr-primary-card-wrapper [withPadding]="false" class="text-left">
 	<ng-template #headerTemplate>
-		<h6 class="font-weight-bolder">{{ jobPostTitle }}</h6>
+		<h6 class="font-weight-bolder">{{ courseItem.course | getFieldTranslation: 'title' }}</h6>
 		<div class="d-flex w-100 flex-wrap row-gap-2 justify-content-between">
 			<div class="col-12 col-lg-4 p-0">
 				<span class="d-flex fs-14 mb-1 text-secondary">
-					{{ jobItem?.job_post?.extra_details?.job_city | joinArray
-					}}<span *ngIf="jobItem?.job_post?.extra_details?.job_country?.job_post">{{
+					{{ courseItem?.course?.city?.translations?.[language]?.job_post}}
+					<span class="mr-1" *ngIf="courseItem?.course?.country?.job_post">{{
 						'others.comma_v4' | translate
 					}}</span>
-					{{ jobItem?.job_post?.extra_details?.job_country?.translations?.[language]?.job_post }}
+					{{ courseItem?.course?.country?.translations?.[language]?.job_post }}
 				</span>
 				<span class="d-flex mb-1 d-flex fs-14 text-secondary">
 					{{ 'job_seeker.posted_on_v1' | translate }}
 					<span class="ml-1">
-						<hyr-date [date]="jobItem?.job_post?.publishing_date" [formatType]="'date'"></hyr-date>
+						<hyr-date [date]="courseItem?.course?.start_date" [formatType]="'date'"></hyr-date>
 					</span>
 				</span>
 				<span class="d-flex mb-1 fs-14 text-secondary">
 					{{ 'job_seeker.closes_on_v1' | translate }}
 					<span class="ml-1">
-						<hyr-date
-							[date]="jobItem?.job_post?.extra_details?.expiry_date"
-							[formatType]="'date'"
-						></hyr-date>
+						<hyr-date [date]="courseItem?.course?.end_date" [formatType]="'date'"></hyr-date>
 					</span>
 				</span>
 			</div>
@@ -33,8 +30,28 @@
 					[ngTemplateOutlet]="detailsCard"
 					[ngTemplateOutletContext]="{
 						$implicit: {
-							title: 'CATEGORY',
-							value: 'Business',
+							title: 'man_power_plan.course.location',
+							value: 'man_power_plan.course.' + courseItem.course.location_type | translate,
+							icon: 'ri-navigation-line'
+						}
+					}"
+				></ng-container>
+				<ng-container
+					[ngTemplateOutlet]="detailsCard"
+					[ngTemplateOutletContext]="{
+						$implicit: {
+							title: 'man_power_plan.course.sector',
+							value: courseItem.course.sector | getFieldTranslation: 'job_seeker',
+							icon: 'ri-function-line'
+						}
+					}"
+				></ng-container>
+				<ng-container
+					[ngTemplateOutlet]="detailsCard"
+					[ngTemplateOutletContext]="{
+						$implicit: {
+							title: 'man_power_plan.course.duration',
+							value: courseItem.course.program_duration,
 							icon: 'ri-time-line'
 						}
 					}"
@@ -43,29 +60,9 @@
 					[ngTemplateOutlet]="detailsCard"
 					[ngTemplateOutletContext]="{
 						$implicit: {
-							title: 'LEVEL',
-							value: 'Business',
-							icon: 'ri-time-line'
-						}
-					}"
-				></ng-container>
-				<ng-container
-					[ngTemplateOutlet]="detailsCard"
-					[ngTemplateOutletContext]="{
-						$implicit: {
-							title: 'DURATION',
-							value: 'Business',
-							icon: 'ri-time-line'
-						}
-					}"
-				></ng-container>
-				<ng-container
-					[ngTemplateOutlet]="detailsCard"
-					[ngTemplateOutletContext]="{
-						$implicit: {
-							title: 'LANGUAGE',
-							value: 'Business',
-							icon: 'ri-time-line'
+							title: 'man_power_plan.course.language',
+							value: jobLanguages,
+							icon: 'ri-global-line'
 						}
 					}"
 				></ng-container>
@@ -73,22 +70,11 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="stepper-container border-top" *ngIf="canSeeStages">
-			<div class="p-3">
-				<hyr-arrow-stepper
-					[steps]="jobItem?.job_post?.stages_clone"
-					size="sm"
-					[activatePrevious]="true"
-					[activeStepIndex]="getActiveStageIndex()"
-				></hyr-arrow-stepper>
-			</div>
-		</div>
 		<div
 			class="d-flex flex-wrap-reverse row-gap-2 justify-content-between p-3 align-items-baseline cursor-pointer"
 			[ngClass]="{ 'border-bottom': !isCollapsed }"
 			(click)="collapse.toggle()"
 			*ngIf="
-				isStage(stageActions.TEST) ||
 				isStage(stageActions.INTERVIEW) ||
 				isStage(stageActions.CHECKLIST_WITH_UPLOAD) ||
 				isStage(stageActions.OFFER_CYCLE) ||
@@ -117,7 +103,7 @@
 			<div class="d-flex flex-wrap py-3 px-3" *ngIf="isStage(stageActions.INTERVIEW)">
 				<hyr-job-interview-stage
 					[ngClass]="[interviewStage?.interview?.details?.response ? 'w-100' : 'col-12 col-xl-7 px-0']"
-					[jobItem]="jobItem"
+					[jobItem]="courseItem"
 					[rejectedInterview]="rejectedInterview"
 					[acceptedInterview]="acceptedInterview"
 					(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
@@ -147,13 +133,13 @@
 				</div>
 			</div>
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
-				<hyr-my-job-selected-stage [jobItem]="jobItem" [hasChecklistItems]="hasChecklistItems">
+				<hyr-my-job-selected-stage [jobItem]="courseItem" [hasChecklistItems]="hasChecklistItems">
 					></hyr-my-job-selected-stage
 				>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.OFFER_CYCLE)">
 				<hyr-my-job-offer-stage
-					[jobItem]="jobItem"
+					[jobItem]="courseItem"
 					[currentStage]="currentStage"
 					(offerUpdated)="myJobsUpdated.emit()"
 					[websiteSettings]="websiteSettings"
@@ -162,10 +148,11 @@
 
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 				<hyr-checklist-with-upload-action-form
-					*ngIf="jobItem.job_post.stages_clone"
+					*ngIf="courseItem.job_post.stages_clone"
 					[currentStage]="currentStage"
-					[application]="jobItem"
-					[jobPost]="jobItem.job_post"
+					[isCourses]="true"
+					[application]="courseItem"
+					[jobPost]="courseItem.job_post"
 					(checklistLoaded)="onChecklistLoaded({ hasItems: $event })"
 				>
 					></hyr-checklist-with-upload-action-form
@@ -174,13 +161,13 @@
 			<div *ngIf="isStage(stageActions.ASSESSMENT)">
 				<hyr-my-job-assessment-stage
 					[currentStage]="currentStage"
-					[application]="jobItem"
+					[application]="courseItem"
 				></hyr-my-job-assessment-stage>
 			</div>
 			<div *ngIf="isStage(stageActions.SHL)" class="d-flex flex-column pt-2">
 				<hyr-shl-integration-item
 					class="pb-3 px-3"
-					*ngFor="let shl of jobItem?.shl_integration"
+					*ngFor="let shl of courseItem?.shl_integration"
 					[shlIntegrationItem]="shl"
 				></hyr-shl-integration-item>
 			</div>
@@ -190,7 +177,7 @@
 
 <ng-template #detailsCard let-data>
 	<div class="col-5 col-xl-3 p-0">
-		<h6 class="text-secondary">{{ data.title | translate }}</h6>
+		<h6 class="text-secondary text-uppercase">{{ data.title | translate }}</h6>
 		<div class="d-flex align-items-center border bg-gray-light rounded-lg p-2">
 			<i class="fs-18 text-primary mr-1" [ngClass]="data.icon"></i>
 			<span class="font-weight-bold">

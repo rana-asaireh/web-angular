@@ -3,8 +3,17 @@
         "multi_approval": "الموافقة المتعددة",
         "send_to_unsuccessful":"ارسال الى الطلبات غير الناجحة",
         "courses": "الدورات",
+        "location" :"الموقع",
 		"my_courses": "دوراتي",
 		"all_courses": "جميع الدورات",
+        "course":{
+            "location": "الموقع",
+            "sector" :"القطاع",
+            "duration":"المدة",
+            "language": "اللغة",
+            "online" : "أونلاين",
+            "onsite":"حضوري"
+        },
         "perform_action_on_jobs_message_hint": "النظام سينفّذ الإجراء فقط للوظائف التي يمكنك {{action}}.",
         "approve_action": "الموافقة عليها",
         "reject_action": "رفضها",
