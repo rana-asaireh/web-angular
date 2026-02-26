@@ -37,18 +37,24 @@
 						[ngbNavItem]="section.id"
 						*ngIf="section.icon && section.userType === userType && section.hasPermission && isSomeChildrenHavePermission({ section }) &&
 				    	(websiteSettings.hide_jobs_from_candidate_side ? section.link !== '/job-seeker/jobs' : true)"
-						(click)="activateSection(section)"
+						(click)="!NEW_VERSION_ROUTES_MAPPER?.[section.link || ''] && activateSection(section)"
 						class="d-flex align-items-center mt-3 cursor-pointer w-100"
 						[ngbTooltip]="isCollapsed && (section.title || '' | translate)"
 					>
 						<a
 							ngbNavLink
-							[routerLink]="!!section.link ? section.link : null"
+							[routerLink]="!!section.link && !NEW_VERSION_ROUTES_MAPPER?.[section.link || ''] ? section.link : null"
 							class="d-flex align-items-center text-decoration-none p-2 nav-anchor-tag gap-2 text-gray-light2"
 							[class.justify-content-center]="isCollapsed"
 							[class.w-100]="!isCollapsed"
+							(click)="NEW_VERSION_ROUTES_MAPPER?.[section.link || ''] && toggleChild(NEW_VERSION_ROUTES_MAPPER?.[section.link || ''])"
 						>
-							<i class="fs-24 icon-show" [ngClass]="section.icon ? section.icon : ''"></i>
+							<i
+								*ngIf="!section.tablerIcon"
+								class="fs-24 icon-show"
+								[ngClass]="section.icon ? section.icon : ''"
+							></i>
+							<i-tabler *ngIf="section.tablerIcon" [name]="section.tablerIcon"></i-tabler>
 							<span *ngIf="!isCollapsed" id="nav-label" class="font-weight-bold fs-16">{{
 								section.title || '' | translate
 							}}</span>

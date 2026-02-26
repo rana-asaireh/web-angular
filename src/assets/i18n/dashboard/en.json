@@ -3,6 +3,7 @@
     "applied_date": "Applied Date",
     "sign_offer_date":"Sign Offer Date",
     "interview_date" :"Interview Date",
+    "referral_relationship":"Referral Relationship",
     "job_code" : "Job Code",
     "candidate_joining_date":"Candidate Joining Date",
     "job_id": "Job Id",

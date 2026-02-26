@@ -18,7 +18,8 @@ export class TextComponent implements OnInit {
 
 	generateClasses() {
 		this.classes = {
-			'text-truncate-one-line': this.withTruncate,
+			'text-truncate-one-line word-break-all': this.withTruncate,
+			'break-word': !this.withTruncate,
 			'text-capitalize': this.capitalize,
 			'font-weight-bold': this.bold,
 		};

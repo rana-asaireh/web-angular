@@ -31,6 +31,7 @@ import { Subscription } from 'rxjs';
 
 import { RecaptchaService } from '../recaptcha.service';
 import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
+import { GlobalSyncService } from '@shared/services/global-sync.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -83,6 +84,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	uaePassLoginProvider?: ServiceProvider;
 	isUaePass = false;
 	SSO = LOGIN_PROVIDERS.SSO;
+	signupRoute = '';
 
 	constructor(
 		private authService: AuthService,
@@ -97,6 +99,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private ngZone: NgZone,
 		private websiteSettingsService: WebsiteSettingsService,
 		private recaptchaService: RecaptchaService,
+		private globalSync: GlobalSyncService,
 	) {}
 
 	ngOnInit(): void {
@@ -135,6 +138,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.signupRoute = this.authService.getSignupRoute({
+			isMultiEmployerEnabled: this.websiteSettings?.multi_employer_enabled,
+		});
 		this.isDefaultAuthVisible =
 			this.websiteSettings.login_and_signup_section_visibility ||
 			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
@@ -427,6 +433,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 					});
 				}
 				this.isLoading = false;
+				this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 			},
 			error => {
 				this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
@@ -516,9 +523,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 
 	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUserService.setUserData(data, rememberMe, true, true, () => {
+		this.currentUserService.setUserData(data, rememberMe, true, () => {
 			this.currentUserService.pushLoginEventToDataLayer();
 			this.authService.onLoginPassed(this.returnUrl);
+			this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 		});
 	}
 

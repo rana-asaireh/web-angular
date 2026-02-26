@@ -5,8 +5,10 @@
         "private_key":"المفتاح السري",
         "processor_id":"معرف المعالج",
         "location":"الموقع",
-        "google_ai_cv_parser":"محلل السيرة الذاتية لذكاء جوجل الاصطناعي",
-        "use_google_ai_as_primary":"استخدام ذكاء جوجل الاصطناعي أولًا",
+        "groq_ai_cv_parser":"محلل السيرة الذاتية لذكاء جروك الاصطناعي",
+        "use_groq_ai_as_primary":"استخدام ذكاء جروك الاصطناعي أولًا",
+        "api_link": "رابط API",
+        "api_key": "مفتاح API",
         "delete_records_by_ids" : "حذف السجلات بواسطة المعرفات",
         "delete_records" : "حذف السجلات",
         "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",
@@ -414,6 +416,21 @@
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
         },
-        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول",
+        "email_log": {
+            "title": "سجل البريد الإلكتروني",
+            "subject": "الموضوع",
+            "receiver_name": "اسم المستلم",
+            "email": "البريد الإلكتروني",
+            "status": "الحالة",
+            "sent_at": "تاريخ الإرسال",
+            "view": "عرض",
+            "delivered": "تم الإرسال",
+            "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
+            "pending": "قيد الانتظار",
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
+        }
     }
 }

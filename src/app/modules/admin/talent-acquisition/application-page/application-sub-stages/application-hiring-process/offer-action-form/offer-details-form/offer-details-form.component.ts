@@ -934,12 +934,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				numberOfDecimalDigits: this.numberOfDecimalDigits,
 				targetLanguage: LANGUAGE.EN,
 			});
-			if (language === LANGUAGE.AR) {
-				const currencyName = defaultCurrency
-					? this.defaultCurrency?.translations?.AR?.name
-					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${formattedValue}`;
-			}
 
 			const currencySource = defaultCurrency
 				? this.defaultCurrency?.abbreviation ?? ''
@@ -1779,6 +1773,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (offer) {
 			// replace offer variables
+			offer = `<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } </style>${offer}`;
 			variablesToReplace.forEach((item: { name: string | RegExp; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});

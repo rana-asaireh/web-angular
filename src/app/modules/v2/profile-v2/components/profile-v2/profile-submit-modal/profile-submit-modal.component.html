@@ -3,6 +3,7 @@
 		<hyr-registration-form-section-form
 			[registrationSection]="schema"
 			[formSections]="[schema]"
+			[activeStepNumber]="(fields?.complete_step || 1) + 1"
 			[sectionIndex]="0"
 			[registrationFormStep]="RegistrationFormStep"
 			[sectionsFormArray]="sectionFormArray"

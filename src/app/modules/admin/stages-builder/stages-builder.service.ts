@@ -116,6 +116,16 @@ export class StagesBuilderService {
 		);
 	}
 
+	reOrderStageCategory({ id, categoryId, order }: { id: string; categoryId: string; order: number }): Observable<{}> {
+		return this.http.put(
+			`${apiPaths.admin.stagesBuilder.reOrderCategory
+				.replace('{id}', id)
+				.replace('{categoryId}', categoryId)
+				.replace('{order}', order.toString())}`,
+			{},
+		);
+	}
+
 	loadActions(): Observable<StageAction[]> {
 		return this.http.get<StageAction[]>(`${apiPaths.admin.stagesBuilder.getActions}`);
 	}
@@ -140,6 +150,10 @@ export class StagesBuilderService {
 
 	createTemplate(template: StageTemplate): Observable<StageTemplate> {
 		return this.http.post<StageTemplate>(apiPaths.admin.stagesBuilder.templates.create, template);
+	}
+
+	copyStageTemplate({ body }: { body: StageTemplate & { stage_template_id: string } }): Observable<StageTemplate> {
+		return this.http.post<StageTemplate>(apiPaths.admin.stagesBuilder.templates.copy, body);
 	}
 
 	updateTemplate(id: string, template: StageTemplate): Observable<StageTemplate> {

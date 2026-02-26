@@ -78,6 +78,7 @@
 					<div class="d-flex flex-column flex-md-row gap-1 p-3">
 						<div>
 							<hyr-profile-image
+								[objectFit]="'object-fit-cover'"
 								[profileLink]="application?.jobseeker?.profile_picture"
 								[height]="159"
 								[width]="159"
@@ -117,6 +118,10 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
+
+
+
+
 
 
 

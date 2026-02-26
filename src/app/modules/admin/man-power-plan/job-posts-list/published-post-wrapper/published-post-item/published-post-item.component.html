@@ -78,13 +78,15 @@
 							background="bg-gold-100"
 							[user]="jobPost.created_by"
 							[delegatee]="jobPost.created_by.delegatee"
+							[withTruncate]="true"
 						></hyr-name-container>
 					</div>
 
 					<div class="my-1 text-color">
 						{{ 'man_power_plan.relates_to' | translate }}
-						{{ jobPost?.basic_details?.org_structure | getFieldTranslation }}
+						<hyr-text [text]="jobPost?.basic_details?.org_structure | getFieldTranslation"></hyr-text>
 					</div>
+
 					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>

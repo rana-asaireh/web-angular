@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthService } from '@modules/auth/auth.service';
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -14,15 +15,20 @@ export class LoginBarComponent implements OnInit {
 	websiteSettings: WebsiteSettings | undefined;
 	GOOGLE_TAGS_EVENTS = GOOGLE_TAGS_EVENTS;
 	isSignUpShown = false;
+	signupRoute = '';
 	constructor(
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isSignUpShown = this.websiteSettings?.login_and_signup_section_visibility;
+		this.signupRoute = this.authService.getSignupRoute({
+			isMultiEmployerEnabled: this.websiteSettings?.multi_employer_enabled,
+		});
 	}
 
 	pushDataLayer({ event }: { event: Event }): void {

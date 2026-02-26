@@ -8,17 +8,14 @@
 
 	<body>
 		<script
-			src="https://alcdn.msauth.net/browser/2.16.1/js/msal-browser.min.js"
-			integrity="sha384-bPBovDNeUf0pJstTMwF5tqVhjDS5DZPtI1qFzQI9ooDIAnK8ZCYox9HowDsKvz4i"
-			crossorigin="anonymous"
-			referrerpolicy="no-referrer"
+			src="../msal/msal-browser.min.js"
 		></script>
 		<script>
 			const MSAL_CLIENT_Id = 'MSAL_CLIENT_Id';
 			const MSAL_AUTHORITY = 'MSAL_AUTHORITY';
 			const msalAuthChannel = new BroadcastChannel('msal');
 
-			window.msauth = (id, authority) => {
+			window.msauth = async (id, authority) => {
 				localStorage.setItem(MSAL_CLIENT_Id, id);
 				localStorage.setItem(MSAL_AUTHORITY, authority);
 				const msalInstance = new msal.PublicClientApplication({
@@ -27,6 +24,7 @@
 						...(authority ? { authority } : {})
 					},
 				});
+				await msalInstance.initialize();
 				msalInstance.loginRedirect({
 					scopes: ['user.read', 'calendars.readwrite'],
 				});
@@ -38,7 +36,7 @@
 				window.close();
 			}
 
-			const loadToken = () => {
+			const loadToken = async () => {
 				const id = localStorage.getItem(MSAL_CLIENT_Id);
 				const authority = localStorage.getItem(MSAL_AUTHORITY)
 				if (id) {
@@ -48,6 +46,8 @@
 							...(authority ? { authority } : {})
 						},
 					});
+
+					await msalInstance.initialize();
 
 					msalInstance
 						.handleRedirectPromise()

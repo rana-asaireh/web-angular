@@ -5,8 +5,10 @@
         "private_key":"Private Key",
         "processor_id":"Processor ID",
         "location":"Location",
-        "google_ai_cv_parser":"Google AI CV Parser",
-        "use_google_ai_as_primary":"Use Google AI as primary",
+        "groq_ai_cv_parser":"Groq AI CV Parser",
+        "use_groq_ai_as_primary":"Use Groq AI as primary",
+        "api_link": "API Link",
+        "api_key": "API Key",
         "delete_records_by_ids" : "Delete Records by IDs",
         "delete_records" : "Delete Records",
         "ids_deleted_successfully" : "IDs deleted successfully",
@@ -414,6 +416,21 @@
             "complete_percent": "Complete Percent",
             "download_report": "Download Report"
         },
-        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email"
+        "share_rejection_reason_enabled": "Enable Rejection Reason in Unsuccessful Email",
+        "email_log": {
+            "title": "Email Log",
+            "subject": "Subject",
+            "receiver_name": "Receiver Name",
+            "email": "Email",
+            "status": "Status",
+            "sent_at": "Sent At",
+            "view": "View",
+            "delivered": "Delivered",
+            "failed": "Failed",
+            "cancelled": "Cancelled",
+            "pending": "Pending",
+            "export_to_excel": "Export to Excel",
+            "content": "Content"
+        }
     }
 }
