@@ -6,6 +6,7 @@
 
 import { IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 import { getCurrentLanguage } from './helpers';
+import { apiPaths } from '@shared/api-paths';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
@@ -34,7 +35,7 @@ export function downloadFile(fileUlr: string, fileName?: string): void {
 
 export function viewFile({ fileKey }: { fileKey: string }): void {
 	const lang = getCurrentLanguage();
-	window.open(`/${lang}/files/download?fileKey=${fileKey}`, '_blank');
+	window.open(apiPaths.files.downloadFile({ fileKey, lang }), '_blank');
 }
 
 export function isVideo(file: string): boolean {

@@ -143,6 +143,6 @@ export class FilesService {
 	getFilePathWithParams({ fileKey, params = {} }: { fileKey: string; params?: Params }): string {
 		const queryParams = new URLSearchParams(params).toString();
 		const lang = getCurrentLanguage();
-		return `/${lang}/files/download?fileKey=${fileKey}&${queryParams}`;
+		return apiPaths.files.downloadFile({ fileKey, lang, queryParams });
 	}
 }
