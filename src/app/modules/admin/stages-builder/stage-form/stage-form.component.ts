@@ -40,6 +40,7 @@ import { JoiningDateFieldService } from '@shared/services/joining-date-field.ser
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { objectDeepCopy } from '@shared/utilities/object';
 import { generateDateObject } from '@shared/utilities/dates';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -510,7 +511,7 @@ export class StageFormComponent implements OnInit {
 								custom_emails,
 								is_exportable,
 								salary_scale_units,
-								dynamic_doc_emails,
+								send_by_email,
 								order,
 								cc_stakeholders,
 								cc_stakeholders_emails,
@@ -572,7 +573,7 @@ export class StageFormComponent implements OnInit {
 									is_exportable,
 									salary_scale_units,
 									is_sensitive_data,
-									dynamic_doc_emails,
+									send_by_email,
 									incharge_levels,
 									order,
 									cc_stakeholders,
@@ -919,6 +920,14 @@ export class StageFormComponent implements OnInit {
 			bcc_stakeholders: !!(
 				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
 			),
+			...(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE) && {
+				send_by_email: {
+					send_attachment: !!checkListItem?.send_by_email?.send_attachment,
+					roles: checkListItem?.send_by_email?.roles || [],
+					emails: checkListItem?.send_by_email?.emails || [],
+					custom_email: checkListItem?.send_by_email?.custom_email || null,
+				},
+			}),
 		};
 	}
 

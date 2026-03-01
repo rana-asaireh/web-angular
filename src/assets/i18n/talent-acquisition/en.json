@@ -816,6 +816,7 @@
         "following_interviewers_are_unavailable": "The following interviewers are unavailable",
         "assessment_history": "Assessment History",
         "update_approvers": "Update Approvers",
+        "update_approvers_notify_users": "Update Approvers / Notify Users",
         "update_and_share_approvers": "Update and share with approvers",
         "admin":"Admin",
         "show_approvers":"Show Approvers",
