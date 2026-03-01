@@ -889,6 +889,8 @@ export const apiPaths = {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
+		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',

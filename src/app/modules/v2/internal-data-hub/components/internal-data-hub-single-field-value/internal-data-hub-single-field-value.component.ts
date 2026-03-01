@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
@@ -16,6 +17,7 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 	fieldValue = '';
 	translationPrefix = '';
 	currentLanguage = getCurrentLanguage();
+	fileUrl = '';
 
 	constructor(private getFieldTranslation: getFieldTranslationPipe) {}
 
@@ -38,5 +40,9 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 				this.getFieldTranslation.transform(value, 'name');
 		}
 		this.fieldValue = value;
+
+		if (this.InternalDataHubFieldView.type === INPUT_BUILDER_TYPES.UPLOAD) {
+			this.fileUrl = apiPaths.files.downloadFile({ fileKey: value, lang: this.currentLanguage });
+		}
 	}
 }
