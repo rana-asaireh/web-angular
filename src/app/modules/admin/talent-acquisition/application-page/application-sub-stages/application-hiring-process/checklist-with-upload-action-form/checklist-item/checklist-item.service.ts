@@ -323,13 +323,13 @@ export class ChecklistItemService {
 		approvers,
 		allowedRoles,
 		canUserAct,
-		isPreFiltered,
+		isCompletedActionsView,
 	}: {
 		item: CheckListItem;
 		approvers: string[];
 		allowedRoles: string[];
 		canUserAct: boolean;
-		isPreFiltered: boolean;
+		isCompletedActionsView: boolean;
 	}): boolean {
 		const isActionAllowed = [
 			CHECKLIST_STATUS_CODE.WAITING,
@@ -341,18 +341,21 @@ export class ChecklistItemService {
 			[CHECKLIST_STATUS_CODE.PENDING].includes(item.current_approver.approved) &&
 			approvers.some(approver => allowedRoles.includes(approver));
 
-		return (canUserAct && isActionAllowed && !isPreFiltered) || (isPreFiltered && !isActionShowInSharedApplicants);
+		return (
+			(canUserAct && isActionAllowed && !isCompletedActionsView) ||
+			(isCompletedActionsView && !isActionShowInSharedApplicants)
+		);
 	}
 	private isChecklistItemPendingAction({
 		item,
 		jobPost,
 		shouldCheckStatus,
-		isPreFiltered,
+		isCompletedActionsView,
 	}: {
 		item: CheckListItem;
 		shouldCheckStatus?: boolean;
 		jobPost: JobPostGETModel;
-		isPreFiltered: boolean;
+		isCompletedActionsView: boolean;
 	}): boolean {
 		if (!shouldCheckStatus) {
 			return true;
@@ -384,10 +387,14 @@ export class ChecklistItemService {
 			);
 			if (item?.two_way_upload) {
 				const hasActions = !!item?.actions?.length;
+
 				const isActionAllowed =
-					(hasActions ? item?.incharge : item?.level1_incharge)?.some(incharge =>
-						allowedRoles.includes(incharge),
-					) || isSuperAdmin;
+					(hasActions
+						? isCompletedActionsView
+							? item?.incharge
+							: item?.level2_incharge
+						: item?.level1_incharge
+					)?.some(incharge => allowedRoles.includes(incharge)) || isSuperAdmin;
 				/* ---------- CURRENT APPROVER ---------- */
 				if (approvers?.length) {
 					return this.isCurrentApproverActionAllowed({
@@ -395,11 +402,11 @@ export class ChecklistItemService {
 						approvers,
 						allowedRoles,
 						canUserAct,
-						isPreFiltered,
+						isCompletedActionsView,
 					});
 				}
-				/* ---------- PREFILTERED ---------- */
-				if (isPreFiltered) {
+				/* ---------- COMPLETED ACTIONS VIEW ---------- */
+				if (isCompletedActionsView) {
 					return isActionAllowed;
 				}
 				const responseStatus = item?.actions?.[0]?.response?.status;
@@ -428,11 +435,11 @@ export class ChecklistItemService {
 				approvers,
 				allowedRoles,
 				canUserAct,
-				isPreFiltered,
+				isCompletedActionsView,
 			});
 		}
 		/* ---------------- CAN CONFIRM ---------------- */
-		if (item?.can_confirm?.length && !isPreFiltered) {
+		if (item?.can_confirm?.length && !isCompletedActionsView) {
 			const lastApprover = item.can_confirm[item.can_confirm.length - 1] as Approver;
 			const isActionAllowed = [
 				CHECKLIST_STATUS_CODE.PENDING,
@@ -444,11 +451,14 @@ export class ChecklistItemService {
 				lastApprover.approvers.some(approver => allowedRoles.includes(approver));
 			if (approvers?.length) {
 				return (
-					(canUserAct && isActionAllowed && !isPreFiltered) ||
-					(isPreFiltered && !isActionShowInSharedApplicants)
+					(canUserAct && isActionAllowed && !isCompletedActionsView) ||
+					(isCompletedActionsView && !isActionShowInSharedApplicants)
 				);
 			}
-			return (isActionAllowed && !isPreFiltered) || (isPreFiltered && !isActionShowInSharedApplicants);
+			return (
+				(isActionAllowed && !isCompletedActionsView) ||
+				(isCompletedActionsView && !isActionShowInSharedApplicants)
+			);
 		}
 		return false;
 	}
@@ -458,7 +468,7 @@ export class ChecklistItemService {
 		jobPost,
 		checklistValues,
 		withFilteration,
-		isPreFiltered = false,
+		isCompletedActionsView = false,
 		shouldCheckStatus = false,
 	}: {
 		category: ActionCategory;
@@ -466,7 +476,7 @@ export class ChecklistItemService {
 		jobPost: JobPostGETModel;
 		checklistValues: ChecklistResponse[];
 		withFilteration?: boolean;
-		isPreFiltered?: boolean;
+		isCompletedActionsView?: boolean;
 		shouldCheckStatus?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
@@ -514,7 +524,7 @@ export class ChecklistItemService {
 						item,
 						shouldCheckStatus,
 						jobPost,
-						isPreFiltered,
+						isCompletedActionsView,
 					});
 					return isPendingApproval && this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
