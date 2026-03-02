@@ -211,20 +211,52 @@ export class ChecklistItemService {
 		);
 	}
 
+	isCurrentUserApprovedChecklist({
+		checklistItem,
+		jobPost,
+	}: {
+		checklistItem: CheckListItem;
+		jobPost: JobPostGETModel | null;
+	}): boolean {
+		const userType = this.currentUserService.getUserType();
+		const roleAccessMap = {
+			[IN_CHARGE.RECRUITER]: this.canRecruiterViewChecklistItem({ jobPost }),
+			[IN_CHARGE.HIRING_MANAGER]: this.canHiringManagerViewChecklistItem({ jobPost }),
+			[IN_CHARGE.OFFICER]: this.currentUserService.isOnBoarding(),
+			[IN_CHARGE.AGENCY]: userType === USER_TYPES.AGENCY,
+			[IN_CHARGE.CANDIDATE]: userType === USER_TYPES.JOB_SEEKER,
+		};
+		const allowedRoles = Object.entries(roleAccessMap)
+			.filter(([_, hasAccess]) => hasAccess)
+			.map(([role]) => role);
+		return checklistItem.can_confirm
+			?.filter(level => level?.approved === CHECKLIST_STATUS_CODE.ACCEPTED) // approved true or false
+			?.some(
+				level =>
+					level.approvers?.some(inchargeUser => allowedRoles.includes(inchargeUser)) ||
+					level.officer_approvers?.some(officer => this.userId === officer._id),
+			);
+	}
+
 	showChecklistItem({
 		item,
 		jobPost,
 		application,
 		withFilteration,
+		isCompletedActionsView = false,
+		isPendingActionsView = false,
 	}: {
 		item: CheckListItem;
 		jobPost: JobPostGETModel | null;
 		application: Applicant;
 		withFilteration?: boolean;
+		isCompletedActionsView?: boolean;
+		isPendingActionsView?: boolean;
 	}): boolean {
 		const hasHiringProcessPermission = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
+		const isCurrentUserDidLastAction = item.actions?.[0]?.created_by?._id?._id === this.userId;
 		const isRecruiter = this.canRecruiterViewChecklistItem({ jobPost });
 		const isOfficer = this.currentUserService.isOnBoarding();
 		const isHiringManager = this.canHiringManagerViewChecklistItem({ jobPost });
@@ -240,7 +272,16 @@ export class ChecklistItemService {
 		) {
 			return hasHiringProcessPermission || isRecruiter;
 		}
-		if (item.actions?.[0]?.created_by?._id?._id === this.userId) {
+
+		if (isCompletedActionsView) {
+			return (
+				isCurrentUserDidLastAction ||
+				this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost }) ||
+				this.isCurrentUserApprovedChecklist({ checklistItem: item, jobPost })
+			);
+		}
+
+		if (!isPendingActionsView && isCurrentUserDidLastAction) {
 			return true;
 		}
 
@@ -252,7 +293,10 @@ export class ChecklistItemService {
 
 		if (isChecklistItemMatchedWithCandidateAndJobPost) {
 			//check if the current incharge user did the action before
-			if (this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })) {
+			if (
+				!isPendingActionsView &&
+				this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })
+			) {
 				return true;
 			}
 			// return true if the current user role is listed in the "incharge" roles
@@ -346,7 +390,7 @@ export class ChecklistItemService {
 			(isCompletedActionsView && !isActionShowInSharedApplicants)
 		);
 	}
-	private isChecklistItemPendingAction({
+	isChecklistItemPendingAction({
 		item,
 		jobPost,
 		shouldCheckStatus,
@@ -462,6 +506,7 @@ export class ChecklistItemService {
 		}
 		return false;
 	}
+
 	fillItems({
 		category,
 		application,
@@ -469,7 +514,7 @@ export class ChecklistItemService {
 		checklistValues,
 		withFilteration,
 		isCompletedActionsView = false,
-		shouldCheckStatus = false,
+		isPendingActionsView = false,
 	}: {
 		category: ActionCategory;
 		application: Applicant;
@@ -478,6 +523,7 @@ export class ChecklistItemService {
 		withFilteration?: boolean;
 		isCompletedActionsView?: boolean;
 		shouldCheckStatus?: boolean;
+		isPendingActionsView?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const matchedChecklistValue = checklistValues?.find(
@@ -520,13 +566,14 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-					const isPendingApproval = this.isChecklistItemPendingAction({
+					return this.showChecklistItem({
 						item,
-						shouldCheckStatus,
 						jobPost,
+						application,
+						withFilteration,
 						isCompletedActionsView,
+						isPendingActionsView,
 					});
-					return isPendingApproval && this.showChecklistItem({ item, jobPost, application, withFilteration });
 				}) || [],
 		};
 		return category;
