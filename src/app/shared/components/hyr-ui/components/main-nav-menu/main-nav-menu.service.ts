@@ -139,6 +139,12 @@ export class MainNavMenuService {
 								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)),
 					},
 					{
+						title: 'fields_list.courses',
+						link: '/admin/courses',
+						hasPermission: this.currentUserService.isSuperAdmin(),
+						// this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST), //TODO: to be added after api integration
+					},
+					{
 						title: 'fields_list.interviews',
 						link: `/admin/man-power-plan/interviews`,
 						hasPermission:

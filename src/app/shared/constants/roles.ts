@@ -392,6 +392,7 @@ export const ADMIN_ROLES = {
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
 	COMPANIES_LIST: 'clients_list',
+	COURSES_LIST: 'courses_list',
 };
 
 export const FIXED_ROLES = {
@@ -537,6 +538,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
 	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: '/admin/job-settings/job-vacancy-requisition',
 	[ADMIN_ROLES.COMPANIES_LIST]: '/admin/companies',
+	[ADMIN_ROLES.COURSES_LIST]: '/jobs/courses',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
