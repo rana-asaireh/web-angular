@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TechnicalSettingsService } from '@modules/technical-settings/services/technical-settings.service';
-import { myJobsSchema } from '@modules/v2/search/schemas/my-jobs-schema';
 import { FiltersV2Service } from '@modules/v2/search/services/filters-v2.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
@@ -11,6 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CoursesService } from '../courses.service';
+import { myCoursesSchema } from '@modules/v2/search/schemas/my-courses-schema';
 
 @Component({
 	selector: 'hyr-my-courses',
@@ -23,7 +23,7 @@ export class MyCoursesComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	myJobsSchema = [...myJobsSchema];
+	myJobsSchema = [...myCoursesSchema];
 	searchInputValue = '';
 	isMyJobsUpdated = false;
 	listOfCustomizedFilters?: { [key: string]: boolean };

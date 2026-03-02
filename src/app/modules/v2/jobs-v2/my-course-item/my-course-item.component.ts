@@ -71,14 +71,14 @@ export class MyCourseItemComponent implements OnInit {
 		this.comma = this.translateService.instant('others.comma_v4');
 		this.language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 		this.currentStage =
-			this.courseItem.course?.stages_clone?.find((stage: Stage) => {
+			this.courseItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage?._id === this.courseItem.current_stage.stage?._id;
 			}) || null;
 		this.lastOffer = this.courseItem.job_offers?.[
 			this.courseItem.job_offers?.findIndex(offer => offer.approved_by_jobseeker.joining_date)
 		];
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.courseItem);
-		this.removeJunkStageFromArrowStepperForJobSeeker(this.courseItem.course?.stages_clone || []);
+		this.removeJunkStageFromArrowStepperForJobSeeker(this.courseItem.job_post?.stages_clone || []);
 		this.getWebsiteSettings();
 		if (this.courseItem?.job_offers) {
 			this.activeOffer = this.courseItem.job_offers.find((offer: JobOffer) => {
@@ -89,7 +89,7 @@ export class MyCourseItemComponent implements OnInit {
 	}
 
 	getJobLanguages(): string {
-		return this.courseItem.course.languages
+		return this.courseItem.job_post?.preferable?.languages
 			.map(({ language }) => this.getFieldTranslations.transform(language, 'job_seeker'))
 			.join(this.comma);
 	}
@@ -106,7 +106,7 @@ export class MyCourseItemComponent implements OnInit {
 	replaceJunkStageWithUnsuccessfulStageIfNeeded(courseItem: Applicant): void {
 		if (this.currentStage?.order === STAGE_ORDER.JUNK) {
 			this.currentStage =
-				courseItem.course.stages_clone.find(stage => {
+				courseItem.job_post?.stages_clone.find(stage => {
 					return stage.order === STAGE_ORDER.UNSUCCESSFUL && this.currentStage?.order === STAGE_ORDER.JUNK;
 				}) || this.currentStage;
 		}
@@ -132,7 +132,7 @@ export class MyCourseItemComponent implements OnInit {
 	}
 
 	getActiveStageIndex(): number {
-		return this.courseItem.course?.stages_clone?.findIndex((stage: Stage) => {
+		return this.courseItem.job_post?.stages_clone?.findIndex((stage: Stage) => {
 			return this.currentStage?._id === stage._id;
 		});
 	}

@@ -5,7 +5,7 @@ import { City, Country } from '@shared/models/countries-and-cities.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
-import { Admin, JobPostGETModel, PreferablePopulatedLanguage } from './job-post.model';
+import { Admin, JobPostGETModel } from './job-post.model';
 import { Stage, StageAction, WeightedFormField } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
@@ -226,7 +226,6 @@ export interface Applicant {
 	_id: string;
 	jobseeker: JobSeeker;
 	job_post: JobPostGETModel;
-	course: CourseApplication;
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
 	scoring_criteria_percentage: number;
@@ -270,24 +269,6 @@ export interface Applicant {
 	shl_integration?: ShlIntegrationItemResponse[];
 	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
-}
-
-export interface CourseApplication {
-	_id: string;
-	country: Item;
-	city: Item;
-	sector: Item;
-	functional_area: Item;
-	training_partner?: string;
-	program_duration?: string;
-	start_date: Date;
-	end_date: Date;
-	description: string;
-	key_features: string;
-	main_objectives: string;
-	location_type: string;
-	languages: PreferablePopulatedLanguage[];
-	stages_clone: Stage[];
 }
 
 export interface AdvancedMatchingScore {
