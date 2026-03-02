@@ -75,6 +75,7 @@ export const OLD_PATHS = {
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
 	ALL_COURSES: '/job-seeker/courses/all-courses',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 };
 
 export const NEW_PATHS = {
@@ -152,6 +153,7 @@ export const NEW_PATHS = {
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
 	ALL_COURSES: '/jobseeker/courses/all-courses',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -230,4 +232,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
 	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 	[OLD_PATHS.ORG_STRUCTURE_SETTINGS]: NEW_PATHS.ORG_STRUCTURE_SETTINGS,
+	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 };
