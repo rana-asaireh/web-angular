@@ -514,6 +514,7 @@ export class ChecklistItemService {
 		checklistValues,
 		withFilteration,
 		isCompletedActionsView = false,
+		isPendingActionsView = false,
 	}: {
 		category: ActionCategory;
 		application: Applicant;
@@ -522,6 +523,7 @@ export class ChecklistItemService {
 		withFilteration?: boolean;
 		isCompletedActionsView?: boolean;
 		shouldCheckStatus?: boolean;
+		isPendingActionsView?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
 			const matchedChecklistValue = checklistValues?.find(
@@ -571,6 +573,7 @@ export class ChecklistItemService {
 						application,
 						withFilteration,
 						isCompletedActionsView,
+						isPendingActionsView,
 					});
 				}) || [],
 		};
