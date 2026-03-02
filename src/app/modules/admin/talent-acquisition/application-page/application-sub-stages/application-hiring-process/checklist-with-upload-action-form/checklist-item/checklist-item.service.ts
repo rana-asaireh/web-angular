@@ -230,7 +230,9 @@ export class ChecklistItemService {
 			.filter(([_, hasAccess]) => hasAccess)
 			.map(([role]) => role);
 		return checklistItem.can_confirm
-			?.filter(level => level?.approved === CHECKLIST_STATUS_CODE.ACCEPTED) // approved true or false
+			?.filter(level =>
+				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+			) // approved true or false
 			?.some(
 				level =>
 					level.approvers?.some(inchargeUser => allowedRoles.includes(inchargeUser)) ||
@@ -241,7 +243,9 @@ export class ChecklistItemService {
 	isChecklistCompleted({ item }: { item: CheckListItem }): boolean {
 		return (
 			(item.incharge_levels || []).every(level => level.status === CHECKLIST_INCHARGE_STATUS.COMPLETED) &&
-			(item.can_confirm || []).every(level => level.approved === CHECKLIST_STATUS_CODE.ACCEPTED)
+			(item.can_confirm || []).every(level =>
+				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+			)
 		);
 	}
 
