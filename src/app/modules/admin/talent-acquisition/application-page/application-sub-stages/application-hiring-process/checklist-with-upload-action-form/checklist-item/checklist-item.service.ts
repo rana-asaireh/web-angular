@@ -230,12 +230,23 @@ export class ChecklistItemService {
 			.filter(([_, hasAccess]) => hasAccess)
 			.map(([role]) => role);
 		return checklistItem.can_confirm
-			?.filter(level => level?.approved === CHECKLIST_STATUS_CODE.ACCEPTED) // approved true or false
+			?.filter(level =>
+				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+			) // approved true or false
 			?.some(
 				level =>
 					level.approvers?.some(inchargeUser => allowedRoles.includes(inchargeUser)) ||
 					level.officer_approvers?.some(officer => this.userId === officer._id),
 			);
+	}
+
+	isChecklistCompleted({ item }: { item: CheckListItem }): boolean {
+		return (
+			(item.incharge_levels || []).every(level => level.status === CHECKLIST_INCHARGE_STATUS.COMPLETED) &&
+			(item.can_confirm || []).every(level =>
+				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+			)
+		);
 	}
 
 	showChecklistItem({
@@ -271,6 +282,17 @@ export class ChecklistItemService {
 			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
 		) {
 			return hasHiringProcessPermission || isRecruiter;
+		}
+
+		if (isSuperAdmin) {
+			const isChecklistCompleted = this.isChecklistCompleted({ item });
+			if (isCompletedActionsView) {
+				return isChecklistCompleted;
+			}
+			if (isPendingActionsView) {
+				return !isChecklistCompleted;
+			}
+			return true;
 		}
 
 		if (isCompletedActionsView) {
