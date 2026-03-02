@@ -26,7 +26,7 @@ export class SharedApplicationService {
 		});
 		modal.componentInstance.editableMode = !isCompletedSharedApplicant;
 		modal.componentInstance.currentStage = currentStage;
-		modal.componentInstance.status = isCompletedSharedApplicant ? 'completed' : 'pending';
+		modal.componentInstance.status = isCompletedSharedApplicant ? 'completed' : '';
 		modal.componentInstance.application = applicant;
 		modal.componentInstance.withFilteration = true;
 		modal.componentInstance.jobPost = applicant.job_post;

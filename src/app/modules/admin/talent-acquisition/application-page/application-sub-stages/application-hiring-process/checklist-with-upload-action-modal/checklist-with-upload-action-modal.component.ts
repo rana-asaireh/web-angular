@@ -58,6 +58,8 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 					jobPost: this.jobPost,
 					checklistValues: this.checklistValues[category._id],
 					withFilteration: this.withFilteration,
+					shouldCheckStatus: true,
+					isPendingActionsView: true,
 				}),
 			);
 		}
