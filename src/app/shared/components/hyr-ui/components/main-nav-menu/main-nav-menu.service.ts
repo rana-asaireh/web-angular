@@ -314,7 +314,7 @@ export class MainNavMenuService {
 			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '5',
+				id: '6',
 				icon: 'ri-settings-2-line',
 				children: [],
 				link: '/user-settings/change-password',
