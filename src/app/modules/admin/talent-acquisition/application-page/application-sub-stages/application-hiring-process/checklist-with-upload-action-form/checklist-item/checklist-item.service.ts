@@ -238,6 +238,13 @@ export class ChecklistItemService {
 			);
 	}
 
+	isChecklistCompleted({ item }: { item: CheckListItem }): boolean {
+		return (
+			(item.incharge_levels || []).every(level => level.status === CHECKLIST_INCHARGE_STATUS.COMPLETED) &&
+			(item.can_confirm || []).every(level => level.approved === CHECKLIST_STATUS_CODE.ACCEPTED)
+		);
+	}
+
 	showChecklistItem({
 		item,
 		jobPost,
@@ -271,6 +278,17 @@ export class ChecklistItemService {
 			(assign_incharge_during_hiring_process && !defined_incharge?.defined)
 		) {
 			return hasHiringProcessPermission || isRecruiter;
+		}
+
+		if (isSuperAdmin) {
+			const isChecklistCompleted = this.isChecklistCompleted({ item });
+			if (isCompletedActionsView) {
+				return isChecklistCompleted;
+			}
+			if (isPendingActionsView) {
+				return !isChecklistCompleted;
+			}
+			return true;
 		}
 
 		if (isCompletedActionsView) {
