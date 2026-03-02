@@ -4,8 +4,8 @@
  * @param object object - Blob object to download
  */
 
-import { ActivatedRoute, Router } from '@angular/router';
 import { IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { getCurrentLanguage } from './helpers';
 import { apiPaths } from '@shared/api-paths';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
@@ -33,44 +33,9 @@ export function downloadFile(fileUlr: string, fileName?: string): void {
 	a.click();
 }
 
-function getUrl({
-	fileKey,
-	router,
-	queryParams,
-	route,
-	token,
-}: {
-	fileKey: string;
-	router?: Router;
-	queryParams: { fileKey: string; token?: string };
-	route?: ActivatedRoute;
-	token?: string;
-}) {
-	return isPdf(fileKey)
-		? `${apiPaths.files.getFile.replace('{file_key}', fileKey)}${token ? `&token=${token}` : ``}`
-		: router
-				?.createUrlTree([`/viewer`], {
-					queryParams,
-					relativeTo: route,
-				})
-				.toString();
-}
-
-export function viewFile({
-	fileKey,
-	route,
-	router,
-	token,
-}: {
-	fileKey: string;
-	route?: ActivatedRoute;
-	router?: Router;
-	token?: string;
-}): void {
-	const queryParams = { fileKey };
-
-	const url = getUrl({ fileKey, router, queryParams, route, token });
-	window.open(url, '_blank');
+export function viewFile({ fileKey }: { fileKey: string }): void {
+	const lang = getCurrentLanguage();
+	window.open(apiPaths.files.downloadFile({ fileKey, lang }), '_blank');
 }
 
 export function isVideo(file: string): boolean {
