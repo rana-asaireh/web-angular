@@ -25,11 +25,12 @@ const routes: Routes = [
 			{
 				path: 'layout',
 				component: SurveyBuilderLayoutListComponent,
-				canActivate: [SurveyBuilderLayoutListGuard],
+				canActivate: [SurveyBuilderLayoutListGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'theme',
 				component: SurveyBuilderThemeListComponent,
+				canActivate: [NewVersionNavigationGuard],
 			},
 		],
 	},

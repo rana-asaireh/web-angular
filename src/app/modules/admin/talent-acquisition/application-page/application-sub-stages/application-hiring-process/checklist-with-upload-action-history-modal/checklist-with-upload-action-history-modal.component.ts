@@ -19,6 +19,7 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 	@Input() currentStage!: Stage;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() editableMode = false;
+	@Input() status = '';
 	@Input() withFilteration = false;
 	isLoading = false;
 	checklistValues!: { [key: string]: ChecklistResponse[] };
@@ -41,26 +42,28 @@ export class ChecklistWithUploadActionHistoryModalComponent implements OnInit {
 	}
 	loadChecklistValues(): void {
 		this.isLoading = true;
-		this.checklistActionService.getAllChecklistValuesCompleted({ applicationId: this.application._id }).subscribe(
-			(response: ChecklistResponse[]) => {
-				this.checklistValues = response.reduce((results, item) => {
-					(results[item.category._id] = results[item.category._id] || []).push(item);
-					return results;
-				}, {});
-			},
-			() => {},
-			() => {
-				this.setStagesBeforeCurrentStageWithChecklist();
-				this.isLoading = false;
-			},
-		);
+		this.checklistActionService
+			.getAllChecklistValuesCompleted({ applicationId: this.application._id, status: this.status })
+			.subscribe(
+				(response: ChecklistResponse[]) => {
+					this.checklistValues = response.reduce((results, item) => {
+						(results[item.category._id] = results[item.category._id] || []).push(item);
+						return results;
+					}, {});
+				},
+				() => {},
+				() => {
+					this.setStagesBeforeCurrentStageWithChecklist();
+					this.isLoading = false;
+				},
+			);
 	}
 	private setStagesBeforeCurrentStageWithChecklist(): void {
 		const stagesClone = this.application.job_post.stages_clone;
 		const indexCurrentStage = stagesClone.findIndex(stage => stage._id === this.currentStage._id);
 		this.stagesBeforeCurrentStageWithChecklist = stagesClone.filter(
 			({ actions }, index) =>
-				index < indexCurrentStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
+				index <= indexCurrentStage && actions?.[0]?.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
 		this.checkIfAnyStageHasVisibleChecklists();
 	}

@@ -17,6 +17,7 @@ import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 import { EligibleCandidatesComponent } from '@modules/v2/search/components/eligible-candidates/eligible-candidates.component';
 import { EligibleCandidatesGuard } from './guards/eligible-candidates.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -29,7 +30,11 @@ const routes: Routes = [
 		component: EligibleCandidatesComponent,
 		canActivate: [EligibleCandidatesGuard],
 	},
-	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
+	{
+		path: 'folders',
+		component: FoldersComponent,
+		canActivate: [FoldersListGuard, NewVersionNavigationGuard],
+	},
 	{
 		path: 'folders/folder/:id',
 		component: CandidateSearchV2Component,

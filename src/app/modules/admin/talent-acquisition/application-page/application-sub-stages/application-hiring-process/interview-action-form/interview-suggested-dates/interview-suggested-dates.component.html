@@ -4,10 +4,21 @@
 			| translate: { time: translateTimeZone(suggestedDates?.timezone) }
 	}}
 </h3>
+
 <div class="d-flex w-100 flex-wrap mx-n1">
 	<div *ngFor="let date of suggestedDates?.dates" class="px-1">
-		<label class="px-3 py-2 fs-14 border-solid-green bg-success-10 text-darker-green rounded">
+		<div
+			class="d-flex align-items-center px-3 py-2 fs-14 border-solid-green bg-success-10 text-darker-green rounded"
+		>
+			<i
+				*ngIf="suggestedInterviewType"
+				[ngClass]="interviewTypeIcons[suggestedInterviewType]"
+				class="fs-18 p-1 bg-white rounded text-darker-green text-darker-green cursor-pointer mr-1"
+				[ngbPopover]="interviewTranslationKeys[suggestedInterviewType] | translate"
+				triggers="mouseenter:mouseleave"
+				popoverClass="popover-sm"
+			></i>
 			<hyr-date [date]="date" [gmt]="'GMT+'"></hyr-date>
-		</label>
+		</div>
 	</div>
 </div>
