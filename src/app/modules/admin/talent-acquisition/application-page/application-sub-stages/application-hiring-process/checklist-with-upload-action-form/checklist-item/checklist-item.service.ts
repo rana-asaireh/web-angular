@@ -281,7 +281,7 @@ export class ChecklistItemService {
 			);
 		}
 
-		if (isCurrentUserDidLastAction) {
+		if (!isPendingActionsView && isCurrentUserDidLastAction) {
 			return true;
 		}
 
@@ -294,7 +294,7 @@ export class ChecklistItemService {
 		if (isChecklistItemMatchedWithCandidateAndJobPost) {
 			//check if the current incharge user did the action before
 			if (
-				!isPendingActionsView ||
+				!isPendingActionsView &&
 				this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })
 			) {
 				return true;
@@ -566,7 +566,6 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-
 					return this.showChecklistItem({
 						item,
 						jobPost,
