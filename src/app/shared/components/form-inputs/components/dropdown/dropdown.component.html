@@ -51,6 +51,7 @@
 						class="search-box form-control shadow-none position-relative"
 						type="text"
 						(input)="searchInputUpdated($event)"
+						(keydown)="searchInputKeyDown($event)"
 						#searchBarElement
 					/>
 					<div
@@ -133,6 +134,7 @@
 						class="search-box form-control shadow-none position-relative"
 						type="text"
 						(input)="searchInputUpdated($event)"
+						(keydown)="searchInputKeyDown($event)"
 						#searchBarElement
 					/>
 					<div
