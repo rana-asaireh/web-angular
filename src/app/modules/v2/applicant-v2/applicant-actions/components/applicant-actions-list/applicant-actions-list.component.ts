@@ -28,8 +28,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
+import { viewFile } from '@shared/utilities/download-file';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../../../admin/talent-acquisition/services/download-profile.service';
 import { MoveToUnsuccessfulModalComponent } from '../../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
@@ -852,10 +851,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
 		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
 			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
-				downloadFile(
-					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-					data.file_key,
-				);
+				viewFile({ fileKey: data.file_key });
 			});
 		});
 	}
