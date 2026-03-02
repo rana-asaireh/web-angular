@@ -312,10 +312,12 @@ export class ChecklistItemService {
 			}
 
 			let isCurrentUserInchargeOrApprover = false;
-			const isUserCurrentApproverHasCanConfirm = this.jobPostListService.isUserCurrentApproverHasCanConfirm({
-				approvers: item?.can_confirm,
-				currentUserId: this.userId,
-			});
+			const isUserCurrentApproverHasCanConfirm =
+				!isPendingActionsView &&
+				this.jobPostListService.isUserCurrentApproverHasCanConfirm({
+					approvers: item?.can_confirm,
+					currentUserId: this.userId,
+				});
 
 			// check for recruiter
 			if (withFilteration && isRecruiter) {
