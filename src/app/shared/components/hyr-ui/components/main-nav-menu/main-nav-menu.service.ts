@@ -1250,11 +1250,13 @@ export class MainNavMenuService {
 			},
 		];
 
-		const settingsNavItem = mainNavItems.find(
-			mainNavItem => mainNavItem.section === 'settings' && mainNavItem.userType === USER_TYPES.ADMIN,
-		);
-		if (settingsNavItem) {
-			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
+		if (isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.SETTINGS })) {
+			const settingsNavItem = mainNavItems.find(
+				mainNavItem => mainNavItem.section === 'settings' && mainNavItem.userType === USER_TYPES.ADMIN,
+			);
+			if (settingsNavItem) {
+				settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
+			}
 		}
 		return mainNavItems;
 	}
