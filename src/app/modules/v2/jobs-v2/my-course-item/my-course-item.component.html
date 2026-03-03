@@ -40,7 +40,7 @@
 							value:
 								'man_power_plan.course.' + courseItem.job_post?.basic_details?.location_type
 								| translate,
-							icon: 'ri-navigation-line'
+							icon: 'location'
 						}
 					}"
 				></ng-container>
@@ -50,7 +50,7 @@
 						$implicit: {
 							title: 'man_power_plan.course.sector',
 							value: courseItem.job_post?.extra_details?.sector | getFieldTranslation: 'job_seeker',
-							icon: 'ri-function-line'
+							icon: 'layout-grid'
 						}
 					}"
 				></ng-container>
@@ -60,7 +60,7 @@
 						$implicit: {
 							title: 'man_power_plan.course.duration',
 							value: courseItem.job_post?.basic_details?.program_duration,
-							icon: 'ri-time-line'
+							icon: 'clock'
 						}
 					}"
 				></ng-container>
@@ -69,8 +69,8 @@
 					[ngTemplateOutletContext]="{
 						$implicit: {
 							title: 'man_power_plan.course.language',
-							value: jobLanguages,
-							icon: 'ri-global-line'
+							value: jobLanguages || ('others.not_found' | translate),
+							icon: 'world'
 						}
 					}"
 				></ng-container>
@@ -187,7 +187,7 @@
 	<div class="col-5 col-xl-3 p-0">
 		<h6 class="text-secondary text-uppercase">{{ data.title | translate }}</h6>
 		<div class="d-flex align-items-center border bg-gray-light rounded-lg p-2">
-			<i class="fs-18 text-primary mr-1" [ngClass]="data.icon"></i>
+			<i-tabler class="fs-18 text-primary mr-1" [name]="data.icon"></i-tabler>
 			<span class="font-weight-bold text-truncate" [ngbTooltip]="data?.value" placement="top">
 				{{ data?.value }}
 			</span>
