@@ -246,12 +246,18 @@ export class MainNavMenuService {
 							{
 								title: 'fields_list.offer_requisitions',
 								link: '/admin/man-power-plan/shared-offers/offer-requisitions',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+								}),
 							},
 							{
 								title: 'fields_list.offers_shared_with_candidates',
 								link: '/admin/man-power-plan/shared-offers/with-candidates',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+								}),
 							},
 						],
 					},
@@ -272,12 +278,18 @@ export class MainNavMenuService {
 							{
 								title: 'fields_list.pending_shared_applicants',
 								link: '/admin/man-power-plan/shared-applicants/pending',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+								}),
 							},
 							{
 								title: 'fields_list.completed_shared_applicants',
 								link: '/admin/man-power-plan/shared-applicants/completed',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+								}),
 							},
 						],
 					},
