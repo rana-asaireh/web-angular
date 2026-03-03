@@ -99,6 +99,9 @@ export const OLD_PATHS = {
 	COMPANIES: '/admin/companies',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/admin/courses',
+
+	//Main SideBar
+	CAREER_FAIR_EVENT: '/admin/career-fair-events',
 };
 
 export const NEW_PATHS = {
@@ -200,6 +203,8 @@ export const NEW_PATHS = {
 	COMPANIES: '/settings/companies',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/jobs/courses',
+	//Main SideBar
+	CAREER_FAIR_EVENT: '/career-fair-events',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -302,4 +307,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
+	[OLD_PATHS.CAREER_FAIR_EVENT]: NEW_PATHS.CAREER_FAIR_EVENT,
 };
