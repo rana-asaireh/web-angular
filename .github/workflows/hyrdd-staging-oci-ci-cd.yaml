@@ -9,7 +9,7 @@ jobs:
     name: hyrdd-web staging oci ci/cd
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout 
         uses: actions/checkout@v4
       
       - name: Log into Oracle Artifact Registry
