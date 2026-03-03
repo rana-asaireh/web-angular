@@ -49,6 +49,9 @@ import { InterviewFormModalComponent } from '@modules/admin/talent-acquisition/i
 import { ReasonForRejectionComponent } from '@modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { UserGroupService } from '@modules/admin/users/user-group.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Admin } from '@shared/models/admin.model';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { EvaluationFormLayoutPreviewModalComponent } from '@modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview-modal/evaluation-form-layout-preview-modal.component';
 
 @Injectable({
@@ -766,46 +769,113 @@ export class InterviewService {
 		);
 	}
 
+	isSpecialGroup({
+		interviewersGroup,
+	}: {
+		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem | UserGroup;
+	}): boolean {
+		return (
+			((interviewersGroup as UserGroup)?.type ||
+				(interviewersGroup as InterviewerSuggestedDatesItem).interviewer_group?.type) ===
+			INTERVIEW_GROUP_TYPE.SPECIAL_GROUP
+		);
+	}
+
 	openInterviewersGroupsModal({
+		jobPost,
 		interviewersGroup,
 		isSubmitted,
 	}: {
+		jobPost: JobPostGETModel;
 		interviewersGroup: Interviewer | InterviewerSuggestedDatesItem;
 		isSubmitted: () => void;
 	}): void {
 		const groupId = interviewersGroup?.interviewer_group?._id || interviewersGroup?._id;
 		const interviewersObject = interviewersGroup?.interviewer_group || interviewersGroup;
 
-		this.userGroupService.getUserGroupById({ groupId }).subscribe({
-			next: userGroup => {
-				const options: Option[] =
-					userGroup.admins?.map(({ _id, full_name = '' }) => {
-						return { _id, option: full_name };
-					}) || [];
-				const modalReference = this.modalService.open(ModalComponent);
-				modalReference.componentInstance.type = MODAL_TYPES.FORM;
-				modalReference.componentInstance.header = 'talent_acquisition.interviewers';
-				modalReference.componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
-				modalReference.componentInstance.inputs = this.getInterviewersGroupInputs({
-					interviewersGroup: interviewersObject,
-					options,
-				});
+		if (this.isSpecialGroup({ interviewersGroup })) {
+			const { hiringManagersOptions, hiringManagers } = this.usersService.getHiringManagersFromJobPost({
+				jobPost,
+			});
+			this.openInterviewersSelectionModal({
+				userGroup: interviewersObject as UserGroup,
+				options: hiringManagersOptions || [],
+				hiringManagers,
+				interviewersObject,
+				isSubmitted,
+			});
+		} else {
+			this.userGroupService.getUserGroupById({ groupId }).subscribe({
+				next: userGroup => {
+					const options: Option[] =
+						userGroup.admins?.map(({ _id, full_name = '' }) => {
+							return { _id, option: full_name };
+						}) || [];
+					this.openInterviewersSelectionModal({ userGroup, options, interviewersObject, isSubmitted });
+				},
+			});
+		}
+	}
 
-				modalReference.result
-					.then(({ admins }) => {
-						const selectedInterviewers = [
-							...(interviewersObject.admins || []),
-							...(userGroup.admins || []),
-						].filter(
-							(user, index, self) =>
-								self.findIndex(u => u._id === user._id) === index && // remove duplicates by _id
-								admins.includes(user._id),
-						);
-						interviewersObject.admins = selectedInterviewers;
-						isSubmitted();
-					})
-					.catch(() => {});
-			},
+	private openInterviewersSelectionModal({
+		userGroup,
+		options,
+		hiringManagers,
+		interviewersObject,
+		isSubmitted,
+	}: {
+		userGroup: UserGroup;
+		options: Option[];
+		hiringManagers?: Admin[];
+		interviewersObject: any;
+		isSubmitted: () => void;
+	}): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.header =
+			userGroup.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP
+				? 'talent_acquisition.hiring_managers'
+				: 'talent_acquisition.interviewers';
+		modalReference.componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
+		modalReference.componentInstance.inputs = this.getInterviewersGroupInputs({
+			interviewersGroup: interviewersObject,
+			options,
+		});
+
+		modalReference.result
+			.then(({ admins, require_all_interviewers_to_submit_evaluation }) => {
+				interviewersObject.admins = this.getSelectedInterviewers({
+					interviewersObject,
+					userGroup,
+					hiringManagers,
+					selectedAdminIds: admins,
+				});
+				interviewersObject.require_all_interviewers_to_submit_evaluation = !!require_all_interviewers_to_submit_evaluation;
+				isSubmitted();
+			})
+			.catch(() => {});
+	}
+
+	private getSelectedInterviewers({
+		interviewersObject,
+		userGroup,
+		hiringManagers = [],
+		selectedAdminIds,
+	}: {
+		interviewersObject: any;
+		userGroup: UserGroup;
+		hiringManagers?: Admin[];
+		selectedAdminIds: string[];
+	}): Admin[] {
+		const allPotentialInterviewers = [
+			...(interviewersObject.admins || []),
+			...(userGroup.admins || []),
+			...hiringManagers,
+		];
+
+		return allPotentialInterviewers.filter((user: Admin, index: number, allUsers: Admin[]) => {
+			const firstOccurrenceIndex = allUsers.findIndex((potentialUser: Admin) => potentialUser._id === user._id);
+			return firstOccurrenceIndex === index && selectedAdminIds.includes(user._id);
 		});
 	}
 
@@ -819,8 +889,21 @@ export class InterviewService {
 		const currentOption = interviewersGroup?.admins?.map(({ _id, full_name }) => {
 			return { key: _id, value: full_name || '' };
 		});
-
 		return [
+			...(this.isSpecialGroup({ interviewersGroup })
+				? [
+						{
+							key: 'require_all_interviewers_to_submit_evaluation',
+							value: interviewersGroup.require_all_interviewers_to_submit_evaluation,
+							label: 'talent_acquisition.require_all_interviewers_to_submit_evaluation',
+							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							config: {
+								isSwitch: true,
+								hideTopLabel: true,
+							},
+						},
+				  ]
+				: []),
 			{
 				key: 'admins',
 				answer: interviewersGroup?.admins?.map(({ _id }) => _id),

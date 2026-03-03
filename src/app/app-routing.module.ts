@@ -29,11 +29,11 @@ import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-
 import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submission/talent-hub-submission.component';
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
-import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 
 const routes: Routes = [
 	{

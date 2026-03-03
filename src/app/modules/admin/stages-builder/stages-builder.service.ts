@@ -24,6 +24,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -518,5 +519,43 @@ export class StagesBuilderService {
 				.filter(Boolean)
 				.join(' - '),
 		}));
+	}
+
+	buildSendByEmailOptions(): Option[] {
+		const roles = [
+			STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
+			STAKEHOLDERS_USERS_TYPES.RECRUITER,
+			STAKEHOLDERS_USERS_TYPES.OFFICER,
+		];
+
+		return roles.map(role => ({
+			_id: role,
+			option: `settings.stages_builder.${role}`,
+		}));
+	}
+
+	buildSendByEmailsInput({ values, currentInput }: { values: string[]; currentInput: DynamicInput }) {
+		const fixedOptions = this.buildSendByEmailOptions();
+		const selectedValues = (values || []).filter(Boolean);
+		return {
+			...currentInput,
+			options: [...fixedOptions],
+			answer: selectedValues.length ? selectedValues : undefined,
+		};
+	}
+
+	splitRolesAndEmails({ values }: { values: string[] }): { roles: string[]; emails: string[] } {
+		const fixedRoleKeys = new Set([...Object.values(FIXED_ROLES).map(role => role.key)]);
+		return values.reduce(
+			(result, currentItem) => {
+				if (fixedRoleKeys.has(currentItem)) {
+					result.roles.push(currentItem);
+				} else {
+					result.emails.push(currentItem);
+				}
+				return result;
+			},
+			{ roles: [] as string[], emails: [] as string[] },
+		);
 	}
 }

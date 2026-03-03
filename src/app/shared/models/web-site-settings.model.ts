@@ -75,6 +75,7 @@ export interface WebsiteSettings {
 	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
+	enable_interview_type_selection_for_hiring_manager: boolean;
 	interview_evaluation_approval_enabled: boolean;
 	evaluation_form_refill_enabled: boolean;
 	stage_templates_enabled: boolean;
@@ -151,6 +152,7 @@ export interface WebsiteSettings {
 	token_refresh_enabled: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
+	allow_hiring_managers_group_as_interviewers: boolean;
 	company_url_allow_list: string[];
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
@@ -206,6 +208,7 @@ export interface WebsiteSettings {
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
+	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
 	screen_visibility: Record<string, boolean>;
 	display_selected_documents_under_offer_enabled: boolean;
@@ -219,6 +222,7 @@ export interface WebsiteSettings {
 		excluded_dates: SelectedDate[];
 	};
 	shl_settings: ActiveService;
+	enable_recruiter_notification_on_offer_approval: boolean;
 }
 
 export type ScreenVisibility = {

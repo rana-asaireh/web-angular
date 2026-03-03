@@ -17,6 +17,7 @@ import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 import { EligibleCandidatesComponent } from '@modules/v2/search/components/eligible-candidates/eligible-candidates.component';
 import { EligibleCandidatesGuard } from './guards/eligible-candidates.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
@@ -34,7 +35,7 @@ const routes: Routes = [
 	{
 		path: 'folders',
 		component: FoldersComponent,
-		canActivate: [FoldersListGuard, ScreenVisibilityGuard],
+		canActivate: [FoldersListGuard, NewVersionNavigationGuard, ScreenVisibilityGuard],
 		data: { screenKey: SCREEN_KEYS.FOLDERS },
 	},
 	{
