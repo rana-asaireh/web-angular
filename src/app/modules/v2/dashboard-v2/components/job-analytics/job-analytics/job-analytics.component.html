@@ -23,9 +23,7 @@
 								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center section-header px-3 border-0 bg-primary-100 text-left"
 								ngbPanelToggle
 							>
-								<span class="flex-grow-1">
-									{{ level.label | translate }}
-								</span>
+								<hyr-text class="flex-grow-1" [text]="level.label | translate" ]></hyr-text>
 								<div
 									*ngIf="isShowLevelCheckbox({isLastItem:last,index})"
 									placement="top auto"

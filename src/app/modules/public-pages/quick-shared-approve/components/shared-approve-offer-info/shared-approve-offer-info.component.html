@@ -60,9 +60,10 @@
 							<span class="font-weight-bolder text-heading mb-2">
 								{{ 'talent_acquisition.org_structure' | translate }}</span
 							>
-							<span class="text-color">{{
-								jobApplication?.job_post?.basic_details?.org_structure | getFieldTranslation
-							}}</span>
+							<hyr-text
+								class="text-color"
+								[text]="jobApplication?.job_post?.basic_details?.org_structure | getFieldTranslation"
+							></hyr-text>
 						</div>
 
 						<div

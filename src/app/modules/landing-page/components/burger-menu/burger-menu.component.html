@@ -74,12 +74,7 @@
 					<li
 						class="p-4 fs-14 font-weight-bold d-flex flex-row align-items-center"
 						*ngIf="isUserLoggedIn && (isJobseekerCompletedProfile || !isJobseeker)"
-						[routerLink]="
-							'/user-settings/' +
-							(websiteSettings.login_and_signup_section_visibility
-								? 'change-password'
-								: 'change-profile-picture')
-						"
+						[routerLink]="userSettingsRoute"
 					>
 						<span class="fs-16 text-dark font-weight-600">{{ 'others.settings' | translate }}</span>
 					</li>

@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../application-detail.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-application-documents-list-details',
@@ -17,16 +18,18 @@ export class ApplicationDocumentsListDetailsComponent implements OnInit {
 
 	documents: ApplicantDocument[] = [];
 	isLoading = false;
-	currentUserToken = '';
+	isUploadDocumentAllowed = false;
 
 	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private applicationDetailService: ApplicationDetailService,
 		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserToken = this.currentUserService?.getUserData()?.token;
+		this.isUploadDocumentAllowed = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CANDIDATE_DOCUMENTS,
+		);
 		if (this.applicationId) {
 			this.loadDocuments();
 		}
@@ -49,5 +52,24 @@ export class ApplicationDocumentsListDetailsComponent implements OnInit {
 	downloadAllFiles(): void {
 		const files = this.documents.map(document => 'files=' + encodeURIComponent(document.file)).join('&');
 		downloadFileUsingUrl(apiPaths.files.getFiles + '?' + files, 'Documents.zip');
+	}
+
+	openUploadDocumentModal(): void {
+		this.talentAcquisitionService.openUploadDocumentModal({
+			applicationId: this.applicationId,
+			isSubmitted: () => {
+				this.loadDocuments();
+			},
+		});
+	}
+
+	openDeleteDocumentModal({ documentId }: { documentId: string }): void {
+		this.talentAcquisitionService.openDeleteDocumentModal({
+			applicationId: this.applicationId,
+			documentId,
+			isSubmitted: () => {
+				this.loadDocuments();
+			},
+		});
 	}
 }

@@ -142,7 +142,7 @@ export const jobsPublishedSchema = ({
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
 					schemaConfig: {
-						affectedFiltersToReset: ['org_structure_levels'],
+						affectedFiltersToReset: ['org_structure_levels', 'org_structure_units'],
 						abilityToShowDeletedItems: true,
 						deletedOptions: [],
 					},
