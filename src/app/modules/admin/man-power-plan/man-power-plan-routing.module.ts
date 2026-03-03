@@ -28,6 +28,7 @@ import { SHARED_OFFERS_TYPES } from '@shared/constants/general';
 import { PublishedJobsGuard } from '@modules/admin/man-power-plan/job-posts-list/guards/business-partner-jobs.guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.guard';
 
 const routes: Routes = [
 	{
@@ -131,7 +132,7 @@ const routes: Routes = [
 	{
 		path: 'add-vacancy',
 		component: JobSubmitComponent,
-		canActivate: [JobSuggestGuard, ScreenVisibilityGuard],
+		canActivate: [JobCreateGuard, ScreenVisibilityGuard],
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 	},
 	{
