@@ -143,6 +143,22 @@ jobs:
           kubectl get pods -n staging-stc -l app=web
           echo "=== Recent Events ==="
           kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
+
+      # staging-sda
+      - name: Restart staging-sda web deployment
+        run: |
+          kubectl rollout restart deployment/web -n staging-sda
+          kubectl rollout status deployment/web -n staging-sda --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n staging-sda -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n staging-sda -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n staging-sda --sort-by='.lastTimestamp' | tail -10
           
       # multiemployer-stg
       - name: Restart multiemployer-stg web deployment
