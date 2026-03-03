@@ -76,12 +76,14 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 			() => {},
 			() => {
 				if (this.currentStage?.categories) {
+					const isAgency = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
 					this.categories = this.currentStage?.categories.map(category =>
 						this.checklistItemService.fillItems({
 							category,
 							application: this.application,
 							jobPost: this.jobPost,
 							checklistValues: this.getChecklistValueByCategory(category._id),
+							shouldCheckStatus: isAgency,
 						}),
 					);
 					this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length);

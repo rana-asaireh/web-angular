@@ -14,6 +14,8 @@ import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/appli
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { InternalDataHubModule } from '../internal-data-hub/internal-data-hub.module';
 import { EligibleCandidatesComponent } from './components/eligible-candidates/eligible-candidates.component';
+import { AiCvParsingModule } from '../ai-cv-parsing/ai-cv-parsing.module';
+import { UploadCvSelectionModalComponent } from './components/candidates-list-v2/upload-cv-selection-modal/upload-cv-selection-modal.component';
 
 @NgModule({
 	declarations: [
@@ -23,6 +25,7 @@ import { EligibleCandidatesComponent } from './components/eligible-candidates/el
 		SearchTagsContainerComponent,
 		CandidateCardComponent,
 		EligibleCandidatesComponent,
+		UploadCvSelectionModalComponent,
 	],
 	imports: [
 		CommonModule,
@@ -36,6 +39,7 @@ import { EligibleCandidatesComponent } from './components/eligible-candidates/el
 		ApplicantActionsModule,
 		ProfileV2Module,
 		InternalDataHubModule,
+		AiCvParsingModule,
 	],
 	exports: [SearchTagsContainerComponent],
 })

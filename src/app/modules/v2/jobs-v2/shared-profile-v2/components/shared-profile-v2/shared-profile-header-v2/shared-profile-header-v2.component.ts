@@ -165,14 +165,19 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		});
 	}
 
-	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string }): void {
+	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string; interviewType?: string }): void {
 		this.setSharedProfileActionModalLoading({ isLoading: true });
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.sharedApplication) {
 			// accept
 			this.talentAcquisitionService
-				.acceptApplicant(this.sharedApplication._id, event.comment, {
-					dates: event.dates,
-					timezone: event.timezone,
+				.acceptApplicant({
+					applicant: this.sharedApplication._id,
+					reason: event.comment,
+					dates: {
+						dates: event.dates,
+						timezone: event.timezone,
+					},
+					interviewType: event.interviewType,
 				})
 				.subscribe(() => {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {

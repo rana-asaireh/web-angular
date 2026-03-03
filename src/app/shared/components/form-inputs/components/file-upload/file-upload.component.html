@@ -25,7 +25,7 @@
 			[adapter]="adapter"
 			[uploadType]="input.config?.multiple ? 'multi' : 'single'"
 			(fileAdded)="fileAdded()"
-			[fileMaxSize]="input.config?.fileMaxSize ? input.config?.fileMaxSize : maxFileSize"
+			[fileMaxSize]="(input.config?.fileMaxSize ? +input.config?.fileMaxSize : maxFileSize) * 1.024 * 1.024"
 			[accept]="input.config?.accept ? input.config?.accept : ''"
 			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
 			(uploadSuccess)="fileUploaded($event)"
@@ -400,7 +400,8 @@
 						})
 				}}
 			</span>
-			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize
+			{{ 'others.files_max_size' | translate }}
+			{{ input.config?.fileMaxSize ? +input.config?.fileMaxSize : maxFileSize
 			}}{{ 'others.mb_are_accepted_v1' | translate }}
 		</span>
 	</div>

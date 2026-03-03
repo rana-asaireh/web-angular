@@ -14,6 +14,7 @@ export interface MainNavItem {
 	link?: string;
 	id?: string;
 	icon?: string;
+	tablerIcon?: string;
 	svg?: string;
 	children: MainNavChild[];
 	active?: boolean;

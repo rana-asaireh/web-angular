@@ -15,7 +15,7 @@
 				<a *ngIf="!isAuthenticationPage" routerLink="/auth" class="mr-3 text-dark">{{
 					'login.login' | translate
 				}}</a>
-				<a *ngIf="!isSignupPage" routerLink="/auth/jobseeker/signup" class="mr-3 text-dark">{{
+				<a *ngIf="!isSignupPage" [routerLink]="signupRoute" class="mr-3 text-dark">{{
 					'login.sign_up' | translate
 				}}</a>
 			</div>
@@ -40,7 +40,7 @@
 				<div class="notification-button">
 					<hyr-button
 						[curve]="true"
-						icon="ri-notification-2-line"
+						tablerIcon="bell"
 						type="btn-light2"
 						(clicked)="notificationPanelShown(!isNotificationPanelShown)"
 					></hyr-button>
@@ -53,7 +53,7 @@
 			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
 				<hyr-button
 					[curve]="true"
-					icon="ri-question-line"
+					tablerIcon="help"
 					type="btn-light"
 					(clicked)="helpPanelShown(!isHelpPanelShown)"
 				></hyr-button>

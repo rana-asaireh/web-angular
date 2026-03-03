@@ -28,6 +28,7 @@
 }
 
 ::ng-deep .paragraph-container {
+	word-break: break-word;
 	* {
 		margin: 0 !important;
 	}

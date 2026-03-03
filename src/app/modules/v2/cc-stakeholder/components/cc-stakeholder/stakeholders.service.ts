@@ -224,7 +224,7 @@ export class StakeholdersService {
 					STAKEHOLDERS_USERS_TYPES.RECRUITER,
 					STAKEHOLDERS_USERS_TYPES.OFFICER,
 			  ]
-		).filter(stakeholder => isOfficerAllowed && stakeholder !== STAKEHOLDERS_USERS_TYPES.OFFICER);
+		).filter(stakeholder => isOfficerAllowed || stakeholder !== STAKEHOLDERS_USERS_TYPES.OFFICER);
 	}
 
 	updatePermissionForStakeholdersDropdown({

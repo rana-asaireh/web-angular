@@ -579,7 +579,8 @@ export class ProfileService {
 											((!profileValue && typeof profileValue !== 'boolean') ||
 												(Array.isArray(profileValue) && !profileValue.length))
 										) {
-											profile[compositeField.key] = profile[field.key][0][compositeField.key];
+											profile[compositeField?.key] =
+												profile[field?.key]?.[0]?.[compositeField?.key];
 										}
 									});
 
