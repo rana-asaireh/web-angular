@@ -2,6 +2,7 @@ export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
+	COMPANY: 'Company',
 	SYSTEM: 'SystemUser',
 	OFFICER: 'Officer',
 };

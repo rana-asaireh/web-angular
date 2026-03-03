@@ -521,6 +521,9 @@ export class CurrentUserService {
 					}
 				}
 			}
+			case USER_TYPES.COMPANY:
+				return '/graduates/search';
+
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';

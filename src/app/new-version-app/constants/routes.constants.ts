@@ -102,6 +102,7 @@ export const OLD_PATHS = {
 
 	//Main SideBar
 	CAREER_FAIR_EVENT: '/admin/career-fair-events',
+	GRADUATE_SEARCH: '/graduates/search',
 };
 
 export const NEW_PATHS = {
@@ -205,6 +206,7 @@ export const NEW_PATHS = {
 	COURSES: '/jobs/courses',
 	//Main SideBar
 	CAREER_FAIR_EVENT: '/career-fair-events',
+	GRADUATE_SEARCH: '/graduates/search',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -308,4 +310,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
 	[OLD_PATHS.CAREER_FAIR_EVENT]: NEW_PATHS.CAREER_FAIR_EVENT,
+	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 };
