@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, UrlTree, Router } from '@angular/router';
+import { CanActivate, UrlTree } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { FIXED_ROLES } from '@shared/constants/roles';
@@ -9,11 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	providedIn: 'root',
 })
 export class SuggestionDateRequestGuard implements CanActivate {
-	constructor(
-		private currentUserService: CurrentUserService,
-		private router: Router,
-		private websiteSettings: WebsiteSettingsService,
-	) {}
+	constructor(private currentUserService: CurrentUserService, private websiteSettings: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -24,7 +20,7 @@ export class SuggestionDateRequestGuard implements CanActivate {
 		) {
 			return true;
 		}
-
-		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
+		return false;
 	}
 }
