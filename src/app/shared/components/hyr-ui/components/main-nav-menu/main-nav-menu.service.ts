@@ -411,7 +411,9 @@ export class MainNavMenuService {
 				children: [],
 				link: '/graduates/search',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.getUserType() === USER_TYPES.ADMIN,
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
+					this.currentUserService.getUserType() === USER_TYPES.ADMIN,
 			},
 			{
 				section: 'graduates-search',
@@ -421,7 +423,9 @@ export class MainNavMenuService {
 				children: [],
 				link: '/graduates/search',
 				userType: USER_TYPES.COMPANY,
-				hasPermission: this.currentUserService.getUserType() === USER_TYPES.COMPANY,
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
+					this.currentUserService.getUserType() === USER_TYPES.COMPANY,
 			},
 			{
 				section: 'multi-employer',
