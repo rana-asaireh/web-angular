@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-recruitment-conversions',
@@ -14,8 +13,8 @@ export class RecruitmentConversionsComponent implements OnInit {
 	constructor(
 		public paginationService: PaginationService,
 		private route: ActivatedRoute,
+		private router: Router,
 		private dashboardV2Service: DashboardV2Service,
-		private filtersV2Service: FiltersV2Service,
 	) {}
 	recruitmentConversionsList!: any;
 	isLoading = true;
@@ -51,7 +50,7 @@ export class RecruitmentConversionsComponent implements OnInit {
 
 	reset($event: FormGroup): void {
 		$event.reset();
-		this.filtersV2Service.deleteQueryParameterFromCurrentRoute({ filterNames: ['term'] });
+		this.router.navigate([], { queryParams: {} });
 	}
 
 	changePage(event: any): void {

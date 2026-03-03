@@ -24,6 +24,7 @@ import { GlobalErrorHandlerService } from '@shared/services/error-handler/global
 import { environment } from 'src/environments/environment';
 import { GoogleTagManagerModule } from 'angular-google-tag-manager';
 import { CachingInterceptor } from '@shared/interceptors/caching.interceptor';
+import { IconsModule } from './tabler-icons.module';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -63,6 +64,7 @@ const interceptors = [
 		GoogleTagManagerModule.forRoot({
 			id: environment.googleTagManagerId,
 		}),
+		IconsModule,
 	],
 	providers: [
 		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },

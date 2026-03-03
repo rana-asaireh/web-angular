@@ -14,14 +14,24 @@
 			(resetSearch)="resetFilter()"
 		>
 			<ng-template #item>
-				<hyr-button
-					label="talent_acquisition.export_to_excel"
-					type="btn-outline-primary"
-					icon="ri-file-excel-2-fill fs-20"
-					(clicked)="exportExcel()"
-					size="btn-lg"
-					*ngIf="candidates && canExportToExcel && showExportToExcel"
-				></hyr-button>
+				<div class="d-flex gap-1 flex-wrap">
+					<hyr-button
+						*ngIf="canUploadCV"
+						label="talent_acquisition.upload_cv"
+						type="btn-secondary"
+						icon="ri-upload-line fs-18"
+						(clicked)="handleUploadingCandidateCv()"
+						size="btn-lg"
+					></hyr-button>
+					<hyr-button
+						*ngIf="candidates && canExportToExcel && showExportToExcel"
+						label="talent_acquisition.export_to_excel"
+						type="btn-outline-primary"
+						icon="ri-file-excel-2-fill fs-20"
+						(clicked)="exportExcel()"
+						size="btn-lg"
+					></hyr-button>
+				</div>
 			</ng-template>
 		</hyr-page-header-wrapper>
 		<div

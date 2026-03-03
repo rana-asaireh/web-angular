@@ -215,7 +215,12 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.application) {
 			// accept
 			this.talentAcquisitionService
-				.acceptApplicant(this.application._id, event.comment, { dates: event.dates, timezone: event.timezone })
+				.acceptApplicant({
+					applicant: this.application._id,
+					reason: event.comment,
+					dates: { dates: event.dates, timezone: event.timezone },
+					interviewType: event.interviewType,
+				})
 				.subscribe({
 					next: () => {
 						this.toastService.showToastMessage({

@@ -83,6 +83,7 @@
         "agency": "الوكالة",
         "job_type": "نوع الوظيفة",
         "by_users": "عن طريق المستخدم",
+        "requested_by": "تم الطلب بواسطة",
         "org_structure": "الهيكل التنظيمي",
         "vacancy_type": "نوع الوظيفة",
         "date_to": "من تاريخ",
@@ -372,6 +373,8 @@
         "VIDEO": "Videos",
         "subject": "الموضوع",
         "limited_alignment": "مطابقة محدودة",
+        "Summary": "ملخّص",
+        "Current job type": "نوع الوظيفة الحالية",
         "courses": "الدورات"
     }
 }

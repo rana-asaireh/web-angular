@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { INTERVIEW_TRANSLATION_KEYS, INTERVIEW_TYPE_ICONS } from '@shared/constants/interviews';
 import { SuggestedDate } from '@shared/models/interview.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
@@ -11,7 +12,10 @@ export class InterviewSuggestedDatesComponent {
 	@Input() title = '';
 	@Input() suggestedDates?: SuggestedDate;
 	@Input() headerClass = '';
+	@Input() suggestedInterviewType? = '';
 	@Input() ShowHeader = true;
+	interviewTranslationKeys = INTERVIEW_TRANSLATION_KEYS;
+	interviewTypeIcons = INTERVIEW_TYPE_ICONS;
 
 	constructor(public timeZoneService: TimezonesService) {}
 
