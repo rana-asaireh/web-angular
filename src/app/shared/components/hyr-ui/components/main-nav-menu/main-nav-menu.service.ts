@@ -1277,14 +1277,44 @@ export class MainNavMenuService {
 			},
 		];
 
-		const settingsNavItem = mainNavItems.find(
-			mainNavItem => mainNavItem.section === 'settings' && mainNavItem.userType === USER_TYPES.ADMIN,
-		);
-		if (settingsNavItem) {
-			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
-			settingsNavItem.link = this.getFirstPermissionLink({ children: settingsNavItem.children }) || '';
-		}
+		this.resolveNavSectionDefaultRoute({
+			mainNavItems,
+			screenVisibility: screen_visibility,
+			screenKey: SCREEN_KEYS.SETTINGS,
+			sectionName: 'settings',
+		});
+		this.resolveNavSectionDefaultRoute({
+			mainNavItems,
+			screenVisibility: screen_visibility,
+			screenKey: SCREEN_KEYS.JOB,
+			sectionName: 'man-power-plan',
+		});
+
 		return mainNavItems;
+	}
+
+	private resolveNavSectionDefaultRoute({
+		mainNavItems,
+		userType = USER_TYPES.ADMIN,
+		screenVisibility,
+		screenKey,
+		sectionName,
+	}: {
+		mainNavItems: MainNavItem[];
+		userType?: string;
+		screenVisibility: WebsiteSettings['screen_visibility'];
+		screenKey: string;
+		sectionName: string;
+	}): void {
+		if (!isScreenVisible({ screenVisibility, key: screenKey })) {
+			return;
+		}
+
+		const navItem = mainNavItems.find(item => item.section === sectionName && item.userType === userType);
+		if (navItem) {
+			navItem.hasPermission = !!navItem.children?.some(child => child.hasPermission);
+			navItem.link = this.getFirstPermissionLink({ children: navItem.children }) || '';
+		}
 	}
 
 	private getFirstPermissionLink({ children }: { children: any[] }): string | undefined {

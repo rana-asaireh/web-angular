@@ -26,6 +26,8 @@ import { GlobalSyncService } from '../global-sync.service';
 import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
 import { getCurrentLanguage } from '@shared/utilities/helpers';
 import { Router } from '@angular/router';
+import { isScreenVisible } from '@shared/utilities/screen-visibility.util';
+import { SCREEN_KEYS, ROUTE_SCREEN_KEY_MAP } from '@shared/constants/screen-visibility';
 
 declare global {
 	interface Window {
@@ -443,56 +445,82 @@ export class CurrentUserService {
 	getUserDefaultPage(switchToClassicUi = false): string {
 		const userData = this.getUserData()?.user;
 		switch (this.getUserType()) {
-			case USER_TYPES.ADMIN:
+			case USER_TYPES.ADMIN: {
+				const screenVisibility = this.websiteSettings?.screen_visibility;
+
 				if (
-					this.isSuperAdmin() ||
-					this.isSiteManager() ||
-					this.isSiteEmployer() ||
-					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.haveDashboardPermissions()
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.DASHBOARD }) &&
+					(this.isSuperAdmin() ||
+						this.isSiteManager() ||
+						this.isSiteEmployer() ||
+						this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+						this.haveDashboardPermissions())
 				) {
 					if (switchToClassicUi) {
 						return 'admin/dashboard';
 					}
-
 					return this.getDashboardDefaultPage();
-				} else if (
+				}
+
+				if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					if (userData?.can_receive_applicant) {
+					if (
+						isScreenVisible({ screenVisibility, key: SCREEN_KEYS.SHARED_PROFILE_SCREEN }) &&
+						userData?.can_receive_applicant
+					) {
 						return 'admin/man-power-plan/shared-profiles';
-					} else {
+					}
+					if (isScreenVisible({ screenVisibility, key: SCREEN_KEYS.JOB_SCREEN })) {
 						return '/admin/man-power-plan/jobs-requisitions';
 					}
-				} else if (
-					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+					(this.hasFixedRole(FIXED_ROLES.recruiter.key) || this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW))
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
-				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN }) &&
+					this.hasFixedRole(FIXED_ROLES.officer.key)
+				) {
 					return 'admin/man-power-plan/shared-applicants/pending';
-				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.INTERVIEWS_SCREEN }) &&
+					this.hasFixedRole(FIXED_ROLES.interviewer.key)
+				) {
 					return 'admin/man-power-plan/interviews/upcoming';
-				} else if (this.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+					this.hasFixedRole(FIXED_ROLES.business_partner.key)
+				) {
 					return 'admin/man-power-plan/published-jobs';
 				} else {
-					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
-						this.hasPermission(role[0]),
+					const firstAccessibleRouteBasedOnRoles: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(
+						([role, path]) =>
+							isScreenVisible({ screenVisibility, key: ROUTE_SCREEN_KEY_MAP[path] }) &&
+							this.hasPermission(role),
 					)?.[1];
-					if (path) {
-						return path;
+					if (firstAccessibleRouteBasedOnRoles) {
+						return firstAccessibleRouteBasedOnRoles;
 					} else {
-						const link = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
-							role =>
-								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
-								this.hasPermission(role[0]),
+						const firstAccessibleRouteBasedOnWebsiteSettings = Object.entries(
+							ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS,
+						).find(
+							([role, { key }]) =>
+								isScreenVisible({ screenVisibility, key }) &&
+								(this.websiteSettings[key] || this.websiteSettings[key]?.enabled) &&
+								this.hasPermission(role),
 						)?.[1].link;
 
-						return link || 'admin/no-permission';
+						return firstAccessibleRouteBasedOnWebsiteSettings || 'admin/no-permission';
 					}
 				}
-
+			}
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
