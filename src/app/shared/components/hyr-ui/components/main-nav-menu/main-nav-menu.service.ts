@@ -141,8 +141,10 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.courses',
 						link: '/admin/courses',
-						hasPermission: this.currentUserService.isSuperAdmin(),
-						// this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST), //TODO: to be added after api integration
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }) &&
+							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.COURSES_LIST)),
 					},
 					{
 						title: 'fields_list.interviews',
