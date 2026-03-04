@@ -34,7 +34,7 @@ export const apiPaths = {
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
-		loginActivityList: `${environment.apiPath}/users/{id}/user-session`,
+		loginActivityList: `${environment.apiPath}/users/user-session`,
 		logoutUserSession: `${environment.apiPath}/users/{id}/logout-user-session`,
 		logoutUserAllSessions: `${environment.apiPath}/users/{id}/logout-user-sessions`,
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',

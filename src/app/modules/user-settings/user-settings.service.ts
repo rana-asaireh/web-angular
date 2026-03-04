@@ -21,10 +21,7 @@ export class UserSettingsService {
 	) {}
 
 	getLoginActivityList({ page }: { page: number }): Observable<any> {
-		return this.http.get(
-			apiPaths.auth.loginActivityList.replace('{id}', this.currentUserService.getUserData()?.user?._id),
-			{ params: { page, sort: 'created_at:-1' } },
-		);
+		return this.http.get(apiPaths.auth.loginActivityList, { params: { page, sort: 'created_at:-1' } });
 	}
 	openLogoutModal({
 		title,
