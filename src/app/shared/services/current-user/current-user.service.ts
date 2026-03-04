@@ -521,9 +521,13 @@ export class CurrentUserService {
 					}
 				}
 			}
-			case USER_TYPES.COMPANY:
-				return '/graduates/search';
-
+			case USER_TYPES.COMPANY: {
+				const screenVisibility = this.websiteSettings?.screen_visibility;
+				if (isScreenVisible({ screenVisibility, key: SCREEN_KEYS.GRADUATES })) {
+					return '/graduates/search';
+				}
+				return '';
+			}
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
