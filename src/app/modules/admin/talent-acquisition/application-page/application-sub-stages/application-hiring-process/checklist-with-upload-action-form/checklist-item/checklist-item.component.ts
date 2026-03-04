@@ -57,13 +57,15 @@ import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.comp
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicationDetailService } from '@modules/admin/talent-acquisition/application-page/application-detail.service';
 import { JoiningDateFieldService } from '@shared/services/joining-date-field.service';
-import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { generateDateObject } from '@shared/utilities/dates';
+import { ProfileSchemaService } from '@modules/v2/profile-v2/schemas/profile-schema.service';
 import { SignatureData } from '@shared/models/dynamic-document.model';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { Admin } from '@shared/models/admin.model';
 import { ChecklistModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { FilesService } from '@shared/services/files.service';
+import { snakeCase } from '@shared/utilities/string';
+import { ARABIC_ENGLISH_ALPHANUMERIC_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -139,9 +141,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canShareChecklistWithIncharge = false;
 	isReferenceCheckType = false;
 	isCompositeType = false;
-	currentUserId = '';
 	showRecTeamMessage = false;
 	showHandledByRecTeamMessage = false;
+	currentUserId = '';
 
 	constructor(
 		public checklistItemService: ChecklistItemService,
@@ -262,6 +264,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const isEmploymentEmail = inputDefinition?.type === EMPLOYEE_EMAIL;
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
+			key: this.inputKey,
 			type: isEmploymentEmail ? INPUT_BUILDER_TYPES.TEXT_INPUT : inputDefinition?.type,
 			dropdown_values_type:
 				inputDefinition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
@@ -311,6 +314,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const { allowed_joining_days = [], selected_joining_dates = [] } = inputDefinition || {};
 		this.checklistItemInputDefinition = {
 			...inputDefinition,
+			key: this.inputKey,
 			answer: selectedDate || answer,
 			validations: {
 				...inputDefinition?.validations,
@@ -378,7 +382,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 						// reload visa after answer change
 						this.getSelectedVisa(this.item.input_definition?.answer?.[0] || '');
-						this.formGroup?.get(this.item.input_definition?.label)?.reset();
+						this.formGroup?.get(this.inputKey)?.reset();
 						if (!this.isCandidate) {
 							// reload visa dropdown options
 							this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
@@ -426,6 +430,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		this.checklistItemInputDefinition = {
 			...input_definition,
+			key: this.inputKey,
 			config: { ...input_definition.config, markForCheck: true, appendToRelativeWrapper: true },
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			answer: undefined,
@@ -481,7 +486,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			) {
 				this.time = {
 					...this.time,
-					key: `${this.item?.input_definition?.label}_time`,
+					key: `${this.inputKey}_time`,
 					answer: this.item?.input_definition?.answer,
 				};
 			}
@@ -1137,7 +1142,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				type === INPUT_BUILDER_TYPES.FREE_TEXT ||
 				type === INPUT_BUILDER_TYPES.DATE)
 		) {
-			if (label && !this.formGroup?.value[`${label}`]) {
+			if (label && !this.formGroup?.value[this.inputKey]) {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
 				});
@@ -1146,14 +1151,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[this.inputKey || ''], this.application._id);
 			} else if (this.isBayanatiGrade) {
 				this.integrationsService
 					.pushBayanatiGrad({
 						application_id: this.application._id,
 						fahr_grade_id:
 							this.jobTemplateGrads
-								?.find(({ _id }) => _id === this.formGroup?.value[label || ''])
+								?.find(({ _id }) => _id === this.formGroup?.value[this.inputKey || ''])
 								?.fahr_grade_id.toString() || '',
 					})
 					.subscribe(() => {
@@ -1216,7 +1221,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		].includes(typeInputDefinition);
 		if (updateChecklistItemPayload.input_definition && allowTypesToAddComment) {
-			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
+			const commentControl = this.formGroup?.get(this.inputKey + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
 		this.checklistAction.updateChecklistItemValue(this.application._id, updateChecklistItemPayload).subscribe(
@@ -1227,7 +1232,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.checklistItemUpdated.emit();
 				const inputDefinition = this.item.input_definition;
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
-					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
+					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[this.inputKey] });
 				}
 				dynamicModal?.close();
 				signatureModal?.close();
@@ -1249,7 +1254,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		const formValues = this.formGroup?.value;
 		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
-			return formValues[this.item.input_definition.label];
+			return formValues[this.inputKey];
 		}
 		if (
 			this.item.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
@@ -1257,19 +1262,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
 		) {
 			// save selected country + city
-			return [
-				(formValues.countryForCityOrUniversity || '') +
-					',' +
-					(formValues[this.item.input_definition.label] || ''),
-			];
+			return [(formValues.countryForCityOrUniversity || '') + ',' + (formValues[this.inputKey] || '')];
 		}
 
 		if (this.item.input_definition?.is_joining_date_time) {
-			const { label } = this.item.input_definition;
-			return this.generateJoiningDateTimePayload({ formValue: this.formGroup?.value, label }) ?? [];
+			return (
+				this.generateJoiningDateTimePayload({ formValue: this.formGroup?.value, label: this.inputKey }) ?? []
+			);
 		}
 
-		return [formValues[this.item.input_definition?.label || '']];
+		return [formValues[this.inputKey]];
 	}
 
 	useVisa(visaId: string, applicationId: string): void {
@@ -1278,6 +1280,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.saveItem();
 			});
 		}
+	}
+
+	get inputKey(): string {
+		return `${snakeCase(this.item.input_definition?.label || '')?.replace(ARABIC_ENGLISH_ALPHANUMERIC_REGEX, '')}_${
+			this.item?._id
+		}`;
 	}
 
 	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
@@ -1371,7 +1379,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareBayanatiGradeDropdown(): void {
 		if (this.item.input_definition) {
-			this.checklistItemInputDefinition = { ...this.item.input_definition };
+			this.checklistItemInputDefinition = { ...this.item.input_definition, key: this.inputKey };
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			this.checklistItemInputDefinition.config = {
 				...(this.checklistItemInputDefinition.config || {}),

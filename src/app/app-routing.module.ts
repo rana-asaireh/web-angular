@@ -31,9 +31,9 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
-import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
 
 const routes: Routes = [
 	{
@@ -100,19 +100,19 @@ const routes: Routes = [
 
 			{
 				path: 'access-requests',
+				canActivate: [NewVersionNavigationGuard, ScreenVisibilityGuard],
 				loadChildren: () =>
 					import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
 						m => m.AdminAccessRequestsModule,
 					),
-				canActivate: [ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'hiring-program',
-				canActivate: [HiringProgramGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
 				loadChildren: () =>
 					import('./modules/v2/hiring-program/hiring-program.module').then(m => m.HiringProgramModule),
+				data: { screenKey: SCREEN_KEYS.SETTINGS },
+				canActivate: [ScreenVisibilityGuard],
 			},
 			{
 				path: 'roles',

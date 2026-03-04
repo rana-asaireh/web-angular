@@ -15,8 +15,10 @@ export class ScrollableContainerWrapperComponent {
 	onContainerScroll($event: { target: EventTarget | null }): void {
 		if ($event?.target) {
 			const containerDiv = $event.target as HTMLDivElement;
+			const threshold = 5;
 			if (
-				Math.ceil(containerDiv.offsetHeight + containerDiv.scrollTop) >= containerDiv.scrollHeight &&
+				Math.ceil(containerDiv.offsetHeight + containerDiv.scrollTop) >=
+					containerDiv.scrollHeight - threshold &&
 				this.hasNextPage
 			) {
 				this.scrolledToEnd.emit();

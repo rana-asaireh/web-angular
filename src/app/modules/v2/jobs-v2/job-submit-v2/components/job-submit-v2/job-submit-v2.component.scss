@@ -1,0 +1,29 @@
+@import 'variables.scss';
+
+::ng-deep.ck-content {
+	min-height: 160px !important;
+}
+
+.visibility-input-container {
+	min-height: 12px;
+}
+
+.internal-added-fields {
+	gap: 1rem;
+}
+
+.selection-criteria-container {
+	@media (min-width: $sm) {
+		max-height: 300px;
+	}
+	@media (min-width: $lg) {
+		max-height: 250px;
+	}
+	@media (min-width: $xl) {
+		max-height: 200px;
+	}
+}
+
+.bottom-0 {
+	bottom: 0;
+}

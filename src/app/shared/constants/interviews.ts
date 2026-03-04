@@ -13,6 +13,11 @@ export const INTERVIEW_APPLICATION_STATUS = {
 	NOT_SCHEDULED: 'not_scheduled',
 };
 
+export const INTERVIEW_GROUP_TYPE = {
+	SPECIAL_GROUP: 'special_group',
+	ADMIN_GROUP: 'admin_group',
+};
+
 export const INTERVIEW_CHANNEL_OPTIONS = [
 	{ value: INTERVIEW_CHANNEL.ONLINE, label: 'talent_acquisition.interview_channel.online_interview' },
 	{
@@ -32,9 +37,4 @@ export const INTERVIEW_TYPE_ICONS = {
 	[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'ri-map-pin-fill',
 	[INTERVIEW_CHANNEL.ONLINE]: 'ri-mac-fill',
 	[INTERVIEW_CHANNEL.TELEPHONIC]: 'ri-phone-fill',
-};
-
-export const INTERVIEW_GROUP_TYPE = {
-	SPECIAL_GROUP: 'special_group',
-	ADMIN_GROUP: 'admin_group',
 };

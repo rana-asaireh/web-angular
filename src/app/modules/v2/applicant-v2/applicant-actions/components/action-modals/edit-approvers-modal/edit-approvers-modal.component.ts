@@ -76,6 +76,7 @@ export class EditApproversModalComponent implements OnInit {
 		if (this.form.invalid) {
 			return;
 		}
+
 		const formValue = this.form.getRawValue();
 		const categories = this.mapCategories({ formCategories: formValue.categories });
 		const payload = {

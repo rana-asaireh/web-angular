@@ -8,7 +8,13 @@
 >
 	<span class="font-weight-bold">{{ 'man_power_plan.units' | translate }}</span>
 	<div class="d-flex flex-wrap">
-		<hyr-text *ngFor="let unit of formattedUnits" [withTruncate]="false" [text]="unit" class="mr-1"> </hyr-text>
+		<hyr-text
+			*ngFor="let unit of formattedUnits; let last = last"
+			[withTruncate]="false"
+			[text]="unit"
+			[ngClass]="{ 'mr-1': !last }"
+		>
+		</hyr-text>
 	</div>
 </div>
 <div

@@ -34,9 +34,9 @@ export const apiPaths = {
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
-		loginActivityList: `${environment.apiPath}/users/{id}/user-session`,
-		logoutUserSession: `${environment.apiPath}/users/{id}/logout-user-session`,
-		logoutUserAllSessions: `${environment.apiPath}/users/{id}/logout-user-sessions`,
+		loginActivityList: `${environment.apiPath}/users/user-session`,
+		logoutUserSession: `${environment.apiPath}/users/logout-user-session`,
+		logoutUserAllSessions: `${environment.apiPath}/users/logout-user-sessions`,
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
 		deleteAccount: environment.apiPath + '/job-seeker/account',
 		linkedin: environment.apiPath + '/auth/linkedin',
@@ -887,6 +887,8 @@ export const apiPaths = {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
+		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
@@ -1120,6 +1122,10 @@ export const apiPaths = {
 			create: `${environment.apiPath}/talent-hub-submission`,
 		},
 	},
+	shl: {
+		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
+		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
+	},
 	hrAvatar: {
 		getAssessmentList: environment.apiPath + '/hr-avatar-integration/catalog',
 		submitAssessment: environment.apiPath + '/hr-avatar-integration/{id}/order',
@@ -1129,9 +1135,5 @@ export const apiPaths = {
 	},
 	nextJsIntegration: {
 		cookie: `${window.location.origin}/next-api/cookie`,
-	},
-	shl: {
-		getAssessmentsPackages: `${environment.apiPath}/integrations/shl/packages`,
-		inviteApplicant: `${environment.apiPath}/integrations/shl/invite/{id}`,
 	},
 };

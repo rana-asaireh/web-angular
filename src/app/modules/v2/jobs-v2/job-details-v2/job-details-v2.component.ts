@@ -37,6 +37,7 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -353,7 +354,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
 				this.setRedirectUrlAfterRegistration();
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				this.currentUserService.redirectToDefaultPage();
 				return;
 			}
 			this.openApplyingJobsProcessModal();

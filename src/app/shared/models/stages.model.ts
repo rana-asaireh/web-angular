@@ -147,6 +147,7 @@ export interface CheckListItem {
 	cc_stakeholders: boolean;
 	cc_stakeholders_roles: string[];
 	cc_stakeholders_emails: string[];
+	maximum_number_of_references?: number;
 	bcc_stakeholders: boolean;
 	bcc_stakeholders_roles: string[];
 	bcc_stakeholders_emails: string[];
@@ -161,7 +162,6 @@ export interface CheckListItem {
 	};
 	assign_incharge_during_hiring_process?: boolean;
 	defined_incharge?: DefinedIncharges;
-	maximum_number_of_references?: number;
 	additional_inputs?: DynamicInput[];
 	accepted_upload_types?: string[];
 }

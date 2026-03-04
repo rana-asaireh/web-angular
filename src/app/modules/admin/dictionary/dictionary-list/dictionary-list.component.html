@@ -50,8 +50,11 @@
 			</tr>
 			<tbody>
 				<tr *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i" class="table-row">
-					<td class="text-body break-word-all fs-16 table-truncate-cell" [title]="dictionaryItem.category">
-						{{ 'settings.dictionary.' + dictionaryItem.category | translate }}
+					<td
+						class="text-body break-word-all fs-16 table-truncate-cell"
+						[title]="dictionaryItem.category_name"
+					>
+						{{ 'settings.dictionary.' + dictionaryItem.category_name | translate }}
 					</td>
 					<td class="text-body break-word-all fs-16 table-truncate-cell" [title]="dictionaryItem.key">
 						{{ dictionaryItem.key }}

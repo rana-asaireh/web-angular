@@ -139,7 +139,6 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						data.offer?.stage !== data.job_application?.current_stage?.stage?._id
 					) {
 						this.invalidStage = true;
-						this.automaticallyNavigateToDefaultUserPage();
 					} else {
 						if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
 							this.application = data.job_application;
@@ -198,7 +197,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 	automaticallyNavigateToDefaultUserPage(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.timeoutNavigation = setTimeout(() => {
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				this.currentUserService.redirectToDefaultPage();
 			}, REDIRECT_AFTER_LONG_TIME);
 		}
 	}
@@ -503,8 +502,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.setupPageData(this.actionToken);
 					this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.ACCEPTED;
+					this.setupPageData(this.actionToken);
 				},
 				_ => {
 					this.isActionButtonDisabled = false;
@@ -529,8 +528,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.setupPageData(this.actionToken);
 				this.firstTimeCandidateOfferActionTakenStatus = this.SHARED_ITEM_STATUS.REJECTED;
+				this.setupPageData(this.actionToken);
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {

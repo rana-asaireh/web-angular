@@ -1,0 +1,38 @@
+<div class="d-flex flex-wrap no-gutters row-cols-md-2 row-cols-xl-3 row-cols-xxl-4 p-2">
+	<div class="p-2" *ngFor="let benefit of benefitsList?.docs; let i = index; let last = last">
+		<div
+			class="d-flex flex-column align-items-center justify-content-center benefit-item rounded p-3 cursor-pointer position-relative"
+			[ngClass]="[benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key] ? 'border-primary' : 'border']"
+			(click)="benefitCheckboxUpdated({ input: benefitsCheckBoxes[i] })"
+		>
+			<i
+				*ngIf="benefitsFormGroup.getRawValue()[benefitsCheckBoxes[i].key]"
+				class="ri-checkbox-circle-fill text-primary align-self-end fs-28 position-absolute"
+			></i>
+
+			<div class="benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
+				<img
+					draggable="false"
+					[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
+					[alt]="benefitsCheckBoxes[i].label"
+					(error)="benefit.imageLoadError = true"
+				/>
+			</div>
+			<div
+				*ngIf="benefit.icon && benefit.imageLoadError"
+				class="benefit-icon d-flex justify-content-center align-items-center"
+			>
+				<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-30 text-primary"></i>
+			</div>
+			<span class="text-color">{{ benefitsCheckBoxes[i].label }}</span>
+		</div>
+	</div>
+</div>
+<div
+	class="text-danger fs-11 m-1"
+	*ngIf="
+		jobSubmitForm.controls.benefitsFormGroup?.touched && jobSubmitForm.controls.benefitsFormGroup?.errors?.required
+	"
+>
+	{{ 'man_power_plan.one_benefit_at_least_is_required' | translate }}
+</div>

@@ -72,7 +72,7 @@ export interface Unit {
 	approvers?: any;
 	hiring_managers?: Admin[];
 	business_partners?: Admin[];
-	level?: { name: string; _id: string };
+	level?: UnitLevel | string;
 	parent?: string;
 	name?: string;
 	levels?: Unit[];
@@ -89,6 +89,10 @@ export interface Unit {
 	job_vacancy_approvers?: any;
 }
 
+export interface UnitLevel {
+	name: string;
+	_id: string;
+}
 export interface UnitModel extends Omit<Unit, 'level'> {
 	level?: string;
 }

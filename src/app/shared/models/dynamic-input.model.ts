@@ -165,6 +165,10 @@ export interface DynamicInputConfigs {
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
 	datepickerPosition?: 'top-left' | 'top-right';
+	placeHolder?: string;
+	hideAddMoreButton?: boolean;
+	ignoreBorderBetweenCompositeFields?: boolean;
+	answerTemplate?: string;
 	sliderRangeStep?: number;
 	withTextInputsRange?: boolean;
 	debounceTime?: number;

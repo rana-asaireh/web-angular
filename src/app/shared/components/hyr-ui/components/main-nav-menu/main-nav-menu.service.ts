@@ -139,18 +139,26 @@ export class MainNavMenuService {
 								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)),
 					},
 					{
+						title: 'fields_list.courses',
+						link: '/admin/courses',
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }) &&
+							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.COURSES_LIST)),
+					},
+					{
 						title: 'fields_list.interviews',
 						link: `/admin/man-power-plan/interviews`,
 						hasPermission:
-							(isScreenVisible({
+							isScreenVisible({
 								screenVisibility: screen_visibility,
 								key: SCREEN_KEYS.INTERVIEWS_SCREEN,
 							}) &&
-								(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.isSiteEmployer() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE))) ||
-							isHiringManagerAllowedAsInterviewers,
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+								this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteEmployer() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SCHEDULE) ||
+								isHiringManagerAllowedAsInterviewers),
 
 						children: [
 							{
@@ -246,12 +254,18 @@ export class MainNavMenuService {
 							{
 								title: 'fields_list.offer_requisitions',
 								link: '/admin/man-power-plan/shared-offers/offer-requisitions',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+								}),
 							},
 							{
 								title: 'fields_list.offers_shared_with_candidates',
 								link: '/admin/man-power-plan/shared-offers/with-candidates',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+								}),
 							},
 						],
 					},
@@ -272,12 +286,18 @@ export class MainNavMenuService {
 							{
 								title: 'fields_list.pending_shared_applicants',
 								link: '/admin/man-power-plan/shared-applicants/pending',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+								}),
 							},
 							{
 								title: 'fields_list.completed_shared_applicants',
 								link: '/admin/man-power-plan/shared-applicants/completed',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+								}),
 							},
 						],
 					},
@@ -425,6 +445,30 @@ export class MainNavMenuService {
 				children: [],
 			},
 			{
+				section: 'graduates-search',
+				title: 'technical_settings.graduated_candidates',
+				id: '24',
+				icon: 'ri-list-check-2',
+				children: [],
+				link: '/graduates/search',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
+					this.currentUserService.getUserType() === USER_TYPES.ADMIN,
+			},
+			{
+				section: 'graduates-search',
+				title: 'technical_settings.graduated_candidates',
+				id: '25',
+				icon: 'ri-list-check-2',
+				children: [],
+				link: '/graduates/search',
+				userType: USER_TYPES.COMPANY,
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
+					this.currentUserService.getUserType() === USER_TYPES.COMPANY,
+			},
+			{
 				section: 'multi-employer',
 				title: 'multi_employer.employers',
 				id: '17',
@@ -501,6 +545,11 @@ export class MainNavMenuService {
 								},
 							],
 						}),
+					},
+					{
+						title: 'settings.admin.companies',
+						link: '/admin/companies',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
@@ -961,7 +1010,9 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'settings.stages_builder.stages_builder_settings',
-						link: '/admin/stages-builder',
+						link: websiteSettings.stage_templates_enabled
+							? '/admin/stages-builder/templates'
+							: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||

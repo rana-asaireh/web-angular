@@ -101,11 +101,16 @@ export class UsersGroupListComponent implements OnInit {
 
 	onDeleteUserGroup({ userGroup }: { userGroup: UserGroup }): void {
 		const modal = this.modalService.open(ModalComponent);
+		const groupDeleted = userGroup.deleted;
 		modal.componentInstance.body = this.translateService.instant(
-			'settings.admin.users_group.delete_group_text_confirm',
+			groupDeleted
+				? 'settings.admin.users_group.restore_group_text_confirm'
+				: 'settings.admin.users_group.delete_group_text_confirm',
 			{ group: userGroup.name },
 		);
-		modal.componentInstance.header = 'settings.dropdown_values.delete';
+		modal.componentInstance.header = groupDeleted
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 		modal.result
 			.then(result => {
 				if (result) {
@@ -114,9 +119,14 @@ export class UsersGroupListComponent implements OnInit {
 						.subscribe({
 							next: () => {
 								this.toastService.showToastMessage({
-									message: this.translateService.instant('settings.delete_value_success', {
-										value: userGroup.name,
-									}),
+									message: this.translateService.instant(
+										groupDeleted
+											? 'settings.restore_value_success'
+											: 'settings.delete_value_success',
+										{
+											value: userGroup.name,
+										},
+									),
 								});
 								this.loadGroups();
 							},

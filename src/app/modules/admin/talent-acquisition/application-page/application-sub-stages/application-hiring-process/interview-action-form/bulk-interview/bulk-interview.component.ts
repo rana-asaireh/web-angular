@@ -68,8 +68,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import {
-	INTERVIEW_CHANNEL_OPTIONS,
 	INTERVIEW_GROUP_TYPE,
+	INTERVIEW_CHANNEL_OPTIONS,
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS,
 } from '@shared/constants/interviews';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';

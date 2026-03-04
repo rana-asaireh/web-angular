@@ -193,9 +193,7 @@ export class CriteriaFormComponent implements OnChanges {
 
 	// get totalCriteriaWeight control for apply update
 	get totalCriteriaWeightControl(): FormControl {
-		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)].get(
-			'totalCriteriaWeight',
-		) as FormControl;
+		return this.criteriaForms.controls[this.getCriteriaFormItemName()].get('totalCriteriaWeight') as FormControl;
 	}
 
 	// get criteriaForms control
@@ -205,20 +203,25 @@ export class CriteriaFormComponent implements OnChanges {
 
 	// get criterias control
 	get criterias(): any {
-		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)]?.get(
-			'criterias',
-		) as FormArray;
+		return this.criteriaForms.controls[this.getCriteriaFormItemName()]?.get('criterias') as FormArray;
 	}
 
 	get criteriaListCount(): any {
-		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)].controls
-			.criteriaCount as FormControl;
+		return this.criteriaForms.controls[this.getCriteriaFormItemName()].controls.criteriaCount as FormControl;
+	}
+
+	getCriteriaFormItemName(): string {
+		return this.removeSpaces(this.criteriaFormItem.name);
+	}
+
+	hasCriteriaFormItem(): boolean {
+		return this.criteriaForms.contains(this.getCriteriaFormItemName());
 	}
 
 	// initialize empty criteria form
 	initializeCriteriaForm(): void {
 		this.criteriaForms.addControl(
-			this.removeSpaces(this.criteriaFormItem.name),
+			this.getCriteriaFormItemName(),
 			this.fb.group({
 				name: new FormControl(this.criteriaFormItem.name),
 				totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
@@ -237,14 +240,13 @@ export class CriteriaFormComponent implements OnChanges {
 	// to get item index when select category from the side panel for update case
 	getItemIndex(): number {
 		return this.evaluationFormDetails.categories.findIndex((element: any) => {
-			return this.removeSpaces(element?.name) === this.removeSpaces(this.criteriaFormItem.name);
+			return this.removeSpaces(element?.name) === this.getCriteriaFormItemName();
 		});
 	}
 
 	// build and populate update form with data
 	generateUpdateCriteriaForm(): void {
-		// if selected category not already preselected then
-		// initialize empty criteria form with empty category schema [in update case]
+		const controlName = this.getCriteriaFormItemName();
 		if (this.getItemIndex() < 0) {
 			this.initializeCriteriaForm();
 			this.evaluationFormDetails.categories.push({
@@ -257,12 +259,15 @@ export class CriteriaFormComponent implements OnChanges {
 				],
 				name: this.criteriaFormItem.name,
 				weight: null,
-				_id: this.removeSpaces(this.criteriaFormItem.name),
+				_id: controlName,
 			});
 		}
 
+		if (this.hasCriteriaFormItem()) {
+			return;
+		}
 		this.criteriaForms.addControl(
-			this.removeSpaces(this.criteriaFormItem.name),
+			controlName,
 			this.fb.group({
 				name: new FormControl(this.criteriaFormItem.name),
 				totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),

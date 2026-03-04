@@ -1101,7 +1101,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
 		},
-		[DROPDOWN_VALUES.COTRACT_PERIOD]: () => {
+		[DROPDOWN_VALUES.CONTRACT_PERIOD]: () => {
 			this.loadContractPeriods(1, false);
 		},
 		[DROPDOWN_VALUES.SECTOR]: () => {
@@ -1144,7 +1144,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
 			this.loadJobQuestionGroups();
 		},
-		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
+		[DROPDOWN_VALUES.CONTRACT_TYPE]: () => {
 			this.loadContractTypes(1, false);
 		},
 	};
@@ -1381,6 +1381,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
+		//drops downs based on number of inviews stages
+		// dropdown should be filled in order
+		// language should be mandatory
+
 		const currentStageIds = new Set(currentStages.map(stage => stage._id));
 		const deletedDropdowns = this.inviewsDropdowns?.filter((dropdown: DynamicInput) => {
 			const prefix = 'inviews_target_profile';
@@ -1672,6 +1676,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					});
 				}
 				this.ref.detectChanges();
+
 				this.form.patchValue({
 					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
 					jobDescription:
@@ -4047,6 +4052,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	openApproversModal({ orgStructureLevel }: { orgStructureLevel: Level }): void {
+		const values = objectDeepCopy(this.approversLevels);
+		const currentUnitId = this.form.value?.orgStructureLevels?.[
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', orgStructureLevel)
+		];
+		const modalReference = this.modalService.open(OrgStructureApproversModalComponent);
+		modalReference.componentInstance.approversLevels = values;
+		modalReference.componentInstance.selectedLevelId = orgStructureLevel._id;
+		modalReference.componentInstance.currentUnitId = currentUnitId;
+		modalReference.componentInstance.canFilterByOrgStructure = this.filterByOrg;
+		modalReference.componentInstance.orgStructure = this.selectedOrgStructure;
+		modalReference.result
+			.then(approvers => {
+				this.approversLevels = approvers;
+				this.approversLevelsChange.emit(approvers);
+			})
+			.catch(() => {});
+	}
+
 	integrationDisableSettingsFieldsKeyMap: Record<string, string | string[]> = {
 		joining_date: 'joiningDate',
 		yearsOfExperience: ['yearsOfExperienceFrom', 'yearsOfExperienceTo'],
@@ -4140,24 +4164,5 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isDisabled ||
 			(this.isPublish && !this.canEditOnPublish)
 		);
-	}
-
-	openApproversModal({ orgStructureLevel }: { orgStructureLevel: Level }): void {
-		const values = objectDeepCopy(this.approversLevels);
-		const currentUnitId = this.form.value?.orgStructureLevels?.[
-			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', orgStructureLevel)
-		];
-		const modalReference = this.modalService.open(OrgStructureApproversModalComponent);
-		modalReference.componentInstance.approversLevels = values;
-		modalReference.componentInstance.selectedLevelId = orgStructureLevel._id;
-		modalReference.componentInstance.currentUnitId = currentUnitId;
-		modalReference.componentInstance.canFilterByOrgStructure = this.filterByOrg;
-		modalReference.componentInstance.orgStructure = this.selectedOrgStructure;
-		modalReference.result
-			.then(approvers => {
-				this.approversLevels = approvers;
-				this.approversLevelsChange.emit(approvers);
-			})
-			.catch(() => {});
 	}
 }

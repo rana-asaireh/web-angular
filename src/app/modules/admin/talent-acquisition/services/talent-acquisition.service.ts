@@ -80,8 +80,8 @@ import { UserGroup } from '@shared/models/user.model';
 import { Params } from '@angular/router';
 import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
-import { StepModel } from '@shared/models/org-structure';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { StepModel } from '@shared/models/org-structure';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Injectable({

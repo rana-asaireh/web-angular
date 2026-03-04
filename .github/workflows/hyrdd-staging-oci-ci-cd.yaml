@@ -1,0 +1,198 @@
+name: hyrdd-staging-oci-ci-cd
+on:
+  push:
+    branches:
+      - staging
+      
+jobs:
+  hyrdd-staging-oci-ci:
+    name: hyrdd-web staging oci ci/cd
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 
+        uses: actions/checkout@v4
+      
+      - name: Log into Oracle Artifact Registry
+        uses: docker/login-action@v3
+        with:
+          registry: me-riyadh-1.ocir.io
+          username: ${{ secrets.OCI_GITHUB_ACTIONS_USERNAME }}
+          password: ${{ secrets.OCI_GITHUB_ACTIONS_PASSWORD }}
+      
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+        
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+        
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        env:
+          OCI_REGISTRY: me-riyadh-1.ocir.io/axbpquazrhdk
+          REPOSITORY: hyrdd-web
+          IMAGE_TAG: ${{ github.sha }}
+        with:
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:${{ env.IMAGE_TAG }}
+            ${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:latest
+          cache-from: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache
+          cache-to: type=registry,ref=${{ env.OCI_REGISTRY }}/${{ env.REPOSITORY }}:buildcache,mode=max
+      
+      # VPN Connection Step
+      - name: Connect to Pritunl VPN
+        uses: nathanielvarona/pritunl-client-github-action@v1
+        with:
+          profile-file: ${{ secrets.PRITUNL_PROFILE_FILE_HYRDD_WEB_OCI }}
+          profile-pin: ${{ secrets.PRITUNL_PROFILE_PIN }}
+          vpn-mode: "ovpn"
+          client-version: "1.3.3883.60"
+          
+      # Install OCI CLI
+      - name: Install OCI CLI
+        run: |
+          curl -L https://raw.githubusercontent.com/oracle/oci-cli/master/scripts/install/install.sh -o install.sh
+          bash install.sh --accept-all-defaults
+          echo "$HOME/bin" >> $GITHUB_PATH
+          
+      # Configure OCI CLI
+      - name: Configure OCI CLI
+        run: |
+          mkdir -p ~/.oci
+          
+          cat > ~/.oci/config <<EOF
+          [DEFAULT]
+          user=${{ secrets.DEPLOYMENT_USER_OCID }}
+          fingerprint=${{ secrets.DEPLOYMENT_USER_FINGERPRINT }}
+          tenancy=${{ secrets.DEPLOYMENT_TENANCY_OCID }}
+          region=me-riyadh-1
+          key_file=~/.oci/oci_api_key.pem
+          EOF
+          
+          echo "${{ secrets.DEPLOYMENT_USER_PRIVATE_KEY }}" > ~/.oci/oci_api_key.pem
+          chmod 600 ~/.oci/oci_api_key.pem
+          chmod 600 ~/.oci/config
+          
+          oci --version
+      
+      # Install kubectl
+      - name: Install kubectl
+        run: |
+          curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod +x kubectl
+          sudo mv kubectl /usr/local/bin/
+          kubectl version --client
+          
+      # Get OKE cluster kubeconfig
+      - name: Configure kubectl for OKE
+        run: |
+          mkdir -p ~/.kube
+          
+          oci ce cluster create-kubeconfig \
+            --cluster-id ${{ secrets.DEPLOYMENT_CLUSTER_OCID }} \
+            --file ~/.kube/config \
+            --region me-riyadh-1 \
+            --token-version 2.0.0 \
+            --kube-endpoint PRIVATE_ENDPOINT
+          
+          chmod 600 ~/.kube/config
+          kubectl version --short || true
+          
+      # Add route to OKE API endpoint
+      - name: Ensure route to OKE API
+        run: |
+          set -euo pipefail
+          
+          API_ENDPOINT=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}' | sed 's|https://||' | cut -d':' -f1)
+          IFACE=$(ip -o link | awk -F': ' '/tun|tap|wg/ {print $2; exit}')
+          
+          echo "API_ENDPOINT=${API_ENDPOINT}  IFACE=${IFACE}"
+          
+          sudo ip route add ${API_ENDPOINT}/32 dev ${IFACE} || true
+          timeout 5 bash -c "cat </dev/null >/dev/tcp/${API_ENDPOINT}/6443" && echo "OKE API reachable"
+          
+      # hyrdd-staging
+      - name: Restart hyrdd-staging web deployment
+        run: |
+          kubectl rollout restart deployment/web -n hyrdd
+          kubectl rollout status deployment/web -n hyrdd --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n hyrdd -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n hyrdd -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n hyrdd --sort-by='.lastTimestamp' | tail -10
+          
+      # staging-stc
+      - name: Restart staging-stc web deployment
+        run: |
+          kubectl rollout restart deployment/web -n staging-stc
+          kubectl rollout status deployment/web -n staging-stc --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n staging-stc -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n staging-stc -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n staging-stc --sort-by='.lastTimestamp' | tail -10
+
+      # staging-sda
+      - name: Restart staging-sda web deployment
+        run: |
+          kubectl rollout restart deployment/web -n staging-sda
+          kubectl rollout status deployment/web -n staging-sda --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n staging-sda -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n staging-sda -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n staging-sda --sort-by='.lastTimestamp' | tail -10
+          
+      # multiemployer-stg
+      - name: Restart multiemployer-stg web deployment
+        run: |
+          kubectl rollout restart deployment/web -n multiemployer-stg
+          kubectl rollout status deployment/web -n multiemployer-stg --timeout=500s
+          
+      # Verify deployment
+      - name: Verify deployment
+        run: |
+          echo "=== Deployment Status ==="
+          kubectl get deployment web -n multiemployer-stg -o wide
+          echo "=== Pods Status ==="
+          kubectl get pods -n multiemployer-stg -l app=web
+          echo "=== Recent Events ==="
+          kubectl get events -n multiemployer-stg --sort-by='.lastTimestamp' | tail -10
+
+   
+      - name: Notify slack success
+        if: success()
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        uses: voxmedia/github-action-slack-notify-build@v1
+        with:
+          channel: eventafier
+          status: SUCCESS
+          color: good
+
+      - name: Notify slack fail
+        if: failure()
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        uses: voxmedia/github-action-slack-notify-build@v1
+        with:
+          channel: eventafier
+          status: FAILED
+          color: danger 

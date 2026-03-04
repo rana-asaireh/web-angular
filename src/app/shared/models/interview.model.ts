@@ -9,6 +9,7 @@ import { ExtraFieldValue } from './extra-field.model';
 import { JobPostGETModel } from './job-post.model';
 import { Pagination } from './pagination.model';
 import { UserGroup } from './user.model';
+import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -94,7 +95,7 @@ export interface InterviewerGroup {
 export interface InterviewApprover {
 	approver: Admin;
 	by?: Admin;
-	status: number;
+	status: EVALUATION_APPROVAL_STATUS;
 	reason?: string;
 	at?: Date;
 	delegatee?: Admin;

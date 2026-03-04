@@ -269,8 +269,8 @@ export interface Applicant {
 	application_reference_id?: string;
 	total_score?: number;
 	shl_integration?: ShlIntegrationItemResponse[];
-	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
+	advanced_matching_score: AdvancedMatchingScore;
 	salary_scale_units: SalaryScaleUnit[];
 }
 

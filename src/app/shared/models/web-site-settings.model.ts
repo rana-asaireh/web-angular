@@ -186,27 +186,28 @@ export interface WebsiteSettings {
 	maintenance_details: MaintenanceDetails;
 	linkedin_job_posting_settings: ActiveService;
 	groq_ai_cv_parser: ActiveService;
-	google_meet_settings: ActiveService;
-	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
 	enable_all_applicants_score_view: boolean;
-	enable_salary_scale_on_shortlist_candidate: boolean;
+	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_advanced_ai_matching: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	weighted_form_enabled: boolean;
 	enable_candidate_suggested_interview_dates: boolean;
 	enable_multi_period_joining_date_calendar: boolean;
-	enable_salary_position: boolean;
+	google_meet_settings: ActiveService;
+	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	enable_salary_position: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
 	enable_cv_confirmation_on_apply: boolean;
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
+	shl_settings: ActiveService;
 	hide_salary_expectations_in_shared_applicants: boolean;
 	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
@@ -221,7 +222,6 @@ export interface WebsiteSettings {
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
-	shl_settings: ActiveService;
 	enable_recruiter_notification_on_offer_approval: boolean;
 }
 

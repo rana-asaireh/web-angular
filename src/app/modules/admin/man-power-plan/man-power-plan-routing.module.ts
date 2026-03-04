@@ -1,9 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
 import { JobDetailsComponent } from '../../job-seeker/jobs/job-details/job-details.component';
 import { JobTabsGuard } from './job-posts-list/guards/job-tabs.guard';
-import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.guard';
 import { JobUpdateGuard } from './job-posts-list/job-submit/guards/job-update.guard';
 import { JobsBudgetVacanciesV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancies-v2/jobs-budget-vacancies-v2.component';
 import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
@@ -14,11 +12,11 @@ import { AdvancedSharedApplicantsV2Component } from '@v2/applicant-v2/shared-app
 import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
 import { JobsSharedOffersListV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/jobs-shared-offers-list-v2/jobs-shared-offers-list-v2.component';
 import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.guard';
-import { JobConvertGuard } from './job-posts-list/job-submit/guards/job-convert.guard';
 import { ViewSharedProfilesGuard } from '@v2/jobs-v2/shared-profile-v2/guards/view-shared-profiles.guard';
 import { SharedProfileV2Component } from '@v2/jobs-v2/shared-profile-v2/components/shared-profile-v2/shared-profile-v2.component';
 import { SuggestionDateRequestListComponent } from '@v2/jobs-v2/interviews/components/suggestion-date-request/suggestion-date-request-list.component';
 import { SuggestionDateRequestGuard } from './job-posts-list/guards/suggestion-date-request.guard';
+import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
 import { JobsGuard } from './job-posts-list/guards/jobs.guard';
 import { JobsBudgetVacancyApprovalV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancy-approval-v2/jobs-budget-vacancy-approval-v2.component';
 import { JobsRequisitionsGuard } from './job-posts-list/guards/job-requisitions.guard';
@@ -30,6 +28,7 @@ import { SHARED_OFFERS_TYPES } from '@shared/constants/general';
 import { PublishedJobsGuard } from '@modules/admin/man-power-plan/job-posts-list/guards/business-partner-jobs.guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.guard';
 
 const routes: Routes = [
 	{
@@ -129,10 +128,17 @@ const routes: Routes = [
 			},
 		],
 	},
+
 	{
 		path: 'add-vacancy',
 		component: JobSubmitComponent,
 		canActivate: [JobCreateGuard, ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
+	{
+		path: 'edit-vacancy/:id',
+		component: JobSubmitComponent,
+		canActivate: [JobUpdateGuard, ScreenVisibilityGuard],
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 	},
 	{
@@ -144,15 +150,10 @@ const routes: Routes = [
 	{
 		path: 'suggest-vacancy/:id',
 		component: JobSubmitComponent,
-		canActivate: [JobConvertGuard, ScreenVisibilityGuard],
-		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
-	},
-	{
-		path: 'edit-vacancy/:id',
-		component: JobSubmitComponent,
 		canActivate: [JobUpdateGuard, ScreenVisibilityGuard],
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 	},
+
 	{ path: 'details', component: JobDetailsV2Component },
 	{ path: 'job-details/:id', component: JobDetailsComponent },
 ];

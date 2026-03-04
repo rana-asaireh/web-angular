@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { CareerFairEventDetailsComponent } from './career-fair-event-details/career-fair-event-details.component';
 import { CareerFairEventsFormComponent } from './career-fair-events-form/career-fair-events-form.component';
 import { CareerFairEventsListComponent } from './career-fair-events-list/career-fair-events-list.component';
@@ -11,7 +12,7 @@ import { UpdateGuard } from './guards/update.guard';
 const routes: Routes = [
 	{
 		path: '',
-		canActivate: [ListGuard],
+		canActivate: [ListGuard, NewVersionNavigationGuard],
 		component: CareerFairEventsListComponent,
 	},
 	{
