@@ -23,6 +23,7 @@ export class UserSettingsService {
 	getLoginActivityList({ page }: { page: number }): Observable<any> {
 		return this.http.get(apiPaths.auth.loginActivityList, { params: { page, sort: 'created_at:-1' } });
 	}
+
 	openLogoutModal({
 		title,
 		body,
