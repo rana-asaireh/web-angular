@@ -17,7 +17,6 @@ import { trackById } from '@shared/utilities/helpers';
 })
 export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
-	@Input() isCourses = true;
 	@Input() application!: Applicant;
 	@Input() currentStage: Stage | null = null;
 	@Input() jobPost!: JobPostGETModel;

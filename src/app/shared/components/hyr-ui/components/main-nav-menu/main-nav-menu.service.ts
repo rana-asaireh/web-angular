@@ -348,7 +348,7 @@ export class MainNavMenuService {
 						hasPermission: true,
 					},
 				],
-				link: '/job-seeker/courses/my-courses',
+				link: '/job-seeker/courses/all-courses',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }),
 			},

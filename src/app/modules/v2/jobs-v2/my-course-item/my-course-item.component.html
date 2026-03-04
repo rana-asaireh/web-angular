@@ -145,20 +145,10 @@
 					></hyr-my-job-selected-stage
 				>
 			</div>
-			<div class="py-1" *ngIf="isStage(stageActions.OFFER_CYCLE)">
-				<hyr-my-job-offer-stage
-					[jobItem]="courseItem"
-					[currentStage]="currentStage"
-					(offerUpdated)="myJobsUpdated.emit()"
-					[websiteSettings]="websiteSettings"
-				></hyr-my-job-offer-stage>
-			</div>
-
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 				<hyr-checklist-with-upload-action-form
 					*ngIf="courseItem.job_post.stages_clone"
 					[currentStage]="currentStage"
-					[isCourses]="true"
 					[application]="courseItem"
 					[jobPost]="courseItem.job_post"
 					(checklistLoaded)="onChecklistLoaded({ hasItems: $event })"
@@ -171,13 +161,6 @@
 					[currentStage]="currentStage"
 					[application]="courseItem"
 				></hyr-my-job-assessment-stage>
-			</div>
-			<div *ngIf="isStage(stageActions.SHL)" class="d-flex flex-column pt-2">
-				<hyr-shl-integration-item
-					class="pb-3 px-3"
-					*ngFor="let shl of courseItem?.shl_integration"
-					[shlIntegrationItem]="shl"
-				></hyr-shl-integration-item>
 			</div>
 		</div>
 	</ng-template>

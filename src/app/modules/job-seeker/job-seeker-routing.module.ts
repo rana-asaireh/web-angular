@@ -4,6 +4,7 @@ import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile
 import { IsProfileCompletedGuard } from './guards/is-profile-completed.guard';
 import { JobsComponent } from './jobs/jobs.component';
 import { MyCoursesComponent } from '@modules/v2/jobs-v2/my-courses/my-courses.component';
+import { isCourseScreenVisibleGuard } from './guards/is-course-screen-visible.guard';
 
 const routes: Routes = [
 	{
@@ -14,7 +15,7 @@ const routes: Routes = [
 	{ path: 'profile', component: ProfileV2Component, canActivate: [IsProfileCompletedGuard] },
 	{
 		path: 'courses',
-		children: [{ path: 'my-courses', component: MyCoursesComponent }],
+		children: [{ path: 'my-courses', component: MyCoursesComponent, canActivate: [isCourseScreenVisibleGuard] }],
 	},
 	{
 		path: 'assessments',
