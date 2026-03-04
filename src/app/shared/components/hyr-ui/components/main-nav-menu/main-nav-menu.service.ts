@@ -352,9 +352,30 @@ export class MainNavMenuService {
 				hasPermission: true,
 			},
 			{
+				section: 'courses',
+				title: 'man_power_plan.courses',
+				id: '5',
+				icon: 'ri-list-check-2',
+				children: [
+					{
+						title: 'man_power_plan.all_courses',
+						link: '/job-seeker/courses/all-courses',
+						hasPermission: true,
+					},
+					{
+						title: 'man_power_plan.my_courses',
+						link: '/job-seeker/courses/my-courses',
+						hasPermission: true,
+					},
+				],
+				link: '/job-seeker/courses/all-courses',
+				userType: USER_TYPES.JOB_SEEKER,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }),
+			},
+			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '5',
+				id: '6',
 				icon: 'ri-settings-2-line',
 				tablerIcon: 'settings',
 				children: [],

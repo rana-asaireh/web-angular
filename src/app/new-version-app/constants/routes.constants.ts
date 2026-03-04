@@ -84,6 +84,7 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	AGENCY_LIST: '/admin/agency/list',
+	ALL_COURSES: '/job-seeker/courses/all-courses',
 	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
@@ -189,6 +190,7 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 	AGENCY_LIST: '/agency/list',
+	ALL_COURSES: '/jobseeker/courses/all-courses',
 	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
@@ -210,6 +212,7 @@ export const NEW_PATHS = {
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.ALL_COURSES]: NEW_PATHS.ALL_COURSES,
 	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,

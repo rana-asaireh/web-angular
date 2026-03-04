@@ -1,6 +1,18 @@
 {
     "man_power_plan": {
         "inviews_interview": "AI Technical Interview",
+        "courses": "Courses",
+        "location" :"Location",
+		"my_courses": "My Courses",
+		"all_courses": "All Courses",
+        "course":{
+            "location": "Location",
+            "sector" :"Sector",
+            "duration":"Duration",
+            "language": "Language",
+            "online" : "Online",
+            "onsite":"Onsite"
+        },
         "multi_approval": "Multi Approval",
         "send_to_unsuccessful":"Send to Unsuccessful",
         "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
