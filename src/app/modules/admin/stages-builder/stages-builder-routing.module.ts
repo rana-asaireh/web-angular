@@ -7,14 +7,23 @@ import { StageTemplateUpdateGuard } from './guards/stage-template-update.guard';
 import { StageFormComponent } from './stage-form/stage-form.component';
 import { StagesBuilderComponent } from './stages-builder/stages-builder.component';
 import { StagesTemplatesFormComponent } from './stages-templates/stages-templates-form/stages-templates-form.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
+import { StagesTemplateGuard } from './guards/stages-template.guard';
+import { StagesBuilderGuard } from './guards/stages-builder.guard';
+import { StagesTemplatesListComponent } from './stages-templates/stages-templates-list/stages-templates-list.component';
 
 const routes: Routes = [
-	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard] },
-	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard] },
-	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard] },
+	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard, StagesBuilderGuard] },
+	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard, StagesBuilderGuard] },
+	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard, StagesBuilderGuard] },
 	{
 		path: 'templates',
 		children: [
+			{
+				path: '',
+				component: StagesTemplatesListComponent,
+				canActivate: [StagesTemplateGuard, ListGuard, NewVersionNavigationGuard],
+			},
 			{
 				path: 'update/:templateId',
 				component: StagesTemplatesFormComponent,
