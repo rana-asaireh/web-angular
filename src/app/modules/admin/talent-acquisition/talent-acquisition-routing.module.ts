@@ -59,7 +59,7 @@ const routes: Routes = [
 	{
 		path: 'candidate-search',
 		canActivate: [CandidateSearchGuard, ScreenVisibilityGuard],
-		data: { screenKey: SCREEN_KEYS.CANDIDATES },
+		data: { screenKey: SCREEN_KEYS.CANDIDATES_SEARCH },
 		component: CandidateSearchV2Component,
 	},
 	{
