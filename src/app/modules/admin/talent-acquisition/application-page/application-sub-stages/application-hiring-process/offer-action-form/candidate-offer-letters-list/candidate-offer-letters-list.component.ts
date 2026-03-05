@@ -236,7 +236,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	getAllowedOfferActions(): void {
-		const yazan = this.offerService.checkIfCanShareOfferToCandidate({
+		const checkIfCanShareOfferToCandidate = this.offerService.checkIfCanShareOfferToCandidate({
 			currentStageClone: this.currentStageClone,
 			activeOffer: this.activeOffer,
 		});
@@ -247,12 +247,12 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			activeOffer: this.activeOffer,
 			currentStageClone: this.currentStageClone,
 		});
-		this.canShareOfferToCandidate = yazan && !this.activeOffer.onsite_invitation;
+		this.canShareOfferToCandidate = checkIfCanShareOfferToCandidate && !this.activeOffer.onsite_invitation;
 		this.canReShareOfferToCandidate = this.offerService.checkIfCanReShareOfferToCandidate({
 			activeOffer: this.activeOffer,
 		});
 		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({
-			canShareOffer: yazan,
+			canShareOffer: checkIfCanShareOfferToCandidate,
 		});
 		this.canSendOfferInvitation = this.canShareOfferToCandidate && this.checkIfCanSendInvitationOffer();
 		this.isResendOfferInvitation =
