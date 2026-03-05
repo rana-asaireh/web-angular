@@ -1959,9 +1959,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
-
-				if (jobExpiryDate <= new Date()) {
-					this.formInitialValue.jobExpiryDate = generateDateObject(new Date().setDate(this.dayOfTommorow));
+				const todayDate = new Date();
+				if (this.isCopy && jobExpiryDate <= todayDate) {
+					todayDate.setDate(this.dayOfTommorow);
+					const tomorrowNgbDate = generateDateObject(todayDate);
+					this.formInitialValue.jobExpiryDate = tomorrowNgbDate;
+					this.form.get('jobExpiryDate')?.setValue(tomorrowNgbDate);
+				} else if (!this.isCopy && jobExpiryDate <= todayDate) {
+					this.changeValidationMinOnSchema(this.jobExpiryDateSchema, jobExpiryDate);
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
@@ -4094,7 +4099,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
 			// special handling for inviews
 			// special handling for selection criteria
-			const specificSectionsFieldsKeys = { inviews: 'inviews', selection_criteria: 'criteria' };
+			const specificSectionsFieldsKeys: Record<string, string> = {
+				inviews: 'inviews',
+				selection_criteria: 'criteria',
+			};
 			if (specificSectionsFieldsKeys[fieldKey] && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
 				this.disableFormControlsByPrefix({ prefix: specificSectionsFieldsKeys[fieldKey] });
 			}
