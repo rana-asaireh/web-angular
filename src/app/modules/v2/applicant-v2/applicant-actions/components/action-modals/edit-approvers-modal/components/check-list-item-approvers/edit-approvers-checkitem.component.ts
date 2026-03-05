@@ -1,11 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Admin } from '@shared/models/admin.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { Approver, CheckListItem } from '@shared/models/stages.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { UsersService } from '@modules/admin/users/services/users.service';
@@ -23,6 +24,8 @@ export class EditApproversCheckItemComponent implements OnInit {
 	approversLevels!: Approver[];
 	notifyUsersInput?: DynamicInput;
 	sendByEmailValuesInput?: DynamicInput;
+	sendByEmailOfficerInput?: DynamicInput;
+	shouldShowSendByEmailOfficers = false;
 	ADMIN_ROLES = ADMIN_ROLES;
 
 	constructor(
@@ -96,8 +99,13 @@ export class EditApproversCheckItemComponent implements OnInit {
 		this.formGroup.addControl('send_attachment', new FormControl(!!sendByEmail?.send_attachment));
 		this.formGroup.addControl('send_by_email_values', new FormControl(sendByEmailValues));
 		this.formGroup.addControl('send_by_email_template', new FormControl(sendByEmail?.custom_email || null));
+		this.formGroup.addControl('send_by_email_officers', new FormControl(sendByEmail?.officer_ids || []));
 		this.initNotifyUsersInput({ defaultValue: notifyEmployeesDefault });
 		this.initSendByEmailValuesInput({ values: sendByEmailValues });
+		this.initSendByEmailOfficerInput({ values: sendByEmail?.officer_ids || [] });
+		this.shouldShowSendByEmailOfficers = sendByEmailValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
+		this.updateSendByEmailOfficersValidators();
+		this.formGroup.get('notify_users')?.valueChanges.subscribe(() => this.updateSendByEmailOfficersValidators());
 	}
 
 	initNotifyUsersInput({ defaultValue }: { defaultValue: boolean }): void {
@@ -131,5 +139,43 @@ export class EditApproversCheckItemComponent implements OnInit {
 			values,
 			currentInput: baseInput,
 		});
+	}
+
+	initSendByEmailOfficerInput({ values }: { values: string[] }): void {
+		this.sendByEmailOfficerInput = {
+			key: 'send_by_email_officers',
+			label: 'talent_acquisition.onboarding_officer',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: this.officerOptions,
+			config: {
+				multiple: true,
+				isSearchable: true,
+				removeControllerOnDestroy: true,
+			},
+			validations: {
+				exists: true,
+			},
+			answer: values?.length ? values : undefined,
+		};
+	}
+
+	sendByEmailValuesChanged($event: { id?: string[]; event?: { id?: string[] } }): void {
+		const selectedValues = $event?.event?.id || $event?.id || [];
+		this.shouldShowSendByEmailOfficers = selectedValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
+		this.updateSendByEmailOfficersValidators();
+	}
+
+	updateSendByEmailOfficersValidators(): void {
+		const control = this.formGroup.get('send_by_email_officers');
+		if (!control) {
+			return;
+		}
+		if (this.shouldShowSendByEmailOfficers) {
+			control.setValidators([Validators.required]);
+		} else {
+			control.setValue([]);
+			control.clearValidators();
+		}
+		control.updateValueAndValidity();
 	}
 }

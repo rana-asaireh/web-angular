@@ -29,18 +29,18 @@ import { UsersService } from '../../../users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import {
 	BAYANATI_GRADE,
+	CHECKLIST_FILE_TYPES,
 	COMPOSITE,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	EMPLOYEE_EMAIL,
-	CHECKLIST_FILE_TYPES,
 	INPUT_BUILDER_TYPES,
 	IS_EXPORTABLE_ALLOW_LIST,
 	REFERENCE_CHECK,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
-import { IN_CHARGE, IN_CHARGE_REFERENCE } from '@shared/constants/users';
+import { IN_CHARGE, IN_CHARGE_REFERENCE, STAKEHOLDERS_USERS_TYPES } from '@shared/constants/users';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
@@ -488,6 +488,20 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 		options: this.stagesBuilderService.buildSendByEmailOptions(),
 	};
+	sendByEmailOfficerInput: DynamicInput = {
+		key: 'send_by_email_officers',
+		label: 'talent_acquisition.onboarding_officer',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		config: {
+			multiple: true,
+			isSearchable: true,
+			removeControllerOnDestroy: true,
+		},
+		validations: {
+			exists: true,
+		},
+	};
 	isMultiLevelInchargeUsers: DynamicInput = {
 		key: 'is_multi_levels_incharge',
 		label: 'settings.stages_builder.multi_levels_incharge',
@@ -584,6 +598,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	availableAdditionalInputOptions = this.additionalInputOptions;
 	officers: Option[] = [];
 	showCanApprove = false;
+	shouldShowSendByEmailOfficers = false;
 	dropDownOptions: Option[] = [];
 	selectedInputType = '';
 	BAYANATI_GRADE = BAYANATI_GRADE;
@@ -773,6 +788,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 			.subscribe((res: UsersList) => {
 				this.officers = this.usersService.mapUsersToOptions(res?.docs || []);
 				this.inchargeOfficers.options = this.officers;
+				this.sendByEmailOfficerInput = {
+					...this.sendByEmailOfficerInput,
+					options: this.officers,
+				};
 				this.multiOfficerApprovers = { ...this.multiOfficerApprovers, options: this.officers };
 				this.fillOfficersDropDownOptions().then(() => {
 					this.ref.detectChanges();
@@ -884,6 +903,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		let hasCustomEmail = false;
 		let sendAttachmentValue = false;
 		let customEmailValue: string | null = null;
+		let sendByEmailOfficers: string[] = [];
 		if (this.canUpdateApprovers) {
 			sendByEmailValues = [
 				...(this.itemObject?.send_by_email?.roles || []),
@@ -892,6 +912,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hasCustomEmail = !!this.itemObject?.send_by_email?.custom_email;
 			sendAttachmentValue = !!this.itemObject?.send_by_email?.send_attachment;
 			customEmailValue = this.itemObject?.send_by_email?.custom_email || null;
+			sendByEmailOfficers = this.itemObject?.send_by_email?.officer_ids || [];
 		}
 		this.ref.detectChanges();
 		this.form?.patchValue({
@@ -902,6 +923,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				send_by_email_template: customEmailValue,
 				send_custom_email_enabled: hasCustomEmail,
 				send_by_email_values: sendByEmailValues,
+				send_by_email_officers: sendByEmailOfficers,
 			}),
 		});
 		if (this.itemObject?.document_upload?.checked) {
@@ -968,6 +990,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 					? [this.itemObject?.send_by_email?.custom_email]
 					: undefined,
 			};
+			this.sendByEmailOfficerInput = {
+				...this.sendByEmailOfficerInput,
+				answer: this.itemObject?.send_by_email?.officer_ids ? sendByEmailOfficers : undefined,
+			};
 		}
 		this.dynamicDocument = {
 			...this.dynamicDocument,
@@ -979,6 +1005,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			level2_incharge,
 		});
 		this.allowedUploadTypesChanged();
+		if (this.canUpdateApprovers) {
+			this.sendByEmailValuesChanged({ id: sendByEmailValues });
+		}
 	}
 
 	updateFieldsBasedOnMultiInchargeValue({ checked }: { checked: boolean }): void {
@@ -1689,8 +1718,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 			let roles: string[] = [];
 			let emails: string[] = [];
 			let customEmailValue: string | null = null;
+			let selectedSendByEmailOfficers: string[] = [];
 			if (this.canUpdateApprovers) {
 				const sendByEmail = formValue[this.sendByEmailValues.key] || [];
+				selectedSendByEmailOfficers = formValue.send_by_email_officers
+					? formValue.send_by_email_officers
+					: null;
 				({ roles, emails } = this.stagesBuilderService.splitRolesAndEmails({
 					values: sendByEmail,
 				}));
@@ -1740,6 +1773,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						roles,
 						emails,
 						custom_email: customEmailValue,
+						officer_ids: selectedSendByEmailOfficers,
 					},
 					[this.sendByEmailValues.key]: formValue[this.sendByEmailValues.key] || [],
 				}),
@@ -2116,6 +2150,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 					};
 				});
 			});
+	}
+
+	sendByEmailValuesChanged($event: { id?: string[]; event?: { id?: string[] } }): void {
+		const selectedValues = $event?.event?.id || $event?.id || [];
+		this.shouldShowSendByEmailOfficers = Array.isArray(selectedValues)
+			? selectedValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER)
+			: false;
 	}
 
 	getInputDefinition(): DynamicInput {
