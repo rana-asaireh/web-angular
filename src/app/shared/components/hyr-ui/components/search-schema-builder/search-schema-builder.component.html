@@ -47,7 +47,10 @@
 									}"
 									ngbPanelToggle
 								>
-									{{ 'fields_list.' + section.label | translate }}
+									<hyr-text
+										[bold]="true"
+										[text]="'fields_list.' + section.label | translate"
+									></hyr-text>
 
 									<div
 										*ngIf="

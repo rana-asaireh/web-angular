@@ -9,6 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { GlobalSyncService } from '@shared/services/global-sync.service';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-burger-menu',
@@ -28,18 +29,21 @@ export class BurgerMenuComponent implements OnInit {
 	isUserLoggedIn = false;
 	isJobseeker = false;
 	isJobseekerCompletedProfile = false;
+	userSettingsRoute = '';
 
 	constructor(
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private socketService: SocketService,
 		private globalSync: GlobalSyncService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
 		this.generateMenuLinksObject();
 		this.userInit();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.userSettingsRoute = this.authService.getUserSettingsDefaultRoute();
 	}
 
 	/*
@@ -92,5 +96,9 @@ export class BurgerMenuComponent implements OnInit {
 				this.userLogoLoadingError = false;
 			}
 		});
+	}
+
+	redirectToDefaultPage(): void {
+		this.currentUserService.redirectToDefaultPage();
 	}
 }

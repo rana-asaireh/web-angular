@@ -250,10 +250,13 @@ export interface UserGroup {
 	phone_number: string;
 	profile_picture?: string;
 	role?: Role;
+	require_all_interviewers_to_submit_evaluation?: boolean;
+
 	users?: UserGroupItem[];
 	admins?: Admin[];
 	created_at?: Date;
 	deleted: boolean;
+	type?: string;
 }
 export interface UserGroupList extends PaginatedResponse {
 	docs: UserGroup[];

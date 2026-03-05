@@ -11,13 +11,18 @@ import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employe
 import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/jobseeker-privacy-settings.component';
 import { IsJobSeekerGuard } from '../job-seeker/guards/is-job-seeker.guard';
 import { LoginActivityListComponent } from './login-activity/login-activity-list.component';
+import { IsLoginAndSignupSectionVisibilityEnabledGuard } from '@modules/user-settings/guards/is-login-and-signup-section-visibility-enabled.guard';
 
 const routes: Routes = [
 	{
 		path: '',
 		component: UserSettingsComponent,
 		children: [
-			{ path: 'change-password', component: ChangePasswordComponent },
+			{
+				path: 'change-password',
+				component: ChangePasswordComponent,
+				canActivate: [IsLoginAndSignupSectionVisibilityEnabledGuard],
+			},
 			{ path: 'change-profile-picture', component: ChangeProfilePictureComponent },
 			{ path: 'change-security-settings', component: ChangeSecuritySettingsComponent },
 			{

@@ -3,7 +3,7 @@ import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { InternalDataHubFieldView } from '@shared/models/internal-data-hub.model';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-internal-data-hub-single-field-value',
@@ -14,15 +14,14 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 	@Input() InternalDataHubFieldView!: InternalDataHubFieldView;
 	@Input() internalDataHubFieldsValue!: any;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
-	apiPaths = apiPaths;
 	fieldValue = '';
 	translationPrefix = '';
-	currentUserToken = '';
+	currentLanguage = getCurrentLanguage();
+	fileUrl = '';
 
-	constructor(private getFieldTranslation: getFieldTranslationPipe, private currentUserService: CurrentUserService) {}
+	constructor(private getFieldTranslation: getFieldTranslationPipe) {}
 
 	ngOnInit(): void {
-		this.currentUserToken = this.currentUserService?.getUserData()?.token;
 		this.initializeValues();
 	}
 
@@ -41,5 +40,9 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 				this.getFieldTranslation.transform(value, 'name');
 		}
 		this.fieldValue = value;
+
+		if (this.InternalDataHubFieldView.type === INPUT_BUILDER_TYPES.UPLOAD) {
+			this.fileUrl = apiPaths.files.downloadFile({ fileKey: value, lang: this.currentLanguage });
+		}
 	}
 }

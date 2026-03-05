@@ -760,7 +760,7 @@ export class AuthService {
 	}
 
 	navigateToDefaultPage(): void {
-		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		this.currentUserService.redirectToDefaultPage();
 	}
 
 	toggleUser(): Observable<UserData> {
@@ -893,9 +893,7 @@ export class AuthService {
 		const userData = this.currentUserService.getUserData();
 		userData.user.confirmation_date = data.confirmation_date;
 		userData.user.consent_withdrawal_date = undefined;
-		this.currentUser.setUserData(userData, true, true, () =>
-			this.router.navigate([this.currentUserService.getUserDefaultPage()]),
-		);
+		this.currentUser.setUserData(userData, true, true, () => this.currentUserService.redirectToDefaultPage());
 	}
 
 	getCryptoSettings(): Observable<CryptoSettings> {
@@ -1041,11 +1039,22 @@ export class AuthService {
 		});
 	}
 
+	getUserSettingsDefaultRoute(): string {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const defaultSegment = websiteSettings?.login_and_signup_section_visibility
+			? 'change-password'
+			: 'change-profile-picture';
+
+		return `/user-settings/${defaultSegment}`;
+	}
 	handleLoginSuccess({ userData }: { userData: UserData }): void {
 		const preparedUserData = this.prepareUserData(userData);
 		this.currentUser.setUserData(preparedUserData, true, true, () => {
 			this.currentUser.pushLoginEventToDataLayer();
 			this.onLoginPassed();
 		});
+	}
+	getSignupRoute({ isMultiEmployerEnabled }: { isMultiEmployerEnabled: boolean }): string {
+		return isMultiEmployerEnabled ? '/auth/signup' : '/auth/jobseeker/signup';
 	}
 }

@@ -107,12 +107,12 @@ export class SalaryRangeComponent implements OnInit {
 				};
 			});
 			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.range1', {
+				label: this.translateService.instant('settings.offer_settings.range1', {
 					currency: this.defaultCurrency,
 				}),
 			});
 			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.action'),
+				label: this.translateService.instant('settings.offer_settings.action'),
 			});
 			this.route.queryParamMap.subscribe((params: ParamMap) => {
 				// read selected filter or search query from url if exist

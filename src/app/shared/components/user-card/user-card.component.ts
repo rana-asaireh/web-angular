@@ -40,6 +40,7 @@ export class UserCardComponent implements OnInit {
 	isJobseekerOnSystemOrRegistration = false;
 	isUserOnSettingsPage = false;
 	userFullName = '';
+	userSettingsRoute = '';
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -85,6 +86,7 @@ export class UserCardComponent implements OnInit {
 			}
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.userSettingsRoute = this.authService.getUserSettingsDefaultRoute();
 		this.checkIfCanShowJobseekerViewButton();
 		this.router.events.subscribe(() => {
 			this.checkCurrentUserPath();
@@ -162,6 +164,6 @@ export class UserCardComponent implements OnInit {
 	}
 
 	redirectUserToDefaultPage(): void {
-		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
 	}
 }

@@ -4,8 +4,6 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SuggestionItem } from '@shared/models/suggestion-item.model';
-import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -100,23 +98,6 @@ export class CandidateSearchService {
 			);
 	}
 
-	getSuggestions(term: string, field: string): Observable<SuggestionItem[]> {
-		return this.http
-			.get(apiPaths.candidate_search.getSuggestions.replace('{term}', term).replace('{field}', field))
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
-	calculateBenchmark(params: any): Observable<InternalBenchmarkItem[]> {
-		return this.http.get(apiPaths.candidate_search.internalBenchmark, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
 	exportExcelCandidateSearch(params: HttpParams): Observable<any> {
 		return this.http.get<any>(apiPaths.candidate_search.exportCandidatesDetails, { params });
 	}

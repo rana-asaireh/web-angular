@@ -3,6 +3,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/admin/evaluation-form/layout',
 	JOB_POST_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
 	USERS_GROUP: '/admin/users/group-users',
@@ -74,6 +75,20 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
+	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
+	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/admin/hiring-program',
+
+	//Offer Settings
+
+	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
+	FOLDERS: '/admin/talent-acquisition/folders',
+	AGENCY_LIST: '/admin/agency/list',
+	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
+	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
+	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
+	STAGES_BUILDER: '/admin/stages-builder/templates',
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
 };
 
@@ -84,6 +99,7 @@ export const NEW_PATHS = {
 	ROLES: '/settings/roles',
 	JOB_POST_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/settings/evaluation-form/layout/list',
 	USERS_GROUP: '/settings/users/users-group',
 	ACCESS_REQUESTS: '/settings/access-requests',
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
@@ -151,10 +167,24 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
+	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
+	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/settings/hiring-program',
+
+	//Offer Settings
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	FOLDERS: '/folders',
+	AGENCY_LIST: '/agency/list',
+	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
+	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
+	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
+	STAGES_BUILDER: '/settings/stages-builder',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
@@ -229,5 +259,18 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
 	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
 	[OLD_PATHS.ORG_STRUCTURE_SETTINGS]: NEW_PATHS.ORG_STRUCTURE_SETTINGS,
+	[OLD_PATHS.SALARY_SCALE_STRUCTURE]: NEW_PATHS.SALARY_SCALE_STRUCTURE,
+	[OLD_PATHS.SALARY_SCALE_UNITS]: NEW_PATHS.SALARY_SCALE_UNITS,
+	[OLD_PATHS.SALARY_RANGE]: NEW_PATHS.SALARY_RANGE,
+	[OLD_PATHS.HIRING_PROGRAM]: NEW_PATHS.HIRING_PROGRAM,
+
+	//Offer Settings
+	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
+	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
+	[OLD_PATHS.AGENCY_LIST]: NEW_PATHS.AGENCY_LIST,
+	[OLD_PATHS.SURVEY_BUILDER_LAYOUT]: NEW_PATHS.SURVEY_BUILDER_LAYOUT,
+	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
+	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
+	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
 };
