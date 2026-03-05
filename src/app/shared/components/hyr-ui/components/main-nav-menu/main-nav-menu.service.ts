@@ -393,7 +393,7 @@ export class MainNavMenuService {
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES }) &&
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES_SEARCH }) &&
 					(this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 						this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)),
 				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
