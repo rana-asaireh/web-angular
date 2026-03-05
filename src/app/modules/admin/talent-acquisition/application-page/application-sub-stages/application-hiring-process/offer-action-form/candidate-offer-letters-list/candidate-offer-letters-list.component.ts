@@ -236,6 +236,10 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	getAllowedOfferActions(): void {
+		const checkIfCanShareOfferToCandidate = this.offerService.checkIfCanShareOfferToCandidate({
+			currentStageClone: this.currentStageClone,
+			activeOffer: this.activeOffer,
+		});
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
@@ -243,15 +247,12 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			activeOffer: this.activeOffer,
 			currentStageClone: this.currentStageClone,
 		});
-		this.canShareOfferToCandidate = this.offerService.checkIfCanShareOfferToCandidate({
-			currentStageClone: this.currentStageClone,
-			activeOffer: this.activeOffer,
-		});
+		this.canShareOfferToCandidate = checkIfCanShareOfferToCandidate && !this.activeOffer.onsite_invitation;
 		this.canReShareOfferToCandidate = this.offerService.checkIfCanReShareOfferToCandidate({
 			activeOffer: this.activeOffer,
 		});
 		this.canDoOnsiteSignatureAction = this.checkIfCanShareOffer({
-			canShareOffer: this.canShareOfferToCandidate,
+			canShareOffer: checkIfCanShareOfferToCandidate,
 		});
 		this.canSendOfferInvitation = this.canShareOfferToCandidate && this.checkIfCanSendInvitationOffer();
 		this.isResendOfferInvitation =
