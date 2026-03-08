@@ -37,7 +37,7 @@ const routes: Routes = [
 	{
 		path: 'details/:id',
 		component: AgencyWrapperComponent,
-		canActivate: [IsAdminGuard],
+		canActivate: [IsAdminGuard, NewVersionNavigationGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },

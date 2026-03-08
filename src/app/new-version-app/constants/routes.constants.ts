@@ -89,6 +89,7 @@ export const OLD_PATHS = {
 	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
+	AGENCY_DETAILS: '/admin/agency/agency-details',
 };
 
 export const NEW_PATHS = {
@@ -179,6 +180,7 @@ export const NEW_PATHS = {
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 	STAGES_BUILDER: '/settings/stages-builder',
+	AGENCY_DETAILS: '/admin/agency/agency-details',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -270,4 +272,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
+	[OLD_PATHS.AGENCY_DETAILS]: NEW_PATHS.AGENCY_DETAILS,
 };
