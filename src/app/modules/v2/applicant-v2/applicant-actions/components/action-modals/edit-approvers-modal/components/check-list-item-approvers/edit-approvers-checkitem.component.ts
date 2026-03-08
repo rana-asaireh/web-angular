@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Admin } from '@shared/models/admin.model';
@@ -104,8 +104,6 @@ export class EditApproversCheckItemComponent implements OnInit {
 		this.initSendByEmailValuesInput({ values: sendByEmailValues });
 		this.initSendByEmailOfficerInput({ values: sendByEmail?.officer_ids || [] });
 		this.shouldShowSendByEmailOfficers = sendByEmailValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
-		this.updateSendByEmailOfficersValidators();
-		this.formGroup.get('notify_users')?.valueChanges.subscribe(() => this.updateSendByEmailOfficersValidators());
 	}
 
 	initNotifyUsersInput({ defaultValue }: { defaultValue: boolean }): void {
@@ -162,20 +160,5 @@ export class EditApproversCheckItemComponent implements OnInit {
 	sendByEmailValuesChanged($event: { id?: string[]; event?: { id?: string[] } }): void {
 		const selectedValues = $event?.event?.id || $event?.id || [];
 		this.shouldShowSendByEmailOfficers = selectedValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
-		this.updateSendByEmailOfficersValidators();
-	}
-
-	updateSendByEmailOfficersValidators(): void {
-		const control = this.formGroup.get('send_by_email_officers');
-		if (!control) {
-			return;
-		}
-		if (this.shouldShowSendByEmailOfficers) {
-			control.setValidators([Validators.required]);
-		} else {
-			control.setValue([]);
-			control.clearValidators();
-		}
-		control.updateValueAndValidity();
 	}
 }
