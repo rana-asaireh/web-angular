@@ -247,25 +247,36 @@ export class CurrentUserService {
 	 */
 	setUserData(userData: UserData, rememberUser: boolean | string, setUserCookie = true, callback?: () => void): void {
 		const shouldRemember = Boolean(rememberUser);
+		const updatedUserData = {
+			...userData,
+			user: {
+				...userData.user,
+				type: userData.user.type === 'Client' ? USER_TYPES.COMPANY : userData.user.type,
+			},
+		};
 		const handleUserDataProcess = () => {
 			this.clearUserDataAndSessionFromLocalStorage();
 
 			if (shouldRemember) {
-				this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
+				this.localStorageService.setLocalStorageItem('user', JSON.stringify(updatedUserData));
 				this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
 			} else {
-				this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
+				this.localStorageService.setSessionStorageItem('user', JSON.stringify(updatedUserData));
 				this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 			}
 			callback?.();
 		};
 		if (setUserCookie) {
-			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember, callback: handleUserDataProcess });
+			this.setUserCookieForNextJs({
+				userData: updatedUserData,
+				rememberMe: shouldRemember,
+				callback: handleUserDataProcess,
+			});
 		} else {
 			handleUserDataProcess();
 		}
 
-		this.profilePictureObservable.next(userData.user?.profile_picture);
+		this.profilePictureObservable.next(updatedUserData.user?.profile_picture);
 	}
 
 	handleUserDataSetId(userData: UserData): void {
