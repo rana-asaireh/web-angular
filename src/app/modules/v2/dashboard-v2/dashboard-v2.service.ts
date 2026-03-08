@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import {
 	DashboardOffersList,
@@ -43,6 +43,7 @@ import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
+import { SharedOffersModel } from '@shared/models/shared-offers.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -83,6 +84,7 @@ export class DashboardV2Service {
 			centered: true,
 		});
 		const isSuccessfulStage = order === STAGE_ORDER.SUCCESSFUL;
+		const isUnsuccessfulStage = order === STAGE_ORDER.UNSUCCESSFUL;
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
@@ -131,6 +133,19 @@ export class DashboardV2Service {
 				header: 'dashboard.direct_manager',
 				key: 'hiring_manager',
 			},
+
+			...(isUnsuccessfulStage
+				? [
+						{
+							header: 'dashboard.rejection_reason',
+							key: 'rejection_reason',
+						},
+						{
+							header: 'dashboard.rejected_by_v2',
+							key: 'rejected_by',
+						},
+				  ]
+				: []),
 
 			...(isSuccessfulStage
 				? [
@@ -224,6 +239,10 @@ export class DashboardV2Service {
 			const { stage } = current_stage || {};
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
 			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
+			const isUnsuccessfulStage = stage?.order === STAGE_ORDER.UNSUCCESSFUL;
+			const { rejectedBy, rejectionReason } = isUnsuccessfulStage
+				? this.getUnsuccessfulStageMetadata(applicantData)
+				: { rejectedBy: EMPTY_DASH_LABEL, rejectionReason: EMPTY_DASH_LABEL };
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
@@ -262,6 +281,10 @@ export class DashboardV2Service {
 				referred_by: applicantData?.uploaded_by?.name || '',
 				referral_relationship:
 					applicantData?.jobseeker?.referral_relationship?.translations?.[this.currentLang]?.job_seeker || '',
+				...(isUnsuccessfulStage && {
+					rejection_reason: rejectionReason || EMPTY_DASH_LABEL,
+					rejected_by: rejectedBy || EMPTY_DASH_LABEL,
+				}),
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -335,6 +358,23 @@ export class DashboardV2Service {
 			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT, TIMEZONE_UTC);
 		}
 		return '';
+	}
+
+	getUnsuccessfulStageMetadata(applicant: any): { rejectedBy: string; rejectionReason: string } {
+		const stage = applicant?.stages?.find(
+			(stages: SharedOffersModel) =>
+				stages?.stage?.name === 'Unsuccessful' || stages?.stage?.translations?.EN?.name === 'Unsuccessful',
+		);
+
+		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
+		const rejectedBy = comment?.caused_by || EMPTY_DASH_LABEL;
+		const translations = comment?.rejection_reason?.translations;
+		const rejectionReason =
+			this.currentLang === LANGUAGE_UPPER_CASE.AR
+				? translations?.AR?.name || EMPTY_DASH_LABEL
+				: translations?.EN?.name || EMPTY_DASH_LABEL;
+
+		return { rejectedBy, rejectionReason };
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
