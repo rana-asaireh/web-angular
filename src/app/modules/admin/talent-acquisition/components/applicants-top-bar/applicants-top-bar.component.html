@@ -1,4 +1,58 @@
 <div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
+	<hyr-button
+		*ngIf="jobQuestionnaires?.length"
+		label="talent_acquisition.questionnaires_filtering"
+		icon="ri-list-check-2"
+		[ngbTooltip]="'talent_acquisition.questionnaires_filtering' | translate"
+		placement="top"
+		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
+		class="col-12 col-lg-auto"
+		size="btn-lg"
+		type="btn-outline-dark-border-primary-icon"
+		[block]="true"
+		[disabled]="isPopulatingCv"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canShareWithClient"
+		type="btn-primary"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		icon="ri-share-forward-fill"
+		label="talent_acquisition.share_with_client"
+		(clicked)="openShareWithClientModal()"
+	></hyr-button>
+	<hyr-button
+		*ngIf="isSuccessfulStage"
+		type="btn-primary"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		label="talent_acquisition.download_successful_candidates_cvs"
+		(clicked)="submitBulkCvDownload()"
+	></hyr-button>
+	<hyr-button
+		type="btn-outline-dark-border-primary-icon"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		*ngIf="canShowBulkFeedBack"
+		icon="ri-edit-box-line"
+		label="talent_acquisition.bulk_feedback"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(bulkFeedbackModal, 'md')"
+	></hyr-button>
+	<hyr-button
+		type="btn-outline-dark-border-primary-icon"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		*ngIf="interviewStage"
+		label="talent_acquisition.Invitations_details"
+		icon="ri-article-fill"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
+	></hyr-button>
 	<div class="sort-dropdown w-lg-100">
 		<hyr-dynamic-input-painter
 			[formGroup]="formGroup"
