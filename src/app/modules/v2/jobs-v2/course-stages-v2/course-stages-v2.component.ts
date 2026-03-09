@@ -327,7 +327,6 @@ export class CourseStagesV2Component implements OnInit, OnDestroy, CanComponentD
 		if (this.activeStage === stage) {
 			return;
 		}
-		console.log(stage);
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];

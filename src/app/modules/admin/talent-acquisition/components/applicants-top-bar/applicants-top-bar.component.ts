@@ -27,7 +27,6 @@ import { Params } from '@angular/router';
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() isAllPagesSelected = false;
 	@Input() applicationsLimits = DEFAULT_LIST_LIMIT;
-	@Input() isCourseApplicationSide = false;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() jobDetails?: JobPost;
@@ -182,10 +181,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			apply_new_agency_work_flow;
 		this.isShareWithClientEnabled = enable_share_with_client;
 	}
+
 	initCriteriasFormList(): void {
 		const options = [
 			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
-			...(!this.isCourseApplicationSide && this.websiteSettings.matching_score_enabled
+			...(this.websiteSettings.matching_score_enabled
 				? [
 						{
 							_id: 'matching_score',
@@ -202,9 +202,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
 			},
 			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
-			...(!this.isCourseApplicationSide
-				? [{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') }]
-				: []),
+			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
 		];
 		this.sortApplicantsByList = {
 			...this.sortApplicantsByList,

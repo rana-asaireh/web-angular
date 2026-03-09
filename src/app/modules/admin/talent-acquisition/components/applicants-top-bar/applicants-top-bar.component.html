@@ -1,60 +1,4 @@
 <div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
-	<ng-container *ngIf="!isCourseApplicationSide">
-		<hyr-button
-			*ngIf="jobQuestionnaires?.length"
-			label="talent_acquisition.questionnaires_filtering"
-			icon="ri-list-check-2"
-			[ngbTooltip]="'talent_acquisition.questionnaires_filtering' | translate"
-			placement="top"
-			(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
-			class="col-12 col-lg-auto"
-			size="btn-lg"
-			type="btn-outline-dark-border-primary-icon"
-			[block]="true"
-			[disabled]="isPopulatingCv"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canShareWithClient"
-			type="btn-primary"
-			size="btn-lg"
-			class="col-12 col-lg-auto"
-			[block]="true"
-			icon="ri-share-forward-fill"
-			label="talent_acquisition.share_with_client"
-			(clicked)="openShareWithClientModal()"
-		></hyr-button>
-		<hyr-button
-			*ngIf="isSuccessfulStage"
-			type="btn-primary"
-			size="btn-lg"
-			class="col-12 col-lg-auto"
-			[block]="true"
-			label="talent_acquisition.download_successful_candidates_cvs"
-			(clicked)="submitBulkCvDownload()"
-		></hyr-button>
-		<hyr-button
-			type="btn-outline-dark-border-primary-icon"
-			size="btn-lg"
-			class="col-12 col-lg-auto"
-			[block]="true"
-			*ngIf="canShowBulkFeedBack"
-			icon="ri-edit-box-line"
-			label="talent_acquisition.bulk_feedback"
-			[disabled]="isPopulatingCv"
-			(clicked)="showModal(bulkFeedbackModal, 'md')"
-		></hyr-button>
-		<hyr-button
-			type="btn-outline-dark-border-primary-icon"
-			size="btn-lg"
-			class="col-12 col-lg-auto"
-			[block]="true"
-			*ngIf="interviewStage"
-			label="talent_acquisition.Invitations_details"
-			icon="ri-article-fill"
-			[disabled]="isPopulatingCv"
-			(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
-		></hyr-button>
-	</ng-container>
 	<div class="sort-dropdown w-lg-100">
 		<hyr-dynamic-input-painter
 			[formGroup]="formGroup"
@@ -64,33 +8,31 @@
 	</div>
 </div>
 <div class="d-flex flex-wrap flex-lg-nowrap gap-1" *ngIf="buttonsToShow === 'topBarButtons'">
-	<ng-container *ngIf="!isCourseApplicationSide">
-		<hyr-button
-			*ngIf="
-				canShowEligibleCandidates &&
-				websiteSettings.hiring_program_enabled &&
-				jobDetails?.extra_details?.hiring_program?._id
-			"
-			type="btn-outline-primary"
-			label="talent_acquisition.eligible_candidates"
-			[ngbTooltip]="'talent_acquisition.eligible_candidates' | translate"
-			[block]="true"
-			class="w-lg-100"
-			[routerLink]="['/admin/talent-acquisition/eligible-candidates/' + jobId]"
-			[disabled]="isPopulatingCv"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canViewSuggestedCandidates()"
-			type="btn-dark-green"
-			img="assets/svg/suggested-candidate.svg"
-			[label]="'talent_acquisition.suggested_Candidates'"
-			[ngbTooltip]="'talent_acquisition.suggested_Candidates' | translate"
-			[block]="true"
-			class="w-lg-100"
-			[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
-			[disabled]="isPopulatingCv"
-		></hyr-button>
-	</ng-container>
+	<hyr-button
+		*ngIf="
+			canShowEligibleCandidates &&
+			websiteSettings.hiring_program_enabled &&
+			jobDetails?.extra_details?.hiring_program?._id
+		"
+		type="btn-outline-primary"
+		label="talent_acquisition.eligible_candidates"
+		[ngbTooltip]="'talent_acquisition.eligible_candidates' | translate"
+		[block]="true"
+		class="w-lg-100"
+		[routerLink]="['/admin/talent-acquisition/eligible-candidates/' + jobId]"
+		[disabled]="isPopulatingCv"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canViewSuggestedCandidates()"
+		type="btn-dark-green"
+		img="assets/svg/suggested-candidate.svg"
+		[label]="'talent_acquisition.suggested_Candidates'"
+		[ngbTooltip]="'talent_acquisition.suggested_Candidates' | translate"
+		[block]="true"
+		class="w-lg-100"
+		[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
+		[disabled]="isPopulatingCv"
+	></hyr-button>
 	<hyr-dynamic-input-painter
 		[formGroup]="formGroup"
 		[inputData]="sortTypeInput"
@@ -113,44 +55,42 @@
 		[disabled]="isPopulatingCv"
 		(clicked)="uploadCandidateCvClicked()"
 	></hyr-button>
-	<ng-container *ngIf="!isCourseApplicationSide">
-		<hyr-button
-			*ngIf="canViewUploadedByAgency"
-			[block]="true"
-			hideLabelOn="min-lg-d-none"
-			icon="ri-building-fill"
-			class="w-lg-100"
-			[ngbTooltip]="'talent_acquisition.uploaded_by_agency' | translate"
-			placement="top"
-			[label]="'talent_acquisition.uploaded_by_agency'"
-			[disabled]="isPopulatingCv"
-			(clicked)="showModal(agencyCandidateModal, 'xl')"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canViewAnalytics()"
-			[block]="true"
-			icon="ri-pie-chart-fill"
-			class="w-lg-100"
-			[ngbTooltip]="'talent_acquisition.applicant_analysis' | translate"
-			placement="top"
-			[label]="'talent_acquisition.applicant_analysis'"
-			hideLabelOn=" min-lg-d-none"
-			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
-			[disabled]="isPopulatingCv"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canUpdateScoringCriteria"
-			[block]="true"
-			hideLabelOn=" min-lg-d-none"
-			[ngbTooltip]="'settings.sorting_criteria.update_criteria_value' | translate"
-			placement="top"
-			icon="ri-list-check-3"
-			label="settings.sorting_criteria.update_criteria_value"
-			[disabled]="isPopulatingCv"
-			(clicked)="updateScoringCriteria()"
-			class="w-lg-100"
-		></hyr-button>
-	</ng-container>
+	<hyr-button
+		*ngIf="canViewUploadedByAgency"
+		[block]="true"
+		hideLabelOn="min-lg-d-none"
+		icon="ri-building-fill"
+		class="w-lg-100"
+		[ngbTooltip]="'talent_acquisition.uploaded_by_agency' | translate"
+		placement="top"
+		[label]="'talent_acquisition.uploaded_by_agency'"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(agencyCandidateModal, 'xl')"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canViewAnalytics()"
+		[block]="true"
+		icon="ri-pie-chart-fill"
+		class="w-lg-100"
+		[ngbTooltip]="'talent_acquisition.applicant_analysis' | translate"
+		placement="top"
+		[label]="'talent_acquisition.applicant_analysis'"
+		hideLabelOn=" min-lg-d-none"
+		routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
+		[disabled]="isPopulatingCv"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canUpdateScoringCriteria"
+		[block]="true"
+		hideLabelOn=" min-lg-d-none"
+		[ngbTooltip]="'settings.sorting_criteria.update_criteria_value' | translate"
+		placement="top"
+		icon="ri-list-check-3"
+		label="settings.sorting_criteria.update_criteria_value"
+		[disabled]="isPopulatingCv"
+		(clicked)="updateScoringCriteria()"
+		class="w-lg-100"
+	></hyr-button>
 </div>
 
 <!--Questionnaire Filters-->

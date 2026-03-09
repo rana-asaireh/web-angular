@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Stage } from '@shared/models/stages.model';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,12 +8,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './stages-list.component.html',
 	styleUrls: ['./stages-list.component.scss'],
 })
-export class StagesListComponent implements OnChanges {
+export class StagesListComponent {
 	constructor(private currentUserService: CurrentUserService) {}
-	ngOnChanges(): void {
-		console.log(this.activeStage);
-		console.log(this.stagesList);
-	}
 
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {

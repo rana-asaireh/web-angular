@@ -183,7 +183,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 			this.searchInputValue = params.get('term') || '';
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
-			console.log(this.activeStage);
 			this.selectedStageInUrl = newSelectedStageInUrl;
 			if (params.has('questionnaireFilters')) {
 				this.questionnairesFilterSubmitted(JSON.parse(params.get('questionnaireFilters') as string));
@@ -330,7 +329,6 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		if (this.activeStage === stage) {
 			return;
 		}
-		console.log(stage);
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
