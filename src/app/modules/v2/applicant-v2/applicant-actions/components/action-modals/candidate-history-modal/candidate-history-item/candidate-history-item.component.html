@@ -56,7 +56,12 @@
 				<div *ngIf="stage?.at"><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
-						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
+						<ng-container *ngIf="historyItem.job_post.type === 'Course'">
+							{{ 'talent_acquisition.candidate_has_been_applied_for_this_course' | translate }}
+						</ng-container>
+						<ng-container *ngIf="historyItem.job_post.type === 'JobPost'">
+							{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
+						</ng-container>
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{

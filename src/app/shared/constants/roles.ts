@@ -487,6 +487,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
 	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
+	SHOW_COURSE_DETAILS: 'show_course_details',
 };
 
 export const ROLES_NAVIGATIONS = {

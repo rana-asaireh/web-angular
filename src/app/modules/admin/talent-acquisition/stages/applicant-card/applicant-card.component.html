@@ -4,7 +4,11 @@
 			<div class="d-flex flex-wrap justify-content-end align-items-center gap-2 w-100">
 				<div class="d-flex flex-wrap flex-fill">
 					<hyr-form-input
-						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION && !isOnHoldApplication"
+						*ngIf="
+							!isCourseApplicationSide &&
+							activeStage.name !== APPLICATION_STAGES.APPLICATION &&
+							!isOnHoldApplication
+						"
 						[input]="selectApplicant"
 						[form]="formGroup"
 						(checkboxUpdated)="checkboxUpdated($event)"
@@ -23,6 +27,7 @@
 					(actionPerformed)="reloadApplication.emit($event)"
 					[primaryActionKeys]="primaryActionKeys"
 					[websiteSettings]="websiteSettings"
+					[isCourseApplicationSide]="isCourseApplicationSide"
 					showOn="xxl"
 				></hyr-applicant-actions-list>
 				<div
@@ -49,7 +54,7 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<hyr-application-details
-				*ngIf="!isAdvancedAIMatchingEnabled"
+				*ngIf="!isAdvancedAIMatchingEnabled || isCourseApplicationSide"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
 				[canViewApplicantDetails]="canViewApplicantDetails"
@@ -60,10 +65,11 @@
 				[websiteSettings]="websiteSettings"
 				[showJobTitle]="showJobTitle"
 				[currentStage]="currentStage"
+				[isCourseApplicationSide]="isCourseApplicationSide"
 				(applicationOpened)="openApplication()"
 			></hyr-application-details>
 			<hyr-advanced-application-details
-				*ngIf="isAdvancedAIMatchingEnabled"
+				*ngIf="isAdvancedAIMatchingEnabled && !isCourseApplicationSide"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
 				[canViewApplicantDetails]="canViewApplicantDetails"

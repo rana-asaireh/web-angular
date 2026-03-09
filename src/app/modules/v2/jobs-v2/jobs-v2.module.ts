@@ -11,6 +11,7 @@ import { RouterModule } from '@angular/router';
 import { JobsRequestionsV2Module } from './jobs-requestions/jobs-requestions-v2.module';
 import { PublishedJobsV2Module } from './published-jobs/published-jobs-v2.module';
 import { StagesV2Component } from './stages-v2/stages-v2.component';
+import { CourseStagesV2Component } from './course-stages-v2/course-stages-v2.component';
 import { SharedModule } from '@shared/shared.module';
 import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
 import { AllJobsV2Component } from './all-jobs-v2/all-jobs-v2.component';
@@ -26,6 +27,7 @@ import { CancelJobPostModalComponent } from './job-actions/cancel-job-post-modal
 	declarations: [
 		JobsRoutingListComponent,
 		StagesV2Component,
+		CourseStagesV2Component,
 		AllJobsV2Component,
 		MyJobsV2Component,
 		ReferredCandidatesComponent,
