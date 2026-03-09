@@ -2154,9 +2154,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	sendByEmailValuesChanged($event: { id?: string[]; event?: { id?: string[] } }): void {
 		const selectedValues = $event?.event?.id || $event?.id || [];
-		this.shouldShowSendByEmailOfficers = Array.isArray(selectedValues)
-			? selectedValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER)
-			: false;
+		this.shouldShowSendByEmailOfficers = selectedValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
 	}
 
 	getInputDefinition(): DynamicInput {
