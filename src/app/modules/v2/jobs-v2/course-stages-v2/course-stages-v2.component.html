@@ -4,6 +4,14 @@
 			<h5 class="mb-0 text-headings font-weight-bold text-wrap">
 				{{ jobTitle }}
 			</h5>
+			<a
+				*ngIf="jobDetails?._id"
+				class="fs-13 text-links text-underlined"
+				[href]="lowerCaselanguage + '/public/courses/' + jobDetails._id"
+				target="_blank"
+			>
+				{{ 'talent_acquisition.view_course_details' | translate }}
+			</a>
 		</div>
 		<div class="d-flex flex-wrap w-lg-100 gap-1">
 			<hyr-course-applicant-top-bar

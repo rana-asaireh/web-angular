@@ -55,8 +55,8 @@ const routes: Routes = [
 	},
 	{
 		path: 'course-application/:jobId',
-		canActivate: [],
-		canDeactivate: [ScreenVisibilityGuard, CanDeactivateGuard],
+		canActivate: [ScreenVisibilityGuard],
+		canDeactivate: [CanDeactivateGuard],
 		data: { screenKey: SCREEN_KEYS.COURSES },
 
 		component: CourseStagesV2Component,

@@ -21,6 +21,14 @@
 					>
 						{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}
 					</h5>
+					<a
+						class="text-links cursor-pointer text-underlined mt-2 fs-14"
+						[href]="lowerCaselanguage + '/public/courses/' + jobPost?._id"
+						target="_blank"
+					>
+						<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
+					</a>
+
 					<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="recruiters?.length">
 						<p class="mb-0 font-weight-bold">{{ 'man_power_plan.recruiters_v2' | translate }}</p>
 						<hyr-name-container [names]="recruiters" background="bg-primary-100"></hyr-name-container>

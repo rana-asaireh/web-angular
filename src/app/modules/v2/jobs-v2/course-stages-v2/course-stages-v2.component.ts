@@ -142,6 +142,7 @@ export class CourseStagesV2Component implements OnInit, OnDestroy, CanComponentD
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
+	lowerCaselanguage = '';
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	searchInputValue = '';
 	subscriptions = new Subscription();
@@ -196,7 +197,8 @@ export class CourseStagesV2Component implements OnInit, OnDestroy, CanComponentD
 		});
 		this.initializeUpdateJobDetailsListener();
 		this.subscribeToBannedCandidateEvent();
-		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.lowerCaselanguage = this.currentUserService.getCurrentLanguage();
+		this.lang = this.lowerCaselanguage.toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
 		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
