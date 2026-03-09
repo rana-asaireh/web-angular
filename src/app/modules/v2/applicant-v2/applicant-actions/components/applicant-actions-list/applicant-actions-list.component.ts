@@ -82,6 +82,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
 	@Input() isMoveSharedApplicant = false;
+	@Input() isCourseApplicationSide = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -968,6 +969,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		ref.componentInstance.enableNotifyCandidate = true;
 		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
+		ref.componentInstance.isCourseApplicationSide = this.isCourseApplicationSide;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);

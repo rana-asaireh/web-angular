@@ -13,6 +13,7 @@ import { ApplicantAnalysisGuard } from './guards/applicant-analysis.guard';
 import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
 import { CandidateSearchV2Component } from '@v2/search/components/candidate-search-v2/candidate-search-v2.component';
 import { StagesV2Component } from '@v2/jobs-v2/stages-v2/stages-v2.component';
+import { CourseStagesV2Component } from '@v2/jobs-v2/course-stages-v2/course-stages-v2.component';
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 import { EligibleCandidatesComponent } from '@modules/v2/search/components/eligible-candidates/eligible-candidates.component';
@@ -20,6 +21,7 @@ import { EligibleCandidatesGuard } from './guards/eligible-candidates.guard';
 import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { CourseApplicationPageComponent } from './course-application-page/course-application-page.component';
 
 const routes: Routes = [
 	{
@@ -52,9 +54,20 @@ const routes: Routes = [
 		component: StagesV2Component,
 	},
 	{
+		path: 'course-application/:jobId',
+		canActivate: [],
+		canDeactivate: [CanDeactivateGuard],
+		component: CourseStagesV2Component,
+	},
+	{
 		path: 'application-details/:applicationId',
 		canActivate: [ApplicantDetailsGuard],
 		component: ApplicationPageComponent,
+	},
+	{
+		path: 'course-application-details/:applicationId',
+		canActivate: [ApplicantDetailsGuard],
+		component: CourseApplicationPageComponent,
 	},
 	{
 		path: 'candidate-search',
