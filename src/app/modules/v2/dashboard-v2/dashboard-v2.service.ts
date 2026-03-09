@@ -247,7 +247,7 @@ export class DashboardV2Service {
 			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
 			const isUnsuccessfulStage = stage?.order === STAGE_ORDER.UNSUCCESSFUL;
 			const { causedBy, rejectedBy, rejectionReason } = isUnsuccessfulStage
-				? this.getUnsuccessfulStageMetadata(applicantData)
+				? this.getUnsuccessfulStageMetadata({ applicant: applicantData })
 				: {
 						causedBy: EMPTY_DASH_LABEL,
 						rejectedBy: EMPTY_DASH_LABEL,
@@ -371,9 +371,13 @@ export class DashboardV2Service {
 		return '';
 	}
 
-	getUnsuccessfulStageMetadata(applicant: any): { rejectedBy: string; rejectionReason: string; causedBy: string } {
+	getUnsuccessfulStageMetadata({
+		applicant,
+	}: {
+		applicant: Applicant;
+	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
 		const stage = applicant?.stages?.find(
-			(stages: SharedOffersModel) =>
+			stages =>
 				stages?.stage?.name === 'Unsuccessful' || stages?.stage?.translations?.EN?.name === 'Unsuccessful',
 		);
 
