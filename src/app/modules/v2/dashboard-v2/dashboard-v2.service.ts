@@ -44,6 +44,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -78,6 +79,7 @@ export class DashboardV2Service {
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	numberOfDecimalDigits = 0;
+	fullNamePipe = new FullNamePipe();
 	openJobApplicationsModal({ title, order = -1 }: { title: string; order?: number }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -139,6 +141,10 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.rejection_reason',
 							key: 'rejection_reason',
+						},
+						{
+							header: 'dashboard.caused_by',
+							key: 'caused_by',
 						},
 						{
 							header: 'dashboard.rejected_by_v2',
@@ -240,9 +246,13 @@ export class DashboardV2Service {
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
 			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
 			const isUnsuccessfulStage = stage?.order === STAGE_ORDER.UNSUCCESSFUL;
-			const { rejectedBy, rejectionReason } = isUnsuccessfulStage
+			const { causedBy, rejectedBy, rejectionReason } = isUnsuccessfulStage
 				? this.getUnsuccessfulStageMetadata(applicantData)
-				: { rejectedBy: EMPTY_DASH_LABEL, rejectionReason: EMPTY_DASH_LABEL };
+				: {
+						causedBy: EMPTY_DASH_LABEL,
+						rejectedBy: EMPTY_DASH_LABEL,
+						rejectionReason: EMPTY_DASH_LABEL,
+				  };
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
@@ -283,6 +293,7 @@ export class DashboardV2Service {
 					applicantData?.jobseeker?.referral_relationship?.translations?.[this.currentLang]?.job_seeker || '',
 				...(isUnsuccessfulStage && {
 					rejection_reason: rejectionReason || EMPTY_DASH_LABEL,
+					caused_by: causedBy || EMPTY_DASH_LABEL,
 					rejected_by: rejectedBy || EMPTY_DASH_LABEL,
 				}),
 				candidate_profile: {
@@ -360,21 +371,22 @@ export class DashboardV2Service {
 		return '';
 	}
 
-	getUnsuccessfulStageMetadata(applicant: any): { rejectedBy: string; rejectionReason: string } {
+	getUnsuccessfulStageMetadata(applicant: any): { rejectedBy: string; rejectionReason: string; causedBy: string } {
 		const stage = applicant?.stages?.find(
 			(stages: SharedOffersModel) =>
 				stages?.stage?.name === 'Unsuccessful' || stages?.stage?.translations?.EN?.name === 'Unsuccessful',
 		);
 
 		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
-		const rejectedBy = comment?.caused_by || EMPTY_DASH_LABEL;
+		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
 		const translations = comment?.rejection_reason?.translations;
 		const rejectionReason =
 			this.currentLang === LANGUAGE_UPPER_CASE.AR
 				? translations?.AR?.name || EMPTY_DASH_LABEL
 				: translations?.EN?.name || EMPTY_DASH_LABEL;
+		const rejectedBy = this.fullNamePipe.transform(comment?.by) || EMPTY_DASH_LABEL;
 
-		return { rejectedBy, rejectionReason };
+		return { causedBy, rejectedBy, rejectionReason };
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
