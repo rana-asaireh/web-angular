@@ -7,7 +7,7 @@
 				[withMinVH100]="false"
 			></hyr-no-results-found>
 		</div>
-		<ng-container *ngFor="let stage of stagesBeforeCurrentStageWithChecklist">
+		<ng-container *ngFor="let stage of stagesBeforeCurrentStageWithChecklist; let last = last">
 			<hyr-checklist-with-upload-categories-history
 				*ngIf="stagesBeforeCurrentStageWithChecklist"
 				[application]="application"
@@ -15,7 +15,7 @@
 				[checklistValues]="checklistValues"
 				[currentStage]="stage"
 				[isLoading]="isLoading"
-				[editableMode]="editableMode"
+				[editableMode]="last"
 				[withFilteration]="withFilteration"
 			>
 			</hyr-checklist-with-upload-categories-history>
