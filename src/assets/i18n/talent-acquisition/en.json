@@ -655,6 +655,7 @@
         "org_units": "Organization Units",
         "job": "Job",
         "view_job_details": "View Job Details",
+        "view_course_details": "View Course Details",
         "fill": "Fill document",
         "confirm": "Confirm",
         "selected_candidates": "Selected Candidates",

@@ -77,6 +77,7 @@ export class CourseApplicationPageComponent extends BaseSubscriptionComponent im
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
+	lowerCaselanguage = '';
 	agencyBackLink: { link: string } = { link: '' };
 	websiteSettings!: WebsiteSettings;
 	getClickableLink = getClickableLink;
@@ -107,7 +108,8 @@ export class CourseApplicationPageComponent extends BaseSubscriptionComponent im
 				this.loadApplication();
 			}
 		});
-		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.lowerCaselanguage = this.currentUserService.getCurrentLanguage();
+		this.lang = this.lowerCaselanguage.toUpperCase();
 
 		// for agency back button url
 		if (this.isAgency) {

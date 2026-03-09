@@ -480,6 +480,16 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
 			},
 			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_COURSE_DETAILS,
+				icon: 'ri-briefcase-4-fill',
+				type: 'custom',
+				action: () => {
+					window.open(`${this.language}/public/courses/${this.applicantData.job_post._id}`);
+				},
+				label: 'talent_acquisition.view_course_details',
+				isAllowed: true,
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 				icon: 'ri-file-2-fill',
 				type: 'custom',
