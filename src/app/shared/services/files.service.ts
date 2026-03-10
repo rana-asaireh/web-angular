@@ -128,7 +128,7 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	openFile(fileKey: string): void {
+	openFile({ fileKey }: { fileKey: string }): void {
 		viewFile({ fileKey });
 	}
 

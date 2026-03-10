@@ -4,7 +4,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { map, Observable } from 'rxjs';
 import { AgencyService } from '../services/agency.service';
 
@@ -66,7 +66,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 		this.agencyService
 			.getBulkCvTemplate(this.agencyCandidateProtectedWorkFlow)
 			.subscribe((fileData: { file_key: string }) => {
-				downloadFile({ fileKey: fileData.file_key });
+				viewFile({ fileKey: fileData.file_key });
 			});
 	}
 

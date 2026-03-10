@@ -1,7 +1,7 @@
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Component, OnInit } from '@angular/core';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 
@@ -54,7 +54,7 @@ export class SharedJobsListV2Component implements OnInit {
 		this.agencyService
 			.getBulkCvTemplate(!!this.websiteSettings.apply_new_agency_work_flow)
 			.subscribe((fileData: { file_key: string }) => {
-				downloadFile({ fileKey: fileData.file_key });
+				viewFile({ fileKey: fileData.file_key });
 			});
 	}
 

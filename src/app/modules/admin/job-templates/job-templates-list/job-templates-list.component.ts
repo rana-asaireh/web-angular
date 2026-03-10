@@ -8,7 +8,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -101,7 +101,7 @@ export class JobTemplatesListComponent implements OnInit {
 					.getBulkJobTemplate({ org_structure: selectedOrgStructId })
 					.subscribe((response: { file_key: string }) => {
 						response.file_key?.split('_').splice(0, 1).join('_');
-						downloadFile({ fileKey: response.file_key });
+						viewFile({ fileKey: response.file_key });
 					});
 			},
 			() => {},
