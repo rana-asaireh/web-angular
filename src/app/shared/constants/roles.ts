@@ -496,6 +496,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 };
 
 export const ROLES_NAVIGATIONS = {
+	[ADMIN_ROLES.COURSES_LIST]: '/jobs/courses',
 	[ADMIN_ROLES.DROPDOWN_VALUES_LIST]: '/admin/dropdown-values/job-seeker/sectors',
 	[ADMIN_ROLES.JOB_POST_TAB_VIEW]: '/admin/man-power-plan',
 	[ADMIN_ROLES.FOLDERS_LIST]: '/admin/talent-acquisition/folders',
@@ -539,7 +540,6 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
 	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: '/admin/job-settings/job-vacancy-requisition',
 	[ADMIN_ROLES.COMPANIES_LIST]: '/admin/companies',
-	[ADMIN_ROLES.COURSES_LIST]: '/jobs/courses',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
