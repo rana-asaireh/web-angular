@@ -448,6 +448,7 @@ export interface JobPostGETModel {
 	closing_date?: Date;
 	suggested_by: CreatedBy;
 	job_vacancy_approvers?: FinalApprovers[];
+	type: string;
 }
 
 export type InternalHiringType = 'yes' | 'no' | 'both';

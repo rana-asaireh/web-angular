@@ -2,6 +2,7 @@
     "fields_list": {
         "stage_templates": "Stage Template",
         "last_stage": "Last Stage",
+        "application_type" : "Application Type",
         "Is Internal": "Is Internal",
         "on_hold":"On Hold",
         "from_internal_data_hub" : "From Internal Data Hub",

@@ -11,14 +11,26 @@
 			[showSearchHint]="true"
 		>
 			<ng-template #item>
-				<hyr-button
-					class="align-self-end"
-					label="talent_acquisition.export_to_excel"
-					icon="ri-file-excel-2-fill fs-20"
-					size="btn-lg"
-					(clicked)="exportExcel()"
-					type="btn-outline-primary"
-				></hyr-button>
+				<div class="d-flex flex-wrap align-items-center gap-1 no-gutters w-lg-100">
+					<div
+						class="dropdown-size-alignment w-lg-100"
+						*ngIf="talentAcquisitionService.isApplicationTypeFilterVisible"
+					>
+						<hyr-dynamic-input-painter
+							[inputData]="applicationTypeInput"
+							[formGroup]="formGroup"
+							(dropDownChanged)="applicationTypeChanged({ value: $event?.event?.id })"
+						></hyr-dynamic-input-painter>
+					</div>
+					<hyr-button
+						class="align-self-end"
+						label="talent_acquisition.export_to_excel"
+						icon="ri-file-excel-2-fill fs-20"
+						size="btn-lg"
+						(clicked)="exportExcel()"
+						type="btn-outline-primary"
+					></hyr-button>
+				</div>
 			</ng-template>
 		</hyr-page-header-wrapper>
 

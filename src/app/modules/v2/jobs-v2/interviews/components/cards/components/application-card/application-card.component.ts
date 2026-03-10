@@ -16,6 +16,7 @@ import { WeightedActionFormService } from '@modules/admin/talent-acquisition/app
 import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
 import { AllApplicantsWeightedScoreModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
 import { StepModel } from '@shared/models/org-structure';
+import { POST_TYPES } from '@shared/constants/application';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -29,6 +30,7 @@ export class ApplicationCardComponent implements OnInit {
 	@Input() numberOfSkillsToShow = 5;
 	@Input() showOrgStructureDetails = false;
 	@Output() actionPerformed = new EventEmitter();
+	POST_TYPES = POST_TYPES;
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	websiteSettings!: WebsiteSettings;
 	currentLanguage = '';
