@@ -116,7 +116,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	}
 
 	applicationTypeChanged({ value }: { value: string }): void {
-		console.log(value);
 		this.filtersV2Service.submitSearch({ key: 'type', value });
 	}
 
@@ -131,6 +130,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.searchQuery = {
 			page: page || 1,
 			shared_with_officers: true,
+			type: this.searchQuery.type,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
 			checklist_status: this.searchQuery.checklist_status,

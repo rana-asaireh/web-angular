@@ -140,6 +140,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 			page: 1,
 			stage_action: STAGE_ACTIONS.INTERVIEW,
 			application_status: INTERVIEW_APPLICATION_STATUS.NOT_SCHEDULED,
+			type: this.searchQuery.type,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
 			...params,
