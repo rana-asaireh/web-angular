@@ -1159,7 +1159,7 @@ export class MainNavMenuService {
 			{
 				section: 'subscription-expiry',
 				title: 'technical_settings.subscription_expiry',
-				id: '23',
+				id: '24',
 				icon: 'ri-calendar-close-line',
 				children: [],
 				link: '/system-admin/subscription-expiry',
