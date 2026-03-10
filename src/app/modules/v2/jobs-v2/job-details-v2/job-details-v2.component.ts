@@ -506,7 +506,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	downloadFile(key: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(key)), key);
+		downloadFile({ fileKey: key });
 	}
 
 	getJobDetails(id: null | string): any {

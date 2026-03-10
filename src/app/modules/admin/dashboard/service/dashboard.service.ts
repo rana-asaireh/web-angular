@@ -457,7 +457,6 @@ export class DashboardService {
 					clicked: () => {
 						this.filesService.downloadFile({
 							fileKey: rejectedOfferData.offer_file,
-							fileName: rejectedOfferData.offer_file,
 						});
 					},
 				},

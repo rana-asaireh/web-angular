@@ -55,7 +55,6 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 		if (cvFile) {
 			this.filesService.downloadFile({
 				fileKey: encodeURIComponent(cvFile?.file),
-				fileName: cvFile?.file_name,
 			});
 		} else {
 			this.toastService.showToastMessage({
