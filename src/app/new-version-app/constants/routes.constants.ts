@@ -11,6 +11,13 @@ export const OLD_PATHS = {
 	AUDIT_SECURITY_LOG: '/admin/audit-log/security',
 	DICTIONARY: '/admin/dictionary',
 	INVIEWS: '/admin/inviews',
+	CHANGE_PASSWORD: '/user-settings/change-password',
+	CHANGE_SECURITY_SETTINGS: '/user-settings/change-security-settings',
+	CHANGE_PROFILE_PICTURE: '/user-settings/change-profile-picture',
+	LOGIN_ACTIVITY: '/user-settings/login-activity',
+	CHANGE_PRIVACY_SETTINGS: '/user-settings/change-privacy-settings',
+	INTEGRATION_SETTINGS: '/user-settings/integration-settings',
+	UPDATE_EMPLOYER_PROFILE: '/user-settings/update-employer-profile',
 
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/admin/dropdown-values/job-seeker/sectors',
@@ -120,6 +127,14 @@ export const NEW_PATHS = {
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
 	DICTIONARY: '/settings/dictionary',
 
+	CHANGE_PASSWORD: '/user-settings/change-password',
+	CHANGE_SECURITY_SETTINGS: '/user-settings/change-security-settings',
+	CHANGE_PROFILE_PICTURE: '/user-settings/change-profile-picture',
+	LOGIN_ACTIVITY: '/user-settings/login-activity',
+	CHANGE_PRIVACY_SETTINGS: '/user-settings/change-privacy-settings',
+	INTEGRATION_SETTINGS: '/user-settings/integration-settings',
+	UPDATE_EMPLOYER_PROFILE: '/user-settings/update-employer-profile',
+
 	// Job Seeker Lookups
 	JOB_SEEKER_SECTORS: '/settings/lookups/job_seeker/sectors',
 	JOB_SEEKER_FUNCTIONAL_AREAS: '/settings/lookups/job_seeker/functional-areas',
@@ -226,6 +241,14 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.BANNED_CANDIDATES]: NEW_PATHS.BANNED_CANDIDATES,
 	[OLD_PATHS.AUDIT_SECURITY_LOG]: NEW_PATHS.AUDIT_SECURITY_LOG,
 	[OLD_PATHS.DICTIONARY]: NEW_PATHS.DICTIONARY,
+
+	[OLD_PATHS.CHANGE_PASSWORD]: NEW_PATHS.CHANGE_PASSWORD,
+	[OLD_PATHS.CHANGE_SECURITY_SETTINGS]: NEW_PATHS.CHANGE_SECURITY_SETTINGS,
+	[OLD_PATHS.CHANGE_PROFILE_PICTURE]: NEW_PATHS.CHANGE_PROFILE_PICTURE,
+	[OLD_PATHS.LOGIN_ACTIVITY]: NEW_PATHS.LOGIN_ACTIVITY,
+	[OLD_PATHS.CHANGE_PRIVACY_SETTINGS]: NEW_PATHS.CHANGE_PRIVACY_SETTINGS,
+	[OLD_PATHS.INTEGRATION_SETTINGS]: NEW_PATHS.INTEGRATION_SETTINGS,
+	[OLD_PATHS.UPDATE_EMPLOYER_PROFILE]: NEW_PATHS.UPDATE_EMPLOYER_PROFILE,
 
 	// Job Seeker Lookups
 	[OLD_PATHS.JOB_SEEKER_SECTORS]: NEW_PATHS.JOB_SEEKER_SECTORS,

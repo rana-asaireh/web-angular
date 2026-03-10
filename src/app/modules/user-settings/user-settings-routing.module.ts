@@ -12,6 +12,7 @@ import { JobseekerPrivacySettingsComponent } from './jobseeker-privacy-settings/
 import { IsJobSeekerGuard } from '../job-seeker/guards/is-job-seeker.guard';
 import { LoginActivityListComponent } from './login-activity/login-activity-list.component';
 import { IsLoginAndSignupSectionVisibilityEnabledGuard } from '@modules/user-settings/guards/is-login-and-signup-section-visibility-enabled.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -21,22 +22,38 @@ const routes: Routes = [
 			{
 				path: 'change-password',
 				component: ChangePasswordComponent,
-				canActivate: [IsLoginAndSignupSectionVisibilityEnabledGuard],
+				canActivate: [NewVersionNavigationGuard, IsLoginAndSignupSectionVisibilityEnabledGuard],
 			},
-			{ path: 'change-profile-picture', component: ChangeProfilePictureComponent },
-			{ path: 'change-security-settings', component: ChangeSecuritySettingsComponent },
+			{
+				path: 'change-profile-picture',
+				component: ChangeProfilePictureComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{
+				path: 'change-security-settings',
+				component: ChangeSecuritySettingsComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
 			{
 				path: 'change-privacy-settings',
 				component: JobseekerPrivacySettingsComponent,
-				canActivate: [IsJobSeekerGuard],
+				canActivate: [IsJobSeekerGuard, NewVersionNavigationGuard],
 			},
-			{ path: 'integration-settings', canActivate: [IsAdminGuard], component: IntegrationSettingsComponent },
+			{
+				path: 'integration-settings',
+				component: IntegrationSettingsComponent,
+				canActivate: [IsAdminGuard, NewVersionNavigationGuard],
+			},
 			{
 				path: 'update-employer-profile',
-				canActivate: [IsEmployerGuard],
 				component: UpdateEmployerProfileComponent,
+				canActivate: [IsEmployerGuard, NewVersionNavigationGuard],
 			},
-			{ path: 'login-activity', component: LoginActivityListComponent },
+			{
+				path: 'login-activity',
+				component: LoginActivityListComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
 		],
 	},
 ];
