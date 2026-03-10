@@ -37,7 +37,6 @@ export class SharedApproveProfileInfoComponent implements OnChanges, OnInit {
 		if (fileName) {
 			this.filesService.downloadFile({
 				fileKey: encodeURIComponent(fileName),
-				fileName,
 			});
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {

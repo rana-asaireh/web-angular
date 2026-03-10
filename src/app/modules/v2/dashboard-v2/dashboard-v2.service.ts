@@ -905,7 +905,6 @@ export class DashboardV2Service {
 						clicked: () => {
 							this.filesService.downloadFile({
 								fileKey: encodeURIComponent(offer_file),
-								fileName: offer_file,
 							});
 						},
 					},

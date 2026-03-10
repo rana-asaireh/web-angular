@@ -80,7 +80,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		if (fileName) {
 			this.filesService.downloadFile({
 				fileKey: encodeURIComponent(fileName),
-				fileName,
 			});
 		}
 	}

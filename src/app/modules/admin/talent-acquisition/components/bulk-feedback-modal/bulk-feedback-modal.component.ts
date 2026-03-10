@@ -42,7 +42,6 @@ import * as Excel from 'exceljs';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { BulkFeedbackFileUploadCheckModalComponent } from '../bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
 import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -536,7 +535,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 
 	downloadBulkFeedBackTemplate(): void {
 		this.talentAcquisitionService.bulkFeedBackDownloadFile().subscribe(({ file_key }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', file_key), file_key);
+			downloadFile({ fileKey: file_key });
 		});
 	}
 
