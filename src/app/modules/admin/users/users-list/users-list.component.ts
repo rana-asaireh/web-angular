@@ -19,7 +19,7 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { getUsersSchema } from '@v2/search/schemas/users-schema';
 import { DelegateUserRoleFormModalComponent } from '@v2/delegation/components/delegate-user-role-form-modal/delegate-user-role-form-modal.component';
 import { ImportUsersModalComponent } from '../import-users-modal/import-users-modal.component';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -208,7 +208,7 @@ export class UsersListComponent implements OnInit {
 
 	downloadUsersTemplate(): void {
 		this.usersService.getUsersTemplate().subscribe(({ file_key }: { file_key: string }) => {
-			downloadFile({ fileKey: file_key });
+			viewFile({ fileKey: file_key });
 		});
 	}
 }

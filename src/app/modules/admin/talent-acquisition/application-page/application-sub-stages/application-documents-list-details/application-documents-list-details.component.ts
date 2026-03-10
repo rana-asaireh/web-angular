@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ApplicantDocument } from '@shared/models/applicant';
-import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../application-detail.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -50,7 +50,7 @@ export class ApplicationDocumentsListDetailsComponent implements OnInit {
 
 	downloadAllFiles(): void {
 		const files = this.documents.map(document => 'files=' + encodeURIComponent(document.file)).join('&');
-		downloadFileUsingUrl({ fileKey: files });
+		viewFile({ fileKey: files });
 	}
 
 	openUploadDocumentModal(): void {

@@ -45,7 +45,7 @@ export class OfferProcessLogComponent implements OnInit {
 	}
 
 	previewFile(fileKey: string): void {
-		this.filesService.downloadFile({ fileKey });
+		this.filesService.openFile({ fileKey });
 	}
 
 	showOffersHistoryModal(): void {

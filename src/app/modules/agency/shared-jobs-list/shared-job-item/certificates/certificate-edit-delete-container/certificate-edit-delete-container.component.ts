@@ -23,7 +23,7 @@ export class CertificateEditDeleteContainerComponent implements OnInit {
 
 	downloadOrViewFile(fileKey: any): void {
 		if (!isVideo(fileKey)) {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		} else {
 			this.filesService.downloadFile({ fileKey });
 		}

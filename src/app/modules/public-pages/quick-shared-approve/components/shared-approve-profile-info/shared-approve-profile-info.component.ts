@@ -35,7 +35,7 @@ export class SharedApproveProfileInfoComponent implements OnChanges, OnInit {
 	}
 	downloadCV(fileName?: string): void {
 		if (fileName) {
-			this.filesService.downloadFile({
+			this.filesService.openFile({
 				fileKey: encodeURIComponent(fileName),
 			});
 		} else {

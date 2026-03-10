@@ -42,7 +42,7 @@ export class InternalDataHubSingleFieldValueComponent implements OnInit {
 		this.fieldValue = value;
 
 		if (this.InternalDataHubFieldView.type === INPUT_BUILDER_TYPES.UPLOAD) {
-			this.fileUrl = apiPaths.files.downloadFile({ fileKey: value, lang: this.currentLanguage });
+			this.fileUrl = apiPaths.files.viewFile({ fileKey: value, lang: this.currentLanguage });
 		}
 	}
 }

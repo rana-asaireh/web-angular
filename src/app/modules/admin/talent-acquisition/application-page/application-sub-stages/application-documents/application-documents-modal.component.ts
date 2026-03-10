@@ -77,7 +77,7 @@ export class ApplicationDocumentsModalComponent implements OnInit {
 		this.isDownloadingApplicationDocuments = true;
 		this.talentAcquisitionService.downloadApplicationDocuments({ applicationId: this.applicationId }).subscribe(
 			({ file_key }: { file_key: string }) => {
-				this.filesService.downloadFile({ fileKey: encodeURIComponent(file_key) });
+				this.filesService.openFile({ fileKey: encodeURIComponent(file_key) });
 				this.isDownloadingApplicationDocuments = false;
 			},
 			() => {

@@ -637,7 +637,7 @@ export class InterviewItemComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		}
 	}
 

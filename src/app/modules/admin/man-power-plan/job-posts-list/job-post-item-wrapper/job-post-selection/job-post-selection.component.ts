@@ -10,7 +10,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { Unit } from '@shared/models/org-structure';
@@ -285,7 +285,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				lang: this.currentUserService.getCurrentLanguage(),
 			})
 			.subscribe((fileKey: string) => {
-				downloadFile({ fileKey });
+				viewFile({ fileKey });
 			});
 	}
 

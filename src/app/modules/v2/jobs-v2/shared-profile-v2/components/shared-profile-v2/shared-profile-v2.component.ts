@@ -11,7 +11,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 @Component({
 	selector: 'hyr-shared-profile-v2',
@@ -88,7 +88,7 @@ export class SharedProfileV2Component implements OnInit {
 				}),
 			)
 			.subscribe((file: { file_key: string }) => {
-				downloadFile({ fileKey: file.file_key });
+				viewFile({ fileKey: file.file_key });
 			});
 	}
 }

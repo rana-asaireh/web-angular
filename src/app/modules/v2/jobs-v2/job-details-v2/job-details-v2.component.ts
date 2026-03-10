@@ -20,7 +20,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-questionnaire-modal/job-questionnaire-modal.component';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -505,7 +505,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	downloadFile(key: string): void {
-		downloadFile({ fileKey: key });
+		viewFile({ fileKey: key });
 	}
 
 	getJobDetails(id: null | string): any {

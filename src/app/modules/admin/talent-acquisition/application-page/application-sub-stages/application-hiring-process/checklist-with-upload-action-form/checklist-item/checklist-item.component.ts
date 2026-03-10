@@ -993,14 +993,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	viewDefaultDocument(): void {
 		if (this.itemValue?.fixed_document) {
-			this.filesService.downloadFile({ fileKey: this.itemValue?.fixed_document });
+			this.filesService.openFile({ fileKey: this.itemValue?.fixed_document });
 		}
 	}
 
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName) });
+			this.filesService.openFile({ fileKey: encodeURIComponent(fileName) });
 		}
 	}
 
