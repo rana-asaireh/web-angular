@@ -93,9 +93,13 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
-			value: this.activatedRoute.snapshot.queryParams.type || this.talentAcquisitionService.getApplicationType(),
-		});
+		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
+			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
+				value:
+					this.activatedRoute.snapshot.queryParams.type ||
+					this.talentAcquisitionService.getDefaultApplicationType(),
+			});
+		}
 		this.searchQuery.checklist_status = this.activatedRoute.snapshot.data?.checkListStatus;
 		this.isCompletedSharedApplicant = this.searchQuery.checklist_status === SHARED_APPLICANTS_STATUS.COMPLETED;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -107,7 +111,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
 			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
-			this.searchQuery.type = params.get('type') || this.talentAcquisitionService.getApplicationType();
+			this.searchQuery.type = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
 
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });

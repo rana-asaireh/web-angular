@@ -1596,7 +1596,7 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	getApplicationType(): string {
+	getDefaultApplicationType(): string {
 		const screenVisibility = this.websiteSettings.screen_visibility;
 		if (screenVisibility[SCREEN_KEYS.JOB_SCREEN]) {
 			return 'JobApplication';
@@ -1630,7 +1630,7 @@ export class TalentAcquisitionService {
 						{ _id: APPLICATION_TYPES.JOB_APPLICATION, option: 'fields_list.jobs' },
 				  ],
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-			answer: value ? [value] : [],
+			answer: value ? [value] : undefined,
 		};
 	}
 }

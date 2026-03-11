@@ -12,10 +12,7 @@
 		>
 			<ng-template #item>
 				<div class="d-flex flex-wrap align-items-center gap-1 no-gutters w-lg-100">
-					<div
-						class="dropdown-size-alignment w-lg-100"
-						*ngIf="talentAcquisitionService.isApplicationTypeFilterVisible"
-					>
+					<div class="dropdown-size-alignment w-lg-100" *ngIf="applicationTypeInput">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationTypeInput"
 							[formGroup]="formGroup"

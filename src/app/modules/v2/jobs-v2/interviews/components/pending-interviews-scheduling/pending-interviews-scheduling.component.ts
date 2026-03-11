@@ -100,9 +100,13 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 	}
 
 	initializeData() {
-		this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
-			value: this.activatedRoute.snapshot.queryParams.type || this.talentAcquisitionService.getApplicationType(),
-		});
+		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
+			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
+				value:
+					this.activatedRoute.snapshot.queryParams.type ||
+					this.talentAcquisitionService.getDefaultApplicationType(),
+			});
+		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadInterviewExtraFields();
@@ -116,7 +120,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
-			this.searchQuery.type = params.get('type') || this.talentAcquisitionService.getApplicationType();
+			this.searchQuery.type = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
 			this.getApplicantsList();
 		});
 	}
