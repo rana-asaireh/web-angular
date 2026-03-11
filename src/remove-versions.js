@@ -6,6 +6,8 @@ const versionRegex = /(\w*version)(\s*[:=\s]\s*v?)("?)(\d+\.\d+(?:\.\d+)?(?:[-.a
 const singleDigitVersionRegex = /(majorVersion):"(\d+)"/gi;
 const themeVersionRegex = /(defaultThemeVersion):(\d+)/gi;
 const packageVersionRegex = /(angular-oauth2-oidc version )(\d+)/gi;
+// Matches the Angular version string (e.g. "13.3.12") and replaces with empty
+const angularVersionRegex = /(13\.3\.12|14\.2\.0-next\.0)/g;
 
 function processFiles(directory) {
 	fs.readdir(directory, { withFileTypes: true }, (err, files) => {
@@ -37,6 +39,8 @@ function processFiles(directory) {
 					modifiedData = modifiedData.replace(singleDigitVersionRegex, (match, p1) => `${p1}:""`);
 					modifiedData = modifiedData.replace(themeVersionRegex, (match, p1) => `${p1}:""`);
 					modifiedData = modifiedData.replace(packageVersionRegex, (match, p1) => p1.trim());
+					// Remove "Angular v13.3.12" banner strings from JS bundles
+					modifiedData = modifiedData.replace(angularVersionRegex, '');
 
 					if (modifiedData !== data) {
 						fs.writeFile(fullPath, modifiedData, 'utf8', err => {
