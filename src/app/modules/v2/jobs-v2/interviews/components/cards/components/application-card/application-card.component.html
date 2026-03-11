@@ -44,9 +44,9 @@
 					</p>
 				</ng-container>
 
-				<p class="mb-2 text-color">
+				<p class="mb-2 text-color" *ngIf="applicantData?.job_post?.publishing_date as publishDate">
 					{{ 'talent_acquisition.posted_on' | translate }} :
-					<hyr-date [date]="applicantData?.job_post?.publishing_date" formatType="date"></hyr-date>
+					<hyr-date [date]="publishDate" formatType="date"></hyr-date>
 				</p>
 				<p class="mb-2 mb-sm-0 text-color">
 					{{ 'talent_acquisition.rank' | translate }} :
