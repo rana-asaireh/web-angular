@@ -83,6 +83,9 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { StepModel } from '@shared/models/org-structure';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { APPLICATION_TYPES, POST_TYPES } from '@shared/constants/application';
 
 @Injectable({
 	providedIn: 'root',
@@ -93,7 +96,8 @@ export class TalentAcquisitionService {
 	allFiltersAggregations: Filters | null = null;
 	optionsList: any[] = [];
 	currentUserId = '';
-
+	websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	isApplicationTypeFilterVisible = false;
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
 	}
@@ -109,8 +113,13 @@ export class TalentAcquisitionService {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private fullNamePipe: FullNamePipe,
 		private inputsGenertaorService: InputsGeneratorService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const screenVisibility = this.websiteSettingsService.getWebsiteSettings().screen_visibility;
+		this.isApplicationTypeFilterVisible =
+			screenVisibility[SCREEN_KEYS.JOB_SCREEN] && screenVisibility[SCREEN_KEYS.COURSES];
 	}
 
 	/**
@@ -1612,5 +1621,43 @@ export class TalentAcquisitionService {
 				},
 			);
 		});
+	}
+
+	getDefaultApplicationType(): string {
+		const screenVisibility = this.websiteSettings.screen_visibility;
+		if (screenVisibility[SCREEN_KEYS.JOB_SCREEN]) {
+			return 'JobApplication';
+		} else if (screenVisibility[SCREEN_KEYS.COURSES]) {
+			return 'CourseApplication';
+		}
+		return '';
+	}
+
+	initializeApplicationTypeInput({
+		value,
+		isFromJobTypes = false,
+	}: {
+		value: string;
+		isFromJobTypes?: boolean;
+	}): DynamicInput {
+		return {
+			config: {
+				hideTopLabel: true,
+				isSearchable: false,
+			},
+			key: 'type',
+			label: '',
+			options: isFromJobTypes
+				? [
+						{ _id: POST_TYPES.COURSE, option: 'fields_list.courses' },
+						{ _id: POST_TYPES.JOB_POST, option: 'fields_list.jobs' },
+				  ]
+				: [
+						{ _id: APPLICATION_TYPES.COURSE_APPLICATION, option: 'fields_list.courses' },
+						{ _id: APPLICATION_TYPES.JOB_APPLICATION, option: 'fields_list.jobs' },
+				  ],
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			answer: value ? [value] : undefined,
+		};
 	}
 }

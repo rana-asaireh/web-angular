@@ -9,6 +9,15 @@
 		[websiteSettings]="websiteSettings"
 		[showSearchHint]="true"
 	>
+		<ng-template #item>
+			<div class="dropdown-size-alignment w-lg-100" *ngIf="applicationTypeInput">
+				<hyr-dynamic-input-painter
+					[inputData]="applicationTypeInput"
+					[formGroup]="formGroup"
+					(dropDownChanged)="applicationTypeChanged({ value: $event?.event?.id })"
+				></hyr-dynamic-input-painter>
+			</div>
+		</ng-template>
 	</hyr-page-header-wrapper>
 
 	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">

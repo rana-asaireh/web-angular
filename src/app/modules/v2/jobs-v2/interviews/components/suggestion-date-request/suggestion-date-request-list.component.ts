@@ -10,6 +10,8 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { suggestionDateRequestListSchema } from '@v2/search/schemas/suggestion-date-request-List-schema';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-suggestion-date-request-list',
@@ -25,9 +27,11 @@ export class SuggestionDateRequestListComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	searchInputValue = '';
 	isLoading = false;
-
+	formGroup = new FormGroup({});
+	applicationTypeInput?: DynamicInput;
+	applicationType = '';
 	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
@@ -35,12 +39,23 @@ export class SuggestionDateRequestListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
+			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
+				value:
+					this.route.snapshot.queryParams.type || this.talentAcquisitionService.getDefaultApplicationType(),
+			});
+		}
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+			this.applicationType = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
 			this.loadSuggestionDateRequestList();
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	applicationTypeChanged({ value }: { value: string }): void {
+		this.filtersV2Service.submitSearch({ key: 'type', value });
 	}
 
 	loadSuggestionDateRequestList(): void {
@@ -48,6 +63,7 @@ export class SuggestionDateRequestListComponent implements OnInit {
 		this.talentAcquisitionService
 			.getInterviewersSuggestedDatesList(
 				objectWithoutNullableDataV2({
+					type: this.applicationType,
 					...this.route.snapshot.queryParams,
 				}),
 			)
