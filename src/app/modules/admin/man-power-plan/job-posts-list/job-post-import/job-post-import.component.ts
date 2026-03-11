@@ -2,7 +2,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobPostImportModalComponent } from './job-post-import-modal/job-post-import-modal.component';
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { viewFile } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
@@ -32,7 +32,7 @@ export class JobPostImportComponent implements OnInit {
 				this.jobPostListService
 					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })
 					.subscribe((fileData: { file_key: string }) => {
-						viewFile({ fileKey: fileData.file_key });
+						downloadFile({ fileKey: fileData.file_key });
 					});
 			},
 			() => {},

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { VisaManagementList } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { viewFile } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { VisaManagementService } from '../service/visa-management.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -82,7 +82,7 @@ export class VisaManagementListComponent implements OnInit {
 				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
 			})
 			.subscribe((data: any) => {
-				viewFile({ fileKey: data.fileKey });
+				downloadFile({ fileKey: data.fileKey });
 			});
 	}
 
