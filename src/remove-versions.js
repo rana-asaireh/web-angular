@@ -40,7 +40,7 @@ function processFiles(directory) {
 					modifiedData = modifiedData.replace(themeVersionRegex, (match, p1) => `${p1}:""`);
 					modifiedData = modifiedData.replace(packageVersionRegex, (match, p1) => p1.trim());
 					// Remove "Angular v13.3.12" banner strings from JS bundles
-					modifiedData = modifiedData.replace(angularVersionRegex, '21.2.2');
+					modifiedData = modifiedData.replace(angularVersionRegex, '');
 
 					if (modifiedData !== data) {
 						fs.writeFile(fullPath, modifiedData, 'utf8', err => {
