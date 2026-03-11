@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -21,10 +21,9 @@ import { AppSyncListenerService } from '@shared/services/app-sync-listener.servi
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit, AfterViewInit {
+export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	constructor(
-		private elementRef: ElementRef,
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
@@ -40,12 +39,6 @@ export class AppComponent implements OnInit, AfterViewInit {
 		private nextJsIntegrationService: NextJsIntegrationService,
 		private appSync: AppSyncListenerService,
 	) {}
-
-	ngAfterViewInit(): void {
-		if (environment.production) {
-			this.elementRef.nativeElement.removeAttribute('ng-version');
-		}
-	}
 
 	ngOnInit(): void {
 		/*
