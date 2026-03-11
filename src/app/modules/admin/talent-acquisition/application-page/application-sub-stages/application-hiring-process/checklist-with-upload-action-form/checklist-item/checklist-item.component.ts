@@ -539,7 +539,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
-				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+				this.documentUpdated.emit();
 				if (this.item?.document) {
 					this.formGroup?.patchValue({
 						[this.inputField.key]: undefined,
@@ -1230,6 +1230,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
+				if (extraPayload?.document_content) {
+					this.documentUpdated.emit();
+				}
 				const inputDefinition = this.item.input_definition;
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[this.inputKey] });
@@ -1340,9 +1343,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					const { answer, document_content, signatureData } = result;
 					this.item.input_definition.answer = answer;
 					this.saveItem({ document_content }, signatureData, modal, result.signatureModal);
-					if (document_content) {
-						this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-					}
 				}
 			},
 		});
