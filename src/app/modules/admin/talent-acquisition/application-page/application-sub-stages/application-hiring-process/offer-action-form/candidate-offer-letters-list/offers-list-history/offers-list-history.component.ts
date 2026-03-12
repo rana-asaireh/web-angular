@@ -60,13 +60,13 @@ export class OffersListHistoryComponent implements OnInit {
 
 	previewOffer(fileName: any): void {
 		if (fileName && fileName.offer_file) {
-			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName.offer_file) });
+			this.filesService.openFile({ fileKey: encodeURIComponent(fileName.offer_file) });
 		}
 	}
 
 	previewRoutingDoc(fileName: any): void {
 		if (fileName && fileName.routing_doc_file) {
-			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName.routing_doc_file) });
+			this.filesService.openFile({ fileKey: encodeURIComponent(fileName.routing_doc_file) });
 		}
 	}
 

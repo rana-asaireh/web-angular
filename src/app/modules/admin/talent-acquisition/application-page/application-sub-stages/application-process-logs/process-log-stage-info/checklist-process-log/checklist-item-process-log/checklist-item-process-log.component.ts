@@ -136,7 +136,7 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 
 	downloadDocument(fileKey?: string): void {
 		if (fileKey) {
-			this.filesService.downloadFile({ fileKey });
+			this.filesService.openFile({ fileKey });
 		}
 	}
 

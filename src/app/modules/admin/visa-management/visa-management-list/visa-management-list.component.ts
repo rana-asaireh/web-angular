@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { apiPaths } from '@shared/api-paths';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { VisaManagementList } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -83,8 +82,7 @@ export class VisaManagementListComponent implements OnInit {
 				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
 			})
 			.subscribe((data: any) => {
-				const fileName = data.fileKey.split('_').splice(-1).join('_');
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.fileKey)), fileName);
+				downloadFile({ fileKey: data.fileKey });
 			});
 	}
 
