@@ -4,7 +4,7 @@
  * @param object object - Blob object to download
  */
 
-import { IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 import { getCurrentLanguage } from './helpers';
 import { apiPaths } from '@shared/api-paths';
 
@@ -34,7 +34,12 @@ export function downloadFile({ fileKey }: { fileKey: string }): void {
  */
 export function viewFile({ fileKey }: { fileKey: string }): void {
 	const lang = getCurrentLanguage();
-	window.open(apiPaths.files.viewFile({ fileKey, lang }), '_blank');
+	const fileExtension = getFileExtension({ fileKey });
+	if (fileExtension && EXCEL_EXTENSIONS.includes(fileExtension)) {
+		window.open(apiPaths.files.downloadFile({ fileKey, lang }), '_blank');
+	} else {
+		window.open(apiPaths.files.viewFile({ fileKey, lang }), '_blank');
+	}
 }
 
 export function isVideo(file: string): boolean {

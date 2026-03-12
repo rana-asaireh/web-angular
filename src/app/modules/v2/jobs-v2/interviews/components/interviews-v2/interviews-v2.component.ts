@@ -12,7 +12,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { viewFile } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 
@@ -144,7 +144,7 @@ export class InterviewsV2Component implements OnInit {
 				}),
 			)
 			.subscribe((file: { file_key: string }) => {
-				viewFile({ fileKey: file.file_key });
+				downloadFile({ fileKey: file.file_key });
 			});
 	}
 }

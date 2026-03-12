@@ -12,7 +12,7 @@ import {
 	DEFAULT_TIME_FORMAT,
 } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
-import { downloadFileUsingBlob, viewFile } from '@shared/utilities/download-file';
+import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { transformDate, yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
@@ -283,7 +283,7 @@ export class ApplicationProcessLogsComponent implements OnInit, OnChanges {
 			});
 		});
 		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {
-			viewFile({ fileKey: data.file_key });
+			downloadFile({ fileKey: data.file_key });
 		});
 	}
 
