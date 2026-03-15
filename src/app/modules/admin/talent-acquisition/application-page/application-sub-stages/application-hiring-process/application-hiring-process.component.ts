@@ -620,15 +620,28 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		}
 	}
 
-	moveToUnsuccessful(reason: {
+	moveToUnsuccessful({
+		reason,
+		caused_by,
+		rejection_reason,
+		notify_candidate,
+		share_rejection_reason,
+	}: {
 		reason?: string;
 		caused_by: string;
 		rejection_reason: string;
 		notify_candidate: boolean;
 		share_rejection_reason?: boolean;
 	}): void {
+		const payload = {
+			reason,
+			caused_by,
+			rejection_reason,
+			notify_candidate,
+			share_rejection_reason: !!share_rejection_reason,
+		};
 		this.isLoading = true;
-		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(
+		this.talentAcquisitionService.rejectCandidate(this.application._id, payload).subscribe(
 			_ => {
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.candidate_moved_to_next_stage_successfully_v1', {
