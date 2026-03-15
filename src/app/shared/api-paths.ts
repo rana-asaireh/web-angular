@@ -719,7 +719,7 @@ export const apiPaths = {
 			categories: `${environment.apiPath}/dictionary/categories`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
-			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			uploadTranslationsData: `${environment.apiPath}/v1/dictionary/upload-template`,
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
