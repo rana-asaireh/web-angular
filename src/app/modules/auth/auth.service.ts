@@ -979,9 +979,11 @@ export class AuthService {
 								const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
 
 								if (withDelay) {
-									setTimeout(() => location.replace(redirectPath), SWITCH_TO_DELEGATED_USER_DELAY);
+									setTimeout(() => {
+										this.currentUserService.handelNavigation({ route: redirectPath });
+									}, SWITCH_TO_DELEGATED_USER_DELAY);
 								} else {
-									location.replace(redirectPath);
+									this.currentUserService.handelNavigation({ route: redirectPath });
 								}
 							}),
 						)
