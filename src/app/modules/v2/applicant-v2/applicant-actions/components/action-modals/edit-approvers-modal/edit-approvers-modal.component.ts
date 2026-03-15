@@ -16,8 +16,7 @@ import {
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { TranslateService } from '@ngx-translate/core';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-edit-approvers-modal',
@@ -42,8 +41,6 @@ export class EditApproversModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 		private stagesBuilderService: StagesBuilderService,
-		private toastService: ToastService,
-		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -78,14 +75,7 @@ export class EditApproversModalComponent implements OnInit {
 	onSubmit(): void {
 		this.form.markAllAsTouched();
 		if (this.form.invalid) {
-			if (this.checkIfErrorComesFromOfficerApprovers()) {
-				this.toastService.showToastMessage({
-					message: this.translateService.instant(
-						'talent_acquisition.please_select_an_onboarding_officer_to_proceed',
-					),
-					isWarning: true,
-				});
-			}
+			scrollToFirstInvalidControl();
 			return;
 		}
 		const formValue = this.form.getRawValue();
@@ -95,22 +85,6 @@ export class EditApproversModalComponent implements OnInit {
 			applications: this.applicantIds,
 		};
 		this.formSubmitted.emit(payload);
-	}
-
-	checkIfErrorComesFromOfficerApprovers(): boolean {
-		const categories = this.form?.get('categories') as FormArray;
-		return (
-			categories?.controls?.some(category => {
-				const checkLists = category?.get('checkLists') as FormArray;
-				return checkLists?.controls?.some(checkList => {
-					const approversList = checkList?.get('approversList') as FormArray;
-					return approversList?.controls?.some(approver => {
-						const officerApprovers = approver?.get('officer_approvers');
-						return officerApprovers?.invalid;
-					});
-				});
-			}) || false
-		);
 	}
 
 	mapCategories({
