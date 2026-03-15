@@ -138,11 +138,15 @@
 				>
 					<div class="d-flex align-items-center gap-1">
 						<label
-							*ngIf="loginProvider.name === SSO"
+							*ngIf="loginProvider.name === SSO || loginProvider.name === SAML_SSO"
 							class="cursor-pointer font-weight-bold mb-0"
 							style="color: #00675f"
-							>{{ 'login.login_sso_label' | translate }}</label
 						>
+							{{
+								(loginProvider.name === SSO ? 'login.login_sso_label' : 'login.login_saml_button')
+									| translate
+							}}
+						</label>
 						<img
 							[src]="'assets/images/login/' + loginProvider.name + '1.svg'"
 							style="width: 30px; height: 30px"
