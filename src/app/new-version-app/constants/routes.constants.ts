@@ -90,6 +90,7 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/admin/courses',
 };
 
 export const NEW_PATHS = {
@@ -181,6 +182,7 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 	STAGES_BUILDER: '/settings/stages-builder',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/jobs/courses',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -273,4 +275,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
+	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
 };

@@ -139,6 +139,14 @@ export class MainNavMenuService {
 								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)),
 					},
 					{
+						title: 'fields_list.courses',
+						link: '/admin/courses',
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }) &&
+							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.COURSES_LIST)),
+					},
+					{
 						title: 'fields_list.interviews',
 						link: `/admin/man-power-plan/interviews`,
 						hasPermission:
