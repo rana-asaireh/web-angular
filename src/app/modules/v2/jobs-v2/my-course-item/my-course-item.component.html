@@ -10,22 +10,22 @@
 					}}</span>
 					{{ courseItem?.job_post?.extra_details?.job_country?.translations?.[language]?.job_post }}
 				</span>
-				<span class="d-flex mb-1 d-flex fs-14 text-secondary">
+				<span
+					class="d-flex mb-1 d-flex fs-14 text-secondary"
+					*ngIf="courseItem?.job_post?.extra_details?.start_date as startDate"
+				>
 					{{ 'job_seeker.posted_on_v1' | translate }}
 					<span class="ml-1">
-						<hyr-date
-							[date]="courseItem?.job_post?.extra_details?.start_date"
-							[formatType]="'date'"
-						></hyr-date>
+						<hyr-date [date]="startDate" [formatType]="'date'"></hyr-date>
 					</span>
 				</span>
-				<span class="d-flex mb-1 fs-14 text-secondary">
+				<span
+					class="d-flex mb-1 fs-14 text-secondary"
+					*ngIf="courseItem?.job_post?.extra_details?.expiry_date as endDate"
+				>
 					{{ 'job_seeker.closes_on_v1' | translate }}
 					<span class="ml-1">
-						<hyr-date
-							[date]="courseItem?.job_post?.extra_details?.expiry_date"
-							[formatType]="'date'"
-						></hyr-date>
+						<hyr-date [date]="endDate" [formatType]="'date'"></hyr-date>
 					</span>
 				</span>
 			</div>
@@ -37,9 +37,10 @@
 					[ngTemplateOutletContext]="{
 						$implicit: {
 							title: 'man_power_plan.course.location',
-							value:
-								'man_power_plan.course.' + courseItem.job_post?.basic_details?.location_type
-								| translate,
+							value: courseItem.job_post?.basic_details?.location_type
+								? ('man_power_plan.course.' + courseItem.job_post?.basic_details?.location_type
+								  | translate)
+								: ('others.not_found' | translate),
 							icon: 'location'
 						}
 					}"
@@ -49,7 +50,9 @@
 					[ngTemplateOutletContext]="{
 						$implicit: {
 							title: 'man_power_plan.course.sector',
-							value: courseItem.job_post?.extra_details?.sector | getFieldTranslation: 'job_seeker',
+							value:
+								(courseItem.job_post?.extra_details?.sector | getFieldTranslation: 'job_seeker') ||
+								('others.not_found' | translate),
 							icon: 'layout-grid'
 						}
 					}"
@@ -59,7 +62,9 @@
 					[ngTemplateOutletContext]="{
 						$implicit: {
 							title: 'man_power_plan.course.duration',
-							value: courseItem.job_post?.basic_details?.program_duration,
+							value:
+								courseItem.job_post?.basic_details?.program_duration ||
+								('others.not_found' | translate),
 							icon: 'clock'
 						}
 					}"
@@ -85,8 +90,6 @@
 			*ngIf="
 				isStage(stageActions.INTERVIEW) ||
 				isStage(stageActions.CHECKLIST_WITH_UPLOAD) ||
-				isStage(stageActions.OFFER_CYCLE) ||
-				activeOffer?.shared_with_candidate ||
 				isStage(stageActions.ASSESSMENT) ||
 				isStage(stageActions.SHL)
 			"
@@ -105,9 +108,6 @@
 			<hyr-button *ngIf="!isCollapsed" icon="ri-close-fill" type="btn-secondary" [curve]="true"></hyr-button>
 		</div>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100">
-			<div class="py-1" *ngIf="isStage(stageActions.TEST)">
-				<hyr-button label="job_seeker.take_test"></hyr-button>
-			</div>
 			<div class="d-flex flex-wrap py-3 px-3" *ngIf="isStage(stageActions.INTERVIEW)">
 				<hyr-job-interview-stage
 					[ngClass]="[interviewStage?.interview?.details?.response ? 'w-100' : 'col-12 col-xl-7 px-0']"
