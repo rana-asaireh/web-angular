@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE, LANGUAGE_UPPER_CASE } from '@shared/constants/website-settings';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import {
 	DashboardOffersList,
@@ -377,17 +377,14 @@ export class DashboardV2Service {
 		applicant: Applicant;
 	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
 		const stage = applicant?.stages?.find(
-			stages =>
-				stages?.stage?.name === 'Unsuccessful' || stages?.stage?.translations?.EN?.name === 'Unsuccessful',
+			({ stage: stageData }) =>
+				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
 		);
 
 		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
 		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
 		const translations = comment?.rejection_reason?.translations;
-		const rejectionReason =
-			this.currentLang === LANGUAGE_UPPER_CASE.AR
-				? translations?.AR?.name || EMPTY_DASH_LABEL
-				: translations?.EN?.name || EMPTY_DASH_LABEL;
+		const rejectionReason = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
 		const rejectedBy = this.fullNamePipe.transform(comment?.by) || EMPTY_DASH_LABEL;
 
 		return { causedBy, rejectedBy, rejectionReason };
