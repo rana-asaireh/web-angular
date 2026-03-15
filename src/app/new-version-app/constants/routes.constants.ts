@@ -112,6 +112,7 @@ export const OLD_PATHS = {
 	CAREER_FAIR_EVENT: '/admin/career-fair-events',
 	GRADUATE_SEARCH: '/graduates/search',
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
+	JOB_TEMPLATES: '/admin/job-templates',
 };
 
 export const NEW_PATHS = {
@@ -226,6 +227,7 @@ export const NEW_PATHS = {
 	CAREER_FAIR_EVENT: '/career-fair-events',
 	GRADUATE_SEARCH: '/graduates/search',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
+	JOB_TEMPLATES: '/settings/job-templates',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -340,4 +342,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.CAREER_FAIR_EVENT]: NEW_PATHS.CAREER_FAIR_EVENT,
 	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
+	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
 };
