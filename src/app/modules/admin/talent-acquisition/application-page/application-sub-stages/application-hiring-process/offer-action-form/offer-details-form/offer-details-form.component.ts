@@ -1497,7 +1497,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Candidate_Phone_Number}',
 				value: this.application?.jobseeker?.mobile_number ? this.application?.jobseeker?.mobile_number : '',
 			},
-			{ name: '${psychometric_assessment_score}', value: this.application.psychometric_assessment_score },
+			{ name: '${Psychometric_Assessment_Score}', value: this.application.psychometric_assessment_score },
 			{
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
