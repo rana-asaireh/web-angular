@@ -6,7 +6,6 @@ import { SocketEventsService } from '@shared/services/socket-events/socket-event
 import { SOCKET_CHANNELS } from '@shared/constants/socket';
 import { takeUntil } from 'rxjs/operators';
 import { BaseSubscriptionComponent } from '@shared/components/base-subscription/base-subscription.component';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
@@ -217,35 +216,7 @@ export class CourseApplicationPageComponent extends BaseSubscriptionComponent im
 					return stage;
 				});
 			}
-			this.getHiringMgrString();
-			this.getRecruiterString();
 		});
-	}
-
-	// format hiring managers as string
-	getHiringMgrString(): void {
-		const arr = [];
-		const fullNamePipe = new FullNamePipe();
-		for (const hiringMgr of this.jobPost.basic_details.hiring_managers) {
-			for (const admin of hiringMgr.admins) {
-				const hiringMgrStr = fullNamePipe.transform(admin as any);
-				arr.push(hiringMgrStr);
-			}
-		}
-		this.hiringManagers = arr;
-	}
-
-	// format recruiters as string
-	getRecruiterString(): void {
-		const arr = [];
-		if (this.jobPost.basic_details.recruiters) {
-			const fullNamePipe = new FullNamePipe();
-			for (const recruiter of this.jobPost.basic_details.recruiters) {
-				const recruiterStr = fullNamePipe.transform(recruiter as any);
-				arr.push(recruiterStr);
-			}
-			this.recruiters = arr;
-		}
 	}
 
 	addTags(event: { tags: (string | { label: string })[] }): void {
