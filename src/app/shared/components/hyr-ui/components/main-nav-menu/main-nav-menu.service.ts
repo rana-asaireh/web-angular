@@ -413,7 +413,7 @@ export class MainNavMenuService {
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
-					this.currentUserService.getUserType() === USER_TYPES.ADMIN,
+					this.currentUserService.isSuperAdmin(),
 			},
 			{
 				section: 'graduates-search',
