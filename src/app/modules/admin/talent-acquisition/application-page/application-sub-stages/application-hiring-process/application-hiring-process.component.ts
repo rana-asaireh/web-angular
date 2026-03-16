@@ -996,10 +996,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			// if there is no recruiters, allow any one
-			!this.jobPost.basic_details.recruiters.length ||
+			!this.jobPost.basic_details?.recruiters?.length ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 				(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS) ||
-					!!this.jobPost.basic_details.recruiters.find(
+					!!this.jobPost.basic_details?.recruiters?.find(
 						recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 					)))
 		);
