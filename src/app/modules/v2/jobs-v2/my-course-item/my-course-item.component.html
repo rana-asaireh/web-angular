@@ -1,6 +1,8 @@
 <hyr-primary-card-wrapper [withPadding]="false" class="text-left">
 	<ng-template #headerTemplate>
-		<h6 class="font-weight-bolder">{{ courseItem.job_post | getFieldTranslation: 'title' }}</h6>
+		<h6 class="font-weight-bolder">
+			{{ (courseItem.job_post | getFieldTranslation: 'title') || courseItem.job_post?.basic_details?.title }}
+		</h6>
 		<div class="d-flex w-100 flex-wrap row-gap-2 justify-content-between">
 			<div class="col-12 col-lg-4 p-0">
 				<span class="d-flex fs-14 mb-1 text-secondary">
@@ -12,11 +14,11 @@
 				</span>
 				<span
 					class="d-flex mb-1 d-flex fs-14 text-secondary"
-					*ngIf="courseItem?.job_post?.extra_details?.start_date as startDate"
+					*ngIf="courseItem?.job_post?.created_at as publishedDate"
 				>
 					{{ 'job_seeker.posted_on_v1' | translate }}
 					<span class="ml-1">
-						<hyr-date [date]="startDate" [formatType]="'date'"></hyr-date>
+						<hyr-date [date]="publishedDate" [formatType]="'date'"></hyr-date>
 					</span>
 				</span>
 				<span
