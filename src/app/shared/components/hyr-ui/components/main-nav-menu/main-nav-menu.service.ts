@@ -317,31 +317,39 @@ export class MainNavMenuService {
 				id: '4',
 				icon: 'ri-briefcase-line',
 				tablerIcon: 'briefcase',
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }),
 				children: [
 					{
 						title: 'job_seeker.all_jobs',
 						link: '/job-seeker/jobs/all-jobs',
-						hasPermission: !websiteSettings?.hide_jobs_from_candidate_side,
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							!websiteSettings?.hide_jobs_from_candidate_side,
 					},
 					{
 						title: 'job_seeker.my_jobs',
 						link: '/job-seeker/jobs/my-jobs',
-						hasPermission: !websiteSettings?.hide_my_jobs_from_candidate_side,
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							!websiteSettings?.hide_my_jobs_from_candidate_side,
 					},
 					{
 						title: 'job_seeker.referred_candidates',
 						link: '/job-seeker/jobs/referred-candidates',
-						hasPermission: this.jobSeekerJobsService.shouldDisplayReferredCandidates(),
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							this.jobSeekerJobsService.shouldDisplayReferredCandidates(),
 					},
 					{
 						title: 'job_seeker.suggested_jobs',
 						link: '/job-seeker/jobs/suggested-jobs',
-						hasPermission: websiteSettings?.show_job_suggestions,
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+							websiteSettings?.show_job_suggestions,
 					},
 				],
 				link: jobSeekerJobsDefaultLink,
 				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
 			},
 			{
 				section: 'settings',
