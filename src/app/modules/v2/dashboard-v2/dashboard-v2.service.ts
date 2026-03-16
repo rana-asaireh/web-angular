@@ -292,9 +292,9 @@ export class DashboardV2Service {
 				referral_relationship:
 					applicantData?.jobseeker?.referral_relationship?.translations?.[this.currentLang]?.job_seeker || '',
 				...(isUnsuccessfulStage && {
-					rejection_reason: rejectionReason || EMPTY_DASH_LABEL,
-					caused_by: causedBy || EMPTY_DASH_LABEL,
-					rejected_by: rejectedBy || EMPTY_DASH_LABEL,
+					rejection_reason: rejectionReason,
+					caused_by: causedBy,
+					rejected_by: rejectedBy,
 				}),
 				candidate_profile: {
 					isButton: true,
@@ -376,10 +376,7 @@ export class DashboardV2Service {
 	}: {
 		applicant: Applicant;
 	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
-		const stage = applicant?.stages?.find(
-			({ stage: stageData }) =>
-				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
-		);
+		const stage = applicant?.stages?.find(({ stage: stageData }) => stageData?.order === STAGE_ORDER.UNSUCCESSFUL);
 
 		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
 		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
