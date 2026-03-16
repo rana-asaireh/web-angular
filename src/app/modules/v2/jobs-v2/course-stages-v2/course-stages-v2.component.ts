@@ -199,18 +199,6 @@ export class CourseStagesV2Component implements OnInit, OnDestroy, CanComponentD
 		this.lang = this.lowerCaselanguage.toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
-		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
-	}
-
-	generateBulkCandidateInvitationButton(): SelectionAction {
-		return {
-			key: BULK_ACTIONS.JOB_INVITE_CANDIDATES,
-			label: this.canApplyCandidateToJob
-				? 'talent_acquisition.bulk_shortlist'
-				: 'talent_acquisition.send_invite_to_selected',
-			roles: [FIXED_ROLES.recruiter.key],
-			permissions: [ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT],
-		};
 	}
 
 	setIsPopulatingCvValue({ value }: { value: boolean }): void {
@@ -330,7 +318,6 @@ export class CourseStagesV2Component implements OnInit, OnDestroy, CanComponentD
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
-		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 

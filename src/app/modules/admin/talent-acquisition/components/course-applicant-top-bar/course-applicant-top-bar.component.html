@@ -1,4 +1,15 @@
 <div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
+	<hyr-button
+		type="btn-outline-dark-border-primary-icon"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		*ngIf="interviewStage"
+		label="talent_acquisition.Invitations_details"
+		icon="ri-article-fill"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
+	></hyr-button>
 	<div class="sort-dropdown w-lg-100">
 		<hyr-dynamic-input-painter
 			[formGroup]="formGroup"
@@ -48,4 +59,12 @@
 
 <ng-template #agencyCandidateModal>
 	<hyr-agency-candidate-modal [jobId]="jobId" (closeModal)="closeModal()"></hyr-agency-candidate-modal>
+</ng-template>
+
+<ng-template #bulkInterviewDetailsModal>
+	<hyr-bulk-interview-details-modal
+		[jobId]="jobId"
+		[activeStage]="activeStage._id"
+		(closeModal)="closeModal(false)"
+	></hyr-bulk-interview-details-modal>
 </ng-template>
