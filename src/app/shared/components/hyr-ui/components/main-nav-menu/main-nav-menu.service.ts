@@ -1311,7 +1311,7 @@ export class MainNavMenuService {
 
 		const navItem = mainNavItems.find(item => item.section === sectionName && item.userType === userType);
 		if (navItem) {
-			navItem.hasPermission = !!navItem.children?.some(child => child.hasPermission);
+			navItem.hasPermission = !!navItem.hasPermission  &&  !!navItem.children?.some(child => child.hasPermission);
 			navItem.link = this.getFirstPermissionLink({ children: navItem.children }) || '';
 		}
 	}
