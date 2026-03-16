@@ -376,8 +376,10 @@ export class DashboardV2Service {
 	}: {
 		applicant: Applicant;
 	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
-		const stage = applicant?.stages?.find(({ stage: stageData }) => stageData?.order === STAGE_ORDER.UNSUCCESSFUL);
-
+		const stage = applicant?.stages?.find(
+			({ stage: stageData }) =>
+				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
+		);
 		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
 		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
 		const translations = comment?.rejection_reason?.translations;
