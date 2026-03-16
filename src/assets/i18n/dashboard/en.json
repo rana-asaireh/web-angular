@@ -142,6 +142,7 @@
         "rejected_by_v2": "Rejected By",
         "rejection_date": "Rejection Date",
         "rejection_reason": "Rejection Reason",
+        "caused_by":"Caused By",
         "rejected_offers": "Rejected Offers",
         "shared_offer_v2": "Shared Offer",
         "published-active_jobs": "Jobs Vacancies",
