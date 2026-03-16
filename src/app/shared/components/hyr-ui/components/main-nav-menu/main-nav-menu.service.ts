@@ -350,7 +350,7 @@ export class MainNavMenuService {
 				],
 				link: jobSeekerJobsDefaultLink,
 				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }),
 			},
 			{
 				section: 'courses',
@@ -1372,7 +1372,7 @@ export class MainNavMenuService {
 
 		const navItem = mainNavItems.find(item => item.section === sectionName && item.userType === userType);
 		if (navItem) {
-			navItem.hasPermission = !!navItem.children?.some(child => child.hasPermission);
+			navItem.hasPermission = !!navItem.hasPermission && !!navItem.children?.some(child => child.hasPermission);
 			navItem.link = this.getFirstPermissionLink({ children: navItem.children }) || '';
 		}
 	}
