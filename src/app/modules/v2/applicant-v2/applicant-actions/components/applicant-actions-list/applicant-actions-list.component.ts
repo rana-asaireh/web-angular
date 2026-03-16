@@ -729,11 +729,20 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
-	getAllFolders(page?: number): Observable<any> {
-		const pageToSend = page ? page : 1;
-		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 10 }).pipe(
+	getAllFolders(page?: number, limit?: number, isCreate = false): Observable<any> {
+		const pageToSend = page || 1;
+		const limitPage = limit || 10;
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: limitPage }).pipe(
 			map(data => {
-				this.folderList = data;
+				if (isCreate && this.folderList?.docs) {
+					this.folderList.docs.unshift(data.docs[0]);
+					this.folderList = {
+						...data,
+						docs: [...data.docs, ...this.folderList.docs],
+					};
+				} else {
+					this.folderList = data;
+				}
 				return this.folderList;
 			}),
 		);
@@ -773,7 +782,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	createFolder(event: any): void {
 		this.talentAcquisitionService.createFolder(event).subscribe(() => {
-			this.getAllFolders().subscribe(() => {});
+			this.getAllFolders(1, event.limit, true).subscribe(() => {});
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
 				classname: 'bg-success text-light',
 			});
