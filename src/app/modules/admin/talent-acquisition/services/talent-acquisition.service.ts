@@ -98,6 +98,7 @@ export class TalentAcquisitionService {
 	currentUserId = '';
 	websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	isApplicationTypeFilterVisible = false;
+	lanuage = '';
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
 	}
@@ -116,6 +117,7 @@ export class TalentAcquisitionService {
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		this.lanuage = this.currentUserService?.getCurrentLanguage();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const screenVisibility = this.websiteSettingsService.getWebsiteSettings().screen_visibility;
 		this.isApplicationTypeFilterVisible =
@@ -1617,6 +1619,7 @@ export class TalentAcquisitionService {
 			config: {
 				hideTopLabel: true,
 				isSearchable: false,
+				isWithClearAfterSelect: false,
 			},
 			key: 'type',
 			label: '',
@@ -1632,5 +1635,13 @@ export class TalentAcquisitionService {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			answer: value ? [value] : undefined,
 		};
+	}
+
+	viewPostDetails({ jobPost }: { jobPost: JobPostGETModel }) {
+		if (jobPost.type === POST_TYPES.COURSE) {
+			window.open(`${this.lanuage}/public/courses/${jobPost._id}`, '_blank');
+		} else {
+			window.open(`admin/man-power-plan/details;jobPostId=${jobPost._id}`, '_blank');
+		}
 	}
 }

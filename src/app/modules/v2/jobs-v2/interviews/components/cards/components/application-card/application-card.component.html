@@ -18,7 +18,7 @@
 					>
 					<span
 						class="cursor-pointer text-links text-decoration-underline col-auto"
-						(click)="viewJobDetails({applicantData})"
+						(click)="talentAcquisitionService.viewPostDetails({ jobPost: applicantData.job_post })"
 					>
 						{{ 'man_power_plan.view_details' | translate }}
 					</span>

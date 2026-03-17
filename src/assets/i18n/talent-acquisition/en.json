@@ -799,6 +799,7 @@
         "day_and_time":"Day & Time",
         "interview_location":"Interview Location",
         "view_job":"View Job",
+        "view_course":"View Course",
         "days_later":"{{days}} Days Later",
         "hr_and_min_later":"{{hrs}} Hr and {{mins}} Min Later",
         "hr_later":"{{hrs}} Hour Later",
