@@ -120,7 +120,22 @@
 					</ng-template>
 				</hyr-page-header-wrapper>
 			</div>
-			<div class="d-flex flex-wrap justify-content-end row-gap-1 align-items-center mb-3 no-gutters">
+			<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
+				<div class="col-12 col-lg-6">
+					<hyr-selection-bar
+						*ngIf="showSelectionBar"
+						[activeStage]="activeStage"
+						[showSelectFirstPage]="applicantsList.docs.length > 0"
+						[showSelectAllPages]="applicantsList.totalPages > 1"
+						[numberOfSelectedItems]="selectedApplicantsIds?.length || 0"
+						[actions]="selectionActions"
+						[form]="formGroup"
+						(selectCurrentPage)="onSelectFirstPage($event)"
+						(selectAllPages)="onSelectAllPages($event)"
+						(actionSubmit)="selectionActionSubmit($event)"
+						(resetValues)="reset()"
+					></hyr-selection-bar>
+				</div>
 				<hyr-course-applicant-top-bar
 					*ngIf="jobDetails"
 					[isLoading]="isLoading || isBulkFeedbackSubmitting"

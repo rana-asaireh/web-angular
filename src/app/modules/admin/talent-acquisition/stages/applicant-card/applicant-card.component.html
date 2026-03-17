@@ -4,11 +4,7 @@
 			<div class="d-flex flex-wrap justify-content-end align-items-center gap-2 w-100">
 				<div class="d-flex flex-wrap flex-fill">
 					<hyr-form-input
-						*ngIf="
-							!isCourseApplicationSide &&
-							activeStage.name !== APPLICATION_STAGES.APPLICATION &&
-							!isOnHoldApplication
-						"
+						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION && !isOnHoldApplication"
 						[input]="selectApplicant"
 						[form]="formGroup"
 						(checkboxUpdated)="checkboxUpdated($event)"
