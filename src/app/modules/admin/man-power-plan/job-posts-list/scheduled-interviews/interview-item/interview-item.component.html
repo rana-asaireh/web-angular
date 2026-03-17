@@ -156,8 +156,12 @@
 				<div class="d-flex gap-1">
 					<hyr-button
 						type="btn-outline-dark-primary"
-						label="talent_acquisition.view_job_details"
-						(clicked)="redirectToJobDetails()"
+						[label]="
+							isCoursePost
+								? 'talent_acquisition.view_course_details'
+								: 'talent_acquisition.view_job_details'
+						"
+						(clicked)="redirectToPostDetails()"
 					>
 					</hyr-button>
 					<hyr-button
@@ -192,9 +196,12 @@
 						}}</span>
 						<span
 							class="ml-1 text-primary cursor-pointer text-underlined p-0 col-auto"
-							(click)="redirectToJobDetails()"
+							(click)="redirectToPostDetails()"
 						>
-							{{ 'talent_acquisition.view_job' | translate }}
+							{{
+								(isCoursePost ? 'talent_acquisition.view_course' : 'talent_acquisition.view_job')
+									| translate
+							}}
 						</span>
 					</p>
 				</div>
