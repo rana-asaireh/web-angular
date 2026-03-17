@@ -25,6 +25,8 @@ export const SCREEN_KEYS = {
  */
 export const ROUTE_SCREEN_KEY_MAP: Record<string, string> = {
 	'/admin/man-power-plan': SCREEN_KEYS.JOB,
+	'/admin/courses': SCREEN_KEYS.COURSES,
+	'/graduates/search': SCREEN_KEYS.GRADUATES,
 	'/admin/man-power-plan/interviews/pending-interviews-scheduling': SCREEN_KEYS.INTERVIEWS_SCREEN,
 	'/admin/talent-acquisition/folders': SCREEN_KEYS.FOLDERS,
 	'/admin/agency/list': SCREEN_KEYS.AGENCIES,
