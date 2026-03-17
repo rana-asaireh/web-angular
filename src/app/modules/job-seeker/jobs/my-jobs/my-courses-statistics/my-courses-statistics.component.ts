@@ -10,7 +10,7 @@ import { ActivatedRoute, Params } from '@angular/router';
 	styleUrls: ['./my-courses-statistics.component.scss'],
 })
 export class MyCoursesStatisticsComponent implements OnInit, OnChanges {
-	@Input() isMyJobsUpdated = false;
+	@Input() isMyCoursesUpdated = false;
 	statistics: TranslatedStatisticsItem[] = [];
 	currentUserLanguage = '';
 	params: Params = {};
@@ -26,7 +26,7 @@ export class MyCoursesStatisticsComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.isMyJobsUpdated) {
+		if (changes.isMyCoursesUpdated) {
 			this.getMyCoursesStatistics({ params: this.params });
 		}
 	}
