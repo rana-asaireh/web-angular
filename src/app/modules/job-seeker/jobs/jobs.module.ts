@@ -29,6 +29,7 @@ import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-in
 import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my-jobs/my-job-offer-stage/onsite-invitation/my-job-offer-onsite-invitation.component';
 import { MyCourseItemComponent } from '@modules/v2/jobs-v2/my-course-item/my-course-item.component';
 import { IconsModule } from 'src/app/tabler-icons.module';
+import { MyCoursesStatisticsComponent } from './my-jobs/my-courses-statistics/my-courses-statistics.component';
 
 @NgModule({
 	declarations: [
@@ -50,6 +51,7 @@ import { IconsModule } from 'src/app/tabler-icons.module';
 		JobDetailsV2Component,
 		PublicJobListItemComponent,
 		MyCourseItemComponent,
+		MyCoursesStatisticsComponent,
 	],
 	exports: [
 		JobListItemComponent,
@@ -58,6 +60,7 @@ import { IconsModule } from 'src/app/tabler-icons.module';
 		JobDetailsComponent,
 		PublicJobListItemComponent,
 		MyCourseItemComponent,
+		MyCoursesStatisticsComponent,
 	],
 	imports: [
 		CommonModule,
