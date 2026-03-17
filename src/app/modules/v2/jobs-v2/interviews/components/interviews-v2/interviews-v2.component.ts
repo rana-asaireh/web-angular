@@ -14,6 +14,8 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-interviews-v2',
@@ -28,6 +30,9 @@ export class InterviewsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsInterviewsSchema = [...jobsInterviewsSchema];
 	websiteSettings!: WebsiteSettings;
+	formGroup = new FormGroup({});
+	applicationTypeInput?: DynamicInput;
+	applicationType = '';
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.UPCOMING,
@@ -45,7 +50,7 @@ export class InterviewsV2Component implements OnInit {
 	searchInputValue = '';
 
 	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
@@ -54,10 +59,17 @@ export class InterviewsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
+			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
+				value:
+					this.route.snapshot.queryParams.type || this.talentAcquisitionService.getDefaultApplicationType(),
+			});
+		}
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.jobsInterviewsSchema = [...jobsInterviewsSchema];
+			this.applicationType = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
 			this.loadInterviews();
 		});
 		this.route.paramMap.subscribe(param => {
@@ -70,6 +82,10 @@ export class InterviewsV2Component implements OnInit {
 		});
 		this.getActiveLayout();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
+
+	applicationTypeChanged({ value }: { value: string }): void {
+		this.filtersV2Service.submitSearch({ key: 'type', value });
 	}
 
 	getActiveLayout(): void {
@@ -86,6 +102,7 @@ export class InterviewsV2Component implements OnInit {
 		}
 		this.talentAcquisitionService
 			.getInterviews({
+				type: this.applicationType,
 				...params,
 				page: this.paginationService.pagination.page,
 				...this.interviewParams[this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED],

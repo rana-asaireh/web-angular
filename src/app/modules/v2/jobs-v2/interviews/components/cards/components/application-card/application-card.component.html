@@ -44,9 +44,9 @@
 					</p>
 				</ng-container>
 
-				<p class="mb-2 text-color">
+				<p class="mb-2 text-color" *ngIf="applicantData?.job_post?.publishing_date as publishDate">
 					{{ 'talent_acquisition.posted_on' | translate }} :
-					<hyr-date [date]="applicantData?.job_post?.publishing_date" formatType="date"></hyr-date>
+					<hyr-date [date]="publishDate" formatType="date"></hyr-date>
 				</p>
 				<p class="mb-2 mb-sm-0 text-color">
 					{{ 'talent_acquisition.rank' | translate }} :
@@ -62,7 +62,10 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="border-bottom py-3" *ngIf="showOrgStructureDetails">
+		<div
+			class="border-bottom py-3"
+			*ngIf="showOrgStructureDetails && applicantData?.job_post?.basic_details?.org_structure"
+		>
 			<div class="px-3">
 				<hyr-org-structure-details
 					[orgStructure]="applicantData?.job_post?.basic_details?.org_structure"
@@ -75,13 +78,13 @@
 			<hyr-secondary-stepper [steps]="salaryScaleUnitSteps"></hyr-secondary-stepper>
 		</div>
 		<hyr-shared-jobseeker-card
-			*ngIf="!websiteSettings.enable_advanced_ai_matching"
+			*ngIf="!websiteSettings.enable_advanced_ai_matching || applicantData.job_post?.type === POST_TYPES.COURSE"
 			[sharedApplication]="applicantData"
 			[currentLanguage]="currentLanguage"
 			[numberOfSkillsToShow]="numberOfSkillsToShow"
 		></hyr-shared-jobseeker-card>
 		<hyr-advanced-application-details
-			*ngIf="websiteSettings.enable_advanced_ai_matching"
+			*ngIf="websiteSettings.enable_advanced_ai_matching && applicantData.job_post?.type === POST_TYPES.JOB_POST"
 			[applicantData]="applicantData"
 			[websiteSettings]="websiteSettings"
 			[currentLanguage]="currentLanguage"

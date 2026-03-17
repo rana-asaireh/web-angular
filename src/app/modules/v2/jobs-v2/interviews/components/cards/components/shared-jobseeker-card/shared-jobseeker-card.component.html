@@ -80,7 +80,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="col-12 col-xl-4 col-xxxl-3">
+		<div class="col-12 col-xl-4 col-xxxl-3" *ngIf="sharedApplication.job_post?.type === POST_TYPES.JOB_POST">
 			<div class="d-flex flex-wrap h-100 justify-content-center align-items-center">
 				<div
 					*ngIf="

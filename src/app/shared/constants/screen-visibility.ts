@@ -4,7 +4,7 @@
 export const SCREEN_KEYS = {
 	DASHBOARD: 'dashboard',
 	JOB: 'job',
-	CANDIDATES: 'candidates',
+	CANDIDATES_SEARCH: 'candidates_search',
 	AGENCIES: 'agencies',
 	GRADUATES: 'graduates',
 	FOLDERS: 'folders',
@@ -28,7 +28,7 @@ export const ROUTE_SCREEN_KEY_MAP: Record<string, string> = {
 	'/admin/man-power-plan/interviews/pending-interviews-scheduling': SCREEN_KEYS.INTERVIEWS_SCREEN,
 	'/admin/talent-acquisition/folders': SCREEN_KEYS.FOLDERS,
 	'/admin/agency/list': SCREEN_KEYS.AGENCIES,
-	'/admin/talent-acquisition/candidate-search': SCREEN_KEYS.CANDIDATES,
+	'/admin/talent-acquisition/candidate-search': SCREEN_KEYS.CANDIDATES_SEARCH,
 	'/admin/dropdown-values/job-seeker/sectors': SCREEN_KEYS.SETTINGS,
 	'/admin/dropdown-values/internal-database': SCREEN_KEYS.SETTINGS,
 	'/admin/roles': SCREEN_KEYS.SETTINGS,

@@ -36,7 +36,15 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 	defaultCurrency = '';
 	currentLanguage = LANGUAGE.EN;
 	formGroup: FormGroup = new FormGroup({});
-	searchQuery: { page?: number; sort?: string; stage_action?: string; application_status?: string } = {};
+	searchQuery: {
+		page?: number;
+		sort?: string;
+		stage_action?: string;
+		application_status?: string;
+		type?: string;
+	} = {};
+	applicationTypeInput?: DynamicInput;
+	applicationType = '';
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
 		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
@@ -74,7 +82,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 	numberOfSkillsToShow = 5;
 
 	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -92,6 +100,13 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 	}
 
 	initializeData() {
+		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
+			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
+				value:
+					this.activatedRoute.snapshot.queryParams.type ||
+					this.talentAcquisitionService.getDefaultApplicationType(),
+			});
+		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadInterviewExtraFields();
@@ -105,8 +120,13 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
+			this.searchQuery.type = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
 			this.getApplicantsList();
 		});
+	}
+
+	applicationTypeChanged({ value }: { value: string }): void {
+		this.filtersV2Service.submitSearch({ key: 'type', value });
 	}
 
 	loadInterviewExtraFields(): void {
@@ -124,6 +144,7 @@ export class PendingInterviewsSchedulingComponent implements OnInit {
 			page: 1,
 			stage_action: STAGE_ACTIONS.INTERVIEW,
 			application_status: INTERVIEW_APPLICATION_STATUS.NOT_SCHEDULED,
+			type: this.searchQuery.type,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
 			...params,
