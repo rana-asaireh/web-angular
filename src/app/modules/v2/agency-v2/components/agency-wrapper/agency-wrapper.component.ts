@@ -48,6 +48,7 @@ export class AgencyWrapperComponent {
 		this.router.events.subscribe(() => {
 			const currentUrl = this.router.url;
 			const matched = this.routing.find(({ matchPath }) => currentUrl.includes(matchPath));
+			console.log('currentUrl', currentUrl, this.routing, matched);
 			this.activeId = matched ? matched.matchPath : this.SHARED_JOBS;
 		});
 	}
