@@ -128,23 +128,27 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 			);
 			evaluationData.submitted = submit;
 			if (submit) {
-				downloadPdf({ areaIdName: 'evaluation-form' }).then(blob => {
-					this.filesService
-						.uploadFile(
-							new File([blob], `${this.candidateName}_${this.evaluationFormName}_evaluation.pdf`, {
-								type: 'application/pdf',
-							}),
-						)
-						.subscribe(
-							({ file_key }) => {
-								evaluationData.evaluation_file = file_key;
-								this.submitEvaluation(this.interviewId, evaluationData);
-							},
-							() => {
-								this.submitting = false;
-							},
-						);
-				});
+				downloadPdf({ areaIdName: 'evaluation-form' })
+					.then(blob => {
+						this.filesService
+							.uploadFile(
+								new File([blob], `${this.candidateName}_${this.evaluationFormName}_evaluation.pdf`, {
+									type: 'application/pdf',
+								}),
+							)
+							.subscribe(
+								({ file_key }) => {
+									evaluationData.evaluation_file = file_key;
+									this.submitEvaluation(this.interviewId, evaluationData);
+								},
+								() => {
+									this.submitting = false;
+								},
+							);
+					})
+					.catch(() => {
+						this.submitting = false;
+					});
 			} else {
 				this.submitEvaluation(this.interviewId, evaluationData);
 			}
