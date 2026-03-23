@@ -43,6 +43,7 @@ export class SuggestionDateRequestListComponent implements OnInit {
 			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
 				value:
 					this.route.snapshot.queryParams.type || this.talentAcquisitionService.getDefaultApplicationType(),
+				isFromJobTypes: true,
 			});
 		}
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
