@@ -388,6 +388,7 @@ export const ADMIN_ROLES = {
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
+	COMPANIES_LIST: 'clients_list',
 };
 
 export const FIXED_ROLES = {
@@ -529,6 +530,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
 	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+	[ADMIN_ROLES.COMPANIES_LIST]: '/admin/companies',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
