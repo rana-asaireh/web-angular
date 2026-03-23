@@ -176,6 +176,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 				}
 			},
 			() => {
+				this.invalidStage = true;
+				this.showPublicAction = false;
 				this.isLoading = false;
 			},
 		);
