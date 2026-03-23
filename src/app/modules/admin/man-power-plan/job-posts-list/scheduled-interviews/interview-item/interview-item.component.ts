@@ -743,4 +743,8 @@ export class InterviewItemComponent implements OnInit {
 	get isCoursePost(): boolean {
 		return this.interview.job_post?.type === POST_TYPES.COURSE;
 	}
+
+	get isCourseApplication(): boolean {
+		return this.interview.job_application?.job_post?.type === POST_TYPES.COURSE;
+	}
 }

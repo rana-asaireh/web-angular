@@ -1639,9 +1639,9 @@ export class TalentAcquisitionService {
 
 	viewPostDetails({ jobPost }: { jobPost: JobPostGETModel }) {
 		if (jobPost.type === POST_TYPES.COURSE) {
-			window.open(`${this.lanuage}/public/courses/${jobPost._id}`, '_blank');
+			window.open(`${this.lanuage}/public/courses/${jobPost._id}`, '_self');
 		} else {
-			window.open(`admin/man-power-plan/details;jobPostId=${jobPost._id}`, '_blank');
+			window.open(`admin/man-power-plan/details;jobPostId=${jobPost._id}`, '_self');
 		}
 	}
 }
