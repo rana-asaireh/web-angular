@@ -72,6 +72,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		count: 0,
 	};
 	@Input() jobPostId = '';
+	@Input() isCourse = false;
 	@Input() jobDetails?: JobPost | JobPostGETModel;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() bulkFeedbackSubmitting = false;
@@ -219,7 +220,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
-		this.canShowNotAllignedCheckbox = websiteSettings?.enable_advanced_ai_matching;
+		this.canShowNotAllignedCheckbox = !this.isCourse && websiteSettings?.enable_advanced_ai_matching;
 		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
 		if (websiteSettings.matching_score_enabled) {

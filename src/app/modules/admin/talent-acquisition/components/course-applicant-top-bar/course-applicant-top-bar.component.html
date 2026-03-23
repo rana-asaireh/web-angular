@@ -4,6 +4,17 @@
 		size="btn-lg"
 		class="col-12 col-lg-auto"
 		[block]="true"
+		*ngIf="canShowBulkFeedBack"
+		icon="ri-edit-box-line"
+		label="talent_acquisition.bulk_feedback"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(bulkFeedbackModal, 'md')"
+	></hyr-button>
+	<hyr-button
+		type="btn-outline-dark-border-primary-icon"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
 		*ngIf="interviewStage"
 		label="talent_acquisition.Invitations_details"
 		icon="ri-article-fill"
@@ -67,4 +78,19 @@
 		[activeStage]="activeStage._id"
 		(closeModal)="closeModal(false)"
 	></hyr-bulk-interview-details-modal>
+</ng-template>
+
+<!--Bulk Feed back modal-->
+<ng-template #bulkFeedbackModal>
+	<hyr-bulk-feedback-modal
+		[stagesList]="stagesList"
+		[activeStage]="activeStage"
+		[jobPostId]="jobId"
+		[jobDetails]="jobDetails"
+		[selectedApplicantsIds]="selectedApplicantsIds"
+		[bulkFeedbackSubmitting]="isLoading"
+		[isCourse]="true"
+		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
+		(closeModal)="closeModal(false)"
+	></hyr-bulk-feedback-modal>
 </ng-template>
