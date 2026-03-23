@@ -45,6 +45,7 @@ import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { isEmptyObjectId } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -376,14 +377,22 @@ export class DashboardV2Service {
 	}: {
 		applicant: Applicant;
 	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
-		const stage = applicant?.stages?.find(
+		const unsuccessfulStages = applicant?.stages?.filter(
 			({ stage: stageData }) =>
 				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
 		);
-		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
+		const stage = unsuccessfulStages?.[unsuccessfulStages.length - 1];
+		const commentsWithRejection = stage?.comments?.filter(
+			(commentItem: SharedOffersModel) => commentItem?.rejection_reason,
+		);
+		const comment = commentsWithRejection?.[commentsWithRejection.length - 1];
 		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
 		const translations = comment?.rejection_reason?.translations;
-		const rejectionReason = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
+		const rejectionReason = isEmptyObjectId({ id: comment?.rejection_reason?._id })
+			? comment?.reason
+				? `${translations?.[this.currentLang]?.name}: ${comment.reason}`
+				: translations?.[this.currentLang]?.name
+			: translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
 		const rejectedBy = this.fullNamePipe.transform(comment?.by) || EMPTY_DASH_LABEL;
 
 		return { causedBy, rejectedBy, rejectionReason };
