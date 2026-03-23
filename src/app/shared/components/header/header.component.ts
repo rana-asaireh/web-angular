@@ -10,6 +10,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { User } from '@shared/models/user.model';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { AuthService } from '@modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -29,6 +30,7 @@ export class HeaderComponent implements OnInit {
 	isSignupPage = false;
 	onBehalfUser?: User;
 	isDelegationFeatureEnabled = false;
+	signupRoute = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -37,6 +39,7 @@ export class HeaderComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
@@ -98,6 +101,7 @@ export class HeaderComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		const settings = this.websiteSettingsService.getWebsiteSettings();
+		this.signupRoute = this.authService.getSignupRoute({ isMultiEmployerEnabled: settings.multi_employer_enabled });
 		this.isJobseekerViewShown =
 			settings?.jobseeker_view_enabled &&
 			!(

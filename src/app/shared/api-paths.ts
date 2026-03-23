@@ -333,8 +333,8 @@ export const apiPaths = {
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
 			currencies: {
-				list: `${environment.apiPath}/currency`,
-				get: environment.apiPath + '/currency/{id}',
+				list: `${environment.apiPath}/currencies`,
+				get: environment.apiPath + '/currencies/{id}',
 			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
@@ -518,12 +518,6 @@ export const apiPaths = {
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
-		internalBenchmarking: {
-			getAll: `${environment.apiPath}/internal-benchmark`,
-			delete: `${environment.apiPath}/internal-benchmark/{id}`,
-			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
-			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
-		},
 		talentAcquisition: {
 			foldersList: `${environment.apiPath}/folders?page={page}&limit={limit}`,
 			getFolder: `${environment.apiPath}/folders/{id}`,
@@ -543,6 +537,8 @@ export const apiPaths = {
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
 			cancelInterview: `${environment.apiPath}/interviews/{id}/cancel`,
+			uploadDocument: `${environment.apiPath}/job-applications/{id}/documents`,
+			deleteDocument: `${environment.apiPath}/job-applications/{id}/documents/{documentId}`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,
@@ -564,6 +560,7 @@ export const apiPaths = {
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
+			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
 			referredCandidates: `${environment.apiPath}/job-seeker/referred-candidates`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
@@ -865,6 +862,7 @@ export const apiPaths = {
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
@@ -889,6 +887,8 @@ export const apiPaths = {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
+		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
@@ -903,8 +903,6 @@ export const apiPaths = {
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
 		apply: `${environment.apiPath}/candidate-search/apply`,
-		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
-		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
 		bulkInviteEligibleCandidates: `${environment.apiPath}/candidate-search/bulk-invite-eligible-candidates`,
 	},
@@ -1036,7 +1034,7 @@ export const apiPaths = {
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
-		getAll: `${environment.apiPath}/currency`,
+		getAll: `${environment.apiPath}/currencies`,
 	},
 	currencyExchange: {
 		getAll: `${environment.apiPath}/currency-exchange`,

@@ -31,7 +31,12 @@
 						: ''
 				]"
 			></i>
-			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none pl-0" [activeId]="activeSection?.id">
+			<ul
+				ngbNav
+				#nav="ngbNav"
+				class="d-flex flex-column list-style-none pl-0"
+				[activeId]="activeSection?.id || ''"
+			>
 				<ng-container *ngFor="let section of mainNavSections; index as i">
 					<li
 						[ngbNavItem]="section.id"
@@ -49,7 +54,12 @@
 							[class.w-100]="!isCollapsed"
 							(click)="NEW_VERSION_ROUTES_MAPPER?.[section.link || ''] && toggleChild(NEW_VERSION_ROUTES_MAPPER?.[section.link || ''])"
 						>
-							<i class="fs-24 icon-show" [ngClass]="section.icon ? section.icon : ''"></i>
+							<i
+								*ngIf="!section.tablerIcon"
+								class="fs-24 icon-show"
+								[ngClass]="section.icon ? section.icon : ''"
+							></i>
+							<i-tabler *ngIf="section.tablerIcon" [name]="section.tablerIcon"></i-tabler>
 							<span *ngIf="!isCollapsed" id="nav-label" class="font-weight-bold fs-16">{{
 								section.title || '' | translate
 							}}</span>

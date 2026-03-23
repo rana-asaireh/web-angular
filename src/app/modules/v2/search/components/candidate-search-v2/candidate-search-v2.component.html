@@ -26,5 +26,6 @@
 	[showExportToExcel]="showExportToExcel"
 	(resetSearch)="resetEventHandle()"
 	(pageChanged)="changePage($event)"
+	(cvUploaded)="loadCandidates()"
 	(bulkActionSubmitted)="bulkActionClicked($event)"
 ></hyr-candidates-list-v2>

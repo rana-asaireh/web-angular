@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { Approver } from '@shared/models/stages.model';
@@ -19,6 +19,7 @@ export class EditApproversApproverItemComponent implements OnInit {
 	officerApproverInput?: DynamicInput;
 	approversList!: Option[];
 	isOfficerInputExists = false;
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 
 	get hasOfficerApprover(): boolean {
 		return (

@@ -275,12 +275,13 @@ export class ProfileV2Component implements OnInit {
 		if (accept) {
 			// accept
 			this.talentAcquisitionService
-				.acceptApplicant(
-					this.applicationId,
-					event.comment,
-					{ dates: event.dates, timezone: event.timezone },
-					this.approver?._id,
-				)
+				.acceptApplicant({
+					applicant: this.applicationId,
+					reason: event.comment,
+					dates: { dates: event.dates, timezone: event.timezone },
+					approverId: this.approver?._id,
+					interviewType: event.interviewType,
+				})
 				.subscribe(() => {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',

@@ -38,7 +38,7 @@
 				[interviews]="interviews"
 				[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
 			></hyr-shared-approve-offer-info>
-			<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
+			<div class="col-lg-4 mb-2 h-100" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
 				<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
 			</div>
 		</div>

@@ -283,6 +283,12 @@ export interface BasicDetailsPopulated {
 	requisition_type?: string;
 	applicants_names?: string[];
 	hiringManagers?: string[];
+	training_partner?: string;
+	program_duration?: string;
+	description?: string;
+	key_features?: string;
+	main_objectives?: string;
+	location_type?: string;
 }
 
 export interface ExtraDetailsPopulated {

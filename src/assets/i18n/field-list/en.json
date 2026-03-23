@@ -352,6 +352,7 @@
         "to":"To",
         "recruiter_name":"Recruiter Name",
         "by_user":"By User",
+        "requested_by": "Requested By",
         "CV": "CV",
         "reference_id": "Reference ID",
         "category": "Category",
@@ -371,6 +372,8 @@
         "IMAGE": "Images",
         "VIDEO": "Videos",
         "subject": "Subject",
-        "limited_alignment": "Limited Alignment"
+        "limited_alignment": "Limited Alignment",
+        "Current job type": "Current job type",
+        "Summary": "Summary"
     }
 }
