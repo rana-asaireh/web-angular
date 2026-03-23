@@ -10,6 +10,10 @@ import {
 	IconSettings,
 	IconHelp,
 	IconBell,
+	IconLocation,
+	IconLayoutGrid,
+	IconWorld,
+	IconClock,
 } from 'angular-tabler-icons/icons';
 
 const icons = {
@@ -22,6 +26,10 @@ const icons = {
 	IconSettings,
 	IconHelp,
 	IconBell,
+	IconLocation,
+	IconLayoutGrid,
+	IconWorld,
+	IconClock,
 };
 
 @NgModule({
