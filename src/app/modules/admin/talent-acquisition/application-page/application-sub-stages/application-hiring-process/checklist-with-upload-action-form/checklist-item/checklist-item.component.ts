@@ -1318,7 +1318,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	openDynamicDocumentModal(): void {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
+		const lastActionFile = this.getLastItem(this.itemValue?.actions || [])?.file;
+		const hasSubmittedDynamicDocument = !!lastActionFile;
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
+		modal.componentInstance.showSaveForLater = !hasSubmittedDynamicDocument;
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;

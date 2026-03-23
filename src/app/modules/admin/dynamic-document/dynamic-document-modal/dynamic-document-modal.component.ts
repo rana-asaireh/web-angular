@@ -22,6 +22,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() checkListItem?: CheckListItem;
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
+	@Input() showSaveForLater = true;
 	@Input() addSignature = false;
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
