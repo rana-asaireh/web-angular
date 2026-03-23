@@ -381,21 +381,23 @@ export class DashboardV2Service {
 			({ stage: stageData }) =>
 				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
 		);
-		const stage = unsuccessfulStages?.[unsuccessfulStages.length - 1];
-		const commentsWithRejection = stage?.comments?.filter(
-			(commentItem: SharedOffersModel) => commentItem?.rejection_reason,
+		const lastUnsuccessfulStage = unsuccessfulStages?.[unsuccessfulStages.length - 1];
+		const rejectionComment = lastUnsuccessfulStage?.comments?.find(
+			(comment: SharedOffersModel) => comment?.rejection_reason,
 		);
-		const comment = commentsWithRejection?.[commentsWithRejection.length - 1];
-		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
-		const translations = comment?.rejection_reason?.translations;
-		const rejectionReason = isEmptyObjectId({ id: comment?.rejection_reason?._id })
-			? comment?.reason
-				? `${translations?.[this.currentLang]?.name}: ${comment.reason}`
-				: translations?.[this.currentLang]?.name
-			: translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
-		const rejectedBy = this.fullNamePipe.transform(comment?.by) || EMPTY_DASH_LABEL;
+		const { caused_by, by, rejection_reason, reason } = rejectionComment;
+		const translations = rejection_reason?.translations;
+		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
+		const rejectionReason =
+			isEmptyObjectId({ id: rejection_reason?._id }) && reason
+				? `${rejectionReasonName}: ${reason}`
+				: rejectionReasonName;
 
-		return { causedBy, rejectedBy, rejectionReason };
+		return {
+			causedBy: caused_by || EMPTY_DASH_LABEL,
+			rejectedBy: this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
+			rejectionReason: rejectionReason || EMPTY_DASH_LABEL,
+		};
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
