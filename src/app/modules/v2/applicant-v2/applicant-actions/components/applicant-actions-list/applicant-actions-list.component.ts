@@ -1164,7 +1164,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	callIsAllowedCheck() {
 		this.generatedActions.forEach((action, index) => {
-			this.generatedActions[index].isAllowed = this.isAllowedCheck[action.key]();
+			this.generatedActions[index].isAllowed = this.isAllowedCheck?.[action.key]() ?? true;
 		});
 	}
 }
