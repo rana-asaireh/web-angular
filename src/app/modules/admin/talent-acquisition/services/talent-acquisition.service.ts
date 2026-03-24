@@ -1637,11 +1637,14 @@ export class TalentAcquisitionService {
 		};
 	}
 
-	viewPostDetails({ jobPost }: { jobPost: JobPostGETModel }) {
+	viewPostDetails({ jobPost, isPublicPage = false }: { jobPost: JobPostGETModel; isPublicPage?: boolean }): void {
 		if (jobPost.type === POST_TYPES.COURSE) {
 			window.open(`${this.lanuage}/public/courses/${jobPost._id}`, '_self');
 		} else {
-			window.open(`admin/man-power-plan/details;jobPostId=${jobPost._id}`, '_self');
+			window.open(
+				isPublicPage ? `jobs/details/${jobPost._id}` : `admin/man-power-plan/details;jobPostId=${jobPost._id}`,
+				'_self',
+			);
 		}
 	}
 }
