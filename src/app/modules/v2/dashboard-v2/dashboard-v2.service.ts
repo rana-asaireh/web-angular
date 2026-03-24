@@ -26,6 +26,7 @@ import {
 	EMPTY_DASH_LABEL,
 	STATUS,
 	TOAST_DEFAULT_DELAY,
+	ALL_OPTIONS_ID,
 } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -45,6 +46,7 @@ import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { isEmptyObjectId } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -376,17 +378,23 @@ export class DashboardV2Service {
 	}: {
 		applicant: Applicant;
 	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
-		const stage = applicant?.stages?.find(
+		const unsuccessfulStages = applicant?.stages?.filter(
 			({ stage: stageData }) =>
 				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
 		);
-		const comment = stage?.comments?.find((commentItem: SharedOffersModel) => commentItem?.rejection_reason);
-		const causedBy = comment?.caused_by || EMPTY_DASH_LABEL;
-		const translations = comment?.rejection_reason?.translations;
-		const rejectionReason = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
-		const rejectedBy = this.fullNamePipe.transform(comment?.by) || EMPTY_DASH_LABEL;
-
-		return { causedBy, rejectedBy, rejectionReason };
+		const lastUnsuccessfulStage = unsuccessfulStages?.[unsuccessfulStages.length - 1];
+		const rejectionComment = lastUnsuccessfulStage?.comments?.find(
+			(comment: SharedOffersModel) => comment?.rejection_reason,
+		);
+		const { caused_by, by, rejection_reason, reason } = rejectionComment;
+		const translations = rejection_reason?.translations;
+		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
+		const rejectionReason = rejection_reason?._id === ALL_OPTIONS_ID && reason ? reason : rejectionReasonName;
+		return {
+			causedBy: caused_by || EMPTY_DASH_LABEL,
+			rejectedBy: this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
+			rejectionReason: rejectionReason || EMPTY_DASH_LABEL,
+		};
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
