@@ -4,9 +4,9 @@ import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { Router } from '@angular/router';
 import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { OrgUnitsFormatService } from '@shared/services/org-units-format.service';
+import { POST_TYPES } from '@shared/constants/application';
 
 @Component({
 	selector: 'hyr-shared-approve-interview',
@@ -37,8 +37,7 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 
 	constructor(
 		private orgStructure: OrgStructureService,
-		private router: Router,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private orgUnitsFormatService: OrgUnitsFormatService,
 	) {}
 
@@ -61,7 +60,7 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
-	redirectToJobDetails(): void {
-		this.router.navigate(['/jobs/details/' + this.jobItem?.job_post?._id]);
+	get isCourseApplication(): boolean {
+		return this.jobItem?.job_post?.type === POST_TYPES.COURSE;
 	}
 }
