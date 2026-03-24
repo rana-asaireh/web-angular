@@ -15,9 +15,7 @@ export class NewVersionNavigationGuard implements CanActivate {
 		// For dynamic routes, we expect the full path to be passed in data.fullPath
 		const dynamicRoute = route.data?.fullPath; //TODO: to be handle the create/edit guards with this guard
 		const newVersionRoute = NEW_VERSION_ROUTES_MAPPER[dynamicRoute];
-		console.log({ newVersionRoute });
 		if (dynamicRoute) {
-			console.log('1');
 			let newRoute = newVersionRoute;
 			const routeParams = route.params;
 			Object.keys(routeParams).forEach(key => {
@@ -28,10 +26,7 @@ export class NewVersionNavigationGuard implements CanActivate {
 		}
 		// If we reach here, it means we have a non-dynamic route
 		const newVersionRouteForStatic = NEW_VERSION_ROUTES_MAPPER[state.url];
-		console.log({ newVersionRouteForStatic });
-
 		if (newVersionRouteForStatic) {
-			console.log('2');
 			window.location.href = `/${lang}${newVersionRouteForStatic}`;
 			return false;
 		}

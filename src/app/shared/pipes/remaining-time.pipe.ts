@@ -13,7 +13,7 @@ export class RemainingTimePipe implements PipeTransform {
 		const fieldDate = new Date(field);
 		const now = new Date();
 		const differenceInMSeconds = getDifferenceInMS(fieldDate, now);
-		const dateInDays = getDifferenceInDays(fieldDate, now);
+		const dateInDays = getDifferenceInDays({ date1: fieldDate, date2: now });
 		const dateInHours = getHours(differenceInMSeconds);
 		const dateInMinutes = getMinutes(differenceInMSeconds);
 		if (!(dateInDays || dateInHours || dateInMinutes)) {

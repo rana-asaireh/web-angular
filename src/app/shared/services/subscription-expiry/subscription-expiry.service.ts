@@ -21,6 +21,6 @@ export class SubscriptionExpiryService {
 			return true;
 		}
 
-		return this.currentUserService.hasAnyRequiredRole({ roles: data.roles });
+		return this.currentUserService.hasAnyRole({ roles: data.roles });
 	}
 }

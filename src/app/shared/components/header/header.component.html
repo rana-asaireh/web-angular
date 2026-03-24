@@ -1,10 +1,10 @@
 <nav class="py-2 nav-container" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div
-		[ngClass]="[shouldDisplayBanner ? 'flex-lg-column flex-xl-row' : '']"
+		[ngClass]="[isSubscriptionBannerVisible ? 'flex-lg-column flex-xl-row' : '']"
 		class="d-flex justify-content-between align-items-center w-100"
 	>
 		<div
-			[ngClass]="[shouldDisplayBanner ? 'gap-3 responsive-width' : 'gap-2', isFlat ? '' : 'px-3']"
+			[ngClass]="[isSubscriptionBannerVisible ? 'gap-3 w-xl-100' : 'gap-2', isFlat ? '' : 'px-3']"
 			class="d-flex align-items-center logo-container"
 		>
 			<hyr-button
@@ -18,7 +18,7 @@
 			<hyr-subscription-expiry class="d-none d-lg-block" *ngIf="isAuthenticated"></hyr-subscription-expiry>
 		</div>
 		<div
-			[ngClass]="[shouldDisplayBanner ? 'justify-content-end responsive-width' : '']"
+			[ngClass]="[isSubscriptionBannerVisible ? 'justify-content-end w-xl-100' : '']"
 			class="d-flex align-items-center px-3 px-lg-0"
 		>
 			<div class="d-flex mr-2" *ngIf="!isAuthenticated">

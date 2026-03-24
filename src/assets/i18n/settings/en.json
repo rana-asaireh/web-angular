@@ -2203,7 +2203,7 @@
     "update": "Update",
     "subscription_details": "Subscription Details",
     "expiry_date": "Expiry Date",
-    "mob": "Mob",
+    "phone": "Mob",
     "account_manager": "Account Manager",
     "start_date": "Start Date",
     "value_days_remaining": "{{value}} Days Remaining"

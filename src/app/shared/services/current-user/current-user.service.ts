@@ -171,15 +171,12 @@ export class CurrentUserService {
 		return false;
 	}
 
-	hasAnyRequiredRole({ roles }: { roles?: string[] }): boolean {
-		if (!roles?.length) {
-			return true;
-		}
+	hasAnyRole({ roles }: { roles?: string[] }): boolean {
 		const currentUserRoles = (this.getUserData()?.user?.roles || []) as Role[];
 		const roleKeys = currentUserRoles
 			.map(role => role._id)
 			.filter((roleKey): roleKey is string => Boolean(roleKey));
-		return roles.some(roleKey => roleKeys.includes(roleKey));
+		return roles?.some(roleKey => roleKeys.includes(roleKey)) || false;
 	}
 
 	isSuperAdmin(user?: User): boolean {

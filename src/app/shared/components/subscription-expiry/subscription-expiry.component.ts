@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { SubscriptionExpiry } from '@shared/models/subscription-expiry.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SubscriptionExpiryService } from '@shared/services/subscription-expiry/subscription-expiry.service';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-subscription-expiry',
@@ -28,20 +29,11 @@ export class SubscriptionExpiryComponent implements OnInit {
 		this.subscriptionExpiry = settings?.subscription_expiry;
 		this.shouldDisplayBanner = this.subscriptionExpiryService.shouldShowSubscriptionExpiry(this.subscriptionExpiry);
 		if (this.shouldDisplayBanner && this.subscriptionExpiry?.end_date) {
-			this.daysRemaining = this.calculateDaysDifference(this.subscriptionExpiry.end_date);
+			this.daysRemaining = getDifferenceInDays({
+				date1: new Date(),
+				date2: new Date(this.subscriptionExpiry.end_date),
+				withNegative: true,
+			});
 		}
-	}
-
-	private calculateDaysDifference(endDate: string): number | undefined {
-		const today = new Date();
-		const expiryDate = new Date(endDate);
-		if (Number.isNaN(expiryDate.getTime())) {
-			return undefined;
-		}
-		const normalizedToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-		const normalizedExpiry = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate());
-		const diffInMilliseconds = normalizedExpiry.getTime() - normalizedToday.getTime();
-		const diffInDays = Math.floor(diffInMilliseconds / 86400000);
-		return Number.isNaN(diffInDays) ? undefined : diffInDays;
 	}
 }

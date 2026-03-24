@@ -10,7 +10,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { User } from '@shared/models/user.model';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
-import { SubscriptionExpiry } from '@shared/models/subscription-expiry.model';
 import { SubscriptionExpiryService } from '@shared/services/subscription-expiry/subscription-expiry.service';
 
 @Component({
@@ -31,8 +30,7 @@ export class HeaderComponent implements OnInit {
 	isSignupPage = false;
 	onBehalfUser?: User;
 	isDelegationFeatureEnabled = false;
-	subscriptionExpiry?: SubscriptionExpiry;
-	shouldDisplayBanner = false;
+	isSubscriptionBannerVisible = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -112,12 +110,9 @@ export class HeaderComponent implements OnInit {
 					!this.currentUserService?.getUserData().user.is_user_switched)
 			);
 		this.isDelegationFeatureEnabled = settings.delegation_feature;
-		this.subscriptionExpiry = settings?.subscription_expiry;
-		if (this.subscriptionExpiry) {
-			this.shouldDisplayBanner = this.subscriptionExpiryService.shouldShowSubscriptionExpiry(
-				this.subscriptionExpiry,
-			);
-		}
+		this.isSubscriptionBannerVisible = this.subscriptionExpiryService.shouldShowSubscriptionExpiry(
+			settings?.subscription_expiry,
+		);
 	}
 
 	triggerMainSideBar(): void {
