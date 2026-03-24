@@ -14,10 +14,9 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadPdf, print } from '@shared/utilities/print';
+import { print } from '@shared/utilities/print';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
@@ -50,7 +49,6 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
 	@Input() isSubmitted = false;
-	submitting = false;
 	score = 0;
 	scoreFullMark = 5;
 	modalSchema: ModalWrapper = {
@@ -67,7 +65,6 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 		private evaluationFormService: EvaluationFormService,
 		private modalService: NgbModal,
 		private websiteSettingsService: WebsiteSettingsService,
-		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -117,7 +114,6 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 
 	submitEvaluationRequest(submit: boolean): void {
 		if (this.interviewId && this.evaluationFormName) {
-			this.submitting = true;
 			// submit evaluation form
 			const evaluationData = this.evaluationFormService.formatSubmitEvaluationData(
 				this.form.value,
@@ -127,54 +123,25 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 				this.markingCriteria,
 			);
 			evaluationData.submitted = submit;
-			if (submit) {
-				downloadPdf({ areaIdName: 'evaluation-form' })
-					.then(blob => {
-						this.filesService
-							.uploadFile(
-								new File([blob], `${this.candidateName}_${this.evaluationFormName}_evaluation.pdf`, {
-									type: 'application/pdf',
-								}),
-							)
-							.subscribe(
-								({ file_key }) => {
-									evaluationData.evaluation_file = file_key;
-									this.submitEvaluation(this.interviewId, evaluationData);
-								},
-								() => {
-									this.submitting = false;
-								},
-							);
-					})
-					.catch(() => {
-						this.submitting = false;
-					});
-			} else {
-				this.submitEvaluation(this.interviewId, evaluationData);
-			}
+
+			this.submitEvaluation(this.interviewId, evaluationData);
 		}
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
-		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(
-			() => {
-				this.toastService.show(
-					this.translateService.instant(
-						evaluationData.submitted
-							? 'talent_acquisition.evaluation_submitted_successfully'
-							: 'talent_acquisition.evaluation_draft_saved_successfully',
-					),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.submitting = false;
-				this.modal.close();
-			},
-			() => {
-				this.submitting = false;
-			},
-		);
+		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant(
+					evaluationData.submitted
+						? 'talent_acquisition.evaluation_submitted_successfully'
+						: 'talent_acquisition.evaluation_draft_saved_successfully',
+				),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
+			this.modal.close();
+		});
 	}
 
 	totalScoreEvent(totalScore: number): void {

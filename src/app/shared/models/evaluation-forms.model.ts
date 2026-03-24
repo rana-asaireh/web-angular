@@ -83,7 +83,6 @@ export interface EvaluationFormSubmitModel {
 export interface EvaluationSubmitModel {
 	evaluation_form: EvaluationFormSubmitModel;
 	submitted?: boolean;
-	evaluation_file?: string;
 }
 
 export interface EvaluationContentToBeViewed {
