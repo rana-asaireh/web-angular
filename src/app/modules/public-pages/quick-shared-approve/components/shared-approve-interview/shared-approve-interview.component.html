@@ -40,7 +40,12 @@
 									: 'talent_acquisition.view_job_details'
 							"
 							type="btn-outline-dark"
-							(clicked)="talentAcquisitionService.viewPostDetails({ jobPost: jobItem.job_post })"
+							(clicked)="
+								talentAcquisitionService.viewPostDetails({
+									jobPost: jobItem.job_post,
+									isPublicPage: true
+								})
+							"
 							[block]="true"
 						></hyr-button>
 					</div>
