@@ -388,10 +388,7 @@ export class DashboardV2Service {
 		const { caused_by, by, rejection_reason, reason } = rejectionComment;
 		const translations = rejection_reason?.translations;
 		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
-		const rejectionReason =
-			isEmptyObjectId({ id: rejection_reason?._id }) && reason
-				? `${rejectionReasonName}: ${reason}`
-				: rejectionReasonName;
+		const rejectionReason = isEmptyObjectId({ id: rejection_reason?._id }) && reason ? reason : rejectionReasonName;
 
 		return {
 			causedBy: caused_by || EMPTY_DASH_LABEL,
