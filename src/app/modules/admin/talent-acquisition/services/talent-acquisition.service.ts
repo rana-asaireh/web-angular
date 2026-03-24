@@ -1598,12 +1598,12 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	getDefaultApplicationType(): string {
+	getDefaultApplicationType({ isPostType = false }: { isPostType?: boolean } = {}): string {
 		const screenVisibility = this.websiteSettings.screen_visibility;
 		if (screenVisibility[SCREEN_KEYS.JOB_SCREEN]) {
-			return 'JobApplication';
+			return isPostType ? POST_TYPES.JOB_POST : APPLICATION_TYPES.JOB_APPLICATION;
 		} else if (screenVisibility[SCREEN_KEYS.COURSES]) {
-			return 'CourseApplication';
+			return isPostType ? POST_TYPES.COURSE : APPLICATION_TYPES.COURSE_APPLICATION;
 		}
 		return '';
 	}
