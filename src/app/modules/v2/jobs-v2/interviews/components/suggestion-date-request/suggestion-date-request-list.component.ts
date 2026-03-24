@@ -41,7 +41,9 @@ export class SuggestionDateRequestListComponent implements OnInit {
 	ngOnInit(): void {
 		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
 			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
-				value: this.talentAcquisitionService.getDefaultApplicationType({ isPostType: true }),
+				value:
+					this.route.snapshot.queryParams.type ||
+					this.talentAcquisitionService.getDefaultApplicationType({ isPostType: true }),
 				isFromJobTypes: true,
 			});
 		}
