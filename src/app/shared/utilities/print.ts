@@ -1,6 +1,3 @@
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
-
 export function print(params: { areaIdName: string }): void {
 	if (params.areaIdName) {
 		const form = document.getElementById(params.areaIdName)?.cloneNode(true) as HTMLElement;
@@ -56,6 +53,11 @@ export async function downloadPdf({ areaIdName }: { areaIdName: string }): Promi
 	if (!element) {
 		throw new Error(`Element with id ${areaIdName} not found`);
 	}
+	// Dynamic imports to reduce initial bundle size
+	const [html2canvas, jsPDF] = await Promise.all([
+		import('html2canvas').then(module => module.default),
+		import('jspdf').then(module => module.default),
+	]);
 
 	const canvas = await html2canvas(element, {
 		scale: 1.5, // Slightly reduced scale
