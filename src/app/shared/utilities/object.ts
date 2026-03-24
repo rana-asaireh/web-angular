@@ -87,7 +87,3 @@ export function allObjectPropertiesAreNull(object: any): boolean {
 	//Object is null|undefined
 	return true;
 }
-
-export const isEmptyObjectId = ({ id }: { id?: string }): boolean => {
-	return !!id && /^0+$/.test(id);
-};

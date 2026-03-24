@@ -26,6 +26,7 @@ import {
 	EMPTY_DASH_LABEL,
 	STATUS,
 	TOAST_DEFAULT_DELAY,
+	ALL_OPTIONS_ID,
 } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -388,8 +389,7 @@ export class DashboardV2Service {
 		const { caused_by, by, rejection_reason, reason } = rejectionComment;
 		const translations = rejection_reason?.translations;
 		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
-		const rejectionReason = isEmptyObjectId({ id: rejection_reason?._id }) && reason ? reason : rejectionReasonName;
-
+		const rejectionReason = rejection_reason?._id === ALL_OPTIONS_ID && reason ? reason : rejectionReasonName;
 		return {
 			causedBy: caused_by || EMPTY_DASH_LABEL,
 			rejectedBy: this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
