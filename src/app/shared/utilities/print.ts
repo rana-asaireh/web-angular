@@ -1,3 +1,6 @@
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
+
 export function print(params: { areaIdName: string }): void {
 	if (params.areaIdName) {
 		const form = document.getElementById(params.areaIdName)?.cloneNode(true) as HTMLElement;
@@ -46,4 +49,36 @@ export function print(params: { areaIdName: string }): void {
 	} else {
 		window.print();
 	}
+}
+
+export async function downloadPdf({ areaIdName }: { areaIdName: string }): Promise<Blob> {
+	const element = document.getElementById(areaIdName);
+	if (!element) {
+		throw new Error(`Element with id ${areaIdName} not found`);
+	}
+
+	const canvas = await html2canvas(element, {
+		scale: 1.5, // Slightly reduced scale
+		useCORS: true,
+		logging: false,
+	});
+
+	// Use JPEG with 70-80% quality for a massive size reduction
+	const imgData = canvas.toDataURL('image/jpeg', 0.7);
+
+	const pdf = new jsPDF({
+		orientation: 'p',
+		unit: 'mm',
+		format: 'a4',
+		compress: true, // Enable internal PDF compression
+	});
+
+	const imgProps = pdf.getImageProperties(imgData);
+	const pdfWidth = pdf.internal.pageSize.getWidth();
+	const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+	// Use 'FAST' alias to speed up the rendering process
+	pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
+	const pdfBlob = pdf.output('blob');
+	return pdfBlob;
 }
