@@ -46,7 +46,6 @@ import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { isEmptyObjectId } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
