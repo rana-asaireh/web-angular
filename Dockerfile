@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY package.json package-lock.json /app/
 
-RUN npm ci
+RUN npm install
 RUN npm install -g @angular/cli
 
 ENV PATH="./node_modules/.bin:$PATH"
