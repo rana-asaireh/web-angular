@@ -1,5 +1,6 @@
-import HyperDX from '@hyperdx/browser';
 import { environment } from 'src/environments/environment';
+
+declare const window: any;
 
 let initialized = false;
 
@@ -12,10 +13,17 @@ export function hyperdxInitializer(): () => Promise<void> {
 			return;
 		}
 
+		// Load HyperDX SDK via CDN script tag
+		await loadScript('https://www.unpkg.com/@hyperdx/browser@0.22.0/build/index.js');
+
+		if (!window.HyperDX) {
+			return;
+		}
+
 		const tenantName = window.location.hostname.split('.')[0] || 'unknown';
 
 		try {
-			HyperDX.init({
+			window.HyperDX.init({
 				apiKey,
 				service: `web-${tenantName}`,
 				url: endpoint,
@@ -25,7 +33,7 @@ export function hyperdxInitializer(): () => Promise<void> {
 				maskAllText: false,
 			});
 
-			HyperDX.setGlobalAttributes({
+			window.HyperDX.setGlobalAttributes({
 				'app.tenant': tenantName,
 				'app.name': 'web',
 				'app.url': window.location.origin,
@@ -39,15 +47,30 @@ export function hyperdxInitializer(): () => Promise<void> {
 }
 
 export function identifyUser(email: string, name?: string): void {
-	if (!initialized) {
+	if (!initialized || !window.HyperDX) {
 		return;
 	}
 	try {
-		HyperDX.setGlobalAttributes({
+		window.HyperDX.setGlobalAttributes({
 			userEmail: email,
 			userName: name || email,
 		});
 	} catch (e) {
 		// silent fail
 	}
+}
+
+function loadScript(src: string): Promise<void> {
+	return new Promise(resolve => {
+		if (document.querySelector(`script[src="${src}"]`)) {
+			resolve();
+			return;
+		}
+		const script = document.createElement('script');
+		script.src = src;
+		script.async = true;
+		script.onload = () => resolve();
+		script.onerror = () => resolve();
+		document.head.appendChild(script);
+	});
 }
