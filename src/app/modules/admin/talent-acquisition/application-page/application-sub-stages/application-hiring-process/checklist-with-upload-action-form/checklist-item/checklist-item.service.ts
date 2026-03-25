@@ -284,7 +284,13 @@ export class ChecklistItemService {
 			return hasHiringProcessPermission || isRecruiter;
 		}
 
-		if (isSuperAdmin) {
+		const isChecklistItemMatchedWithCandidateAndJobPost = this.isChecklistItemMatchedWithCandidateAndJobPost({
+			checklistItem: item,
+			jobPost,
+			application,
+		});
+
+		if (isSuperAdmin && isChecklistItemMatchedWithCandidateAndJobPost) {
 			const isChecklistCompleted = this.isChecklistCompleted({ item });
 			if (isCompletedActionsView) {
 				return isChecklistCompleted;
@@ -306,12 +312,6 @@ export class ChecklistItemService {
 		if (!isPendingActionsView && isCurrentUserDidLastAction) {
 			return true;
 		}
-
-		const isChecklistItemMatchedWithCandidateAndJobPost = this.isChecklistItemMatchedWithCandidateAndJobPost({
-			checklistItem: item,
-			jobPost,
-			application,
-		});
 
 		if (isChecklistItemMatchedWithCandidateAndJobPost) {
 			//check if the current incharge user did the action before
