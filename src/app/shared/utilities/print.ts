@@ -1,5 +1,3 @@
-import jsPDF from 'jspdf';
-
 export function print(params: { areaIdName: string }): void {
 	if (params.areaIdName) {
 		const form = document.getElementById(params.areaIdName)?.cloneNode(true) as HTMLElement;
@@ -63,7 +61,7 @@ export async function downloadPdf({ areaIdName }: { areaIdName: string }): Promi
 	});
 
 	const imgData = canvas.toDataURL('image/jpeg', 0.7);
-	const pdf = new jsPDF('p', 'mm', 'a4', true);
+	const pdf = new jspdf.jsPDF('p', 'mm', 'a4', true);
 
 	const pdfWidth = pdf.internal.pageSize.getWidth();
 	const pdfHeight = pdf.internal.pageSize.getHeight();
