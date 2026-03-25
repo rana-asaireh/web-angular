@@ -47,19 +47,21 @@ const routes: Routes = [
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{
 		path: 'application/:jobId',
-		canActivate: [AccessGuard],
+		canActivate: [ScreenVisibilityGuard, AccessGuard],
 		canDeactivate: [CanDeactivateGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 		component: StagesV2Component,
 	},
 	{
 		path: 'application-details/:applicationId',
-		canActivate: [ApplicantDetailsGuard],
+		canActivate: [ScreenVisibilityGuard, ApplicantDetailsGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 		component: ApplicationPageComponent,
 	},
 	{
 		path: 'candidate-search',
 		canActivate: [CandidateSearchGuard, ScreenVisibilityGuard],
-		data: { screenKey: SCREEN_KEYS.CANDIDATES },
+		data: { screenKey: SCREEN_KEYS.CANDIDATES_SEARCH },
 		component: CandidateSearchV2Component,
 	},
 	{
