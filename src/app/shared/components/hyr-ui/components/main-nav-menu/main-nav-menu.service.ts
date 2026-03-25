@@ -145,6 +145,7 @@ export class MainNavMenuService {
 							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }) &&
 							(this.currentUserService.isSuperAdmin() ||
 								this.currentUserService.hasPermission(ADMIN_ROLES.COURSES_LIST)),
+						otherIncludedLinksInsideSection: ['alent-acquisition/course-application'],
 					},
 					{
 						title: 'fields_list.interviews',
@@ -254,12 +255,18 @@ export class MainNavMenuService {
 							{
 								title: 'fields_list.offer_requisitions',
 								link: '/admin/man-power-plan/shared-offers/offer-requisitions',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+								}),
 							},
 							{
 								title: 'fields_list.offers_shared_with_candidates',
 								link: '/admin/man-power-plan/shared-offers/with-candidates',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_OFFERS_SCREEN,
+								}),
 							},
 						],
 					},
@@ -280,12 +287,18 @@ export class MainNavMenuService {
 							{
 								title: 'fields_list.pending_shared_applicants',
 								link: '/admin/man-power-plan/shared-applicants/pending',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+								}),
 							},
 							{
 								title: 'fields_list.completed_shared_applicants',
 								link: '/admin/man-power-plan/shared-applicants/completed',
-								hasPermission: true,
+								hasPermission: isScreenVisible({
+									screenVisibility: screen_visibility,
+									key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN,
+								}),
 							},
 						],
 					},
@@ -337,12 +350,33 @@ export class MainNavMenuService {
 				],
 				link: jobSeekerJobsDefaultLink,
 				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }),
+			},
+			{
+				section: 'courses',
+				title: 'man_power_plan.courses',
+				id: '5',
+				icon: 'ri-list-check-2',
+				children: [
+					{
+						title: 'man_power_plan.all_courses',
+						link: '/job-seeker/courses/all-courses',
+						hasPermission: true,
+					},
+					{
+						title: 'man_power_plan.my_courses',
+						link: '/job-seeker/courses/my-courses',
+						hasPermission: true,
+					},
+				],
+				link: '/job-seeker/courses/all-courses',
+				userType: USER_TYPES.JOB_SEEKER,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }),
 			},
 			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '5',
+				id: '6',
 				icon: 'ri-settings-2-line',
 				tablerIcon: 'settings',
 				children: [],
@@ -389,7 +423,7 @@ export class MainNavMenuService {
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES }) &&
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES_SEARCH }) &&
 					(this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 						this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)),
 				otherIncludedLinksInsideSection: ['/admin/internal-database/edit/', '/admin/internal-database/view/'],
@@ -488,6 +522,11 @@ export class MainNavMenuService {
 								},
 							],
 						}),
+					},
+					{
+						title: 'settings.admin.companies',
+						link: '/admin/companies',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
@@ -1309,7 +1348,7 @@ export class MainNavMenuService {
 
 		const navItem = mainNavItems.find(item => item.section === sectionName && item.userType === userType);
 		if (navItem) {
-			navItem.hasPermission = !!navItem.children?.some(child => child.hasPermission);
+			navItem.hasPermission = !!navItem.hasPermission && !!navItem.children?.some(child => child.hasPermission);
 			navItem.link = this.getFirstPermissionLink({ children: navItem.children }) || '';
 		}
 	}

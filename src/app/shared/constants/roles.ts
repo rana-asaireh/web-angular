@@ -389,6 +389,7 @@ export const ADMIN_ROLES = {
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
 	COURSES_LIST: 'courses_list',
+	COMPANIES_LIST: 'clients_list',
 };
 
 export const FIXED_ROLES = {
@@ -488,6 +489,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
 	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
+	SHOW_COURSE_DETAILS: 'show_course_details',
 };
 
 export const ROLES_NAVIGATIONS = {
@@ -531,6 +533,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
 	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+	[ADMIN_ROLES.COMPANIES_LIST]: '/admin/companies',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {

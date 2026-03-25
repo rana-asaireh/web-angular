@@ -1,6 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
 	<ng-template #itemTemplate>
-		<hyr-rejection-form [formGroup]="formGroup"> </hyr-rejection-form>
+		<hyr-rejection-form [formGroup]="formGroup" [isCourseApplicationSide]="isCourseApplicationSide">
+		</hyr-rejection-form>
 		<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="alertTemplate?.email_enabled">
 			<hyr-dynamic-input-painter
 				[inputData]="notifyCandidate"
