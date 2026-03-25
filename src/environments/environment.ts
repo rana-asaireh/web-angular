@@ -12,6 +12,7 @@ export const environment = {
 	ADVANCED_AI_MATCHING_THRESHOLD: 70,
 	googleMapsApiPath: 'https://www.google.com/maps/embed/v1/place',
 	appearInSearchEngine: 'false',
+	faroCollectorUrl: '',
 };
 
 /*
