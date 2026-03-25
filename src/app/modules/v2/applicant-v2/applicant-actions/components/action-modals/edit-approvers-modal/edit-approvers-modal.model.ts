@@ -5,6 +5,7 @@ export interface EditApprovalsModalFormCheckList {
 	send_attachment?: boolean;
 	send_by_email_template?: string[];
 	send_by_email_values?: string[];
+	send_by_email_officers?: string[];
 	notify_users?: boolean;
 }
 

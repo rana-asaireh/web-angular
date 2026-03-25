@@ -559,6 +559,13 @@
 				<hyr-dynamic-input-painter
 					[inputData]="sendByEmailValues"
 					[formGroup]="form"
+					(dropDownChanged)="sendByEmailValuesChanged($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="shouldShowSendByEmailOfficers"
+					[inputData]="sendByEmailOfficerInput"
+					[formGroup]="form"
+					class="mt-2"
 				></hyr-dynamic-input-painter>
 				<div class="d-flex flex-column gap-2 mt-2">
 					<hyr-dynamic-input-painter

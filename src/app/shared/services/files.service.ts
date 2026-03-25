@@ -11,7 +11,7 @@ import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model
 import * as Excel from 'exceljs';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { downloadFile, viewFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { ActivatedRoute, Params } from '@angular/router';
 import { getCurrentLanguage } from '@shared/utilities/helpers';
 
@@ -128,16 +128,16 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	openFile(fileKey: string): void {
+	openFile({ fileKey }: { fileKey: string }): void {
 		viewFile({ fileKey });
 	}
 
-	downloadFile({ fileKey, params = {}, fileName }: { fileKey: string; params?: Params; fileName?: string }): void {
+	downloadFile({ fileKey, params = {} }: { fileKey: string; params?: Params }): void {
 		const publicActionToken = this.activatedRoute?.snapshot?.queryParams?.action;
 		if (publicActionToken) {
 			params.public_action_id = this.activatedRoute?.snapshot?.queryParams?.action;
 		}
-		downloadFile(this.getFilePathWithParams({ fileKey, params }), fileName);
+		window.open(this.getFilePathWithParams({ fileKey, params }), '_blank');
 	}
 
 	getFilePathWithParams({ fileKey, params = {} }: { fileKey: string; params?: Params }): string {

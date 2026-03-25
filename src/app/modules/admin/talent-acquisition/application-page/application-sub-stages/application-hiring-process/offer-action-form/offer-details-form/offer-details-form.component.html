@@ -286,6 +286,7 @@
 						<div *ngIf="!currentRoutingDoc?.is_document">
 							<hyr-editor
 								(editorInitialized)="routingDocEditorInit({ editor: $event })"
+								(changed)="routingDocEditorInputChanged($event)"
 								[editorData]="routingDocEditorContent"
 								[isDisabled]="!isOfferEditModeActive"
 							></hyr-editor>

@@ -1,11 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ApplicantDocument } from '@shared/models/applicant';
-import { apiPaths } from '@shared/api-paths';
-import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../application-detail.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-application-documents-list-details',
@@ -51,7 +50,7 @@ export class ApplicationDocumentsListDetailsComponent implements OnInit {
 
 	downloadAllFiles(): void {
 		const files = this.documents.map(document => 'files=' + encodeURIComponent(document.file)).join('&');
-		downloadFileUsingUrl(apiPaths.files.getFiles + '?' + files, 'Documents.zip');
+		window.open(apiPaths.files.getFiles + '?' + files, '_blank');
 	}
 
 	openUploadDocumentModal(): void {

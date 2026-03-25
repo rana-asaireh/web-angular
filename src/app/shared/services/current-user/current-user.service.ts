@@ -403,8 +403,7 @@ export class CurrentUserService {
 		sessionId?: string;
 		refresh_token?: string;
 	}): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		let url = apiPaths.auth.logoutUserSession;
 		// If refresh_token is passed to the method, we are logging out the current session.
 		// Otherwise, we are logging out another session.
 		// If sessionId is not passed to the method, we are logging out the current session.
@@ -416,8 +415,7 @@ export class CurrentUserService {
 	}
 
 	logOutAllSessions(): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
+		return this.http.put(apiPaths.auth.logoutUserAllSessions, {});
 	}
 
 	removeUserDataFromLocalStorage() {

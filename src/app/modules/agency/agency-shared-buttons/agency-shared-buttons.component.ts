@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { apiPaths } from '@shared/api-paths';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
@@ -67,10 +66,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 		this.agencyService
 			.getBulkCvTemplate(this.agencyCandidateProtectedWorkFlow)
 			.subscribe((fileData: { file_key: string }) => {
-				downloadFile(
-					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
-					fileData.file_key,
-				);
+				downloadFile({ fileKey: fileData.file_key });
 			});
 	}
 

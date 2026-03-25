@@ -66,7 +66,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer && this.activeOffer.offer_file) {
-			this.filesService.downloadFile({ fileKey: encodeURIComponent(this.activeOffer.offer_file) });
+			this.filesService.openFile({ fileKey: encodeURIComponent(this.activeOffer.offer_file) });
 		}
 	}
 

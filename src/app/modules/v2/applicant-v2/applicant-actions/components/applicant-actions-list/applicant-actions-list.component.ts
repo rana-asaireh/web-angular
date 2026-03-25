@@ -855,7 +855,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			});
 			return;
 		} else {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		}
 	}
 

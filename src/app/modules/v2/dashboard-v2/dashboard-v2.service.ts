@@ -903,9 +903,8 @@ export class DashboardV2Service {
 						isButton: true,
 						icon: 'ri-download-fill',
 						clicked: () => {
-							this.filesService.downloadFile({
+							this.filesService.openFile({
 								fileKey: encodeURIComponent(offer_file),
-								fileName: offer_file,
 							});
 						},
 					},
