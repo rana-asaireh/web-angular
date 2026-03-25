@@ -390,7 +390,7 @@ export class DashboardV2Service {
 		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
 		const rejectionReason = rejection_reason?._id === ALL_OPTIONS_ID && reason ? reason : rejectionReasonName;
 		return {
-			causedBy: caused_by || EMPTY_DASH_LABEL,
+			causedBy: caused_by || this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
 			rejectedBy: this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
 			rejectionReason: rejectionReason || EMPTY_DASH_LABEL,
 		};

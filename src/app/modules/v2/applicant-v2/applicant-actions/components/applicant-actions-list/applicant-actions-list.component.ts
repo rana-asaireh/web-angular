@@ -697,14 +697,27 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
-	rejectCandidate(reason: {
-		rejection_reason: string;
-		caused_by: string;
+	rejectCandidate({
+		reason,
+		caused_by,
+		rejection_reason,
+		notify_candidate,
+		share_rejection_reason,
+	}: {
 		reason?: string;
+		caused_by: string;
+		rejection_reason: string;
 		notify_candidate: boolean;
 		share_rejection_reason?: boolean;
 	}): void {
-		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
+		const payload = {
+			reason,
+			caused_by,
+			rejection_reason,
+			notify_candidate,
+			share_rejection_reason: !!share_rejection_reason,
+		};
+		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, payload).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 			});
