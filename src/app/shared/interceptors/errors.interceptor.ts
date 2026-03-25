@@ -90,8 +90,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				const publicActionId = this.activatedRoute.snapshot.queryParams?.action;
-				if (publicActionId && error.status === 406 && request.url.includes('/files')) {
+				if (error.status === 406) {
 					this.router.navigate(['/page-not-found']);
 					return throwError(() => error);
 				}
