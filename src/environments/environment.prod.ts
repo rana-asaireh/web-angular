@@ -9,4 +9,5 @@ export const environment = {
 	onPrem: (window as any)?.env?.onPrem || false,
 	googleTagManagerId: (window as any)?.env?.googleTagManagerId || 'GTM-PFGKJSV5',
 	appearInSearchEngine: (window as any)?.env?.appearInSearchEngine || 'false',
+	faroCollectorUrl: (window as any)?.env?.faroCollectorUrl || '',
 };

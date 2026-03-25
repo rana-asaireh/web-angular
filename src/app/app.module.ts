@@ -2,7 +2,7 @@ import { registerLocaleData } from '@angular/common';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import ar from '@angular/common/locales/ar';
 import en from '@angular/common/locales/en';
-import { ErrorHandler, NgModule } from '@angular/core';
+import { APP_INITIALIZER, ErrorHandler, NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -25,6 +25,7 @@ import { environment } from 'src/environments/environment';
 import { GoogleTagManagerModule } from 'angular-google-tag-manager';
 import { CachingInterceptor } from '@shared/interceptors/caching.interceptor';
 import { IconsModule } from './tabler-icons.module';
+import { faroInitializer } from './faro-initializer';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -67,6 +68,7 @@ const interceptors = [
 		IconsModule,
 	],
 	providers: [
+		{ provide: APP_INITIALIZER, useFactory: faroInitializer, multi: true },
 		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
 		{ provide: ErrorHandler, useClass: GlobalErrorHandlerService },
 		...interceptors,

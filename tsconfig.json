@@ -3,6 +3,7 @@
 	"compileOnSave": false,
 	"compilerOptions": {
 		"suppressImplicitAnyIndexErrors": true,
+		"skipLibCheck": true,
 		"baseUrl": "./",
 		"resolveJsonModule": true,
 		"outDir": "./dist/out-tsc",
