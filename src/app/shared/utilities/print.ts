@@ -1,3 +1,5 @@
+import jsPDF from 'jspdf';
+
 export function print(params: { areaIdName: string }): void {
 	if (params.areaIdName) {
 		const form = document.getElementById(params.areaIdName)?.cloneNode(true) as HTMLElement;
@@ -53,34 +55,37 @@ export async function downloadPdf({ areaIdName }: { areaIdName: string }): Promi
 	if (!element) {
 		throw new Error(`Element with id ${areaIdName} not found`);
 	}
-	// Dynamic imports to reduce initial bundle size
-	const [html2canvas, jsPDF] = await Promise.all([
-		import('html2canvas').then(module => module.default),
-		import('jspdf').then(module => module.default),
-	]);
 
 	const canvas = await html2canvas(element, {
-		scale: 1.5, // Slightly reduced scale
+		scale: 1.5,
 		useCORS: true,
 		logging: false,
 	});
 
-	// Use JPEG with 70-80% quality for a massive size reduction
 	const imgData = canvas.toDataURL('image/jpeg', 0.7);
+	const pdf = new jsPDF('p', 'mm', 'a4', true);
 
-	const pdf = new jsPDF({
-		orientation: 'p',
-		unit: 'mm',
-		format: 'a4',
-		compress: true, // Enable internal PDF compression
-	});
-
-	const imgProps = pdf.getImageProperties(imgData);
 	const pdfWidth = pdf.internal.pageSize.getWidth();
-	const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+	const pdfHeight = pdf.internal.pageSize.getHeight();
 
-	// Use 'FAST' alias to speed up the rendering process
-	pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
-	const pdfBlob = pdf.output('blob');
-	return pdfBlob;
+	// Calculate the scaled height of the image relative to the PDF width
+	const imgProps = pdf.getImageProperties(imgData);
+	const totalImgHeightInPdfMm = (imgProps.height * pdfWidth) / imgProps.width;
+
+	let heightLeft = totalImgHeightInPdfMm;
+	let position = 0;
+
+	// First page
+	pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, totalImgHeightInPdfMm, undefined, 'FAST');
+	heightLeft -= pdfHeight;
+
+	// Add subsequent pages if the content is longer than one page
+	while (heightLeft > 0) {
+		position = heightLeft - totalImgHeightInPdfMm; // Move the "y" axis up
+		pdf.addPage();
+		pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, totalImgHeightInPdfMm, undefined, 'FAST');
+		heightLeft -= pdfHeight;
+	}
+
+	return pdf.output('blob');
 }

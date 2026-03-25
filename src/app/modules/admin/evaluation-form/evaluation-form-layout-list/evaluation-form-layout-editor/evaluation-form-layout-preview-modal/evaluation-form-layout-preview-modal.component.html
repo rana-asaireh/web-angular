@@ -47,12 +47,14 @@
 				label="settings.evaluation_form.save_as_draft"
 				(clicked)="submitEvaluationForm(false)"
 				[loading]="submitting"
+				[disabled]="submitting"
 			>
 			</hyr-button>
 			<hyr-button
 				label="settings.evaluation_form.submit"
 				(clicked)="submitEvaluationForm(true)"
 				[loading]="submitting"
+				[disabled]="submitting"
 			>
 			</hyr-button>
 		</div>
