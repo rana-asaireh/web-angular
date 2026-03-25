@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, UrlTree } from '@angular/router';
+import { CanActivate, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -7,11 +7,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	providedIn: 'root',
 })
 export class PrivacyConfirmationGuard implements CanActivate {
-	constructor(private currentUserService: CurrentUserService, private router: Router) {}
+	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return (
-			!!!this.currentUserService.getUserData().user.confirmation_date ||
-			this.router.parseUrl(this.currentUserService.getUserDefaultPage())
-		);
+		if (!this.currentUserService.getUserData().user.confirmation_date) {
+			return true;
+		}
+		this.currentUserService.redirectToDefaultPage();
+		return false;
 	}
 }

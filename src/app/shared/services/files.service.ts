@@ -11,9 +11,9 @@ import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model
 import * as Excel from 'exceljs';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { downloadFile, viewFile } from '@shared/utilities/download-file';
-import { ActivatedRoute, Params, Router } from '@angular/router';
-import { CurrentUserService } from './current-user/current-user.service';
+import { viewFile } from '@shared/utilities/download-file';
+import { ActivatedRoute, Params } from '@angular/router';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,8 +25,6 @@ export class FilesService {
 		public translate: TranslateService,
 		private modalService: NgbModal,
 		private activatedRoute: ActivatedRoute,
-		private router: Router,
-		private currentUserService: CurrentUserService,
 	) {}
 
 	getFile(fileKey: string, supressError = false): Observable<any> {
@@ -130,43 +128,21 @@ export class FilesService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	openFile(fileKey: string): void {
-		const token = this.currentUserService?.getUserData()?.token;
-		if (token) {
-			this.http.get(apiPaths.auth.verifyToken).subscribe({
-				next: () => {
-					viewFile({
-						fileKey,
-						route: this.activatedRoute,
-						router: this.router,
-						token: this.currentUserService?.getUserData()?.token,
-					});
-				},
-			});
-		} else {
-			viewFile({ fileKey, route: this.activatedRoute, router: this.router });
-		}
+	openFile({ fileKey }: { fileKey: string }): void {
+		viewFile({ fileKey });
 	}
 
-	downloadFile({ fileKey, params = {}, fileName }: { fileKey: string; params?: Params; fileName?: string }): void {
+	downloadFile({ fileKey, params = {} }: { fileKey: string; params?: Params }): void {
 		const publicActionToken = this.activatedRoute?.snapshot?.queryParams?.action;
-		publicActionToken
-			? (params.public_action_id = this.activatedRoute?.snapshot?.queryParams?.action)
-			: (params.token = this.currentUserService?.getUserData()?.token);
-		if (params.token) {
-			this.http.get(apiPaths.auth.verifyToken).subscribe({
-				next: () => {
-					params.token = this.currentUserService?.getUserData()?.token;
-					downloadFile(this.getFilePathWithParams({ fileKey, params }), fileName);
-				},
-			});
-		} else {
-			downloadFile(this.getFilePathWithParams({ fileKey, params }), fileName);
+		if (publicActionToken) {
+			params.public_action_id = this.activatedRoute?.snapshot?.queryParams?.action;
 		}
+		window.open(this.getFilePathWithParams({ fileKey, params }), '_blank');
 	}
 
 	getFilePathWithParams({ fileKey, params = {} }: { fileKey: string; params?: Params }): string {
 		const queryParams = new URLSearchParams(params).toString();
-		return `${apiPaths.files.getFile.replace('{file_key}', fileKey)}&${queryParams}`;
+		const lang = getCurrentLanguage();
+		return apiPaths.files.downloadFile({ fileKey, lang, queryParams });
 	}
 }

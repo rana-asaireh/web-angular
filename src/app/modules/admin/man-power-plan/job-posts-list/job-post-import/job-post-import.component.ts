@@ -6,7 +6,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
-import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-post-import',
@@ -33,10 +32,7 @@ export class JobPostImportComponent implements OnInit {
 				this.jobPostListService
 					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })
 					.subscribe((fileData: { file_key: string }) => {
-						downloadFile(
-							apiPaths.files.getFile.replace('{file_key}', fileData.file_key),
-							fileData.file_key,
-						);
+						downloadFile({ fileKey: fileData.file_key });
 					});
 			},
 			() => {},

@@ -191,7 +191,7 @@ export class ChecklistItemCandidateHistoryComponent implements OnInit {
 	}
 
 	downloadDocument({ fileKey }: { fileKey: string }): void {
-		this.filesService.downloadFile({ fileKey });
+		this.filesService.openFile({ fileKey });
 	}
 
 	openVisaDetailsModal(): void {
