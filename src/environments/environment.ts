@@ -5,7 +5,7 @@
 export const environment = {
 	production: false,
 	apiPath: 'http://localhost:8001/api',
-	recaptchaSiteKey: '6LeezcAqAAAAAOInG7UIVaqpbQgyu27mZN5LZdgh',
+	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	cloudFlareRecaptchaSiteKey: '0x4AAAAAAAitm_NAAYvPHU1G',
 	googleTagManagerId: 'GTM-PFGKJSV5',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
