@@ -862,6 +862,7 @@ export const apiPaths = {
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
@@ -886,6 +887,8 @@ export const apiPaths = {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
+		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
