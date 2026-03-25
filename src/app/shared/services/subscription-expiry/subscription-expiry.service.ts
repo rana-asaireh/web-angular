@@ -7,7 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	providedIn: 'root',
 })
 export class SubscriptionExpiryService {
-	private readonly allowedUserTypes = [USER_TYPES.ADMIN, USER_TYPES.SYSTEM];
+	private readonly allowedUserTypes = [USER_TYPES.SYSTEM];
 
 	constructor(private currentUserService: CurrentUserService) {}
 
