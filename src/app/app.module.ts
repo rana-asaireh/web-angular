@@ -25,7 +25,7 @@ import { environment } from 'src/environments/environment';
 import { GoogleTagManagerModule } from 'angular-google-tag-manager';
 import { CachingInterceptor } from '@shared/interceptors/caching.interceptor';
 import { IconsModule } from './tabler-icons.module';
-import { faroInitializer } from './faro-initializer';
+import { hyperdxInitializer } from './hyperdx-initializer';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -68,7 +68,7 @@ const interceptors = [
 		IconsModule,
 	],
 	providers: [
-		{ provide: APP_INITIALIZER, useFactory: faroInitializer, multi: true },
+		{ provide: APP_INITIALIZER, useFactory: hyperdxInitializer, multi: true },
 		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
 		{ provide: ErrorHandler, useClass: GlobalErrorHandlerService },
 		...interceptors,
