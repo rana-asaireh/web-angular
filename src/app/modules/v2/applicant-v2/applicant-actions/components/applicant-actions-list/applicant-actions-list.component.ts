@@ -484,7 +484,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: 'ri-briefcase-4-fill',
 				type: 'custom',
 				action: () => {
-					window.open(`${this.language}/public/courses/${this.applicantData.job_post._id}`);
+					window.open(`${this.language}/public/courses/${this.applicantData.job_post._id}`, '_self');
 				},
 				label: 'talent_acquisition.view_course_details',
 				isAllowed: true,
@@ -1164,7 +1164,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	callIsAllowedCheck() {
 		this.generatedActions.forEach((action, index) => {
-			this.generatedActions[index].isAllowed = this.isAllowedCheck[action.key]();
+			this.generatedActions[index].isAllowed = this.isAllowedCheck?.[action.key]?.() ?? true;
 		});
 	}
 }
