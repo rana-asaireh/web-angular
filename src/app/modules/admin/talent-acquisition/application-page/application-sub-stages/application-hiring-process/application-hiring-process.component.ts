@@ -85,6 +85,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isOnHoldApplication!: boolean;
+	@Input() isCourseApplicationSide = false;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
@@ -995,10 +996,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			// if there is no recruiters, allow any one
-			!this.jobPost.basic_details.recruiters.length ||
+			!this.jobPost.basic_details?.recruiters?.length ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 				(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS) ||
-					!!this.jobPost.basic_details.recruiters.find(
+					!!this.jobPost.basic_details?.recruiters?.find(
 						recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 					)))
 		);
@@ -1156,6 +1157,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		modalReference.componentInstance.stage = this.unsuccessfulStage;
 		modalReference.componentInstance.notifyCandidateWebsiteSettings = notify_candidate;
 		modalReference.componentInstance.shareRejectionReasonEnabled = share_rejection_reason_enabled;
+		modalReference.componentInstance.isCourseApplicationSide = this.isCourseApplicationSide;
+
 		modalReference.result.then(
 			(rejectionReason: {
 				reason?: string;

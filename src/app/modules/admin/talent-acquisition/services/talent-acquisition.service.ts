@@ -455,6 +455,25 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadCandidateCvForCourse(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(
+				`${apiPaths.admin.talentAcquisition.uploadCandidateCVForCourse}`,
+				cvFormData,
+			)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
 
 	/**
 	 * upload and register new candidate to job post
@@ -488,6 +507,14 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	getCourseById({ id }: { id: string }): Observable<JobPost> {
+		return this.http.get<JobPost>(`${apiPaths.admin.course.getItem.replace('{id}', id)}`, {}).pipe(
+			map(data => {
+				return data;
+			}),
+		);
 	}
 
 	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
