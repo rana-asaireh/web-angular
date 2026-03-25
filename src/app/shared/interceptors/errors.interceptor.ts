@@ -90,6 +90,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				const publicActionId = this.activatedRoute.snapshot.queryParams?.action;
+				if (publicActionId && error.status === 406 && request.url.includes('/files')) {
+					this.router.navigate(['/page-not-found']);
+					return throwError(() => error);
+				}
 				// ⚠️ Handle "Too Many Requests" (429) with deduplication (works for both Blob and non-Blob)
 				if (error.status === 429) {
 					const dedupKey = 'too_many_requests';
