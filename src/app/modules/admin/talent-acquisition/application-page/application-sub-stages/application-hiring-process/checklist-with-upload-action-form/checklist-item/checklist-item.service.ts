@@ -284,13 +284,17 @@ export class ChecklistItemService {
 			return hasHiringProcessPermission || isRecruiter;
 		}
 
-		const isChecklistItemMatchedWithCandidateAndJobPost = this.isChecklistItemMatchedWithCandidateAndJobPost({
-			checklistItem: item,
-			jobPost,
-			application,
-		});
+		if (
+			!this.isChecklistItemMatchedWithCandidateAndJobPost({
+				checklistItem: item,
+				jobPost,
+				application,
+			})
+		) {
+			return false;
+		}
 
-		if (isSuperAdmin && isChecklistItemMatchedWithCandidateAndJobPost) {
+		if (isSuperAdmin) {
 			const isChecklistCompleted = this.isChecklistCompleted({ item });
 			if (isCompletedActionsView) {
 				return isChecklistCompleted;
@@ -313,79 +317,76 @@ export class ChecklistItemService {
 			return true;
 		}
 
-		if (isChecklistItemMatchedWithCandidateAndJobPost) {
-			//check if the current incharge user did the action before
-			if (
-				!isPendingActionsView &&
-				this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })
-			) {
-				return true;
-			}
-			// return true if the current user role is listed in the "incharge" roles
-			// if super admin, can do anything, if recruiter, need to see it to approve/reject
-			if (
-				isSuperAdmin ||
-				(!withFilteration &&
-					(isRecruiter ||
-						hasHiringProcessPermission ||
-						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)))
-			) {
-				return true;
-			}
-
-			let isCurrentUserInchargeOrApprover = false;
-			const isUserCurrentApproverHasCanConfirm =
-				!isPendingActionsView &&
-				this.jobPostListService.isUserCurrentApproverHasCanConfirm({
-					approvers: item?.can_confirm,
-					currentUserId: this.userId,
-				});
-
-			// check for recruiter
-			if (withFilteration && isRecruiter) {
-				const recruiterKey = IN_CHARGE.RECRUITER;
-				isCurrentUserInchargeOrApprover ||=
-					isUserCurrentApproverHasCanConfirm ||
-					item?.incharge?.includes(recruiterKey) ||
-					item?.current_approver?.approvers?.includes(recruiterKey);
-			}
-			// check for agency
-			if (isAgency) {
-				isCurrentUserInchargeOrApprover ||=
-					item?.incharge?.includes(USER_TYPES.AGENCY) ||
-					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
-			}
-			// check for jobseeker
-			if (isJobSeeker) {
-				isCurrentUserInchargeOrApprover ||=
-					item.available_for_job_seeker ||
-					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
-					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
-			}
-			// check for officer
-			if (isOfficer) {
-				isCurrentUserInchargeOrApprover ||=
-					isUserCurrentApproverHasCanConfirm ||
-					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
-					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
-						this.jobPostListService.isUserCurrentApprover({
-							approvers: item?.current_approver?.officer_approvers,
-							currentUserId: this.userId,
-						}));
-			}
-			// check for hiring manager
-			if (isHiringManager) {
-				isCurrentUserInchargeOrApprover ||=
-					isUserCurrentApproverHasCanConfirm ||
-					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
-					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
-			}
-			return isCurrentUserInchargeOrApprover;
+		//check if the current incharge user did the action before
+		if (
+			!isPendingActionsView &&
+			this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })
+		) {
+			return true;
+		}
+		// return true if the current user role is listed in the "incharge" roles
+		// if super admin, can do anything, if recruiter, need to see it to approve/reject
+		if (
+			isSuperAdmin ||
+			(!withFilteration &&
+				(isRecruiter ||
+					hasHiringProcessPermission ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)))
+		) {
+			return true;
 		}
 
-		return false;
+		let isCurrentUserInchargeOrApprover = false;
+		const isUserCurrentApproverHasCanConfirm =
+			!isPendingActionsView &&
+			this.jobPostListService.isUserCurrentApproverHasCanConfirm({
+				approvers: item?.can_confirm,
+				currentUserId: this.userId,
+			});
+
+		// check for recruiter
+		if (withFilteration && isRecruiter) {
+			const recruiterKey = IN_CHARGE.RECRUITER;
+			isCurrentUserInchargeOrApprover ||=
+				isUserCurrentApproverHasCanConfirm ||
+				item?.incharge?.includes(recruiterKey) ||
+				item?.current_approver?.approvers?.includes(recruiterKey);
+		}
+		// check for agency
+		if (isAgency) {
+			isCurrentUserInchargeOrApprover ||=
+				item?.incharge?.includes(USER_TYPES.AGENCY) ||
+				item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
+		}
+		// check for jobseeker
+		if (isJobSeeker) {
+			isCurrentUserInchargeOrApprover ||=
+				item.available_for_job_seeker ||
+				item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
+				item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE);
+		}
+		// check for officer
+		if (isOfficer) {
+			isCurrentUserInchargeOrApprover ||=
+				isUserCurrentApproverHasCanConfirm ||
+				(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
+					!!item?.incharge_officers?.some(({ _id }) => this.userId === _id)) ||
+				(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
+					this.jobPostListService.isUserCurrentApprover({
+						approvers: item?.current_approver?.officer_approvers,
+						currentUserId: this.userId,
+					}));
+		}
+		// check for hiring manager
+		if (isHiringManager) {
+			isCurrentUserInchargeOrApprover ||=
+				isUserCurrentApproverHasCanConfirm ||
+				item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
+				item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
+		}
+		return isCurrentUserInchargeOrApprover;
 	}
+
 	private isCurrentApproverActionAllowed({
 		item,
 		approvers,
