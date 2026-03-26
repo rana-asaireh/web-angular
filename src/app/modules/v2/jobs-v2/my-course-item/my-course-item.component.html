@@ -85,6 +85,16 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
+		<div class="stepper-container border-top" *ngIf="canSeeStages">
+			<div class="p-3">
+				<hyr-arrow-stepper
+					[steps]="courseItem?.job_post?.stages_clone"
+					size="sm"
+					[activatePrevious]="true"
+					[activeStepIndex]="getActiveStageIndex()"
+				></hyr-arrow-stepper>
+			</div>
+		</div>
 		<div
 			class="d-flex flex-wrap-reverse row-gap-2 justify-content-between p-3 align-items-baseline cursor-pointer"
 			[ngClass]="{ 'border-bottom': !isCollapsed }"

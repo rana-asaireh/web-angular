@@ -12,6 +12,10 @@
 	[showSearchHint]="true"
 	(resetSearch)="reset()"
 ></hyr-page-header-wrapper>
+<hyr-my-courses-statistics
+	*ngIf="canSeeCoursesStatus"
+	[isMyCoursesUpdated]="isMyCoursesUpdated"
+></hyr-my-courses-statistics>
 <div>
 	<div class="d-flex flex-column flex-md-row w-100">
 		<div class="d-flex flex-column w-100 row-gap-2">

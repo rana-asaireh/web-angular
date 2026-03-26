@@ -25,9 +25,9 @@ export class MyCoursesComponent implements OnInit {
 	withDynamicFilter = false;
 	myJobsSchema = [...myCoursesSchema];
 	searchInputValue = '';
-	isMyJobsUpdated = false;
+	isMyCoursesUpdated = false;
 	listOfCustomizedFilters?: { [key: string]: boolean };
-	canSeeJobsStatus = false;
+	canSeeCoursesStatus = false;
 	constructor(
 		private coursesService: CoursesService,
 		private userService: CurrentUserService,
@@ -40,7 +40,7 @@ export class MyCoursesComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		this.canSeeJobsStatus = !this.websiteSettings?.hide_jobs_status_from_candidate_side;
+		this.canSeeCoursesStatus = !this.websiteSettings?.hide_jobs_status_from_candidate_side;
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
@@ -50,7 +50,7 @@ export class MyCoursesComponent implements OnInit {
 	}
 
 	loadMyCourses(page: number): void {
-		this.isMyJobsUpdated = !this.isMyJobsUpdated;
+		this.isMyCoursesUpdated = !this.isMyCoursesUpdated;
 		this.params = {
 			...this.activatedRoute.snapshot.queryParams,
 			page,
