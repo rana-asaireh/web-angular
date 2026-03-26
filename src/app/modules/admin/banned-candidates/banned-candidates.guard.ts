@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, UrlTree } from '@angular/router';
+import { CanActivate, UrlTree } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -8,11 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	providedIn: 'root',
 })
 export class BannedCandidatesGuard implements CanActivate {
-	constructor(
-		private currentUserService: CurrentUserService,
-		private router: Router,
-		private websiteSettings: WebsiteSettingsService,
-	) {}
+	constructor(private currentUserService: CurrentUserService, private websiteSettings: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.websiteSettings.getWebsiteSettings().enable_banned_candidate_screen &&
@@ -20,6 +16,7 @@ export class BannedCandidatesGuard implements CanActivate {
 		) {
 			return true;
 		}
-		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
+		return false;
 	}
 }

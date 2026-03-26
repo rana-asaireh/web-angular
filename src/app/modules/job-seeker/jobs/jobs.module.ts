@@ -27,6 +27,9 @@ import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/appli
 import { PublicJobListItemComponent } from './public-job-list-item/public-job-list-item.component';
 import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my-jobs/my-job-offer-stage/onsite-invitation/my-job-offer-onsite-invitation.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
+import { MyCourseItemComponent } from '@modules/v2/jobs-v2/my-course-item/my-course-item.component';
+import { IconsModule } from 'src/app/tabler-icons.module';
+import { MyCoursesStatisticsComponent } from './my-jobs/my-courses-statistics/my-courses-statistics.component';
 
 @NgModule({
 	declarations: [
@@ -47,6 +50,8 @@ import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-in
 		MyJobAssessmentStageComponent,
 		JobDetailsV2Component,
 		PublicJobListItemComponent,
+		MyCourseItemComponent,
+		MyCoursesStatisticsComponent,
 	],
 	exports: [
 		JobListItemComponent,
@@ -54,6 +59,8 @@ import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-in
 		MyJobsStatisticsComponent,
 		JobDetailsComponent,
 		PublicJobListItemComponent,
+		MyCourseItemComponent,
+		MyCoursesStatisticsComponent,
 	],
 	imports: [
 		CommonModule,
@@ -68,6 +75,7 @@ import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-in
 		ManPowerPlanModule,
 		ApplicantActionsModule,
 		ShlIntegrationModule,
+		IconsModule,
 	],
 })
 export class JobsModule {}

@@ -159,11 +159,13 @@ export class EditApproversModalComponent implements OnInit {
 		const customEmail: string | null = Array.isArray(formCheckList?.send_by_email_template)
 			? formCheckList.send_by_email_template[0] ?? null
 			: formCheckList?.send_by_email_template ?? null;
+		const officerIds: string[] = formCheckList?.send_by_email_officers || [];
 		return {
 			send_attachment: !!formCheckList?.send_attachment,
 			roles,
 			emails,
 			custom_email: customEmail,
+			...(officerIds.length && { officer_ids: officerIds }),
 		};
 	}
 }

@@ -100,9 +100,8 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	downloadFile(document: AgencyDocument): void {
-		this.filesService.downloadFile({
+		this.filesService.openFile({
 			fileKey: encodeURIComponent(document.file_key),
-			fileName: document.file_name,
 		});
 	}
 

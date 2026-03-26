@@ -927,6 +927,7 @@ export class StageFormComponent implements OnInit {
 					roles: checkListItem?.send_by_email?.roles || [],
 					emails: checkListItem?.send_by_email?.emails || [],
 					custom_email: checkListItem?.send_by_email?.custom_email || null,
+					officer_ids: checkListItem?.send_by_email?.officer_ids || [],
 				},
 			}),
 		};

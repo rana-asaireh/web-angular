@@ -55,7 +55,8 @@ export class MainNavMenuChildComponent implements OnInit {
 
 	isActiveChild(child: MainNavChild): boolean {
 		return (
-			this.router.url.includes(child.link) || !!child.otherIncludedLinksInsideSection?.includes(this.router.url)
+			this.router.url.includes(child.link) ||
+			!!child.otherIncludedLinksInsideSection?.some(otherSection => this.router.url.includes(otherSection))
 		);
 	}
 

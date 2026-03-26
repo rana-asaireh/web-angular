@@ -23,6 +23,9 @@ import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { GlobalSyncService } from '../global-sync.service';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
+import { Router } from '@angular/router';
 import { isScreenVisible } from '@shared/utilities/screen-visibility.util';
 import { SCREEN_KEYS, ROUTE_SCREEN_KEY_MAP } from '@shared/constants/screen-visibility';
 
@@ -55,6 +58,7 @@ export class CurrentUserService {
 		private localStorageService: LocalStorageService,
 		private injector: Injector,
 		private http: HttpClient,
+		private router: Router,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
@@ -410,8 +414,7 @@ export class CurrentUserService {
 		sessionId?: string;
 		refresh_token?: string;
 	}): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		let url = apiPaths.auth.logoutUserSession;
 		// If refresh_token is passed to the method, we are logging out the current session.
 		// Otherwise, we are logging out another session.
 		// If sessionId is not passed to the method, we are logging out the current session.
@@ -423,8 +426,7 @@ export class CurrentUserService {
 	}
 
 	logOutAllSessions(): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
+		return this.http.put(apiPaths.auth.logoutUserAllSessions, {});
 	}
 
 	removeUserDataFromLocalStorage() {
@@ -439,6 +441,20 @@ export class CurrentUserService {
 				return data;
 			}),
 		);
+	}
+
+	handelNavigation({ route }: { route: string }): void {
+		const newVersionRouteForStatic = NEW_VERSION_ROUTES_MAPPER[route];
+		if (newVersionRouteForStatic) {
+			const lang = getCurrentLanguage();
+			window.location.href = `/${lang}${newVersionRouteForStatic}`;
+			return;
+		}
+		this.router.navigate([route]);
+	}
+	redirectToDefaultPage(): void {
+		const defaultPage = this.getUserDefaultPage();
+		this.handelNavigation({ route: defaultPage });
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {

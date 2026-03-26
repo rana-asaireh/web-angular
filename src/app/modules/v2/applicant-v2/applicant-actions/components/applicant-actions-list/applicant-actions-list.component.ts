@@ -28,8 +28,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
+import { viewFile } from '@shared/utilities/download-file';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../../../admin/talent-acquisition/services/download-profile.service';
 import { MoveToUnsuccessfulModalComponent } from '../../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
@@ -83,6 +82,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
 	@Input() isMoveSharedApplicant = false;
+	@Input() isCourseApplicationSide = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -480,6 +480,16 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
 			},
 			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_COURSE_DETAILS,
+				icon: 'ri-briefcase-4-fill',
+				type: 'custom',
+				action: () => {
+					window.open(`${this.language}/public/courses/${this.applicantData.job_post._id}`, '_self');
+				},
+				label: 'talent_acquisition.view_course_details',
+				isAllowed: true,
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 				icon: 'ri-file-2-fill',
 				type: 'custom',
@@ -845,17 +855,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			});
 			return;
 		} else {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		}
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
 		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
 			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
-				downloadFile(
-					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-					data.file_key,
-				);
+				viewFile({ fileKey: data.file_key });
 			});
 		});
 	}
@@ -972,6 +979,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		ref.componentInstance.enableNotifyCandidate = true;
 		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
+		ref.componentInstance.isCourseApplicationSide = this.isCourseApplicationSide;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);
@@ -1156,7 +1164,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	callIsAllowedCheck() {
 		this.generatedActions.forEach((action, index) => {
-			this.generatedActions[index].isAllowed = this.isAllowedCheck[action.key]();
+			this.generatedActions[index].isAllowed = this.isAllowedCheck?.[action.key]?.() ?? true;
 		});
 	}
 }

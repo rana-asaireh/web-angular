@@ -28,7 +28,7 @@
 					(checklistValuesChanged)="checklistValuesChanged.emit($event)"
 					[stageToView]="stageToView"
 					(refreshApplicant)="emitRefreshApplicant()"
-					(documentUpdated)="updateDocumentCounter($event)"
+					(documentUpdated)="countDocuments()"
 					(offerUpdated)="updateDocumentCounter($event)"
 				></hyr-application-hiring-process>
 			</ng-template>
