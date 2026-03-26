@@ -93,6 +93,8 @@ export const OLD_PATHS = {
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/admin/courses',
 	COMPANIES: '/admin/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
 };
 
 export const NEW_PATHS = {
@@ -187,6 +189,8 @@ export const NEW_PATHS = {
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/jobs/courses',
 	COMPANIES: '/settings/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -282,4 +286,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
 	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
+
+	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 };

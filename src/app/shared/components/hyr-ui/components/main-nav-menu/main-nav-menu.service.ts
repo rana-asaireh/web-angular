@@ -446,6 +446,30 @@ export class MainNavMenuService {
 				children: [],
 			},
 			{
+				section: 'graduates-search',
+				title: 'technical_settings.graduated_candidates',
+				id: '24',
+				icon: 'ri-list-check-2',
+				children: [],
+				link: '/graduates/search',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
+					this.currentUserService.isSuperAdmin(),
+			},
+			{
+				section: 'graduates-search',
+				title: 'technical_settings.graduated_candidates',
+				id: '25',
+				icon: 'ri-list-check-2',
+				children: [],
+				link: '/graduates/search',
+				userType: USER_TYPES.COMPANY,
+				hasPermission:
+					isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.GRADUATES }) &&
+					this.currentUserService.getUserType() === USER_TYPES.COMPANY,
+			},
+			{
 				section: 'multi-employer',
 				title: 'multi_employer.employers',
 				id: '17',
