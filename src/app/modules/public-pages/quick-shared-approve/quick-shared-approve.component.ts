@@ -178,7 +178,7 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 			},
 			(error: HttpErrorResponse) => {
 				this.isLoading = false;
-				if (error.status === 406) {
+				if (error.status === 406 && error.url?.includes('/files')) {
 					this.router.navigate(['/page-not-found']);
 				}
 			},
