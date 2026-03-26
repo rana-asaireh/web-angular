@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY package.json package-lock.json /app/
 
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 
 ENV PATH="./node_modules/.bin:$PATH"
 
