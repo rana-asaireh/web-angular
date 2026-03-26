@@ -89,7 +89,10 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
 	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
+	STAGES_BUILDER: '/admin/stages-builder/templates',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/admin/courses',
+	COMPANIES: '/admin/companies',
 };
 
 export const NEW_PATHS = {
@@ -180,7 +183,10 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
+	STAGES_BUILDER: '/settings/stages-builder',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/jobs/courses',
+	COMPANIES: '/settings/companies',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -272,5 +278,8 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_LAYOUT]: NEW_PATHS.SURVEY_BUILDER_LAYOUT,
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
+	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
+	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
+	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
 };

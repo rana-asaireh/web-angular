@@ -42,13 +42,16 @@ export class SuggestionDateRequestListComponent implements OnInit {
 		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
 			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
 				value:
-					this.route.snapshot.queryParams.type || this.talentAcquisitionService.getDefaultApplicationType(),
+					this.route.snapshot.queryParams.type ||
+					this.talentAcquisitionService.getDefaultApplicationType({ isPostType: true }),
+				isFromJobTypes: true,
 			});
 		}
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-			this.applicationType = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
+			this.applicationType =
+				params.get('type') || this.talentAcquisitionService.getDefaultApplicationType({ isPostType: true });
 			this.loadSuggestionDateRequestList();
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();

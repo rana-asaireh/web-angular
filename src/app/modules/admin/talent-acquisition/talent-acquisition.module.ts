@@ -114,6 +114,8 @@ import { SuggestedDateItemComponent } from './application-page/application-sub-s
 import { AllApplicantsWeightedScoreModalComponent } from './application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
 import { InternalApplicantCardComponent } from './application-page/application-sub-stages/application-hiring-process/internal-applicant-card/internal-applicant-card.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
+import { CourseApplicationPageComponent } from './course-application-page/course-application-page.component';
+import { CourseApplicantTopBarComponent } from './components/course-applicant-top-bar/course-applicant-top-bar.component';
 
 const declarations = [
 	StagesListComponent,
@@ -176,6 +178,7 @@ const declarations = [
 	ChecklistItemApproversModalComponent,
 	BulkInterviewComponent,
 	InterviewFormModalComponent,
+	CourseApplicantTopBarComponent,
 ];
 @NgModule({
 	declarations: [
@@ -214,6 +217,7 @@ const declarations = [
 		SuggestedDateItemComponent,
 		AllApplicantsWeightedScoreModalComponent,
 		InternalApplicantCardComponent,
+		CourseApplicationPageComponent,
 	],
 	imports: [
 		CommonModule,

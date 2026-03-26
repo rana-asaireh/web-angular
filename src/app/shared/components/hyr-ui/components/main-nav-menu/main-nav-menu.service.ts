@@ -139,6 +139,15 @@ export class MainNavMenuService {
 								this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)),
 					},
 					{
+						title: 'fields_list.courses',
+						link: '/admin/courses',
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES }) &&
+							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.COURSES_LIST)),
+						otherIncludedLinksInsideSection: ['alent-acquisition/course-application'],
+					},
+					{
 						title: 'fields_list.interviews',
 						link: `/admin/man-power-plan/interviews`,
 						hasPermission:
@@ -341,7 +350,7 @@ export class MainNavMenuService {
 				],
 				link: jobSeekerJobsDefaultLink,
 				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }),
 			},
 			{
 				section: 'courses',
@@ -513,6 +522,11 @@ export class MainNavMenuService {
 								},
 							],
 						}),
+					},
+					{
+						title: 'settings.admin.companies',
+						link: '/admin/companies',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
@@ -973,7 +987,9 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'settings.stages_builder.stages_builder_settings',
-						link: '/admin/stages-builder',
+						link: websiteSettings.stage_templates_enabled
+							? '/admin/stages-builder/templates'
+							: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
@@ -1332,7 +1348,7 @@ export class MainNavMenuService {
 
 		const navItem = mainNavItems.find(item => item.section === sectionName && item.userType === userType);
 		if (navItem) {
-			navItem.hasPermission = !!navItem.children?.some(child => child.hasPermission);
+			navItem.hasPermission = !!navItem.hasPermission && !!navItem.children?.some(child => child.hasPermission);
 			navItem.link = this.getFirstPermissionLink({ children: navItem.children }) || '';
 		}
 	}

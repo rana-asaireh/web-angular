@@ -87,6 +87,14 @@ export class ApplicationSubStagesComponent implements OnInit {
 		}
 	}
 
+	countDocuments(): void {
+		this.talentAcquisitionService
+			.getApplicationDocuments({ applicationId: this.application._id })
+			.subscribe(data => {
+				this.application.documents_count = data?.length;
+			});
+	}
+
 	get isOnHoldApplication(): boolean {
 		return this.talentAcquisitionService.isOnHoldApplication({ application: this.application });
 	}

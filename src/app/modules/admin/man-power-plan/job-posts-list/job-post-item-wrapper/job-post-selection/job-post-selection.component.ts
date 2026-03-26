@@ -11,7 +11,6 @@ import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-f
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { Unit } from '@shared/models/org-structure';
@@ -286,8 +285,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				lang: this.currentUserService.getCurrentLanguage(),
 			})
 			.subscribe((fileKey: string) => {
-				const fileName = fileKey.split('_').splice(0, 1).join('_');
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileName);
+				downloadFile({ fileKey });
 			});
 	}
 

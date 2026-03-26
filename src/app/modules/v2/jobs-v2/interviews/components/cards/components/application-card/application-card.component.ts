@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
@@ -44,10 +43,9 @@ export class ApplicationCardComponent implements OnInit {
 	constructor(
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private router: Router,
 		private modalService: NgbModal,
 		private sharedApplicationService: SharedApplicationService,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
@@ -79,10 +77,6 @@ export class ApplicationCardComponent implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.setWeightedFormTotalScore();
-	}
-
-	viewJobDetails({ applicantData }: { applicantData: Applicant }) {
-		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${applicantData.job_post._id}`);
 	}
 
 	openScheduleInterviewModal({ applicantData }: { applicantData: Applicant }) {

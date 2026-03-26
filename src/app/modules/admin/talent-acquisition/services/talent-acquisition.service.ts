@@ -98,6 +98,7 @@ export class TalentAcquisitionService {
 	currentUserId = '';
 	websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	isApplicationTypeFilterVisible = false;
+	lanuage = '';
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
 	}
@@ -116,6 +117,7 @@ export class TalentAcquisitionService {
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		this.lanuage = this.currentUserService?.getCurrentLanguage();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const screenVisibility = this.websiteSettingsService.getWebsiteSettings().screen_visibility;
 		this.isApplicationTypeFilterVisible =
@@ -464,6 +466,25 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadCandidateCvForCourse(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(
+				`${apiPaths.admin.talentAcquisition.uploadCandidateCVForCourse}`,
+				cvFormData,
+			)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
 
 	/**
 	 * upload and register new candidate to job post
@@ -497,6 +518,14 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	getCourseById({ id }: { id: string }): Observable<JobPost> {
+		return this.http.get<JobPost>(`${apiPaths.admin.course.getItem.replace('{id}', id)}`, {}).pipe(
+			map(data => {
+				return data;
+			}),
+		);
 	}
 
 	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
@@ -1596,12 +1625,12 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	getDefaultApplicationType(): string {
+	getDefaultApplicationType({ isPostType = false }: { isPostType?: boolean } = {}): string {
 		const screenVisibility = this.websiteSettings.screen_visibility;
 		if (screenVisibility[SCREEN_KEYS.JOB_SCREEN]) {
-			return 'JobApplication';
+			return isPostType ? POST_TYPES.JOB_POST : APPLICATION_TYPES.JOB_APPLICATION;
 		} else if (screenVisibility[SCREEN_KEYS.COURSES]) {
-			return 'CourseApplication';
+			return isPostType ? POST_TYPES.COURSE : APPLICATION_TYPES.COURSE_APPLICATION;
 		}
 		return '';
 	}
@@ -1617,6 +1646,7 @@ export class TalentAcquisitionService {
 			config: {
 				hideTopLabel: true,
 				isSearchable: false,
+				isWithClearAfterSelect: false,
 			},
 			key: 'type',
 			label: '',
@@ -1632,5 +1662,16 @@ export class TalentAcquisitionService {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			answer: value ? [value] : undefined,
 		};
+	}
+
+	viewPostDetails({ jobPost, isPublicPage = false }: { jobPost: JobPostGETModel; isPublicPage?: boolean }): void {
+		if (jobPost.type === POST_TYPES.COURSE) {
+			window.open(`${this.lanuage}/public/courses/${jobPost._id}`, '_self');
+		} else {
+			window.open(
+				isPublicPage ? `jobs/details/${jobPost._id}` : `admin/man-power-plan/details;jobPostId=${jobPost._id}`,
+				'_self',
+			);
+		}
 	}
 }

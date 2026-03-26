@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, UrlTree } from '@angular/router';
+import { CanActivate, UrlTree } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
@@ -8,7 +8,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 	providedIn: 'root',
 })
 export class JobUpdateGuard implements CanActivate {
-	constructor(private currentUserService: CurrentUserService, private router: Router) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
@@ -22,7 +22,7 @@ export class JobUpdateGuard implements CanActivate {
 		) {
 			return true;
 		}
-
-		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
+		return false;
 	}
 }

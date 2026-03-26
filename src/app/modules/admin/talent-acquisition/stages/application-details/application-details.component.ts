@@ -25,6 +25,7 @@ export class ApplicationDetailsComponent {
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() currentStage?: Stage;
+	@Input() isCourseApplicationSide = false;
 	@Output() applicationOpened = new EventEmitter<void>();
 	MATCHING_SCORE_PENDING = MATCHING_SCORE_PENDING;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
