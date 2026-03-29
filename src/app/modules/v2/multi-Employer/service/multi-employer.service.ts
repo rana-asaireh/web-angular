@@ -80,7 +80,7 @@ export class MultiEmployerService {
 	clacDaysToClose({ expiryDate }: { expiryDate: string }): number {
 		const now = new Date();
 		if (new Date(expiryDate) > now) {
-			return getDifferenceInDays(now, new Date(expiryDate));
+			return getDifferenceInDays({ date1: now, date2: new Date(expiryDate) });
 		}
 		return 0;
 	}

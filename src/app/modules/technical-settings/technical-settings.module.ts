@@ -15,7 +15,6 @@ import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-t
 import { MicrosoftSettingsComponent } from './settings-form/microsoft-settings/microsoft-settings.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
-import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.component';
 import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
 import { JobCustomizationComponent } from './job-customization/job-customization.component';
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
@@ -43,7 +42,6 @@ import { PowerBiSettingsComponent } from './settings-form/power-bi-settings/powe
 		MicrosoftSettingsComponent,
 		SystemLanguagesComponent,
 		AddUpdateSettingsLanguageModalComponent,
-		RenewModalComponent,
 		InviewsSettingsComponent,
 		JobCustomizationComponent,
 		JobCustomizationWrapperComponent,

@@ -11,6 +11,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { User } from '@shared/models/user.model';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { AuthService } from '@modules/auth/auth.service';
+import { SubscriptionExpiryService } from '@shared/services/subscription-expiry/subscription-expiry.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -31,6 +32,7 @@ export class HeaderComponent implements OnInit {
 	onBehalfUser?: User;
 	isDelegationFeatureEnabled = false;
 	signupRoute = '';
+	isSubscriptionBannerVisible = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -40,6 +42,7 @@ export class HeaderComponent implements OnInit {
 		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
 		private authService: AuthService,
+		private subscriptionExpiryService: SubscriptionExpiryService,
 	) {}
 
 	ngOnInit(): void {
@@ -111,6 +114,9 @@ export class HeaderComponent implements OnInit {
 					!this.currentUserService?.getUserData().user.is_user_switched)
 			);
 		this.isDelegationFeatureEnabled = settings.delegation_feature;
+		this.isSubscriptionBannerVisible = this.subscriptionExpiryService.shouldShowSubscriptionExpiry(
+			settings?.subscription_expiry,
+		);
 	}
 
 	triggerMainSideBar(): void {

@@ -1296,6 +1296,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.isSystemUser(),
 			},
 			{
+				section: 'subscription-expiry',
+				title: 'technical_settings.subscription_expiry',
+				id: '24',
+				icon: 'ri-calendar-close-line',
+				children: [],
+				link: '/system-admin/subscription-expiry',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
 				section: 'customization',
 				title: 'technical_settings.customization',
 				id: '20',

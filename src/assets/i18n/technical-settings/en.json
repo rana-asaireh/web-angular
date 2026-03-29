@@ -303,10 +303,6 @@
         },
         "enable_multi_factor_authentication_through_email": "Enable Multi-factor authentication through email",
         "multi_factor_authentication_through_email_excluded_users": "Multi-factor authentication through email excluded users",
-        "system_expiration_date": "System Expiration Date",
-        "system_remaining_days": "System Remaining Days",
-        "enable_expired_system": "Enable Expired System",
-        "renew_system_remaining_days": "Renew System Remaining Days",
         "inviews": {
             "title": "Inviews Integration",
             "api_link_v1": "API Link",
@@ -360,6 +356,7 @@
         "filter_customization": "Filter Customization",
         "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
         "customization": "Customization",
+        "subscription_expiry": "Subscription Expiry",
         "registration_form_settings": "Registration Form Settings",
         "registration_form_categories_enabled": "Registration form categories enabled",
         "enable_business_partner":"Enable Business Partner",

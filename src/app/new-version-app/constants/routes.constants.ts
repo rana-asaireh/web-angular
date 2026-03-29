@@ -113,6 +113,9 @@ export const OLD_PATHS = {
 	GRADUATE_SEARCH: '/graduates/search',
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
 	JOB_TEMPLATES: '/admin/job-templates',
+
+	// System Admin
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
 export const NEW_PATHS = {
@@ -228,6 +231,9 @@ export const NEW_PATHS = {
 	GRADUATE_SEARCH: '/graduates/search',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
 	JOB_TEMPLATES: '/settings/job-templates',
+
+	// System Admin
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -343,4 +349,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
 	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
+
+	// System Admin
+	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 };
