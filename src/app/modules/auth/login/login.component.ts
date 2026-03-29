@@ -32,6 +32,7 @@ import { Subscription } from 'rxjs';
 import { RecaptchaService } from '../recaptcha.service';
 import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
 import { GlobalSyncService } from '@shared/services/global-sync.service';
+import { identifyUser } from '../../hyperdx-initializer';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -526,6 +527,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUserService.setUserData(data, rememberMe, true, () => {
 			this.currentUserService.pushLoginEventToDataLayer();
+			identifyUser(data?.user?.email, data?.user?.full_name || `${data?.user?.first_name} ${data?.user?.last_name}`);
 			this.authService.onLoginPassed(this.returnUrl);
 			this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 		});
