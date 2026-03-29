@@ -4,7 +4,8 @@ WORKDIR /app
 
 COPY package.json /app/
 
-RUN npm ci
+RUN npm install --legacy-peer-deps
+RUN npm install -g @angular/cli
 
 ENV PATH="./node_modules/.bin:$PATH"
 
