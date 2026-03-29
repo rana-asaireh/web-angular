@@ -1,15 +1,63 @@
 <div class="d-flex flex-wrap row-gap-2">
 	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="visibilityFormStatus?.jobDescription" class="w-100">
 		<ng-template #headerTemplate>
-			<div>
-				<span class="font-weight-bolder text-capitalize">
-					{{ 'man_power_plan.job_description' | translate }}</span
+			<div class="w-100">
+				<div
+					class="d-flex justify-content-between rounded-lg bg-fade w-100 p-3 align-items-center mb-3"
+					*ngIf="isPrimaryLanguage && websiteSettings.ai_job_description_generator_enabled"
 				>
-				<hyr-required-field-indicator></hyr-required-field-indicator>
+					<div class="d-flex">
+						<div class="bg-primary-10 rounded-lg p-3 mr-3">
+							<i class="ri-lightbulb-line text-primary fs-28"></i>
+						</div>
+						<div class="d-flex flex-column justify-content-around">
+							<p class="font-weight-bold mb-0">
+								{{ 'man_power_plan.ai_job_description_generator' | translate }}
+							</p>
+							<p class="mb-0 text-black-50">
+								{{ 'man_power_plan.ai_job_description_generator_desc' | translate }}
+							</p>
+						</div>
+					</div>
+					<hyr-button
+						label="man_power_plan.generate_ai_description"
+						type="btn-primary"
+						icon="ri-sparkling-2-line"
+						[loading]="generatingDescription"
+						[disabled]="generatingDescription || translatingDescription"
+						(clicked)="generateAiDescription()"
+					></hyr-button>
+				</div>
+				<div class="d-flex justify-content-between align-items-center">
+					<div>
+						<span class="font-weight-bolder text-capitalize">
+							{{ 'man_power_plan.job_description' | translate }}</span
+						>
+						<hyr-required-field-indicator></hyr-required-field-indicator>
+					</div>
+					<hyr-button
+						*ngIf="isPrimaryLanguage && websiteSettings.ai_job_description_generator_enabled"
+						label="man_power_plan.translate_job_description"
+						type="btn-primary"
+						icon="ri-translate-2"
+						[loading]="translatingDescription"
+						[disabled]="translatingDescription || generatingDescription"
+						(clicked)="translateJobDescription()"
+					></hyr-button>
+				</div>
 			</div>
 		</ng-template>
 		<ng-template #itemTemplate>
+			<div
+				class="d-flex flex-column justify-content-center align-items-center rounded-lg bg-fade w-100 px-3 py-5"
+				*ngIf="generatingDescription"
+			>
+				<hyr-loader-spinner size="lg"></hyr-loader-spinner>
+				<p class="mt-3 mb-0 text-black-50">{{ 'man_power_plan.generating_ai_job_description' | translate }}</p>
+				<p class="text-black-50">{{ 'man_power_plan.please_hold_on_a_moment' | translate }}</p>
+			</div>
 			<hyr-dynamic-input-painter
+				*ngIf="!generatingDescription"
 				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[inputData]="jobDescriptionEditorInput"
 				[formGroup]="form"

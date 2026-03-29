@@ -389,6 +389,7 @@
         "display_selected_documents_under_offer_enabled": "تفعيل عرض المستندات المحددة أسفل العرض الوظيفي",
         "selected_checklist_items_under_offer": "عناصر القائمة",
         "selected_evaluation_form_stages_under_offer": "مراحل نموذج التقييم",
+        "ai_job_description_generator_enabled": "تمكين مولد وصف الوظائف باستخدام الذكاء الاصطناعي",
         "selected_documents": {
             "cv": "عرض السيرة الذاتية أسفل العرض الوظيفي",
             "onboarding_documents": "عرض مستندات التوظيف أسفل العرض الوظيفي",

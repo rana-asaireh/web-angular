@@ -2016,6 +2016,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
+		key: 'ai_job_description_generator_enabled',
+		label: 'technical_settings.ai_job_description_generator_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -2187,6 +2196,7 @@ export class SettingsFormComponent implements OnInit {
 				share_rejection_reason_enabled,
 				reminder_working_days_management,
 				shl_settings,
+				ai_job_description_generator_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2493,6 +2503,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
 				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
 					dayIndex => dayIndex?.toString(),
@@ -2904,6 +2915,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				shl_enabled,
+				ai_job_description_generator_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -3208,6 +3220,7 @@ export class SettingsFormComponent implements OnInit {
 				shl_code,
 				shl_password,
 				shl_pushback_base_url,
+				ai_job_description_generator_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {

@@ -17,7 +17,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
-import { FinalApprovers, HiringManager, JobPostField, UnitApprover } from '@shared/models/job-post.model';
+import {
+	FieldsTranslations,
+	FinalApprovers,
+	HiringManager,
+	JobPostField,
+	UnitApprover,
+} from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -123,6 +129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Input() approversLevels!: { [key: string]: UnitApprover[] | undefined };
+	@Input() translations: FieldsTranslations = {};
 	@Output() approversLevelsChange = new EventEmitter();
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();

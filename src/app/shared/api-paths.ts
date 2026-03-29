@@ -1079,6 +1079,10 @@ export const apiPaths = {
 			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
 			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
 		},
+		aiLLM: {
+			generateJobDescription: `${environment.apiPath}/integrations/ai-llm/generate-job-description`,
+			translateJobDescription: `${environment.apiPath}/integrations/ai-llm/translate-job-description`,
+		},
 	},
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,

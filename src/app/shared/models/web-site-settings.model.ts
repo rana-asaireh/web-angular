@@ -221,6 +221,7 @@ export interface WebsiteSettings {
 	};
 	shl_settings: ActiveService;
 	enable_recruiter_notification_on_offer_approval: boolean;
+	ai_job_description_generator_enabled?: boolean;
 }
 
 export type WebsiteSettingsTranslationsFields = {
