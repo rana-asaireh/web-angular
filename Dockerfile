@@ -2,7 +2,7 @@ FROM node:16-bullseye AS build-stage
 
 WORKDIR /app
 
-COPY package.json package-lock.json /app/
+COPY package.json /app/
 
 RUN npm ci
 
