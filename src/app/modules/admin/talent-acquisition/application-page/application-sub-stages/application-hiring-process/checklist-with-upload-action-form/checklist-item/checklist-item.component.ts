@@ -1318,17 +1318,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	openDynamicDocumentModal(): void {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, { size: 'xl' });
-		const currentUserId = this.currentUserObject?._id;
-		const hasCurrentUserSubmittedDynamicDocument = !!this.itemValue?.actions?.some(
-			action => !!action.file && action.created_by?._id?._id === currentUserId,
-		);
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
 		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
-		modal.componentInstance.allowSaveForLater = !hasCurrentUserSubmittedDynamicDocument;
+		modal.componentInstance.allowSaveForLater = this.checklistItemService.isCurrentUserIncharge({
+			checklistItem: this.item,
+		});
 		modal.componentInstance.formSubmitted.subscribe({
 			next: (result: {
 				answer: any;
