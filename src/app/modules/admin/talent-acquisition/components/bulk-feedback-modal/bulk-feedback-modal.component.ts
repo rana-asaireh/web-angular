@@ -222,7 +222,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		this.canShowNotAllignedCheckbox = !this.isCourse && websiteSettings?.enable_advanced_ai_matching;
 		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
-		if (websiteSettings.matching_score_enabled) {
+		if (!this.isCourse && websiteSettings.matching_score_enabled) {
 			this.filter = {
 				...this.filter,
 				options: [

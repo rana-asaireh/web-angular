@@ -89,8 +89,15 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	}
 
 	changePage(): void {
-		this.setPagination(this.pagination.page + 1 || 1, this.pagination.collectionSize, this.pagination.pageSize);
-		this.pageChanged.emit(this.pagination.page);
+		const currentPage = this.pagination.page + 1 || 0;
+		const totalPages = this.pagination.pageSize
+			? Math.ceil((this.pagination.collectionSize || 0) / this.pagination.pageSize)
+			: currentPage;
+		if (totalPages && currentPage > totalPages) {
+			return;
+		}
+		this.setPagination(currentPage, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit(currentPage);
 	}
 
 	closeCreateNewFolderPopup(): void {
