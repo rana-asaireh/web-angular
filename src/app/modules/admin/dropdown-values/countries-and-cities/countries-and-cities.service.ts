@@ -7,8 +7,6 @@ import { CitiesList, CountriesList, FilterOptions } from '@shared/models/countri
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
-import { Translation } from '@shared/models/translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -61,61 +59,6 @@ export class CountriesAndCitiesService {
 				}),
 			);
 	}
-	getCountryData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${id}`);
-	}
-
-	createCountry({
-		name,
-		type,
-		order,
-		translations,
-		nationality_translations,
-	}: {
-		name: string;
-		type: string;
-		order: number;
-		translations: Translation;
-		nationality_translations: Translation;
-	}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.countries.create.replace('{type}', type)}`, {
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			order,
-			translations,
-			nationality_translations,
-		});
-	}
-	updateCountry({
-		id,
-		name,
-		type,
-		order,
-		translations,
-		nationality_translations,
-	}: {
-		id: string;
-		name: string;
-		type: string;
-		order: number;
-		translations: Translation;
-		nationality_translations: Translation;
-	}): Observable<any> {
-		return this.http.put(
-			`${apiPaths.admin.dropdownValues.countries.update.replace('{id}', id).replace('{type}', type)}`,
-			{ name, type, order, translations, nationality_translations },
-		);
-	}
-
-	deleteCountry(id: string, type: string, restore?: boolean): Observable<any> {
-		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.countries.delete
-				.replace('{id}', id)
-				.replace('{type}', type)}&_restore=${restore}`,
-		);
-	}
 
 	getCitiesList(
 		countryId: string = '',
@@ -146,36 +89,5 @@ export class CountriesAndCitiesService {
 					return data;
 				}),
 			);
-	}
-
-	createCity(name: string, type: string, order: number, countryId: string, translations: any): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.cities.create.replace('{type}', type)}`, {
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			order,
-			country_id: countryId,
-			translations,
-		});
-	}
-	updateCity(id: string, name: string, type: string, order: number, translations: any): Observable<any> {
-		return this.http.put(
-			`${apiPaths.admin.dropdownValues.cities.update.replace('{id}', id).replace('{type}', type)}`,
-			{
-				name,
-				type,
-				order,
-				translations,
-			},
-		);
-	}
-
-	deleteCity(id: string, type: string, restore?: boolean): Observable<any> {
-		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.cities.delete
-				.replace('{id}', id)
-				.replace('{type}', type)}&_restore=${restore}`,
-		);
 	}
 }

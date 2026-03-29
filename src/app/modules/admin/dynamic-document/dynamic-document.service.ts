@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
-import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
+import { DynamicDocument, DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -76,27 +76,6 @@ export class DynamicDocumentService {
 		return this.http.get(
 			apiPaths.admin.dynamicDocuments.getById.replace('{id}', id),
 		) as Observable<DynamicDocument>;
-	}
-
-	deleteDocument(id: string, restore: boolean): Observable<DynamicDocument> {
-		return this.http.delete(
-			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?_restore=' + restore,
-		) as Observable<DynamicDocument>;
-	}
-
-	createDocument(data: DynamicDocument): Observable<DynamicDocument> {
-		return this.http.post(apiPaths.admin.dynamicDocuments.create, data) as Observable<DynamicDocument>;
-	}
-
-	updateDocument(id: string, data: DynamicDocument): Observable<DynamicDocument> {
-		return this.http.put(
-			apiPaths.admin.dynamicDocuments.update.replace('{id}', id),
-			data,
-		) as Observable<DynamicDocument>;
-	}
-
-	getVariables(): Observable<DynamicDocumentVariable[]> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
 	}
 
 	getSignature({ inputAnswer }: { inputAnswer: DynamicDocumentInputAnswer[] }): string {
