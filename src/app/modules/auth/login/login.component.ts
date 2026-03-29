@@ -32,7 +32,7 @@ import { Subscription } from 'rxjs';
 import { RecaptchaService } from '../recaptcha.service';
 import { NafathLoginModalComponent } from './nafath-login-modal/nafath-login-modal.component';
 import { GlobalSyncService } from '@shared/services/global-sync.service';
-import { identifyUser } from '../../hyperdx-initializer';
+import { identifyUser } from '../../../hyperdx-initializer';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
