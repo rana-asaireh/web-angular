@@ -113,8 +113,10 @@
 							<span class="mb-1">
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
-						application?.jobseeker?.current_city_of_residence?.job_post}}
-								<span
+						application?.jobseeker?.current_city_of_residence?.job_post
+
+
+								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
 										application?.jobseeker?.current_city_of_residence
