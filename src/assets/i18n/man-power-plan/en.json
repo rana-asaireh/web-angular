@@ -438,6 +438,9 @@
         "qualifications": "Qualifications",
         "job_description_translated_successfully": "Job description translated successfully",
         "generating_ai_job_description": "Generating the job description powered by AI.",
-        "please_hold_on_a_moment": "Please hold on for a moment"
+        "please_hold_on_a_moment": "Please hold on for a moment",
+        "educations": "Education",
+        "certificates": "Certificates",
+        "no_description_generated": "No description generated, please try again with different inputs"
     }
 }

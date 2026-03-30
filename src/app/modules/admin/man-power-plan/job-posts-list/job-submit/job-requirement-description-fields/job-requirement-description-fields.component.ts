@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { AIJobDescription, TranslatedJobDescription } from '@shared/models/ai-job-description.model';
+import { AIJobDescriptionResponse, TranslatedJobDescription } from '@shared/models/ai-job-description.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FieldsTranslations } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -29,7 +29,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 	generatingDescription = false;
 	jobRequirementsEditorInput!: DynamicInput;
 	jobDescriptionEditorInput!: DynamicInput;
-	generatedDescription?: AIJobDescription;
+	generatedDescription?: AIJobDescriptionResponse;
 	translatingDescription = false;
 
 	constructor(
@@ -79,7 +79,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 		const {
 			title,
 			jobType,
-			country,
+			countryOfTheJob,
 			functionalArea,
 			sector,
 			yearsOfExperienceFrom,
@@ -89,7 +89,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 			!this.validateAiJobDescriptionFields({
 				title,
 				jobType,
-				country,
+				countryOfTheJob,
 				functionalArea,
 				sector,
 				yearsOfExperienceFrom,
@@ -105,7 +105,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 		this.aiLLMService
 			.generateAiJobDescription({
 				job_type: jobType,
-				country,
+				country: countryOfTheJob,
 				sector,
 				functional_area: functionalArea,
 				years_of_experience_from: yearsOfExperienceFrom,
@@ -114,10 +114,27 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 				lang: this.selectedLanguage,
 			})
 			.subscribe(
-				({ job_description }) => {
-					this.generatedDescription = job_description;
+				(jobDescription: AIJobDescriptionResponse) => {
+					if (!jobDescription?.job_description?.overview) {
+						this.toastService.showToastMessage({
+							message: this.translateService.instant('man_power_plan.no_description_generated'),
+							isWarning: true,
+						});
+						this.generatingDescription = false;
+						return;
+					}
+					this.generatedDescription = jobDescription;
+					const { man_power_plan } =
+						this.translateService.translations[this.selectedLanguage.toLowerCase()] || {};
 					this.form.patchValue({
-						[this.jobDescriptionEditorInput.key]: this.aiLLMService.parseAiJobDescription(job_description),
+						[this.jobDescriptionEditorInput.key]: this.aiLLMService.parseAiJobDescription({
+							jobDescription: jobDescription.job_description,
+							translations: man_power_plan,
+						}),
+						[this.jobRequirementsEditorInput.key]: this.aiLLMService.parseAiJobRequirements({
+							jobRequirements: jobDescription.position,
+							translations: man_power_plan,
+						}),
 					});
 					this.generatingDescription = false;
 				},
@@ -128,19 +145,14 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 	}
 
 	translateJobDescription(): void {
-		const jobDescription = this.form.get(this.jobDescriptionEditorInput.key)?.value;
-		if (!jobDescription) {
+		if (!this.generatedDescription) {
 			return;
 		}
-
 		this.translatingDescription = true;
-		this.aiLLMService
-			.translateJobDescription({
-				job_description: jobDescription,
-			})
-			.subscribe(
-				(translations: TranslatedJobDescription[]) => {
-					translations.forEach(({ language, translation }) => {
+		this.aiLLMService.translateJobDescription(this.generatedDescription).subscribe(
+			(translations: TranslatedJobDescription[]) => {
+				translations.forEach(({ language, translation }) => {
+					this.translateService.getTranslation(language.toLowerCase()).subscribe(({ man_power_plan }) => {
 						if (!this.translations[language]) {
 							this.translations[language] = {
 								job_description: '',
@@ -148,18 +160,24 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 								title: '',
 							};
 						}
-						this.translations[language].job_description = translation.job_description;
+						this.translations[language].job_requirements = this.aiLLMService.parseAiJobRequirements({
+							jobRequirements: translation.position,
+							translations: man_power_plan,
+						});
+						this.translations[language].job_description = this.aiLLMService.parseAiJobDescription({
+							jobDescription: translation.job_description,
+							translations: man_power_plan,
+						});
 					});
-					this.toastService.showToastMessage({
-						message: this.translateService.instant(
-							'man_power_plan.job_description_translated_successfully',
-						),
-					});
-					this.translatingDescription = false;
-				},
-				() => {
-					this.translatingDescription = false;
-				},
-			);
+				});
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('man_power_plan.job_description_translated_successfully'),
+				});
+				this.translatingDescription = false;
+			},
+			() => {
+				this.translatingDescription = false;
+			},
+		);
 	}
 }

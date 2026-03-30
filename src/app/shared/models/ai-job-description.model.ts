@@ -11,23 +11,8 @@ export interface AIJobDescriptionRequest {
 
 export interface AIJobDescriptionResponse {
 	job_description: AIJobDescription;
-	position: {
-		overview: string;
-		skills: string[];
-		educations: string[];
-		certificates: string[];
-		similar_positions: {
-			position_title: string;
-			relevance_percentage: string;
-		}[];
-	};
+	position: AIJobRequirements;
 	job_summary: string;
-	llm_general_fields: {
-		api_time: number;
-		input_tokens: number;
-		output_tokens: number;
-		model_name: string;
-	};
 }
 
 export interface AIJobDescription {
@@ -36,9 +21,18 @@ export interface AIJobDescription {
 	responsibilities: string[];
 }
 
+export interface AIJobRequirements {
+	overview: string;
+	skills: string[];
+	educations: string[];
+	certificates: string[];
+	similar_positions: {
+		position_title: string;
+		relevance_percentage: string;
+	}[];
+}
+
 export interface TranslatedJobDescription {
 	language: string;
-	translation: {
-		job_description: string;
-	};
+	translation: AIJobDescriptionResponse;
 }

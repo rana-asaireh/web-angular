@@ -386,6 +386,9 @@
         "qualifications": "المؤهلات",
         "job_description_translated_successfully": "تمت ترجمة الوصف الوظيفي بنجاح",
         "generating_ai_job_description": "يتم إنشاء الوصف الوظيفي باستخدام الذكاء الاصطناعي.",
-        "please_hold_on_a_moment": "يرجى الانتظار لحظة"
+        "please_hold_on_a_moment": "يرجى الانتظار لحظة",
+        "educations": "التعليم",
+        "certificates": "الشهادات",
+        "no_description_generated": "لم يتم إنشاء وصف، يرجى المحاولة مرة أخرى باستخدام مدخلات مختلفة"
     }
 }

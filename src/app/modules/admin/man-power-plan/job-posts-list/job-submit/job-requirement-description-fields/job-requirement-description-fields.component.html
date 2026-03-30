@@ -20,6 +20,7 @@
 						</div>
 					</div>
 					<hyr-button
+						*ngIf="!generatedDescription"
 						label="man_power_plan.generate_ai_description"
 						type="btn-primary"
 						icon="ri-sparkling-2-line"
@@ -36,7 +37,11 @@
 						<hyr-required-field-indicator></hyr-required-field-indicator>
 					</div>
 					<hyr-button
-						*ngIf="isPrimaryLanguage && websiteSettings.ai_job_description_generator_enabled"
+						*ngIf="
+							isPrimaryLanguage &&
+							websiteSettings.ai_job_description_generator_enabled &&
+							generatedDescription
+						"
 						label="man_power_plan.translate_job_description"
 						type="btn-primary"
 						icon="ri-translate-2"

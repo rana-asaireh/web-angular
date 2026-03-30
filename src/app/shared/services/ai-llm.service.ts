@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { TranslateService } from '@ngx-translate/core';
 import {
 	AIJobDescription,
 	AIJobDescriptionRequest,
 	AIJobDescriptionResponse,
+	AIJobRequirements,
 	TranslatedJobDescription,
 } from '@shared/models/ai-job-description.model';
 
@@ -14,30 +14,68 @@ import {
 	providedIn: 'root',
 })
 export class AILLMService {
-	constructor(private http: HttpClient, private translateService: TranslateService) {}
+	constructor(private http: HttpClient) {}
 
 	generateAiJobDescription(body: AIJobDescriptionRequest): Observable<AIJobDescriptionResponse> {
 		return this.http.post<AIJobDescriptionResponse>(apiPaths.integrations.aiLLM.generateJobDescription, body);
 	}
 
-	translateJobDescription({ job_description }: { job_description: string }): Observable<TranslatedJobDescription[]> {
-		return this.http.post<TranslatedJobDescription[]>(apiPaths.integrations.aiLLM.translateJobDescription, {
-			job_description,
-		});
+	translateJobDescription(data: AIJobDescriptionResponse): Observable<TranslatedJobDescription[]> {
+		return this.http.post<TranslatedJobDescription[]>(apiPaths.integrations.aiLLM.translateJobDescription, data);
 	}
 
-	parseAiJobDescription({ overview, qualifications, responsibilities }: AIJobDescription): string {
+	parseAiJobDescription({
+		jobDescription,
+		translations,
+	}: {
+		jobDescription: AIJobDescription;
+		translations: { [key: string]: string };
+	}): string {
+		const { overview, responsibilities, qualifications } = jobDescription;
 		let content = `<p>${overview || ''}</p>`;
 		if (responsibilities?.length) {
-			content += `<h3>${this.translateService.instant('man_power_plan.responsibilities')}</h3>
+			content += `<h3>${translations?.responsibilities || 'Responsibilities'}</h3>
 						<ul>
 						${responsibilities.map((responsibility: string) => `<li>${responsibility}</li>`).join('')}
 						</ul>`;
 		}
 		if (qualifications?.length) {
-			content += `<h3>${this.translateService.instant('man_power_plan.qualifications')}</h3>
+			content += `<h3>${translations?.qualifications || 'Qualifications'}</h3>
 						<ul>
 						${qualifications.map((requirement: string) => `<li>${requirement}</li>`).join('')}
+						</ul>`;
+		}
+
+		return content;
+	}
+
+	parseAiJobRequirements({
+		jobRequirements,
+		translations,
+	}: {
+		jobRequirements: AIJobRequirements;
+		translations: { [key: string]: string };
+	}): string {
+		const { overview, skills, educations, certificates } = jobRequirements;
+		let content = `<p>${overview || ''}</p>`;
+		if (skills?.length) {
+			content += `<h3>${translations?.skills || 'Skills'}</h3>
+						<ul>
+						${skills.map((skill: string) => `<li>${skill}</li>`).join('')}
+						</ul>`;
+		}
+
+		if (educations?.length) {
+			content += `<h3>${translations?.educations || 'Education'}</h3>
+						<ul>
+						${educations.map((education: string) => `<li>${education}</li>`).join('')}
+						</ul>`;
+		}
+
+		if (certificates?.length) {
+			content += `<h3>${translations?.certificates || 'Certificates'}</h3>
+						<ul>
+						${certificates.map((certificate: string) => `<li>${certificate}</li>`).join('')}
 						</ul>`;
 		}
 
