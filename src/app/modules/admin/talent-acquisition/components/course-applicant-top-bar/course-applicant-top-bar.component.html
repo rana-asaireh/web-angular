@@ -54,20 +54,6 @@
 	></hyr-button>
 </div>
 
-<!--Bulk Feed back modal-->
-<ng-template #bulkFeedbackModal>
-	<hyr-bulk-feedback-modal
-		[stagesList]="stagesList"
-		[activeStage]="activeStage"
-		[jobPostId]="jobId"
-		[jobDetails]="jobDetails"
-		[selectedApplicantsIds]="selectedApplicantsIds"
-		[bulkFeedbackSubmitting]="isLoading"
-		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
-		(closeModal)="closeModal(false)"
-	></hyr-bulk-feedback-modal>
-</ng-template>
-
 <ng-template #agencyCandidateModal>
 	<hyr-agency-candidate-modal [jobId]="jobId" (closeModal)="closeModal()"></hyr-agency-candidate-modal>
 </ng-template>
