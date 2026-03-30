@@ -124,7 +124,7 @@ export class RegistrationFormsListComponent implements OnInit {
 					_id: form._id,
 					dynamic_registration_form: form.dynamic_registration_form,
 				};
-				this.currentUserService.setUserData(userData, true, false, true, () =>
+				this.currentUserService.setUserData(userData, true, true, () =>
 					this.router.navigate(['/auth/job-seeker']),
 				);
 			});

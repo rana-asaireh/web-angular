@@ -3,4 +3,5 @@ export interface AcceptProfileModalPayload {
 	dates?: Date[];
 	timezone?: string;
 	reason?: string;
+	interviewType?: string;
 }

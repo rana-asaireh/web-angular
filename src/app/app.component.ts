@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -14,15 +14,17 @@ import { BrowsingService } from '@shared/services/browsing.service';
 import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
+import { AppSyncListenerService } from '@shared/services/app-sync-listener.service';
 
 @Component({
 	selector: 'hyr-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit {
 	websiteSettings!: WebsiteSettings;
 	constructor(
+		private elementRef: ElementRef,
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
@@ -36,16 +38,24 @@ export class AppComponent implements OnInit {
 		private browsingService: BrowsingService,
 		private meta: MetaService,
 		private nextJsIntegrationService: NextJsIntegrationService,
+		private appSync: AppSyncListenerService,
 	) {}
+
+	ngAfterViewInit(): void {
+		if (environment.production) {
+			this.elementRef.nativeElement.removeAttribute('ng-version');
+		}
+	}
 
 	ngOnInit(): void {
 		/*
-        and should update
-        ROBOTS_TXT_RULES
-        that has following values:
-        Disallow: / and appearInSearchEngine  should be false
-        Allow: / and appearInSearchEngine should be true
-         */
+		and should update
+		ROBOTS_TXT_RULES
+		that has following values:
+		Disallow: / and appearInSearchEngine  should be false
+		Allow: / and appearInSearchEngine should be true
+		 */
+		this.appSync.init();
 		if (environment.appearInSearchEngine === 'false') {
 			this.addNoIndexMetaTag();
 		}
@@ -69,7 +79,9 @@ export class AppComponent implements OnInit {
 	readLanguageFromUrl(): void {
 		this.route.queryParams.subscribe(params => {
 			if (params?.lang) {
-				this.currentUserService.switchLanguage(params?.lang === LANGUAGE.EN ? LANGUAGE.EN : LANGUAGE.AR);
+				this.currentUserService.switchLanguage(params?.lang === LANGUAGE.EN ? LANGUAGE.EN : LANGUAGE.AR, {
+					sync: false,
+				});
 			}
 		});
 	}
@@ -93,7 +105,9 @@ export class AppComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
-			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
+			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage(), {
+				sync: false,
+			});
 			if (settings.head_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
 				document.getElementsByTagName('head')[0].prepend(fragment);

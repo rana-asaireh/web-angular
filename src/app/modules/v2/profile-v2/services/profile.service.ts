@@ -341,7 +341,7 @@ export class ProfileService {
 
 	downloadORViewFile(fileKey: string): void {
 		if (!isVideo(fileKey) && !isImage({ fileKey })) {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		} else {
 			this.filesService.downloadFile({ fileKey });
 		}
@@ -409,7 +409,7 @@ export class ProfileService {
 		const fileKey = defaultCv?.file ?? (typeof cvs[0] === 'object' ? cvs[0]?.file : cvs[0]);
 
 		if (fileKey) {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		} else {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),
@@ -579,7 +579,8 @@ export class ProfileService {
 											((!profileValue && typeof profileValue !== 'boolean') ||
 												(Array.isArray(profileValue) && !profileValue.length))
 										) {
-											profile[compositeField.key] = profile[field.key][0][compositeField.key];
+											profile[compositeField?.key] =
+												profile[field?.key]?.[0]?.[compositeField?.key];
 										}
 									});
 

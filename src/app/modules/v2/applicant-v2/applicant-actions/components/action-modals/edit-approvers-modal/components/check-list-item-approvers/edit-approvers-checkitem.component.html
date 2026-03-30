@@ -17,4 +17,29 @@
 			[officerOptions]="officerOptions"
 		></hyr-edit-approvers-approver-item>
 	</div>
+	<div
+		class="mt-3"
+		*ngIf="currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE)"
+	>
+		<hyr-dynamic-input-painter
+			*ngIf="notifyUsersInput"
+			[inputData]="notifyUsersInput"
+			[formGroup]="formGroup"
+		></hyr-dynamic-input-painter>
+		<div *ngIf="formGroup?.get('notify_users')?.value" class="mt-3">
+			<div class="d-flex flex-column gap-2 mt-2">
+				<hyr-dynamic-input-painter
+					*ngIf="sendByEmailValuesInput"
+					[inputData]="sendByEmailValuesInput"
+					[formGroup]="formGroup"
+					(dropDownChanged)="sendByEmailValuesChanged($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="shouldShowSendByEmailOfficers && sendByEmailOfficerInput"
+					[inputData]="sendByEmailOfficerInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+	</div>
 </div>

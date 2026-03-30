@@ -11,7 +11,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 @Component({
@@ -89,7 +88,7 @@ export class SharedProfileV2Component implements OnInit {
 				}),
 			)
 			.subscribe((file: { file_key: string }) => {
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+				downloadFile({ fileKey: file.file_key });
 			});
 	}
 }

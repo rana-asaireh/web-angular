@@ -48,6 +48,7 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
+	@Input() isSubmitted = false;
 	score = 0;
 	scoreFullMark = 5;
 	modalSchema: ModalWrapper = {
@@ -96,9 +97,6 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
 					'talent_acquisition.submit_evaluation_confirmation_header',
-				);
-				modalReference.componentInstance.body = this.translateService.instant(
-					'talent_acquisition.submit_evaluation_confirmation_body',
 				);
 				modalReference.componentInstance.confirmationType = 'submit';
 

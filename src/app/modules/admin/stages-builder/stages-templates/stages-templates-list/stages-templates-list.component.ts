@@ -72,7 +72,7 @@ export class StagesTemplatesListComponent implements OnInit {
 			});
 	}
 
-	openPopup(): void {
+	openPopup({ templateToCopyId }: { templateToCopyId?: string } = {}): void {
 		const fields = [
 			{
 				inputName: 'translations',
@@ -91,7 +91,9 @@ export class StagesTemplatesListComponent implements OnInit {
 		const modalRef = this.modalService.open(CreatePopupComponent);
 		modalRef.componentInstance.inputs = fields;
 		(modalRef.componentInstance.modalSchema as ModalWrapper) = {
-			title: 'settings.stages_builder.templates.create',
+			title: templateToCopyId
+				? 'settings.stages_builder.templates.copy_template'
+				: 'settings.stages_builder.templates.create',
 			submitLabel: 'others.submit',
 			closeLabel: 'others.cancel',
 			isHeaderWithBorder: true,
@@ -111,7 +113,16 @@ export class StagesTemplatesListComponent implements OnInit {
 						},
 					},
 				};
-				this.stagesBuilderService.createTemplate(template).subscribe(() => {
+				const request = templateToCopyId
+					? this.stagesBuilderService.copyStageTemplate({
+							body: {
+								stage_template_id: templateToCopyId || '',
+								...template,
+							},
+					  })
+					: this.stagesBuilderService.createTemplate(template);
+
+				request.subscribe(() => {
 					this.toastService.show(
 						this.translateService.instant('settings.stages_builder.templates.template_created_msg'),
 						{
@@ -123,6 +134,10 @@ export class StagesTemplatesListComponent implements OnInit {
 				});
 			})
 			.catch(() => {});
+	}
+
+	copyTemplate(template: StageTemplate): void {
+		this.openPopup({ templateToCopyId: template._id });
 	}
 
 	updateTemplate(template: StageTemplate): void {
