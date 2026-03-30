@@ -183,7 +183,7 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	}
 
 	viewUploadedDocuments(): void {
-		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.jobItem._id });
+		this.talentAcquisitionService.viewUploadedDocuments({ application: this.jobItem });
 	}
 
 	openUpdateJoiningDateModal(): void {

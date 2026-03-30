@@ -21,6 +21,7 @@ import { JobSeekerModule } from 'src/app/modules/job-seeker/job-seeker.module';
 import { CandidateHistoryItemComponent } from './components/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
 import { ConfirmRankModalComponent } from './components/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
 import { ApplicationDocumentsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-modal.component';
+import { CourseApplicationDocumentsModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/course-application-documents/course-application-documents.component';
 import { ApplicationDocumentsListComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
 import { CcStakeholderModule } from '@modules/v2/cc-stakeholder/stakeholder.module';
 import { SalaryScaleModule } from '@v2/salary-scale/salary-scale.module';
@@ -47,6 +48,7 @@ const declarations = [
 	CandidateHistoryItemComponent,
 	ConfirmRankModalComponent,
 	ApplicationDocumentsModalComponent,
+	CourseApplicationDocumentsModalComponent,
 	ApplicationDocumentsListComponent,
 	EditApproversModalComponent,
 	EditApproversCategoryComponent,
