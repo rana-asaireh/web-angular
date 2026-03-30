@@ -383,7 +383,7 @@ export const ADMIN_ROLES = {
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_UPDATE: 'faceToFaceInterviewExtraFields_update',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE: 'faceToFaceInterviewExtraFields_create',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE: 'faceToFaceInterviewExtraFields_delete',
-	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
@@ -517,7 +517,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.QUESTIONNAIRE_LIST]: '/admin/job-question-builder',
 	[ADMIN_ROLES.EVALUATION_FORM_LIST]: '/admin/evaluation-form',
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: '/admin/inviews',
-	[ADMIN_ROLES.SURVEY_LIST]: '/admin/survey-builder',
+	[ADMIN_ROLES.SURVEY_LIST]: '/admin/survey-builder/survey-builder-list',
 	[ADMIN_ROLES.VISA_MANAGEMENT_LIST]: '/admin/visa-management',
 	[ADMIN_ROLES.SLA_REMINDER_LIST]: '/admin/reminders',
 	[ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST]: '/admin/extra-fields/face-to-face-interview',
@@ -525,10 +525,13 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST]: '/admin/job-extra-fields',
 	[ADMIN_ROLES.EXPORTABLE_FIELDS_LIST]: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_POST,
 	[ADMIN_ROLES.SCORING_CRITERIA]: '/admin/sorting-criteria',
-	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary/agency',
+	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary',
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
 	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+	[ADMIN_ROLES.USER_GROUP_LIST]: '/admin/users/group-users',
+	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
+	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: '/admin/job-settings/job-vacancy-requisition',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
@@ -537,6 +540,11 @@ export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
 	[ADMIN_ROLES.ROUTING_DOC_LIST]: { link: '/admin/offer-settings/routing-docs', key: 'show_routing_docs' },
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: { link: '/admin/inviews', key: 'inviews_settings' },
 	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
+	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: { link: '/admin/access-requests', key: 'sso_enabled' },
+	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: {
+		link: '/admin/job-settings/job-vacancy-requisition',
+		key: 'job_vacancy_approver_cycle_enabled',
+	},
 };
 
 export const ROLE_TRANSLATIONS = {
