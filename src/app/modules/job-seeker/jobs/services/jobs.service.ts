@@ -9,6 +9,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { City } from '@shared/models/countries-and-cities.model';
+import { APPLICATION_TYPES } from '@shared/constants/application';
 
 @Injectable({
 	providedIn: 'root',
@@ -61,11 +62,27 @@ export class JobsService {
 	}
 
 	getMyJobsStatistics({ params }: { params: { [key: string]: string } }): Observable<StatisticsItem[]> {
-		return this.http.get(apiPaths.jobSeeker.myJobsStatistics, { params }).pipe(
-			map((data: any) => {
-				return data as StatisticsItem[];
-			}),
-		);
+		return this.http
+			.get(apiPaths.jobSeeker.myJobsStatistics, {
+				params: { ...params, type: APPLICATION_TYPES.JOB_APPLICATION },
+			})
+			.pipe(
+				map((data: any) => {
+					return data as StatisticsItem[];
+				}),
+			);
+	}
+
+	getMyCoursesStatistics({ params }: { params: { [key: string]: string } }): Observable<StatisticsItem[]> {
+		return this.http
+			.get(apiPaths.jobSeeker.myJobsStatistics, {
+				params: { ...params, type: APPLICATION_TYPES.COURSE_APPLICATION },
+			})
+			.pipe(
+				map((data: any) => {
+					return data as StatisticsItem[];
+				}),
+			);
 	}
 
 	getSuggestedJobs(page: number): Observable<SuggestedJobs> {

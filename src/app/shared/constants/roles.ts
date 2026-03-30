@@ -388,6 +388,8 @@ export const ADMIN_ROLES = {
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
+	COURSES_LIST: 'courses_list',
+	COMPANIES_LIST: 'clients_list',
 };
 
 export const FIXED_ROLES = {
@@ -487,9 +489,11 @@ export const APPLICANT_ACTIONS_KEYS = {
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
 	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
+	SHOW_COURSE_DETAILS: 'show_course_details',
 };
 
 export const ROLES_NAVIGATIONS = {
+	[ADMIN_ROLES.COURSES_LIST]: '/admin/courses',
 	[ADMIN_ROLES.DROPDOWN_VALUES_LIST]: '/admin/dropdown-values/job-seeker/sectors',
 	[ADMIN_ROLES.JOB_POST_TAB_VIEW]: '/admin/man-power-plan',
 	[ADMIN_ROLES.FOLDERS_LIST]: '/admin/talent-acquisition/folders',
@@ -532,6 +536,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.USER_GROUP_LIST]: '/admin/users/group-users',
 	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
 	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: '/admin/job-settings/job-vacancy-requisition',
+	[ADMIN_ROLES.COMPANIES_LIST]: '/admin/companies',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {

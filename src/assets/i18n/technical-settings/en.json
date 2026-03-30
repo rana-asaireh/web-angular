@@ -1,9 +1,11 @@
 {
     "technical_settings": {
         "client_email":"Client Email",
+        "screen_visibility":"Screen Visibility",
         "project_id":"Project ID",
         "private_key":"Private Key",
         "display_salary_scale_in_shared_applications" : "Display Salary Scale in Shared Applications",
+        "graduated_candidates": "Graduated Candidates",
         "processor_id":"Processor ID",
         "location":"Location",
         "groq_ai_cv_parser":"Groq AI CV Parser",

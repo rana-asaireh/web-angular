@@ -13,7 +13,12 @@
 					<div>
 						<span class="text-color d-inline-flex">
 							<span class="text-nowrap mr-1"
-								>{{ 'talent_acquisition.for_the_position_of' | translate }}:</span
+								><ng-container *ngIf="!isCourseApplication">
+									{{ 'talent_acquisition.for_the_position_of' | translate }}:
+								</ng-container>
+								<ng-container *ngIf="isCourseApplication">
+									{{ 'talent_acquisition.for_the_course' | translate }}:
+								</ng-container></span
 							>
 							<hyr-text [text]="interviewTitle"></hyr-text>
 						</span>
@@ -29,9 +34,18 @@
 				>
 					<div class="header-btn">
 						<hyr-button
-							label="talent_acquisition.view_job_details"
+							[label]="
+								isCourseApplication
+									? 'talent_acquisition.view_course_details'
+									: 'talent_acquisition.view_job_details'
+							"
 							type="btn-outline-dark"
-							(clicked)="redirectToJobDetails()"
+							(clicked)="
+								talentAcquisitionService.viewPostDetails({
+									jobPost: jobItem.job_post,
+									isPublicPage: true
+								})
+							"
 							[block]="true"
 						></hyr-button>
 					</div>
@@ -41,11 +55,17 @@
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-wrap text-left py-4">
 				<div class="col-12 col-md-6 col-border-separator">
-					<h6>{{ 'talent_acquisition.job_details' | translate }}</h6>
+					<h6 *ngIf="isCourseApplication">{{ 'talent_acquisition.course_details' | translate }}</h6>
+					<h6 *ngIf="!isCourseApplication">{{ 'talent_acquisition.job_details' | translate }}</h6>
 					<div class="mt-4">
-						<span class="text-capitalize font-weight-bold">{{
-							'talent_acquisition.position' | translate
-						}}</span>
+						<span class="text-capitalize font-weight-bold">
+							<ng-container *ngIf="isCourseApplication">
+								{{ 'talent_acquisition.course_name' | translate }}
+							</ng-container>
+							<ng-container *ngIf="!isCourseApplication">
+								{{ 'talent_acquisition.position' | translate }}
+							</ng-container>
+						</span>
 
 						<p class="pt-1 text-color">
 							<hyr-text [text]="interviewTitle"></hyr-text>

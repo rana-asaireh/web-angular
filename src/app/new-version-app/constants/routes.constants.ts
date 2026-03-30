@@ -75,6 +75,7 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
+	ALL_COURSES: '/job-seeker/courses/all-courses',
 	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
@@ -90,6 +91,11 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/admin/courses',
+	COMPANIES: '/admin/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
 };
 
 export const NEW_PATHS = {
@@ -167,6 +173,7 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
+	ALL_COURSES: '/jobseeker/courses/all-courses',
 	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
@@ -181,9 +188,15 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 	STAGES_BUILDER: '/settings/stages-builder',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/jobs/courses',
+	COMPANIES: '/settings/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.ALL_COURSES]: NEW_PATHS.ALL_COURSES,
 	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
@@ -273,4 +286,9 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
+	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
+	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
+	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
+
+	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 };

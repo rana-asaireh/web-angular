@@ -33,8 +33,16 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	defaultCurrency = '';
 	currentLanguage = LANGUAGE.EN;
 	formGroup: FormGroup = new FormGroup({});
-	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean; checklist_status?: string } = {};
+	searchQuery: {
+		page?: number;
+		sort?: string;
+		shared_with_officers?: boolean;
+		checklist_status?: string;
+		type?: string;
+	} = {};
+	applicationTypeInput?: DynamicInput;
 	urlParams: any = {};
+
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
 		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
@@ -73,7 +81,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	numberOfSkillsToShow = 5;
 	isCompletedSharedApplicant = false;
 	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -85,6 +93,13 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
+			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
+				value:
+					this.activatedRoute.snapshot.queryParams.type ||
+					this.talentAcquisitionService.getDefaultApplicationType(),
+			});
+		}
 		this.searchQuery.checklist_status = this.activatedRoute.snapshot.data?.checkListStatus;
 		this.isCompletedSharedApplicant = this.searchQuery.checklist_status === SHARED_APPLICANTS_STATUS.COMPLETED;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -96,10 +111,16 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
 			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
+			this.searchQuery.type = params.get('type') || this.talentAcquisitionService.getDefaultApplicationType();
+
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
 			this.getApplicantsList();
 		});
+	}
+
+	applicationTypeChanged({ value }: { value: string }): void {
+		this.filtersV2Service.submitSearch({ key: 'type', value });
 	}
 
 	addSortToUrl(event: { event: { event: Radio; value: string }; input: DynamicInput }) {
@@ -113,6 +134,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.searchQuery = {
 			page: page || 1,
 			shared_with_officers: true,
+			type: this.searchQuery.type,
 			...this.activatedRoute.snapshot.queryParams,
 			sort: this.searchQuery.sort,
 			checklist_status: this.searchQuery.checklist_status,
