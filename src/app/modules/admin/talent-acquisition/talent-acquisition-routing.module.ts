@@ -22,41 +22,46 @@ import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-n
 import { CourseApplicationPageComponent } from './course-application-page/course-application-page.component';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { IsAdminGuard } from '../guards/isAdmin.guard';
 
 const routes: Routes = [
 	{
 		path: 'suggested-candidates/:jobId',
 		component: SuggestedCandidatesComponent,
-		canActivate: [SuggestedCandidatesGuard],
+		canActivate: [IsAdminGuard, SuggestedCandidatesGuard],
 	},
 	{
 		path: 'eligible-candidates/:jobId',
 		component: EligibleCandidatesComponent,
-		canActivate: [EligibleCandidatesGuard],
+		canActivate: [IsAdminGuard, EligibleCandidatesGuard],
 	},
 	{
 		path: 'folders',
 		component: FoldersComponent,
-		canActivate: [FoldersListGuard, NewVersionNavigationGuard, ScreenVisibilityGuard],
+		canActivate: [IsAdminGuard, FoldersListGuard, NewVersionNavigationGuard, ScreenVisibilityGuard],
 		data: { screenKey: SCREEN_KEYS.FOLDERS },
 	},
 	{
 		path: 'folders/folder/:id',
 		component: CandidateSearchV2Component,
-		canActivate: [FoldersListGuard, ScreenVisibilityGuard],
+		canActivate: [IsAdminGuard, FoldersListGuard, ScreenVisibilityGuard],
 		data: { isFolderRelated: true, isShowCandidatesByDefault: true, screenKey: SCREEN_KEYS.FOLDERS },
 	},
-	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
+	{
+		path: 'applicant-analysis/:jobId',
+		component: ApplicantAnalysisComponent,
+		canActivate: [IsAdminGuard, ApplicantAnalysisGuard],
+	},
 	{
 		path: 'application/:jobId',
-		canActivate: [ScreenVisibilityGuard, AccessGuard],
+		canActivate: [IsAdminGuard, ScreenVisibilityGuard, AccessGuard],
 		canDeactivate: [CanDeactivateGuard],
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 		component: StagesV2Component,
 	},
 	{
 		path: 'course-application/:jobId',
-		canActivate: [ScreenVisibilityGuard],
+		canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 		canDeactivate: [CanDeactivateGuard],
 		data: { screenKey: SCREEN_KEYS.COURSES },
 
@@ -64,20 +69,20 @@ const routes: Routes = [
 	},
 	{
 		path: 'application-details/:applicationId',
-		canActivate: [ScreenVisibilityGuard, ApplicantDetailsGuard],
+		canActivate: [IsAdminGuard, ScreenVisibilityGuard, ApplicantDetailsGuard],
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 		component: ApplicationPageComponent,
 	},
 	{
 		path: 'course-application-details/:applicationId',
-		canActivate: [ScreenVisibilityGuard, ApplicantDetailsGuard],
+		canActivate: [IsAdminGuard, ScreenVisibilityGuard, ApplicantDetailsGuard],
 		data: { screenKey: SCREEN_KEYS.COURSES },
 
 		component: CourseApplicationPageComponent,
 	},
 	{
 		path: 'candidate-search',
-		canActivate: [CandidateSearchGuard, ScreenVisibilityGuard],
+		canActivate: [IsAdminGuard, CandidateSearchGuard, ScreenVisibilityGuard],
 		data: { screenKey: SCREEN_KEYS.CANDIDATES_SEARCH },
 		component: CandidateSearchV2Component,
 	},
