@@ -105,6 +105,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit, OnDestroy {
 							id: index,
 							key: user._id,
 							value: this.fullName.transform(user),
+							searchKeywords: user.email,
 						};
 					});
 

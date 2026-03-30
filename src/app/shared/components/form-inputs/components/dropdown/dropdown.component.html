@@ -51,6 +51,7 @@
 						class="search-box form-control shadow-none position-relative"
 						type="text"
 						(input)="searchInputUpdated($event)"
+						(keydown)="searchInputKeyDown($event)"
 						#searchBarElement
 					/>
 					<div
@@ -74,6 +75,7 @@
 						input.config?.multiple &&
 						form?.value[input.key]?.includes(input.config?.allOption?._id))
 				"
+				[searchKeywords]="option.searchKeywords"
 			>
 				<ng-container
 					[ngTemplateOutlet]="ngSelectOptionLabel"
@@ -132,6 +134,7 @@
 						class="search-box form-control shadow-none position-relative"
 						type="text"
 						(input)="searchInputUpdated($event)"
+						(keydown)="searchInputKeyDown($event)"
 						#searchBarElement
 					/>
 					<div

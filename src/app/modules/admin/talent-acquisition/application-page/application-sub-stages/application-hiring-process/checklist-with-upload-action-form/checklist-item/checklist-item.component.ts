@@ -534,7 +534,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
-				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+				this.documentUpdated.emit();
 				if (this.item?.document) {
 					this.formGroup?.patchValue({
 						[this.inputField.key]: undefined,
@@ -993,14 +993,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	viewDefaultDocument(): void {
 		if (this.itemValue?.fixed_document) {
-			this.filesService.downloadFile({ fileKey: this.itemValue?.fixed_document });
+			this.filesService.openFile({ fileKey: this.itemValue?.fixed_document });
 		}
 	}
 
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			this.filesService.downloadFile({ fileKey: encodeURIComponent(fileName) });
+			this.filesService.openFile({ fileKey: encodeURIComponent(fileName) });
 		}
 	}
 
@@ -1225,6 +1225,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				this.checklistItemUpdated.emit();
+				if (extraPayload?.document_content) {
+					this.documentUpdated.emit();
+				}
 				const inputDefinition = this.item.input_definition;
 				if (inputDefinition?.is_joining_date || inputDefinition?.is_joining_date_time) {
 					this.initializeDateInput({ selectedDate: this.formGroup?.value?.[inputDefinition.label] });
@@ -1332,9 +1335,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					const { answer, document_content, signatureData } = result;
 					this.item.input_definition.answer = answer;
 					this.saveItem({ document_content }, signatureData, modal, result.signatureModal);
-					if (document_content) {
-						this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
-					}
 				}
 			},
 		});
@@ -1395,6 +1395,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.approvers = this.item.can_confirm || [];
 		modal.componentInstance.recruiters = this.jobPost?.basic_details?.recruiters || [];
 		modal.componentInstance.hiringManagers = this.jobPost?.basic_details?.hiring_managers || [];
+		modal.componentInstance.agency = this.application?.shared_with;
 	}
 
 	openReasonModal(): void {

@@ -22,6 +22,10 @@ import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
+import { GlobalSyncService } from '../global-sync.service';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
+import { Router } from '@angular/router';
 
 declare global {
 	interface Window {
@@ -52,9 +56,11 @@ export class CurrentUserService {
 		private localStorageService: LocalStorageService,
 		private injector: Injector,
 		private http: HttpClient,
+		private router: Router,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
+		private globalSync: GlobalSyncService,
 	) {
 		this.currentUserDataSetId = this.getUserData()?.userDataSetId;
 	}
@@ -78,39 +84,45 @@ export class CurrentUserService {
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
-	private updateUserSession(): void {
-		const currentUserData = this.getUserData();
-		if (currentUserData) {
-			this.handleUserDataSetId(currentUserData);
-			const rememberMe = !!localStorage.getItem('user');
-			if (rememberMe) {
-				this.localStorageService.setLocalStorageItem('user', JSON.stringify(currentUserData));
-			} else {
-				this.localStorageService.setSessionStorageItem('user', JSON.stringify(currentUserData));
-			}
-		}
-	}
+
 	// TODO: we should receive language object not just string
-	async switchLanguage(lang: string): Promise<void> {
+	async switchLanguage(
+		lang: string,
+		options?: {
+			sync?: boolean;
+		},
+	): Promise<void> {
+		const shouldSync = options?.sync ?? true;
+		const currentLang = this.getCurrentLanguage();
+
 		// i think here we need to reload the page
-		if (lang !== this.getCurrentLanguage()) {
-			if (this.isCurrentUserLoggedIn()) {
-				await this.switchPreferredLanguage(lang);
+		// If same language, just apply locally without reload / sync
+		if (lang === currentLang) {
+			this.localStorageService.setLocalStorageItem('language', lang);
+			this.currentLanguage.next(lang);
+			this.translationService = this.injector.get(TranslateService);
+			this.translationService?.use(lang);
+
+			if (this.getCurrentLanguage() === LANGUAGE.AR) {
+				this.addRTL();
 			} else {
-				this.onSwitchPreferredLanguage(lang);
+				this.removeRTL();
 			}
-			this.updateUserSession();
 			return;
 		}
-		this.localStorageService.setLocalStorageItem('language', lang);
-		this.currentLanguage.next(lang);
-		this.translationService = this.injector.get(TranslateService);
-		this.translationService?.use(lang);
-		// TODO: we need check direction property in language object not the language itself
-		if (this.getCurrentLanguage() === LANGUAGE.AR) {
-			this.addRTL();
+
+		// Only here we sync across tabs
+		if (shouldSync) {
+			this.globalSync.broadcast('locale-change', {
+				newLocale: lang,
+			});
+		}
+
+		// Same logic as before
+		if (this.isCurrentUserLoggedIn()) {
+			await this.switchPreferredLanguage(lang);
 		} else {
-			this.removeRTL();
+			this.onSwitchPreferredLanguage(lang);
 		}
 	}
 
@@ -235,19 +247,10 @@ export class CurrentUserService {
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
-	setUserData(
-		userData: UserData,
-		rememberUser: boolean | string,
-		isWithHandlingUserDataSetId = true,
-		setUserCookie = true,
-		callback?: () => void,
-	): void {
+	setUserData(userData: UserData, rememberUser: boolean | string, setUserCookie = true, callback?: () => void): void {
 		const shouldRemember = Boolean(rememberUser);
 		const handleUserDataProcess = () => {
 			this.clearUserDataAndSessionFromLocalStorage();
-			if (isWithHandlingUserDataSetId) {
-				this.handleUserDataSetId(userData);
-			}
 
 			if (shouldRemember) {
 				this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
@@ -332,9 +335,7 @@ export class CurrentUserService {
 		const currentUserData = this.getUserData();
 		currentUserData.user.profile_picture = profilePicture;
 		const rememberMe = !!currentUserData;
-		this.setUserData(currentUserData, rememberMe, false, true, () =>
-			this.profilePictureObservable.next(profilePicture),
-		);
+		this.setUserData(currentUserData, rememberMe, true, () => this.profilePictureObservable.next(profilePicture));
 	}
 
 	// publish user data to subscribers
@@ -400,8 +401,7 @@ export class CurrentUserService {
 		sessionId?: string;
 		refresh_token?: string;
 	}): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		let url = apiPaths.auth.logoutUserSession;
 		// If refresh_token is passed to the method, we are logging out the current session.
 		// Otherwise, we are logging out another session.
 		// If sessionId is not passed to the method, we are logging out the current session.
@@ -413,8 +413,7 @@ export class CurrentUserService {
 	}
 
 	logOutAllSessions(): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
+		return this.http.put(apiPaths.auth.logoutUserAllSessions, {});
 	}
 
 	removeUserDataFromLocalStorage() {
@@ -429,6 +428,20 @@ export class CurrentUserService {
 				return data;
 			}),
 		);
+	}
+
+	handelNavigation({ route }: { route: string }): void {
+		const newVersionRouteForStatic = NEW_VERSION_ROUTES_MAPPER[route];
+		if (newVersionRouteForStatic) {
+			const lang = getCurrentLanguage();
+			window.location.href = `/${lang}${newVersionRouteForStatic}`;
+			return;
+		}
+		this.router.navigate([route]);
+	}
+	redirectToDefaultPage(): void {
+		const defaultPage = this.getUserDefaultPage();
+		this.handelNavigation({ route: defaultPage });
 	}
 
 	getUserDefaultPage(switchToClassicUi = false): string {
@@ -552,18 +565,12 @@ export class CurrentUserService {
 	 * set user's multi-factor authentication true or false
 	 * @returns void
 	 */
-	setMultiFactorAuthentication({
-		isMfaEnabled,
-		isWithHandlingUserDataSetId = true,
-	}: {
-		isMfaEnabled: boolean;
-		isWithHandlingUserDataSetId?: boolean;
-	}): void {
+	setMultiFactorAuthentication({ isMfaEnabled }: { isMfaEnabled: boolean }): void {
 		const currentUserData = this.getUserData();
 		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
 
-		this.setUserData(currentUserData, rememberMe, isWithHandlingUserDataSetId);
+		this.setUserData(currentUserData, rememberMe);
 	}
 
 	canDoActionOnJobApplication(): boolean {
@@ -759,5 +766,9 @@ export class CurrentUserService {
 
 	isLoggedInAndNotJobSeeker(): boolean {
 		return this.isCurrentUserLoggedIn() && this.getUserType() !== USER_TYPES.JOB_SEEKER;
+	}
+
+	isSystemUser(): boolean {
+		return this.getUserType() === USER_TYPES.SYSTEM;
 	}
 }

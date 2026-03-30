@@ -3,6 +3,7 @@
         "cv_required" : "No CV found. Please upload your CV to continue",
         "is_this_your_most_updated_cv" : "Is this your most updated CV?",
         "update_cv": "Updated CV",
+        "referral_relationship": "Referral Relationship",
         "cv_updated_successfully": "CV updated successfully",
         "confirm_your_cv" : "Confirm Your CV",
         "enter_your_password_to_confirm":"Enter your password to confirm",

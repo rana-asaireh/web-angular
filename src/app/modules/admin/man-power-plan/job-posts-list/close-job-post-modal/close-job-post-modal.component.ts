@@ -1,16 +1,18 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-close-job-post-modal',
 	templateUrl: './close-job-post-modal.component.html',
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
-export class CloseJobPostModalComponent {
+export class CloseJobPostModalComponent implements OnInit {
 	@Input() hiringManagers!: string[];
 	@Input() confirmationMessage?: string;
 	@Input() isMoveCandidateAction = false;
@@ -65,9 +67,13 @@ export class CloseJobPostModalComponent {
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,
 	};
+	websiteSettings!: WebsiteSettings;
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private websiteSettingsService: WebsiteSettingsService) {}
 
+	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	}
 	closeJobPost({ closeJob }: { closeJob: boolean }): void {
 		this.formGroup.markAllAsTouched();
 		if (!this.formGroup.valid) {

@@ -139,6 +139,7 @@ export interface CheckListItem {
 	is_exportable?: boolean;
 	salary_scale_units?: SalaryScaleUnit[];
 	is_sensitive_data?: boolean;
+	send_by_email?: SendByEmail;
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
@@ -194,6 +195,7 @@ export interface ActionCategory {
 	__v: number;
 	created_at: Date;
 	updated_at: Date;
+	order?: number;
 }
 
 export interface StageTemplate {
@@ -348,4 +350,12 @@ export interface CriteriaField {
 export interface WeightedFormFieldValue {
 	value: string | number;
 	weight: string | number;
+}
+
+export interface SendByEmail {
+	send_attachment: boolean;
+	roles: string[];
+	emails: string[];
+	custom_email: string | null;
+	officer_ids?: string[];
 }

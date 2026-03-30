@@ -1,9 +1,15 @@
-<span class="d-contents text-capitalize name-container ml-1" *ngIf="actor">
-	{{ (actor.name || (actor | fullName)) + (delegatee ? ('others.comma_v4' | translate) : '') }}
-</span>
-<span class="d-contents name-container ml-1" *ngIf="delegatee">
-	{{ 'others.on_behalf' | translate }}
-	<span class="text-capitalize name-container">
-		{{ user.name || (user | fullName) }}
-	</span>
-</span>
+<hyr-text
+	*ngIf="actor"
+	class="d-contents name-container ml-1"
+	[capitalize]="true"
+	[withTruncate]="withTruncate"
+	[text]="
+		(actor.name || (actor | fullName)) +
+		(delegatee
+			? ('others.comma_v4' | translate) +
+			  ('others.on_behalf' | translate) +
+			  ' ' +
+			  (user.name || (user | fullName))
+			: '')
+	"
+></hyr-text>

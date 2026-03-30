@@ -27,11 +27,12 @@ const routes: Routes = [
 			{
 				path: 'layout',
 				component: EvaluationFormLayoutListComponent,
-				canActivate: [EvaluationFormLayoutListGuard],
+				canActivate: [EvaluationFormLayoutListGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'theme',
 				component: EvaluationFormThemeListComponent,
+				canActivate: [NewVersionNavigationGuard],
 			},
 		],
 	},

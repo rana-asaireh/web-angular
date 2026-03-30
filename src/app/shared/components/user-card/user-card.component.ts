@@ -13,6 +13,7 @@ import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
+import { GlobalSyncService } from '@shared/services/global-sync.service';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -39,6 +40,7 @@ export class UserCardComponent implements OnInit {
 	isJobseekerOnSystemOrRegistration = false;
 	isUserOnSettingsPage = false;
 	userFullName = '';
+	userSettingsRoute = '';
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -47,6 +49,7 @@ export class UserCardComponent implements OnInit {
 		private authService: AuthService,
 		private socketService: SocketService,
 		private rolesService: RolesService,
+		private globalSync: GlobalSyncService,
 	) {}
 
 	ngOnInit(): void {
@@ -83,6 +86,7 @@ export class UserCardComponent implements OnInit {
 			}
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.userSettingsRoute = this.authService.getUserSettingsDefaultRoute();
 		this.checkIfCanShowJobseekerViewButton();
 		this.router.events.subscribe(() => {
 			this.checkCurrentUserPath();
@@ -131,6 +135,7 @@ export class UserCardComponent implements OnInit {
 	}
 
 	logout(): void {
+		this.globalSync.broadcast('auth-change', { redirectTo: '/auth' });
 		const user = this.currentUserService.getUserData();
 		const uaePassEnabledAndUserHasUaeProfileId = !!(
 			this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id
@@ -147,6 +152,7 @@ export class UserCardComponent implements OnInit {
 
 	switchUser(): void {
 		this.authService.toggleUser().subscribe();
+		this.globalSync.broadcast('user-type-change');
 	}
 
 	dropDownButtonClicked(dropdown: NgbDropdown): void {
@@ -158,6 +164,6 @@ export class UserCardComponent implements OnInit {
 	}
 
 	redirectUserToDefaultPage(): void {
-		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
 	}
 }

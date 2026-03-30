@@ -9,6 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FilesService } from '@shared/services/files.service';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { OrgUnitsFormatService } from '@shared/services/org-units-format.service';
 
 @Component({
 	selector: 'hyr-shared-approve-offer-info',
@@ -31,6 +32,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	canShowDetails = false;
 	moveToOfferStageTime: Date | undefined;
 	jobTitle = '';
+	formattedUnits: string[] = [];
 
 	constructor(
 		private router: Router,
@@ -38,6 +40,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		private interviewService: InterviewService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private filesService: FilesService,
+		private orgUnitsFormatService: OrgUnitsFormatService,
 	) {}
 
 	ngOnInit(): void {
@@ -50,6 +53,8 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		}
 		this.findMoveToOfferStageTime();
 		this.setJobTitle();
+		const orgUnits = this.jobApplication?.job_post?.basic_details?.org_structure_units || [];
+		this.formattedUnits = this.orgUnitsFormatService.formatUnits(orgUnits);
 	}
 
 	setJobTitle(): void {
@@ -73,9 +78,8 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 	previewOffer(fileName?: string): void {
 		if (fileName) {
-			this.filesService.downloadFile({
+			this.filesService.openFile({
 				fileKey: encodeURIComponent(fileName),
-				fileName,
 			});
 		}
 	}

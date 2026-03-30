@@ -20,7 +20,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-questionnaire-modal/job-questionnaire-modal.component';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -121,7 +121,7 @@ export class JobDetailsV2Component implements OnInit {
 		} = this.websiteSettingsData || {};
 
 		this.isRecruiter = this.currentUserService.isRecruiter();
-		this.isHiringManager = this.currentUserService.isHiringManager();
+		this.isHiringManager = this.currentUserService.isHiringManager() && !this.currentUserService.isSuperAdmin();
 		this.canShowDetails =
 			this.isHiringManager ||
 			this.currentUserService.isSuperAdmin() ||
@@ -353,7 +353,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
 				this.setRedirectUrlAfterRegistration();
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				this.currentUserService.redirectToDefaultPage();
 				return;
 			}
 			this.openApplyingJobsProcessModal();
@@ -505,7 +505,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	downloadFile(key: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(key)), key);
+		viewFile({ fileKey: key });
 	}
 
 	getJobDetails(id: null | string): any {

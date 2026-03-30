@@ -260,6 +260,8 @@ export class DashboardV2Service {
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
 				referred_by: applicantData?.uploaded_by?.name || '',
+				referral_relationship:
+					applicantData?.jobseeker?.referral_relationship?.translations?.[this.currentLang]?.job_seeker || '',
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -901,9 +903,8 @@ export class DashboardV2Service {
 						isButton: true,
 						icon: 'ri-download-fill',
 						clicked: () => {
-							this.filesService.downloadFile({
+							this.filesService.openFile({
 								fileKey: encodeURIComponent(offer_file),
-								fileName: offer_file,
 							});
 						},
 					},
@@ -1043,6 +1044,10 @@ export class DashboardV2Service {
 			{
 				header: 'dashboard.referred_by',
 				key: 'referred_by',
+			},
+			{
+				header: 'dashboard.referral_relationship',
+				key: 'referral_relationship',
 			},
 			{
 				header: 'dashboard.applied_date',

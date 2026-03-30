@@ -1370,22 +1370,30 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	inviewsStagesChanged(currentStages: Stage[]): void {
-		if (currentStages.length < this.inviewsDropdowns.length) {
-			const deletedDropdowns = this.inviewsDropdowns.filter((dropdown: DynamicInput) => {
-				return !currentStages.some((currentStage: Stage) => {
-					return currentStage._id === dropdown.key.replace('inviews_target_profile', '');
-				});
-			});
-			deletedDropdowns.forEach((dropdown: DynamicInput) => {
-				if (this.form.value?.[dropdown.key]) {
-					this.inviewsDropdownChanged(
-						{ event: { id: this.form.value?.[dropdown.key] }, input: dropdown },
-						true,
-					);
-				}
-			});
+	private removeInviewsFormControls({ targetProfileKey }: { targetProfileKey: string }): void {
+		const inviewsLanguageKey = targetProfileKey?.replace('inviews_target_profile', 'inviews_language');
+		if (this.form?.contains(targetProfileKey)) {
+			this.form.removeControl(targetProfileKey);
 		}
+		if (this.form?.contains(inviewsLanguageKey)) {
+			this.form.removeControl(inviewsLanguageKey);
+		}
+	}
+
+	inviewsStagesChanged(currentStages: Stage[]): void {
+		const currentStageIds = new Set(currentStages.map(stage => stage._id));
+		const deletedDropdowns = this.inviewsDropdowns?.filter((dropdown: DynamicInput) => {
+			const prefix = 'inviews_target_profile';
+			const dropdownStageId =
+				dropdown.key && dropdown.key.startsWith(prefix) ? dropdown.key.slice(prefix.length) : '';
+			return !currentStageIds.has(dropdownStageId);
+		});
+		deletedDropdowns.forEach((dropdown: DynamicInput) => {
+			if (this.form.value?.[dropdown.key]) {
+				this.inviewsDropdownChanged({ event: { id: this.form.value?.[dropdown.key] }, input: dropdown }, true);
+			}
+			this.removeInviewsFormControls({ targetProfileKey: dropdown.key });
+		});
 		this.inviewsDropdowns = currentStages.map(stage => {
 			const targetProfile = this.selectedInviewsData?.[
 				`inviews_target_profile${stage._id}`
@@ -1857,6 +1865,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.value?.internalHiring || this.formInitialValue?.internalHiring || 'both';
 			this.form.controls.internalHiring.patchValue(internalHiringValue);
 			if (this.isHiringProgramEnabled) {
+				const hiringProgram = this.form.value?.hiring_program ?? this.formInitialValue?.hiring_program ?? null;
+				this.form?.controls?.hiring_program?.patchValue(hiringProgram);
 				this.loadHiringPrograms();
 			}
 		}
@@ -1944,9 +1954,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
-
-				if (jobExpiryDate <= new Date()) {
-					this.formInitialValue.jobExpiryDate = generateDateObject(new Date().setDate(this.dayOfTommorow));
+				const todayDate = new Date();
+				if (this.isCopy && jobExpiryDate <= todayDate) {
+					todayDate.setDate(this.dayOfTommorow);
+					const tomorrowNgbDate = generateDateObject(todayDate);
+					this.formInitialValue.jobExpiryDate = tomorrowNgbDate;
+					this.form.get('jobExpiryDate')?.setValue(tomorrowNgbDate);
+				} else if (!this.isCopy && jobExpiryDate <= todayDate) {
+					this.changeValidationMinOnSchema(this.jobExpiryDateSchema, jobExpiryDate);
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
@@ -4060,7 +4075,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
 			// special handling for inviews
 			// special handling for selection criteria
-			const specificSectionsFieldsKeys = { inviews: 'inviews', selection_criteria: 'criteria' };
+			const specificSectionsFieldsKeys: Record<string, string> = {
+				inviews: 'inviews',
+				selection_criteria: 'criteria',
+			};
 			if (specificSectionsFieldsKeys[fieldKey] && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
 				this.disableFormControlsByPrefix({ prefix: specificSectionsFieldsKeys[fieldKey] });
 			}

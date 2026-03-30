@@ -25,19 +25,37 @@
 		>
 		</ng-container>
 	</div>
-	<hyr-button
-		type="btn-secondary"
-		icon="ri-download-line"
-		(clicked)="filesService.downloadFile({ fileKey: encodeURIComponent(document.file) })"
-	>
-	</hyr-button>
-</div>
-
-<ng-template #documentDate let-actionDate="actionDate">
-	<div class="text-color fs-14">
-		<span>{{ 'talent_acquisition.uploaded_date' | translate }}: </span>
-		<span> <hyr-date [date]="actionDate" formatType="date"></hyr-date> </span>
-		<span class="mx-1">{{ 'others.at' | translate }} </span>
-		<span> <hyr-date [date]="actionDate" formatType="time"></hyr-date> </span>
+	<div class="d-flex flex-column align-items-end">
+		<span *ngIf="statusMap[document.status] as status" [ngClass]="[status.class || '', 'font-weight-bold mb-1']">
+			{{ status.label | translate }}
+		</span>
+		<div class="d-flex flex-wrap gap-1">
+			<hyr-button
+				*ngIf="
+					isDeleteDocumentsAllowed &&
+					document?.is_deletable &&
+					(isSuperAdmin || currentUserId === document.created_by._id)
+				"
+				type="btn-outline-danger"
+				icon="ri-delete-bin-fill"
+				(clicked)="deleteDocument.emit({ documentId: document._id })"
+			>
+			</hyr-button>
+			<hyr-button
+				type="btn-secondary"
+				icon="ri-download-line"
+				(clicked)="filesService.openFile({ fileKey: encodeURIComponent(document.file) })"
+			>
+			</hyr-button>
+		</div>
 	</div>
-</ng-template>
+
+	<ng-template #documentDate let-actionDate="actionDate">
+		<div class="text-color fs-14">
+			<span>{{ 'talent_acquisition.uploaded_date' | translate }}: </span>
+			<span> <hyr-date [date]="actionDate" formatType="date"></hyr-date> </span>
+			<span class="mx-1">{{ 'others.at' | translate }} </span>
+			<span> <hyr-date [date]="actionDate" formatType="time"></hyr-date> </span>
+		</div>
+	</ng-template>
+</div>

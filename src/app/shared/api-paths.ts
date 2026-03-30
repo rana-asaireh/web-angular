@@ -34,9 +34,9 @@ export const apiPaths = {
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
-		loginActivityList: `${environment.apiPath}/users/{id}/user-session`,
-		logoutUserSession: `${environment.apiPath}/users/{id}/logout-user-session`,
-		logoutUserAllSessions: `${environment.apiPath}/users/{id}/logout-user-sessions`,
+		loginActivityList: `${environment.apiPath}/users/user-session`,
+		logoutUserSession: `${environment.apiPath}/users/logout-user-session`,
+		logoutUserAllSessions: `${environment.apiPath}/users/logout-user-sessions`,
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
 		deleteAccount: environment.apiPath + '/job-seeker/account',
 		linkedin: environment.apiPath + '/auth/linkedin',
@@ -333,8 +333,8 @@ export const apiPaths = {
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
 			currencies: {
-				list: `${environment.apiPath}/currency`,
-				get: environment.apiPath + '/currency/{id}',
+				list: `${environment.apiPath}/currencies`,
+				get: environment.apiPath + '/currencies/{id}',
 			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
@@ -387,6 +387,9 @@ export const apiPaths = {
 				create: environment.apiPath + '/company-types',
 				delete: environment.apiPath + '/company-types/{id}?type={type}',
 				update: environment.apiPath + '/company-types/{id}?type={type}',
+			},
+			referralRelationship: {
+				list: environment.apiPath + '/referral-relationship?type={type}',
 			},
 			companyClassification: {
 				get: environment.apiPath + '/company-classifications/{id}?type={type}',
@@ -515,12 +518,6 @@ export const apiPaths = {
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
-		internalBenchmarking: {
-			getAll: `${environment.apiPath}/internal-benchmark`,
-			delete: `${environment.apiPath}/internal-benchmark/{id}`,
-			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
-			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
-		},
 		talentAcquisition: {
 			foldersList: `${environment.apiPath}/folders?page={page}&limit={limit}`,
 			getFolder: `${environment.apiPath}/folders/{id}`,
@@ -540,6 +537,8 @@ export const apiPaths = {
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
 			cancelInterview: `${environment.apiPath}/interviews/{id}/cancel`,
+			uploadDocument: `${environment.apiPath}/job-applications/{id}/documents`,
+			deleteDocument: `${environment.apiPath}/job-applications/{id}/documents/{documentId}`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,
@@ -561,6 +560,7 @@ export const apiPaths = {
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
+			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
 			referredCandidates: `${environment.apiPath}/job-seeker/referred-candidates`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
@@ -693,6 +693,7 @@ export const apiPaths = {
 			reOrderChecklistItem:
 				environment.apiPath +
 				'/application-stages/{id}/category/{categoryId}/category-item/{checklistItemId}/reorder/{order}',
+			reOrderCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}/reorder/{order}',
 			getActions: environment.apiPath + '/application-stages/actions',
 			checklistVariables: environment.apiPath + '/application-stages/checklist/variables',
 			documentChecklistItems: `${environment.apiPath}/application-stages/document-checklist-items`,
@@ -701,6 +702,7 @@ export const apiPaths = {
 				list: `${environment.apiPath}/stage-templates`,
 				findById: `${environment.apiPath}/stage-templates/{id}`,
 				create: `${environment.apiPath}/stage-templates`,
+				copy: `${environment.apiPath}/stage-templates/copy-stage-template`,
 				update: `${environment.apiPath}/stage-templates/{id}`,
 				delete: `${environment.apiPath}/stage-templates/{id}`,
 			},
@@ -884,6 +886,10 @@ export const apiPaths = {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
+		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
+		viewFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/view?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
@@ -898,8 +904,6 @@ export const apiPaths = {
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
 		apply: `${environment.apiPath}/candidate-search/apply`,
-		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
-		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
 		bulkInviteEligibleCandidates: `${environment.apiPath}/candidate-search/bulk-invite-eligible-candidates`,
 	},
@@ -1031,7 +1035,7 @@ export const apiPaths = {
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
-		getAll: `${environment.apiPath}/currency`,
+		getAll: `${environment.apiPath}/currencies`,
 	},
 	currencyExchange: {
 		getAll: `${environment.apiPath}/currency-exchange`,
@@ -1085,6 +1089,11 @@ export const apiPaths = {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
 		getModules: `${environment.apiPath}/audit/modules`,
+	},
+	emailLog: {
+		getAll: `${environment.apiPath}/email-logs`,
+		getById: `${environment.apiPath}/email-logs/{id}`,
+		exportExcel: `${environment.apiPath}/email-logs/export`,
 	},
 	careerFairEvents: {
 		getAll: `${environment.apiPath}/career-fair-events`,

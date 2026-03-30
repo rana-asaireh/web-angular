@@ -10,6 +10,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { Subscription } from 'rxjs';
+import { JOB_REQUISITION_TIME_TYPES } from '@shared/constants/dashboard';
 
 @Component({
 	selector: 'hyr-job-requisitions',
@@ -39,11 +40,11 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 			hideTopLabel: true,
 			isNgbRadio: false,
 			values: [
-				{ value: 'all_jobs', label: 'dashboard.all_jobs' },
-				{ value: 'single_jobs', label: 'dashboard.single_jobs' },
+				{ value: JOB_REQUISITION_TIME_TYPES.ALL_JOBS, label: 'dashboard.all_jobs' },
+				{ value: JOB_REQUISITION_TIME_TYPES.SINGLE_JOBS, label: 'dashboard.single_jobs' },
 			],
 		},
-		answer: ['all_jobs'],
+		answer: [JOB_REQUISITION_TIME_TYPES.ALL_JOBS],
 		validations: { exists: true },
 	};
 	selectedSingleJobs: DynamicInput = {
@@ -72,6 +73,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	allDataSubscription: Subscription | undefined;
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
+	JOB_REQUISITION_TIME_TYPES = JOB_REQUISITION_TIME_TYPES;
 	constructor(
 		public mainNavService: MainNavMenuService,
 		private dashboardV2Service: DashboardV2Service,
@@ -129,8 +131,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.dashboardV2Service
 			.getJobstitles({
 				term: event?.data?.term || '',
-				has_closed_vacancies: true,
-				has_recruiters: true,
+				requested_approved: true,
 			})
 			.subscribe(data => {
 				this.selectedSingleJobs = {
@@ -153,5 +154,10 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.mainNavService.hideSlider = false;
 		this.dashboardV2Service.destroyApiCall();
 		this.allDataSubscription?.unsubscribe();
+	}
+	selectedJobsTypeUpdated({ selectedJobsType }: { selectedJobsType: string }) {
+		if (this.formGroup.value.selectedSingleJobs && selectedJobsType === JOB_REQUISITION_TIME_TYPES.ALL_JOBS) {
+			this.requisitionCalculationِApiCall({ params: {} });
+		}
 	}
 }

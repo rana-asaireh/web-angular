@@ -9,7 +9,7 @@
 				else otherFields
 			"
 			class="text-primary cursor-pointer text-underlined"
-			(click)="filesService.downloadFile({ fileKey: extraFieldValue.input.value })"
+			(click)="filesService.openFile({ fileKey: extraFieldValue.input.value })"
 		>
 			{{ 'others.view' | translate }}
 		</div>

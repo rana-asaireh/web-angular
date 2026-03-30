@@ -1,11 +1,10 @@
-FROM node:14.15-buster AS build-stage
+FROM node:16-bullseye AS build-stage
 
 WORKDIR /app
 
-COPY package.json /app/
+COPY package.json package-lock.json /app/
 
-RUN npm install
-RUN npm install -g @angular/cli
+RUN npm ci
 
 ENV PATH="./node_modules/.bin:$PATH"
 

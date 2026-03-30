@@ -542,14 +542,43 @@
 				[itemDetails]="itemObject"
 			></hyr-bcc-stakeholder>
 		</div>
-		<div class="col-12 p-4 border-top" *ngIf="form && form.value?.inputTypes === DYNAMIC_DOCUMENT">
+		<div class="col-12 p-4 border-top" *ngIf="form && canUpdateApprovers">
 			<label class="font-weight-bolder mb-2">
 				{{ 'settings.stages_builder.send_by_email' | translate }}
 			</label>
-			<hyr-dynamic-input-painter
-				[inputData]="dynamicDocEmailsInput"
-				[formGroup]="form"
-			></hyr-dynamic-input-painter>
+			<div class="d-flex flex-column">
+				<div class="d-flex align-items-start mb-2">
+					<div class="col-3 p-0">{{ 'settings.stages_builder.emails' | translate }}</div>
+					<hyr-dynamic-input-painter
+						*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT || form.value.document"
+						class="col-9 px-0 d-flex justify-content-end"
+						[inputData]="sendAttachmentInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
+				</div>
+				<hyr-dynamic-input-painter
+					[inputData]="sendByEmailValues"
+					[formGroup]="form"
+					(dropDownChanged)="sendByEmailValuesChanged($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="shouldShowSendByEmailOfficers"
+					[inputData]="sendByEmailOfficerInput"
+					[formGroup]="form"
+					class="mt-2"
+				></hyr-dynamic-input-painter>
+				<div class="d-flex flex-column gap-2 mt-2">
+					<hyr-dynamic-input-painter
+						[inputData]="sendCustomEmailToggleInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						*ngIf="form.value?.send_custom_email_enabled"
+						[inputData]="sendByEmailTemplateInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

@@ -71,22 +71,23 @@
 		</hyr-application-stages>
 	</div>
 
-	<div class="d-flex flex-wrap flex-xl-nowrap row-gap-2 no-gutters">
+	<div *ngIf="!isLoading" class="d-flex flex-wrap flex-xl-nowrap row-gap-2 no-gutters">
 		<div class="user-info-container w-xl-100">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column flex-md-row gap-1 p-3">
 						<div>
 							<hyr-profile-image
+								[objectFit]="'object-fit-cover'"
 								[profileLink]="application?.jobseeker?.profile_picture"
 								[height]="159"
 								[width]="159"
 								[defaultUserImageFont]="45"
 							>
 							</hyr-profile-image>
-
-							<hyr-rating [showText]="true" [classes]="['fs-25']" [rate]="profile?.total_rating || 0">
-							</hyr-rating>
+							<div class="d-block d-xl-none d-xxl-block">
+								<ng-container *ngTemplateOutlet="profileRatingTemplate"></ng-container>
+							</div>
 						</div>
 
 						<div class="d-flex flex-column">
@@ -136,6 +137,13 @@
 
 
 
+
+
+
+
+
+
+
 								}}<span
 									*ngIf="
 										application?.jobseeker?.current_country_of_residence &&
@@ -152,6 +160,9 @@
 								<hyr-social-media-buttons [profile]="profile"></hyr-social-media-buttons>
 							</div>
 						</div>
+					</div>
+					<div class="d-none d-xl-block d-xxl-none px-3 pb-3 mt-n3">
+						<ng-container *ngTemplateOutlet="profileRatingTemplate"></ng-container>
 					</div>
 					<h5 class="p-3 border-top border-bottom m-0">
 						{{ 'talent_acquisition.contact_information' | translate }}
@@ -244,7 +255,6 @@
 		</div>
 		<div class="pl-xl-3 w-100">
 			<hyr-application-sub-stages
-				*ngIf="!isLoading"
 				[applicationId]="applicationId"
 				[stageToView]="stageToView"
 				[stages]="stages"
@@ -258,3 +268,7 @@
 		</div>
 	</div>
 </div>
+
+<ng-template #profileRatingTemplate>
+	<hyr-rating [showText]="true" [classes]="['fs-25']" [rate]="profile?.total_rating || 0"> </hyr-rating>
+</ng-template>

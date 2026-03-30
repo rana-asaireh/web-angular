@@ -3,15 +3,20 @@
         "client_email":"البريد الإلكتروني للعميل",
         "project_id":"معرف المشروع",
         "private_key":"المفتاح السري",
+        "display_salary_scale_in_shared_applications" : "عرض هيكل سلم الرواتب في الطلبات المشتركة",
         "processor_id":"معرف المعالج",
         "location":"الموقع",
-        "google_ai_cv_parser":"محلل السيرة الذاتية لذكاء جوجل الاصطناعي",
-        "use_google_ai_as_primary":"استخدام ذكاء جوجل الاصطناعي أولًا",
+        "groq_ai_cv_parser":"محلل السيرة الذاتية لذكاء جروك الاصطناعي",
+        "use_groq_ai_as_primary":"استخدام ذكاء جروك الاصطناعي أولًا",
+        "api_link": "رابط API",
+        "api_key": "مفتاح API",
         "delete_records_by_ids" : "حذف السجلات بواسطة المعرفات",
         "delete_records" : "حذف السجلات",
         "ids_deleted_successfully" : "تم حذف المعرفات بنجاح",
         "you_are_about_to_permanently_delete":"أنت على وشك حذف العناصر من النظام بشكل دائم. لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد عن طريق إدخال كلمة المرور الخاصة بك أدناه",
         "enable_all_applicants_score_view" :"تفعيل عرض درجات جميع المتقدمين",
+        "enable_interview_type_selection_for_hiring_manager" :"تمكين اختيار نوع المقابلة لمدير التوظيف",
+        "allow_hiring_managers_group_as_interviewers" : "السماح لمسؤولي التوظيف باختيار مجموعة مديري التوظيف كمقابلين",
         "power_bi_api_key": "مفتاح واجهة برمجة التطبيقات لـ Power BI",
         "power_bi": "Power BI",
         "power_bi_api_key_successfully_generated": "تم إنشاء مفتاح Power BI API بنجاح",
@@ -127,6 +132,7 @@
         "offer_letters_settings": "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
         "rejected_and_expired_offers_reshare_enabled": "تمكين إعادة مشاركة العروض المرفوضة والمنتهية",
+        "recruiter_notification_offer_approval": "تفعيل إشعار مسؤول التوظيف عند الموافقة على العرض الوظيفي",
         "company_domain": "دومين الشركة",
         "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "fake_emails_restriction": "تقييد نطاقات البريد الإلكتروني الوهمية",
@@ -414,6 +420,21 @@
             "complete_percent":"نسبة الاكتمال",
             "download_report": "تنزيل التقرير"
         },
-        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول"
+        "share_rejection_reason_enabled": "تفعيل سبب الرفض في رسالة عدم القبول",
+        "email_log": {
+            "title": "سجل البريد الإلكتروني",
+            "subject": "الموضوع",
+            "receiver_name": "اسم المستلم",
+            "email": "البريد الإلكتروني",
+            "status": "الحالة",
+            "sent_at": "تاريخ الإرسال",
+            "view": "عرض",
+            "delivered": "تم الإرسال",
+            "failed": "فشل الإرسال",
+            "cancelled": "تم الإلغاء",
+            "pending": "قيد الانتظار",
+            "export_to_excel": "تصدير إلى اكسل",
+            "content": "المحتوى"
+        }
     }
 }

@@ -16,6 +16,7 @@
 					itemClassesDependingOnLevelNumber[levelNumber],
 					isActiveChild(child) ? activeItemClassesDependingOnLevelNumber[levelNumber]  : 'bg-primary-10-hover text-primary-hover',
 				]"
+				style="height: 56.8px"
 			>
 				<span *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
 					{{ child.title | translate }}
