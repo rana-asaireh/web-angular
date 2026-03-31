@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { UsersEmailsData } from '@shared/models/system-users.model';
-import { TechnicalSettings } from '@shared/models/technical-settings';
 import { ExportableField, IncludedExecludedFieldsList } from '@shared/models/exportable-fields.model';
 
 @Injectable({
@@ -31,18 +30,6 @@ export class TechnicalSettingsService {
 					return data;
 				}),
 			);
-	}
-
-	renewSystemRemainingDays({
-		system_remaining_days,
-	}: {
-		system_remaining_days: number;
-	}): Observable<TechnicalSettings> {
-		return this.http.patch(apiPaths.technical_settings.systemRemainingDays, { system_remaining_days }).pipe(
-			map((data: any) => {
-				return data as TechnicalSettings;
-			}),
-		);
 	}
 
 	getFieldsTemplate({

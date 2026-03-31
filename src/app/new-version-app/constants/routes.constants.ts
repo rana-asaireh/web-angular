@@ -102,6 +102,9 @@ export const OLD_PATHS = {
 	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
 	ALERT_TEMPLATES: '/admin/alert-templates',
+
+	// System Admin
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
 export const NEW_PATHS = {
@@ -205,6 +208,9 @@ export const NEW_PATHS = {
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
 	ALERT_TEMPLATES: '/settings/alert-templates',
+
+	// System Admin
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -309,4 +315,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
 	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
+
+	// System Admin
+	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 };

@@ -362,7 +362,7 @@ export class InterviewItemComponent implements OnInit {
 		// if interview time hasn't passed yet set number of days until interview
 		this.daysUntilInterview =
 			this.interviewDate >= now && differenceInMSeconds > this.msPerDay
-				? getDifferenceInDays(this.interviewDate, now)
+				? getDifferenceInDays({ date1: this.interviewDate, date2: now })
 				: 0;
 		this.loadInterviewActions();
 		this.interviewTimeStr = this.formatSlotTime(

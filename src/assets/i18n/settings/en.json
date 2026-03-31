@@ -2182,5 +2182,11 @@
     "copied":"Copied",
     "unable_to_copy_link":"Unable to copy link",
     "unable_to_copy":"Unable to copy",
-    "update": "Update"
+    "update": "Update",
+    "subscription_details": "Subscription Details",
+    "expiry_date": "Expiry Date",
+    "phone": "Mob",
+    "account_manager": "Account Manager",
+    "start_date": "Start Date",
+    "value_days_remaining": "{{value}} Days Remaining"
 }}
