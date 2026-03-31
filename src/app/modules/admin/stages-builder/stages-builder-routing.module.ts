@@ -13,7 +13,11 @@ import { StagesBuilderGuard } from './guards/stages-builder.guard';
 import { StagesTemplatesListComponent } from './stages-templates/stages-templates-list/stages-templates-list.component';
 
 const routes: Routes = [
-	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard, StagesBuilderGuard] },
+	{
+		path: '',
+		component: StagesBuilderComponent,
+		canActivate: [ListGuard, StagesBuilderGuard, NewVersionNavigationGuard],
+	},
 	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard, StagesBuilderGuard] },
 	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard, StagesBuilderGuard] },
 	{
