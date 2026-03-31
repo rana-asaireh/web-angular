@@ -64,7 +64,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 		let isValid = true;
 
 		Object.keys(fields).forEach(fieldKey => {
-			if (!fields[fieldKey]) {
+			if (fields[fieldKey] !== null && fields[fieldKey] !== undefined && fields[fieldKey] !== '') {
 				const fieldInput = this.form.get(fieldKey);
 				fieldInput?.setErrors({ required: true });
 				fieldInput?.markAsTouched();

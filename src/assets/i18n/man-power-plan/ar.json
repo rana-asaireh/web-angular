@@ -389,6 +389,10 @@
         "please_hold_on_a_moment": "يرجى الانتظار لحظة",
         "educations": "التعليم",
         "certificates": "الشهادات",
-        "no_description_generated": "لم يتم إنشاء وصف، يرجى المحاولة مرة أخرى باستخدام مدخلات مختلفة"
+        "no_description_generated": "لم يتم إنشاء وصف، يرجى المحاولة مرة أخرى باستخدام مدخلات مختلفة",
+        "ai_job_description_generator": "مولد الوصف الوظيفي باستخدام الذكاء الاصطناعي",
+        "generate_ai_description": "إنشاء وصف وظيفي باستخدام الذكاء الاصطناعي",
+        "ai_job_description_generator_desc": "دع الذكاء الاصطناعي ينشئ وصفًا وظيفيًا جذابًا بناءً على مدخلاتك",
+        "translate_job_description": "ترجمة الوصف الوظيفي"
     }
 }
