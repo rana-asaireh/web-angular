@@ -91,7 +91,7 @@ export const OLD_PATHS = {
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 
 	//System Admin
-	CURRENCY_RATES: '/system-admin/currency-rates',
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 };
 
 export const NEW_PATHS = {
@@ -184,7 +184,7 @@ export const NEW_PATHS = {
 	STAGES_BUILDER: '/settings/stages-builder',
 
 	//System Admin
-	CURRENCY_RATES: '/system-admin/currency-rates',
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -278,5 +278,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 
 	//System Admin
-	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
+	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
 };
