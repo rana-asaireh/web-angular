@@ -101,6 +101,9 @@ export const OLD_PATHS = {
 	COMPANY_CLASSIFICATION: '/admin/dropdown-values/multi-employer/company-classifications',
 	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
 };
 
 export const NEW_PATHS = {
@@ -203,6 +206,9 @@ export const NEW_PATHS = {
 	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -299,11 +305,13 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
 	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
-
 	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 	// employer lookups
 	[OLD_PATHS.COMPANY_SIZE]: NEW_PATHS.COMPANY_SIZE,
 	[OLD_PATHS.COMPANY_CLASSIFICATION]: NEW_PATHS.COMPANY_CLASSIFICATION,
 	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
+
+	//System Admin
+	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
 };
