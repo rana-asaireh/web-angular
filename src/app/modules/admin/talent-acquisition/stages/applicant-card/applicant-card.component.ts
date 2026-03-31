@@ -39,6 +39,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() query: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() activeStage!: Stage;
+	@Input() isCourseApplicationSide = false;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 
@@ -182,9 +183,16 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	openApplication(): void {
 		if (this.openApplicationDetails) {
 			if (this.canViewApplicantDetails) {
-				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`], {
-					queryParams: this.query,
-				});
+				this.router.navigate(
+					[
+						`/admin/talent-acquisition/${
+							this.isCourseApplicationSide ? 'course-application-details' : 'application-details'
+						}/${this.applicantData._id}`,
+					],
+					{
+						queryParams: this.query,
+					},
+				);
 			}
 		} else {
 			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {

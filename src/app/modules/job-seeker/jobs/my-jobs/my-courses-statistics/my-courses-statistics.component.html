@@ -1,0 +1,16 @@
+<div class="d-flex flex-wrap no-gutters row-gap-2 mt-4 mx-lg-n2 text-left">
+	<div class="col-lg-6 col-xl-3 px-0 px-lg-2" *ngFor="let statisticsItem of statistics">
+		<hyr-analytics-info-card
+			[info]="{count:statisticsItem.size,description: statisticsItem?.translations?.[currentUserLanguage]?.name || 'man_power_plan.courses' | translate,background:'bg-white',rounded:true,countTextColor: statisticsItem.color,alignItems:'align-items-center' }"
+		>
+			<ng-template #itemTemplate>
+				<div
+					[ngClass]="[statisticsItem.background, statisticsItem.color]"
+					class="d-flex justify-content-center align-items-center icon-container rounded-lg fs-20"
+				>
+					<i class="ri-list-check-2"></i>
+				</div>
+			</ng-template>
+		</hyr-analytics-info-card>
+	</div>
+</div>

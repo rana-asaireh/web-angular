@@ -16,6 +16,7 @@ import {
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-edit-approvers-modal',
@@ -74,6 +75,7 @@ export class EditApproversModalComponent implements OnInit {
 	onSubmit(): void {
 		this.form.markAllAsTouched();
 		if (this.form.invalid) {
+			scrollToFirstInvalidControl();
 			return;
 		}
 		const formValue = this.form.getRawValue();
@@ -159,11 +161,13 @@ export class EditApproversModalComponent implements OnInit {
 		const customEmail: string | null = Array.isArray(formCheckList?.send_by_email_template)
 			? formCheckList.send_by_email_template[0] ?? null
 			: formCheckList?.send_by_email_template ?? null;
+		const officerIds: string[] = formCheckList?.send_by_email_officers || [];
 		return {
 			send_attachment: !!formCheckList?.send_attachment,
 			roles,
 			emails,
 			custom_email: customEmail,
+			...(officerIds.length && { officer_ids: officerIds }),
 		};
 	}
 }

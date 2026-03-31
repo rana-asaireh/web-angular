@@ -4,7 +4,7 @@
  * @param object object - Blob object to download
  */
 
-import { IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { EXCEL_EXTENSIONS, IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 import { getCurrentLanguage } from './helpers';
 import { apiPaths } from '@shared/api-paths';
 
@@ -19,23 +19,27 @@ export function downloadFileUsingBlob(fileName: string, object: any): void {
 
 /**
  * Download blob file by generating a psudo anchor with link to download
- * @param fileName fileUlr - fileUlr
- * @param fileName fileName - fileName
+ * @param fileKey fileKey
  */
 
-export function downloadFile(fileUlr: string, fileName?: string): void {
-	const a = document.createElement('a');
-	a.href = fileUlr;
-	if (fileName) {
-		a.download = fileName;
-	}
-	a.target = '_blank';
-	a.click();
-}
-
-export function viewFile({ fileKey }: { fileKey: string }): void {
+export function downloadFile({ fileKey }: { fileKey: string }): void {
 	const lang = getCurrentLanguage();
 	window.open(apiPaths.files.downloadFile({ fileKey, lang }), '_blank');
+}
+
+/**
+ * Opens a preview of the file in a new tab
+ *
+ * @param fileKey
+ */
+export function viewFile({ fileKey }: { fileKey: string }): void {
+	const lang = getCurrentLanguage();
+	const fileExtension = getFileExtension({ fileKey });
+	if (fileExtension && EXCEL_EXTENSIONS.includes(fileExtension)) {
+		window.open(apiPaths.files.downloadFile({ fileKey, lang }), '_blank');
+	} else {
+		window.open(apiPaths.files.viewFile({ fileKey, lang }), '_blank');
+	}
 }
 
 export function isVideo(file: string): boolean {

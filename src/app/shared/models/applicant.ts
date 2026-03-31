@@ -272,6 +272,7 @@ export interface Applicant {
 	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
 	salary_scale_units: SalaryScaleUnit[];
+	psychometric_assessment_score?: number;
 }
 
 export interface SharedWithAgency {

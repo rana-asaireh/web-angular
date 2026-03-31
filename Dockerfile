@@ -1,10 +1,10 @@
-FROM node:14.15-buster AS build-stage
+FROM node:16-bullseye AS build-stage
 
 WORKDIR /app
 
 COPY package.json /app/
 
-RUN npm install
+RUN npm install --legacy-peer-deps
 RUN npm install -g @angular/cli
 
 ENV PATH="./node_modules/.bin:$PATH"

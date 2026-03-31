@@ -357,4 +357,5 @@ export interface SendByEmail {
 	roles: string[];
 	emails: string[];
 	custom_email: string | null;
+	officer_ids?: string[];
 }

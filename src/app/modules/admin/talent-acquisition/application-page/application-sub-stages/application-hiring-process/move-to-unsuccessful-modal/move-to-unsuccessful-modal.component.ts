@@ -21,6 +21,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage: Stage | null = null;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	@Input() shareRejectionReasonEnabled!: boolean;
+	@Input() isCourseApplicationSide = false;
 	alertTemplate?: AlertTemplate;
 	modalSchema!: ModalWrapper;
 	emailTemplate: AlertTemplate = {

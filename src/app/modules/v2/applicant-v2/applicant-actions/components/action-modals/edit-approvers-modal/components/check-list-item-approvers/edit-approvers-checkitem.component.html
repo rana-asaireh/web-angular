@@ -32,6 +32,12 @@
 					*ngIf="sendByEmailValuesInput"
 					[inputData]="sendByEmailValuesInput"
 					[formGroup]="formGroup"
+					(dropDownChanged)="sendByEmailValuesChanged($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="shouldShowSendByEmailOfficers && sendByEmailOfficerInput"
+					[inputData]="sendByEmailOfficerInput"
+					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
