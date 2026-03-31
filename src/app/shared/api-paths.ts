@@ -66,6 +66,9 @@ export const apiPaths = {
 		},
 	},
 	admin: {
+		course: {
+			getItem: environment.apiPath + '/courses/{id}',
+		},
 		users: {
 			list: environment.apiPath + '/admins',
 			create: environment.apiPath + '/admins',
@@ -559,6 +562,7 @@ export const apiPaths = {
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
+			uploadCandidateCVForCourse: `${environment.apiPath}/course-applications/apply-for-jobseeker`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
@@ -862,6 +866,7 @@ export const apiPaths = {
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,

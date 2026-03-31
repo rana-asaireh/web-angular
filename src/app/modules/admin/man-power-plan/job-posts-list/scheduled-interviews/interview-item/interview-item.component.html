@@ -18,7 +18,12 @@
 				</div>
 				<div>
 					<span class="text-color text-truncate-sm-one-line">
-						{{ 'talent_acquisition.for_the_position_of' | translate }}:
+						<ng-container *ngIf="!isCourseApplication">
+							{{ 'talent_acquisition.for_the_position_of' | translate }}:
+						</ng-container>
+						<ng-container *ngIf="isCourseApplication">
+							{{ 'talent_acquisition.for_the_course' | translate }}:
+						</ng-container>
 						<span class="tooltip-sm-none" [ngbTooltip]="jobTitle | viewToolTip">
 							{{ jobTitle }}
 						</span>
@@ -156,8 +161,12 @@
 				<div class="d-flex gap-1">
 					<hyr-button
 						type="btn-outline-dark-primary"
-						label="talent_acquisition.view_job_details"
-						(clicked)="redirectToJobDetails()"
+						[label]="
+							isCoursePost
+								? 'talent_acquisition.view_course_details'
+								: 'talent_acquisition.view_job_details'
+						"
+						(clicked)="redirectToPostDetails()"
 					>
 					</hyr-button>
 					<hyr-button
@@ -181,20 +190,33 @@
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap text-left py-4">
 			<div class="col-12 col-md-6" [ngClass]="[isShowInterviewDetails ? 'col-border-separator' : '']">
-				<h5 class="mb-4 fs-18">{{ 'talent_acquisition.job_details' | translate }}</h5>
+				<h5 class="mb-4 fs-18" *ngIf="isCourseApplication">
+					{{ 'talent_acquisition.course_details' | translate }}
+				</h5>
+				<h5 class="mb-4 fs-18" *ngIf="!isCourseApplication">
+					{{ 'talent_acquisition.job_details' | translate }}
+				</h5>
 				<div class="mt-3">
-					<span class="text-capitalize font-weight-bold">{{
-						'talent_acquisition.position' | translate
-					}}</span>
+					<span class="text-capitalize font-weight-bold"
+						><ng-container *ngIf="isCourseApplication">
+							{{ 'talent_acquisition.course_name' | translate }}
+						</ng-container>
+						<ng-container *ngIf="!isCourseApplication">
+							{{ 'talent_acquisition.position' | translate }}
+						</ng-container></span
+					>
 					<p class="pt-1 text-color p-0 col-7 d-flex">
 						<span class="text-truncate-lg-one-line tooltip-lg-none" [ngbTooltip]="jobTitle | viewToolTip">{{
 							jobTitle
 						}}</span>
 						<span
 							class="ml-1 text-primary cursor-pointer text-underlined p-0 col-auto"
-							(click)="redirectToJobDetails()"
+							(click)="redirectToPostDetails()"
 						>
-							{{ 'talent_acquisition.view_job' | translate }}
+							{{
+								(isCoursePost ? 'talent_acquisition.view_course' : 'talent_acquisition.view_job')
+									| translate
+							}}
 						</span>
 					</p>
 				</div>

@@ -82,6 +82,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
 	@Input() isMoveSharedApplicant = false;
+	@Input() isCourseApplicationSide = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -479,6 +480,16 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
 			},
 			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_COURSE_DETAILS,
+				icon: 'ri-briefcase-4-fill',
+				type: 'custom',
+				action: () => {
+					window.open(`${this.language}/public/courses/${this.applicantData.job_post._id}`, '_self');
+				},
+				label: 'talent_acquisition.view_course_details',
+				isAllowed: true,
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 				icon: 'ri-file-2-fill',
 				type: 'custom',
@@ -686,14 +697,27 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
-	rejectCandidate(reason: {
-		rejection_reason: string;
-		caused_by: string;
+	rejectCandidate({
+		reason,
+		caused_by,
+		rejection_reason,
+		notify_candidate,
+		share_rejection_reason,
+	}: {
 		reason?: string;
+		caused_by: string;
+		rejection_reason: string;
 		notify_candidate: boolean;
 		share_rejection_reason?: boolean;
 	}): void {
-		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
+		const payload = {
+			reason,
+			caused_by,
+			rejection_reason,
+			notify_candidate,
+			share_rejection_reason: !!share_rejection_reason,
+		};
+		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, payload).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 			});
@@ -968,6 +992,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		ref.componentInstance.enableNotifyCandidate = true;
 		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
+		ref.componentInstance.isCourseApplicationSide = this.isCourseApplicationSide;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);
@@ -1152,7 +1177,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	callIsAllowedCheck() {
 		this.generatedActions.forEach((action, index) => {
-			this.generatedActions[index].isAllowed = this.isAllowedCheck[action.key]();
+			this.generatedActions[index].isAllowed = this.isAllowedCheck?.[action.key]?.() ?? true;
 		});
 	}
 }

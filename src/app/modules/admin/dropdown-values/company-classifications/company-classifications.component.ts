@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-company-classifications',
@@ -8,4 +9,5 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class CompanyClassificationsComponent {
 	apiPathsObject = apiPaths.admin.dropdownValues.companyClassification;
+	dropdownValues = DROPDOWN_VALUES;
 }

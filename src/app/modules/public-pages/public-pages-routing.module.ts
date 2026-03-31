@@ -12,10 +12,22 @@ import { SwitchToDelegatedUserRolesGuard } from '@v2/delegation/guards/switch-to
 import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
 import { DelegationFeatureGuard } from '@v2/delegation/guards/delegation-feature.guard';
 import { ReferenceCheckFeedbackFormComponent } from '@modules/public-pages/reference-check-feedback-form/reference-check-feedback-form.component';
+import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
 const routes: Routes = [
-	{ path: '', component: PublicAllJobsComponent },
-	{ path: 'details/:id', component: JobDetailsComponent },
+	{
+		path: '',
+		component: PublicAllJobsComponent,
+		canActivate: [ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
+	{
+		path: 'details/:id',
+		component: JobDetailsComponent,
+		canActivate: [ScreenVisibilityGuard],
+		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
+	},
 	{ path: 'survey/:id', component: FillSurveyComponent },
 	{ path: 'shared-action', component: QuickSharedApproveComponent },
 	{ path: 'shared-profile-action', component: QuickSharedApproveComponent },
