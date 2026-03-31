@@ -100,6 +100,7 @@ export const OLD_PATHS = {
 	COMPANY_SIZE: '/admin/dropdown-values/multi-employer/company-sizes',
 	COMPANY_CLASSIFICATION: '/admin/dropdown-values/multi-employer/company-classifications',
 	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
+	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
 };
 
 export const NEW_PATHS = {
@@ -201,6 +202,7 @@ export const NEW_PATHS = {
 	COMPANY_SIZE: '/settings/lookups/employer/company-sizes',
 	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
+	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -303,4 +305,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.COMPANY_SIZE]: NEW_PATHS.COMPANY_SIZE,
 	[OLD_PATHS.COMPANY_CLASSIFICATION]: NEW_PATHS.COMPANY_CLASSIFICATION,
 	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
+	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
 };
