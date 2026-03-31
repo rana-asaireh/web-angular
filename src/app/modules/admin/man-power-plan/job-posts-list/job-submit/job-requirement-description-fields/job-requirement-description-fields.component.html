@@ -4,7 +4,7 @@
 			<div class="w-100">
 				<div
 					class="d-flex justify-content-between rounded-lg bg-fade w-100 p-3 align-items-center mb-3"
-					*ngIf="isPrimaryLanguage && websiteSettings.ai_job_description_generator_enabled"
+					*ngIf="isPrimaryLanguage && websiteSettings?.ai_job_description_generator_enabled"
 				>
 					<div class="d-flex">
 						<div class="bg-primary-10 rounded-lg p-3 mr-3">
@@ -39,7 +39,7 @@
 					<hyr-button
 						*ngIf="
 							isPrimaryLanguage &&
-							websiteSettings.ai_job_description_generator_enabled &&
+							websiteSettings?.ai_job_description_generator_enabled &&
 							generatedDescription
 						"
 						label="man_power_plan.translate_job_description"
