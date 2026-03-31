@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-post-translation-fields',
@@ -17,6 +18,7 @@ export class JobPostTranslationFieldsComponent {
 	@Input() selectedLanguage = '';
 	@Input() isLoading = false;
 	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() changeLanguage = new EventEmitter<any>();
 
 	title: InputBase<string> = new TextBox({

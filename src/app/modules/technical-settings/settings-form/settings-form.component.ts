@@ -2004,6 +2004,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
+		key: 'ai_job_description_generator_enabled',
+		label: 'technical_settings.ai_job_description_generator_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -2173,6 +2182,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_evaluation_form_stages_under_offer,
 				reminder_working_days_management,
 				selected_checklist_items_under_offer,
+				ai_job_description_generator_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2464,6 +2474,7 @@ export class SettingsFormComponent implements OnInit {
 			this.setShlSettingsFormValues({ formValue, shlSettings: shl_settings });
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
 				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
 					dayIndex => dayIndex?.toString(),
@@ -2863,6 +2874,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				selected_checklist_items_under_offer,
+				ai_job_description_generator_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -3167,6 +3179,7 @@ export class SettingsFormComponent implements OnInit {
 					excluded_dates: Object.values(this.selectSpecificDatesToSkipReminders.config?.selectedDates || {}),
 				},
 				selected_checklist_items_under_offer,
+				ai_job_description_generator_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
