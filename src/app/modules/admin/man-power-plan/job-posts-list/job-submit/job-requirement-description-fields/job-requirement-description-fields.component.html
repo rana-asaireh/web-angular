@@ -70,7 +70,11 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="visibilityFormStatus?.jobRequirements" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="visibilityFormStatus?.jobRequirements && !generatingDescription"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">
