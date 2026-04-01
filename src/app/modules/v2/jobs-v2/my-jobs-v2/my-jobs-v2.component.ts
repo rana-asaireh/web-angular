@@ -57,7 +57,7 @@ export class MyJobsV2Component implements OnInit {
 			page,
 			lang: this.userService.getCurrentLanguage(),
 		};
-		this.jobsService.getMyJobs(this.params).subscribe(data => {
+		this.jobsService.getMyJobs(this.userService.getUserData().user._id, this.params).subscribe(data => {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.myJobsList = this.filtersV2Service.formatElasticHits(data.hits);
