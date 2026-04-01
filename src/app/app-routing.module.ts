@@ -441,6 +441,7 @@ const routes: Routes = [
 			initialNavigation: 'disabled',
 			scrollPositionRestoration: 'enabled',
 			scrollOffset: [0, 0],
+			paramsInheritanceStrategy: 'always',
 		}),
 	],
 	exports: [RouterModule],
