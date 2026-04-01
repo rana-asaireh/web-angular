@@ -90,6 +90,7 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	AGENCY_EMPLOYEE: '/agency/agency-details/:id/employees',
+	AGENCY_ADMIN_EMPLOYEE: '/agency/details/:id/employees',
 };
 
 export const NEW_PATHS = {
@@ -273,4 +274,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.AGENCY_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
+	[OLD_PATHS.AGENCY_ADMIN_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
 };
