@@ -96,7 +96,7 @@ export const OLD_PATHS = {
 	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
 	FOLDERS: '/admin/talent-acquisition/folders',
-	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
+	EVALUATION_FORM_THEME: '/admin/evaluation-form/theme',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	ALERT_TEMPLATES: '/admin/alert-templates',
