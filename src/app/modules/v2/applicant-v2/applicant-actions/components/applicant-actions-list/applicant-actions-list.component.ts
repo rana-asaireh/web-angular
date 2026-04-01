@@ -758,16 +758,17 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const limitPage = limit || 10;
 		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: limitPage }).pipe(
 			map(data => {
-				if (isCreate && this.folderList?.docs && page !== 1) {
-					this.folderList.docs.unshift(data.docs[0]);
+				if (this.folderList?.docs && pageToSend !== 1) {
+					if (isCreate) {
+						this.folderList.docs.unshift(data.docs[0]);
+					}
 					this.folderList = {
 						...data,
-						docs: [...data.docs, ...this.folderList.docs],
+						docs: [...this.folderList.docs, ...data.docs],
 					};
 				} else {
 					this.folderList = data;
 				}
-				return this.folderList;
 			}),
 		);
 	}
