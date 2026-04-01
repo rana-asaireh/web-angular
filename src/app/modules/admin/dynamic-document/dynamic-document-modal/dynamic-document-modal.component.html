@@ -11,7 +11,7 @@
 		<ng-template #buttonsTemplate>
 			<hyr-button
 				(clicked)="saveDocument()"
-				*ngIf="!readOnly"
+				*ngIf="!readOnly && allowSaveForLater"
 				label="others.save_for_later"
 				[disabled]="isLoading"
 			></hyr-button>

@@ -1332,6 +1332,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.currentStage = this.currentStage;
 		modal.componentInstance.hospital = this.itemValue?.hospital;
 		modal.componentInstance.addSignature = this.isSignatureRequiredForUser();
+		modal.componentInstance.allowSaveForLater = this.checklistItemService.isCurrentUserIncharge({
+			checklistItem: this.item,
+		});
 		modal.componentInstance.formSubmitted.subscribe({
 			next: (result: {
 				answer: any;
