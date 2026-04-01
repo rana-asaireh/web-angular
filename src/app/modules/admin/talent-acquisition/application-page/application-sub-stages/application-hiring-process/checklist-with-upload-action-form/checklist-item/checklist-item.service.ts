@@ -231,13 +231,18 @@ export class ChecklistItemService {
 			.map(([role]) => role);
 		return checklistItem.can_confirm
 			?.filter(level =>
-				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+				[
+					CHECKLIST_STATUS_CODE.ACCEPTED,
+					CHECKLIST_STATUS_CODE.CONFIRMED,
+					CHECKLIST_STATUS_CODE.REJECTED,
+				].includes(level?.approved),
 			) // approved true or false
-			?.some(
-				level =>
+			?.some(level => {
+				return (
 					level.approvers?.some(inchargeUser => allowedRoles.includes(inchargeUser)) ||
-					level.officer_approvers?.some(officer => this.userId === officer._id),
-			);
+					level.officer_approvers?.some(officer => this.userId === officer._id)
+				);
+			});
 	}
 
 	isChecklistCompleted({ item }: { item: CheckListItem }): boolean {
