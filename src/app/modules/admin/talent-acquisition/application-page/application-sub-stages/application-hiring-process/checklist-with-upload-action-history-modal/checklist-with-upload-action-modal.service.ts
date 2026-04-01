@@ -56,7 +56,6 @@ export class ChecklistWithUploadActionModalService {
 					checklistValues: checklistValuesForCategory,
 					withFilteration,
 					isCompletedActionsView: true,
-					shouldCheckStatus: true,
 				});
 			})
 			.filter((category): category is ActionCategory => !!category);
