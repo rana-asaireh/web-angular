@@ -156,7 +156,9 @@ export class InterviewItemComponent implements OnInit {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.currentUserId = this.currentUserService.getUserData().user._id;
-		this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
+		if (this.interview.details?.timezone) {
+			this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
+		}
 		this.loadWebsiteSettings();
 		this.checkPermissions();
 		this.formatInterviewerStr();
