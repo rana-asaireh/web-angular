@@ -34,13 +34,13 @@ export class AILLMService {
 		const { overview, responsibilities, qualifications } = jobDescription;
 		let content = `<p>${overview || ''}</p>`;
 		if (responsibilities?.length) {
-			content += `<h3>${translations?.responsibilities || 'Responsibilities'}</h3>
+			content += `<h3>${translations['man_power_plan.responsibilities'] || 'Responsibilities'}</h3>
 						<ul>
 						${responsibilities.map((responsibility: string) => `<li>${responsibility}</li>`).join('')}
 						</ul>`;
 		}
 		if (qualifications?.length) {
-			content += `<h3>${translations?.qualifications || 'Qualifications'}</h3>
+			content += `<h3>${translations['man_power_plan.qualifications'] || 'Qualifications'}</h3>
 						<ul>
 						${qualifications.map((requirement: string) => `<li>${requirement}</li>`).join('')}
 						</ul>`;
@@ -59,21 +59,21 @@ export class AILLMService {
 		const { overview, skills, educations, certificates } = jobRequirements;
 		let content = `<p>${overview || ''}</p>`;
 		if (skills?.length) {
-			content += `<h3>${translations?.skills || 'Skills'}</h3>
+			content += `<h3>${translations['man_power_plan.skills'] || 'Skills'}</h3>
 						<ul>
 						${skills.map((skill: string) => `<li>${skill}</li>`).join('')}
 						</ul>`;
 		}
 
 		if (educations?.length) {
-			content += `<h3>${translations?.educations || 'Education'}</h3>
+			content += `<h3>${translations['man_power_plan.educations'] || 'Education'}</h3>
 						<ul>
 						${educations.map((education: string) => `<li>${education}</li>`).join('')}
 						</ul>`;
 		}
 
 		if (certificates?.length) {
-			content += `<h3>${translations?.certificates || 'Certificates'}</h3>
+			content += `<h3>${translations['man_power_plan.certificates'] || 'Certificates'}</h3>
 						<ul>
 						${certificates.map((certificate: string) => `<li>${certificate}</li>`).join('')}
 						</ul>`;

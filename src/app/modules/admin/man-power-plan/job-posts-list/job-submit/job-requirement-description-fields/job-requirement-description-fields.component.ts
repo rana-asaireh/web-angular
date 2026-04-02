@@ -127,15 +127,15 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 					this.generatedDescription = jobDescription;
 					this.translateService.currentLoader
 						.getTranslation(this.selectedLanguage.toLowerCase())
-						.subscribe(({ man_power_plan }) => {
+						.subscribe(translations => {
 							this.form.patchValue({
 								[this.jobDescriptionEditorInput.key]: this.aiLLMService.parseAiJobDescription({
 									jobDescription: jobDescription.job_description,
-									translations: man_power_plan,
+									translations,
 								}),
 								[this.jobRequirementsEditorInput.key]: this.aiLLMService.parseAiJobRequirements({
 									jobRequirements: jobDescription.position,
-									translations: man_power_plan,
+									translations,
 								}),
 							});
 							this.generatingDescription = false;
@@ -153,21 +153,21 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 		}
 		this.translatingDescription = true;
 		this.aiLLMService.translateJobDescription(this.generatedDescription).subscribe(
-			(translations: TranslatedJobDescription[]) => {
-				translations.forEach(({ language, translation }) => {
+			(jobDescriptionTranslations: TranslatedJobDescription[]) => {
+				jobDescriptionTranslations.forEach(({ language, translation }) => {
 					this.translateService.currentLoader
 						.getTranslation(language.toLowerCase())
-						.subscribe(({ man_power_plan }) => {
+						.subscribe(translations => {
 							if (!this.translations[language]) {
 								this.translations[language] = {};
 							}
 							this.translations[language].job_requirements = this.aiLLMService.parseAiJobRequirements({
 								jobRequirements: translation.position,
-								translations: man_power_plan,
+								translations,
 							});
 							this.translations[language].job_description = this.aiLLMService.parseAiJobDescription({
 								jobDescription: translation.job_description,
-								translations: man_power_plan,
+								translations,
 							});
 						});
 				});
