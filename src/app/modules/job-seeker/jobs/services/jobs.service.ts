@@ -17,8 +17,8 @@ import { APPLICATION_TYPES } from '@shared/constants/application';
 export class JobsService {
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
-	getMyJobs(jobSeekerId: string, params = {}): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.getJobs.replace('{jobSeekerId}', jobSeekerId)}`, { params }).pipe(
+	getMyJobs(params = {}): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.getJobs}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
