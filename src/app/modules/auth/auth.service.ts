@@ -738,9 +738,7 @@ export class AuthService {
 							},
 						);
 					} else if (routeToRedirect) {
-						if (sessionStorageRouteToRedirect) {
-							this.localStorageService.removeSessionStorageItem('routeToRedirect');
-						}
+						this.localStorageService.removeSessionStorageItem('routeToRedirect');
 						this.isLocalizedPath({ pathname: routeToRedirect })
 							? (window.location.href = routeToRedirect)
 							: this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
