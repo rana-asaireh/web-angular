@@ -38,6 +38,7 @@
 					</div>
 					<hyr-button
 						*ngIf="
+							!isTranslated &&
 							isPrimaryLanguage &&
 							websiteSettings?.ai_job_description_generator_enabled &&
 							generatedDescription

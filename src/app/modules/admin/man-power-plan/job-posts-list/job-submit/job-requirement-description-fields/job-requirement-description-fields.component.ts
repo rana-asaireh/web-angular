@@ -31,6 +31,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 	jobDescriptionEditorInput!: DynamicInput;
 	generatedDescription?: AIJobDescriptionResponse;
 	translatingDescription = false;
+	isTranslated = false;
 
 	constructor(
 		private aiLLMService: AILLMService,
@@ -124,19 +125,21 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 						return;
 					}
 					this.generatedDescription = jobDescription;
-					const { man_power_plan } =
-						this.translateService.translations[this.selectedLanguage.toLowerCase()] || {};
-					this.form.patchValue({
-						[this.jobDescriptionEditorInput.key]: this.aiLLMService.parseAiJobDescription({
-							jobDescription: jobDescription.job_description,
-							translations: man_power_plan,
-						}),
-						[this.jobRequirementsEditorInput.key]: this.aiLLMService.parseAiJobRequirements({
-							jobRequirements: jobDescription.position,
-							translations: man_power_plan,
-						}),
-					});
-					this.generatingDescription = false;
+					this.translateService
+						.getTranslation(this.selectedLanguage.toLowerCase())
+						.subscribe(({ man_power_plan }) => {
+							this.form.patchValue({
+								[this.jobDescriptionEditorInput.key]: this.aiLLMService.parseAiJobDescription({
+									jobDescription: jobDescription.job_description,
+									translations: man_power_plan,
+								}),
+								[this.jobRequirementsEditorInput.key]: this.aiLLMService.parseAiJobRequirements({
+									jobRequirements: jobDescription.position,
+									translations: man_power_plan,
+								}),
+							});
+							this.generatingDescription = false;
+						});
 				},
 				() => {
 					this.generatingDescription = false;
@@ -174,6 +177,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 					message: this.translateService.instant('man_power_plan.job_description_translated_successfully'),
 				});
 				this.translatingDescription = false;
+				this.isTranslated = true;
 			},
 			() => {
 				this.translatingDescription = false;
