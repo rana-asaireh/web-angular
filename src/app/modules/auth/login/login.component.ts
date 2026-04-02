@@ -527,6 +527,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.currentUserService.setUserData(data, rememberMe, true, () => {
 			this.currentUserService.pushLoginEventToDataLayer();
 			this.authService.onLoginPassed(this.returnUrl);
+
 			this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 		});
 	}

@@ -699,54 +699,44 @@ export class AuthService {
 	onLoginPassed(returnUrl?: string): void {
 		this.socketService.initializeSocket();
 		this.translateService = this.injector.get(TranslateService);
-		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		this.websiteSettingsService
-			.loadWebsiteSettings()
-			.subscribe(
-				({
-					token_expiry_time: expiredTokenTime,
-					token_refresh_enabled: isHandleTokenRefresh,
-				}: WebsiteSettings) => {
-					if (isHandleTokenRefresh) {
-						localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-					}
-					this.inactivityService.clickListening({
-						expiredTokenTime,
-						isHandleTokenRefresh,
-					});
-					this.inactivityService.tabChangeRevalidation({
-						expiredTokenTime,
-						isHandleTokenRefresh,
-					});
-					this.globalSync.broadcast('auth-change', {
-						redirectTo: this.currentUserService.getUserDefaultPage(),
-					});
-					this.showLoginSuccessMessage();
-					if (returnUrl) {
-						this.router.navigateByUrl(returnUrl).then(
-							success => {
-								if (!success) {
-									this.navigateToDefaultPage();
-								}
-							},
-							() => {
+		const urlParams = new URLSearchParams(window.location.search);
+		const sessionStorageRouteToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		const routeToRedirect: string | null =
+			returnUrl || sessionStorageRouteToRedirect || urlParams.get('routeToRedirect');
+
+		this.websiteSettingsService.loadWebsiteSettings().subscribe((settings: WebsiteSettings) => {
+			const { token_expiry_time: expiredTokenTime, token_refresh_enabled: isHandleTokenRefresh } = settings;
+			if (isHandleTokenRefresh) {
+				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+			}
+			this.inactivityService.clickListening({
+				expiredTokenTime,
+				isHandleTokenRefresh,
+			});
+			this.inactivityService.tabChangeRevalidation({
+				expiredTokenTime,
+				isHandleTokenRefresh,
+			});
+
+			const redirectTo = routeToRedirect || this.currentUserService.getUserDefaultPage();
+			this.globalSync.broadcast('auth-change', { redirectTo });
+			this.showLoginSuccessMessage();
+
+			if (routeToRedirect) {
+				if (sessionStorageRouteToRedirect) {
+					this.localStorageService.removeSessionStorageItem('routeToRedirect');
+				}
+				this.isLocalizedPath({ pathname: routeToRedirect })
+					? (window.location.href = routeToRedirect)
+					: this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+							if (!isRedirectSuccessful) {
 								this.navigateToDefaultPage();
-							},
-						);
-					} else if (routeToRedirect) {
-						this.localStorageService.removeSessionStorageItem('routeToRedirect');
-						this.isLocalizedPath({ pathname: routeToRedirect })
-							? (window.location.href = routeToRedirect)
-							: this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
-									if (!isRedirectSuccessful) {
-										this.navigateToDefaultPage();
-									}
-							  });
-					} else {
-						this.navigateToDefaultPage();
-					}
-				},
-			);
+							}
+					  });
+			} else {
+				this.navigateToDefaultPage();
+			}
+		});
 	}
 
 	isLocalizedPath({ pathname }: { pathname: string }): boolean {
