@@ -124,7 +124,7 @@ export interface SelectionCriteria {
 	language: boolean;
 }
 export type FieldsTranslations = {
-	[key in string]: { job_description: string; job_requirements: string; title: string };
+	[key in string]: { job_description?: string; job_requirements?: string; title?: string };
 };
 export interface JobPost {
 	_id?: string;

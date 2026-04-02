@@ -125,7 +125,7 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 						return;
 					}
 					this.generatedDescription = jobDescription;
-					this.translateService
+					this.translateService.currentLoader
 						.getTranslation(this.selectedLanguage.toLowerCase())
 						.subscribe(({ man_power_plan }) => {
 							this.form.patchValue({
@@ -155,23 +155,21 @@ export class jobRequirementDescriptionFieldsComponent implements OnInit {
 		this.aiLLMService.translateJobDescription(this.generatedDescription).subscribe(
 			(translations: TranslatedJobDescription[]) => {
 				translations.forEach(({ language, translation }) => {
-					this.translateService.getTranslation(language.toLowerCase()).subscribe(({ man_power_plan }) => {
-						if (!this.translations[language]) {
-							this.translations[language] = {
-								job_description: '',
-								job_requirements: '',
-								title: '',
-							};
-						}
-						this.translations[language].job_requirements = this.aiLLMService.parseAiJobRequirements({
-							jobRequirements: translation.position,
-							translations: man_power_plan,
+					this.translateService.currentLoader
+						.getTranslation(language.toLowerCase())
+						.subscribe(({ man_power_plan }) => {
+							if (!this.translations[language]) {
+								this.translations[language] = {};
+							}
+							this.translations[language].job_requirements = this.aiLLMService.parseAiJobRequirements({
+								jobRequirements: translation.position,
+								translations: man_power_plan,
+							});
+							this.translations[language].job_description = this.aiLLMService.parseAiJobDescription({
+								jobDescription: translation.job_description,
+								translations: man_power_plan,
+							});
 						});
-						this.translations[language].job_description = this.aiLLMService.parseAiJobDescription({
-							jobDescription: translation.job_description,
-							translations: man_power_plan,
-						});
-					});
 				});
 				this.toastService.showToastMessage({
 					message: this.translateService.instant('man_power_plan.job_description_translated_successfully'),
