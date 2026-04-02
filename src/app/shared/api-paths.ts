@@ -865,7 +865,7 @@ export const apiPaths = {
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
-		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getJobs: `${environment.apiPath}/job-seeker/history`,
 		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
