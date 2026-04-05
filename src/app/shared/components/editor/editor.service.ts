@@ -13,12 +13,10 @@ import { EditorConfig } from '@shared/models/editor.model';
 })
 export class EditorService {
 	toolbar =
-		'code   image  link  undo redo   bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | sizeselect | fontselect  fontsizeselect| table ';
+		'code image link undo redo bold italic underline strikethrough pagebreak fullscreen alignleft aligncenter alignright alignjustify bullist numlist outdent indent removeformat ltr rtl fontfamily fontsize table';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
-	plugins =
-		'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage';
-
+	plugins = 'lists link image table code help wordcount pagebreak fullscreen directionality';
 	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
 		this.language = this.currentUserService.getCurrentLanguage();
 	}
@@ -41,9 +39,8 @@ export class EditorService {
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
-			images_upload_handler: (blobInfo, success, failure) =>
-				this.getImagesUploadHandler({ blobInfo, success, failure }),
-			urlconverter_callback: (url: string, node: any) => {
+			images_upload_handler: (blobInfo): Promise<string> => this.getImagesUploadHandler({ blobInfo }),
+			url_converter: (url: string, node: any) => {
 				if (node === 'img' && shouldConvertUrl) {
 					if (!url.startsWith('http')) {
 						return `${window.location.origin}/${url.replace(/^\/+/, '')}`;
@@ -57,24 +54,16 @@ export class EditorService {
 		};
 	}
 
-	getImagesUploadHandler({
-		blobInfo,
-		success,
-		failure,
-	}: {
-		blobInfo: { blob: () => Blob; filename: () => string };
-		success: (url: string) => void;
-		failure: (err: string) => void;
-	}): Promise<string> {
+	getImagesUploadHandler({ blobInfo }: { blobInfo: { blob: () => Blob; filename: () => string } }): Promise<string> {
 		const file = new File([blobInfo.blob()], blobInfo.filename());
-		return new Promise(() => {
+		return new Promise((success, reject) => {
 			const form = new FormData();
 			form.append('file', file);
 			form.append('persist', String(true));
 			const api = apiPaths.files.upload;
 			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 			const request = this.httpClient.request<{ file_key: string }>(req);
-			this.getImageFileRequest({ request, resolve: success, reject: failure });
+			this.getImageFileRequest({ request, resolve: success, reject });
 		});
 	}
 
