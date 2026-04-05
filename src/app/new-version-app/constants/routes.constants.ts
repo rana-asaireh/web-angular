@@ -212,7 +212,7 @@ export const NEW_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
-	SHARED_DOCUMENTS: '/agency/agency-details/:id/shared-documents',
+	SHARED_DOCUMENTS: '/agency/:id/shared-documents',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
