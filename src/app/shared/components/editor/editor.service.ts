@@ -30,6 +30,7 @@ export class EditorService {
 			license_key: 'gpl',
 			plugins: this.getPlugins({ excludedPlugins: editorConfig?.excludedPlugins }),
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
+			promotion: false,
 			menubar: false,
 			branding: false,
 			relative_urls: false,
