@@ -16,7 +16,7 @@ export class EditorService {
 		'code image link undo redo bold italic underline strikethrough pagebreak fullscreen alignleft aligncenter alignright alignjustify bullist numlist outdent indent removeformat ltr rtl fontfamily fontsize table';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
-	plugins = 'lists link image table code help wordcount pagebreak fullscreen directionality';
+	plugins = 'lists link image table code wordcount pagebreak fullscreen directionality';
 	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
 		this.language = this.currentUserService.getCurrentLanguage();
 	}
