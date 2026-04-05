@@ -93,10 +93,6 @@ const routes: Routes = [
 					import('./modules/v2/hiring-program/hiring-program.module').then(m => m.HiringProgramModule),
 			},
 			{
-				path: 'roles',
-				loadChildren: () => import('./modules/admin/roles/roles.module').then(m => m.RolesModule),
-			},
-			{
 				path: 'dropdown-values',
 				loadChildren: () =>
 					import('./modules/admin/dropdown-values/dropdown-values.module').then(m => m.DropdownValuesModule),
