@@ -18,6 +18,7 @@ import { UserConsentConfirmationComponent } from './components/user-consent-conf
 import { ConsentConfirmationGuard } from './guards/consent-confirmation.gurad';
 import { CanDeactivateGuard } from '@shared/guards/can-deactivate-guard.guard';
 import { SsoSignupTypeComponent } from './sso-signup-type/sso-signup-type.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
@@ -36,7 +37,11 @@ const routes: Routes = [
 	{ path: 'employer/signup', component: EmployerSignupComponent, canActivate: [IsMultiEmployerSystemGuard] },
 	{ path: 'jobseeker/signup', component: SignupFormComponent },
 	{ path: ':type/signup', component: SsoSignupTypeComponent },
-	{ path: 'forget-password/:type', component: ForgetPasswordComponent },
+	{
+		path: 'forget-password/:type',
+		component: ForgetPasswordComponent,
+		canActivate: [NewVersionNavigationGuard],
+	},
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
 	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent },
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
