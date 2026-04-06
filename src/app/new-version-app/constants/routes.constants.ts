@@ -204,7 +204,7 @@ export const NEW_PATHS = {
 	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
-	AGENCY_DETAILS_PENDING_APPLICATIONS: '/agency/agency-details/:id/shared-applications/applications/pending',
+	AGENCY_DETAILS_PENDING_APPLICATIONS: '/agency/:id/shared-applications/applications/pending',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
