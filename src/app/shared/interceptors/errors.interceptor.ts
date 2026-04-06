@@ -90,10 +90,6 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				if (error.status === 406 && error.url?.includes('/files')) {
-					this.router.navigate(['/page-not-found']);
-					return throwError(() => error);
-				}
 				// ⚠️ Handle "Too Many Requests" (429) with deduplication (works for both Blob and non-Blob)
 				if (error.status === 429) {
 					const dedupKey = 'too_many_requests';
@@ -104,20 +100,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					}
 
 					if (error.error instanceof Blob) {
-						error.error.text().then(text => {
-							let blobMessage = 'others.api_error';
-							try {
-								const json = JSON.parse(text);
-								blobMessage = json?.message || blobMessage;
-							} catch {
-								blobMessage = 'others.api_error';
-							}
-
-							this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
-								classname: 'bg-danger text-light',
-								html: true,
-							});
-						});
+						this.handleBlobError(error);
 						return throwError(() => error);
 					}
 
@@ -126,6 +109,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						classname: 'bg-danger text-light',
 						html: true,
 					});
+					return throwError(() => error);
+				}
+
+				if (error.error instanceof Blob) {
+					this.handleBlobError(error);
 					return throwError(() => error);
 				}
 
@@ -218,5 +206,23 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				return throwError(() => error);
 			}),
 		);
+	}
+
+	handleBlobError(error: any): void {
+		error.error.text().then((text: string) => {
+			let blobMessage = 'others.api_error';
+
+			try {
+				const json = JSON.parse(text);
+				blobMessage = json?.message || blobMessage;
+			} catch {
+				blobMessage = 'others.api_error';
+			}
+
+			this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
+				classname: 'bg-danger text-light',
+				html: true,
+			});
+		});
 	}
 }
