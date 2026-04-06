@@ -98,12 +98,6 @@ const routes: Routes = [
 				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 			},
 			{
-				path: 'roles',
-				loadChildren: () => import('./modules/admin/roles/roles.module').then(m => m.RolesModule),
-				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
 				path: 'dropdown-values',
 				loadChildren: () =>
 					import('./modules/admin/dropdown-values/dropdown-values.module').then(m => m.DropdownValuesModule),
