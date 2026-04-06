@@ -15,6 +15,8 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-interviews-v2',
@@ -47,7 +49,9 @@ export class InterviewsV2Component implements OnInit {
 	};
 	interviewType!: interviewType;
 	searchInputValue = '';
-
+	numberOfInterviews = 0;
+	LANGUAGE = LANGUAGE;
+	currentLanguage = '';
 	constructor(
 		public talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
@@ -55,9 +59,11 @@ export class InterviewsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
 			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
 				value:
@@ -110,6 +116,7 @@ export class InterviewsV2Component implements OnInit {
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
+				this.numberOfInterviews = data?.hits?.total?.value || 0;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.interviewList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.paginationService.setPagination(
@@ -119,6 +126,18 @@ export class InterviewsV2Component implements OnInit {
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
 			});
+	}
+
+	get interviewTitleKey(): string {
+		switch (this.interviewType) {
+			case INTERVIEW_TYPES.UPCOMING:
+				return 'talent_acquisition.upcoming_interviews';
+			case INTERVIEW_TYPES.COMPLETED:
+				return 'fields_list.completed_interviews';
+			case INTERVIEW_TYPES.SCHEDULED:
+			default:
+				return 'talent_acquisition.scheduled_interviews';
+		}
 	}
 
 	evaluationFormActionSubmitted(): void {
