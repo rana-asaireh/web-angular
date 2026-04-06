@@ -441,6 +441,22 @@ const routes: Routes = [
 			initialNavigation: 'disabled',
 			scrollPositionRestoration: 'enabled',
 			scrollOffset: [0, 0],
+			/**
+			 * paramsInheritanceStrategy: Defines how the router merges route parameters, data, and resolved data
+			 * from parent routes to child routes.
+			 *
+			 * Options:
+			 * - 'emptyOnly' (default): Child routes inherit params/data only when they have an empty path (path: '').
+			 * - 'always': Child routes ALWAYS inherit params/data from all ancestor routes.
+			 *
+			 * With 'always', any component can access parent route parameters directly via ActivatedRoute
+			 * without needing to traverse the route tree manually using parent.params.
+			 *
+			 * Example: For route '/admin/users/:userId/details/:detailId'
+			 * - The 'details' component can access both :userId and :detailId from its ActivatedRoute.snapshot.params
+			 *
+			 * @see https://angular.io/api/router/ExtraOptions#paramsInheritanceStrategy
+			 */
 			paramsInheritanceStrategy: 'always',
 		}),
 	],
