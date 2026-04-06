@@ -105,7 +105,7 @@ export const OLD_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
-	STAGES_BUILDER_LIST: '/admin/stages-builder',
+	STAGES_LIST: '/admin/stages-builder',
 };
 
 export const NEW_PATHS = {
@@ -196,7 +196,7 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
-	STAGES_BUILDER: '/settings/stages-builder',
+	STAGES_BUILDER: '/settings/stages/templates',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/jobs/courses',
@@ -212,7 +212,7 @@ export const NEW_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
-	STAGES_BUILDER_LIST: '/settings/stages',
+	STAGES_LIST: '/settings/stages',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -320,5 +320,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	// System Admin
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
-	[OLD_PATHS.STAGES_BUILDER_LIST]: NEW_PATHS.STAGES_BUILDER_LIST,
+	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
 };
