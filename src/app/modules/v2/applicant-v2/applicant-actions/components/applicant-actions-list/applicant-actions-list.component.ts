@@ -225,7 +225,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				icon: 'ri-user-unfollow-fill',
 				type: 'custom',
 				action: () => {
-					this.openMoveSharedApplicantToUnsuccessfulStageModal();
+					this.openRejectCandidateModal();
 				},
 				label: 'talent_acquisition.move_to_unsuccessful_stage',
 				disabled: !!this.isOnHoldApplication,
@@ -1006,22 +1006,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		ref.componentInstance.enableNotifyCandidate = true;
 		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
 		ref.componentInstance.isCourseApplicationSide = this.isCourseApplicationSide;
-		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
-			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
-		);
-		if (unsuccessfulStage) {
-			ref.componentInstance.stage = unsuccessfulStage;
-		}
-		ref.result
-			.then(reason => {
-				this.rejectCandidate(reason);
-			})
-			.catch(() => {});
-	}
-
-	openMoveSharedApplicantToUnsuccessfulStageModal(): void {
-		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
-		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);
