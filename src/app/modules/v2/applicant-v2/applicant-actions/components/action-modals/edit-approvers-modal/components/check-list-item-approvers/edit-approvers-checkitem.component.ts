@@ -99,14 +99,17 @@ export class EditApproversCheckItemComponent implements OnInit {
 		this.formGroup.addControl('send_attachment', new FormControl(!!sendByEmail?.send_attachment));
 		this.formGroup.addControl('send_by_email_values', new FormControl(sendByEmailValues));
 		this.formGroup.addControl('send_by_email_template', new FormControl(sendByEmail?.custom_email || null));
-		this.formGroup.addControl('send_by_email_officers', new FormControl(sendByEmail?.officer_ids || []));
 		this.initNotifyUsersInput({ defaultValue: notifyEmployeesDefault });
 		this.initSendByEmailValuesInput({ values: sendByEmailValues });
 		this.initSendByEmailOfficerInput({ values: sendByEmail?.officer_ids || [] });
 		this.shouldShowSendByEmailOfficers = sendByEmailValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
-		const sendByEmailOfficersControl = this.formGroup.get('send_by_email_officers');
-		sendByEmailOfficersControl?.setValidators(this.shouldShowSendByEmailOfficers ? [Validators.required] : []);
-		sendByEmailOfficersControl?.updateValueAndValidity();
+		this.formGroup.addControl(
+			'send_by_email_officers',
+			new FormControl(
+				sendByEmail?.officer_ids || [],
+				this.shouldShowSendByEmailOfficers ? [Validators.required] : [],
+			),
+		);
 	}
 
 	initNotifyUsersInput({ defaultValue }: { defaultValue: boolean }): void {
