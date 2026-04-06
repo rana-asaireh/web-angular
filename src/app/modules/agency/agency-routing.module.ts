@@ -18,6 +18,7 @@ import { AgencyCandidatesComponent } from './agency-candidates/agency-candidates
 import { AgencyCandidateGuard } from './guards/agencyCandidate.guard';
 import { SHARED_APPLICANTS_STATUS } from '@shared/constants/stages';
 import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
+import { OLD_PATHS } from '@new-version-app/constants/routes.constants';
 
 const sharedApplicationsRoutes = [
 	{
@@ -47,7 +48,14 @@ const routes: Routes = [
 				children: sharedApplicationsRoutes,
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
-			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
+			{
+				path: 'shared-documents',
+				component: AgencySharedDocumentsComponent,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.SHARED_DOCUMENTS,
+				},
+			},
 		],
 	},
 	{
@@ -63,7 +71,14 @@ const routes: Routes = [
 				children: sharedApplicationsRoutes,
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
-			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
+			{
+				path: 'shared-documents',
+				component: AgencySharedDocumentsComponent,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.SHARED_DOCUMENTS,
+				},
+			},
 		],
 	},
 	{
