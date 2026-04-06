@@ -614,6 +614,7 @@
         "rank_application": "Rank Application",
         "view_documents": "View Documents",
         "move_candidate_to_next_stage": "Move Candidate to Next Stage",
+        "move_to_unsuccessful_stage": "Move Candidate to Unsuccessful Stage",
         "move_candidate_to_previous_stage": "Move Candidate to Previous Stage",
         "rank": "Rank",
         "the_following_jobseekers_have_the_same_rank": "The following jobseekers have the same rank",

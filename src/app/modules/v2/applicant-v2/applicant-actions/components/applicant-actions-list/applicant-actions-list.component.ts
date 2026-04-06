@@ -221,6 +221,19 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				),
 			},
 			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				icon: 'ri-user-unfollow-fill',
+				type: 'custom',
+				action: () => {
+					this.openMoveSharedApplicantToUnsuccessfulStageModal();
+				},
+				label: 'talent_acquisition.move_to_unsuccessful_stage',
+				disabled: !!this.isOnHoldApplication,
+				isAllowed: this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
 				icon: 'ri-lock-fill',
 				label: 'talent_acquisition.put_on_hold',
@@ -1006,6 +1019,22 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			.catch(() => {});
 	}
 
+	openMoveSharedApplicantToUnsuccessfulStageModal(): void {
+		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
+		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
+		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
+			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
+		);
+		if (unsuccessfulStage) {
+			ref.componentInstance.stage = unsuccessfulStage;
+		}
+		ref.result
+			.then(reason => {
+				this.rejectCandidate(reason);
+			})
+			.catch(() => {});
+	}
+
 	openEvaluationFormsModal(): void {
 		this.talentAcquistionService
 			.getInterviews({ sort: 'created_at', limit: 100 }, this.applicantData._id)
@@ -1087,6 +1116,11 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 			[APPLICANT_ACTIONS_KEYS.VIEW_MY_DOCUMENTS]: () =>
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATIONS_VIEW_MY_DOCUMENTS),
+
+			[APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE]: () =>
+				this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				),
 
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
 				this.permissionsService.isAllowedAction(
