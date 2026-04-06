@@ -41,7 +41,12 @@ const routes: Routes = [
 		canActivate: [IsAdminGuard, NewVersionNavigationGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
-			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{
+				path: 'shared-jobs',
+				component: SharedJobsListV2Component,
+				canActivate: [NewVersionNavigationGuard],
+				data: { fullPath: OLD_PATHS.AGENCY_DETAILS_SHARED_JOBS },
+			},
 			{
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,

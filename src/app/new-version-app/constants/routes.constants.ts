@@ -180,7 +180,7 @@ export const NEW_PATHS = {
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
 	STAGES_BUILDER: '/settings/stages-builder',
-	AGENCY_DETAILS_SHARED_JOBS: '/agency/agency-details/:id/shared-jobs',
+	AGENCY_DETAILS_SHARED_JOBS: '/agency/:id/shared-jobs',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
