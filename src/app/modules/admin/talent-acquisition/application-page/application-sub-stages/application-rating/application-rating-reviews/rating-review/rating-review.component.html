@@ -9,7 +9,10 @@
 		</span>
 	</div>
 	<hyr-rating [rate]="profileFields.rating" [classes]="['fs-25']" [showText]="true"> </hyr-rating>
-	<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content">
-		{{ profileFields.comment }}
+	<div
+		*ngIf="profileFields.comment as comment"
+		class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content"
+	>
+		{{ comment }}
 	</div>
 </div>

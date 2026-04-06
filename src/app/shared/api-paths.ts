@@ -865,7 +865,7 @@ export const apiPaths = {
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
-		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getJobs: `${environment.apiPath}/job-seeker/history`,
 		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
@@ -1082,6 +1082,10 @@ export const apiPaths = {
 		nafath: {
 			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
 			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
+		},
+		aiLLM: {
+			generateJobDescription: `${environment.apiPath}/integrations/ai-llm/generate-job-description`,
+			translateJobDescription: `${environment.apiPath}/integrations/ai-llm/translate-job-description`,
 		},
 	},
 	notifications: {
