@@ -119,6 +119,7 @@ export class MainNavMenuService {
 						hasPermission:
 							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
 							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
 								this.currentUserService.isSiteEmployer() ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
