@@ -102,20 +102,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					}
 
 					if (error.error instanceof Blob) {
-						error.error.text().then(text => {
-							let blobMessage = 'others.api_error';
-							try {
-								const json = JSON.parse(text);
-								blobMessage = json?.message || blobMessage;
-							} catch {
-								blobMessage = 'others.api_error';
-							}
-
-							this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
-								classname: 'bg-danger text-light',
-								html: true,
-							});
-						});
+						this.handleBlobError(error);
 						return throwError(() => error);
 					}
 
@@ -124,6 +111,11 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						classname: 'bg-danger text-light',
 						html: true,
 					});
+					return throwError(() => error);
+				}
+
+				if (error.error instanceof Blob) {
+					this.handleBlobError(error);
 					return throwError(() => error);
 				}
 
@@ -232,4 +224,22 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				}
 			});
 	};
+
+	handleBlobError(error: any): void {
+		error.error.text().then((text: string) => {
+			let blobMessage = 'others.api_error';
+
+			try {
+				const json = JSON.parse(text);
+				blobMessage = json?.message || blobMessage;
+			} catch {
+				blobMessage = 'others.api_error';
+			}
+
+			this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
+				classname: 'bg-danger text-light',
+				html: true,
+			});
+		});
+	}
 }
