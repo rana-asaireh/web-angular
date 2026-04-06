@@ -701,7 +701,7 @@ export class AuthService {
 		this.translateService = this.injector.get(TranslateService);
 		const sessionStorageRouteToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		const urlParams = new URLSearchParams(window.location.search);
-		const routeToRedirect = returnUrl || sessionStorageRouteToRedirect || urlParams.get('routeToRedirect');
+		const routeToRedirect = returnUrl || urlParams.get('routeToRedirect') || sessionStorageRouteToRedirect;
 		this.websiteSettingsService
 			.loadWebsiteSettings()
 			.subscribe(
