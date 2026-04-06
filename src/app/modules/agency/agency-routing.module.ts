@@ -59,13 +59,12 @@ const routes: Routes = [
 	{
 		path: 'agency-details/:id',
 		component: AgencyWrapperComponent,
-		canActivate: [AuthenticatedGuard, IsAgencyGuard],
+		canActivate: [AuthenticatedGuard, IsAgencyGuard, NewVersionNavigationGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{
 				path: 'shared-jobs',
 				component: SharedJobsListV2Component,
-				canActivate: [NewVersionNavigationGuard],
 				data: { fullPath: OLD_PATHS.AGENCY_DETAILS_SHARED_JOBS },
 			},
 			{
