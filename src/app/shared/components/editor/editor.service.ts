@@ -41,7 +41,7 @@ export class EditorService {
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
 			images_upload_handler: (blobInfo): Promise<string> => this.getImagesUploadHandler({ blobInfo }),
-			url_converter: (url: string, node: any) => {
+			urlconverter_callback: (url: string, node: any) => {
 				if (node === 'img' && shouldConvertUrl) {
 					if (!url.startsWith('http')) {
 						return `${window.location.origin}/${url.replace(/^\/+/, '')}`;
