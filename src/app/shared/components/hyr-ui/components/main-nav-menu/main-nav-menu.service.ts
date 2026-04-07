@@ -550,7 +550,9 @@ export class MainNavMenuService {
 					{
 						title: 'settings.admin.companies',
 						link: '/admin/companies',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COMPANIES }) &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
