@@ -102,7 +102,7 @@ export const OLD_PATHS = {
 	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
 
 	// auth
-	FORGOT_PASSWORD_PASSWORD: '/auth/forget-password/password',
+	FORGOT_PASSWORD: '/auth/forget-password/password',
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 };
 
@@ -207,7 +207,7 @@ export const NEW_PATHS = {
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
 
 	// auth
-	FORGOT_PASSWORD_PASSWORD: '/auth/forget-password/password',
+	FORGOT_PASSWORD: '/auth/forget-password',
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 };
 
@@ -313,6 +313,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
 
 	// auth
-	[OLD_PATHS.FORGOT_PASSWORD_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD_PASSWORD,
+	[OLD_PATHS.FORGOT_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD,
 	[OLD_PATHS.FORGOT_PASSWORD_MFA]: NEW_PATHS.FORGOT_PASSWORD_MFA,
 };
