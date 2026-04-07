@@ -385,6 +385,7 @@
         "display_selected_documents_under_offer_enabled": "Enable Display of Selected Documents Under Offer",
         "selected_checklist_items_under_offer": "Checklist Items",
         "selected_evaluation_form_stages_under_offer": "Evaluation Form Stages",
+        "ai_job_description_generator_enabled": "Enable AI Job Description Generator",
         "selected_documents": {
             "cv": "Show CV Under Offer",
             "onboarding_documents": "Show Hiring process Documents Under Offer",

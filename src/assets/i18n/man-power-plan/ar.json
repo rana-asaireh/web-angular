@@ -393,6 +393,18 @@
         "vacancy_rejected_successfully": "تم رفض الشاغر بنجاح!",
         "salary_scale_units": "وحدات سلم الرواتب",
         "registration_form_value_not_exists":"تم حذف استمارة أو أكثر من استمارات تسجيل الباحثين عن عمل المستهدفين المرتبطة بهذا الإعلان الوظيفي",
-        "job_level": "المستوى الوظيفي"
+        "job_level": "المستوى الوظيفي",
+        "responsibilities": "المسؤوليات",
+        "qualifications": "المؤهلات",
+        "job_description_translated_successfully": "تمت ترجمة الوصف الوظيفي بنجاح",
+        "generating_ai_job_description": "يتم إنشاء الوصف الوظيفي باستخدام الذكاء الاصطناعي.",
+        "please_hold_on_a_moment": "يرجى الانتظار لحظة",
+        "educations": "التعليم",
+        "certificates": "الشهادات",
+        "no_description_generated": "لم يتم إنشاء وصف، يرجى المحاولة مرة أخرى باستخدام مدخلات مختلفة",
+        "ai_job_description_generator": "مولد الوصف الوظيفي باستخدام الذكاء الاصطناعي",
+        "generate_ai_description": "إنشاء وصف وظيفي باستخدام الذكاء الاصطناعي",
+        "ai_job_description_generator_desc": "دع الذكاء الاصطناعي ينشئ وصفًا وظيفيًا جذابًا بناءً على مدخلاتك",
+        "translate_job_description": "ترجمة الوصف الوظيفي"
     }
 }
