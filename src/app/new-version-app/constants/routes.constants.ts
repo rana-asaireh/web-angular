@@ -105,6 +105,7 @@ export const OLD_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	EMAIL_LOG: '/system-admin/email-log',
 };
 
 export const NEW_PATHS = {
@@ -211,6 +212,7 @@ export const NEW_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	EMAIL_LOG: '/system-admin/email-log',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -318,4 +320,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	// System Admin
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
+	[OLD_PATHS.EMAIL_LOG]: NEW_PATHS.EMAIL_LOG,
 };
