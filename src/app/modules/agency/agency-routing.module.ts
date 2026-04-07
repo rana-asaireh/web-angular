@@ -38,7 +38,7 @@ const routes: Routes = [
 	{
 		path: 'details/:id',
 		component: AgencyWrapperComponent,
-		canActivate: [IsAdminGuard, NewVersionNavigationGuard],
+		canActivate: [IsAdminGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },
@@ -46,6 +46,10 @@ const routes: Routes = [
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS,
+				},
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
@@ -64,7 +68,7 @@ const routes: Routes = [
 				children: sharedApplicationsRoutes,
 				canActivate: [NewVersionNavigationGuard],
 				data: {
-					fullPath: OLD_PATHS.AGENCY_DETAILS_PENDING_APPLICATIONS,
+					fullPath: OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
 				},
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },

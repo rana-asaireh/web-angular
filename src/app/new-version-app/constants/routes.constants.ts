@@ -101,7 +101,8 @@ export const OLD_PATHS = {
 	COMPANY_CLASSIFICATION: '/admin/dropdown-values/multi-employer/company-classifications',
 	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
-	AGENCY_DETAILS_PENDING_APPLICATIONS: '/agency/agency-details/:id/shared-applications/applications/pending',
+	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/agency-details/:id/shared-applications/applications/pending',
+	AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS: '/agency/details/:id/shared-applications/applications/pending',
 };
 
 export const NEW_PATHS = {
@@ -204,7 +205,7 @@ export const NEW_PATHS = {
 	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
 	COMPANY_TYPE: '/settings/lookups/employer/company-types',
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
-	AGENCY_DETAILS_PENDING_APPLICATIONS: '/agency/:id/shared-applications/applications/pending',
+	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/:id/shared-pending-applications',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -308,5 +309,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.COMPANY_CLASSIFICATION]: NEW_PATHS.COMPANY_CLASSIFICATION,
 	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
-	[OLD_PATHS.AGENCY_DETAILS_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_DETAILS_PENDING_APPLICATIONS,
+	[OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
+	[OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
 };
