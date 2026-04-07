@@ -45,7 +45,7 @@ const routes: Routes = [
 				path: 'shared-jobs',
 				component: SharedJobsListV2Component,
 				canActivate: [NewVersionNavigationGuard],
-				data: { fullPath: OLD_PATHS.AGENCY_DETAILS_SHARED_JOBS },
+				data: { fullPath: OLD_PATHS.AGENCY_ADMIN_SHARED_JOBS },
 			},
 			{
 				path: 'shared-applications/applications',
@@ -66,7 +66,7 @@ const routes: Routes = [
 				path: 'shared-jobs',
 				component: SharedJobsListV2Component,
 				canActivate: [NewVersionNavigationGuard],
-				data: { fullPath: OLD_PATHS.AGENCY_DETAILS_SHARED_JOBS },
+				data: { fullPath: OLD_PATHS.AGENCY_SHARED_JOBS },
 			},
 			{
 				path: 'shared-applications/applications',
