@@ -219,9 +219,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				blobMessage = 'others.api_error';
 			}
 
-			this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
-				classname: 'bg-danger text-light',
-				html: true,
+			this.sendToastMessage({
+				errorMessage: blobMessage,
+				isHandleShowingMultipleErrorMessages: false,
+				messageType: 'danger',
 			});
 		});
 	}
