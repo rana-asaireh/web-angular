@@ -53,7 +53,7 @@ const routes: Routes = [
 				component: AgencySharedDocumentsComponent,
 				canActivate: [NewVersionNavigationGuard],
 				data: {
-					fullPath: OLD_PATHS.SHARED_DOCUMENTS,
+					fullPath: OLD_PATHS.SHARED_ADMIN_DOCUMENTS,
 				},
 			},
 		],
