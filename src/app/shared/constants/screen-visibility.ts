@@ -15,6 +15,7 @@ export const SCREEN_KEYS = {
 	SHARED_APPLICANTS_SCREEN: 'shared_applicants_screen',
 	JOB_SCREEN: 'job_screen',
 	COURSES: 'courses_screen',
+	COMPANIES: 'companies',
 } as const;
 
 /**
