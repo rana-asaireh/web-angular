@@ -273,6 +273,7 @@ export interface Applicant {
 	on_hold?: OnHold;
 	salary_scale_units: SalaryScaleUnit[];
 	psychometric_assessment_score?: number;
+	application_status?: string;
 }
 
 export interface SharedWithAgency {
