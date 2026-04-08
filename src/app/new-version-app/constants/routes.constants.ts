@@ -125,6 +125,7 @@ export const OLD_PATHS = {
 
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+	STAGES_LIST: '/admin/stages-builder',
 };
 
 export const NEW_PATHS = {
@@ -225,8 +226,8 @@ export const NEW_PATHS = {
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
 	FOLDERS: '/folders',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
+	STAGES_BUILDER: '/settings/stages/templates',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
-	STAGES_BUILDER: '/settings/stages-builder',
 	ALERT_TEMPLATES: '/settings/alert-templates',
 	// employer lookups
 	COMPANY_SIZE: '/settings/lookups/employer/company-sizes',
@@ -251,6 +252,7 @@ export const NEW_PATHS = {
 
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+	STAGES_LIST: '/settings/stages',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -378,4 +380,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	//System Admin
 	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
+	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
 };
