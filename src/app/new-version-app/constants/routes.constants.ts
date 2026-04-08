@@ -118,7 +118,7 @@ export const OLD_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 
 	// auth
-	FORGOT_PASSWORD_PASSWORD: '/auth/forget-password/password',
+	FORGOT_PASSWORD: '/auth/forget-password/password',
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 	SHARED_DOCUMENTS: '/agency/agency-details/:id/shared-documents',
 	SHARED_ADMIN_DOCUMENTS: '/agency/details/:id/shared-documents',
@@ -242,7 +242,7 @@ export const NEW_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 
 	// auth
-	FORGOT_PASSWORD_PASSWORD: '/auth/forget-password/password',
+	FORGOT_PASSWORD: '/auth/forget-password',
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 	SHARED_DOCUMENTS: '/agency/:id/shared-documents',
 };
@@ -365,7 +365,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 
 	// auth
-	[OLD_PATHS.FORGOT_PASSWORD_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD_PASSWORD,
+	[OLD_PATHS.FORGOT_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD,
 	[OLD_PATHS.FORGOT_PASSWORD_MFA]: NEW_PATHS.FORGOT_PASSWORD_MFA,
 	[OLD_PATHS.SHARED_DOCUMENTS]: NEW_PATHS.SHARED_DOCUMENTS,
 	[OLD_PATHS.SHARED_ADMIN_DOCUMENTS]: NEW_PATHS.SHARED_DOCUMENTS,
