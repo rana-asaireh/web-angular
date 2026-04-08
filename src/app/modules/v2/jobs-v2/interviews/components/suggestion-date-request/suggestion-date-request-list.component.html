@@ -19,20 +19,11 @@
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
-	<p
-		class="mt-3 fs-16"
-		[ngClass]="{
-			'text-start': currentLanguage === LANGUAGE.AR,
-			'text-end': currentLanguage === LANGUAGE.EN
-		}"
-	>
-		<span class="font-weight-bold mr-2">
-			{{ suggestionDateRequestList?.totalDocs || 0 }}
-		</span>
-		<span class="text-color">
-			{{ 'talent_acquisition.suggested_dates_requests' | translate }}
-		</span>
-	</p>
+	<hyr-interview-counter
+		[count]="suggestionDateRequestList?.totalDocs || 0"
+		[currentLanguage]="currentLanguage"
+		titleKey="talent_acquisition.suggested_dates_requests"
+	></hyr-interview-counter>
 	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	</div>
@@ -40,7 +31,7 @@
 		<hyr-spinner></hyr-spinner>
 	</div>
 
-	<div *ngIf="suggestionDateRequestList" class="mt-4">
+	<div *ngIf="suggestionDateRequestList" class="mt-3">
 		<div *ngFor="let interview of suggestionDateRequestList.docs; let last = last" [ngClass]="{ 'mb-3': !last }">
 			<hyr-interview-item
 				[interview]="interview"

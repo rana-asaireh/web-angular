@@ -13,7 +13,6 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-suggestion-date-request-list',
@@ -33,7 +32,6 @@ export class SuggestionDateRequestListComponent implements OnInit {
 	applicationTypeInput?: DynamicInput;
 	applicationType = '';
 	currentLanguage = '';
-	LANGUAGE = LANGUAGE;
 	constructor(
 		public talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,

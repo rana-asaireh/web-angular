@@ -15,7 +15,6 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -50,7 +49,6 @@ export class InterviewsV2Component implements OnInit {
 	interviewType!: interviewType;
 	searchInputValue = '';
 	numberOfInterviews = 0;
-	LANGUAGE = LANGUAGE;
 	currentLanguage = '';
 	constructor(
 		public talentAcquisitionService: TalentAcquisitionService,

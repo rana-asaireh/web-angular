@@ -1,0 +1,14 @@
+<div
+	class="mt-3 fs-16"
+	[ngClass]="{
+		'text-start': currentLanguage === LANGUAGE.AR,
+		'text-end': currentLanguage === LANGUAGE.EN
+	}"
+>
+	<span class="font-weight-bold mr-2">
+		{{ count }}
+	</span>
+	<span class="text-color">
+		{{ titleKey | translate }}
+	</span>
+</div>
