@@ -33,6 +33,7 @@ export class EditorService {
 			promotion: false,
 			menubar: false,
 			branding: false,
+			cache_suffix: '?v=6.8.4',
 			relative_urls: false,
 			remove_script_host: removeScriptHost ?? true,
 			document_base_url: window.location.origin,
