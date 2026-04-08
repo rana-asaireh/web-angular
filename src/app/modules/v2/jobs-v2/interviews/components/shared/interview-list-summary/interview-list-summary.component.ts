@@ -7,7 +7,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 })
 export class InterviewCounterComponent {
 	@Input() count = 0;
-	@Input() titleKey = '';
+	@Input() title = '';
 	@Input() currentLanguage = '';
 	LANGUAGE = LANGUAGE;
 }
