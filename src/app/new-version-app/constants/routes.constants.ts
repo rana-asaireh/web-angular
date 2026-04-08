@@ -104,6 +104,7 @@ export const OLD_PATHS = {
 	ALERT_TEMPLATES: '/admin/alert-templates',
 
 	// System Admin
+	SYSTEM_LANGUAGES: '/system-admin/languages',
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
@@ -210,6 +211,7 @@ export const NEW_PATHS = {
 	ALERT_TEMPLATES: '/settings/alert-templates',
 
 	// System Admin
+	SYSTEM_LANGUAGES: '/system-admin/languages',
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
@@ -317,5 +319,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
 
 	// System Admin
+	[OLD_PATHS.SYSTEM_LANGUAGES]: NEW_PATHS.SYSTEM_LANGUAGES,
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 };
