@@ -99,8 +99,8 @@
             "file": "File"
         },
         "upload_certificate": "Upload Certificate",
-        "certificate_name": "{{name}} Certificate",
-        "institute_name": "{{name}} institute",
+        "certificate_name": "Certificate Name",
+        "institute_name": "Institute Name",
         "attachment": "Attachment",
         "start_date": "Start Date",
         "salary_percentage_range": "Salary percentage range",
