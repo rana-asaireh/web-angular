@@ -122,6 +122,9 @@ export const OLD_PATHS = {
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 	SHARED_DOCUMENTS: '/agency/agency-details/:id/shared-documents',
 	SHARED_ADMIN_DOCUMENTS: '/agency/details/:id/shared-documents',
+
+	//System Admin
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 };
 
 export const NEW_PATHS = {
@@ -245,6 +248,9 @@ export const NEW_PATHS = {
 	FORGOT_PASSWORD: '/auth/forget-password',
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 	SHARED_DOCUMENTS: '/agency/:id/shared-documents',
+
+	//System Admin
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -369,4 +375,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.FORGOT_PASSWORD_MFA]: NEW_PATHS.FORGOT_PASSWORD_MFA,
 	[OLD_PATHS.SHARED_DOCUMENTS]: NEW_PATHS.SHARED_DOCUMENTS,
 	[OLD_PATHS.SHARED_ADMIN_DOCUMENTS]: NEW_PATHS.SHARED_DOCUMENTS,
+
+	//System Admin
+	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
 };
