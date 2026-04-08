@@ -643,8 +643,10 @@ export class DynamicDocumentService {
 		basic_details?: { title?: string };
 		translations?: Translation;
 	} = {}) {
-		const { job_description: jobDiscriptionAr, job_requirements: jobRequirementsAr } = translations?.AR || {};
-		const { job_description: jobDiscriptionEn, job_requirements: jobRequirementsEn } = translations?.EN || {};
+		const { job_description: jobDiscriptionAr = '', job_requirements: jobRequirementsAr = '' } =
+			translations?.AR || {};
+		const { job_description: jobDiscriptionEn = '', job_requirements: jobRequirementsEn = '' } =
+			translations?.EN || {};
 		const job_title_ar = translations?.AR?.title || job_post_title;
 		return {
 			job_city,
