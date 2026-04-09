@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Admin } from '@shared/models/admin.model';
@@ -103,13 +103,6 @@ export class EditApproversCheckItemComponent implements OnInit {
 		this.initSendByEmailValuesInput({ values: sendByEmailValues });
 		this.initSendByEmailOfficerInput({ values: sendByEmail?.officer_ids || [] });
 		this.shouldShowSendByEmailOfficers = sendByEmailValues.includes(STAKEHOLDERS_USERS_TYPES.OFFICER);
-		this.formGroup.addControl(
-			'send_by_email_officers',
-			new FormControl(
-				sendByEmail?.officer_ids || [],
-				this.shouldShowSendByEmailOfficers ? [Validators.required] : [],
-			),
-		);
 	}
 
 	initNotifyUsersInput({ defaultValue }: { defaultValue: boolean }): void {
