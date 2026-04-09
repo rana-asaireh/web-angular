@@ -23,7 +23,7 @@ const routes: Routes = [
 		component: TechnicalSupportSettingsComponent,
 		canActivate: [NewVersionNavigationGuard],
 	},
-	{ path: 'currency-rates', component: CurrencyExchangeRateComponent },
+	{ path: 'currency-rates', component: CurrencyExchangeRateComponent, canActivate: [NewVersionNavigationGuard] },
 	{ path: 'login-providers', component: LoginProvidersComponent },
 	{
 		path: 'form-builder',

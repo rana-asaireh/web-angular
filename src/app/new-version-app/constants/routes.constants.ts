@@ -128,6 +128,9 @@ export const OLD_PATHS = {
 	STAGES_LIST: '/admin/stages-builder',
 	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/agency-details/:id/shared-applications/applications/pending',
 	AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS: '/agency/details/:id/shared-applications/applications/pending',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
 };
 
 export const NEW_PATHS = {
@@ -256,6 +259,9 @@ export const NEW_PATHS = {
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 	STAGES_LIST: '/settings/stages',
 	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/:id/shared-pending-applications',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -386,4 +392,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
 	[OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
 	[OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
+
+	//System Admin
+	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
 };
