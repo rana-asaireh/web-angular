@@ -151,6 +151,8 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 			} else {
 				this.submitEvaluation(this.interviewId, evaluationData);
 			}
+		} else {
+			this.submitting = false;
 		}
 	}
 
