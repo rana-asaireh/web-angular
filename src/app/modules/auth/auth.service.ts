@@ -699,7 +699,9 @@ export class AuthService {
 	onLoginPassed(returnUrl?: string): void {
 		this.socketService.initializeSocket();
 		this.translateService = this.injector.get(TranslateService);
-		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		const sessionStorageRouteToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		const urlParams = new URLSearchParams(window.location.search);
+		const routeToRedirect = returnUrl || urlParams.get('routeToRedirect') || sessionStorageRouteToRedirect;
 		this.websiteSettingsService
 			.loadWebsiteSettings()
 			.subscribe(
@@ -718,10 +720,12 @@ export class AuthService {
 						expiredTokenTime,
 						isHandleTokenRefresh,
 					});
+
 					this.globalSync.broadcast('auth-change', {
 						redirectTo: this.currentUserService.getUserDefaultPage(),
 					});
 					this.showLoginSuccessMessage();
+
 					if (returnUrl) {
 						this.router.navigateByUrl(returnUrl).then(
 							success => {
