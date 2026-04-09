@@ -245,7 +245,7 @@ export interface Applicant {
 	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
-	interview?: { _id: string; interviewers: Interviewer[] };
+	interview?: { _id: string; interviewers: Interviewer[]; evaluation: { score: number; submitted: boolean }[] };
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];

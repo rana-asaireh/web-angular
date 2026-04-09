@@ -38,6 +38,7 @@
 					<span
 						class="text-primary font-weight-bold text-truncate-one-line word-break-all tooltip-lg-none current-stage-container text-capitalize ml-2"
 						*ngIf="applicantData?.application_status"
+						[ngbTooltip]="interviewAverageScore"
 					>
 						({{ 'talent_acquisition.application_status.' + applicantData.application_status | translate }})
 					</span>
@@ -46,7 +47,7 @@
 						class="font-weight-bold pl-2 border-left col-auto cursor-pointer border-dark ml-2"
 						(click)="openWeightedFormDetails()"
 					>
-						{{ 'talent_acquisition.average_score' | translate }}:
+						{{ 'settings.stages_builder.calculated_score' | translate }}:
 						<span class="font-weight-bold text-primary"> {{ weightedFormTotalScore }}% </span>
 					</a>
 					<hyr-on-hold-status [onHold]="applicantData?.on_hold"></hyr-on-hold-status>
