@@ -304,12 +304,15 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		});
 	}
 
-	get isEditDisabled(): boolean {
+	get isEditDisabledStages(): boolean {
 		return (
-			(!!this.numberOfApplications && !this.isCopy) ||
-			!this.canEditOnPublish ||
+			this.isEditDisabled ||
 			(this.restrictStageModificationForRecruiters && this.currentUserService.isRecruiter())
 		);
+	}
+
+	get isEditDisabled(): boolean {
+		return (!!this.numberOfApplications && !this.isCopy) || !this.canEditOnPublish;
 	}
 
 	ngOnDestroy() {
