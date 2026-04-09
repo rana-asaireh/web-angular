@@ -715,7 +715,9 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			caused_by,
 			rejection_reason,
 			notify_candidate,
-			share_rejection_reason: !!share_rejection_reason,
+			...(this.websiteSettings?.share_rejection_reason_enabled && {
+				share_rejection_reason: !!share_rejection_reason,
+			}),
 		};
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, payload).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
