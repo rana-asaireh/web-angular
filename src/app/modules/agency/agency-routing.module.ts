@@ -46,6 +46,10 @@ const routes: Routes = [
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS,
+				},
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{
@@ -69,6 +73,10 @@ const routes: Routes = [
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
+				},
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{
