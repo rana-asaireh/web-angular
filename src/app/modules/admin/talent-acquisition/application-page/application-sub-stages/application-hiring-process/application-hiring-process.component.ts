@@ -639,7 +639,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			caused_by,
 			rejection_reason,
 			notify_candidate,
-			share_rejection_reason: !!share_rejection_reason,
+			...(this.websiteSettings.share_rejection_reason_enabled && {
+				share_rejection_reason: !!share_rejection_reason,
+			}),
 		};
 		this.isLoading = true;
 		this.talentAcquisitionService.rejectCandidate(this.application._id, payload).subscribe(
