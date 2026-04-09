@@ -97,8 +97,12 @@
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
 	</div>
 </div>
-<div *ngIf="!interview && !interviewSlot && isLoading" class="text-headings fs-16">
-	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
+
+<div class="d-flex flex-wrap align-items-center" *ngIf="!interview && !interviewSlot && !isLoading">
+	<div class="d-flex align-items-center bg-gray-700-light px-2 py-1 rounded">
+		<i class="ri-article-line fs-24"></i>
+	</div>
+	<span class="font-weight-bold mx-2"> {{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }} </span>
 </div>
 <hyr-interview-details
 	*ngIf="interviewSlot"
