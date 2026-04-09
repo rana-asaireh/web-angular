@@ -102,13 +102,12 @@ export class EvaluationFormLayoutPreviewModalComponent implements OnInit {
 					'talent_acquisition.submit_evaluation_confirmation_header',
 				);
 				modalReference.componentInstance.confirmationType = 'submit';
-
-				modalReference.result.then(
-					() => {
+				modalReference.componentInstance.formSubmitted.subscribe(() => {
+					this.submitting = true;
+					setTimeout(() => {
 						this.submitEvaluationRequest(submit);
-					},
-					() => {},
-				);
+					}, 0);
+				});
 			}
 		} else {
 			this.submitEvaluationRequest(submit);
