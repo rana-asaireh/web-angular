@@ -7,5 +7,4 @@ import { Component, Input } from '@angular/core';
 export class InterviewCounterComponent {
 	@Input() count = 0;
 	@Input() title = '';
-	@Input() currentLanguage = '';
 }
