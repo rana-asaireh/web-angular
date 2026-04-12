@@ -195,7 +195,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	}
 
 	viewUploadedDocuments(): void {
-		this.talentAcquisitionService.viewUploadedDocuments({ application: this.jobApplication });
+		this.talentAcquisitionService.viewUploadedDocuments({ application: this.jobApplication as Applicant });
 	}
 
 	actionClicked({ action }: { action: { key: string } }): void {
