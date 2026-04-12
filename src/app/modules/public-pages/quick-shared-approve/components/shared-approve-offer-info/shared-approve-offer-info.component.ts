@@ -94,6 +94,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	viewUploadedDocuments(): void {
-		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.jobApplication._id });
+		this.talentAcquisitionService.viewUploadedDocuments({ application: this.jobApplication });
 	}
 }
