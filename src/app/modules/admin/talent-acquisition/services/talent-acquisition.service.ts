@@ -1042,8 +1042,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	viewUploadedDocuments({ application }: { application: any }): void {
-		console.log('here ?');
+	viewUploadedDocuments({ application }: { application: Applicant }): void {
 		const modalComponent =
 			application?.job_post?.type === POST_TYPES.COURSE
 				? CourseApplicationDocumentsModalComponent
