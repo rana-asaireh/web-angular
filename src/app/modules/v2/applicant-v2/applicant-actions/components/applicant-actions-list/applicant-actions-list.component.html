@@ -114,10 +114,18 @@
 </ng-template>
 
 <ng-template #viewDocumentsModal>
-	<hyr-application-documents-modal
-		[applicationId]="applicantData._id"
-		(closeButtonClicked)="closeModal()"
-	></hyr-application-documents-modal>
+	<ng-container *ngIf="!isCourseApplicationSide">
+		<hyr-application-documents-modal
+			[applicationId]="applicantData._id"
+			(closeButtonClicked)="closeModal()"
+		></hyr-application-documents-modal>
+	</ng-container>
+	<ng-container *ngIf="isCourseApplicationSide">
+		<hyr-course-application-documents-modal
+			[applicationId]="applicantData._id"
+			(closeButtonClicked)="closeModal()"
+		></hyr-course-application-documents-modal>
+	</ng-container>
 </ng-template>
 
 <ng-template #moveCandidateToNextStageModal>
