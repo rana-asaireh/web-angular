@@ -184,6 +184,8 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_EXPORT: 'jobApplication_export',
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
+	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE:
+		'jobApplication_move_shared_applicant_to_unsuccessful_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	JOB_APPLICATION_CAN_MANAGE_ON_HOLD: 'jobApplication_can_manage_on_hold',
 	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
@@ -462,6 +464,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	VIEW_DOCUMENTS: 'view_documents',
 	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
 	MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'move_shared_applicant_to_next_stage',
+	MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE: 'move_shared_applicant_to_unsuccessful_stage',
 	PUT_ON_HOLD: 'put_on_hold',
 	RELEASE_HOLD: 'release_hold',
 	RANK_APPLICATION: 'rank_application',
