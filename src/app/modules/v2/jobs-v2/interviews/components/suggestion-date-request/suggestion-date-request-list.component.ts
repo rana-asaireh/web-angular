@@ -12,7 +12,6 @@ import { suggestionDateRequestListSchema } from '@v2/search/schemas/suggestion-d
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-suggestion-date-request-list',
@@ -31,18 +30,15 @@ export class SuggestionDateRequestListComponent implements OnInit {
 	formGroup = new FormGroup({});
 	applicationTypeInput?: DynamicInput;
 	applicationType = '';
-	currentLanguage = '';
 	constructor(
 		public talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
-		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
 			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
 				value:

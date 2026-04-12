@@ -30,11 +30,7 @@
 				</div>
 			</ng-template>
 		</hyr-page-header-wrapper>
-		<hyr-interview-counter
-			[count]="numberOfInterviews"
-			[currentLanguage]="currentLanguage"
-			[title]="interviewTitleKey"
-		></hyr-interview-counter>
+		<hyr-interview-counter [count]="numberOfInterviews" [title]="interviewTitleKey"></hyr-interview-counter>
 		<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		</div>

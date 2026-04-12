@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-interview-counter',
@@ -9,5 +8,4 @@ export class InterviewCounterComponent {
 	@Input() count = 0;
 	@Input() title = '';
 	@Input() currentLanguage = '';
-	LANGUAGE = LANGUAGE;
 }

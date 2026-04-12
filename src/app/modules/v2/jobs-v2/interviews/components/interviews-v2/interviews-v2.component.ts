@@ -15,7 +15,6 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-interviews-v2',
@@ -49,7 +48,6 @@ export class InterviewsV2Component implements OnInit {
 	interviewType!: interviewType;
 	searchInputValue = '';
 	numberOfInterviews = 0;
-	currentLanguage = '';
 	constructor(
 		public talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
@@ -57,11 +55,9 @@ export class InterviewsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
-		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 		if (this.talentAcquisitionService.isApplicationTypeFilterVisible) {
 			this.applicationTypeInput = this.talentAcquisitionService.initializeApplicationTypeInput({
 				value:
