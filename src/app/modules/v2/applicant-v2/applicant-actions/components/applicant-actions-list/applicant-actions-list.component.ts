@@ -228,7 +228,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					this.openRejectCandidateModal();
 				},
 				label: 'talent_acquisition.move_to_unsuccessful_stage',
-				disabled: !!this.isOnHoldApplication,
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE](),
 			},
 			{

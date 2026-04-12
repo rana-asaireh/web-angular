@@ -167,7 +167,6 @@ export class PermissionsService {
 			(ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT === action && this.isApplicationPages()) ||
 			ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE === action
 		) {
-			console.log('here ?', ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE === action);
 			return (
 				![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL, STAGE_ORDER.JUNK].includes(
 					(additionalData as CurrentStage).stage?.order,
