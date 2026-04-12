@@ -86,6 +86,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return true;
 	}
 
+	isMultipleErrorMessage({ message }: { message?: string }): boolean {
+		return ['expired_system', 'session_interrupted', 'user_not_found', 'account_banned', 'force_logout'].includes(
+			message ?? '',
+		);
+	}
+
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		// do not send suppressErrors param to backend, we need to use it here only
 		let suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
@@ -128,13 +134,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					throw new Error(error.message);
 				}
 
-				const isHandleShowingMultipleErrorMessages = [
-					'expired_system',
-					'session_interrupted',
-					'user_not_found',
-					'account_banned',
-					'force_logout',
-				].includes(error?.error?.message);
+				const isHandleShowingMultipleErrorMessages = this.isMultipleErrorMessage({
+					message: error?.error?.message,
+				});
 
 				if (error?.error?.message === 'login.needed') {
 					suppressErrors = true;
@@ -228,17 +230,19 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	handleBlobError(error: any): void {
 		error.error.text().then((text: string) => {
 			let blobMessage = 'others.api_error';
+			let errorJson;
 
 			try {
-				const json = JSON.parse(text);
-				blobMessage = json?.message || blobMessage;
+				errorJson = JSON.parse(text);
+				blobMessage = errorJson?.message || blobMessage;
 			} catch {
 				blobMessage = 'others.api_error';
 			}
 
-			this.toastService.show(this.translateService?.instant(blobMessage) || blobMessage, {
-				classname: 'bg-danger text-light',
-				html: true,
+			this.sendToastMessage({
+				errorMessage: blobMessage,
+				isHandleShowingMultipleErrorMessages: this.isMultipleErrorMessage({ message: error?.error?.message }),
+				messageType: errorJson.message_type,
 			});
 		});
 	}
