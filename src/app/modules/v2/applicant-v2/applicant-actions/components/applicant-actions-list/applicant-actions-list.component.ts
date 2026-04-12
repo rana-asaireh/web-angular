@@ -229,9 +229,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				},
 				label: 'talent_acquisition.move_to_unsuccessful_stage',
 				disabled: !!this.isOnHoldApplication,
-				isAllowed: this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
-				),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
@@ -354,7 +352,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.openRejectCandidateModal();
 				},
-				label: 'talent_acquisition.reject_candidate',
+				label: 'talent_acquisition.move_to_unsuccessful_stage',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT](),
 			},
 			{
@@ -1101,11 +1099,6 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			[APPLICANT_ACTIONS_KEYS.VIEW_MY_DOCUMENTS]: () =>
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATIONS_VIEW_MY_DOCUMENTS),
 
-			[APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE]: () =>
-				this.currentUserService.hasPermission(
-					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
-				),
-
 			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
 				this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
@@ -1128,6 +1121,12 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 					ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
 					this.applicantData.current_stage,
 				),
+			[APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE]: () =>
+				this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+					this.applicantData.current_stage,
+				),
+
 			[APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV]: () =>
 				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
 			[APPLICANT_ACTIONS_KEYS.ADD_TAG]: () =>
