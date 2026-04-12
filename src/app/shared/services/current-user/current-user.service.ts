@@ -584,6 +584,10 @@ export class CurrentUserService {
 		return this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER);
 	}
 
+	isBusinessPartner(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.BUSINESS_PARTNER);
+	}
+
 	/**
 	 * check if the current user roles has hiring manager
 	 * @returns boolean
