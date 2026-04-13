@@ -385,7 +385,7 @@ export class DashboardV2Service {
 		const rejectionComment = lastUnsuccessfulStage?.comments?.find(
 			(comment: SharedOffersModel) => comment?.rejection_reason,
 		);
-		const { caused_by, by, rejection_reason, reason } = rejectionComment;
+		const { caused_by, by, rejection_reason, reason } = rejectionComment || {};
 		const translations = rejection_reason?.translations;
 		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
 		const rejectionReason = rejection_reason?._id === ALL_OPTIONS_ID && reason ? reason : rejectionReasonName;
