@@ -67,7 +67,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	canViewInternalDatabaseDetails = false;
 	weightedFormTotalScore = '';
 	isAdvancedAIMatchingEnabled = false;
-	interviewAverageScore: string = '';
+	interviewAverageScore = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
