@@ -307,7 +307,9 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	get isEditDisabledStages(): boolean {
 		return (
 			this.isEditDisabled ||
-			(this.restrictStageModificationForRecruiters && this.currentUserService.isRecruiter())
+			(this.restrictStageModificationForRecruiters &&
+				this.currentUserService.isRecruiter() &&
+				!this.currentUserService.isSuperAdmin())
 		);
 	}
 
