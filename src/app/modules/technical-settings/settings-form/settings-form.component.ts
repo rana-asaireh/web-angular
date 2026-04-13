@@ -2004,6 +2004,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	restrictStageModificationForRecruiters: DynamicInput = {
+		key: 'restrict_stage_modification_for_recruiters',
+		label: 'technical_settings.restrict_stage_modification_for_recruiters',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
 		key: 'ai_job_description_generator_enabled',
 		label: 'technical_settings.ai_job_description_generator_enabled',
@@ -2180,6 +2189,7 @@ export class SettingsFormComponent implements OnInit {
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_evaluation_form_stages_under_offer,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management,
 				selected_checklist_items_under_offer,
 				ai_job_description_generator_enabled,
@@ -2473,6 +2483,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
 			this.setShlSettingsFormValues({ formValue, shlSettings: shl_settings });
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
+			formValue.restrict_stage_modification_for_recruiters = restrict_stage_modification_for_recruiters;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
 			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
@@ -2871,6 +2882,7 @@ export class SettingsFormComponent implements OnInit {
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_evaluation_form_stages_under_offer,
+				restrict_stage_modification_for_recruiters,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				selected_checklist_items_under_offer,
@@ -3173,6 +3185,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_documents_under_offer,
 				selected_evaluation_form_stages_under_offer,
 
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management: {
 					enabled: enable_reminder_working_days_management,
 					excluded_days: select_specific_days_to_skip_reminders,

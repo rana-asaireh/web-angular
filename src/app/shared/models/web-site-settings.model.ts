@@ -217,6 +217,7 @@ export interface WebsiteSettings {
 	selected_checklist_items_under_offer?: string[];
 	selected_evaluation_form_stages_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	restrict_stage_modification_for_recruiters: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;
 		excluded_days: number[];
