@@ -245,7 +245,7 @@ export interface Applicant {
 	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
-	interview?: { _id: string; interviewers: Interviewer[] };
+	interview?: { _id: string; interviewers: Interviewer[]; evaluation: { score: number; submitted: boolean }[] };
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
@@ -273,6 +273,7 @@ export interface Applicant {
 	advanced_matching_score: AdvancedMatchingScore;
 	salary_scale_units: SalaryScaleUnit[];
 	psychometric_assessment_score?: number;
+	application_status?: string;
 }
 
 export interface SharedWithAgency {

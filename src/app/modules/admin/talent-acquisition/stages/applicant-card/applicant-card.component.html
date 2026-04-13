@@ -31,14 +31,20 @@
 				>
 					<span
 						class="text-primary font-weight-bold text-truncate-one-line word-break-all tooltip-lg-none current-stage-container text-capitalize"
-						[ngClass]="weightedFormTotalScore ? 'pr-2' : ''"
 						[ngbTooltip]="currentStageDisplayName"
 					>
 						{{ currentStageDisplayName }}
 					</span>
+					<span
+						class="text-primary font-weight-bold text-truncate-one-line word-break-all tooltip-lg-none current-stage-container text-capitalize ml-2"
+						*ngIf="applicantData?.application_status"
+						[ngbTooltip]="interviewAverageScore"
+					>
+						({{ 'talent_acquisition.application_status.' + applicantData.application_status | translate }})
+					</span>
 					<a
 						*ngIf="weightedFormTotalScore"
-						class="font-weight-bold pl-2 border-left col-auto cursor-pointer"
+						class="font-weight-bold pl-2 border-left col-auto cursor-pointer border-dark ml-2"
 						(click)="openWeightedFormDetails()"
 					>
 						{{ 'settings.stages_builder.calculated_score' | translate }}:
