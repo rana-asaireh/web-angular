@@ -72,7 +72,7 @@ export function objectWithoutNullableDataV2(object: any): any {
 	Object.keys(object)
 		.filter((key: string) => {
 			return (
-				(typeof object[key] !== 'object' && !!object[key]) ||
+				(typeof object[key] !== 'object' && (!!object[key] || object[key] === 0)) ||
 				(typeof object[key] === 'object' && !!object[key] && Object.keys(object[key]).length)
 			);
 		})
