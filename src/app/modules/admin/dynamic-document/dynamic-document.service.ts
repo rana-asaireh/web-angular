@@ -165,6 +165,10 @@ export class DynamicDocumentService {
 							date_of_birth,
 							marital_status,
 							visa_status,
+							first_name,
+							middle_name,
+							grandfather_name,
+							last_name,
 						} = jobseeker;
 						const { coordinator_name, coordinator_phone_number, translations } = hospital || {};
 						const {
@@ -179,6 +183,7 @@ export class DynamicDocumentService {
 							_first_name_ar_text_input: firstNameAr,
 							_last_name_ar_text_input: lastNameAr,
 							_grand_father_name_ar_text_input: grandFatherNameAr,
+							_religion_text_input: relegion,
 						} = fullNameArFields;
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
 							// Because type in Applicant is used in too many places, so we create this type
@@ -202,6 +207,16 @@ export class DynamicDocumentService {
 							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Job_Title_Ar}', value: job_title_ar },
 							{ name: '${Applicant_Name}', value: full_name },
+							{ name: '${First_Name}', value: first_name },
+							{ name: '${Father_Name}', value: middle_name },
+							{ name: '${Grandfather_Name}', value: grandfather_name },
+							{ name: '${Last_Name}', value: last_name },
+							{
+								name: '${Full_Name}',
+								value: [first_name, middle_name, grandfather_name, last_name].filter(Boolean).join(' '),
+							},
+							{ name: '${Religion}', value: relegion },
+
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
 								name: '${Candidate_Nationality}',
