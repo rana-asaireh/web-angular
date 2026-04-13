@@ -829,7 +829,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
 			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
 			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
-			offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED,
+			offer_status: (isRejectedOfferType ?? true) ? STATUS.REJECTED : STATUS.ACCEPTED,
 		};
 
 		return params;
