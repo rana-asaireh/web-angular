@@ -149,7 +149,15 @@ export class DynamicDocumentService {
 						const { jobseeker, job_post } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
-						const { job_city, job_post_title, job_title_ar } = this.populateJobPostData(job_post);
+						const {
+							job_city,
+							job_post_title,
+							job_title_ar,
+							jobDiscriptionAr,
+							jobRequirementsAr,
+							jobRequirementsEn,
+							jobDiscriptionEn,
+						} = this.populateJobPostData(job_post);
 						const {
 							education_information,
 							custom_fields,
@@ -201,6 +209,10 @@ export class DynamicDocumentService {
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Job_Title_Ar}', value: job_title_ar },
+							{ name: '${Job_Description_Ar}', value: jobDiscriptionAr },
+							{ name: '${Job_Description_En}', value: jobDiscriptionEn },
+							{ name: '${Job_Requirements_Ar}', value: jobRequirementsAr },
+							{ name: '${Job_Requirements_En}', value: jobRequirementsEn },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
@@ -631,8 +643,20 @@ export class DynamicDocumentService {
 		basic_details?: { title?: string };
 		translations?: Translation;
 	} = {}) {
+		const { job_description: jobDiscriptionAr = '', job_requirements: jobRequirementsAr = '' } =
+			translations?.AR || {};
+		const { job_description: jobDiscriptionEn = '', job_requirements: jobRequirementsEn = '' } =
+			translations?.EN || {};
 		const job_title_ar = translations?.AR?.title || job_post_title;
-		return { job_city, job_post_title, job_title_ar };
+		return {
+			job_city,
+			job_post_title,
+			job_title_ar,
+			jobDiscriptionAr,
+			jobRequirementsAr,
+			jobRequirementsEn,
+			jobDiscriptionEn,
+		};
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {
