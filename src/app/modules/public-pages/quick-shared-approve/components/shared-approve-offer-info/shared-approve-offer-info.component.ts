@@ -34,10 +34,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	jobTitle = '';
 	formattedUnits: string[] = [];
 
-	get lastFormattedUnit(): string {
-		return this.formattedUnits?.[this.formattedUnits.length - 1] || '';
-	}
-
 	constructor(
 		private router: Router,
 		private currentUserService: CurrentUserService,
@@ -59,7 +55,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		this.setJobTitle();
 		const orgUnits = this.jobApplication?.job_post?.basic_details?.org_structure_units || [];
 		this.formattedUnits = this.orgUnitsFormatService.formatUnits(orgUnits);
-		console.log(this.formattedUnits);
 	}
 
 	setJobTitle(): void {
