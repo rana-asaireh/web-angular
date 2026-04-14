@@ -116,6 +116,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					return throwError(() => error);
 				}
 
+				if (error.status === 404) {
+					return throwError(() => error);
+				}
+
 				if (error.error instanceof Blob) {
 					this.handleBlobError(error);
 					return throwError(() => error);
