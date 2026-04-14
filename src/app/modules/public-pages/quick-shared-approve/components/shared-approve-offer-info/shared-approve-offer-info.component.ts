@@ -34,6 +34,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	jobTitle = '';
 	formattedUnits: string[] = [];
 
+	get lastFormattedUnit(): string {
+		return this.formattedUnits?.[this.formattedUnits.length - 1] || '';
+	}
+
 	constructor(
 		private router: Router,
 		private currentUserService: CurrentUserService,
@@ -55,6 +59,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		this.setJobTitle();
 		const orgUnits = this.jobApplication?.job_post?.basic_details?.org_structure_units || [];
 		this.formattedUnits = this.orgUnitsFormatService.formatUnits(orgUnits);
+		console.log(this.formattedUnits);
 	}
 
 	setJobTitle(): void {
@@ -63,10 +68,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	generateRecruitersAndHiringManagers(): void {
-		this.recruiters = this.jobApplication?.job_post?.basic_details?.recruiters.map(recruiter => {
+		this.recruiters = this.jobApplication?.job_post?.basic_details?.recruiters?.map(recruiter => {
 			return recruiter?.full_name;
 		});
-		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers.map(hiringManager => {
+		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers?.map(hiringManager => {
 			return hiringManager?.admins?.[0]?.full_name;
 		});
 	}
