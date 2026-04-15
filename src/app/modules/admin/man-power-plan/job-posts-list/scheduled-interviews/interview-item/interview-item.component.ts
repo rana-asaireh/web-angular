@@ -49,6 +49,7 @@ import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/compone
 import { ExtraFieldsService } from '@v2/extra-fields-v2/services/extra-fields.service';
 import { FilesService } from '@shared/services/files.service';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { POST_TYPES } from '@shared/constants/application';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -125,6 +126,7 @@ export class InterviewItemComponent implements OnInit {
 	canRequestRefillEvaluations = false;
 	refillReason = '';
 	jobTitle = '';
+	POST_TYPES = POST_TYPES;
 	interviewTypeTranslations = {
 		[INTERVIEW_CHANNEL.ONLINE]: 'talent_acquisition.interview_channel.online_interview',
 		[INTERVIEW_CHANNEL.FACE_TO_FACE]: 'talent_acquisition.interview_channel.face_to_face_interview',
@@ -156,7 +158,9 @@ export class InterviewItemComponent implements OnInit {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.currentUserId = this.currentUserService.getUserData().user._id;
-		this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
+		if (this.interview.details?.timezone) {
+			this.timeZoneOffset = this.timezonesService.getTimezoneOffset(this.interview.details.timezone);
+		}
 		this.loadWebsiteSettings();
 		this.checkPermissions();
 		this.formatInterviewerStr();
@@ -236,7 +240,9 @@ export class InterviewItemComponent implements OnInit {
 			},
 			{
 				key: INTERVIEWS_ACTION.VIEW_JOB_DETAILS,
-				label: 'talent_acquisition.view_job_details',
+				label: this.isCoursePost
+					? 'talent_acquisition.view_course_details'
+					: 'talent_acquisition.view_job_details',
 				icon: 'ri-briefcase-4-fill',
 				disabled: false,
 				conditions: true,
@@ -297,7 +303,7 @@ export class InterviewItemComponent implements OnInit {
 				this.viewEvaluation();
 				break;
 			case INTERVIEWS_ACTION.VIEW_JOB_DETAILS:
-				this.redirectToJobDetails();
+				this.redirectToPostDetails();
 				break;
 			case INTERVIEWS_ACTION.SET_UPDATE_REMINDER:
 				this.openReminderFormModal(this.interview, this.interview.reminder);
@@ -358,7 +364,7 @@ export class InterviewItemComponent implements OnInit {
 		// if interview time hasn't passed yet set number of days until interview
 		this.daysUntilInterview =
 			this.interviewDate >= now && differenceInMSeconds > this.msPerDay
-				? getDifferenceInDays(this.interviewDate, now)
+				? getDifferenceInDays({ date1: this.interviewDate, date2: now })
 				: 0;
 		this.loadInterviewActions();
 		this.interviewTimeStr = this.formatSlotTime(
@@ -609,8 +615,10 @@ export class InterviewItemComponent implements OnInit {
 		).length;
 	}
 
-	redirectToJobDetails(): void {
-		this.router.navigate(['/jobs/details/' + this.interview.job_application.job_post._id]);
+	redirectToPostDetails(): void {
+		if (this.interview?.job_post) {
+			this.talentAcquisitionService.viewPostDetails({ jobPost: this.interview?.job_post });
+		}
 	}
 
 	acceptReject(status: number): void {
@@ -637,7 +645,7 @@ export class InterviewItemComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		}
 	}
 
@@ -732,5 +740,13 @@ export class InterviewItemComponent implements OnInit {
 
 	get isApplicationMoved(): boolean {
 		return this.interview.job_application.current_stage?.stage + '' !== this.interview.stage;
+	}
+
+	get isCoursePost(): boolean {
+		return this.interview.job_post?.type === POST_TYPES.COURSE;
+	}
+
+	get isCourseApplication(): boolean {
+		return this.interview.job_application?.job_post?.type === POST_TYPES.COURSE;
 	}
 }

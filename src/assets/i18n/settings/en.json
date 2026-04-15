@@ -255,7 +255,8 @@
             "admin_access_request_rejected_confirm_msg": "Are you sure you want to reject this admin request?",
             "admin_access_request_accepted": "Admin access request accepted successfully!",
             "admin_access_request_rejected": "Admin access request rejected successfully!"
-        }
+        },
+        "companies": "Companies"
     },
     "dropdown_values": {
         "nationality_AR":"Nationality (Arabic)",
@@ -2181,5 +2182,11 @@
     "copied":"Copied",
     "unable_to_copy_link":"Unable to copy link",
     "unable_to_copy":"Unable to copy",
-    "update": "Update"
+    "update": "Update",
+    "subscription_details": "Subscription Details",
+    "expiry_date": "Expiry Date",
+    "phone": "Mob",
+    "account_manager": "Account Manager",
+    "start_date": "Start Date",
+    "value_days_remaining": "{{value}} Days Remaining"
 }}

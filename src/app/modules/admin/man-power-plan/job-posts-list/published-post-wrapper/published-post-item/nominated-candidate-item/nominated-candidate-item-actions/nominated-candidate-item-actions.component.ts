@@ -102,7 +102,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 			});
 			return;
 		}
-		this.filesService.downloadFile({ fileKey, params: { file_name: fileKey } });
+		this.filesService.openFile({ fileKey });
 	}
 
 	openApplyToJobModal(): void {

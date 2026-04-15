@@ -7,6 +7,8 @@ import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { SelectedDate } from '@shared/models/dynamic-input.model';
+import { Translations } from './job-post.model';
+import { SubscriptionExpiry } from './subscription-expiry.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -123,8 +125,7 @@ export interface WebsiteSettings {
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_through_email_user_types?: string[];
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
-	enable_expired_system: boolean;
-	system_remaining_days: number;
+	subscription_expiry?: SubscriptionExpiry;
 	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
 	hide_evaluation_question_weight: boolean;
@@ -209,6 +210,7 @@ export interface WebsiteSettings {
 	hide_salary_expectations_in_shared_applicants: boolean;
 	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	screen_visibility: Record<string, boolean>;
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
@@ -221,7 +223,16 @@ export interface WebsiteSettings {
 	};
 	shl_settings: ActiveService;
 	enable_recruiter_notification_on_offer_approval: boolean;
+	ai_job_description_generator_enabled?: boolean;
 }
+
+export type ScreenVisibility = {
+	_id: string;
+	key: string;
+	translations: Translations;
+	visible: boolean;
+	sub_screens: ScreenVisibility[];
+};
 
 export type WebsiteSettingsTranslationsFields = {
 	[key in string]: { company_name: string };

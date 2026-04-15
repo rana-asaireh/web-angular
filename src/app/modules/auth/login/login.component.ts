@@ -84,6 +84,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	uaePassLoginProvider?: ServiceProvider;
 	isUaePass = false;
 	SSO = LOGIN_PROVIDERS.SSO;
+	SAML_SSO = LOGIN_PROVIDERS.SAML_SSO;
 	signupRoute = '';
 
 	constructor(

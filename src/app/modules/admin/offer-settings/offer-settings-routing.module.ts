@@ -78,7 +78,11 @@ const routes: Routes = [
 		component: SalaryRangeComponent,
 		canActivate: [SalaryRangeListGuard, NewVersionNavigationGuard],
 	},
-	{ path: 'salary-scale/benefits', component: SalaryBenefitsListComponent, canActivate: [SalaryBenefitsListGuard] },
+	{
+		path: 'salary-scale/benefits',
+		component: SalaryBenefitsListComponent,
+		canActivate: [SalaryBenefitsListGuard, NewVersionNavigationGuard],
+	},
 	{
 		path: 'salary-scale/benefits/submit',
 		component: SubmitSalaryBenefitsComponent,

@@ -1,0 +1,82 @@
+<div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
+	<hyr-button
+		type="btn-outline-dark-border-primary-icon"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		*ngIf="canShowBulkFeedBack"
+		icon="ri-edit-box-line"
+		label="talent_acquisition.bulk_feedback"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(bulkFeedbackModal, 'md')"
+	></hyr-button>
+	<hyr-button
+		type="btn-outline-dark-border-primary-icon"
+		size="btn-lg"
+		class="col-12 col-lg-auto"
+		[block]="true"
+		*ngIf="interviewStage"
+		label="talent_acquisition.Invitations_details"
+		icon="ri-article-fill"
+		[disabled]="isPopulatingCv"
+		(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
+	></hyr-button>
+	<div class="sort-dropdown w-lg-100">
+		<hyr-dynamic-input-painter
+			[formGroup]="formGroup"
+			[inputData]="sortApplicantsByList"
+			(dropDownChanged)="sortApplicantsBy($event)"
+		></hyr-dynamic-input-painter>
+	</div>
+</div>
+<div class="d-flex flex-wrap flex-lg-nowrap gap-1" *ngIf="buttonsToShow === 'topBarButtons'">
+	<hyr-dynamic-input-painter
+		[formGroup]="formGroup"
+		[inputData]="sortTypeInput"
+		(checkboxUpdated)="sortTypeChanged($event)"
+		[block]="true"
+		class="w-lg-100"
+	></hyr-dynamic-input-painter>
+</div>
+
+<div *ngIf="buttonsToShow === 'besideBackButton'" class="d-flex flex-wrap gap-1 w-lg-100">
+	<hyr-button
+		*ngIf="canUploadCv()"
+		[block]="true"
+		hideLabelOn="min-lg-d-none"
+		[label]="'talent_acquisition.upload_cv'"
+		icon="ri-file-fill"
+		[ngbTooltip]="'talent_acquisition.upload_cv' | translate"
+		placement="top"
+		class="w-lg-100"
+		[disabled]="isPopulatingCv"
+		(clicked)="uploadCandidateCvClicked()"
+	></hyr-button>
+</div>
+
+<ng-template #agencyCandidateModal>
+	<hyr-agency-candidate-modal [jobId]="jobId" (closeModal)="closeModal()"></hyr-agency-candidate-modal>
+</ng-template>
+
+<ng-template #bulkInterviewDetailsModal>
+	<hyr-bulk-interview-details-modal
+		[jobId]="jobId"
+		[activeStage]="activeStage._id"
+		(closeModal)="closeModal(false)"
+	></hyr-bulk-interview-details-modal>
+</ng-template>
+
+<!--Bulk Feed back modal-->
+<ng-template #bulkFeedbackModal>
+	<hyr-bulk-feedback-modal
+		[stagesList]="stagesList"
+		[activeStage]="activeStage"
+		[jobPostId]="jobId"
+		[jobDetails]="jobDetails"
+		[selectedApplicantsIds]="selectedApplicantsIds"
+		[bulkFeedbackSubmitting]="isLoading"
+		[isCourse]="true"
+		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
+		(closeModal)="closeModal(false)"
+	></hyr-bulk-feedback-modal>
+</ng-template>

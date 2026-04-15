@@ -41,8 +41,6 @@ import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE, OFFER_DOCUMENT_TYPES } from '@s
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { RenewModalComponent } from './renew-modal/renew-modal.component';
-import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
@@ -1293,17 +1291,6 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	systemRemainingDays: DynamicInput | undefined;
-	enableExpiredSystem: DynamicInput = {
-		key: 'enable_expired_system',
-		label: 'technical_settings.enable_expired_system',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-		},
-	};
-	expiredDate: string | undefined;
 
 	hideQuestionWeight: DynamicInput = {
 		key: 'hide_evaluation_question_weight',
@@ -2016,6 +2003,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
+		key: 'ai_job_description_generator_enabled',
+		label: 'technical_settings.ai_job_description_generator_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -2024,7 +2020,6 @@ export class SettingsFormComponent implements OnInit {
 			const {
 				multi_employer_enabled,
 				stage_templates_enabled,
-				enable_expired_system,
 				show_national_id,
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
@@ -2136,7 +2131,6 @@ export class SettingsFormComponent implements OnInit {
 				picture_size,
 				maximum_cv_upload_size,
 				password_history,
-				system_remaining_days,
 				hide_evaluation_question_weight,
 				upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required,
@@ -2187,6 +2181,7 @@ export class SettingsFormComponent implements OnInit {
 				share_rejection_reason_enabled,
 				reminder_working_days_management,
 				shl_settings,
+				ai_job_description_generator_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2243,20 +2238,6 @@ export class SettingsFormComponent implements OnInit {
 					groq_ai_cv_parser,
 				};
 			}
-
-			this.systemRemainingDays = {
-				key: 'system_remaining_days',
-				label: 'technical_settings.system_remaining_days',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				validations: {
-					isFloat: true,
-					isInteger: true,
-					...(!enable_expired_system && { min: 0 }),
-				},
-				config: {
-					isReadOnly: enable_expired_system,
-				},
-			};
 
 			formValue.password_life_time_excluded_users = [
 				...this.websiteSettings.password_life_time_excluded_users.map((user: { user: User }) => {
@@ -2449,8 +2430,6 @@ export class SettingsFormComponent implements OnInit {
 			this.numberOfPasswords.answer = [password_history?.toString() || 0 + ''];
 			this.evaluationFormRefillEnabled.value = evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = enable_line_score_evaluation_form;
-			formValue.system_remaining_days = system_remaining_days;
-			formValue.enable_expired_system = enable_expired_system;
 			formValue.hide_evaluation_question_weight = hide_evaluation_question_weight;
 			formValue.upload_cv_expected_salary_percentage_range_enabled = upload_cv_expected_salary_percentage_range_enabled;
 			formValue.evaluation_form_general_comments_required = evaluation_form_general_comments_required;
@@ -2493,6 +2472,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
 				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
 					dayIndex => dayIndex?.toString(),
@@ -2556,9 +2536,6 @@ export class SettingsFormComponent implements OnInit {
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 
-			if (enable_expired_system) {
-				this.calcExpiredDate({ system_remaining_days });
-			}
 			if (!hiring_manager_suggesting_job) {
 				this.formGroup.controls?.[this.hideJobRequestAction.key].disable();
 			}
@@ -2570,12 +2547,6 @@ export class SettingsFormComponent implements OnInit {
 				};
 			}
 		});
-	}
-
-	calcExpiredDate({ system_remaining_days }: { system_remaining_days: number }): void {
-		let now = spacetime.now();
-		now = now.add(Number(system_remaining_days), 'day');
-		this.expiredDate = now.unixFmt('d MMM, y');
 	}
 
 	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
@@ -2844,8 +2815,6 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_client_id,
 				microsoft_client_secret,
 				microsoft_send_interview_time,
-				enable_expired_system,
-				system_remaining_days,
 				hide_evaluation_question_weight,
 				multi_employer_enabled,
 				upload_cv_expected_salary_percentage_range_enabled,
@@ -2904,6 +2873,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				shl_enabled,
+				ai_job_description_generator_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -3145,8 +3115,6 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_client_id,
 				microsoft_client_secret,
 				microsoft_send_interview_time,
-				enable_expired_system,
-				system_remaining_days: Number(system_remaining_days || 0),
 				hide_evaluation_question_weight,
 				multi_employer_enabled: !!multi_employer_enabled,
 				upload_cv_expected_salary_percentage_range_enabled,
@@ -3208,6 +3176,7 @@ export class SettingsFormComponent implements OnInit {
 				shl_code,
 				shl_password,
 				shl_pushback_base_url,
+				ai_job_description_generator_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3458,23 +3427,6 @@ export class SettingsFormComponent implements OnInit {
 				});
 			}
 			return user?.user?._id;
-		});
-	}
-
-	renewSystemRemainingDays(): void {
-		const modalReference = this.modalService.open(RenewModalComponent);
-		modalReference.componentInstance.submitClicked.subscribe((system_remaining_days: number) => {
-			this.technicalSettingsService
-				.renewSystemRemainingDays({ system_remaining_days: Number(system_remaining_days || 0) })
-				.subscribe(data => {
-					this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
-					this.calcExpiredDate({ system_remaining_days: data.website_settings.system_remaining_days });
-					this.modalService.dismissAll();
-				});
-		});
-
-		modalReference.componentInstance.closeModal.subscribe(() => {
-			this.modalService.dismissAll();
 		});
 	}
 

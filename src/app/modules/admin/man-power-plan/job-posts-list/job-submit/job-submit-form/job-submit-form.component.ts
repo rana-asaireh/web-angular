@@ -17,7 +17,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
-import { FinalApprovers, HiringManager, JobPostField, UnitApprover } from '@shared/models/job-post.model';
+import {
+	FieldsTranslations,
+	FinalApprovers,
+	HiringManager,
+	JobPostField,
+	UnitApprover,
+} from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -123,6 +129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Input() approversLevels!: { [key: string]: UnitApprover[] | undefined };
+	@Input() translations: FieldsTranslations = {};
 	@Output() approversLevelsChange = new EventEmitter();
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
@@ -1954,9 +1961,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
-
-				if (jobExpiryDate <= new Date()) {
-					this.formInitialValue.jobExpiryDate = generateDateObject(new Date().setDate(this.dayOfTommorow));
+				const todayDate = new Date();
+				if (this.isCopy && jobExpiryDate <= todayDate) {
+					todayDate.setDate(this.dayOfTommorow);
+					const tomorrowNgbDate = generateDateObject(todayDate);
+					this.formInitialValue.jobExpiryDate = tomorrowNgbDate;
+					this.form.get('jobExpiryDate')?.setValue(tomorrowNgbDate);
+				} else if (!this.isCopy && jobExpiryDate <= todayDate) {
+					this.changeValidationMinOnSchema(this.jobExpiryDateSchema, jobExpiryDate);
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
@@ -4070,7 +4082,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
 			// special handling for inviews
 			// special handling for selection criteria
-			const specificSectionsFieldsKeys = { inviews: 'inviews', selection_criteria: 'criteria' };
+			const specificSectionsFieldsKeys: Record<string, string> = {
+				inviews: 'inviews',
+				selection_criteria: 'criteria',
+			};
 			if (specificSectionsFieldsKeys[fieldKey] && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
 				this.disableFormControlsByPrefix({ prefix: specificSectionsFieldsKeys[fieldKey] });
 			}

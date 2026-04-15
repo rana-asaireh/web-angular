@@ -210,7 +210,7 @@ export class JobActionsComponent implements OnInit {
 				const params = {
 					send_email,
 					notify_hiring_managers,
-					move_to_unsuccessful_stage,
+					...(this.websiteSettings.share_rejection_reason_enabled && { move_to_unsuccessful_stage }),
 					share_rejection_reason,
 				};
 				const bodyOptions = {

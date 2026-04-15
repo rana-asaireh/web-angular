@@ -34,9 +34,9 @@ export const apiPaths = {
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
-		loginActivityList: `${environment.apiPath}/users/{id}/user-session`,
-		logoutUserSession: `${environment.apiPath}/users/{id}/logout-user-session`,
-		logoutUserAllSessions: `${environment.apiPath}/users/{id}/logout-user-sessions`,
+		loginActivityList: `${environment.apiPath}/users/user-session`,
+		logoutUserSession: `${environment.apiPath}/users/logout-user-session`,
+		logoutUserAllSessions: `${environment.apiPath}/users/logout-user-sessions`,
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
 		deleteAccount: environment.apiPath + '/job-seeker/account',
 		linkedin: environment.apiPath + '/auth/linkedin',
@@ -66,6 +66,9 @@ export const apiPaths = {
 		},
 	},
 	admin: {
+		course: {
+			getItem: environment.apiPath + '/courses/{id}',
+		},
 		users: {
 			list: environment.apiPath + '/admins',
 			create: environment.apiPath + '/admins',
@@ -559,6 +562,7 @@ export const apiPaths = {
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
+			uploadCandidateCVForCourse: `${environment.apiPath}/course-applications/apply-for-jobseeker`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
@@ -861,7 +865,8 @@ export const apiPaths = {
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
-		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getJobs: `${environment.apiPath}/job-seeker/history`,
+		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
@@ -888,6 +893,8 @@ export const apiPaths = {
 		getFiles: environment.apiPath + '/files/multiple',
 		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
 			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
+		viewFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/view?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
@@ -1015,7 +1022,6 @@ export const apiPaths = {
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
-		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 		jobFieldsTemplate: {
 			getAll: `${environment.apiPath}/field-customization`,
 			getListOfIncludedAndExcludedFields: `${environment.apiPath}/field-customization/fields-visibility`,
@@ -1076,6 +1082,10 @@ export const apiPaths = {
 		nafath: {
 			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
 			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
+		},
+		aiLLM: {
+			generateJobDescription: `${environment.apiPath}/integrations/ai-llm/generate-job-description`,
+			translateJobDescription: `${environment.apiPath}/integrations/ai-llm/translate-job-description`,
 		},
 	},
 	notifications: {

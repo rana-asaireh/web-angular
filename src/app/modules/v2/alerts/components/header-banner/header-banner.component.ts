@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { USER_TYPES } from '@shared/constants/users';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -10,8 +9,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class HeaderBannerComponent implements OnInit {
 	canShowHeaderBanner = false;
-	systemRemainingDays = 0;
-	isShowSystemExpirationDateMsg = false;
 	isAuthenticated = false;
 
 	constructor(
@@ -25,13 +22,5 @@ export class HeaderBannerComponent implements OnInit {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
 		const settings = this.websiteSettingsService.getWebsiteSettings();
 		this.canShowHeaderBanner = settings?.enable_testing_mode;
-		this.systemRemainingDays = settings?.system_remaining_days;
-
-		this.isShowSystemExpirationDateMsg =
-			settings.enable_expired_system &&
-			settings.system_remaining_days <= 14 &&
-			this.isAuthenticated &&
-			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
-			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
 	}
 }

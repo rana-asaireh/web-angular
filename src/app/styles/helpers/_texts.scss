@@ -67,6 +67,7 @@
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 1;
 	overflow: hidden;
+	unicode-bidi: plaintext !important;
 }
 
 .text-truncate-one-line {
@@ -77,6 +78,7 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	overflow: hidden;
+	unicode-bidi: plaintext !important;
 }
 
 @mixin table-truncate-cell {

@@ -53,7 +53,14 @@ const routes: Routes = [
 				children: sharedApplicationsRoutes,
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
-			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
+			{
+				path: 'shared-documents',
+				component: AgencySharedDocumentsComponent,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.SHARED_ADMIN_DOCUMENTS,
+				},
+			},
 		],
 	},
 	{
@@ -74,7 +81,14 @@ const routes: Routes = [
 				children: sharedApplicationsRoutes,
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
-			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
+			{
+				path: 'shared-documents',
+				component: AgencySharedDocumentsComponent,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.SHARED_DOCUMENTS,
+				},
+			},
 		],
 	},
 	{

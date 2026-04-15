@@ -254,7 +254,8 @@
                 "admin_access_request_rejected_confirm_msg": "هل أنت متأكد أنك تريد رفض هذا الطلب الإداري؟",
                 "admin_access_request_accepted": "تم قبول طلب الوصول الإداري بنجاح!",
                 "admin_access_request_rejected": "تم رفض طلب الوصول الإداري بنجاح!"
-            }
+            },
+            "companies": "الشركات"
         },
         "dropdown_values": {
             "nationality_AR":"الجنسية (العربية)",
@@ -2180,6 +2181,12 @@
         "copied": "نُسخ",
         "unable_to_copy_link": "لا يمكن نسخ الربط",
         "unable_to_copy": "غير قادر على النسخ",
-        "update": "تحديث"
+        "update": "تحديث",
+        "subscription_details": "تفاصيل الاشتراك",
+        "expiry_date": "تاريخ الانتهاء",
+        "mob": "الجوال",
+        "account_manager": "مدير الحساب",
+        "start_date": "وقت البدء",
+        "value_days_remaining": "متبقي {{value}} يوم"
     }
 }
