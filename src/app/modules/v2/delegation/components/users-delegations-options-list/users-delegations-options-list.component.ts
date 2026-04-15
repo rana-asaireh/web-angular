@@ -24,6 +24,7 @@ export class UsersDelegationsOptionsListComponent {
 			next: () => {
 				this.globalSync.broadcast('auth-change', {
 					redirectTo: this.currentUserService.getUserDefaultPage(),
+					userType: this.currentUserService.getUserType(),
 				});
 			},
 			error: err => console.error('Delegation switch failed', err),

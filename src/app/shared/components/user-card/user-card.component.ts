@@ -155,6 +155,7 @@ export class UserCardComponent implements OnInit {
 			next: () => {
 				this.globalSync.broadcast('auth-change', {
 					redirectTo: this.currentUserService.getUserDefaultPage(),
+					userType: this.currentUserService.getUserType(),
 				});
 			},
 			error: err => console.error('Switch user failed', err),
