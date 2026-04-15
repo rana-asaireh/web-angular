@@ -151,8 +151,15 @@ export class UserCardComponent implements OnInit {
 	}
 
 	switchUser(): void {
-		this.authService.toggleUser().subscribe();
-		this.globalSync.broadcast('user-type-change');
+		this.authService.toggleUser().subscribe({
+			next: () => {
+				this.globalSync.broadcast('auth-change', {
+					redirectTo: this.currentUserService.getUserDefaultPage(),
+					userType: this.currentUserService.getUserType(),
+				});
+			},
+			error: err => console.error('Switch user failed', err),
+		});
 	}
 
 	dropDownButtonClicked(dropdown: NgbDropdown): void {
