@@ -109,6 +109,8 @@ export const OLD_PATHS = {
 	SHARED_ADMIN_DOCUMENTS: '/agency/details/:id/shared-documents',
 	AGENCY_SHARED_JOBS: '/agency/agency-details/:id/shared-jobs',
 	AGENCY_ADMIN_SHARED_JOBS: '/agency/agency-details/:id/shared-jobs',
+	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/agency-details/:id/shared-applications/applications/pending',
+	AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS: '/agency/details/:id/shared-applications/applications/pending',
 };
 
 export const NEW_PATHS = {
@@ -217,6 +219,7 @@ export const NEW_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	SHARED_DOCUMENTS: '/agency/:id/shared-documents',
 	AGENCY_SHARED_JOBS: '/agency/:id/shared-jobs',
+	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/:id/shared-pending-applications',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -328,4 +331,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SHARED_ADMIN_DOCUMENTS]: NEW_PATHS.SHARED_DOCUMENTS,
 	[OLD_PATHS.AGENCY_SHARED_JOBS]: NEW_PATHS.AGENCY_SHARED_JOBS,
 	[OLD_PATHS.AGENCY_ADMIN_SHARED_JOBS]: NEW_PATHS.AGENCY_SHARED_JOBS,
+	[OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
+	[OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
 };
