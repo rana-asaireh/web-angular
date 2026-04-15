@@ -1352,6 +1352,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{ name: '${First_Name}', value: first_name },
+			{
+				name: '${Religion}',
+				value: this.usersService.getUserReligion({ jobseeker: this.application?.jobseeker }),
+			},
 			{ name: '${Father_Name}', value: middle_name },
 			{ name: '${Grandfather_Name}', value: grandfather_name },
 			{ name: '${Last_Name}', value: last_name },

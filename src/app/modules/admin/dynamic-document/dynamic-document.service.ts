@@ -39,6 +39,7 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
+import { UsersService } from '../users/services/users.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -59,6 +60,7 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private usersService: UsersService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -202,12 +204,15 @@ export class DynamicDocumentService {
 								theme?.logo?.translations?.[lang] || theme?.logo?.logo,
 							);
 						}
-
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Job_Title_Ar}', value: job_title_ar },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${First_Name}', value: first_name },
+							{
+								name: '${Religion}',
+								value: this.usersService.getUserReligion({ jobseeker: application?.jobseeker }),
+							},
 							{ name: '${Father_Name}', value: middle_name },
 							{ name: '${Grandfather_Name}', value: grandfather_name },
 							{ name: '${Last_Name}', value: last_name },
