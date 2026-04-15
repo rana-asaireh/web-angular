@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { finalize, map } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
@@ -38,6 +38,7 @@ import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { isRememberMe } from '@shared/utilities/helpers';
 import { GlobalSyncService } from '@shared/services/global-sync.service';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -769,27 +770,29 @@ export class AuthService {
 
 	toggleUser(): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
-			map((userData: EncryptedUserData | UserData) => {
+			switchMap((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
 				const decryptedUserData = this.prepareUserData(userData);
 				const rememberMe = isRememberMe();
-				// i did finalize to make sure that the current user data is set even if the set cookie request fails
-				this.nextJsIntegrationService
+				return this.nextJsIntegrationService
 					.setCurrentUserCookie({
 						userData: { ...decryptedUserData, refresh_token, token },
 						rememberMe,
 					})
 					.pipe(
-						finalize(() => {
+						map(() => {
 							this.currentUserService.setUserData(decryptedUserData, true, false);
 							this.currentUserService?.setToken(token);
-							location.replace(this.currentUserService.getUserDefaultPage());
+							return { user: decryptedUserData.user, token, refresh_token };
 						}),
-					)
-					.subscribe();
-
-				return { user: decryptedUserData.user, token, refresh_token };
+					);
+			}),
+			map(userData => {
+				queueMicrotask(() => {
+					this.handleHybridRedirect({ redirectPath: this.currentUserService.getUserDefaultPage() });
+				});
+				return userData;
 			}),
 		);
 	}
@@ -965,39 +968,53 @@ export class AuthService {
 				params: { [SUPPRESS_ERRORS_FLAG]: suppressError },
 			})
 			.pipe(
-				map((userData: EncryptedUserData | UserData) => {
+				switchMap((userData: EncryptedUserData | UserData) => {
 					const token = userData.token;
 					const refresh_token = userData.refresh_token;
 					const decryptedUserData = this.prepareUserData(userData);
 					const rememberMe = isRememberMe();
-					// i did finalize to make sure that the current user data is set even if the set cookie request fails
-					this.nextJsIntegrationService
+					return this.nextJsIntegrationService
 						.setCurrentUserCookie({
 							userData: { ...decryptedUserData, refresh_token, token },
 							rememberMe,
 						})
 						.pipe(
-							finalize(() => {
+							map(() => {
 								this.currentUserService.setUserData(decryptedUserData, rememberMe, false);
 								this.currentUserService?.setToken(token);
-								const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
-
-								if (withDelay) {
-									setTimeout(() => {
-										this.currentUserService.handelNavigation({ route: redirectPath });
-									}, SWITCH_TO_DELEGATED_USER_DELAY);
-								} else {
-									this.currentUserService.handelNavigation({ route: redirectPath });
-								}
+								return { user: decryptedUserData.user, token, refresh_token };
 							}),
-						)
-						.subscribe();
-
-					return { user: decryptedUserData.user, token, refresh_token };
+						);
+				}),
+				map(userData => {
+					queueMicrotask(() => {
+						const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+						if (withDelay) {
+							setTimeout(() => {
+								this.handleHybridRedirect({ redirectPath });
+							}, SWITCH_TO_DELEGATED_USER_DELAY);
+						} else {
+							this.handleHybridRedirect({ redirectPath });
+						}
+					});
+					return userData;
 				}),
 			);
 	}
 
+	/**
+	 * Redirects to the given path using the appropriate navigation method.
+	 * Uses handelNavigation for new version (Next.js/nginx) routes, otherwise falls back to location.replace.
+	 *
+	 * @param redirectPath - The path to redirect to.
+	 */
+	handleHybridRedirect({ redirectPath }: { redirectPath: string }): void {
+		if (NEW_VERSION_ROUTES_MAPPER[redirectPath]) {
+			this.currentUserService.handelNavigation({ route: redirectPath });
+		} else {
+			location.replace(redirectPath);
+		}
+	}
 	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
 	googleMeetAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {
