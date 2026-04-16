@@ -249,7 +249,8 @@
             "Jobseeker": "الباحث عن العمل",
             "Admin": "المشرف",
             "Agency": "الوكالة",
-            "SystemUser": "مدير النظام"
+            "SystemUser": "مدير النظام",
+            "Client": "شركة"
         }
     }
 }

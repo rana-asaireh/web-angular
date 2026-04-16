@@ -255,7 +255,8 @@
             "Jobseeker": "Jobseeker",
             "Admin": "Admin",
             "Agency": "Agency",
-            "SystemUser": "System User"
+            "SystemUser": "System User",
+            "Client": "Company"
         }
     }
 }
