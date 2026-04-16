@@ -2184,7 +2184,7 @@
         "update": "تحديث",
         "subscription_details": "تفاصيل الاشتراك",
         "expiry_date": "تاريخ الانتهاء",
-        "mob": "الجوال",
+        "phone": "الجوال",
         "account_manager": "مدير الحساب",
         "start_date": "وقت البدء",
         "value_days_remaining": "متبقي {{value}} يوم"
