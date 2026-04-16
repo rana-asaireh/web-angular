@@ -23,8 +23,12 @@ import { OLD_PATHS } from '@new-version-app/constants/routes.constants';
 const sharedApplicationsRoutes = [
 	{
 		path: 'pending',
-		data: { checkListStatus: SHARED_APPLICANTS_STATUS.PENDING },
 		component: AgencyApplicationsListItemsComponent,
+		canActivate: [NewVersionNavigationGuard],
+		data: {
+			fullPath: OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS,
+			checkListStatus: SHARED_APPLICANTS_STATUS.PENDING,
+		},
 	},
 	{
 		path: 'completed',
@@ -46,10 +50,6 @@ const routes: Routes = [
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
-				canActivate: [NewVersionNavigationGuard],
-				data: {
-					fullPath: OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS,
-				},
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
@@ -66,10 +66,6 @@ const routes: Routes = [
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
-				canActivate: [NewVersionNavigationGuard],
-				data: {
-					fullPath: OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
-				},
 			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
