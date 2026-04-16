@@ -164,20 +164,11 @@ export class PermissionsService {
 					this.currentUserService.isOnBoarding())
 			);
 		} else if (
-			(ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT === action && this.isApplicationPages()) ||
-			ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE === action
-		) {
-			return (
-				![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL, STAGE_ORDER.JUNK].includes(
-					(additionalData as CurrentStage).stage?.order,
-				) &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.userService.isSiteEmployer() ||
-					this.currentUserService.isRecruiter() ||
-					this.currentUserService.hasPermission(action))
-			);
-		} else if (
-			[ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE, ADMIN_ROLES.JOB_APPLICATION_RANK].indexOf(action) > -1
+			[
+				ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE,
+				ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
+				ADMIN_ROLES.JOB_APPLICATION_RANK,
+			].indexOf(action) > -1
 		) {
 			return (
 				this.isApplicationPages() &&
