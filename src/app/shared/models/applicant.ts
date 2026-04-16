@@ -69,6 +69,7 @@ export interface JobSeeker {
 	visa_status: Item;
 	first_name: string;
 	middle_name: string;
+	grandfather_name: string;
 	last_name: string;
 	full_name: string;
 	email: string;

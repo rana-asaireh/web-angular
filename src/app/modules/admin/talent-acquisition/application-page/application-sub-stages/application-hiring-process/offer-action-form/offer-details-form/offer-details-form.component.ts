@@ -1304,8 +1304,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		);
 		const interviewDetails = this.application?.interviews;
 		const customFields = this.application?.jobseeker?.custom_fields ?? {};
+		const { first_name, middle_name, grandfather_name, last_name } = this.application?.jobseeker || {};
 		const fullNameArFields = customFields.full_name_in_ar?.[0] ?? customFields;
-		const { _saudi_id_text_input_float: saudiId = '', additional_details_: additionalDetails = [] } = customFields;
+		const {
+			_saudi_id_text_input_float: saudiId = '',
+			additional_details_: additionalDetails = [],
+			_religion_text_input: relegion = '',
+		} = customFields;
 		const {
 			_first_name_ar_text_input: firstNameAr = '',
 			_last_name_ar_text_input: lastNameAr = '',
@@ -1346,6 +1351,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.getFieldTranslation.transform(this.jobPost?.basic_details?.org_structure) || '${Company_Name}',
 			},
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
+			{ name: '${First_Name}', value: first_name },
+			{
+				name: '${Religion}',
+				value: this.usersService.getUserReligion({ jobseeker: this.application?.jobseeker }),
+			},
+			{ name: '${Father_Name}', value: middle_name },
+			{ name: '${Grandfather_Name}', value: grandfather_name },
+			{ name: '${Last_Name}', value: last_name },
+			{
+				name: '${Full_Name}',
+				value: [first_name, middle_name, grandfather_name, last_name].filter(Boolean).join(' '),
+			},
+			{ name: '${Religion}', value: relegion },
 			{
 				name: '${Latest_Job_Title}',
 				value: latestWorkExperience?.job || '',

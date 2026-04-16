@@ -41,6 +41,7 @@ import { DocumentHelperVariablesService } from '@shared/services/document-helper
 import { Translation } from '@shared/models/translations.model';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DATE_WITH_SHORT_DAY_FORMAT } from '@shared/constants/general';
+import { UsersService } from '../users/services/users.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -62,6 +63,7 @@ export class DynamicDocumentService {
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
 		private localizedDatePipe: LocalizedDatePipe,
+		private usersService: UsersService,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -155,6 +157,10 @@ export class DynamicDocumentService {
 							date_of_birth,
 							marital_status,
 							visa_status,
+							first_name,
+							middle_name,
+							grandfather_name,
+							last_name,
 						} = jobseeker;
 						const { coordinator_name, coordinator_phone_number, translations } = hospital || {};
 						const {
@@ -187,7 +193,6 @@ export class DynamicDocumentService {
 								theme?.logo?.translations?.[lang] || theme?.logo?.logo,
 							);
 						}
-
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Job_Title_Ar}', value: job_title_ar },
@@ -196,6 +201,19 @@ export class DynamicDocumentService {
 							{ name: '${Job_Requirements_Ar}', value: jobRequirementsAr },
 							{ name: '${Job_Requirements_En}', value: jobRequirementsEn },
 							{ name: '${Applicant_Name}', value: full_name },
+							{ name: '${First_Name}', value: first_name },
+							{
+								name: '${Religion}',
+								value: this.usersService.getUserReligion({ jobseeker: application?.jobseeker }),
+							},
+							{ name: '${Father_Name}', value: middle_name },
+							{ name: '${Grandfather_Name}', value: grandfather_name },
+							{ name: '${Last_Name}', value: last_name },
+							{
+								name: '${Full_Name}',
+								value: [first_name, middle_name, grandfather_name, last_name].filter(Boolean).join(' '),
+							},
+
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
 								name: '${Candidate_Nationality}',
