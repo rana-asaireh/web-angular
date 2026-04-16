@@ -185,7 +185,6 @@ export class DynamicDocumentService {
 							_first_name_ar_text_input: firstNameAr,
 							_last_name_ar_text_input: lastNameAr,
 							_grand_father_name_ar_text_input: grandFatherNameAr,
-							_religion_text_input: relegion,
 						} = fullNameArFields;
 						const summaryOfQualificationTable = this.generateSummaryOfQualificationsTable({
 							// Because type in Applicant is used in too many places, so we create this type
@@ -220,7 +219,6 @@ export class DynamicDocumentService {
 								name: '${Full_Name}',
 								value: [first_name, middle_name, grandfather_name, last_name].filter(Boolean).join(' '),
 							},
-							{ name: '${Religion}', value: relegion },
 
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
