@@ -106,6 +106,9 @@ export const OLD_PATHS = {
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	DASHBOARD_JOB_ANALYTICS: '/admin/dashboard/job-analytics',
+	DASHBOARD_JOB_ANALYTICS_VACANCY_DETAILS: '/admin/dashboard/job-analytics/vacancy-details',
+	DASHBOARD_JOB_ANALYTICS_TOP_KEYWORDS_SEARCHED: '/admin/dashboard/job-analytics/top-key-words-searched',
+	DASHBOARD_JOB_ANALYTICS_RECRUITER_CONVERSIONS: '/admin/dashboard/job-analytics/recruiter-conversions',
 };
 
 export const NEW_PATHS = {
@@ -213,6 +216,9 @@ export const NEW_PATHS = {
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
+	DASHBOARD_JOB_ANALYTICS_VACANCY_DETAILS: '/dashboard/job-analytics/vacancy-details',
+	DASHBOARD_JOB_ANALYTICS_TOP_KEYWORDS_SEARCHED: '/dashboard/job-analytics/top-keywords-searched',
+	DASHBOARD_JOB_ANALYTICS_RECRUITER_CONVERSIONS: '/dashboard/job-analytics/recruiter-conversions',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -321,4 +327,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	// System Admin
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 	[OLD_PATHS.DASHBOARD_JOB_ANALYTICS]: NEW_PATHS.DASHBOARD_JOB_ANALYTICS,
+	[OLD_PATHS.DASHBOARD_JOB_ANALYTICS_VACANCY_DETAILS]: NEW_PATHS.DASHBOARD_JOB_ANALYTICS_VACANCY_DETAILS,
+	[OLD_PATHS.DASHBOARD_JOB_ANALYTICS_TOP_KEYWORDS_SEARCHED]: NEW_PATHS.DASHBOARD_JOB_ANALYTICS_TOP_KEYWORDS_SEARCHED,
+	[OLD_PATHS.DASHBOARD_JOB_ANALYTICS_RECRUITER_CONVERSIONS]: NEW_PATHS.DASHBOARD_JOB_ANALYTICS_RECRUITER_CONVERSIONS,
 };
