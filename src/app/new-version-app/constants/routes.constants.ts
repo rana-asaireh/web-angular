@@ -222,7 +222,7 @@ export const NEW_PATHS = {
 	SHARED_DOCUMENTS: '/agency/:id/shared-documents',
 	AGENCY_SHARED_JOBS: '/agency/:id/shared-jobs',
 	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/:id/shared-pending-applications',
-	AGENCY_EMPLOYEE: '/agency/agency-details/:id/employees',
+	AGENCY_EMPLOYEE: '/agency/:id/employees',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {

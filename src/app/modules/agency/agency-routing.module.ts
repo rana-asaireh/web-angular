@@ -59,10 +59,10 @@ const routes: Routes = [
 			{
 				path: 'employees',
 				component: AgencyEmployeesComponent,
-				// canActivate: [NewVersionNavigationGuard],
-				// data: {
-				// 	fullPath: OLD_PATHS.AGENCY_EMPLOYEE,
-				// },
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.AGENCY_EMPLOYEE,
+				},
 			},
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 			{
