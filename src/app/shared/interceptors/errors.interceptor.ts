@@ -214,10 +214,6 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	}
 
 	handleBlobError(error: any): void {
-		if (error.status === 406) {
-			return;
-		}
-
 		error.error.text().then((text: string) => {
 			let blobMessage = 'others.api_error';
 			let errorJson;
