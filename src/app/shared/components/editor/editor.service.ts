@@ -33,6 +33,7 @@ export class EditorService {
 			promotion: false,
 			menubar: false,
 			branding: false,
+			cache_suffix: '?v=6.8.4',
 			relative_urls: false,
 			remove_script_host: removeScriptHost ?? true,
 			document_base_url: window.location.origin,
@@ -41,7 +42,7 @@ export class EditorService {
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
 			images_upload_handler: (blobInfo): Promise<string> => this.getImagesUploadHandler({ blobInfo }),
-			url_converter: (url: string, node: any) => {
+			urlconverter_callback: (url: string, node: any) => {
 				if (node === 'img' && shouldConvertUrl) {
 					if (!url.startsWith('http')) {
 						return `${window.location.origin}/${url.replace(/^\/+/, '')}`;
