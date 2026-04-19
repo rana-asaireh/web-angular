@@ -208,22 +208,7 @@ export const TEXT_INPUT_DEFAULT_MIN_MAX = {
 	min: 1,
 	max: 1000,
 };
-export const IMAGE_EXTENSIONS = [
-	'apng',
-	'png',
-	'avif',
-	'jpg',
-	'jpeg',
-	'gif',
-	'jfif',
-	'pjpeg',
-	'pjp',
-	'png',
-	'bmp',
-	'cur',
-	'tif',
-	'tiff',
-];
+export const IMAGE_EXTENSIONS = ['apng', 'png', 'avif', 'jpg', 'jpeg', 'gif', 'jfif', 'pjpeg', 'pjp', 'png', 'bmp'];
 export const PDF_EXTENSIONS = ['pdf'];
 export const EXCEL_EXTENSIONS = ['xls', 'xlsx'];
 export const DOC_EXTENSIONS = ['doc', 'docx'];
