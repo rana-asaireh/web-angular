@@ -115,6 +115,7 @@ export const OLD_PATHS = {
 	JOB_TEMPLATES: '/admin/job-templates',
 
 	// System Admin
+	SYSTEM_LANGUAGES: '/system-admin/languages',
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 
 	// auth
@@ -248,6 +249,7 @@ export const NEW_PATHS = {
 	JOB_TEMPLATES: '/settings/job-templates',
 
 	// System Admin
+	SYSTEM_LANGUAGES: '/system-admin/languages',
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 
 	// auth
@@ -379,6 +381,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
 
 	// System Admin
+	[OLD_PATHS.SYSTEM_LANGUAGES]: NEW_PATHS.SYSTEM_LANGUAGES,
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 
 	// auth

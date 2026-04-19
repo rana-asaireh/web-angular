@@ -29,7 +29,7 @@ const routes: Routes = [
 		path: 'form-builder',
 		loadChildren: () => import('./form-builder/form-builder.module').then(m => m.FormBuilderModule),
 	},
-	{ path: 'languages', component: SystemLanguagesComponent },
+	{ path: 'languages', component: SystemLanguagesComponent, canActivate: [NewVersionNavigationGuard] },
 	{
 		path: 'cv-customization',
 		component: CvCustomizationComponent,
