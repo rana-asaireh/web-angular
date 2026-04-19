@@ -194,16 +194,10 @@
 						</hyr-button>
 						<hyr-button
 							*ngIf="canInviteOrRescheduleInterview"
-							(clicked)="
-								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
-								hasActiveInterview
-									? enableInterviewEditMode()
-									: inviteToInterview()
-							"
-							[disabled]="isLoading || inviteBtnDisabled || !checkIsStageReadyToClickMainAction"
+							(clicked)="isRescheduleInterviewAction ? enableInterviewEditMode() : inviteToInterview()"
+							[disabled]="isInviteOrRescheduleInterviewDisabled"
 							[label]="
-								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
-								hasActiveInterview
+								isRescheduleInterviewAction
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"
