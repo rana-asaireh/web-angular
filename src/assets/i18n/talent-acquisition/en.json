@@ -951,12 +951,12 @@
         "q4": "Q4",
         "application_status": {
             "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected",
+            "accepted": "Accepted by Jobseeker",
+            "rejected": "Rejected by Jobseeker",
             "completed": "Completed",
             "shared_with_approvers": "Shared with approvers",
             "rejected_by_approvers": "Rejected by approvers",
-            "approved": "Approved"
+            "approved": "Approved by approvers"
         }
     }
 }

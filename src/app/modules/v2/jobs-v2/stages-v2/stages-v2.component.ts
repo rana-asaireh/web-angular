@@ -44,6 +44,7 @@ import { CompanyService } from '@v2/company/_lib/services/company.service';
 import { InterviewActionFormDetails } from '@shared/models/interview.model';
 import { BulkFeedbackEvent } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '@modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -138,7 +139,7 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	selectedStageInUrl = '';
 	applicationsLimits = DEFAULT_LIST_LIMIT;
 	stageUpdated = false;
-	jobsStagesSchema = [...jobsStagesSchema];
+	jobsStagesSchema: FiltersSchema[] = [];
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
@@ -200,6 +201,16 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.canApplyCandidateToJob = this.websiteSettings.can_apply_candidate_to_job;
 		this.selectionActions = [this.generateBulkCandidateInvitationButton()];
+		this.initFiltersSchema();
+	}
+
+	initFiltersSchema(): void {
+		const schema = [...jobsStagesSchema];
+		const interviewScoreFilter = schema.find(filter => filter.key === 'interview_score');
+		if (interviewScoreFilter?.filter_inputs?.[0]?.config) {
+			interviewScoreFilter.filter_inputs[0].config.max = this.websiteSettings.evaluation_form_score;
+		}
+		this.jobsStagesSchema = schema;
 	}
 
 	generateBulkCandidateInvitationButton(): SelectionAction {

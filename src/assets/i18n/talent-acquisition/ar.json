@@ -949,8 +949,8 @@
         "q4": "Q4",
         "application_status": {
             "pending": "قيد الانتظار",
-            "accepted": "تم القبول",
-            "rejected": "تم الرفض",
+            "accepted": "تم القبول من قبل المرشح",
+            "rejected": "تم الرفض من قبل المرشح",
             "completed": "مكتمل",
             "shared_with_approvers": "تمت المشاركة مع المعتمدين",
             "rejected_by_approvers": "تم الرفض بواسطة المعتمدين",
