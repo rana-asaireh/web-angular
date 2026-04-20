@@ -68,6 +68,7 @@ import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -91,6 +92,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private offerDetailsFormService: OfferDetailsFormService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private fullNamePipe: FullNamePipe,
 		private ref: ChangeDetectorRef,
 	) {}
 
@@ -1803,7 +1805,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Assigned_To}',
-				value: this.jobPost.basic_details.recruiters.map(recruiter => recruiter.full_name).join(' '),
+				value: this.jobPost.basic_details.recruiters
+					.map(recruiter => this.fullNamePipe.transform(recruiter))
+					.join(this.commaTranslation),
 			},
 			{
 				name: '${Recruitment_Type}',
