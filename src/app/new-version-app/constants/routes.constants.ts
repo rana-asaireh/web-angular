@@ -97,6 +97,7 @@ export const OLD_PATHS = {
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
 	FOLDERS: '/admin/talent-acquisition/folders',
 	EVALUATION_FORM_THEME: '/admin/evaluation-form/theme',
+	STAGES_TEMPLATE_UPDATE: '/admin/stages-builder/templates/update/:templateId',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	ALERT_TEMPLATES: '/admin/alert-templates',
@@ -237,6 +238,7 @@ export const NEW_PATHS = {
 	FOLDERS: '/folders',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	STAGES_BUILDER: '/settings/stages/templates',
+	STAGES_TEMPLATE_UPDATE: '/settings/stages/templates/update/:templateId',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
 	ALERT_TEMPLATES: '/settings/alert-templates',
 	// employer lookups
@@ -371,6 +373,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ORG_STRUCTURE_SETTINGS]: NEW_PATHS.ORG_STRUCTURE_SETTINGS,
 	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
+	[OLD_PATHS.STAGES_TEMPLATE_UPDATE]: NEW_PATHS.STAGES_TEMPLATE_UPDATE,
 	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
