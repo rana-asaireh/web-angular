@@ -374,8 +374,8 @@
         "subject": "الموضوع",
         "limited_alignment": "مطابقة محدودة",
         "Summary": "ملخّص",
-        "Current job type": "نوع الوظيفة الحالية"
- ,
-        "courses": "الدورات"
+        "Current job type": "نوع الوظيفة الحالية",
+        "courses": "الدورات",
+        "interview_score": "درجة المقابلة"
     }
 }

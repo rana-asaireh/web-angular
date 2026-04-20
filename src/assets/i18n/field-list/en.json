@@ -375,6 +375,7 @@
         "limited_alignment": "Limited Alignment",
         "Current job type": "Current job type",
         "Summary": "Summary",
-        "courses": "Courses"
+        "courses": "Courses",
+        "interview_score": "Interview Score"
     }
 }

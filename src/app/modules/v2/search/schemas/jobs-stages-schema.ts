@@ -318,6 +318,25 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
+		key: 'interview_score',
+		label: 'interview_score',
+		filter_inputs: [
+			{
+				config: {
+					min: 0,
+					max: 100,
+					hideTopLabel: true,
+					multiple: true,
+				},
+				key: 'interview_score',
+				label: 'interview_score',
+				options: [],
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
+			},
+		] as DynamicInput[],
+	},
+	{
 		key: 'demographically_information',
 		label: 'Demographically Information',
 		filter_inputs: [
