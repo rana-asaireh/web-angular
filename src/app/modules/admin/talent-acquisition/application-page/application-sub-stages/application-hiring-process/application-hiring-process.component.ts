@@ -1429,21 +1429,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 		return !!(this.isInterviewActionVisible && this.editableMode && this.canDoActionOnJobApplication);
 	}
 
-	get isRescheduleInterviewAction(): boolean {
-		return !!(
-			(this.activeInterview && !this.interviewActionFromEditMode && this.canDoActionOnJobApplication) ||
-			this.hasActiveInterview
-		);
-	}
-
-	get isInviteOrRescheduleInterviewDisabled(): boolean {
-		return !!(
-			this.isLoading ||
-			this.inviteBtnDisabled ||
-			(!this.isRescheduleInterviewAction && !this.checkIsStageReadyToClickMainAction)
-		);
-	}
-
 	get canCancelInterview(): boolean {
 		return !!(
 			((this.activeInterview && !this.interviewActionFromEditMode && this.canDoActionOnJobApplication) ||
@@ -1451,6 +1436,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
 			this.editableMode &&
+			this.activeInterview &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}
