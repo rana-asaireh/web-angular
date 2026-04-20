@@ -293,9 +293,7 @@ export class UsersService {
 
 	getUserReligion({ jobseeker }: { jobseeker: JobSeeker }): string {
 		const religion =
-			jobseeker?.custom_fields?._religion_dropdown_list ||
-			jobseeker?.custom_fields?._religion_dropdown_values ||
-			{};
+			jobseeker?.custom_fields?._religion_dropdown_list || jobseeker?.custom_fields?._religion_dropdown_values;
 		return religion?.job_seeker || religion?.name || religion || '';
 	}
 }
