@@ -15,7 +15,7 @@
 
 4. anything can be shared should be in shared folder, components, pips, constants and services.
 5. no template in the same component.ts file, we should use separate html file for ts
-6. we will use angular-cli as much as we can, this will provide consistency.
+6. we will use angular-cli as much as we can, this will provide consistency .
    📦src
 
 ┣ 📂app

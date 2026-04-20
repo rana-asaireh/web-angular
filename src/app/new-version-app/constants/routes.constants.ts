@@ -127,11 +127,15 @@ export const OLD_PATHS = {
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 	STAGES_LIST: '/admin/stages-builder',
+	AGENCY_SHARED_JOBS: '/agency/agency-details/:id/shared-jobs',
+	AGENCY_ADMIN_SHARED_JOBS: '/agency/agency-details/:id/shared-jobs',
 	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/agency-details/:id/shared-applications/applications/pending',
 	AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS: '/agency/details/:id/shared-applications/applications/pending',
 
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
+	AGENCY_EMPLOYEE: '/agency/agency-details/:id/employees',
+	AGENCY_ADMIN_EMPLOYEE: '/agency/details/:id/employees',
 };
 
 export const NEW_PATHS = {
@@ -260,10 +264,12 @@ export const NEW_PATHS = {
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 	STAGES_LIST: '/settings/stages',
+	AGENCY_SHARED_JOBS: '/agency/:id/shared-jobs',
 	AGENCY_SHEARED_PENDING_APPLICATIONS: '/agency/:id/shared-pending-applications',
 
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
+	AGENCY_EMPLOYEE: '/agency/:id/employees',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -393,9 +399,13 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	//System Admin
 	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
 	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
+	[OLD_PATHS.AGENCY_SHARED_JOBS]: NEW_PATHS.AGENCY_SHARED_JOBS,
+	[OLD_PATHS.AGENCY_ADMIN_SHARED_JOBS]: NEW_PATHS.AGENCY_SHARED_JOBS,
 	[OLD_PATHS.AGENCY_ADMIN_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
 	[OLD_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS]: NEW_PATHS.AGENCY_SHEARED_PENDING_APPLICATIONS,
 
 	//System Admin
 	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
+	[OLD_PATHS.AGENCY_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
+	[OLD_PATHS.AGENCY_ADMIN_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
 };

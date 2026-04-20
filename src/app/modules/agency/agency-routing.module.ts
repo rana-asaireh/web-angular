@@ -42,16 +42,29 @@ const routes: Routes = [
 	{
 		path: 'details/:id',
 		component: AgencyWrapperComponent,
-		canActivate: [IsAdminGuard],
+		canActivate: [IsAdminGuard, NewVersionNavigationGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
-			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{
+				path: 'shared-jobs',
+				component: SharedJobsListV2Component,
+				canActivate: [NewVersionNavigationGuard],
+				data: { fullPath: OLD_PATHS.AGENCY_ADMIN_SHARED_JOBS },
+			},
 			{
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
 			},
-			{ path: 'employees', component: AgencyEmployeesComponent },
+			{
+				path: 'employees',
+				component: AgencyEmployeesComponent,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.AGENCY_EMPLOYEE,
+				},
+			},
+			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 			{
 				path: 'shared-documents',
 				component: AgencySharedDocumentsComponent,
@@ -68,13 +81,25 @@ const routes: Routes = [
 		canActivate: [AuthenticatedGuard, IsAgencyGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
-			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{
+				path: 'shared-jobs',
+				component: SharedJobsListV2Component,
+				canActivate: [NewVersionNavigationGuard],
+				data: { fullPath: OLD_PATHS.AGENCY_SHARED_JOBS },
+			},
 			{
 				path: 'shared-applications/applications',
 				component: AgencyApplicationsListV2Component,
 				children: sharedApplicationsRoutes,
 			},
-			{ path: 'employees', component: AgencyEmployeesComponent },
+			{
+				path: 'employees',
+				component: AgencyEmployeesComponent,
+				canActivate: [NewVersionNavigationGuard],
+				data: {
+					fullPath: OLD_PATHS.AGENCY_EMPLOYEE,
+				},
+			},
 			{
 				path: 'shared-documents',
 				component: AgencySharedDocumentsComponent,
