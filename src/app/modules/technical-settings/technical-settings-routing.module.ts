@@ -12,6 +12,7 @@ import { FilterCustomizationComponent } from './filter-customization/filter-cust
 import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 import { TechnicalSupportSettingsComponent } from './technical-support-settings/technical-support-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
@@ -28,6 +29,7 @@ const routes: Routes = [
 	{
 		path: 'cv-customization',
 		component: CvCustomizationComponent,
+		canActivate: [NewVersionNavigationGuard],
 	},
 	{
 		path: 'job-customization',
