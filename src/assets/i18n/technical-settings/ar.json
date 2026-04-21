@@ -225,6 +225,20 @@
             "allowed_signup_user_types": "اﻷنواع المسموح بها لتسجيل حساب",
             "access_request_required": "طلب الوصول إجباري"
         },
+        "login_settings": {
+            "title": "إعدادات تسجيل الدخول"
+        },
+        "login_method_restrictions": {
+            "title": "قيود طريقة تسجيل الدخول",
+            "description": "حدد طرق تسجيل الدخول المسموح بها لكل نوع من أنواع المستخدمين. إلغاء تحديد طريقة ما سيمنع مستخدمي هذا النوع من استخدامها لتسجيل الدخول.",
+            "user_type": "نوع المستخدم",
+            "login_method": "طريقة تسجيل الدخول",
+            "allowed_user_types": "أنواع المستخدمين المسموح لهم",
+            "allowed_users": "المستخدمون المسموح لهم",
+            "methods": {
+                "email_password": "البريد الإلكتروني وكلمة المرور"
+            }
+        },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
         "currency_exchange_url": "رابط خدمة تبادل العملات",

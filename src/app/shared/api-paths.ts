@@ -1020,6 +1020,7 @@ export const apiPaths = {
 		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
+		updateAllowedLoginMethods: `${environment.apiPath}/technical-settings/allowed-login-methods`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
 		jobFieldsTemplate: {
