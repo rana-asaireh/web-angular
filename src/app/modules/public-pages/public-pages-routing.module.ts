@@ -14,12 +14,13 @@ import { DelegationFeatureGuard } from '@v2/delegation/guards/delegation-feature
 import { ReferenceCheckFeedbackFormComponent } from '@modules/public-pages/reference-check-feedback-form/reference-check-feedback-form.component';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
 		path: '',
 		component: PublicAllJobsComponent,
-		canActivate: [ScreenVisibilityGuard],
+		canActivate: [ScreenVisibilityGuard, NewVersionNavigationGuard],
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 	},
 	{
