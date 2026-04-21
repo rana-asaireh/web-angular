@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -175,11 +174,8 @@ export class QuickSharedApproveComponent implements OnInit, OnDestroy {
 					this.isLoading = false;
 				}
 			},
-			(error: HttpErrorResponse) => {
+			() => {
 				this.isLoading = false;
-				if (error.status === 404) {
-					this.router.navigate(['/page-not-found']);
-				}
 			},
 		);
 	}
