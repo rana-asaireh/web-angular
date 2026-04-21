@@ -137,6 +137,7 @@ export const OLD_PATHS = {
 	CURRENCY_RATES: '/system-admin/currency-rates',
 	AGENCY_EMPLOYEE: '/agency/agency-details/:id/employees',
 	AGENCY_ADMIN_EMPLOYEE: '/agency/details/:id/employees',
+	DASHBOARD_JOB_ANALYTICS: '/admin/dashboard/job-analytics',
 };
 
 export const NEW_PATHS = {
@@ -272,6 +273,7 @@ export const NEW_PATHS = {
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
 	AGENCY_EMPLOYEE: '/agency/:id/employees',
+	DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -411,4 +413,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
 	[OLD_PATHS.AGENCY_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
 	[OLD_PATHS.AGENCY_ADMIN_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
+	[OLD_PATHS.DASHBOARD_JOB_ANALYTICS]: NEW_PATHS.DASHBOARD_JOB_ANALYTICS,
 };
