@@ -105,6 +105,10 @@ export const OLD_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+
+	//auth
+	RESET_PASSWORD: '/auth/reset-password/:id/:token',
+	RESET_MFA: '/auth/reset-mfa/:id/:token',
 };
 
 export const NEW_PATHS = {
@@ -209,8 +213,11 @@ export const NEW_PATHS = {
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
 	ALERT_TEMPLATES: '/settings/alert-templates',
 
-	// System Admin
-	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	// auth
+	FORGOT_PASSWORD: '/auth/forget-password',
+	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
+	RESET_PASSWORD: '/auth/reset-password/:id/:token',
+	RESET_MFA: '/auth/reset-mfa/:id/:token',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -316,6 +323,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
 	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
 
-	// System Admin
-	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
+	// auth
+	[OLD_PATHS.RESET_PASSWORD]: NEW_PATHS.RESET_PASSWORD,
+	[OLD_PATHS.RESET_MFA]: NEW_PATHS.RESET_MFA,
 };
