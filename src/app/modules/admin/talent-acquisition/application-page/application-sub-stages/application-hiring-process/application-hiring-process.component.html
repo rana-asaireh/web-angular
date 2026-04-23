@@ -200,7 +200,11 @@
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
-							[disabled]="isLoading || inviteBtnDisabled || !checkIsStageReadyToClickMainAction"
+							[disabled]="
+								isLoading ||
+								inviteBtnDisabled ||
+								(!checkIsStageReadyToClickMainAction && !!activeInterview)
+							"
 							[label]="
 								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview

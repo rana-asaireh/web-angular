@@ -1436,6 +1436,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
 			this.editableMode &&
+			this.activeInterview &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}
