@@ -1086,7 +1086,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			const previousValue = Number(previousValueItem?.textContent);
 			const totalValue = Number(totalValueItem?.textContent);
 
-			console.log(previousValue, totalValue, isNaN(previousValue), isNaN(totalValue));
 			if (isNaN(previousValue) || isNaN(totalValue)) {
 				return;
 			}
