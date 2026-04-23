@@ -284,7 +284,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.isOfferWithRoutingDoc();
 		this.getWebsiteSettings();
-		this.commaTranslation = this.translateService.instant('other.comma_v4');
+		this.commaTranslation = this.translateService.instant('others.comma_v4');
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		this.getCurrentUserData();
 		this.formattedDate = new LocalizedDatePipe(this.translateService);
@@ -1083,8 +1083,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				return;
 			}
 
-			const previousValue = Number(previousValueItem.textContent);
-			const totalValue = Number(totalValueItem.textContent);
+			const previousValue = Number(previousValueItem?.textContent);
+			const totalValue = Number(totalValueItem?.textContent);
 
 			if (isNaN(previousValue) || isNaN(totalValue)) {
 				return;
@@ -1117,6 +1117,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return this.formGroup.controls.benefitsInput as FormControl;
 	}
 
+	isValidToDoCalculation({ previousValue, totalValue }: { previousValue: number; totalValue: number }): boolean {
+		const isPreviousSalaryValidPositiveNumber = !isNaN(previousValue) && previousValue > 0;
+		const isTotalSalaryValidPositiveNumber = !isNaN(totalValue) && totalValue > 0;
+		return isPreviousSalaryValidPositiveNumber && isTotalSalaryValidPositiveNumber;
+	}
+
 	calculateSalaryDifference({
 		previousSalaryValue,
 		totalCurrentSalary,
@@ -1124,16 +1130,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		previousSalaryValue: number;
 		totalCurrentSalary: number;
 	}): string {
-		const isPreviousSalaryValidPositiveNumber = !isNaN(previousSalaryValue) && previousSalaryValue > 0;
-		return isPreviousSalaryValidPositiveNumber
+		return this.isValidToDoCalculation({ previousValue: previousSalaryValue, totalValue: totalCurrentSalary })
 			? parseFloat(String(totalCurrentSalary - previousSalaryValue)).toFixed(2)
 			: //  160 is ascii code for (no space break).
 			  String.fromCharCode(160);
 	}
 
 	calculatePercentageIncrease(previousSalary: number, totalSalary: number): string {
-		const isPreviousSalaryValidPositiveNumber = !isNaN(previousSalary) && previousSalary > 0;
-		return isPreviousSalaryValidPositiveNumber
+		return this.isValidToDoCalculation({ previousValue: previousSalary, totalValue: totalSalary })
 			? parseFloat(String(((totalSalary - previousSalary) / previousSalary) * 100)).toFixed(2) + '%'
 			: //  160 is ascii code for (no space break).
 			  String.fromCharCode(160);
