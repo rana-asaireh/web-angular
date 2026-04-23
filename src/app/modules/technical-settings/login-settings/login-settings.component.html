@@ -1,0 +1,20 @@
+<div class="d-flex flex-column">
+	<h2 class="fs-20 text-capitalize">{{ 'technical_settings.login_settings.title' | translate }}</h2>
+
+	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTabId" class="mb-3">
+		<li ngbNavItem="providers">
+			<a ngbNavLink class="text-color">{{ 'technical_settings.login_providers.login_providers' | translate }}</a>
+			<ng-template ngbNavContent>
+				<hyr-login-providers></hyr-login-providers>
+			</ng-template>
+		</li>
+		<li ngbNavItem="restrictions">
+			<a ngbNavLink class="text-color">{{ 'technical_settings.login_method_restrictions.title' | translate }}</a>
+			<ng-template ngbNavContent>
+				<hyr-login-method-restrictions></hyr-login-method-restrictions>
+			</ng-template>
+		</li>
+	</ul>
+
+	<div [ngbNavOutlet]="nav"></div>
+</div>
