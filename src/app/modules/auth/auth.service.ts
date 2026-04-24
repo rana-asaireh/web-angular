@@ -500,7 +500,7 @@ export class AuthService {
 					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
 				responseType: 'code',
-				scope: 'openid profile email offline_access api',
+				scope: ssoProvider.required_fields.scope || 'openid profile email offline_access api',
 				showDebugInformation: true,
 				strictDiscoveryDocumentValidation: false,
 				loginUrl: ssoProvider.required_fields.login_url,
