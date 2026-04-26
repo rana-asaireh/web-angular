@@ -396,6 +396,8 @@
         "enable_salary_position": "Enable Salary Position",
         "testing_mode": "Testing Mode",
         "enable_interview_pdf_export": "Enable Interview PDF Export",
+        "disable_export_pdf_in_view_file": "Disable export PDF in file viewer",
+        "disable_print_pdf_in_view_file": "Disable print PDF in file viewer",
         "enable_auto_bcc_recruiters_on_candidate_emails":"Auto BCC Recruiters on Candidate Emails",
         "display_selected_documents_under_offer_enabled": "Enable Display of Selected Documents Under Offer",
         "selected_checklist_items_under_offer": "Checklist Items",
