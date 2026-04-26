@@ -1392,13 +1392,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		for (const langKey of keysToUpdate) {
-			const languageDropdown = this.inviewsLanguageDropdowns.find(dropdown => dropdown.key === langKey);
+		keysToUpdate.forEach(languageKey => {
+			const languageDropdown = this.inviewsLanguageDropdowns.find(dropdown => dropdown.key === languageKey);
 			if (!languageDropdown) {
-				continue;
+				return;
 			}
 
-			const stageId = langKey.replace('inviews_language', '');
+			const stageId = languageKey.replace('inviews_language', '');
 			const targetProfile = this.selectedInviewsData?.[`inviews_target_profile${stageId}`] as
 				| InviewsTargetedProfileGetModel
 				| undefined;
@@ -1407,14 +1407,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			languageDropdown.options = options;
 
 			if (profileTypeKey === MISK_ASSESMENT && options.length) {
-				const current = this.form?.value?.[langKey] as string | undefined;
+				const current = this.form?.value?.[languageKey] as string | undefined;
 				if (!options.some(option => option._id === current)) {
 					const fallback = options[0]._id;
-					this.form.get(langKey)?.patchValue(fallback);
-					this.inviewsLanguageDropdownChanged({ inputKey: langKey, value: fallback });
+					this.form.get(languageKey)?.patchValue(fallback);
+					this.inviewsLanguageDropdownChanged({ inputKey: languageKey, value: fallback });
 				}
 			}
-		}
+		});
 
 		this.keyReference = Math.random();
 	}
