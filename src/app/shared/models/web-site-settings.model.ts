@@ -201,6 +201,8 @@ export interface WebsiteSettings {
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	disable_export_pdf_in_view_file?: boolean;
+	disable_print_pdf_in_view_file?: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;

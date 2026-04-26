@@ -383,6 +383,8 @@
         "enable_salary_position": "تمكين وظيفة الراتب",
         "testing_mode": "وضع الاختبار",
         "enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
+        "disable_export_pdf_in_view_file": "تعطيل تصدير PDF من عارض الملفات",
+        "disable_print_pdf_in_view_file": "تعطيل طباعة PDF من عارض الملفات",
         "enable_auto_bcc_recruiters_on_candidate_emails":"إرسال نسخة مخفية لمسؤول التوظيف على رسائل البريد الإلكتروني للمرشحين",
         "show_referred_candidates_from_candidate_side": "إظهار المرشحين الموصى بهم من جانب المرشح",
         "display_selected_documents_under_offer_enabled": "تفعيل عرض المستندات المحددة أسفل العرض الوظيفي",
