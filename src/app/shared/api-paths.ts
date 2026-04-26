@@ -59,6 +59,7 @@ export const apiPaths = {
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
 		switchToUsersDelegations: environment.apiPath + '/admins/switch',
+		ssoTokenGeneration: `${environment.apiPath}/auth/generate-sso-token`,
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
