@@ -293,16 +293,13 @@ export class StagesV2Component implements OnInit, OnDestroy, CanComponentDeactiv
 	}
 
 	setupStagesList(stages: any): void {
-		let totalCount = 0;
 		// always add new static stage at the beginning applications
-		stages?.forEach((stage: any) => {
-			totalCount += stage.applications_count;
-		});
+
 		const applicationsTranslate = this.translateService.instant('man_power_plan.all_applications');
 		if (stages[0] && stages[0].name !== APPLICATION_STAGES.APPLICATION) {
 			stages?.unshift({
 				name: APPLICATION_STAGES.APPLICATION,
-				applications_count: totalCount,
+				applications_count: this.jobDetails?.applicants_count || 0,
 				fixed_name: APPLICATION_STAGES.APPLICATION,
 				translations: {
 					AR: {
