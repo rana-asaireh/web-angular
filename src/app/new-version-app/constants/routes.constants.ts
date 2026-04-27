@@ -138,6 +138,10 @@ export const OLD_PATHS = {
 	AGENCY_EMPLOYEE: '/agency/agency-details/:id/employees',
 	AGENCY_ADMIN_EMPLOYEE: '/agency/details/:id/employees',
 	DASHBOARD_JOB_ANALYTICS: '/admin/dashboard/job-analytics',
+
+	//auth
+	RESET_PASSWORD: '/auth/reset-password/:id/:token',
+	RESET_MFA: '/auth/reset-mfa/:id/:token',
 };
 
 export const NEW_PATHS = {
@@ -263,6 +267,8 @@ export const NEW_PATHS = {
 	FORGOT_PASSWORD: '/auth/forget-password',
 	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 	SHARED_DOCUMENTS: '/agency/:id/shared-documents',
+	RESET_PASSWORD: '/auth/reset-password/:id/:token',
+	RESET_MFA: '/auth/reset-mfa/:id/:token',
 
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
@@ -391,9 +397,10 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
 	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
 
-	// System Admin
+	// auth
 	[OLD_PATHS.SYSTEM_LANGUAGES]: NEW_PATHS.SYSTEM_LANGUAGES,
-	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
+	[OLD_PATHS.RESET_PASSWORD]: NEW_PATHS.RESET_PASSWORD,
+	[OLD_PATHS.RESET_MFA]: NEW_PATHS.RESET_MFA,
 
 	// auth
 	[OLD_PATHS.FORGOT_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD,
