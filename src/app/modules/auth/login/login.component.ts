@@ -142,9 +142,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.signupRoute = this.authService.getSignupRoute({
 			isMultiEmployerEnabled: this.websiteSettings?.multi_employer_enabled,
 		});
-		const hideEmailPasswordOnAdmin =
-			this.websiteSettings.admin_login_hide_email_password ??
-			this.websiteSettings.admin_login_email_password_enabled === false;
+		const hideEmailPasswordOnAdmin = this.websiteSettings.admin_login_hide_email_password;
 
 		this.isDefaultAuthVisible = this.adminView
 			? !hideEmailPasswordOnAdmin

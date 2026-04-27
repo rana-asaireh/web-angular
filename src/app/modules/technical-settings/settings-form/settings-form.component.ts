@@ -2114,7 +2114,6 @@ export class SettingsFormComponent implements OnInit {
 				show_org_structure_unit,
 				separate_users_login_enabled,
 				admin_login_hide_email_password,
-				admin_login_email_password_enabled,
 				allow_skip_evaluation_question,
 				number_of_vacancies,
 				edit_job_on_publish,
@@ -2399,8 +2398,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_recruiter_notification_on_offer_approval = enable_recruiter_notification_on_offer_approval;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
-			formValue.admin_login_hide_email_password =
-				admin_login_hide_email_password ?? admin_login_email_password_enabled === false;
+			formValue.admin_login_hide_email_password = admin_login_hide_email_password;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
 			formValue.number_of_vacancies = number_of_vacancies;
 			formValue.token_expiry_time = token_expiry_time;
