@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -409,9 +409,12 @@ export class AuthService {
 		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
-	getSsoAccessToken({ ssoProvider }: { ssoProvider: ActiveService }): Observable<string> {
+	getSsoAccessToken({ ssoProvider }: { ssoProvider: ActiveService }): Observable<string | null> {
 		if (ssoProvider.required_fields?.use_backend_for_token_generation) {
 			const { code } = this.activatedRoute.snapshot.queryParams;
+			if (!code) {
+				return of(null);
+			}
 			const code_verifier = sessionStorage.getItem('PKCE_verifier') || localStorage.getItem('PKCE_verifier');
 			return this.http
 				.post<{ access_token: string }>(`${apiPaths.auth.ssoTokenGeneration}`, {
@@ -441,7 +444,7 @@ export class AuthService {
 	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
 		return new Observable(subscriber => {
 			this.getSsoAccessToken({ ssoProvider }).subscribe(
-				(accessToken: string) => {
+				(accessToken: string | null) => {
 					if (!accessToken) {
 						subscriber.next(null);
 						return;

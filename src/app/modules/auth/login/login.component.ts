@@ -143,9 +143,12 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.signupRoute = this.authService.getSignupRoute({
 			isMultiEmployerEnabled: this.websiteSettings?.multi_employer_enabled,
 		});
-		this.isDefaultAuthVisible =
-			this.websiteSettings.login_and_signup_section_visibility ||
-			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+		const hideEmailPasswordOnAdmin = this.websiteSettings.admin_login_hide_email_password;
+
+		this.isDefaultAuthVisible = this.adminView
+			? !hideEmailPasswordOnAdmin
+			: this.websiteSettings.login_and_signup_section_visibility ||
+			  this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
 		this.loadLoginProviders();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
@@ -159,7 +162,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
-			const isSeparateAdminLoginEnabled = this.websiteSettings.separate_users_login_enabled;
 			const routePath = this.activatedRoute.routeConfig?.path;
 			const providers = this.getProviders(data);
 			if (providers[LOGIN_PROVIDERS.SSO]) {
@@ -170,7 +172,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.initUaePass();
 			}
 			if (this.adminView) {
-				this.loginProviders = data.filter(provider => [LOGIN_PROVIDERS.SSO].includes(provider.name));
+				this.loginProviders = data.filter(provider =>
+					[LOGIN_PROVIDERS.SSO, LOGIN_PROVIDERS.SAML_SSO].includes(provider.name),
+				);
 			} else {
 				if (providers[LOGIN_PROVIDERS.FACEBOOK]) {
 					this.loadFacebookScript(providers[LOGIN_PROVIDERS.FACEBOOK]);
@@ -179,12 +183,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.loginProviders = data.filter(({ name }) =>
 					this.isDefaultAuthVisible ? name !== LOGIN_PROVIDERS.UAE_PASS : LOGIN_PROVIDERS.SSO === name,
 				);
-
-				if (isSeparateAdminLoginEnabled) {
-					this.loginProviders = this.loginProviders.filter(
-						({ name }) => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(name),
-					);
-				}
 			}
 
 			if (routePath === 'saml') {
