@@ -828,6 +828,12 @@
 							[inputData]="enableForceSeparatedLoginPageForAdmin"
 						></hyr-dynamic-input-painter>
 					</div>
+					<div class="d-flex w-100 my-3" *ngIf="formGroup.value?.separate_users_login_enabled">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="adminLoginHideEmailPassword"
+						></hyr-dynamic-input-painter>
+					</div>
 					<div class="d-flex w-100 my-3">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"

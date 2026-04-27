@@ -386,6 +386,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	adminLoginHideEmailPassword: DynamicInput = {
+		key: 'admin_login_hide_email_password',
+		label: 'technical_settings.admin_login_hide_email_password',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	headScriptsTextArea = new TextArea({
 		key: 'head_scripts',
 		label: '',
@@ -2103,6 +2113,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_recruiter_notification_on_offer_approval,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password,
+				admin_login_email_password_enabled,
 				allow_skip_evaluation_question,
 				number_of_vacancies,
 				edit_job_on_publish,
@@ -2387,6 +2399,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_recruiter_notification_on_offer_approval = enable_recruiter_notification_on_offer_approval;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
+			formValue.admin_login_hide_email_password =
+				admin_login_hide_email_password ?? admin_login_email_password_enabled === false;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
 			formValue.number_of_vacancies = number_of_vacancies;
 			formValue.token_expiry_time = token_expiry_time;
@@ -2782,6 +2796,7 @@ export class SettingsFormComponent implements OnInit {
 				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password,
 				notify_candidate,
 				enable_contract_type,
 				edit_job_on_publish,
@@ -3070,6 +3085,7 @@ export class SettingsFormComponent implements OnInit {
 				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password: !!admin_login_hide_email_password,
 				notify_candidate,
 				enable_contract_type,
 				edit_job_on_publish: !!edit_job_on_publish,
