@@ -954,6 +954,28 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	disableExportPdfInViewFile: DynamicInput = {
+		key: 'disable_export_pdf_in_view_file',
+		label: 'technical_settings.disable_export_pdf_in_view_file',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	disablePrintPdfInViewFile: DynamicInput = {
+		key: 'disable_print_pdf_in_view_file',
+		label: 'technical_settings.disable_print_pdf_in_view_file',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	enabletestingMode: DynamicInput = {
 		key: 'enable_testing_mode',
 		label: 'technical_settings.testing_mode',
@@ -2168,6 +2190,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
@@ -2464,6 +2488,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.enable_print_interview_details = enable_print_interview_details;
+			formValue.disable_export_pdf_in_view_file = !!disable_export_pdf_in_view_file;
+			formValue.disable_print_pdf_in_view_file = !!disable_print_pdf_in_view_file;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
@@ -2859,6 +2885,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
@@ -3154,6 +3182,8 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				enable_salary_position,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
