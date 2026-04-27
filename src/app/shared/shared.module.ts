@@ -191,6 +191,7 @@ import { OrgStructureDetailsComponent } from '@shared/components/org-structure-d
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
 import { IconsModule } from '../tabler-icons.module';
+import { OAuthModule } from 'angular-oauth2-oidc';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -390,6 +391,7 @@ const components = [
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
 		IconsModule,
+		OAuthModule.forRoot(),
 	],
 	providers: [
 		NgbActiveModal,
