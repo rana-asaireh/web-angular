@@ -2025,6 +2025,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	restrictStageModificationForRecruiters: DynamicInput = {
+		key: 'restrict_stage_modification_for_recruiters',
+		label: 'technical_settings.restrict_stage_modification_for_recruiters',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
 		key: 'ai_job_description_generator_enabled',
 		label: 'technical_settings.ai_job_description_generator_enabled',
@@ -2203,6 +2212,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management,
 				shl_settings,
 				ai_job_description_generator_enabled,
@@ -2497,6 +2507,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
+			formValue.restrict_stage_modification_for_recruiters = restrict_stage_modification_for_recruiters;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
 			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
@@ -2898,6 +2909,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				shl_enabled,
@@ -3196,6 +3208,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management: {
 					enabled: enable_reminder_working_days_management,
 					excluded_days: select_specific_days_to_skip_reminders,
