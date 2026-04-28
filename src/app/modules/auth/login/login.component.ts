@@ -144,10 +144,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 		});
 		const hideEmailPasswordOnAdmin = this.websiteSettings.admin_login_hide_email_password;
 
-		this.isDefaultAuthVisible = this.adminView
-			? !hideEmailPasswordOnAdmin
-			: this.websiteSettings.login_and_signup_section_visibility ||
-			  this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+		this.isDefaultAuthVisible =
+			(this.adminView ? !hideEmailPasswordOnAdmin : this.websiteSettings.login_and_signup_section_visibility) ||
+			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
 		this.loadLoginProviders();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
@@ -218,7 +217,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 
 	initializeSSO(ssoProvider: ActiveService): void {
 		this.authService.initSso(ssoProvider).subscribe(() => {
-			if (this.activatedRoute.routeConfig?.path === 'sso') {
+			if (
+				this.activatedRoute.routeConfig?.path === 'sso' ||
+				this.activatedRoute.routeConfig?.path === 'admin/sso'
+			) {
 				this.isLoading = true;
 				this.errorMsg = '';
 				this.authService.ssoLogin({ ssoProvider }).subscribe(
