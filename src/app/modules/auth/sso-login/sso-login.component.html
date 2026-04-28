@@ -1,0 +1,4 @@
+<div class="w-100 h-100 d-flex justify-content-center align-items-center flex-column gap-3">
+	<hyr-loader-spinner *ngIf="!errorMsg" size="lg"></hyr-loader-spinner>
+	<h6 *ngIf="errorMsg" class="text-center text-danger">{{ errorMsg | translate }}</h6>
+</div>

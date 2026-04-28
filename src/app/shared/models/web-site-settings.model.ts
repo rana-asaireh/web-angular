@@ -157,6 +157,8 @@ export interface WebsiteSettings {
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	/** When true, hide email/password on `/auth/admin` (SSO-only admin login). Defaults to false. */
+	admin_login_hide_email_password?: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
 	on_hold_email_enabled: boolean;
