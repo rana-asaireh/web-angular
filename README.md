@@ -1,5 +1,5 @@
 # Master-web
- 
+
 ## Git and Branching
 
 1. each branch should have ticket number with ticket title, for example **HYR-37-setup-the-environment-and-the-main-layout **
@@ -16,11 +16,11 @@
 4. anything can be shared should be in shared folder, components, pips, constants and services.
 5. no template in the same component.ts file, we should use separate html file for ts
 6. we will use angular-cli as much as we can, this will provide consistency .
-   📦src 
+   📦src
 
 ┣ 📂app
 
-┃ ┣ 📂layout 
+┃ ┣ 📂layout
 
 ┃ ┃ ┣ 📂authenticated-layout
 

@@ -144,7 +144,7 @@ export async function downloadPdf({ areaIdName }: { areaIdName: string }): Promi
  */
 function computeSmartSlices(
 	canvas: HTMLCanvasElement,
-	maxSliceHeight: number
+	maxSliceHeight: number,
 ): { sourceY: number; sourceHeight: number }[] {
 	const slices: { sourceY: number; sourceHeight: number }[] = [];
 	let currentY = 0;
@@ -178,11 +178,7 @@ function computeSmartSlices(
  * Returns the Y coordinate of the best break point.
  * Falls back to `targetY` if no good break is found.
  */
-function findWhitespaceBreak(
-	canvas: HTMLCanvasElement,
-	targetY: number,
-	searchRange: number
-): number {
+function findWhitespaceBreak(canvas: HTMLCanvasElement, targetY: number, searchRange: number): number {
 	const ctx = canvas.getContext('2d');
 	if (!ctx) {
 		return targetY;
