@@ -64,3 +64,7 @@ export const OFFER_DOCUMENT_TYPES = {
 	OFFER_DOCUMENT: 'offer_document',
 	EVALUATION_FORM: 'evaluation_form',
 };
+
+export const LOGIN_SOURCE = {
+	SSO: 'sso',
+};

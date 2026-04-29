@@ -223,7 +223,11 @@
             "allowed_user_types": "الأنواع المسموح بها للمستخدمين",
             "allowed_login_user_types": "اﻷنواع المسموح بها لتسجيل الدخول",
             "allowed_signup_user_types": "اﻷنواع المسموح بها لتسجيل حساب",
-            "access_request_required": "طلب الوصول إجباري"
+            "access_request_required": "طلب الوصول إجباري",
+            "scope": "المجال",
+            "use_backend_for_token_generation": "استخدام الباك اند لتوليد الرمز",
+            "logout_from_sso": "تسجيل الخروج من SSO",
+            "post_logout_redirect_url": "رابط إعادة التوجيه بعد تسجيل الخروج"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",

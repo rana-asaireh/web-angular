@@ -225,8 +225,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.errorMsg = '';
 				this.authService.ssoLogin({ ssoProvider }).subscribe(
 					(userData: UserData | null) => {
+						this.isLoading = false;
 						if (userData) {
-							this.isLoading = false;
 							this.authService.onLoginPassed(this.returnUrl);
 						}
 					},
