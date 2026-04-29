@@ -456,20 +456,23 @@ export class AuthService {
 							error => subscriber.error(error),
 						);
 					} else {
-						this.ssoUserExists({ accessToken }).subscribe((userExists: Boolean) => {
-							if (userExists) {
-								this.submitSsoLoginRequest({ accessToken }).subscribe(
-									userData => subscriber.next(userData),
-									error => subscriber.error(error),
-								);
-							} else {
-								this.router.navigate(['/auth/sso/signup'], {
-									queryParams: {
-										accessToken,
-									},
-								});
-							}
-						});
+						this.ssoUserExists({ accessToken }).subscribe(
+							(userExists: Boolean) => {
+								if (userExists) {
+									this.submitSsoLoginRequest({ accessToken }).subscribe(
+										userData => subscriber.next(userData),
+										error => subscriber.error(error),
+									);
+								} else {
+									this.router.navigate(['/auth/sso/signup'], {
+										queryParams: {
+											accessToken,
+										},
+									});
+								}
+							},
+							error => subscriber.error(error),
+						);
 					}
 				},
 				error => {
@@ -508,34 +511,38 @@ export class AuthService {
 		return this.http.post<Boolean>(apiPaths.auth.ssoCheck, { access_token: accessToken });
 	}
 
+	configureSso({ ssoProvider }: { ssoProvider: ActiveService }): void {
+		if (!this.oAuthService) {
+			this.oAuthService = this.injector.get(OAuthService);
+		}
+
+		const authCodeFlowConfig: AuthConfig = {
+			issuer: ssoProvider.required_fields.issuer,
+			redirectUri:
+				window.location.origin +
+				`/auth/${
+					this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
+				}sso`,
+			clientId: ssoProvider.required_fields.client_id,
+			responseType: 'code',
+			scope: ssoProvider.required_fields.scope || 'openid profile email offline_access api',
+			showDebugInformation: true,
+			strictDiscoveryDocumentValidation: false,
+			loginUrl: ssoProvider.required_fields.login_url,
+			skipIssuerCheck: true,
+			requireHttps: false,
+		};
+		this.oAuthService.configure(authCodeFlowConfig);
+	}
+
 	/**
 	 * Initialize the SSO configuration
 	 * @param ssoProvider SSO Provider
 	 * @returns Observable
 	 */
 	initSso(ssoProvider: ActiveService): Observable<void> {
-		if (!this.oAuthService) {
-			this.oAuthService = this.injector.get(OAuthService);
-		}
+		this.configureSso({ ssoProvider });
 		return new Observable(subscriber => {
-			const authCodeFlowConfig: AuthConfig = {
-				issuer: ssoProvider.required_fields.issuer,
-				redirectUri:
-					window.location.origin +
-					`/auth/${
-						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
-					}sso`,
-				clientId: ssoProvider.required_fields.client_id,
-				responseType: 'code',
-				scope: ssoProvider.required_fields.scope || 'openid profile email offline_access api',
-				showDebugInformation: true,
-				strictDiscoveryDocumentValidation: false,
-				loginUrl: ssoProvider.required_fields.login_url,
-				logoutUrl: ssoProvider.required_fields.logout_url,
-				skipIssuerCheck: true,
-				requireHttps: false,
-			};
-			this.oAuthService.configure(authCodeFlowConfig);
 			this.oAuthService
 				.loadDiscoveryDocument()
 				.then(() => {
@@ -545,6 +552,16 @@ export class AuthService {
 					subscriber.error(error);
 				});
 		});
+	}
+
+	ssoLogout({ ssoProvider }: { ssoProvider: ActiveService }): void {
+		this.configureSso({ ssoProvider });
+		this.oAuthService
+			.loadDiscoveryDocument()
+			.then(() => {
+				this.oAuthService.logOut();
+			})
+			.catch(() => {});
 	}
 
 	/**

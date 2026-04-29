@@ -226,8 +226,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.errorMsg = '';
 				this.authService.ssoLogin({ ssoProvider }).subscribe(
 					(userData: UserData | null) => {
+						this.isLoading = false;
 						if (userData) {
-							this.isLoading = false;
 							this.authService.onLoginPassed(this.returnUrl);
 						}
 					},
@@ -527,7 +527,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUserService.setUserData(data, rememberMe, true, () => {
 			this.currentUserService.pushLoginEventToDataLayer();
-			identifyUser(data?.user?.email, data?.user?.full_name || `${data?.user?.first_name} ${data?.user?.last_name}`);
+			identifyUser(
+				data?.user?.email,
+				data?.user?.full_name || `${data?.user?.first_name} ${data?.user?.last_name}`,
+			);
 			this.authService.onLoginPassed(this.returnUrl);
 			this.globalSync.broadcast('auth-change', { redirectTo: this.currentUserService.getUserDefaultPage() });
 		});

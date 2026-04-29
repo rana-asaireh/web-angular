@@ -73,6 +73,7 @@ export interface User {
 	current_country_of_residence?: DropdownListItem;
 	current_city_of_residence?: DropdownListItem;
 	is_internal?: boolean;
+	login_source?: string;
 }
 
 export type DelegatedUser = {

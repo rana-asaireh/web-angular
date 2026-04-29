@@ -230,6 +230,7 @@ export interface WebsiteSettings {
 	enable_recruiter_notification_on_offer_approval: boolean;
 	ai_job_description_generator_enabled?: boolean;
 	allowed_login_methods?: AllowedLoginMethod[];
+	sso_provider?: ActiveService;
 }
 
 export type ScreenVisibility = {
