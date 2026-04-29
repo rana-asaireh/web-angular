@@ -339,7 +339,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadJobTypes(1, false, event.data.term);
 			},
 			dropdownChanged: (event: any) => {
-				this.loadJobTypes(1, false, event.id);
+				this.JobTypesChanged({ value: event.id });
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
 				if (field.lastRequestedPage === this.jobTypeInfo.jobTypeList.nextPage) {
@@ -1874,7 +1874,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			} else {
 				this.contratJobTypeId = '';
 			}
-			this.loadJobTypes(1, false, this.contratJobTypeId);
+			this.JobTypesChanged({ value: this.contratJobTypeId });
 		}
 		if (this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 			this.form?.disable();
@@ -3357,6 +3357,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
 			});
+	}
+
+	JobTypesChanged({ value }: { value: string }): void {
+		// To control hide and show the contract period field (shown just on contract job type selected)
+		const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
+		this.extraDetailsFields[contractPeriodIndex].isHidden = value !== this.contratJobTypeId;
 	}
 
 	loadContractPeriods(page: number, keepOldValues: boolean, term?: string): void {
