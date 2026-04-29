@@ -30,7 +30,6 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
-import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';

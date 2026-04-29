@@ -7,7 +7,6 @@ import { InternalDatabaseGuard } from '../internal-database/guards/internal-data
 import { DropdownListGuard } from './dropdown-list.guard';
 import { MultiEmployerComponent } from './multi-employer/multi-employer.component';
 import { IsSiteManagerGuard } from 'src/app/app-guards/is-site-manager-guard/is-site-manager-guard.guard';
-import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
