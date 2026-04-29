@@ -9,9 +9,15 @@ import { SuggestionDateRequestListComponent } from './components/suggestion-date
 import { PendingInterviewsSchedulingComponent } from './components/pending-interviews-scheduling/pending-interviews-scheduling.component';
 import { TalentAcquisitionModule } from '@modules/admin/talent-acquisition/talent-acquisition.module';
 import { SharedCardsModule } from './components/cards/cards.module';
+import { InterviewCounterComponent } from './components/shared/interview-list-summary/interview-list-summary.component';
 
 @NgModule({
-	declarations: [InterviewsV2Component, SuggestionDateRequestListComponent, PendingInterviewsSchedulingComponent],
+	declarations: [
+		InterviewsV2Component,
+		SuggestionDateRequestListComponent,
+		PendingInterviewsSchedulingComponent,
+		InterviewCounterComponent,
+	],
 	imports: [
 		CommonModule,
 		SearchV2Module,

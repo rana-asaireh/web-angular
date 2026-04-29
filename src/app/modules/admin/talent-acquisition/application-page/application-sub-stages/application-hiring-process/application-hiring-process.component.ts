@@ -31,7 +31,7 @@ import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/d
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
+import { AssessmentsService } from '@shared/services/assessments/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
@@ -1436,6 +1436,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges, OnD
 			this.isInterviewActionVisible &&
 			this.canDoActionOnJobApplication &&
 			this.editableMode &&
+			this.activeInterview &&
 			this.activeInterview?.status !== this.RESCHEDULE_INTERVIEW_STATUS.CANCELLED
 		);
 	}

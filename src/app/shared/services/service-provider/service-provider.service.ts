@@ -42,6 +42,8 @@ export class ServiceProviderService {
 				value: !!loginProvider[key],
 			};
 		},
+		use_backend_for_token_generation: ({ key, loginProvider }) =>
+			this.generateSwitchInput({ key, value: loginProvider.required_fields[key] }),
 		default: ({ key, loginProvider }) => {
 			return {
 				key,

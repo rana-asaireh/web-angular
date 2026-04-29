@@ -190,6 +190,17 @@ export class StageFormComponent implements OnInit {
 			mainHint: 'settings.stages_builder.all_approvers_signatures_hint',
 		},
 	};
+
+	useAsVariable: DynamicInput = {
+		key: 'use_as_variable',
+		label: 'settings.stages_builder.enable_assessment_result_variable',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.use_as_variable_hint',
+		},
+	};
+
 	numberOfLastApproversSignaturesRequired: DynamicInput = {
 		key: 'number_of_last_approvers_signature_required',
 		label: 'settings.stages_builder.number_of_last_approvers_signature_required',
@@ -361,6 +372,7 @@ export class StageFormComponent implements OnInit {
 			skip_candidate_action,
 			all_approvers_signature_required,
 			salary_to_be_offered,
+			use_as_variable,
 		} = stageDetails;
 
 		this.joiningDates = this.joiningDateFieldService.generateJoiningDates({
@@ -379,6 +391,7 @@ export class StageFormComponent implements OnInit {
 			skip_candidate_action,
 			all_approvers_signature_required,
 			salary_to_be_offered,
+			use_as_variable,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -1106,6 +1119,10 @@ export class StageFormComponent implements OnInit {
 					this.loadCategories();
 				});
 		}
+	}
+
+	get iHrAvatarStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.HR_AVATAR_INTEGRATION;
 	}
 
 	get isWeightedFormStageAction(): boolean {

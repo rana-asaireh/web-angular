@@ -325,6 +325,7 @@ export const LAZY_LOADING_SECTION = 'lazy-loading-section';
 export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export const NOT_AVAILABLE = 'N/A';
 export const DEFAULT_DATE_FORMAT = 'd MMMM, y';
+export const DATE_WITH_SHORT_DAY_FORMAT = 'EEE, MMMM d, yyyy';
 export const DEFAULT_TIME_FORMAT = 'hh:mm a';
 export const DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_FORMAT + ' ' + DEFAULT_TIME_FORMAT;
 export type ORG_STRUCTURE_SHOW_AS_OPTIONS = 'list' | 'withCommas';

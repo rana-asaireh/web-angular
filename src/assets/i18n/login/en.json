@@ -74,6 +74,7 @@
     "id": "Id",
     "submit_login_request": "Submit Login Request",
     "new_user_created_please_confirm": "New user created successfully, Please confirm your email to complete the registration",
-    "new_user_email_needed": "We dont have your account, please enter your email to create a new account"
+    "new_user_email_needed": "We dont have your account, please enter your email to create a new account",
+    "no_sso_provider_enabled": "No SSO provider is enabled"
 }
 }

@@ -46,6 +46,7 @@ import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -728,7 +729,6 @@ export class DashboardV2Service {
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
-		modal.componentInstance.path = apiPaths.dashboard.exportOffersToExcel;
 		modal.componentInstance.isRejectedOfferType = isRejectedOfferType;
 		modal.componentInstance.defaultParams = {
 			offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED,
@@ -752,6 +752,25 @@ export class DashboardV2Service {
 				label: isRejectedOfferType ? 'fields_list.rejection_date_to' : 'fields_list.acceptance_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+			},
+			{
+				key: 'user_type',
+				label: '',
+				placeholder: 'dashboard.user_type',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: [
+					{
+						option: 'dashboard.admin',
+						_id: USER_TYPES.ADMIN,
+					},
+					{
+						option: 'dashboard.candidate',
+						_id: USER_TYPES.JOB_SEEKER,
+					},
+				],
+				config: {
+					hideTopLabel: true,
+				},
 			},
 			{
 				key: 'active',

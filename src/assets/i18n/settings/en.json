@@ -1513,6 +1513,8 @@
     },
     "stages_builder": {
         "add_e_signature": "Add E-Signature",
+        "enable_assessment_result_variable": "Enable Assessment Result Variable",
+        "use_as_variable_hint": "Use the assessment result as a dynamic variable in offer and routing documents.",
         "multi_levels_incharge" :"Multi Levels In Charge",
         "static_incharge" :"Static In Charge",
         "number_of_incharge" :"Number of In charge",

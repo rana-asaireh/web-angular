@@ -87,7 +87,7 @@ export const OLD_PATHS = {
 	FOLDERS: '/admin/talent-acquisition/folders',
 	AGENCY_LIST: '/admin/agency/list',
 	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
-	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
+	EVALUATION_FORM_THEME: '/admin/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',

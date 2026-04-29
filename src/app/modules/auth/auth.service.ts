@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -20,7 +20,7 @@ import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import * as crypto from 'crypto';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
 import { SocketService } from '@shared/services/socket/socket.service';
@@ -72,6 +72,7 @@ export class AuthService {
 		private toastService: ToastService,
 		private nextJsIntegrationService: NextJsIntegrationService,
 		private globalSync: GlobalSyncService,
+		private activatedRoute: ActivatedRoute,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -408,8 +409,31 @@ export class AuthService {
 		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
-	getSsoAccessToken(): string {
-		return this.oAuthService?.getAccessToken();
+	getSsoAccessToken({ ssoProvider }: { ssoProvider: ActiveService }): Observable<string | null> {
+		if (ssoProvider.required_fields?.use_backend_for_token_generation) {
+			const { code } = this.activatedRoute.snapshot.queryParams;
+			if (!code) {
+				return of(null);
+			}
+			const code_verifier = sessionStorage.getItem('PKCE_verifier') || localStorage.getItem('PKCE_verifier');
+			return this.http
+				.post<{ access_token: string }>(`${apiPaths.auth.ssoTokenGeneration}`, {
+					code,
+					code_verifier,
+				})
+				.pipe(map(({ access_token }) => access_token));
+		} else {
+			return new Observable(subscriber => {
+				this.oAuthService
+					.tryLogin()
+					.then(() => {
+						subscriber.next(this.oAuthService?.getAccessToken());
+					})
+					.catch(err => {
+						subscriber.error(err);
+					});
+			});
+		}
 	}
 
 	/**
@@ -419,10 +443,8 @@ export class AuthService {
 	 */
 	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
 		return new Observable(subscriber => {
-			this.oAuthService
-				.tryLogin()
-				.then(() => {
-					const accessToken = this.getSsoAccessToken();
+			this.getSsoAccessToken({ ssoProvider }).subscribe(
+				(accessToken: string | null) => {
 					if (!accessToken) {
 						subscriber.next(null);
 						return;
@@ -441,14 +463,19 @@ export class AuthService {
 									error => subscriber.error(error),
 								);
 							} else {
-								this.router.navigate(['/auth/sso/signup']);
+								this.router.navigate(['/auth/sso/signup'], {
+									queryParams: {
+										accessToken,
+									},
+								});
 							}
 						});
 					}
-				})
-				.catch(err => {
-					subscriber.error(err);
-				});
+				},
+				error => {
+					subscriber.error(error);
+				},
+			);
 		});
 	}
 
@@ -500,7 +527,7 @@ export class AuthService {
 					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
 				responseType: 'code',
-				scope: 'openid profile email offline_access api',
+				scope: ssoProvider.required_fields.scope || 'openid profile email offline_access api',
 				showDebugInformation: true,
 				strictDiscoveryDocumentValidation: false,
 				loginUrl: ssoProvider.required_fields.login_url,

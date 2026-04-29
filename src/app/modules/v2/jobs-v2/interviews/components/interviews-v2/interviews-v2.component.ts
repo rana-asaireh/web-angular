@@ -47,7 +47,7 @@ export class InterviewsV2Component implements OnInit {
 	};
 	interviewType!: interviewType;
 	searchInputValue = '';
-
+	numberOfInterviews = 0;
 	constructor(
 		public talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
@@ -110,6 +110,7 @@ export class InterviewsV2Component implements OnInit {
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
+				this.numberOfInterviews = data?.hits?.total?.value || 0;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.interviewList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.paginationService.setPagination(
@@ -119,6 +120,18 @@ export class InterviewsV2Component implements OnInit {
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
 			});
+	}
+
+	get interviewTitleKey(): string {
+		switch (this.interviewType) {
+			case INTERVIEW_TYPES.UPCOMING:
+				return 'talent_acquisition.upcoming_interviews';
+			case INTERVIEW_TYPES.COMPLETED:
+				return 'fields_list.completed_interviews';
+			case INTERVIEW_TYPES.SCHEDULED:
+			default:
+				return 'talent_acquisition.scheduled_interviews';
+		}
 	}
 
 	evaluationFormActionSubmitted(): void {
