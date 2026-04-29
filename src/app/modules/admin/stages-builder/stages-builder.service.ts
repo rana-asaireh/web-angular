@@ -212,6 +212,7 @@ export class StagesBuilderService {
 			salary_scale_approvers: !!formValue.salary_scale_approvers,
 			skip_candidate_action: !!formValue.skip_candidate_action,
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
+			use_as_variable: !!formValue.use_as_variable,
 			number_of_last_approvers_signature_required:
 				formValue.number_of_last_approvers_signature_required || undefined,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,

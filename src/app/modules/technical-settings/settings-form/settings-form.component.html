@@ -129,6 +129,14 @@
 							[inputData]="bannedCandidateScreen"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="disableExportPdfInViewFile"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="disablePrintPdfInViewFile"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
 					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
@@ -759,6 +767,12 @@
 				</div>
 				<div class="d-flex w-100 my-3">
 					<hyr-dynamic-input-painter
+						[inputData]="restrictStageModificationForRecruiters"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="d-flex w-100 my-3">
+					<hyr-dynamic-input-painter
 						[inputData]="customEmails"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -826,6 +840,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="enableForceSeparatedLoginPageForAdmin"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100 my-3" *ngIf="formGroup.value?.separate_users_login_enabled">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="adminLoginHideEmailPassword"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100 my-3">

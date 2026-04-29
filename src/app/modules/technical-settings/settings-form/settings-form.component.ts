@@ -386,6 +386,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	adminLoginHideEmailPassword: DynamicInput = {
+		key: 'admin_login_hide_email_password',
+		label: 'technical_settings.admin_login_hide_email_password',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	headScriptsTextArea = new TextArea({
 		key: 'head_scripts',
 		label: '',
@@ -946,6 +956,28 @@ export class SettingsFormComponent implements OnInit {
 	enableInterviewPdfExport: DynamicInput = {
 		key: 'enable_print_interview_details',
 		label: 'technical_settings.enable_interview_pdf_export',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	disableExportPdfInViewFile: DynamicInput = {
+		key: 'disable_export_pdf_in_view_file',
+		label: 'technical_settings.disable_export_pdf_in_view_file',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	disablePrintPdfInViewFile: DynamicInput = {
+		key: 'disable_print_pdf_in_view_file',
+		label: 'technical_settings.disable_print_pdf_in_view_file',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -2003,6 +2035,15 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	restrictStageModificationForRecruiters: DynamicInput = {
+		key: 'restrict_stage_modification_for_recruiters',
+		label: 'technical_settings.restrict_stage_modification_for_recruiters',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
 		key: 'ai_job_description_generator_enabled',
 		label: 'technical_settings.ai_job_description_generator_enabled',
@@ -2103,6 +2144,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_recruiter_notification_on_offer_approval,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password,
 				allow_skip_evaluation_question,
 				number_of_vacancies,
 				edit_job_on_publish,
@@ -2168,6 +2210,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
@@ -2179,6 +2223,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management,
 				shl_settings,
 				ai_job_description_generator_enabled,
@@ -2387,6 +2432,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_recruiter_notification_on_offer_approval = enable_recruiter_notification_on_offer_approval;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
+			formValue.admin_login_hide_email_password = admin_login_hide_email_password;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
 			formValue.number_of_vacancies = number_of_vacancies;
 			formValue.token_expiry_time = token_expiry_time;
@@ -2464,6 +2510,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.enable_print_interview_details = enable_print_interview_details;
+			formValue.disable_export_pdf_in_view_file = !!disable_export_pdf_in_view_file;
+			formValue.disable_print_pdf_in_view_file = !!disable_print_pdf_in_view_file;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
@@ -2471,6 +2519,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
+			formValue.restrict_stage_modification_for_recruiters = restrict_stage_modification_for_recruiters;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
 			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
@@ -2782,6 +2831,7 @@ export class SettingsFormComponent implements OnInit {
 				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password,
 				notify_candidate,
 				enable_contract_type,
 				edit_job_on_publish,
@@ -2859,6 +2909,8 @@ export class SettingsFormComponent implements OnInit {
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
@@ -2870,6 +2922,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				shl_enabled,
@@ -3070,6 +3123,7 @@ export class SettingsFormComponent implements OnInit {
 				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password: !!admin_login_hide_email_password,
 				notify_candidate,
 				enable_contract_type,
 				edit_job_on_publish: !!edit_job_on_publish,
@@ -3154,6 +3208,8 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				enable_salary_position,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
@@ -3166,6 +3222,7 @@ export class SettingsFormComponent implements OnInit {
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management: {
 					enabled: enable_reminder_working_days_management,
 					excluded_days: select_specific_days_to_skip_reminders,

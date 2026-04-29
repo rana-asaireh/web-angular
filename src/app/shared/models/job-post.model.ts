@@ -269,7 +269,7 @@ export interface BusinessPartner {
 
 export interface BasicDetailsPopulated {
 	org_structure_units: OrgStructureUnit[];
-	recruiters: Recruiter[];
+	recruiters: Admin[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: HiringManager[];

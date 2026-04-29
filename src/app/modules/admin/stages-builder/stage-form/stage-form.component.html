@@ -81,6 +81,11 @@
 							></hyr-form-input>
 							<hyr-form-input [input]="canBeSkipped" [form]="form"></hyr-form-input>
 						</ng-container>
+						<hyr-dynamic-input-painter
+							*ngIf="iHrAvatarStageAction"
+							[inputData]="useAsVariable"
+							[formGroup]="form"
+						></hyr-dynamic-input-painter>
 						<div *ngIf="isWeightedFormStageAction">
 							<hyr-weighted-form
 								[formGroup]="form"

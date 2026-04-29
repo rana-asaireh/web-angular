@@ -118,7 +118,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 			.subscribe((data: HireOfferModel[]) => {
 				const fileKey = data?.[0]?.[offerType];
 				if (fileKey) {
-					this.filesService.openFile({ fileKey: encodeURIComponent(fileKey) });
+					this.filesService.openFile({ fileKey });
 				} else {
 					this.toastService.show(this.translationService.instant('talent_acquisition.no_' + offerType), {
 						classname: 'bg-danger text-light',
@@ -292,6 +292,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;
+			modal.componentInstance.stage = this.currentStageClone;
 			modal.componentInstance.initialSignatureRequired = false;
 			modal.result.then(
 				() => {

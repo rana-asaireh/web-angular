@@ -223,6 +223,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	loadInterview(jobApplicationId: string): void {
 		this.setIsInterviewLoading.emit(true);
+		this.isLoading = true;
 		this.jobsService
 			.getActiveInterview(jobApplicationId, {
 				active_interview: 'active',

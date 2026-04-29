@@ -30,7 +30,7 @@
 				</div>
 			</ng-template>
 		</hyr-page-header-wrapper>
-
+		<hyr-interview-counter [count]="numberOfInterviews" [title]="interviewTitleKey"></hyr-interview-counter>
 		<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		</div>
@@ -38,7 +38,7 @@
 			<hyr-spinner></hyr-spinner>
 		</div>
 
-		<div *ngIf="interviewList" class="mt-4">
+		<div *ngIf="interviewList" class="mt-3">
 			<div *ngFor="let interview of interviewList.docs; let last = last" [ngClass]="{ 'mb-3': !last }">
 				<hyr-interview-item
 					[interview]="interview"
