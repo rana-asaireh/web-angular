@@ -18,7 +18,11 @@ const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
 	{ path: 'landing', component: DynamicPagesSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
-	{ path: 'technical-support', component: TechnicalSupportSettingsComponent },
+	{
+		path: 'technical-support',
+		component: TechnicalSupportSettingsComponent,
+		canActivate: [NewVersionNavigationGuard],
+	},
 	{ path: 'currency-rates', component: CurrencyExchangeRateComponent, canActivate: [NewVersionNavigationGuard] },
 	{ path: 'login-providers', component: LoginProvidersComponent },
 	{

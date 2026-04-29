@@ -112,6 +112,9 @@ export const OLD_PATHS = {
 
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
+
+	//System Admin
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 };
 
 export const NEW_PATHS = {
@@ -225,6 +228,9 @@ export const NEW_PATHS = {
 
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
+
+	//System Admin
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -338,4 +344,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	//System Admin
 	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
+
+	//System Admin
+	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
 };
