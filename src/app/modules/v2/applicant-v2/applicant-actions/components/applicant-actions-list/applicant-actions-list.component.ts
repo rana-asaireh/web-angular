@@ -221,6 +221,18 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				),
 			},
 			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				icon: 'ri-user-unfollow-fill',
+				type: 'custom',
+				action: () => {
+					this.openRejectCandidateModal();
+				},
+				label: 'talent_acquisition.move_to_unsuccessful_stage',
+				isAllowed: this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
 				icon: 'ri-lock-fill',
 				label: 'talent_acquisition.put_on_hold',
@@ -341,7 +353,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.openRejectCandidateModal();
 				},
-				label: 'talent_acquisition.reject_candidate',
+				label: 'talent_acquisition.move_to_unsuccessful_stage',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT](),
 			},
 			{
