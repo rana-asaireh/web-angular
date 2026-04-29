@@ -89,6 +89,10 @@ export class EditorFormComponent implements OnInit, OnChanges, OnDestroy {
 		options: DELAY_OPTIONS,
 		config: {
 			hideTopLabel: true,
+			removeControllerOnDestroy: true,
+		},
+		validations: {
+			exists: true,
 		},
 	};
 	automatedEmailToggle: DynamicInput = {

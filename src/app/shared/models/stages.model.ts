@@ -50,6 +50,7 @@ export interface Stage {
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
 	stage_template?: StageTemplate;
+	use_as_variable?: boolean;
 }
 
 export interface CustomEmail {
@@ -139,6 +140,7 @@ export interface CheckListItem {
 	is_exportable?: boolean;
 	salary_scale_units?: SalaryScaleUnit[];
 	is_sensitive_data?: boolean;
+	send_by_email?: SendByEmail;
 	dynamic_doc_emails?: string[];
 	order: number;
 	toBeRemoved?: boolean;
@@ -260,6 +262,7 @@ export interface StageDto {
 	bcc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
 	selected_joining_dates?: SelectedDate[];
+	use_as_variable?: boolean;
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
@@ -349,4 +352,12 @@ export interface CriteriaField {
 export interface WeightedFormFieldValue {
 	value: string | number;
 	weight: string | number;
+}
+
+export interface SendByEmail {
+	send_attachment: boolean;
+	roles: string[];
+	emails: string[];
+	custom_email: string | null;
+	officer_ids?: string[];
 }

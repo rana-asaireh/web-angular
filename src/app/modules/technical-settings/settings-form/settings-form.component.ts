@@ -41,8 +41,6 @@ import { ENABLE_SHARE_WTIH_CLIENT_KEY, LANGUAGE, OFFER_DOCUMENT_TYPES } from '@s
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { RenewModalComponent } from './renew-modal/renew-modal.component';
-import spacetime from 'spacetime';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { JOB_VISABILITY } from '@shared/constants/jobs';
@@ -388,6 +386,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	adminLoginHideEmailPassword: DynamicInput = {
+		key: 'admin_login_hide_email_password',
+		label: 'technical_settings.admin_login_hide_email_password',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	headScriptsTextArea = new TextArea({
 		key: 'head_scripts',
 		label: '',
@@ -532,6 +540,17 @@ export class SettingsFormComponent implements OnInit {
 	hideSalaryExpectationsInSharedApplicants: DynamicInput = {
 		key: 'hide_salary_expectations_in_shared_applicants',
 		label: 'technical_settings.hide_salary_expectations_in_shared_applicants',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	displaySalaryScaleInSharedApplications: DynamicInput = {
+		key: 'display_salary_scale_in_shared_applications',
+		label: 'technical_settings.display_salary_scale_in_shared_applications',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -945,6 +964,28 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	disableExportPdfInViewFile: DynamicInput = {
+		key: 'disable_export_pdf_in_view_file',
+		label: 'technical_settings.disable_export_pdf_in_view_file',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
+	disablePrintPdfInViewFile: DynamicInput = {
+		key: 'disable_print_pdf_in_view_file',
+		label: 'technical_settings.disable_print_pdf_in_view_file',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	enabletestingMode: DynamicInput = {
 		key: 'enable_testing_mode',
 		label: 'technical_settings.testing_mode',
@@ -1011,6 +1052,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	recruiterNotificationOfferApproval: DynamicInput = {
+		key: 'enable_recruiter_notification_on_offer_approval',
+		label: 'technical_settings.recruiter_notification_offer_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	reShareRejectedOfferCheckbox: DynamicInput = {
 		key: 'rejected_offers_reshare_enabled',
 		label: 'technical_settings.rejected_and_expired_offers_reshare_enabled',
@@ -1272,17 +1323,6 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
-	systemRemainingDays: DynamicInput | undefined;
-	enableExpiredSystem: DynamicInput = {
-		key: 'enable_expired_system',
-		label: 'technical_settings.enable_expired_system',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-		},
-	};
-	expiredDate: string | undefined;
 
 	hideQuestionWeight: DynamicInput = {
 		key: 'hide_evaluation_question_weight',
@@ -1416,6 +1456,16 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	enabledInterviewTypeSelection: DynamicInput = {
+		key: 'enable_interview_type_selection_for_hiring_manager',
+		label: 'technical_settings.enable_interview_type_selection_for_hiring_manager',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	calculateYearsOfExperienceAutomatically: DynamicInput = {
 		key: 'enable_automatic_years_of_experience_calculation',
@@ -1427,6 +1477,18 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+
+	allowHiringManagersGroupAsInterviewers: DynamicInput = {
+		key: 'allow_hiring_managers_group_as_interviewers',
+		label: 'technical_settings.allow_hiring_managers_group_as_interviewers',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+
 	pictureSize: DynamicInput = {
 		key: 'picture_size',
 		label: 'technical_settings.picture_size',
@@ -1973,6 +2035,24 @@ export class SettingsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	};
+	restrictStageModificationForRecruiters: DynamicInput = {
+		key: 'restrict_stage_modification_for_recruiters',
+		label: 'technical_settings.restrict_stage_modification_for_recruiters',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
+	aiJobDescriptionGeneratorEnabledInput: DynamicInput = {
+		key: 'ai_job_description_generator_enabled',
+		label: 'technical_settings.ai_job_description_generator_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
@@ -1981,7 +2061,6 @@ export class SettingsFormComponent implements OnInit {
 			const {
 				multi_employer_enabled,
 				stage_templates_enabled,
-				enable_expired_system,
 				show_national_id,
 				show_routing_docs,
 				job_seeker_can_see_current_process_stage,
@@ -2024,6 +2103,7 @@ export class SettingsFormComponent implements OnInit {
 				show_full_job_details,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				multi_factor_authentication,
 				enable_multi_factor_authentication_through_email,
 				multi_factor_authentication_through_email_user_types,
@@ -2035,6 +2115,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database,
 				enable_internal_data_hub,
 				enable_all_applicants_score_view,
+				enable_interview_type_selection_for_hiring_manager,
 				enable_banned_candidate_screen,
 				internal_candidates_as_admin_users,
 				attach_inviews_report_to_regret_email,
@@ -2060,8 +2141,10 @@ export class SettingsFormComponent implements OnInit {
 				translations,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password,
 				allow_skip_evaluation_question,
 				number_of_vacancies,
 				edit_job_on_publish,
@@ -2090,12 +2173,12 @@ export class SettingsFormComponent implements OnInit {
 				picture_size,
 				maximum_cv_upload_size,
 				password_history,
-				system_remaining_days,
 				hide_evaluation_question_weight,
 				upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				registration_form_categories_enabled,
@@ -2127,19 +2210,23 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_position,
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management,
 				shl_settings,
+				ai_job_description_generator_enabled,
 			} = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -2193,23 +2280,9 @@ export class SettingsFormComponent implements OnInit {
 					job_post_minimum_education: job_post_minimum_education?._id,
 					job_post_job_type: job_post_job_type?._id,
 					job_seeker_preferred_currency: job_seeker_preferred_currency?._id,
-					google_ai_cv_parser,
+					groq_ai_cv_parser,
 				};
 			}
-
-			this.systemRemainingDays = {
-				key: 'system_remaining_days',
-				label: 'technical_settings.system_remaining_days',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				validations: {
-					isFloat: true,
-					isInteger: true,
-					...(!enable_expired_system && { min: 0 }),
-				},
-				config: {
-					isReadOnly: enable_expired_system,
-				},
-			};
 
 			formValue.password_life_time_excluded_users = [
 				...this.websiteSettings.password_life_time_excluded_users.map((user: { user: User }) => {
@@ -2250,10 +2323,12 @@ export class SettingsFormComponent implements OnInit {
 				value: enable_jobseeker_view_as_internal,
 			};
 			formValue.enable_all_applicants_score_view = enable_all_applicants_score_view;
+			formValue.enable_interview_type_selection_for_hiring_manager = enable_interview_type_selection_for_hiring_manager;
 			this.enableAllApplicantsScoreView = {
 				...this.enableAllApplicantsScoreView,
 				value: enable_all_applicants_score_view,
 			};
+			this.enabledInterviewTypeSelection.value = enable_interview_type_selection_for_hiring_manager;
 			formValue.can_recruiter_accept_interview = can_recruiter_accept_interview;
 			formValue.on_hold_email_enabled = on_hold_email_enabled;
 			formValue.head_scripts = head_scripts;
@@ -2308,6 +2383,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_full_job_details = show_full_job_details;
 			formValue.hide_salary_scale = hide_salary_scale;
 			formValue.hide_salary_expectations_in_shared_applicants = !!hide_salary_expectations_in_shared_applicants;
+			formValue.display_salary_scale_in_shared_applications = !!display_salary_scale_in_shared_applications;
 			formValue.multi_factor_authentication = multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email = enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = limited_sessions;
@@ -2353,8 +2429,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = company_website;
 			formValue.enable_salary_range = enable_salary_range;
 			formValue.rejected_offers_reshare_enabled = rejected_offers_reshare_enabled;
+			formValue.enable_recruiter_notification_on_offer_approval = enable_recruiter_notification_on_offer_approval;
 			formValue.show_org_structure_unit = show_org_structure_unit;
 			formValue.separate_users_login_enabled = separate_users_login_enabled;
+			formValue.admin_login_hide_email_password = admin_login_hide_email_password;
 			formValue.allow_skip_evaluation_question = allow_skip_evaluation_question;
 			formValue.number_of_vacancies = number_of_vacancies;
 			formValue.token_expiry_time = token_expiry_time;
@@ -2398,13 +2476,12 @@ export class SettingsFormComponent implements OnInit {
 			this.numberOfPasswords.answer = [password_history?.toString() || 0 + ''];
 			this.evaluationFormRefillEnabled.value = evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = enable_line_score_evaluation_form;
-			formValue.system_remaining_days = system_remaining_days;
-			formValue.enable_expired_system = enable_expired_system;
 			formValue.hide_evaluation_question_weight = hide_evaluation_question_weight;
 			formValue.upload_cv_expected_salary_percentage_range_enabled = upload_cv_expected_salary_percentage_range_enabled;
 			formValue.evaluation_form_general_comments_required = evaluation_form_general_comments_required;
 			formValue.outlook_provider_url = outlook_provider_url;
 			formValue.enable_automatic_years_of_experience_calculation = enable_automatic_years_of_experience_calculation;
+			formValue.allow_hiring_managers_group_as_interviewers = allow_hiring_managers_group_as_interviewers;
 			formValue.hide_jobs_status_from_candidate_side = hide_jobs_status_from_candidate_side;
 			formValue.hide_job_request_action = hide_job_request_action;
 			formValue.registration_form_categories_enabled = registration_form_categories_enabled;
@@ -2433,6 +2510,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_candidate_suggested_interview_dates = enable_candidate_suggested_interview_dates;
 			formValue.enable_salary_position = enable_salary_position;
 			formValue.enable_print_interview_details = enable_print_interview_details;
+			formValue.disable_export_pdf_in_view_file = !!disable_export_pdf_in_view_file;
+			formValue.disable_print_pdf_in_view_file = !!disable_print_pdf_in_view_file;
 			formValue.switch_exchange_currency_to_automatic_mode = switch_exchange_currency_to_automatic_mode;
 			formValue.enable_cv_confirmation_on_apply = enable_cv_confirmation_on_apply;
 			formValue.enable_testing_mode = enable_testing_mode;
@@ -2440,7 +2519,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_multi_level_approvals = enable_multi_level_approvals;
 			formValue.display_selected_documents_under_offer_enabled = display_selected_documents_under_offer_enabled;
 			formValue.share_rejection_reason_enabled = share_rejection_reason_enabled;
+			formValue.restrict_stage_modification_for_recruiters = restrict_stage_modification_for_recruiters;
 			formValue.enable_reminder_working_days_management = reminder_working_days_management?.enabled;
+			formValue.ai_job_description_generator_enabled = ai_job_description_generator_enabled;
 			if (reminder_working_days_management?.excluded_days?.length) {
 				this.selectSpecificDaysToSkipReminders.answer = reminder_working_days_management.excluded_days.map(
 					dayIndex => dayIndex?.toString(),
@@ -2504,9 +2585,6 @@ export class SettingsFormComponent implements OnInit {
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 
-			if (enable_expired_system) {
-				this.calcExpiredDate({ system_remaining_days });
-			}
 			if (!hiring_manager_suggesting_job) {
 				this.formGroup.controls?.[this.hideJobRequestAction.key].disable();
 			}
@@ -2518,12 +2596,6 @@ export class SettingsFormComponent implements OnInit {
 				};
 			}
 		});
-	}
-
-	calcExpiredDate({ system_remaining_days }: { system_remaining_days: number }): void {
-		let now = spacetime.now();
-		now = now.add(Number(system_remaining_days), 'day');
-		this.expiredDate = now.unixFmt('d MMM, y');
 	}
 
 	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
@@ -2753,10 +2825,13 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password,
 				notify_candidate,
 				enable_contract_type,
 				edit_job_on_publish,
@@ -2790,8 +2865,6 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_client_id,
 				microsoft_client_secret,
 				microsoft_send_interview_time,
-				enable_expired_system,
-				system_remaining_days,
 				hide_evaluation_question_weight,
 				multi_employer_enabled,
 				upload_cv_expected_salary_percentage_range_enabled,
@@ -2799,6 +2872,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,
@@ -2831,23 +2905,28 @@ export class SettingsFormComponent implements OnInit {
 				enable_auto_bcc_recruiters_on_candidate_emails,
 				weighted_form_enabled,
 				enable_all_applicants_score_view,
+				enable_interview_type_selection_for_hiring_manager,
 				enable_candidate_suggested_interview_dates,
 				enable_salary_position,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_cv_confirmation_on_apply,
 				enable_testing_mode,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				enable_reminder_working_days_management,
 				select_specific_days_to_skip_reminders,
 				shl_enabled,
+				ai_job_description_generator_enabled,
 			} = this.formGroup.value;
 
 			const {
@@ -2929,6 +3008,8 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_reschedule_interview: job_seeker_can_reschedule_interview || false,
 				jobseeker_view_enabled: jobseeker_view_enabled || false,
 				enable_all_applicants_score_view: (weighted_form_enabled && enable_all_applicants_score_view) || false,
+				enable_interview_type_selection_for_hiring_manager:
+					!!(suggest_interview_date && enable_interview_type_selection_for_hiring_manager) || false,
 				enable_jobseeker_view_as_internal:
 					(jobseeker_view_enabled && enable_jobseeker_view_as_internal) || false,
 				job_seeker_can_update_joining_date: !!job_seeker_can_update_joining_date,
@@ -3036,10 +3117,13 @@ export class SettingsFormComponent implements OnInit {
 				company_website,
 				enable_salary_range,
 				rejected_offers_reshare_enabled,
+				enable_recruiter_notification_on_offer_approval,
 				hide_salary_scale,
 				hide_salary_expectations_in_shared_applicants,
+				display_salary_scale_in_shared_applications,
 				show_org_structure_unit,
 				separate_users_login_enabled,
+				admin_login_hide_email_password: !!admin_login_hide_email_password,
 				notify_candidate,
 				enable_contract_type,
 				edit_job_on_publish: !!edit_job_on_publish,
@@ -3085,8 +3169,6 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_client_id,
 				microsoft_client_secret,
 				microsoft_send_interview_time,
-				enable_expired_system,
-				system_remaining_days: Number(system_remaining_days || 0),
 				hide_evaluation_question_weight,
 				multi_employer_enabled: !!multi_employer_enabled,
 				upload_cv_expected_salary_percentage_range_enabled,
@@ -3094,6 +3176,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time: !!token_refresh_enabled ? token_expiry_time : SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url,
 				enable_automatic_years_of_experience_calculation,
+				allow_hiring_managers_group_as_interviewers,
 				hide_jobs_status_from_candidate_side,
 				hide_job_request_action,
 				restrict_job_post_visibility_by_registration_form,
@@ -3125,18 +3208,21 @@ export class SettingsFormComponent implements OnInit {
 				weighted_form_enabled,
 				enable_salary_position,
 				enable_print_interview_details,
+				disable_export_pdf_in_view_file,
+				disable_print_pdf_in_view_file,
 				switch_exchange_currency_to_automatic_mode,
 				enable_testing_mode,
 				enable_cv_confirmation_on_apply,
 				show_referred_candidates_from_candidate_side,
 				enable_multi_level_approvals,
-				google_ai_cv_parser,
+				groq_ai_cv_parser,
 				linkedin_job_posting_url,
 				display_selected_documents_under_offer_enabled,
 				selected_documents_under_offer,
 				selected_checklist_items_under_offer,
 				selected_evaluation_form_stages_under_offer,
 				share_rejection_reason_enabled,
+				restrict_stage_modification_for_recruiters,
 				reminder_working_days_management: {
 					enabled: enable_reminder_working_days_management,
 					excluded_days: select_specific_days_to_skip_reminders,
@@ -3147,6 +3233,7 @@ export class SettingsFormComponent implements OnInit {
 				shl_code,
 				shl_password,
 				shl_pushback_base_url,
+				ai_job_description_generator_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(
 				() => {
@@ -3397,23 +3484,6 @@ export class SettingsFormComponent implements OnInit {
 				});
 			}
 			return user?.user?._id;
-		});
-	}
-
-	renewSystemRemainingDays(): void {
-		const modalReference = this.modalService.open(RenewModalComponent);
-		modalReference.componentInstance.submitClicked.subscribe((system_remaining_days: number) => {
-			this.technicalSettingsService
-				.renewSystemRemainingDays({ system_remaining_days: Number(system_remaining_days || 0) })
-				.subscribe(data => {
-					this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
-					this.calcExpiredDate({ system_remaining_days: data.website_settings.system_remaining_days });
-					this.modalService.dismissAll();
-				});
-		});
-
-		modalReference.componentInstance.closeModal.subscribe(() => {
-			this.modalService.dismissAll();
 		});
 	}
 

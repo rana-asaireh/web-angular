@@ -24,6 +24,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -211,6 +212,7 @@ export class StagesBuilderService {
 			salary_scale_approvers: !!formValue.salary_scale_approvers,
 			skip_candidate_action: !!formValue.skip_candidate_action,
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
+			use_as_variable: !!formValue.use_as_variable,
 			number_of_last_approvers_signature_required:
 				formValue.number_of_last_approvers_signature_required || undefined,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
@@ -518,5 +520,43 @@ export class StagesBuilderService {
 				.filter(Boolean)
 				.join(' - '),
 		}));
+	}
+
+	buildSendByEmailOptions(): Option[] {
+		const roles = [
+			STAKEHOLDERS_USERS_TYPES.HIRING_MANAGER,
+			STAKEHOLDERS_USERS_TYPES.RECRUITER,
+			STAKEHOLDERS_USERS_TYPES.OFFICER,
+		];
+
+		return roles.map(role => ({
+			_id: role,
+			option: `settings.stages_builder.${role}`,
+		}));
+	}
+
+	buildSendByEmailsInput({ values, currentInput }: { values: string[]; currentInput: DynamicInput }) {
+		const fixedOptions = this.buildSendByEmailOptions();
+		const selectedValues = (values || []).filter(Boolean);
+		return {
+			...currentInput,
+			options: [...fixedOptions],
+			answer: selectedValues.length ? selectedValues : undefined,
+		};
+	}
+
+	splitRolesAndEmails({ values }: { values: string[] }): { roles: string[]; emails: string[] } {
+		const fixedRoleKeys = new Set([...Object.values(FIXED_ROLES).map(role => role.key)]);
+		return values.reduce(
+			(result, currentItem) => {
+				if (fixedRoleKeys.has(currentItem)) {
+					result.roles.push(currentItem);
+				} else {
+					result.emails.push(currentItem);
+				}
+				return result;
+			},
+			{ roles: [] as string[], emails: [] as string[] },
+		);
 	}
 }

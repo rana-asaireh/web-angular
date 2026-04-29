@@ -10,7 +10,16 @@
 			[markingCriteria]="markingCriteria"
 			[recommendationOptions]="recommendationOptions"
 			[evaluationFormName]="evaluationFormName"
+			[candidateName]="candidateName"
+			[position_id]="position_id"
+			[level]="level"
 			[interviewId]="interviewId"
+			[position_title]="position_title"
+			[interviewers]="interviewers"
+			[interview]="interview"
+			[jobseeker]="jobseeker"
+			[layoutVariables]="layoutVariables"
+			[candidate_reference_no]="candidate_reference_no"
 			[themeContent]="themeContent"
 			[showComment]="showComment"
 			[content]="content"
@@ -33,9 +42,21 @@
 			class="d-flex justify-content-end align-items-center my-3 hide-on-print gap-1"
 			*ngIf="!isPreview && !disableForm"
 		>
-			<hyr-button label="settings.evaluation_form.save_as_draft" (clicked)="submitEvaluationForm(false)">
+			<hyr-button
+				*ngIf="!isSubmitted"
+				label="settings.evaluation_form.save_as_draft"
+				(clicked)="submitEvaluationForm(false)"
+				[loading]="submitting"
+				[disabled]="submitting"
+			>
 			</hyr-button>
-			<hyr-button label="settings.evaluation_form.submit" (clicked)="submitEvaluationForm(true)"> </hyr-button>
+			<hyr-button
+				label="settings.evaluation_form.submit"
+				(clicked)="submitEvaluationForm(true)"
+				[loading]="submitting"
+				[disabled]="submitting"
+			>
+			</hyr-button>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

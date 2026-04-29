@@ -117,6 +117,7 @@ import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/upd
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
 import { RegistrationFormSectionFormComponent } from '@modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { HelpPanelComponent } from './components/help-panel/help-panel.component';
+import { SubscriptionExpiryComponent } from './components/subscription-expiry/subscription-expiry.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
 import { AgencyCandidateModalComponent } from '@modules/agency/agency-candidate-modal/agency-candidate-modal.component';
@@ -189,6 +190,7 @@ import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-statu
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
+import { IconsModule } from '../tabler-icons.module';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -310,6 +312,7 @@ const components = [
 	ProfileImageComponent,
 	AgencyApplicantInfoComponent,
 	HelpPanelComponent,
+	SubscriptionExpiryComponent,
 	LanguagesTabsComponent,
 	SignatureFormComponent,
 	FilesViewerComponent,
@@ -386,6 +389,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
+		IconsModule,
 	],
 	providers: [
 		NgbActiveModal,

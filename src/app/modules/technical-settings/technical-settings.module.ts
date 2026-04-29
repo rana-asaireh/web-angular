@@ -15,7 +15,6 @@ import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-t
 import { MicrosoftSettingsComponent } from './settings-form/microsoft-settings/microsoft-settings.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
-import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.component';
 import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
 import { JobCustomizationComponent } from './job-customization/job-customization.component';
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
@@ -27,7 +26,7 @@ import { TechnicalSupportSettingsComponent } from './technical-support-settings/
 import { LinkedinSettingsComponent } from './settings-form/linkedin-settings/linkedin-settings.component';
 import { GoogleSettingsComponent } from './settings-form/google-settings/google-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
-import { GoogleAiCvParserComponent } from './settings-form/google-ai-cv-parser/google-ai-cv-parser.component';
+import { GroqAiCvParserComponent } from './settings-form/groq-ai-cv-parser/groq-ai-cv-parser.component';
 import { PowerBiSettingsComponent } from './settings-form/power-bi-settings/power-bi-settings.component';
 
 import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.component';
@@ -45,7 +44,6 @@ import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.
 		MicrosoftSettingsComponent,
 		SystemLanguagesComponent,
 		AddUpdateSettingsLanguageModalComponent,
-		RenewModalComponent,
 		InviewsSettingsComponent,
 		JobCustomizationComponent,
 		JobCustomizationWrapperComponent,
@@ -57,7 +55,7 @@ import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.
 		LinkedinSettingsComponent,
 		GoogleSettingsComponent,
 		CurrencyExchangeRateComponent,
-		GoogleAiCvParserComponent,
+		GroqAiCvParserComponent,
 		PowerBiSettingsComponent,
 		ShlSettingsComponent,
 	],

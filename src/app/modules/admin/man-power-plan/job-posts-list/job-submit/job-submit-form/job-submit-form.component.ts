@@ -17,7 +17,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
-import { FinalApprovers, HiringManager, JobPostField, UnitApprover } from '@shared/models/job-post.model';
+import {
+	FieldsTranslations,
+	FinalApprovers,
+	HiringManager,
+	JobPostField,
+	UnitApprover,
+} from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
 import { LanguagesList } from '@shared/models/languages.model';
@@ -84,7 +90,7 @@ import { HiringProgramModel } from '@shared/models/hiring-programs.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructureApproversModalComponent } from '@modules/admin/org-structure/org-structure-units/org-structure-approvers-modal/org-structure-approvers-modal.component';
 import { isEmptyValue } from '@shared/utilities/helpers';
-import { AI_TECHNICAL_INTERVIEW } from '@shared/constants/inviews';
+import { AI_TECHNICAL_INTERVIEW, MISK_ASSESMENT } from '@shared/constants/inviews';
 import { Params } from '@angular/router';
 import { BusinessPartner } from '@shared/models/job-post.model';
 
@@ -123,6 +129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobPostTechnicalSettingsDisabledFields: { [key: string]: boolean } = {};
 	@Input() languagesKnownData: LanguageWithLevel[] | undefined;
 	@Input() approversLevels!: { [key: string]: UnitApprover[] | undefined };
+	@Input() translations: FieldsTranslations = {};
 	@Output() approversLevelsChange = new EventEmitter();
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
@@ -332,7 +339,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadJobTypes(1, false, event.data.term);
 			},
 			dropdownChanged: (event: any) => {
-				this.loadJobTypes(1, false, event.id);
+				this.JobTypesChanged({ value: event.id });
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
 				if (field.lastRequestedPage === this.jobTypeInfo.jobTypeList.nextPage) {
@@ -1313,12 +1320,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						details: language,
 					};
 				});
-				// if inviewsLanguageDropdowns initialized before initializing options
 				if (this.inviewsLanguageDropdowns.length) {
-					this.inviewsLanguageDropdowns.forEach(input => {
-						input.options = this.inviewsLanguages;
-					});
-					this.keyReference = Math.random();
+					this.updateInviewsLanguageDropdowns();
 				}
 			});
 	}
@@ -1368,6 +1371,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.inviewsInterviewsOptions.filter(interviewOption => {
 			return interviewOption.details.language === languageName;
 		});
+	}
+
+	/** MISK assessment: Inviews allows English interview language only (`key` is typically `en`). */
+	private inviewsLanguageOptionsForProfileType(profileTypeKey?: string): DynamicOption[] {
+		if (profileTypeKey === MISK_ASSESMENT) {
+			return this.inviewsLanguages.filter(option => (option._id || '').toLowerCase() === 'en');
+		}
+
+		return this.inviewsLanguages;
+	}
+
+	/** Updates language `options` from `selectedInviewsData`; MISK may patch the form and call `inviewsLanguageDropdownChanged` (side effect for AI technical interviews). */
+	private updateInviewsLanguageDropdowns(languageKeys?: string[]): void {
+		const keysToUpdate = languageKeys?.length
+			? languageKeys
+			: this.inviewsLanguageDropdowns.map(dropdown => dropdown.key);
+
+		if (!keysToUpdate.length) {
+			return;
+		}
+
+		keysToUpdate.forEach(languageKey => {
+			const languageDropdown = this.inviewsLanguageDropdowns.find(dropdown => dropdown.key === languageKey);
+			if (!languageDropdown) {
+				return;
+			}
+
+			const stageId = languageKey.replace('inviews_language', '');
+			const targetProfile = this.selectedInviewsData?.[`inviews_target_profile${stageId}`] as
+				| InviewsTargetedProfileGetModel
+				| undefined;
+			const profileTypeKey = (targetProfile?.target_profile_type as InviewsType | undefined)?.key;
+			const options = this.inviewsLanguageOptionsForProfileType(profileTypeKey);
+			languageDropdown.options = options;
+
+			if (profileTypeKey === MISK_ASSESMENT && options.length) {
+				const current = this.form?.value?.[languageKey] as string | undefined;
+				if (!options.some(option => option._id === current)) {
+					const fallback = options[0]._id;
+					this.form.get(languageKey)?.patchValue(fallback);
+					this.inviewsLanguageDropdownChanged({ inputKey: languageKey, value: fallback });
+				}
+			}
+		});
+
+		this.keyReference = Math.random();
 	}
 
 	private removeInviewsFormControls({ targetProfileKey }: { targetProfileKey: string }): void {
@@ -1428,6 +1477,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 		this.inviewsLanguageDropdowns = currentStages.map(stage => {
 			const languageValue = this.selectedInviewsData?.[`inviews_language${stage._id}`];
+
 			return {
 				key: `inviews_language${stage._id}`,
 				answer: [languageValue],
@@ -1439,6 +1489,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 
 		this.initializeInviewsData();
+		this.updateInviewsLanguageDropdowns();
 	}
 
 	// disable/enable to prevent selection again for same job
@@ -1823,7 +1874,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			} else {
 				this.contratJobTypeId = '';
 			}
-			this.loadJobTypes(1, false, this.contratJobTypeId);
+			this.JobTypesChanged({ value: this.contratJobTypeId });
 		}
 		if (this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 			this.form?.disable();
@@ -1890,6 +1941,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes?.formInitialValue?.currentValue) {
 			this.initializeInviewsData();
+			if (this.inviewsLanguageDropdowns?.length) {
+				this.updateInviewsLanguageDropdowns();
+			}
 			this.stageTemplateId = this.formInitialValue.stage_template;
 		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
@@ -1954,9 +2008,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
-
-				if (jobExpiryDate <= new Date()) {
-					this.formInitialValue.jobExpiryDate = generateDateObject(new Date().setDate(this.dayOfTommorow));
+				const todayDate = new Date();
+				if (this.isCopy && jobExpiryDate <= todayDate) {
+					todayDate.setDate(this.dayOfTommorow);
+					const tomorrowNgbDate = generateDateObject(todayDate);
+					this.formInitialValue.jobExpiryDate = tomorrowNgbDate;
+					this.form.get('jobExpiryDate')?.setValue(tomorrowNgbDate);
+				} else if (!this.isCopy && jobExpiryDate <= todayDate) {
+					this.changeValidationMinOnSchema(this.jobExpiryDateSchema, jobExpiryDate);
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
@@ -2725,7 +2784,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	refreshInviewsDropdownsOptions(initializeOptions = true): void {
 		this.keyReference = Math.random();
 		if (initializeOptions) {
-			this.inviewsDropdowns.forEach(dropdown => {
+			this.inviewsDropdowns?.forEach(dropdown => {
 				dropdown.options = this.inviewsOptions;
 			});
 		}
@@ -3300,6 +3359,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	JobTypesChanged({ value }: { value: string }): void {
+		// To control hide and show the contract period field (shown just on contract job type selected)
+		const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
+		this.extraDetailsFields[contractPeriodIndex].isHidden = value !== this.contratJobTypeId;
+	}
+
 	loadContractPeriods(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
 			.getList(
@@ -3408,11 +3473,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			} else {
 				this.inviewsOptions = inviewsJobsOptions;
 			}
-			this.initializeInviewsData(false);
+			// `true` when loading the full list so each dropdown.options tracks `inviewsOptions` (fixes stale refs).
+			// `false` when searching so one field keeps narrowed results.
+			this.initializeInviewsData(!event);
 		});
 	}
 
 	initializeInviewsData(initializeOptions = true): void {
+		if (initializeOptions) {
+			this.inviewsDropdowns?.forEach(dropdown => {
+				dropdown.options = this.inviewsOptions;
+			});
+		}
 		this.inviewsDropdowns?.forEach((dropdown, index) => {
 			const currentValue = this.selectedInviewsData?.[dropdown.key] as InviewsTargetedProfileGetModel;
 			if (currentValue) {
@@ -3432,7 +3504,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 			}
 		});
-		this.refreshInviewsDropdownsOptions(initializeOptions);
+		// Do not pass `true` here: that would replace options after `unshift` and drop missing saved profiles.
+		this.refreshInviewsDropdownsOptions(false);
 	}
 
 	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
@@ -3464,6 +3537,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const selectedTargetedProfileKey = ((this.selectedInviewsData?.[
 			event?.input?.key
 		] as InviewsTargetedProfileGetModel)?.target_profile_type as InviewsType)?.key;
+
+		if (inviewsLanguage) {
+			this.updateInviewsLanguageDropdowns([inviewsLanguage.key]);
+		}
+
 		if (selectedTargetedProfileKey === AI_TECHNICAL_INTERVIEW) {
 			const inviewsLanguageValue = this.form.value?.[inviewsLanguageKey];
 			this.inviewsLanguageDropdownChanged({ inputKey: inviewsLanguageKey, value: inviewsLanguageValue });
@@ -4070,7 +4148,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		Object.keys(this.jobPostTechnicalSettingsDisabledFields).forEach(fieldKey => {
 			// special handling for inviews
 			// special handling for selection criteria
-			const specificSectionsFieldsKeys = { inviews: 'inviews', selection_criteria: 'criteria' };
+			const specificSectionsFieldsKeys: Record<string, string> = {
+				inviews: 'inviews',
+				selection_criteria: 'criteria',
+			};
 			if (specificSectionsFieldsKeys[fieldKey] && this.jobPostTechnicalSettingsDisabledFields[fieldKey]) {
 				this.disableFormControlsByPrefix({ prefix: specificSectionsFieldsKeys[fieldKey] });
 			}

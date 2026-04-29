@@ -42,7 +42,6 @@ import * as Excel from 'exceljs';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { BulkFeedbackFileUploadCheckModalComponent } from '../bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
 import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { StagesBuilderService } from '@modules/admin/stages-builder/stages-builder.service';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -72,6 +71,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		count: 0,
 	};
 	@Input() jobPostId = '';
+	@Input() isCourse = false;
 	@Input() jobDetails?: JobPost | JobPostGETModel;
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() bulkFeedbackSubmitting = false;
@@ -219,10 +219,10 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
 		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
 		this.notifyCandidateOnceMoved = websiteSettings?.notify_candidate_once_moved;
-		this.canShowNotAllignedCheckbox = websiteSettings?.enable_advanced_ai_matching;
+		this.canShowNotAllignedCheckbox = !this.isCourse && websiteSettings?.enable_advanced_ai_matching;
 		this.shareRejectionReasonEnabled = websiteSettings?.share_rejection_reason_enabled;
 		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
-		if (websiteSettings.matching_score_enabled) {
+		if (!this.isCourse && websiteSettings.matching_score_enabled) {
 			this.filter = {
 				...this.filter,
 				options: [
@@ -536,7 +536,7 @@ export class BulkFeedbackModalComponent implements OnInit, OnChanges, AfterViewI
 
 	downloadBulkFeedBackTemplate(): void {
 		this.talentAcquisitionService.bulkFeedBackDownloadFile().subscribe(({ file_key }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', file_key), file_key);
+			downloadFile({ fileKey: file_key });
 		});
 	}
 

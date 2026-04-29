@@ -40,6 +40,7 @@ import { JoiningDateFieldService } from '@shared/services/joining-date-field.ser
 import { WeightedFormService } from '@modules/admin/stages-builder/stage-form/weighted-form/weighted-form.service';
 import { objectDeepCopy } from '@shared/utilities/object';
 import { generateDateObject } from '@shared/utilities/dates';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -189,6 +190,17 @@ export class StageFormComponent implements OnInit {
 			mainHint: 'settings.stages_builder.all_approvers_signatures_hint',
 		},
 	};
+
+	useAsVariable: DynamicInput = {
+		key: 'use_as_variable',
+		label: 'settings.stages_builder.enable_assessment_result_variable',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			mainHint: 'settings.stages_builder.use_as_variable_hint',
+		},
+	};
+
 	numberOfLastApproversSignaturesRequired: DynamicInput = {
 		key: 'number_of_last_approvers_signature_required',
 		label: 'settings.stages_builder.number_of_last_approvers_signature_required',
@@ -360,6 +372,7 @@ export class StageFormComponent implements OnInit {
 			skip_candidate_action,
 			all_approvers_signature_required,
 			salary_to_be_offered,
+			use_as_variable,
 		} = stageDetails;
 
 		this.joiningDates = this.joiningDateFieldService.generateJoiningDates({
@@ -378,6 +391,7 @@ export class StageFormComponent implements OnInit {
 			skip_candidate_action,
 			all_approvers_signature_required,
 			salary_to_be_offered,
+			use_as_variable,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -510,7 +524,7 @@ export class StageFormComponent implements OnInit {
 								custom_emails,
 								is_exportable,
 								salary_scale_units,
-								dynamic_doc_emails,
+								send_by_email,
 								order,
 								cc_stakeholders,
 								cc_stakeholders_emails,
@@ -572,7 +586,7 @@ export class StageFormComponent implements OnInit {
 									is_exportable,
 									salary_scale_units,
 									is_sensitive_data,
-									dynamic_doc_emails,
+									send_by_email,
 									incharge_levels,
 									order,
 									cc_stakeholders,
@@ -653,6 +667,7 @@ export class StageFormComponent implements OnInit {
 					customEmails: this.customEmails,
 					criteriaFields: this.criteriaFields,
 					joiningDates: this.selectedJoiningDates,
+					templateId: this.templateId,
 				}),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
@@ -919,6 +934,15 @@ export class StageFormComponent implements OnInit {
 			bcc_stakeholders: !!(
 				checkListItem.bcc_stakeholders_roles?.length || checkListItem.bcc_stakeholders_emails?.length
 			),
+			...(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE_APPROVERS_ON_ONBOARDING_STAGE) && {
+				send_by_email: {
+					send_attachment: !!checkListItem?.send_by_email?.send_attachment,
+					roles: checkListItem?.send_by_email?.roles || [],
+					emails: checkListItem?.send_by_email?.emails || [],
+					custom_email: checkListItem?.send_by_email?.custom_email || null,
+					officer_ids: checkListItem?.send_by_email?.officer_ids || [],
+				},
+			}),
 		};
 	}
 
@@ -1095,6 +1119,10 @@ export class StageFormComponent implements OnInit {
 					this.loadCategories();
 				});
 		}
+	}
+
+	get iHrAvatarStageAction(): boolean {
+		return this.selectedAction?.name === this.ACTIONS.HR_AVATAR_INTEGRATION;
 	}
 
 	get isWeightedFormStageAction(): boolean {

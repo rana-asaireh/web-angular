@@ -20,6 +20,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStage!: Stage;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() status = '';
 	@Input() withFilteration = false;
 	@Output() actionPerformed = new EventEmitter();
 	checklistValues!: { [key: string]: ChecklistResponse[] };
@@ -57,6 +58,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 					jobPost: this.jobPost,
 					checklistValues: this.checklistValues[category._id],
 					withFilteration: this.withFilteration,
+					isPendingActionsView: true,
 				}),
 			);
 		}
@@ -72,20 +74,22 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	}
 
 	loadChecklistValues(): void {
-		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
-			(response: ChecklistResponse[]) => {
-				// Group by category Id to be able to direct access
-				this.checklistValues = response.reduce((results, item) => {
-					(results[item.category._id] = results[item.category._id] || []).push(item);
-					return results;
-				}, {});
-			},
-			() => {},
-			() => {
-				this.loadCategories();
-				this.loaded = true;
-			},
-		);
+		this.checklistActionService
+			.getChecklistValues(this.application._id, this.currentStage?._id || '', this.status)
+			.subscribe(
+				(response: ChecklistResponse[]) => {
+					// Group by category Id to be able to direct access
+					this.checklistValues = response.reduce((results, item) => {
+						(results[item.category._id] = results[item.category._id] || []).push(item);
+						return results;
+					}, {});
+				},
+				() => {},
+				() => {
+					this.loadCategories();
+					this.loaded = true;
+				},
+			);
 	}
 
 	onCloseButtonClicked(): void {

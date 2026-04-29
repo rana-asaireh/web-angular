@@ -1,5 +1,8 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
 	<ng-template #itemTemplate>
+		<div class="mb-2" *ngIf="stage.joining_date_required">
+			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="joiningDate"></hyr-dynamic-input-painter>
+		</div>
 		<hyr-signature-form [formGroup]="formGroup"></hyr-signature-form>
 		<ng-container *ngIf="initialSignatureRequired">
 			<hyr-signature-form [formGroup]="formGroup" controlName="initial"></hyr-signature-form>

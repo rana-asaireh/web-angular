@@ -44,7 +44,7 @@ import {
 	interviewerSuggestedDatesList,
 } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, MODAL_TYPE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -58,6 +58,7 @@ import { ExportableFieldsType, JobPostGETModel } from '@shared/models/job-post.m
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
+import { CourseApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/course-application-documents/course-application-documents.component';
 import { InviteCandidateToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
 import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -66,7 +67,7 @@ import { CandidateData } from '@shared/models/agency.model';
 import { SortingCriteriaViewModalComponent } from '../../sorting-criteria/sorting-criteria-view-modal/sorting-criteria-view-modal.component';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { DynamicInput, SelectedDates } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CHECKLIST_FILE_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 import { BulkCvDownloadPayload, JobPost } from '@shared/models/job-post-item.model';
 import { ExtraFieldsService } from '@modules/v2/extra-fields-v2/services/extra-fields.service';
@@ -78,7 +79,14 @@ import { EditApproversModalComponent } from '@modules/v2/applicant-v2/applicant-
 import { EditApprovalsModalResultData } from '@modules/v2/applicant-v2/applicant-actions/components/action-modals/edit-approvers-modal/edit-approvers-modal.model';
 import { UserGroup } from '@shared/models/user.model';
 import { Params } from '@angular/router';
+import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { StepModel } from '@shared/models/org-structure';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
+import { APPLICATION_TYPES, POST_TYPES } from '@shared/constants/application';
 
 @Injectable({
 	providedIn: 'root',
@@ -89,7 +97,9 @@ export class TalentAcquisitionService {
 	allFiltersAggregations: Filters | null = null;
 	optionsList: any[] = [];
 	currentUserId = '';
-
+	websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+	isApplicationTypeFilterVisible = false;
+	lanuage = '';
 	propagatestageToViewObservable(stageToView: Stage): void {
 		this.stageToViewObservable.next(stageToView);
 	}
@@ -104,8 +114,15 @@ export class TalentAcquisitionService {
 		private extraFieldsService: ExtraFieldsService,
 		private getFieldTranslation: getFieldTranslationPipe,
 		private fullNamePipe: FullNamePipe,
+		private inputsGenertaorService: InputsGeneratorService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.currentUserId = this.currentUserService?.getUserData()?.user?._id;
+		this.lanuage = this.currentUserService?.getCurrentLanguage();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const screenVisibility = this.websiteSettingsService.getWebsiteSettings().screen_visibility;
+		this.isApplicationTypeFilterVisible =
+			screenVisibility[SCREEN_KEYS.JOB_SCREEN] && screenVisibility[SCREEN_KEYS.COURSES];
 	}
 
 	/**
@@ -450,6 +467,39 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadCandidateCvForCourse(cvFormData: {
+		jobseeker: CandidateData;
+		job_post?: string;
+	}): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(
+				`${apiPaths.admin.talentAcquisition.uploadCandidateCVForCourse}`,
+				cvFormData,
+			)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadJobseekerCV(cvFormData: { jobseeker: CandidateData }): Observable<UploadCandidateCVForJobResponse> {
+		return this.http
+			.post<UploadCandidateCVForJobResponse>(`${apiPaths.admin.talentAcquisition.uploadJobseekerCV}`, cvFormData)
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
 
 	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
@@ -469,6 +519,14 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	getCourseById({ id }: { id: string }): Observable<JobPost> {
+		return this.http.get<JobPost>(`${apiPaths.admin.course.getItem.replace('{id}', id)}`, {}).pipe(
+			map(data => {
+				return data;
+			}),
+		);
 	}
 
 	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
@@ -643,6 +701,8 @@ export class TalentAcquisitionService {
 								admins: interviewerGroupValue.admins?.map(({ _id }) => _id),
 								_id: interviewerGroupValue._id,
 								name: (interviewerGroupValue as UserGroup).name,
+								require_all_interviewers_to_submit_evaluation:
+									interviewerGroupValue.require_all_interviewers_to_submit_evaluation,
 							},
 					  }
 					: { interviewer };
@@ -800,13 +860,26 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(
-		applicant: string,
-		reason: string,
-		dates?: { dates?: Date[]; timezone?: string },
-		approverId: string = '',
-	): Observable<any> {
-		const data: { reason?: string; approver_id?: string; dates?: Date[]; timezone?: string } = {};
+	acceptApplicant({
+		applicant,
+		reason,
+		dates,
+		approverId = '',
+		interviewType,
+	}: {
+		applicant: string;
+		reason: string;
+		dates?: { dates?: Date[]; timezone?: string };
+		approverId?: string;
+		interviewType?: string;
+	}): Observable<any> {
+		const data: {
+			reason?: string;
+			approver_id?: string;
+			dates?: Date[];
+			timezone?: string;
+			interview_type?: string;
+		} = {};
 		if (reason) {
 			data.reason = reason;
 		}
@@ -817,6 +890,11 @@ export class TalentAcquisitionService {
 		if (approverId !== '') {
 			data.approver_id = approverId;
 		}
+
+		if (interviewType) {
+			data.interview_type = interviewType;
+		}
+
 		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), data).pipe(
 			map((res: any) => {
 				return res;
@@ -964,9 +1042,13 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	viewUploadedDocuments({ applicationId }: { applicationId: string }): void {
-		const modalReference = this.modalService.open(ApplicationDocumentsModalComponent, { size: 'lg' });
-		modalReference.componentInstance.applicationId = applicationId;
+	viewUploadedDocuments({ application }: { application: Applicant }): void {
+		const modalComponent =
+			application?.job_post?.type === POST_TYPES.COURSE
+				? CourseApplicationDocumentsModalComponent
+				: ApplicationDocumentsModalComponent;
+		const modalReference = this.modalService.open(modalComponent, { size: 'lg' });
+		modalReference.componentInstance.applicationId = application?._id;
 	}
 
 	bulkFeedBackDownloadFile(): Observable<{ file_key: string }> {
@@ -1337,7 +1419,12 @@ export class TalentAcquisitionService {
 	}
 
 	getInterviewerLabel({ interviewer }: { interviewer: Interviewer | InterviewerSuggestedDatesItem }): string {
-		if (interviewer?.interviewer_group || ('type' in interviewer && interviewer?.type === 'admin_group')) {
+		if (
+			interviewer?.interviewer_group ||
+			('type' in interviewer &&
+				(interviewer?.type === INTERVIEW_GROUP_TYPE.ADMIN_GROUP ||
+					interviewer?.type === INTERVIEW_GROUP_TYPE.SPECIAL_GROUP))
+		) {
 			const groupName = interviewer?.interviewer_group?.name || interviewer?.name;
 			return `${groupName} (${this.translateService.instant('interview.group')})`;
 		}
@@ -1418,11 +1505,178 @@ export class TalentAcquisitionService {
 		return !!jobPost?.stages_clone?.some(stage => stage?.actions?.[0]?.name === STAGE_ACTIONS.WEIGHTED_FORM);
 	}
 
+	getSalaryScaleStepperDetails({ application }: { application: Applicant }): StepModel[] {
+		return (application?.salary_scale_units?.length
+			? // this salary scale units will be fetched from job offers and stored in application salary_scale_units
+			  // if salary_scale_units is empty, then fetch from job_post
+			  application.salary_scale_units
+			: application.job_post?.extra_details?.salary_scale_units
+		)?.map(salaryScaleUnit => {
+			return {
+				levelName: salaryScaleUnit?.level?.name,
+				unitName: this.getFieldTranslation?.transform(salaryScaleUnit),
+			};
+		});
+	}
+
 	downloadBulkCvs({ payload }: { payload: BulkCvDownloadPayload }) {
 		this.http.post(apiPaths.admin.talentAcquisition.bulkCvDownload, payload).subscribe(() => {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('man_power_plan.generating_report'),
 			});
 		});
+	}
+
+	deleteApplicationDocument({
+		applicationId,
+		documentId,
+	}: {
+		applicationId: string;
+		documentId: string;
+	}): Observable<{}> {
+		return this.http.delete(
+			apiPaths.admin.talentAcquisition.deleteDocument
+				.replace('{id}', applicationId)
+				.replace('{documentId}', documentId),
+		);
+	}
+
+	uploadDocument({ applicationId, payload }: { applicationId: string; payload: FormData }): Observable<{}> {
+		return this.http.post(apiPaths.admin.talentAcquisition.uploadDocument.replace('{id}', applicationId), payload);
+	}
+
+	openUploadDocumentModal({ applicationId, isSubmitted }: { applicationId: string; isSubmitted: () => void }): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		const componentInstance = modalRef.componentInstance;
+		componentInstance.header = 'talent_acquisition.upload_document';
+		componentInstance.submitLabel = 'others.upload';
+		componentInstance.type = MODAL_TYPES.FORM;
+		componentInstance.closeModalOnSubmit = false;
+		componentInstance.confirmationType = MODAL_TYPE.SUBMIT;
+		componentInstance.inputs = [
+			{
+				key: 'name',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				label: 'talent_acquisition.document_name',
+				validations: { exists: true },
+			},
+			{
+				key: 'file',
+				type: INPUT_BUILDER_TYPES.UPLOAD,
+				label: 'talent_acquisition.document',
+				config: {
+					hideTopLabel: true,
+					accept: Object.values(CHECKLIST_FILE_TYPES).join(','),
+					extensions: this.inputsGenertaorService.generateFileExtensions({
+						acceptTypes: Object.values(CHECKLIST_FILE_TYPES),
+					}),
+				},
+				validations: { exists: true },
+			},
+		];
+
+		componentInstance.formSubmitted.subscribe((payload: FormData) => {
+			componentInstance.isLoading = true;
+			this.uploadDocument({
+				applicationId,
+				payload,
+			}).subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.document_uploaded_successfully'),
+					});
+					isSubmitted();
+					modalRef.close();
+				},
+				() => {
+					componentInstance.isLoading = false;
+				},
+			);
+		});
+	}
+
+	openDeleteDocumentModal({
+		applicationId,
+		documentId,
+		isSubmitted,
+	}: {
+		applicationId: string;
+		documentId: string;
+		isSubmitted: () => void;
+	}): void {
+		const modalRef = this.modalService.open(ModalComponent);
+		const componentInstance = modalRef.componentInstance;
+		componentInstance.header = 'talent_acquisition.delete_document';
+		componentInstance.body = this.translateService.instant('talent_acquisition.delete_document_confirmation');
+		componentInstance.closeModalOnSubmit = false;
+
+		componentInstance.formSubmitted.subscribe(() => {
+			componentInstance.isLoading = true;
+			this.deleteApplicationDocument({
+				applicationId,
+				documentId,
+			}).subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('talent_acquisition.document_deleted_successfully'),
+					});
+					isSubmitted();
+					modalRef.close();
+				},
+				() => {
+					componentInstance.isLoading = false;
+				},
+			);
+		});
+	}
+
+	getDefaultApplicationType({ isPostType = false }: { isPostType?: boolean } = {}): string {
+		const screenVisibility = this.websiteSettings.screen_visibility;
+		if (screenVisibility[SCREEN_KEYS.JOB_SCREEN]) {
+			return isPostType ? POST_TYPES.JOB_POST : APPLICATION_TYPES.JOB_APPLICATION;
+		} else if (screenVisibility[SCREEN_KEYS.COURSES]) {
+			return isPostType ? POST_TYPES.COURSE : APPLICATION_TYPES.COURSE_APPLICATION;
+		}
+		return '';
+	}
+
+	initializeApplicationTypeInput({
+		value,
+		isFromJobTypes = false,
+	}: {
+		value: string;
+		isFromJobTypes?: boolean;
+	}): DynamicInput {
+		return {
+			config: {
+				hideTopLabel: true,
+				isSearchable: false,
+				isWithClearAfterSelect: false,
+			},
+			key: 'type',
+			label: '',
+			options: isFromJobTypes
+				? [
+						{ _id: POST_TYPES.COURSE, option: 'fields_list.courses' },
+						{ _id: POST_TYPES.JOB_POST, option: 'fields_list.jobs' },
+				  ]
+				: [
+						{ _id: APPLICATION_TYPES.COURSE_APPLICATION, option: 'fields_list.courses' },
+						{ _id: APPLICATION_TYPES.JOB_APPLICATION, option: 'fields_list.jobs' },
+				  ],
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			answer: value ? [value] : undefined,
+		};
+	}
+
+	viewPostDetails({ jobPost, isPublicPage = false }: { jobPost: JobPostGETModel; isPublicPage?: boolean }): void {
+		if (jobPost.type === POST_TYPES.COURSE) {
+			window.open(`${this.lanuage}/public/courses/${jobPost._id}`, '_self');
+		} else {
+			window.open(
+				isPublicPage ? `jobs/details/${jobPost._id}` : `admin/man-power-plan/details;jobPostId=${jobPost._id}`,
+				'_self',
+			);
+		}
 	}
 }

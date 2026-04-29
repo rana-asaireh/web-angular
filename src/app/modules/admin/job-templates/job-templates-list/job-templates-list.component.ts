@@ -17,7 +17,6 @@ import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { EXCEL_EXTENSIONS, FILE_UPLOAD_EXCEL_ACCEPT_VALUES } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -102,10 +101,7 @@ export class JobTemplatesListComponent implements OnInit {
 					.getBulkJobTemplate({ org_structure: selectedOrgStructId })
 					.subscribe((response: { file_key: string }) => {
 						response.file_key?.split('_').splice(0, 1).join('_');
-						downloadFile(
-							apiPaths.files.getFile.replace('{file_key}', response.file_key),
-							response.file_key,
-						);
+						downloadFile({ fileKey: response.file_key });
 					});
 			},
 			() => {},

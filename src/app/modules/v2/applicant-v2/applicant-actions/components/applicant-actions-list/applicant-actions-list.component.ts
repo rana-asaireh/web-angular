@@ -28,8 +28,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
+import { viewFile } from '@shared/utilities/download-file';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../../../admin/talent-acquisition/services/download-profile.service';
 import { MoveToUnsuccessfulModalComponent } from '../../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
@@ -83,6 +82,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 	@Input() showOn = 'lg';
 	@Input() primaryActionKeys: string[] = [];
 	@Input() isMoveSharedApplicant = false;
+	@Input() isCourseApplicationSide = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() actionPerformed = new EventEmitter<{ actionName: string } | undefined>();
@@ -221,6 +221,18 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				),
 			},
 			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				icon: 'ri-user-unfollow-fill',
+				type: 'custom',
+				action: () => {
+					this.openRejectCandidateModal();
+				},
+				label: 'talent_acquisition.move_to_unsuccessful_stage',
+				isAllowed: this.currentUserService.hasPermission(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.PUT_ON_HOLD,
 				icon: 'ri-lock-fill',
 				label: 'talent_acquisition.put_on_hold',
@@ -341,7 +353,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				action: () => {
 					this.openRejectCandidateModal();
 				},
-				label: 'talent_acquisition.reject_candidate',
+				label: 'talent_acquisition.move_to_unsuccessful_stage',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT](),
 			},
 			{
@@ -478,6 +490,16 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 				},
 				label: 'talent_acquisition.view_job_details',
 				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_COURSE_DETAILS,
+				icon: 'ri-briefcase-4-fill',
+				type: 'custom',
+				action: () => {
+					window.open(`${this.language}/public/courses/${this.applicantData.job_post._id}`, '_self');
+				},
+				label: 'talent_acquisition.view_course_details',
+				isAllowed: true,
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
@@ -687,14 +709,29 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
-	rejectCandidate(reason: {
-		rejection_reason: string;
-		caused_by: string;
+	rejectCandidate({
+		reason,
+		caused_by,
+		rejection_reason,
+		notify_candidate,
+		share_rejection_reason,
+	}: {
 		reason?: string;
+		caused_by: string;
+		rejection_reason: string;
 		notify_candidate: boolean;
 		share_rejection_reason?: boolean;
 	}): void {
-		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
+		const payload = {
+			reason,
+			caused_by,
+			rejection_reason,
+			notify_candidate,
+			...(this.websiteSettings?.share_rejection_reason_enabled && {
+				share_rejection_reason: !!share_rejection_reason,
+			}),
+		};
+		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, payload).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 			});
@@ -730,12 +767,22 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		});
 	}
 
-	getAllFolders(page?: number): Observable<any> {
-		const pageToSend = page ? page : 1;
-		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 10 }).pipe(
+	getAllFolders(page?: number, limit?: number, isCreate = false): Observable<any> {
+		const pageToSend = page || 1;
+		const limitPage = limit || 10;
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: limitPage }).pipe(
 			map(data => {
-				this.folderList = data;
-				return this.folderList;
+				if (this.folderList?.docs && pageToSend !== 1) {
+					if (isCreate) {
+						this.folderList.docs.unshift(data.docs[0]);
+					}
+					this.folderList = {
+						...data,
+						docs: [...this.folderList.docs, ...data.docs],
+					};
+				} else {
+					this.folderList = data;
+				}
 			}),
 		);
 	}
@@ -774,7 +821,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	createFolder(event: any): void {
 		this.talentAcquisitionService.createFolder(event).subscribe(() => {
-			this.getAllFolders().subscribe(() => {});
+			this.getAllFolders(1, event.limit, true).subscribe(() => {});
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
 				classname: 'bg-success text-light',
 			});
@@ -845,17 +892,14 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 			});
 			return;
 		} else {
-			this.filesService.openFile(fileKey);
+			this.filesService.openFile({ fileKey });
 		}
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
 		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
 			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
-				downloadFile(
-					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-					data.file_key,
-				);
+				viewFile({ fileKey: data.file_key });
 			});
 		});
 	}
@@ -972,6 +1016,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		ref.componentInstance.enableNotifyCandidate = true;
 		ref.componentInstance.shareRejectionReasonEnabled = this.websiteSettings?.share_rejection_reason_enabled;
+		ref.componentInstance.isCourseApplicationSide = this.isCourseApplicationSide;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);
@@ -1156,7 +1201,7 @@ export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterVi
 
 	callIsAllowedCheck() {
 		this.generatedActions.forEach((action, index) => {
-			this.generatedActions[index].isAllowed = this.isAllowedCheck[action.key]();
+			this.generatedActions[index].isAllowed = this.isAllowedCheck?.[action.key]?.() ?? true;
 		});
 	}
 }

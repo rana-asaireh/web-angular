@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Router } from '@angular/router';
 import { Stage } from '@shared/models/stages.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
@@ -15,6 +14,8 @@ import { TalentAcquisitionService } from '@modules/admin/talent-acquisition/serv
 import { WeightedActionFormService } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
 import { SharedApplicationService } from '@shared/services/shared-application/shared-application.service';
 import { AllApplicantsWeightedScoreModalComponent } from '@modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
+import { StepModel } from '@shared/models/org-structure';
+import { POST_TYPES } from '@shared/constants/application';
 
 @Component({
 	selector: 'hyr-application-card',
@@ -28,6 +29,7 @@ export class ApplicationCardComponent implements OnInit {
 	@Input() numberOfSkillsToShow = 5;
 	@Input() showOrgStructureDetails = false;
 	@Output() actionPerformed = new EventEmitter();
+	POST_TYPES = POST_TYPES;
 	STAGE_ACTIONS = STAGE_ACTIONS;
 	websiteSettings!: WebsiteSettings;
 	currentLanguage = '';
@@ -36,20 +38,25 @@ export class ApplicationCardComponent implements OnInit {
 	currentStage?: Stage;
 	weightedFormTotalScore = '';
 	hasWeightedFormStage = false;
+	salaryScaleUnitSteps?: StepModel[];
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private router: Router,
 		private modalService: NgbModal,
 		private sharedApplicationService: SharedApplicationService,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private weightedActionFormService: WeightedActionFormService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeData();
 		this.currentStage = this.getCurrentStage({ applicantData: this.applicantData });
+		this.salaryScaleUnitSteps = this.websiteSettings.display_salary_scale_in_shared_applications
+			? this.talentAcquisitionService.getSalaryScaleStepperDetails({
+					application: this.applicantData,
+			  })
+			: [];
 		this.generateSharedApplicantActions();
 		this.hasWeightedFormStage = this.talentAcquisitionService.hasWeightedFormStage({
 			jobPost: this.applicantData.job_post,
@@ -62,7 +69,12 @@ export class ApplicationCardComponent implements OnInit {
 			APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 			APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 			APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
-			...(this.isCompletedSharedApplicant ? [] : [APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE]),
+			...(this.isOnboardingStage
+				? [
+						APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_NEXT_STAGE,
+						APPLICANT_ACTIONS_KEYS.MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE,
+				  ]
+				: []),
 		];
 	}
 
@@ -70,10 +82,6 @@ export class ApplicationCardComponent implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.setWeightedFormTotalScore();
-	}
-
-	viewJobDetails({ applicantData }: { applicantData: Applicant }) {
-		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${applicantData.job_post._id}`);
 	}
 
 	openScheduleInterviewModal({ applicantData }: { applicantData: Applicant }) {

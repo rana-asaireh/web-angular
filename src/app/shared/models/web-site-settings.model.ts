@@ -7,6 +7,8 @@ import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { SelectedDate } from '@shared/models/dynamic-input.model';
+import { Translations } from './job-post.model';
+import { SubscriptionExpiry } from './subscription-expiry.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -74,6 +76,7 @@ export interface WebsiteSettings {
 	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
+	enable_interview_type_selection_for_hiring_manager: boolean;
 	interview_evaluation_approval_enabled: boolean;
 	evaluation_form_refill_enabled: boolean;
 	stage_templates_enabled: boolean;
@@ -122,8 +125,7 @@ export interface WebsiteSettings {
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_through_email_user_types?: string[];
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
-	enable_expired_system: boolean;
-	system_remaining_days: number;
+	subscription_expiry?: SubscriptionExpiry;
 	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
 	hide_evaluation_question_weight: boolean;
@@ -150,10 +152,13 @@ export interface WebsiteSettings {
 	token_refresh_enabled: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
+	allow_hiring_managers_group_as_interviewers: boolean;
 	company_url_allow_list: string[];
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	/** When true, hide email/password on `/auth/admin` (SSO-only admin login). Defaults to false. */
+	admin_login_hide_email_password?: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
 	on_hold_email_enabled: boolean;
@@ -182,7 +187,7 @@ export interface WebsiteSettings {
 	google_api_link: string;
 	maintenance_details: MaintenanceDetails;
 	linkedin_job_posting_settings: ActiveService;
-	google_ai_cv_parser: ActiveService;
+	groq_ai_cv_parser: ActiveService;
 	google_meet_settings: ActiveService;
 	vacancy_based_success_stage_restriction_enabled: boolean;
 	enable_internal_data_hub: boolean;
@@ -198,6 +203,8 @@ export interface WebsiteSettings {
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	disable_export_pdf_in_view_file?: boolean;
+	disable_print_pdf_in_view_file?: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
@@ -205,19 +212,32 @@ export interface WebsiteSettings {
 	enable_banned_candidate_screen: boolean;
 	enable_cv_lookup_auto_population: boolean;
 	hide_salary_expectations_in_shared_applicants: boolean;
+	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	screen_visibility: Record<string, boolean>;
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
 	selected_evaluation_form_stages_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	restrict_stage_modification_for_recruiters: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;
 		excluded_days: number[];
 		excluded_dates: SelectedDate[];
 	};
 	shl_settings: ActiveService;
+	enable_recruiter_notification_on_offer_approval: boolean;
+	ai_job_description_generator_enabled?: boolean;
 }
+
+export type ScreenVisibility = {
+	_id: string;
+	key: string;
+	translations: Translations;
+	visible: boolean;
+	sub_screens: ScreenVisibility[];
+};
 
 export type WebsiteSettingsTranslationsFields = {
 	[key in string]: { company_name: string };

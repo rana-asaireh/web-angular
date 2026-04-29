@@ -40,6 +40,7 @@ export class UserCardComponent implements OnInit {
 	isJobseekerOnSystemOrRegistration = false;
 	isUserOnSettingsPage = false;
 	userFullName = '';
+	userSettingsRoute = '';
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -85,6 +86,7 @@ export class UserCardComponent implements OnInit {
 			}
 		});
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.userSettingsRoute = this.authService.getUserSettingsDefaultRoute();
 		this.checkIfCanShowJobseekerViewButton();
 		this.router.events.subscribe(() => {
 			this.checkCurrentUserPath();
@@ -149,8 +151,15 @@ export class UserCardComponent implements OnInit {
 	}
 
 	switchUser(): void {
-		this.authService.toggleUser().subscribe();
-		this.globalSync.broadcast('user-type-change');
+		this.authService.toggleUser().subscribe({
+			next: () => {
+				this.globalSync.broadcast('auth-change', {
+					redirectTo: this.currentUserService.getUserDefaultPage(),
+					userType: this.currentUserService.getUserType(),
+				});
+			},
+			error: err => console.error('Switch user failed', err),
+		});
 	}
 
 	dropDownButtonClicked(dropdown: NgbDropdown): void {
@@ -162,6 +171,6 @@ export class UserCardComponent implements OnInit {
 	}
 
 	redirectUserToDefaultPage(): void {
-		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
 	}
 }

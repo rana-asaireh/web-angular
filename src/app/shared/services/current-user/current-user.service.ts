@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
-import { User, UserData } from '@shared/models/user.model';
+import { Role, User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -23,6 +23,11 @@ import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { GlobalSyncService } from '../global-sync.service';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
+import { getCurrentLanguage } from '@shared/utilities/helpers';
+import { Router } from '@angular/router';
+import { isScreenVisible } from '@shared/utilities/screen-visibility.util';
+import { SCREEN_KEYS, ROUTE_SCREEN_KEY_MAP } from '@shared/constants/screen-visibility';
 
 declare global {
 	interface Window {
@@ -53,6 +58,7 @@ export class CurrentUserService {
 		private localStorageService: LocalStorageService,
 		private injector: Injector,
 		private http: HttpClient,
+		private router: Router,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private gtmService: GoogleTagManagerService,
 		private nextJsIntegrationService: NextJsIntegrationService,
@@ -179,6 +185,14 @@ export class CurrentUserService {
 		return false;
 	}
 
+	hasAnyRole({ roles }: { roles?: string[] }): boolean {
+		const currentUserRoles = (this.getUserData()?.user?.roles || []) as Role[];
+		const roleKeys = currentUserRoles
+			.map(role => role._id)
+			.filter((roleKey): roleKey is string => Boolean(roleKey));
+		return roles?.some(roleKey => roleKeys.includes(roleKey)) || false;
+	}
+
 	isSuperAdmin(user?: User): boolean {
 		const userPermissions = this.getUserPermissions(user);
 		return this.hasSuperAdminPermission(userPermissions);
@@ -245,25 +259,36 @@ export class CurrentUserService {
 	 */
 	setUserData(userData: UserData, rememberUser: boolean | string, setUserCookie = true, callback?: () => void): void {
 		const shouldRemember = Boolean(rememberUser);
+		const updatedUserData = {
+			...userData,
+			user: {
+				...userData.user,
+				type: userData.user.type === 'Client' ? USER_TYPES.COMPANY : userData.user.type,
+			},
+		};
 		const handleUserDataProcess = () => {
 			this.clearUserDataAndSessionFromLocalStorage();
 
 			if (shouldRemember) {
-				this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
+				this.localStorageService.setLocalStorageItem('user', JSON.stringify(updatedUserData));
 				this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
 			} else {
-				this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
+				this.localStorageService.setSessionStorageItem('user', JSON.stringify(updatedUserData));
 				this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 			}
 			callback?.();
 		};
 		if (setUserCookie) {
-			this.setUserCookieForNextJs({ userData, rememberMe: shouldRemember, callback: handleUserDataProcess });
+			this.setUserCookieForNextJs({
+				userData: updatedUserData,
+				rememberMe: shouldRemember,
+				callback: handleUserDataProcess,
+			});
 		} else {
 			handleUserDataProcess();
 		}
 
-		this.profilePictureObservable.next(userData.user?.profile_picture);
+		this.profilePictureObservable.next(updatedUserData.user?.profile_picture);
 	}
 
 	handleUserDataSetId(userData: UserData): void {
@@ -397,8 +422,7 @@ export class CurrentUserService {
 		sessionId?: string;
 		refresh_token?: string;
 	}): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		let url = apiPaths.auth.logoutUserSession.replace('{id}', currentUserId || '');
+		let url = apiPaths.auth.logoutUserSession;
 		// If refresh_token is passed to the method, we are logging out the current session.
 		// Otherwise, we are logging out another session.
 		// If sessionId is not passed to the method, we are logging out the current session.
@@ -410,8 +434,7 @@ export class CurrentUserService {
 	}
 
 	logOutAllSessions(): Observable<ApiResponse> {
-		const currentUserId = this.getUserData()?.user?._id;
-		return this.http.put(apiPaths.auth.logoutUserAllSessions.replace('{id}', currentUserId || ''), {});
+		return this.http.put(apiPaths.auth.logoutUserAllSessions, {});
 	}
 
 	removeUserDataFromLocalStorage() {
@@ -428,59 +451,106 @@ export class CurrentUserService {
 		);
 	}
 
+	handelNavigation({ route }: { route: string }): void {
+		const newVersionRouteForStatic = NEW_VERSION_ROUTES_MAPPER[route];
+		if (newVersionRouteForStatic) {
+			const lang = getCurrentLanguage();
+			window.location.href = `/${lang}${newVersionRouteForStatic}`;
+			return;
+		}
+		this.router.navigate([route]);
+	}
+	redirectToDefaultPage(): void {
+		const defaultPage = this.getUserDefaultPage();
+		this.handelNavigation({ route: defaultPage });
+	}
+
 	getUserDefaultPage(switchToClassicUi = false): string {
 		const userData = this.getUserData()?.user;
 		switch (this.getUserType()) {
-			case USER_TYPES.ADMIN:
+			case USER_TYPES.ADMIN: {
+				const screenVisibility = this.websiteSettings?.screen_visibility;
+
 				if (
-					this.isSuperAdmin() ||
-					this.isSiteManager() ||
-					this.isSiteEmployer() ||
-					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.haveDashboardPermissions()
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.DASHBOARD }) &&
+					(this.isSuperAdmin() ||
+						this.isSiteManager() ||
+						this.isSiteEmployer() ||
+						this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+						this.haveDashboardPermissions())
 				) {
 					if (switchToClassicUi) {
 						return 'admin/dashboard';
 					}
-
 					return this.getDashboardDefaultPage();
-				} else if (
+				}
+
+				if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					if (userData?.can_receive_applicant) {
+					if (
+						isScreenVisible({ screenVisibility, key: SCREEN_KEYS.SHARED_PROFILE_SCREEN }) &&
+						userData?.can_receive_applicant
+					) {
 						return 'admin/man-power-plan/shared-profiles';
-					} else {
+					}
+					if (isScreenVisible({ screenVisibility, key: SCREEN_KEYS.JOB_SCREEN })) {
 						return '/admin/man-power-plan/jobs-requisitions';
 					}
-				} else if (
-					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+					(this.hasFixedRole(FIXED_ROLES.recruiter.key) || this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW))
 				) {
 					return 'admin/man-power-plan/budget-vacancies';
-				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.SHARED_APPLICANTS_SCREEN }) &&
+					this.hasFixedRole(FIXED_ROLES.officer.key)
+				) {
 					return 'admin/man-power-plan/shared-applicants/pending';
-				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.INTERVIEWS_SCREEN }) &&
+					this.hasFixedRole(FIXED_ROLES.interviewer.key)
+				) {
 					return 'admin/man-power-plan/interviews/upcoming';
-				} else if (this.hasFixedRole(FIXED_ROLES.business_partner.key)) {
+				}
+				if (
+					isScreenVisible({ screenVisibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
+					this.hasFixedRole(FIXED_ROLES.business_partner.key)
+				) {
 					return 'admin/man-power-plan/published-jobs';
 				} else {
-					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
-						this.hasPermission(role[0]),
+					const firstAccessibleRouteBasedOnRoles: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(
+						([role, path]) =>
+							isScreenVisible({ screenVisibility, key: ROUTE_SCREEN_KEY_MAP[path] }) &&
+							this.hasPermission(role),
 					)?.[1];
-					if (path) {
-						return path;
+					if (firstAccessibleRouteBasedOnRoles) {
+						return firstAccessibleRouteBasedOnRoles;
 					} else {
-						const link = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
-							role =>
-								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
-								this.hasPermission(role[0]),
+						const firstAccessibleRouteBasedOnWebsiteSettings = Object.entries(
+							ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS,
+						).find(
+							([role, { key }]) =>
+								isScreenVisible({ screenVisibility, key }) &&
+								(this.websiteSettings[key] || this.websiteSettings[key]?.enabled) &&
+								this.hasPermission(role),
 						)?.[1].link;
 
-						return link || 'admin/no-permission';
+						return firstAccessibleRouteBasedOnWebsiteSettings || 'admin/no-permission';
 					}
 				}
-
+			}
+			case USER_TYPES.COMPANY: {
+				const screenVisibility = this.websiteSettings?.screen_visibility;
+				if (isScreenVisible({ screenVisibility, key: SCREEN_KEYS.GRADUATES })) {
+					return '/graduates/search';
+				}
+				return '';
+			}
 			case USER_TYPES.JOB_SEEKER:
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
@@ -512,6 +582,10 @@ export class CurrentUserService {
 	 */
 	isRecruiter(): boolean {
 		return this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER);
+	}
+
+	isBusinessPartner(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.BUSINESS_PARTNER);
 	}
 
 	/**

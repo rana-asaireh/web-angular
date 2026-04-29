@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, UrlTree, Router } from '@angular/router';
+import { CanActivate, UrlTree } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({ providedIn: 'root' })
 export class PublishedJobsGuard implements CanActivate {
-	constructor(private currentUserService: CurrentUserService, private router: Router) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	canActivate(): boolean | UrlTree {
 		if (
@@ -13,12 +13,12 @@ export class PublishedJobsGuard implements CanActivate {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner.key) ||
+			this.currentUserService.isBusinessPartner() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
 			return true;
 		}
-
-		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
+		return false;
 	}
 }

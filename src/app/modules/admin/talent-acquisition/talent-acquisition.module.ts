@@ -48,7 +48,6 @@ import { ChecklistModalComponent } from './application-page/application-sub-stag
 import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddSurveyModalComponent } from '../survey-builder/add-survey-modal/add-survey-modal.component';
-import { CalculateBenchmarkFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/calculate-benchmark-form/calculate-benchmark-form.component';
 import { JobQuestionnaireFilterModalComponent } from './components/job-questionnaire-filter-modal/job-questionnaire-filter-modal.component';
 import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
@@ -115,6 +114,8 @@ import { SuggestedDateItemComponent } from './application-page/application-sub-s
 import { AllApplicantsWeightedScoreModalComponent } from './application-page/application-sub-stages/application-hiring-process/all-applicants-weighted-score-modal/all-applicants-weighted-score-modal.component';
 import { InternalApplicantCardComponent } from './application-page/application-sub-stages/application-hiring-process/internal-applicant-card/internal-applicant-card.component';
 import { ShlIntegrationModule } from '@modules/v2/jobs-v2/shl-integration/shl-integration.module';
+import { CourseApplicationPageComponent } from './course-application-page/course-application-page.component';
+import { CourseApplicantTopBarComponent } from './components/course-applicant-top-bar/course-applicant-top-bar.component';
 
 const declarations = [
 	StagesListComponent,
@@ -162,10 +163,8 @@ const declarations = [
 	ChecklistModalComponent,
 	AddSurveyModalComponent,
 	SurveyTableComponent,
-	CalculateBenchmarkFormComponent,
 	OfferBenefitsModalComponent,
 	DynamicDocumentModalComponent,
-	CalculateBenchmarkFormComponent,
 	DynamicDocumentModalComponent,
 	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
@@ -179,6 +178,7 @@ const declarations = [
 	ChecklistItemApproversModalComponent,
 	BulkInterviewComponent,
 	InterviewFormModalComponent,
+	CourseApplicantTopBarComponent,
 ];
 @NgModule({
 	declarations: [
@@ -217,6 +217,7 @@ const declarations = [
 		SuggestedDateItemComponent,
 		AllApplicantsWeightedScoreModalComponent,
 		InternalApplicantCardComponent,
+		CourseApplicationPageComponent,
 	],
 	imports: [
 		CommonModule,

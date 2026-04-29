@@ -34,9 +34,9 @@ export const apiPaths = {
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
-		loginActivityList: `${environment.apiPath}/users/{id}/user-session`,
-		logoutUserSession: `${environment.apiPath}/users/{id}/logout-user-session`,
-		logoutUserAllSessions: `${environment.apiPath}/users/{id}/logout-user-sessions`,
+		loginActivityList: `${environment.apiPath}/users/user-session`,
+		logoutUserSession: `${environment.apiPath}/users/logout-user-session`,
+		logoutUserAllSessions: `${environment.apiPath}/users/logout-user-sessions`,
 		withdrawConsent: environment.apiPath + '/job-seeker/withdraw',
 		deleteAccount: environment.apiPath + '/job-seeker/account',
 		linkedin: environment.apiPath + '/auth/linkedin',
@@ -59,6 +59,7 @@ export const apiPaths = {
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
 		switchToUsersDelegations: environment.apiPath + '/admins/switch',
+		ssoTokenGeneration: `${environment.apiPath}/auth/generate-sso-token`,
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
@@ -66,6 +67,9 @@ export const apiPaths = {
 		},
 	},
 	admin: {
+		course: {
+			getItem: environment.apiPath + '/courses/{id}',
+		},
 		users: {
 			list: environment.apiPath + '/admins',
 			create: environment.apiPath + '/admins',
@@ -333,8 +337,8 @@ export const apiPaths = {
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
 			currencies: {
-				list: `${environment.apiPath}/currency`,
-				get: environment.apiPath + '/currency/{id}',
+				list: `${environment.apiPath}/currencies`,
+				get: environment.apiPath + '/currencies/{id}',
 			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
@@ -387,6 +391,9 @@ export const apiPaths = {
 				create: environment.apiPath + '/company-types',
 				delete: environment.apiPath + '/company-types/{id}?type={type}',
 				update: environment.apiPath + '/company-types/{id}?type={type}',
+			},
+			referralRelationship: {
+				list: environment.apiPath + '/referral-relationship?type={type}',
 			},
 			companyClassification: {
 				get: environment.apiPath + '/company-classifications/{id}?type={type}',
@@ -515,12 +522,6 @@ export const apiPaths = {
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
-		internalBenchmarking: {
-			getAll: `${environment.apiPath}/internal-benchmark`,
-			delete: `${environment.apiPath}/internal-benchmark/{id}`,
-			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
-			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
-		},
 		talentAcquisition: {
 			foldersList: `${environment.apiPath}/folders?page={page}&limit={limit}`,
 			getFolder: `${environment.apiPath}/folders/{id}`,
@@ -540,6 +541,8 @@ export const apiPaths = {
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
 			cancelInterview: `${environment.apiPath}/interviews/{id}/cancel`,
+			uploadDocument: `${environment.apiPath}/job-applications/{id}/documents`,
+			deleteDocument: `${environment.apiPath}/job-applications/{id}/documents/{documentId}`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,
@@ -560,7 +563,9 @@ export const apiPaths = {
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
+			uploadCandidateCVForCourse: `${environment.apiPath}/course-applications/apply-for-jobseeker`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
+			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
 			referredCandidates: `${environment.apiPath}/job-seeker/referred-candidates`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
@@ -715,7 +720,7 @@ export const apiPaths = {
 			categories: `${environment.apiPath}/dictionary/categories`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
-			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			uploadTranslationsData: `${environment.apiPath}/v1/dictionary/upload-template`,
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
@@ -861,7 +866,8 @@ export const apiPaths = {
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
-		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getJobs: `${environment.apiPath}/job-seeker/history`,
+		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
@@ -886,6 +892,10 @@ export const apiPaths = {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
 		getFiles: environment.apiPath + '/files/multiple',
+		downloadFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/download?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
+		viewFile: ({ fileKey, lang, queryParams }: { fileKey: string; lang: string; queryParams?: string }) =>
+			`/${lang}/files/view?fileKey=${fileKey}${queryParams ? `&${queryParams}` : ''}`,
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
@@ -900,8 +910,6 @@ export const apiPaths = {
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
 		apply: `${environment.apiPath}/candidate-search/apply`,
-		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
-		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
 		bulkInviteEligibleCandidates: `${environment.apiPath}/candidate-search/bulk-invite-eligible-candidates`,
 	},
@@ -1015,7 +1023,6 @@ export const apiPaths = {
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
-		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 		jobFieldsTemplate: {
 			getAll: `${environment.apiPath}/field-customization`,
 			getListOfIncludedAndExcludedFields: `${environment.apiPath}/field-customization/fields-visibility`,
@@ -1033,7 +1040,7 @@ export const apiPaths = {
 		setTemporaryPassword: `${environment.apiPath}/technical-support/temporary-password`,
 	},
 	currency: {
-		getAll: `${environment.apiPath}/currency`,
+		getAll: `${environment.apiPath}/currencies`,
 	},
 	currencyExchange: {
 		getAll: `${environment.apiPath}/currency-exchange`,
@@ -1076,6 +1083,10 @@ export const apiPaths = {
 		nafath: {
 			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
 			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
+		},
+		aiLLM: {
+			generateJobDescription: `${environment.apiPath}/integrations/ai-llm/generate-job-description`,
+			translateJobDescription: `${environment.apiPath}/integrations/ai-llm/translate-job-description`,
 		},
 	},
 	notifications: {

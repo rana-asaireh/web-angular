@@ -22,6 +22,10 @@ export class NextJsIntegrationService {
 		return this.http.get(apiPaths.nextJsIntegration.cookie, {
 			params: { cookieName },
 			withCredentials: true,
+			headers: {
+				'Cache-Control': 'no-cache',
+				Pragma: 'no-cache',
+			},
 		});
 	}
 

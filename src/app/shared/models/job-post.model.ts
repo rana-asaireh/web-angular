@@ -124,7 +124,7 @@ export interface SelectionCriteria {
 	language: boolean;
 }
 export type FieldsTranslations = {
-	[key in string]: { job_description: string; job_requirements: string; title: string };
+	[key in string]: { job_description?: string; job_requirements?: string; title?: string };
 };
 export interface JobPost {
 	_id?: string;
@@ -269,7 +269,7 @@ export interface BusinessPartner {
 
 export interface BasicDetailsPopulated {
 	org_structure_units: OrgStructureUnit[];
-	recruiters: Recruiter[];
+	recruiters: Admin[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: HiringManager[];
@@ -283,6 +283,12 @@ export interface BasicDetailsPopulated {
 	requisition_type?: string;
 	applicants_names?: string[];
 	hiringManagers?: string[];
+	training_partner?: string;
+	program_duration?: string;
+	description?: string;
+	key_features?: string;
+	main_objectives?: string;
+	location_type?: string;
 }
 
 export interface ExtraDetailsPopulated {
@@ -448,6 +454,7 @@ export interface JobPostGETModel {
 	closing_date?: Date;
 	suggested_by: CreatedBy;
 	job_vacancy_approvers?: FinalApprovers[];
+	type: 'Course' | 'JobPost';
 }
 
 export type InternalHiringType = 'yes' | 'no' | 'both';

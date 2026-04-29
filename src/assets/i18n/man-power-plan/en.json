@@ -2,6 +2,18 @@
     "man_power_plan": {
         "multi_approval": "Multi Approval",
         "inviews_interview": "AI Technical Interview",
+        "courses": "Courses",
+        "location" :"Location",
+		"my_courses": "My Courses",
+		"all_courses": "All Courses",
+        "course":{
+            "location": "Location",
+            "sector" :"Sector",
+            "duration":"Duration",
+            "language": "Language",
+            "online" : "Online",
+            "onsite":"Onsite"
+        },
         "send_to_unsuccessful":"Send to Unsuccessful",
         "perform_action_on_jobs_message_hint": "Only the jobs you can {{action}} system will perform the action for them.",
         "approve_action": "approve",
@@ -92,7 +104,7 @@
         "nationalities": "Nationalities",
         "internal_hiring": "Internal Hiring",
         "job_information": "Job Information",
-        "job_description": "Job description",
+        "job_description": "Job Description",
         "job_requirements": "Job Requirements",
         "required_skills":"Required Skills",
         "criteriaApplicantLocation": "Criteria Applicant Location",
@@ -429,6 +441,18 @@
         "vacancy_approved_successfully": "Vacancy approved successfully!",
         "vacancy_rejected_successfully": "Vacancy rejected successfully!",
         "registration_form_value_not_exists":"One or more Targeted Jobseeker Registration Forms linked to this job post have been deleted",
-        "job_level": "Job Level"
+        "job_level": "Job Level",
+        "ai_job_description_generator": "AI Job Description Generator",
+        "generate_ai_description": "Generate Job Description Using AI",
+        "ai_job_description_generator_desc": "Let AI create a compelling job description based on your inputs",
+        "translate_job_description": "Translate Job Description",
+        "responsibilities": "Responsibilities",
+        "qualifications": "Qualifications",
+        "job_description_translated_successfully": "Job description translated successfully",
+        "generating_ai_job_description": "Generating the job description powered by AI.",
+        "please_hold_on_a_moment": "Please hold on for a moment",
+        "educations": "Education",
+        "certificates": "Certificates",
+        "no_description_generated": "No description generated, please try again with different inputs"
     }
 }

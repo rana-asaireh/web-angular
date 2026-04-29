@@ -53,10 +53,7 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 
 		const cvFile = this.applicantData?.cvs.find(cv => cv.default);
 		if (cvFile) {
-			this.filesService.downloadFile({
-				fileKey: encodeURIComponent(cvFile?.file),
-				fileName: cvFile?.file_name,
-			});
+			this.filesService.openFile({ fileKey: encodeURIComponent(cvFile?.file) });
 		} else {
 			this.toastService.showToastMessage({
 				message: this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'),

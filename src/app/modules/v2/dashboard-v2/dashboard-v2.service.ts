@@ -26,6 +26,7 @@ import {
 	EMPTY_DASH_LABEL,
 	STATUS,
 	TOAST_DEFAULT_DELAY,
+	ALL_OPTIONS_ID,
 } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -43,6 +44,9 @@ import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
 import { TIMEZONE_UTC } from '@shared/constants/dates';
+import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -77,12 +81,14 @@ export class DashboardV2Service {
 	lastStageStatusSchema = getLastStageColumnsSchema();
 	currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 	numberOfDecimalDigits = 0;
+	fullNamePipe = new FullNamePipe();
 	openJobApplicationsModal({ title, order = -1 }: { title: string; order?: number }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
 		const isSuccessfulStage = order === STAGE_ORDER.SUCCESSFUL;
+		const isUnsuccessfulStage = order === STAGE_ORDER.UNSUCCESSFUL;
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_name_and_id_and_job_title';
 		modal.componentInstance.columns = [
@@ -131,6 +137,23 @@ export class DashboardV2Service {
 				header: 'dashboard.direct_manager',
 				key: 'hiring_manager',
 			},
+
+			...(isUnsuccessfulStage
+				? [
+						{
+							header: 'dashboard.rejection_reason',
+							key: 'rejection_reason',
+						},
+						{
+							header: 'dashboard.caused_by',
+							key: 'caused_by',
+						},
+						{
+							header: 'dashboard.rejected_by_v2',
+							key: 'rejected_by',
+						},
+				  ]
+				: []),
 
 			...(isSuccessfulStage
 				? [
@@ -224,6 +247,14 @@ export class DashboardV2Service {
 			const { stage } = current_stage || {};
 			const stageName = stage?.translations?.[this.currentLang]?.name || stage?.name || '';
 			const isSuccessfulStage = stage?.order === STAGE_ORDER.SUCCESSFUL;
+			const isUnsuccessfulStage = stage?.order === STAGE_ORDER.UNSUCCESSFUL;
+			const { causedBy, rejectedBy, rejectionReason } = isUnsuccessfulStage
+				? this.getUnsuccessfulStageMetadata({ applicant: applicantData })
+				: {
+						causedBy: EMPTY_DASH_LABEL,
+						rejectedBy: EMPTY_DASH_LABEL,
+						rejectionReason: EMPTY_DASH_LABEL,
+				  };
 			return {
 				ref_number: jobseeker?.jssi,
 				candidate_name: jobseeker?.full_name,
@@ -260,6 +291,13 @@ export class DashboardV2Service {
 				job_number: jobPost?.job_post_number,
 				current_status: stageName,
 				referred_by: applicantData?.uploaded_by?.name || '',
+				referral_relationship:
+					applicantData?.jobseeker?.referral_relationship?.translations?.[this.currentLang]?.job_seeker || '',
+				...(isUnsuccessfulStage && {
+					rejection_reason: rejectionReason,
+					caused_by: causedBy,
+					rejected_by: rejectedBy,
+				}),
 				candidate_profile: {
 					isButton: true,
 					icon: 'ri-eye-fill',
@@ -333,6 +371,30 @@ export class DashboardV2Service {
 			return this.localizedDatePipe.transform(joiningDate, DEFAULT_DATE_TIME_FORMAT, TIMEZONE_UTC);
 		}
 		return '';
+	}
+
+	getUnsuccessfulStageMetadata({
+		applicant,
+	}: {
+		applicant: Applicant;
+	}): { rejectedBy: string; rejectionReason: string; causedBy: string } {
+		const unsuccessfulStages = applicant?.stages?.filter(
+			({ stage: stageData }) =>
+				stageData?.name === 'Unsuccessful' || stageData?.translations?.EN?.name === 'Unsuccessful',
+		);
+		const lastUnsuccessfulStage = unsuccessfulStages?.[unsuccessfulStages.length - 1];
+		const rejectionComment = lastUnsuccessfulStage?.comments?.find(
+			(comment: SharedOffersModel) => comment?.rejection_reason,
+		);
+		const { caused_by, by, rejection_reason, reason } = rejectionComment || {};
+		const translations = rejection_reason?.translations;
+		const rejectionReasonName = translations?.[this.currentLang]?.name || EMPTY_DASH_LABEL;
+		const rejectionReason = rejection_reason?._id === ALL_OPTIONS_ID && reason ? reason : rejectionReasonName;
+		return {
+			causedBy: caused_by || this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
+			rejectedBy: this.fullNamePipe.transform(by) || EMPTY_DASH_LABEL,
+			rejectionReason: rejectionReason || EMPTY_DASH_LABEL,
+		};
 	}
 
 	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
@@ -667,7 +729,6 @@ export class DashboardV2Service {
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
-		modal.componentInstance.path = apiPaths.dashboard.exportOffersToExcel;
 		modal.componentInstance.isRejectedOfferType = isRejectedOfferType;
 		modal.componentInstance.defaultParams = {
 			offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED,
@@ -691,6 +752,25 @@ export class DashboardV2Service {
 				label: isRejectedOfferType ? 'fields_list.rejection_date_to' : 'fields_list.acceptance_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+			},
+			{
+				key: 'user_type',
+				label: '',
+				placeholder: 'dashboard.user_type',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: [
+					{
+						option: 'dashboard.admin',
+						_id: USER_TYPES.ADMIN,
+					},
+					{
+						option: 'dashboard.candidate',
+						_id: USER_TYPES.JOB_SEEKER,
+					},
+				],
+				config: {
+					hideTopLabel: true,
+				},
 			},
 			{
 				key: 'active',
@@ -901,9 +981,8 @@ export class DashboardV2Service {
 						isButton: true,
 						icon: 'ri-download-fill',
 						clicked: () => {
-							this.filesService.downloadFile({
+							this.filesService.openFile({
 								fileKey: encodeURIComponent(offer_file),
-								fileName: offer_file,
 							});
 						},
 					},
@@ -1043,6 +1122,10 @@ export class DashboardV2Service {
 			{
 				header: 'dashboard.referred_by',
 				key: 'referred_by',
+			},
+			{
+				header: 'dashboard.referral_relationship',
+				key: 'referral_relationship',
 			},
 			{
 				header: 'dashboard.applied_date',

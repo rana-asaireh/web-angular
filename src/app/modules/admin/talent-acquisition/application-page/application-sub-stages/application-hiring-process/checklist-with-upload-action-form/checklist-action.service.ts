@@ -19,18 +19,35 @@ export class ChecklistActionService {
 	 * get application stage checklist items values
 	 * @param applicationId string | job application id
 	 * @param stageId string | stage id
+	 * @param status
 	 * @return Observable
 	 */
-	getChecklistValues(applicationId: string, stageId: string): Observable<any> {
+	getChecklistValues(applicationId: string, stageId: string, status?: string): Observable<any> {
 		return this.http.get(
 			apiPaths.admin.talentAcquisition.getChecklistItems
 				.replace('{application_id}', applicationId)
 				.replace('{stage_id}', stageId),
+			{
+				params: {
+					...(status && { status }),
+				},
+			},
 		);
 	}
-	getAllChecklistValuesCompleted({ applicationId }: { applicationId: string }): Observable<any> {
+	getAllChecklistValuesCompleted({
+		applicationId,
+		status,
+	}: {
+		applicationId: string;
+		status?: string;
+	}): Observable<any> {
 		return this.http.get(
 			apiPaths.admin.talentAcquisition.getAllChecklistItemsCompleted.replace('{application_id}', applicationId),
+			{
+				params: {
+					...(status && { status }),
+				},
+			},
 		);
 	}
 

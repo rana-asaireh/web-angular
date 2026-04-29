@@ -3,6 +3,7 @@ export const OLD_PATHS = {
 	BRANDING_THEME: '/admin/settings/theme',
 	REMINDERS: '/admin/reminders',
 	ROLES: '/admin/roles',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/admin/evaluation-form/layout',
 	JOB_POST_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/admin/exportable-fields/job-application',
 	USERS_GROUP: '/admin/users/group-users',
@@ -31,6 +32,7 @@ export const OLD_PATHS = {
 	JOB_SEEKER_LOCATIONS: '/admin/dropdown-values/job-seeker/locations',
 	JOB_SEEKER_NOTICE_PERIODS: '/admin/dropdown-values/job-seeker/notice-periods',
 	JOB_SEEKER_EXPECTED_SALARY_PERCENTAGE_RANGES: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
+	JOB_SEEKER_REFERRAL_RELATIONSHIPS: '/admin/dropdown-values/job-seeker/referral-relationship',
 
 	// Job Post Lookups
 	JOB_POST_COMPANIES: '/admin/dropdown-values/job-post/companies',
@@ -55,6 +57,7 @@ export const OLD_PATHS = {
 	JOB_POST_HOSPITALS: '/admin/dropdown-values/job-post/hospitals',
 	JOB_POST_CONTRACT_TYPES: '/admin/dropdown-values/job-post/contract-types',
 	JOB_POST_CONTRACT_PERIODS: '/admin/dropdown-values/job-post/contract-periods',
+	JOB_POST_REFERRAL_RELATIONSHIPS: '/admin/dropdown-values/job-post/referral-relationship',
 	JOB_VACANCY_REQUISITION: '/admin/job-settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_FIXED: '/admin/job-settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/admin/job-settings/job-vacancy-requisition/org',
@@ -71,6 +74,37 @@ export const OLD_PATHS = {
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/admin/extra-fields/interview-form',
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
+	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
+	ALL_COURSES: '/job-seeker/courses/all-courses',
+	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
+	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/admin/hiring-program',
+
+	//Offer Settings
+
+	OFFER_LETTERS_LIST: `/admin/offer-settings/offer-letter`,
+	FOLDERS: '/admin/talent-acquisition/folders',
+	AGENCY_LIST: '/admin/agency/list',
+	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
+	EVALUATION_FORM_THEME: '/admin/evaluation-form/theme',
+	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
+	STAGES_BUILDER: '/admin/stages-builder/templates',
+	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/admin/courses',
+	COMPANIES: '/admin/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
+	// employer lookups
+	COMPANY_SIZE: '/admin/dropdown-values/multi-employer/company-sizes',
+	COMPANY_CLASSIFICATION: '/admin/dropdown-values/multi-employer/company-classifications',
+	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
+	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
+	ALERT_TEMPLATES: '/admin/alert-templates',
+
+	// System Admin
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
 export const NEW_PATHS = {
@@ -80,6 +114,7 @@ export const NEW_PATHS = {
 	ROLES: '/settings/roles',
 	JOB_POST_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-post',
 	JOB_APPLICATION_EXPORTABLE_FIELDS: '/settings/exportable-fields/job-application',
+	EVALUATION_FORM_LAYOUT_LAYOUT: '/settings/evaluation-form/layout/list',
 	USERS_GROUP: '/settings/users/users-group',
 	ACCESS_REQUESTS: '/settings/access-requests',
 	AUDIT_SECURITY_LOG: '/settings/audit-log/security',
@@ -105,6 +140,7 @@ export const NEW_PATHS = {
 	JOB_SEEKER_LOCATIONS: '/settings/lookups/job_seeker/locations',
 	JOB_SEEKER_NOTICE_PERIODS: '/settings/lookups/job_seeker/notice-periods',
 	JOB_SEEKER_EXPECTED_SALARY_PERCENTAGE_RANGES: '/settings/lookups/job_seeker/expected-salary-percentage-ranges',
+	JOB_SEEKER_REFERRAL_RELATIONSHIPS: '/settings/lookups/job_seeker/referral-relationship',
 
 	// Job Post Lookups
 	JOB_POST_COMPANIES: '/settings/lookups/job_post/companies',
@@ -129,6 +165,7 @@ export const NEW_PATHS = {
 	JOB_POST_HOSPITALS: '/settings/lookups/job_post/hospitals',
 	JOB_POST_CONTRACT_TYPES: '/settings/lookups/job_post/contract-types',
 	JOB_POST_CONTRACT_PERIODS: '/settings/lookups/job_post/contract-periods',
+	JOB_POST_REFERRAL_RELATIONSHIPS: '/settings/lookups/job_post/referral-relationship',
 	JOB_VACANCY_REQUISITION: '/settings/job-vacancy-requisition',
 	JOB_VACANCY_REQUISITION_FIXED: '/settings/job-vacancy-requisition/fixed',
 	JOB_VACANCY_REQUISITION_ORG: '/settings/job-vacancy-requisition/org',
@@ -144,9 +181,41 @@ export const NEW_PATHS = {
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS: '/settings/interview-settings/customizing-interview-fields',
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
+	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
+	ALL_COURSES: '/jobseeker/courses/all-courses',
+	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
+	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
+	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
+	HIRING_PROGRAM: '/settings/hiring-program',
+
+	//Offer Settings
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	FOLDERS: '/folders',
+	AGENCY_LIST: '/agency/list',
+	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
+	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
+	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
+	STAGES_BUILDER: '/settings/stages-builder',
+	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/jobs/courses',
+	COMPANIES: '/settings/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
+	// employer lookups
+	COMPANY_SIZE: '/settings/lookups/employer/company-sizes',
+	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
+	COMPANY_TYPE: '/settings/lookups/employer/company-types',
+	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
+	ALERT_TEMPLATES: '/settings/alert-templates',
+
+	// System Admin
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.ALL_COURSES]: NEW_PATHS.ALL_COURSES,
+	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
 	[OLD_PATHS.REMINDERS]: NEW_PATHS.REMINDERS,
@@ -162,6 +231,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.VISA_MANAGEMENT]: NEW_PATHS.VISA_MANAGEMENT,
 	// Job Seeker Lookups
 	[OLD_PATHS.JOB_SEEKER_SECTORS]: NEW_PATHS.JOB_SEEKER_SECTORS,
+	[OLD_PATHS.JOB_SEEKER_REFERRAL_RELATIONSHIPS]: NEW_PATHS.JOB_SEEKER_REFERRAL_RELATIONSHIPS,
 	[OLD_PATHS.JOB_SEEKER_FUNCTIONAL_AREAS]: NEW_PATHS.JOB_SEEKER_FUNCTIONAL_AREAS,
 	[OLD_PATHS.JOB_SEEKER_COUNTRIES_AND_CITIES]: NEW_PATHS.JOB_SEEKER_COUNTRIES_AND_CITIES,
 	[OLD_PATHS.JOB_SEEKER_EDUCATION_LEVELS]: NEW_PATHS.JOB_SEEKER_EDUCATION_LEVELS,
@@ -184,6 +254,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.JOB_POST_SECTORS]: NEW_PATHS.JOB_POST_SECTORS,
 	[OLD_PATHS.JOB_POST_FUNCTIONAL_AREAS]: NEW_PATHS.JOB_POST_FUNCTIONAL_AREAS,
 	[OLD_PATHS.JOB_POST_DEPARTMENTS]: NEW_PATHS.JOB_POST_DEPARTMENTS,
+	[OLD_PATHS.JOB_POST_REFERRAL_RELATIONSHIPS]: NEW_PATHS.JOB_POST_REFERRAL_RELATIONSHIPS,
 	[OLD_PATHS.JOB_POST_COUNTRIES_AND_CITIES]: NEW_PATHS.JOB_POST_COUNTRIES_AND_CITIES,
 	[OLD_PATHS.JOB_POST_EDUCATION_LEVELS]: NEW_PATHS.JOB_POST_EDUCATION_LEVELS,
 	[OLD_PATHS.JOB_POST_EXPERIENCE_LEVEL]: NEW_PATHS.JOB_POST_EXPERIENCE_LEVEL,
@@ -218,4 +289,33 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS]: NEW_PATHS.INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS,
 	[OLD_PATHS.SURVEY_BUILDER_LIST]: NEW_PATHS.SURVEY_BUILDER_LIST,
 	[OLD_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE]: NEW_PATHS.INTERVIEW_SETTINGS_FACE_TO_FACE,
+	[OLD_PATHS.ORG_STRUCTURE_SETTINGS]: NEW_PATHS.ORG_STRUCTURE_SETTINGS,
+	[OLD_PATHS.SALARY_SCALE_STRUCTURE]: NEW_PATHS.SALARY_SCALE_STRUCTURE,
+	[OLD_PATHS.SALARY_SCALE_UNITS]: NEW_PATHS.SALARY_SCALE_UNITS,
+	[OLD_PATHS.SALARY_RANGE]: NEW_PATHS.SALARY_RANGE,
+	[OLD_PATHS.HIRING_PROGRAM]: NEW_PATHS.HIRING_PROGRAM,
+
+	//Offer Settings
+	[OLD_PATHS.OFFER_LETTERS_LIST]: NEW_PATHS.OFFER_LETTERS_LIST,
+	[OLD_PATHS.FOLDERS]: NEW_PATHS.FOLDERS,
+	[OLD_PATHS.AGENCY_LIST]: NEW_PATHS.AGENCY_LIST,
+	[OLD_PATHS.SURVEY_BUILDER_LAYOUT]: NEW_PATHS.SURVEY_BUILDER_LAYOUT,
+	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
+	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
+	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
+	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
+	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
+	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
+	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
+
+	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
+	// employer lookups
+	[OLD_PATHS.COMPANY_SIZE]: NEW_PATHS.COMPANY_SIZE,
+	[OLD_PATHS.COMPANY_CLASSIFICATION]: NEW_PATHS.COMPANY_CLASSIFICATION,
+	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
+	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
+	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
+
+	// System Admin
+	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 };

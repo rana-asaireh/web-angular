@@ -9,12 +9,7 @@
 				</h1>
 				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible && !adminView">
 					{{ 'login.login_note' | translate }}
-					<span
-						[routerLink]="
-							this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'
-						"
-						class="text-primary cursor-pointer"
-					>
+					<span [routerLink]="signupRoute" class="text-primary cursor-pointer">
 						{{ 'login.register' | translate }}
 					</span></span
 				>
@@ -118,7 +113,7 @@
 				></hyr-uae-pass-button>
 			</div>
 			<div
-				*ngIf="!uaePassAccessToken && loginProviders.length"
+				*ngIf="!uaePassAccessToken && loginProviders.length && (isDefaultAuthVisible || uaePassLoginProvider)"
 				class="line-with-text w-100 text-center border-bottom mt-5"
 			>
 				<span class="px-3 bg-white">
@@ -143,11 +138,15 @@
 				>
 					<div class="d-flex align-items-center gap-1">
 						<label
-							*ngIf="loginProvider.name === SSO"
+							*ngIf="loginProvider.name === SSO || loginProvider.name === SAML_SSO"
 							class="cursor-pointer font-weight-bold mb-0"
 							style="color: #00675f"
-							>{{ 'login.login_sso_label' | translate }}</label
 						>
+							{{
+								(loginProvider.name === SSO ? 'login.login_sso_label' : 'login.login_saml_label')
+									| translate
+							}}
+						</label>
 						<img
 							[src]="'assets/images/login/' + loginProvider.name + '1.svg'"
 							style="width: 30px; height: 30px"

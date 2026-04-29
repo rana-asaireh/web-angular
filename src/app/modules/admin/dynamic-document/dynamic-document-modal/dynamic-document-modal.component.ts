@@ -23,6 +23,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
 	@Input() addSignature = false;
+	@Input() allowSaveForLater = true;
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	@Input() isLoading = false;

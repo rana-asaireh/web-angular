@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, UrlTree, Router } from '@angular/router';
+import { CanActivate, UrlTree } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
@@ -8,11 +8,11 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 	providedIn: 'root',
 })
 export class JobTabsGuard implements CanActivate {
-	constructor(private currentUserService: CurrentUserService, private router: Router) {}
+	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner.key) ||
+			this.currentUserService.isBusinessPartner() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
@@ -22,7 +22,7 @@ export class JobTabsGuard implements CanActivate {
 		) {
 			return true;
 		}
-
-		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
+		this.currentUserService.redirectToDefaultPage();
+		return false;
 	}
 }

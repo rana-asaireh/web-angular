@@ -1,4 +1,15 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
+import { Editor } from 'tinymce';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -57,6 +68,7 @@ import { OfferDetailsFormService } from './offer-details-form.service';
 import { ChecklistItemService } from '../../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -80,7 +92,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private offerDetailsFormService: OfferDetailsFormService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private fullNamePipe: FullNamePipe,
+		private ref: ChangeDetectorRef,
 	) {}
+
 	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -108,7 +123,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
+	previousSalaryPreviousValue = -1;
+	commaTranslation = '';
 	parser = new DOMParser();
+	offerTinyMceEditor: Editor | undefined;
+	routingDocTinyMceEditor: Editor | undefined;
+
+	offerEditorInit({ editor }: { editor: Editor }): void {
+		this.offerTinyMceEditor = editor;
+	}
+
+	routingDocEditorInit({ editor }: { editor: Editor }): void {
+		this.routingDocTinyMceEditor = editor;
+	}
 
 	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
 	defaultCurrency!: Currency;
@@ -257,6 +284,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.isOfferWithRoutingDoc();
 		this.getWebsiteSettings();
+		this.commaTranslation = this.translateService.instant('others.comma_v4');
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		this.getCurrentUserData();
 		this.formattedDate = new LocalizedDatePipe(this.translateService);
@@ -934,12 +962,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				numberOfDecimalDigits: this.numberOfDecimalDigits,
 				targetLanguage: LANGUAGE.EN,
 			});
-			if (language === LANGUAGE.AR) {
-				const currencyName = defaultCurrency
-					? this.defaultCurrency?.translations?.AR?.name
-					: this.generatedCurrencyInWords?.AR?.name;
-				return `${currencyName} ${formattedValue}`;
-			}
 
 			const currencySource = defaultCurrency
 				? this.defaultCurrency?.abbreviation ?? ''
@@ -1001,14 +1023,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	// previousSalary , salaryPercentage, salaryDifference are used as id tags to calculate salaryPercentage and salaryDifference
 	// and do the calculation , then sit the result inside salaryPercentage and salaryDifference id tag
 	// this feature is supported only for INMAA client
-	calculateSalaryValues({ offer }: { offer: string }): string {
+	calculateSalaryValues({ offer, editor }: { offer: string; editor?: Editor }): string {
 		const generatedDomElement = this.parser.parseFromString(offer, 'text/html');
-		const salaryPercentageItem = generatedDomElement.getElementById('salaryPercentage');
-		const salaryDifferenceItem = generatedDomElement.getElementById('salaryDifference');
-		const previousSalaryItem = generatedDomElement.getElementById('previousSalary');
+		const targetBody = editor ? editor.getBody() : generatedDomElement.body;
+		const salaryPercentageItem = targetBody.querySelector('#salaryPercentage');
+		const salaryDifferenceItem = targetBody.querySelector('#salaryDifference');
+		const previousSalaryItem = targetBody.querySelector('#previousSalary');
 		const totalCurrentSalary = Number(this.totalBenefitsValue || this.formGroup?.value?.salaryToBeOffer);
-		let salaryPercentageValue;
-		let salaryDifferenceValue;
 
 		if (!previousSalaryItem || !totalCurrentSalary || isNaN(totalCurrentSalary)) {
 			return offer;
@@ -1016,37 +1037,90 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		const previousSalaryValue = Number(previousSalaryItem.textContent);
 
-		if (isNaN(previousSalaryValue)) {
+		if (isNaN(previousSalaryValue) || previousSalaryValue === this.previousSalaryPreviousValue) {
 			return offer;
 		}
 
+		this.previousSalaryPreviousValue = previousSalaryValue;
+
 		if (salaryPercentageItem) {
-			salaryPercentageValue = salaryPercentageItem.textContent;
 			salaryPercentageItem.textContent = this.calculatePercentageIncrease(
 				previousSalaryValue,
 				totalCurrentSalary,
 			);
 		}
 		if (salaryDifferenceItem) {
-			salaryDifferenceValue = salaryDifferenceItem.textContent;
 			salaryDifferenceItem.textContent = this.calculateSalaryDifference({
 				previousSalaryValue,
 				totalCurrentSalary,
 			});
 		}
-		// to avoid scroll issue in ckeditor , in case if there is no edition on previous salary
-		if (
-			salaryPercentageValue === salaryPercentageItem?.textContent &&
-			salaryDifferenceValue === salaryDifferenceItem?.textContent
-		) {
+
+		return editor ? editor.getContent() : `${generatedDomElement.head.innerHTML}${targetBody.innerHTML}`;
+	}
+
+	// Dynamically calculates percentage increase and salary difference for all previousValue/totalValue ID pairs in the template.
+	// Supports numbered variants: #previousValue, #totalValue, #percentageValue, #differenceValue
+	// and #previousValue1, #totalValue1, #percentageValue1, #differenceValue1, etc.
+	calculateDynamicPercentageValues({ offer, editor }: { offer: string; editor?: Editor }): string {
+		const generatedDomElement = this.parser.parseFromString(offer, 'text/html');
+		const targetBody = editor ? editor.getBody() : generatedDomElement.body;
+
+		const previousValueItems = targetBody.querySelectorAll('[id^="previousValue"]');
+
+		if (!previousValueItems.length) {
 			return offer;
 		}
 
-		return `${generatedDomElement.head.innerHTML}${generatedDomElement.body.innerHTML}`;
+		let anyChangeProcessed = false;
+
+		previousValueItems.forEach((previousValueItem: Element) => {
+			// Extract suffix: 'previousValue' → '', 'previousValue1' → '1'
+			const suffix = previousValueItem.id.slice('previousValue'.length);
+
+			const totalValueItem = targetBody.querySelector(`#totalValue${suffix}`);
+			if (!totalValueItem) {
+				return;
+			}
+
+			const previousValue = Number(previousValueItem?.textContent);
+			const totalValue = Number(totalValueItem?.textContent);
+
+			if (isNaN(previousValue) || isNaN(totalValue)) {
+				return;
+			}
+
+			const percentageValueItem = targetBody.querySelector(`#percentageValue${suffix}`);
+			if (percentageValueItem) {
+				percentageValueItem.textContent = this.calculatePercentageIncrease(previousValue, totalValue);
+				anyChangeProcessed = true;
+			}
+
+			const differenceValueItem = targetBody.querySelector(`#differenceValue${suffix}`);
+			if (differenceValueItem) {
+				differenceValueItem.textContent = this.calculateSalaryDifference({
+					previousSalaryValue: previousValue,
+					totalCurrentSalary: totalValue,
+				});
+				anyChangeProcessed = true;
+			}
+		});
+
+		if (!anyChangeProcessed) {
+			return offer;
+		}
+
+		return editor ? editor.getContent() : `${generatedDomElement.head.innerHTML}${targetBody.innerHTML}`;
 	}
 
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
+	}
+
+	isValidToDoCalculation({ previousValue, totalValue }: { previousValue: number; totalValue: number }): boolean {
+		const isPreviousSalaryValidPositiveNumber = !isNaN(previousValue) && previousValue > 0;
+		const isTotalSalaryValidPositiveNumber = !isNaN(totalValue) && totalValue > 0;
+		return isPreviousSalaryValidPositiveNumber && isTotalSalaryValidPositiveNumber;
 	}
 
 	calculateSalaryDifference({
@@ -1056,16 +1130,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		previousSalaryValue: number;
 		totalCurrentSalary: number;
 	}): string {
-		const isPreviousSalaryValidPositiveNumber = !isNaN(previousSalaryValue) && previousSalaryValue > 0;
-		return isPreviousSalaryValidPositiveNumber
+		return this.isValidToDoCalculation({ previousValue: previousSalaryValue, totalValue: totalCurrentSalary })
 			? parseFloat(String(totalCurrentSalary - previousSalaryValue)).toFixed(2)
 			: //  160 is ascii code for (no space break).
 			  String.fromCharCode(160);
 	}
 
 	calculatePercentageIncrease(previousSalary: number, totalSalary: number): string {
-		const isPreviousSalaryValidPositiveNumber = !isNaN(previousSalary) && previousSalary > 0;
-		return isPreviousSalaryValidPositiveNumber
+		return this.isValidToDoCalculation({ previousValue: previousSalary, totalValue: totalSalary })
 			? parseFloat(String(((totalSalary - previousSalary) / previousSalary) * 100)).toFixed(2) + '%'
 			: //  160 is ascii code for (no space break).
 			  String.fromCharCode(160);
@@ -1167,6 +1239,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelChanged(): void {
 		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
+		this.ref.detectChanges();
 		const selectedUnits = this.salaryRangeService.getSelectedUnitsFromFormValue({
 			salaryScaleUnitsformGroupValue: this.formGroup.value.salaryScaleLevels,
 			salaryScaleLevels: this.salaryScaleLevels,
@@ -1223,15 +1296,31 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	offerEditorInputChanged(offerEditorContent: string): void {
-		this.offerEditorContent = this.websiteSettings.enable_salary_percentage_calculation
-			? this.calculateSalaryValues({ offer: offerEditorContent })
-			: offerEditorContent;
+		this.offerEditorContent = offerEditorContent;
+		if (this.websiteSettings.enable_salary_percentage_calculation) {
+			this.calculateSalaryValues({
+				offer: offerEditorContent,
+				editor: this.offerTinyMceEditor,
+			});
+			this.calculateDynamicPercentageValues({
+				offer: offerEditorContent,
+				editor: this.offerTinyMceEditor,
+			});
+		}
 	}
 
 	routingDocEditorInputChanged(routingDocEditorContent: string): void {
-		this.routingDocEditorContent = this.websiteSettings.enable_salary_percentage_calculation
-			? this.calculateSalaryValues({ offer: routingDocEditorContent })
-			: routingDocEditorContent;
+		this.routingDocEditorContent = routingDocEditorContent;
+		if (this.websiteSettings.enable_salary_percentage_calculation) {
+			this.calculateSalaryValues({
+				offer: routingDocEditorContent,
+				editor: this.routingDocTinyMceEditor,
+			});
+			this.calculateDynamicPercentageValues({
+				offer: routingDocEditorContent,
+				editor: this.routingDocTinyMceEditor,
+			});
+		}
 	}
 
 	getMatchedBenefits(): void {
@@ -1245,8 +1334,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	replaceOfferVariablesAndPreview(): void {
 		this.isGenerateChanged.emit({ isOfferEditModeActive: true });
-		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
-		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
+		this.offerEditorContent = this.replaceOfferVariables({ offer: this.offerEditorContent });
+		this.routingDocEditorContent = this.replaceOfferVariables({ offer: this.routingDocEditorContent });
 	}
 
 	onSubmit(): void {
@@ -1254,10 +1343,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.controls.salaryToBeOffer.value) {
 			if (this.offerEditorContent) {
-				this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
+				this.offerEditorContent = this.replaceOfferVariables({ offer: this.offerEditorContent });
 			}
 			if (this.routingDocEditorContent) {
-				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
+				this.routingDocEditorContent = this.replaceOfferVariables({ offer: this.routingDocEditorContent });
 			}
 			this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: true, isGeneratingNewOfferLabel: true });
 			this.formSubmitted.emit({
@@ -1273,10 +1362,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	replaceOfferVariables(offer: string): string {
+	replaceOfferVariables({ offer }: { offer: string }): string {
 		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const arabicLanguageKey = LANGUAGE.AR.toUpperCase();
 		const arabicComma = this.translateService.instant('others.comma_arabic');
+		const requisitionType = this.jobPost.basic_details.requisition_type;
+		const jobseekerDateOfBirth = this.application.jobseeker.date_of_birth;
+
 		const latestWorkExperience = this.usersService.getLatestWorkExperience(
 			this.application?.jobseeker?.work_experiences || [],
 		);
@@ -1716,6 +1808,22 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value: grandFatherNameAr || '',
 			},
 			{
+				name: '${Assigned_To}',
+				value: this.jobPost.basic_details.recruiters
+					.map(recruiter => this.fullNamePipe.transform(recruiter))
+					.join(this.commaTranslation),
+			},
+			{
+				name: '${Recruitment_Type}',
+				value: requisitionType ? this.translateService.instant(`man_power_plan.${requisitionType}`) : '',
+			},
+			{
+				name: '${Candidate_Age}',
+				value: jobseekerDateOfBirth
+					? new Date().getFullYear() - new Date(jobseekerDateOfBirth).getFullYear()
+					: '',
+			},
+			{
 				name: '${Last_Salary_Scale_Unit}',
 				value: this.getLastSelectedSalaryScaleUnit(),
 			},
@@ -1779,6 +1887,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (offer) {
 			// replace offer variables
+			offer = `<style> @font-face { font-family: "Saudi-Riyal"; src: url("/assets/fonts/saudi-riyal/Saudi_Riyal.ttf"); } </style>${offer}`;
 			variablesToReplace.forEach((item: { name: string | RegExp; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
@@ -1787,6 +1896,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			});
 			if (this.websiteSettings.enable_salary_percentage_calculation) {
 				offer = this.calculateSalaryValues({ offer });
+				offer = this.calculateDynamicPercentageValues({ offer });
 			}
 			return offer;
 		}

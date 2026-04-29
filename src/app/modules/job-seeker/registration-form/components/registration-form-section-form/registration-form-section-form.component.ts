@@ -859,10 +859,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						case INPUT_DEPENDENCY_ACTIONS.OPTIONAL:
 						case INPUT_DEPENDENCY_ACTIONS.REQUIRED:
 							if (canApplyAction) {
-								// sectionFieldControl.setValidators([Validators.required]);
 								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
 									if (
-										fieldData.mainCompositeFieldIndex === index &&
+										(fieldData.mainCompositeFieldIndex === -1 ||
+											fieldData.mainCompositeFieldIndex === index) &&
 										registrationFormField?.key &&
 										fieldControl.controls?.[registrationFormField.key]
 									) {
@@ -878,13 +878,17 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											isRequired,
 										});
 										fieldControl.controls[registrationFormField?.key].updateValueAndValidity();
+										if (registrationFormField.validations) {
+											registrationFormField.validations.exists = isRequired;
+										}
 									}
 								});
 								registrationFormField.keyReference = Math.random();
 							} else if (canNotApplyAction) {
 								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
 									if (
-										fieldData.mainCompositeFieldIndex === index &&
+										(fieldData.mainCompositeFieldIndex === -1 ||
+											fieldData.mainCompositeFieldIndex === index) &&
 										registrationFormField?.key &&
 										fieldControl.controls?.[registrationFormField.key]
 									) {
@@ -901,6 +905,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											isRequired,
 										});
 										fieldControl.controls[registrationFormField?.key].updateValueAndValidity();
+										if (registrationFormField.validations) {
+											registrationFormField.validations.exists = isRequired;
+										}
 									}
 								});
 								registrationFormField.keyReference = Math.random();

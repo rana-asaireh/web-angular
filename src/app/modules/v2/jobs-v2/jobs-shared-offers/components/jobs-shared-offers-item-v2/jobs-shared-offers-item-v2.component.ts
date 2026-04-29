@@ -208,7 +208,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	previewOffer(fileName: string): void {
-		this.filesService.openFile(fileName);
+		this.filesService.openFile({ fileKey: fileName });
 	}
 
 	acceptOffer(

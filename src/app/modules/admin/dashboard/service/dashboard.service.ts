@@ -455,10 +455,7 @@ export class DashboardService {
 					isButton: true,
 					icon: 'file_download',
 					clicked: () => {
-						this.filesService.downloadFile({
-							fileKey: rejectedOfferData.offer_file,
-							fileName: rejectedOfferData.offer_file,
-						});
+						this.filesService.openFile({ fileKey: rejectedOfferData.offer_file });
 					},
 				},
 			};

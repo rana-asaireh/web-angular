@@ -48,9 +48,6 @@ export const ADMIN_ROLES = {
 	ROUTING_DOC_CREATE: 'routingDoc_create',
 	ROUTING_DOC_DELETE: 'routingDoc_delete',
 	ROUTING_DOC_UPDATE: 'routingDoc_update',
-	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
-	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
-	INTERNAL_BENCHMARK_IMPORT: 'internalBenchmark_import',
 	OFFER_LETTER_CREATE: 'offerLetter_create',
 	OFFER_LETTER_UPDATE: 'offerLetter_update',
 	OFFER_LETTER_DELETE: 'offerLetter_delete',
@@ -68,6 +65,7 @@ export const ADMIN_ROLES = {
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	EMAIL_TEMPLATES_RESET: 'emailTemplates_reset',
 	JOB_APPLICATION_LIST: 'jobApplication_list',
+	JOB_APPLICATION_UPLOAD_CANDIDATE_DOCUMENTS: 'jobApplication_upload_candidate_documents',
 	JOB_APPLICATION_ADD_TAG: 'jobApplication_add_tag',
 	JOB_APPLICATION_SHOW_PROFILE: 'jobApplication_show_profile',
 	JOB_APPLICATION_PROFILE_VIDEO: 'jobApplication_profile_video',
@@ -183,6 +181,8 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_EXPORT: 'jobApplication_export',
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'jobApplication_move_shared_applicant_to_next_stage',
+	JOB_APPLICATION_MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE:
+		'jobApplication_move_shared_applicant_to_unsuccessful_stage',
 	JOB_APPLICATION_VIEW_JOB_APPLICATION: 'jobApplication_view_job_application',
 	JOB_APPLICATION_CAN_MANAGE_ON_HOLD: 'jobApplication_can_manage_on_hold',
 	JOB_APPLICATION_EXPORT_APPLICANTS_REPORT: 'jobApplication_export_applicants_report',
@@ -190,6 +190,7 @@ export const ADMIN_ROLES = {
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
 	CANDIDATE_SEARCH_EXPORT_TO_EXCEL: 'candidateSearch_export_to_excel',
+	CANDIDATE_SEARCH_UPLOAD_CV: 'candidateSearch_upload_cv',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	INTERVIEW_SCHEDULE: 'interview_schedule',
 	INTERVIEW_SHOW_PROFILE: 'interview_show_profile',
@@ -384,11 +385,13 @@ export const ADMIN_ROLES = {
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_UPDATE: 'faceToFaceInterviewExtraFields_update',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_CREATE: 'faceToFaceInterviewExtraFields_create',
 	FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_DELETE: 'faceToFaceInterviewExtraFields_delete',
-	JOB_VACANCY_REQUISITIONS_UPDATE: 'Job Vacancy Requisition - Update',
+	JOB_VACANCY_REQUISITIONS_UPDATE: 'jobVacancyRequisitions_update',
 	ADMIN_ACCESS_REQUEST_LIST: 'adminAccessRequest_list',
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 	JOB_APPLICATIONS_VIEW_MY_DOCUMENTS: 'jobapplication_view_my_documents',
+	COURSES_LIST: 'courses_list',
+	COMPANIES_LIST: 'clients_list',
 };
 
 export const FIXED_ROLES = {
@@ -458,6 +461,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	VIEW_DOCUMENTS: 'view_documents',
 	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
 	MOVE_SHARED_APPLICANT_TO_NEXT_STAGE: 'move_shared_applicant_to_next_stage',
+	MOVE_SHARED_APPLICANT_TO_UNSUCCESSFUL_STAGE: 'move_shared_applicant_to_unsuccessful_stage',
 	PUT_ON_HOLD: 'put_on_hold',
 	RELEASE_HOLD: 'release_hold',
 	RANK_APPLICATION: 'rank_application',
@@ -488,9 +492,11 @@ export const APPLICANT_ACTIONS_KEYS = {
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_SORTING_CRITIRIAS: 'view_sorting_criterias',
 	VIEW_MY_DOCUMENTS: 'job_applications_view_my_documents',
+	SHOW_COURSE_DETAILS: 'show_course_details',
 };
 
 export const ROLES_NAVIGATIONS = {
+	[ADMIN_ROLES.COURSES_LIST]: '/admin/courses',
 	[ADMIN_ROLES.DROPDOWN_VALUES_LIST]: '/admin/dropdown-values/job-seeker/sectors',
 	[ADMIN_ROLES.JOB_POST_TAB_VIEW]: '/admin/man-power-plan',
 	[ADMIN_ROLES.FOLDERS_LIST]: '/admin/talent-acquisition/folders',
@@ -518,7 +524,7 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.QUESTIONNAIRE_LIST]: '/admin/job-question-builder',
 	[ADMIN_ROLES.EVALUATION_FORM_LIST]: '/admin/evaluation-form',
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: '/admin/inviews',
-	[ADMIN_ROLES.SURVEY_LIST]: '/admin/survey-builder',
+	[ADMIN_ROLES.SURVEY_LIST]: '/admin/survey-builder/survey-builder-list',
 	[ADMIN_ROLES.VISA_MANAGEMENT_LIST]: '/admin/visa-management',
 	[ADMIN_ROLES.SLA_REMINDER_LIST]: '/admin/reminders',
 	[ADMIN_ROLES.FACE_TO_FACE_INTERVIEW_EXTRA_FIELDS_LIST]: '/admin/extra-fields/face-to-face-interview',
@@ -526,10 +532,14 @@ export const ROLES_NAVIGATIONS = {
 	[ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST]: '/admin/job-extra-fields',
 	[ADMIN_ROLES.EXPORTABLE_FIELDS_LIST]: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_POST,
 	[ADMIN_ROLES.SCORING_CRITERIA]: '/admin/sorting-criteria',
-	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary/agency',
+	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary',
 	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
 	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
 	[ADMIN_ROLES.INTERVIEW_SCHEDULE]: '/admin/man-power-plan/interviews/pending-interviews-scheduling',
+	[ADMIN_ROLES.USER_GROUP_LIST]: '/admin/users/group-users',
+	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: '/admin/access-requests',
+	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: '/admin/job-settings/job-vacancy-requisition',
+	[ADMIN_ROLES.COMPANIES_LIST]: '/admin/companies',
 };
 
 export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
@@ -538,6 +548,11 @@ export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
 	[ADMIN_ROLES.ROUTING_DOC_LIST]: { link: '/admin/offer-settings/routing-docs', key: 'show_routing_docs' },
 	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: { link: '/admin/inviews', key: 'inviews_settings' },
 	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
+	[ADMIN_ROLES.ADMIN_ACCESS_REQUEST_LIST]: { link: '/admin/access-requests', key: 'sso_enabled' },
+	[ADMIN_ROLES.JOB_VACANCY_REQUISITIONS_UPDATE]: {
+		link: '/admin/job-settings/job-vacancy-requisition',
+		key: 'job_vacancy_approver_cycle_enabled',
+	},
 };
 
 export const ROLE_TRANSLATIONS = {

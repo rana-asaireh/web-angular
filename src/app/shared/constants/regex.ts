@@ -6,7 +6,7 @@ export const WILD_REGEX = /.*/;
 export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
 export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
 export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;
-export const EMAIL_REGEX = /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
+export const EMAIL_REGEX = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 // this regular expression is used to validate that a string consists of one or more words,
 // with each word containing only one whitespace and alphanumeric characters (letters and numbers), including Arabic characters
 export const ALPHA_NUM_REGEX = /^([a-zA-Z0-9\u0621-\u064A\u0660-\u0669]+\s)*[a-zA-Z0-9\u0621-\u064A\u0660-\u0669]+$/;
@@ -32,6 +32,9 @@ export const ONE_NUM_REGEX = /^[0-9]{1}$/;
 export const ONE_CHAR_REGEX = /^[a-zA-Z]{1}$/;
 //Regular expression to parse a string representation of a RegExp
 export const REGEXP_STRING_PATTERN = /^\/(.+)\/([a-z]*)$/i;
+//Regular expression to parse a string representation of a RegExp
+// This regular expression is used to find (and typically replace) any character that is NOT an Arabic or English letter, a number, or an underscore.
+export const ARABIC_ENGLISH_ALPHANUMERIC_REGEX = /[^أ-يa-zA-Z0-9_]/g;
 // Only allow digits if decimalPlaces is 0)
 // Allow decimals if decimalPlaces > 0
 export const GET_NUMBER_WITH_DECIMAL_LIMIT_REGEX = ({

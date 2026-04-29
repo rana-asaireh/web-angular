@@ -18,6 +18,7 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
 import { Subscription } from 'rxjs';
@@ -56,11 +57,13 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 	isCopy = false;
 	stageTemplateEnabled = false;
 	isInviewsEnabled = false;
+	restrictStageModificationForRecruiters = false;
 
 	constructor(
 		private translateService: TranslateService,
 		private router: Router,
 		private stagesBuilderService: StagesBuilderService,
+		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
 	) {
@@ -71,6 +74,7 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
 		this.isInviewsEnabled = websiteSettings?.inviews_settings?.enabled;
+		this.restrictStageModificationForRecruiters = !!websiteSettings?.restrict_stage_modification_for_recruiters;
 
 		if (websiteSettings.stage_templates_enabled) {
 			this.buildTemplatesInput();
@@ -298,6 +302,15 @@ export class JobStageListComponent implements OnInit, OnChanges, OnDestroy {
 				disabled: fixed,
 			};
 		});
+	}
+
+	get isEditDisabledStages(): boolean {
+		return (
+			this.isEditDisabled ||
+			(this.restrictStageModificationForRecruiters &&
+				this.currentUserService.isRecruiter() &&
+				!this.currentUserService.isSuperAdmin())
+		);
 	}
 
 	get isEditDisabled(): boolean {

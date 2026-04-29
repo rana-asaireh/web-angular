@@ -99,8 +99,8 @@
 			"file": "الملف"
 		},
 		"upload_certificate": "رفع شهادة",
-		"certificate_name": "{{name}} شهادة",
-		"institute_name": "{{name}} معهد",
+		"certificate_name": "اسم الشهادة",
+		"institute_name": "اسم المعهد",
 		"attachment": "مرفق",
 		"start_date": "تاريخ البدء",
 		"salary_percentage_range": "نسبة الراتب الشهري",

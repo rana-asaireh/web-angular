@@ -24,6 +24,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ReferenceCheckEasyApprovalDetails } from '@shared/models/reference-check';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Params } from '@angular/router';
+import { CHECKLIST_INCHARGE_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -210,20 +211,68 @@ export class ChecklistItemService {
 		);
 	}
 
+	isCurrentUserApprovedChecklist({
+		checklistItem,
+		jobPost,
+	}: {
+		checklistItem: CheckListItem;
+		jobPost: JobPostGETModel | null;
+	}): boolean {
+		const userType = this.currentUserService.getUserType();
+		const roleAccessMap = {
+			[IN_CHARGE.RECRUITER]: this.canRecruiterViewChecklistItem({ jobPost }),
+			[IN_CHARGE.HIRING_MANAGER]: this.canHiringManagerViewChecklistItem({ jobPost }),
+			[IN_CHARGE.OFFICER]: this.currentUserService.isOnBoarding(),
+			[IN_CHARGE.AGENCY]: userType === USER_TYPES.AGENCY,
+			[IN_CHARGE.CANDIDATE]: userType === USER_TYPES.JOB_SEEKER,
+		};
+		const allowedRoles = Object.entries(roleAccessMap)
+			.filter(([_, hasAccess]) => hasAccess)
+			.map(([role]) => role);
+		return checklistItem.can_confirm
+			?.filter(level =>
+				[
+					CHECKLIST_STATUS_CODE.ACCEPTED,
+					CHECKLIST_STATUS_CODE.CONFIRMED,
+					CHECKLIST_STATUS_CODE.REJECTED,
+				].includes(level?.approved),
+			) // approved true or false
+			?.some(level => {
+				return (
+					level.approvers?.some(inchargeUser => allowedRoles.includes(inchargeUser)) ||
+					level.officer_approvers?.some(officer => this.userId === officer._id)
+				);
+			});
+	}
+
+	isChecklistCompleted({ item }: { item: CheckListItem }): boolean {
+		return (
+			(item.incharge_levels || []).every(level => level.status === CHECKLIST_INCHARGE_STATUS.COMPLETED) &&
+			(item.can_confirm || []).every(level =>
+				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+			)
+		);
+	}
+
 	showChecklistItem({
 		item,
 		jobPost,
 		application,
 		withFilteration,
+		isCompletedActionsView = false,
+		isPendingActionsView = false,
 	}: {
 		item: CheckListItem;
 		jobPost: JobPostGETModel | null;
 		application: Applicant;
 		withFilteration?: boolean;
+		isCompletedActionsView?: boolean;
+		isPendingActionsView?: boolean;
 	}): boolean {
 		const hasHiringProcessPermission = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 		);
+		const isCurrentUserDidLastAction = item.actions?.[0]?.created_by?._id?._id === this.userId;
 		const isRecruiter = this.canRecruiterViewChecklistItem({ jobPost });
 		const isOfficer = this.currentUserService.isOnBoarding();
 		const isHiringManager = this.canHiringManagerViewChecklistItem({ jobPost });
@@ -239,7 +288,27 @@ export class ChecklistItemService {
 		) {
 			return hasHiringProcessPermission || isRecruiter;
 		}
-		if (item.actions?.[0]?.created_by?._id?._id === this.userId) {
+
+		if (isSuperAdmin) {
+			const isChecklistCompleted = this.isChecklistCompleted({ item });
+			if (isCompletedActionsView) {
+				return isChecklistCompleted;
+			}
+			if (isPendingActionsView) {
+				return !isChecklistCompleted;
+			}
+			return true;
+		}
+
+		if (isCompletedActionsView) {
+			return (
+				isCurrentUserDidLastAction ||
+				this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost }) ||
+				this.isCurrentUserApprovedChecklist({ checklistItem: item, jobPost })
+			);
+		}
+
+		if (!isPendingActionsView && isCurrentUserDidLastAction) {
 			return true;
 		}
 
@@ -251,7 +320,10 @@ export class ChecklistItemService {
 
 		if (isChecklistItemMatchedWithCandidateAndJobPost) {
 			//check if the current incharge user did the action before
-			if (this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })) {
+			if (
+				!isPendingActionsView &&
+				this.isCurrentUserIncharge({ checklistItem: item, isCompletedHisAction: true, jobPost })
+			) {
 				return true;
 			}
 			// return true if the current user role is listed in the "incharge" roles
@@ -267,10 +339,12 @@ export class ChecklistItemService {
 			}
 
 			let isCurrentUserInchargeOrApprover = false;
-			const isUserCurrentApproverHasCanConfirm = this.jobPostListService.isUserCurrentApproverHasCanConfirm({
-				approvers: item?.can_confirm,
-				currentUserId: this.userId,
-			});
+			const isUserCurrentApproverHasCanConfirm =
+				!isPendingActionsView &&
+				this.jobPostListService.isUserCurrentApproverHasCanConfirm({
+					approvers: item?.can_confirm,
+					currentUserId: this.userId,
+				});
 
 			// check for recruiter
 			if (withFilteration && isRecruiter) {
@@ -324,32 +398,35 @@ export class ChecklistItemService {
 		jobPost,
 		checklistValues,
 		withFilteration,
-		isPreFiltered = false,
+		isCompletedActionsView = false,
+		isPendingActionsView = false,
 	}: {
 		category: ActionCategory;
 		application: Applicant;
 		jobPost: JobPostGETModel;
 		checklistValues: ChecklistResponse[];
 		withFilteration?: boolean;
-		isPreFiltered?: boolean;
+		isCompletedActionsView?: boolean;
+		isPendingActionsView?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
+			const matchedChecklistValue = checklistValues?.find(
+				item => String(item?.checklist?._id) === String(checkListItem?._id),
+			);
+			const { checklist = {}, actions = [] } = matchedChecklistValue || {};
 			const {
 				incharge,
 				incharge_officers,
 				incharge_levels,
 				current_approver,
 				can_confirm,
-				actions,
 				cc_stakeholders_roles = [],
 				bcc_stakeholders_roles = [],
 				on_demand,
 				defined_incharge,
 				level1_incharge,
 				level2_incharge,
-			} =
-				checklistValues?.find(checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id)
-					?.checklist || {};
+			} = checklist as CheckListItem;
 			return {
 				...checkListItem,
 				incharge: incharge || checkListItem?.incharge,
@@ -373,9 +450,14 @@ export class ChecklistItemService {
 					if (item && item.input_definition) {
 						item.input_definition.value = item.input_definition.answer;
 					}
-					return isPreFiltered
-						? true
-						: this.showChecklistItem({ item, jobPost, application, withFilteration });
+					return this.showChecklistItem({
+						item,
+						jobPost,
+						application,
+						withFilteration,
+						isCompletedActionsView,
+						isPendingActionsView,
+					});
 				}) || [],
 		};
 		return category;

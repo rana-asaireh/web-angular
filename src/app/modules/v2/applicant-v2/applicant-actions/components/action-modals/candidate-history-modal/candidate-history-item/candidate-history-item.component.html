@@ -1,7 +1,11 @@
 <div class="d-flex justify-content-between w-100 pb-3 text-left">
 	<div class="d-flex flex-column text-capitalize">
 		<div class="d-flex gap-1">
-			<hyr-job-post-number [jobPostNumber]="historyItem?.job_post?.job_post_number"></hyr-job-post-number>
+			<hyr-job-post-number
+				[clickabil]="canAccessApplicationHiringProcess"
+				(handleClick)="getApplicationDetailsRoute({ applicationId: historyItem._id })"
+				[jobPostNumber]="historyItem?.job_post?.job_post_number"
+			></hyr-job-post-number>
 			<span
 				class="font-weight-bold text-truncate-lg-one-line tooltip-lg-none word-break-all align-self-center"
 				[ngbTooltip]="historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title"
@@ -52,7 +56,12 @@
 				<div *ngIf="stage?.at"><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
-						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
+						<ng-container *ngIf="historyItem.job_post.type === 'Course'">
+							{{ 'talent_acquisition.candidate_has_been_applied_for_this_course' | translate }}
+						</ng-container>
+						<ng-container *ngIf="historyItem.job_post.type === 'JobPost'">
+							{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
+						</ng-container>
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{

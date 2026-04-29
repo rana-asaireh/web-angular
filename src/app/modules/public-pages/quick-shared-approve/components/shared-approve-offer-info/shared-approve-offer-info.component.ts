@@ -63,10 +63,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	generateRecruitersAndHiringManagers(): void {
-		this.recruiters = this.jobApplication?.job_post?.basic_details?.recruiters.map(recruiter => {
+		this.recruiters = this.jobApplication?.job_post?.basic_details?.recruiters?.map(recruiter => {
 			return recruiter?.full_name;
 		});
-		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers.map(hiringManager => {
+		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers?.map(hiringManager => {
 			return hiringManager?.admins?.[0]?.full_name;
 		});
 	}
@@ -78,9 +78,8 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 	previewOffer(fileName?: string): void {
 		if (fileName) {
-			this.filesService.downloadFile({
+			this.filesService.openFile({
 				fileKey: encodeURIComponent(fileName),
-				fileName,
 			});
 		}
 	}
@@ -95,6 +94,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	viewUploadedDocuments(): void {
-		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.jobApplication._id });
+		this.talentAcquisitionService.viewUploadedDocuments({ application: this.jobApplication });
 	}
 }
