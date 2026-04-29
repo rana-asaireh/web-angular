@@ -58,6 +58,7 @@ import { ExportableFieldsType, JobPostGETModel } from '@shared/models/job-post.m
 import { ApiResponse } from '@shared/models/api-response';
 import { RatingPayload } from '@shared/models/ratings.model';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal.component';
+import { CourseApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/course-application-documents/course-application-documents.component';
 import { InviteCandidateToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
 import { ApplyToJobModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -1041,9 +1042,13 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	viewUploadedDocuments({ applicationId }: { applicationId: string }): void {
-		const modalReference = this.modalService.open(ApplicationDocumentsModalComponent, { size: 'lg' });
-		modalReference.componentInstance.applicationId = applicationId;
+	viewUploadedDocuments({ application }: { application: Applicant }): void {
+		const modalComponent =
+			application?.job_post?.type === POST_TYPES.COURSE
+				? CourseApplicationDocumentsModalComponent
+				: ApplicationDocumentsModalComponent;
+		const modalReference = this.modalService.open(modalComponent, { size: 'lg' });
+		modalReference.componentInstance.applicationId = application?._id;
 	}
 
 	bulkFeedBackDownloadFile(): Observable<{ file_key: string }> {
