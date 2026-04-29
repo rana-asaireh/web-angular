@@ -115,6 +115,10 @@ export const OLD_PATHS = {
 
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+
+	// auth
+	FORGOT_PASSWORD: '/auth/forget-password/password',
+	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 };
 
 export const NEW_PATHS = {
@@ -231,6 +235,10 @@ export const NEW_PATHS = {
 
 	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+
+	// auth
+	FORGOT_PASSWORD: '/auth/forget-password',
+	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -347,4 +355,8 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	//System Admin
 	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
+
+	// auth
+	[OLD_PATHS.FORGOT_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD,
+	[OLD_PATHS.FORGOT_PASSWORD_MFA]: NEW_PATHS.FORGOT_PASSWORD_MFA,
 };
