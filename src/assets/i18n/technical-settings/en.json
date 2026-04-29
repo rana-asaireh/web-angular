@@ -224,7 +224,8 @@
             "access_request_required": "Access Request Required",
             "scope": "Scope",
             "use_backend_for_token_generation": "Use backend for token generation",
-            "logout_from_sso": "Logout from SSO"
+            "logout_from_sso": "Logout from SSO",
+            "post_logout_redirect_url": "Post Logout Redirect URL"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
