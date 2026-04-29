@@ -90,6 +90,7 @@ export const OLD_PATHS = {
 	EVALUATION_FORM_THEME: '/admin/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
+	STAGES_TEMPLATE_UPDATE: '/admin/stages-builder/templates/update/:templateId',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/admin/courses',
@@ -106,6 +107,7 @@ export const OLD_PATHS = {
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/admin/job-templates',
+	STAGES_LIST: '/admin/stages-builder',
 };
 
 export const NEW_PATHS = {
@@ -196,7 +198,8 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
-	STAGES_BUILDER: '/settings/stages-builder',
+	STAGES_BUILDER: '/settings/stages/templates',
+	STAGES_TEMPLATE_UPDATE: '/settings/stages/templates/update/:templateId',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/jobs/courses',
@@ -213,6 +216,7 @@ export const NEW_PATHS = {
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/settings/job-templates',
+	STAGES_LIST: '/settings/stages',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -305,6 +309,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
+	[OLD_PATHS.STAGES_TEMPLATE_UPDATE]: NEW_PATHS.STAGES_TEMPLATE_UPDATE,
 	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
@@ -321,4 +326,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	// System Admin
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
+	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
 };
