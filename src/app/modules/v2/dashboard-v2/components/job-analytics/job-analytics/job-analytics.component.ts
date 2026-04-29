@@ -9,7 +9,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_SECTIONS, DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, STATUS } from '@shared/constants/general';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -802,6 +802,37 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.pageChanged.subscribe((data: FilterPayload) => {
 			this.prepareOfferForLoad({ ...data, isRejectedOfferType });
 		});
+		this.modal.componentInstance.exportButtonClicked.subscribe((data: FilterPayload) => {
+			this.prepareOfferForExport({ ...data, isRejectedOfferType });
+		});
+	}
+
+	prepareOfferParams({
+		job_title,
+		rejection_date_from,
+		rejection_date_to,
+		acceptance_date_from,
+		acceptance_date_to,
+		page,
+		active,
+		user_type,
+		isRejectedOfferType,
+	}: FilterPayload): Params {
+		const params = {
+			job_title,
+			page,
+			active,
+			user_type,
+			...(rejection_date_from?.day && {
+				rejection_date_from: yearMonthDay(rejection_date_from),
+			}),
+			...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
+			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
+			offer_status: (isRejectedOfferType ?? true) ? STATUS.REJECTED : STATUS.ACCEPTED,
+		};
+
+		return params;
 	}
 
 	prepareOfferForLoad({
@@ -812,20 +843,53 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		acceptance_date_to,
 		page,
 		active,
+		user_type,
 		isRejectedOfferType,
 	}: FilterPayload): void {
-		const params = {
+		const params = this.prepareOfferParams({
 			job_title,
+			rejection_date_from,
+			rejection_date_to,
+			acceptance_date_from,
+			acceptance_date_to,
 			page,
 			active,
-			...(rejection_date_from?.day && {
-				rejection_date_from: yearMonthDay(rejection_date_from),
-			}),
-			...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
-			...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
-			...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
-		};
+			user_type,
+			isRejectedOfferType,
+		});
 		this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType ?? true);
+	}
+
+	prepareOfferForExport({
+		job_title,
+		rejection_date_from,
+		rejection_date_to,
+		acceptance_date_from,
+		acceptance_date_to,
+		active,
+		user_type,
+		isRejectedOfferType,
+	}: FilterPayload): void {
+		const params = this.prepareOfferParams({
+			job_title,
+			rejection_date_from,
+			rejection_date_to,
+			acceptance_date_from,
+			acceptance_date_to,
+			active,
+			user_type,
+			isRejectedOfferType,
+		});
+		this.dashboardV2Service
+			.exportToExcel({
+				path: apiPaths.dashboard.exportOffersToExcel,
+				params: objectWithoutNullableDataV2(params),
+			})
+			.subscribe(() => {
+				this.toastService.showToastMessage({
+					message: this.translateService.instant('dashboard.export_dashboard_to_excel'),
+				});
+			});
 	}
 
 	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
