@@ -39,6 +39,8 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { DATE_WITH_SHORT_DAY_FORMAT } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
@@ -59,6 +61,7 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private localizedDatePipe: LocalizedDatePipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -368,6 +371,15 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${Candidate_Joining_Date}',
+								value: application.joining_date
+									? this.localizedDatePipe.transform(
+											application.joining_date || new Date().toString(),
+											DATE_WITH_SHORT_DAY_FORMAT,
+									  )
+									: '',
 							},
 							{
 								name: '${Short_Candidate_Joining_Time}',
