@@ -22,7 +22,7 @@ const routes: Routes = [
 			{
 				path: 'list',
 				component: EvaluationFormsListComponent,
-				canActivate: [ListGuard],
+				canActivate: [ListGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'layout',

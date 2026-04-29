@@ -31,7 +31,12 @@
 						: ''
 				]"
 			></i>
-			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none pl-0" [activeId]="activeSection?.id">
+			<ul
+				ngbNav
+				#nav="ngbNav"
+				class="d-flex flex-column list-style-none pl-0"
+				[activeId]="activeSection?.id || ''"
+			>
 				<ng-container *ngFor="let section of mainNavSections; index as i">
 					<li
 						[ngbNavItem]="section.id"

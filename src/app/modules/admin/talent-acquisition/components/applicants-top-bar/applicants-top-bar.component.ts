@@ -181,6 +181,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			apply_new_agency_work_flow;
 		this.isShareWithClientEnabled = enable_share_with_client;
 	}
+
 	initCriteriasFormList(): void {
 		const options = [
 			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },

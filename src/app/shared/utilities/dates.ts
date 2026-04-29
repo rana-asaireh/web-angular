@@ -44,12 +44,22 @@ export function fromNgbDateToDate(ngbDate: NgbDate): Date {
 	return new Date(ngbDate.year, ngbDate.month - 1, ngbDate.day);
 }
 
-export function getDifferenceInDays(date1: Date, date2: Date): number {
+export function getDifferenceInDays({
+	date1,
+	date2,
+	withNegative = false,
+}: {
+	date1: Date;
+	date2: Date;
+	withNegative?: boolean;
+}): number {
 	const _MS_PER_DAY = 1000 * 60 * 60 * 24; // eslint-disable-line  @typescript-eslint/naming-convention
 	// discard the time and time-zone information.
 	const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
 	const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
-	return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
+	const diff = withNegative ? utc2 - utc1 : Math.abs(utc2 - utc1);
+
+	return Math.floor(diff / _MS_PER_DAY);
 }
 
 export function getDifferenceInMS(date1: Date, date2: Date): number {

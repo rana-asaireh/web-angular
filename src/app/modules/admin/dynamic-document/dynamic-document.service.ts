@@ -39,6 +39,8 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { DATE_WITH_SHORT_DAY_FORMAT } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
@@ -59,6 +61,7 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private localizedDatePipe: LocalizedDatePipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -149,7 +152,15 @@ export class DynamicDocumentService {
 						const { jobseeker, job_post } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
-						const { job_city, job_post_title, job_title_ar } = this.populateJobPostData(job_post);
+						const {
+							job_city,
+							job_post_title,
+							job_title_ar,
+							jobDiscriptionAr,
+							jobRequirementsAr,
+							jobRequirementsEn,
+							jobDiscriptionEn,
+						} = this.populateJobPostData(job_post);
 						const {
 							education_information,
 							custom_fields,
@@ -201,6 +212,10 @@ export class DynamicDocumentService {
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Job_Title_Ar}', value: job_title_ar },
+							{ name: '${Job_Description_Ar}', value: jobDiscriptionAr },
+							{ name: '${Job_Description_En}', value: jobDiscriptionEn },
+							{ name: '${Job_Requirements_Ar}', value: jobRequirementsAr },
+							{ name: '${Job_Requirements_En}', value: jobRequirementsEn },
 							{ name: '${Applicant_Name}', value: full_name },
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
@@ -356,6 +371,15 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${Candidate_Joining_Date}',
+								value: application.joining_date
+									? this.localizedDatePipe.transform(
+											application.joining_date || new Date().toString(),
+											DATE_WITH_SHORT_DAY_FORMAT,
+									  )
+									: '',
 							},
 							{
 								name: '${Short_Candidate_Joining_Time}',
@@ -631,8 +655,20 @@ export class DynamicDocumentService {
 		basic_details?: { title?: string };
 		translations?: Translation;
 	} = {}) {
+		const { job_description: jobDiscriptionAr = '', job_requirements: jobRequirementsAr = '' } =
+			translations?.AR || {};
+		const { job_description: jobDiscriptionEn = '', job_requirements: jobRequirementsEn = '' } =
+			translations?.EN || {};
 		const job_title_ar = translations?.AR?.title || job_post_title;
-		return { job_city, job_post_title, job_title_ar };
+		return {
+			job_city,
+			job_post_title,
+			job_title_ar,
+			jobDiscriptionAr,
+			jobRequirementsAr,
+			jobRequirementsEn,
+			jobDiscriptionEn,
+		};
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {

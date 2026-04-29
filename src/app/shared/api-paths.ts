@@ -59,6 +59,7 @@ export const apiPaths = {
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
 		switchToUsersDelegations: environment.apiPath + '/admins/switch',
+		ssoTokenGeneration: `${environment.apiPath}/auth/generate-sso-token`,
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
@@ -66,6 +67,9 @@ export const apiPaths = {
 		},
 	},
 	admin: {
+		course: {
+			getItem: environment.apiPath + '/courses/{id}',
+		},
 		users: {
 			list: environment.apiPath + '/admins',
 			create: environment.apiPath + '/admins',
@@ -559,6 +563,7 @@ export const apiPaths = {
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
 			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
+			uploadCandidateCVForCourse: `${environment.apiPath}/course-applications/apply-for-jobseeker`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			uploadJobseekerCV: `${environment.apiPath}/job-seeker/upload-cv`,
 			referCandidate: `${environment.apiPath}/job-applications/refer-candidate`,
@@ -715,7 +720,7 @@ export const apiPaths = {
 			categories: `${environment.apiPath}/dictionary/categories`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
-			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			uploadTranslationsData: `${environment.apiPath}/v1/dictionary/upload-template`,
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
@@ -861,7 +866,8 @@ export const apiPaths = {
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
-		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
+		getJobs: `${environment.apiPath}/job-seeker/history`,
+		getMyCourses: `${environment.apiPath}/job-seeker/course-applications`,
 		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
@@ -1017,7 +1023,6 @@ export const apiPaths = {
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
-		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 		jobFieldsTemplate: {
 			getAll: `${environment.apiPath}/field-customization`,
 			getListOfIncludedAndExcludedFields: `${environment.apiPath}/field-customization/fields-visibility`,
@@ -1078,6 +1083,10 @@ export const apiPaths = {
 		nafath: {
 			loginRequest: `${environment.apiPath}/integrations/nafath/login-request`,
 			createUser: `${environment.apiPath}/integrations/nafath/create-user`,
+		},
+		aiLLM: {
+			generateJobDescription: `${environment.apiPath}/integrations/ai-llm/generate-job-description`,
+			translateJobDescription: `${environment.apiPath}/integrations/ai-llm/translate-job-description`,
 		},
 	},
 	notifications: {

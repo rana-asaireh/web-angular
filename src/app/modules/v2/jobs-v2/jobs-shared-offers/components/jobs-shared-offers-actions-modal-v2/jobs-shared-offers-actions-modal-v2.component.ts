@@ -175,7 +175,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	downloadCV(): void {
 		const fileName = this.jobSeeker.cvs.find(cv => cv.default)?.file;
 		if (fileName) {
-			this.filesService.openFile(fileName);
+			this.filesService.openFile({ fileKey: fileName });
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',

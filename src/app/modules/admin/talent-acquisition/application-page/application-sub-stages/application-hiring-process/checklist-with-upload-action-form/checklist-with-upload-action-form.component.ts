@@ -83,7 +83,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 							application: this.application,
 							jobPost: this.jobPost,
 							checklistValues: this.getChecklistValueByCategory(category._id),
-							shouldCheckStatus: isAgency,
+							isPendingActionsView: isAgency,
 						}),
 					);
 					this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length);

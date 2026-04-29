@@ -128,3 +128,6 @@ export const MILITARY_TRAITS_LEVELS_DEFAULTS = {
 };
 
 export const AI_TECHNICAL_INTERVIEW = 'AI_TECHNICAL';
+
+/** Inviews target profile type key (Misk assessment → English-only interview language in job submit). */
+export const MISK_ASSESMENT = 'MISK_ASSESSMENT';

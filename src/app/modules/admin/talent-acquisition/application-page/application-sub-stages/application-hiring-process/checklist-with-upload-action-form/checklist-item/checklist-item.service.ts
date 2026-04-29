@@ -231,13 +231,18 @@ export class ChecklistItemService {
 			.map(([role]) => role);
 		return checklistItem.can_confirm
 			?.filter(level =>
-				[CHECKLIST_STATUS_CODE.ACCEPTED, CHECKLIST_STATUS_CODE.CONFIRMED].includes(level?.approved),
+				[
+					CHECKLIST_STATUS_CODE.ACCEPTED,
+					CHECKLIST_STATUS_CODE.CONFIRMED,
+					CHECKLIST_STATUS_CODE.REJECTED,
+				].includes(level?.approved),
 			) // approved true or false
-			?.some(
-				level =>
+			?.some(level => {
+				return (
 					level.approvers?.some(inchargeUser => allowedRoles.includes(inchargeUser)) ||
-					level.officer_approvers?.some(officer => this.userId === officer._id),
-			);
+					level.officer_approvers?.some(officer => this.userId === officer._id)
+				);
+			});
 	}
 
 	isChecklistCompleted({ item }: { item: CheckListItem }): boolean {
@@ -386,150 +391,6 @@ export class ChecklistItemService {
 
 		return false;
 	}
-	private isCurrentApproverActionAllowed({
-		item,
-		approvers,
-		allowedRoles,
-		canUserAct,
-		isCompletedActionsView,
-	}: {
-		item: CheckListItem;
-		approvers: string[];
-		allowedRoles: string[];
-		canUserAct: boolean;
-		isCompletedActionsView: boolean;
-	}): boolean {
-		const isActionAllowed = [
-			CHECKLIST_STATUS_CODE.WAITING,
-			CHECKLIST_STATUS_CODE.PENDING,
-			CHECKLIST_STATUS_CODE.REJECTED,
-		].includes(item.current_approver.approved);
-
-		const isActionShowInSharedApplicants =
-			[CHECKLIST_STATUS_CODE.PENDING].includes(item.current_approver.approved) &&
-			approvers.some(approver => allowedRoles.includes(approver));
-
-		return (
-			(canUserAct && isActionAllowed && !isCompletedActionsView) ||
-			(isCompletedActionsView && !isActionShowInSharedApplicants)
-		);
-	}
-	isChecklistItemPendingAction({
-		item,
-		jobPost,
-		shouldCheckStatus,
-		isCompletedActionsView,
-	}: {
-		item: CheckListItem;
-		shouldCheckStatus?: boolean;
-		jobPost: JobPostGETModel;
-		isCompletedActionsView: boolean;
-	}): boolean {
-		if (!shouldCheckStatus) {
-			return true;
-		}
-		const approvers = item?.current_approver?.approvers;
-		const userType = this.currentUserService.getUserType();
-		const roleAccessMap = {
-			[IN_CHARGE.RECRUITER]: this.canRecruiterViewChecklistItem({ jobPost }),
-			[IN_CHARGE.HIRING_MANAGER]: this.canHiringManagerViewChecklistItem({ jobPost }),
-			[IN_CHARGE.OFFICER]: this.currentUserService.isOnBoarding(),
-			[IN_CHARGE.AGENCY]: userType === USER_TYPES.AGENCY,
-			[IN_CHARGE.CANDIDATE]: userType === USER_TYPES.JOB_SEEKER,
-		};
-		const isSuperAdmin = this.currentUserService.isSuperAdmin();
-		const allowedRoles = Object.entries(roleAccessMap)
-			.filter(([_, hasAccess]) => hasAccess)
-			.map(([role]) => role);
-		const canUserAct = this.currentUserService.isSuperAdmin() || approvers?.some(role => roleAccessMap[role]);
-
-		/* ---------------- INCHARGE LEVELS ---------------- */
-		const inchargeLevels = item?.incharge_levels;
-		if (inchargeLevels?.length && !!inchargeLevels?.[0].status) {
-			const allCompleted = item.incharge_levels?.every((level: InchargeLevels) =>
-				[CHECKLIST_INCHARGE_STATUS.COMPLETED].includes(level.status || ''),
-			);
-			const hasPendingWithIncharge = item.incharge_levels?.some(
-				(level: InchargeLevels) =>
-					[CHECKLIST_INCHARGE_STATUS.PENDING].includes(level.status || '') && level.incharge?.length,
-			);
-			if (item?.two_way_upload) {
-				const hasActions = !!item?.actions?.length;
-
-				const isActionAllowed =
-					(hasActions
-						? isCompletedActionsView
-							? item?.incharge
-							: item?.level2_incharge
-						: item?.level1_incharge
-					)?.some(incharge => allowedRoles.includes(incharge)) || isSuperAdmin;
-				/* ---------- CURRENT APPROVER ---------- */
-				if (approvers?.length) {
-					return this.isCurrentApproverActionAllowed({
-						item,
-						approvers,
-						allowedRoles,
-						canUserAct,
-						isCompletedActionsView,
-					});
-				}
-				/* ---------- COMPLETED ACTIONS VIEW ---------- */
-				if (isCompletedActionsView) {
-					return isActionAllowed;
-				}
-				const responseStatus = item?.actions?.[0]?.response?.status;
-				if (responseStatus) {
-					return isActionAllowed && responseStatus !== CHECKLIST_STATUS_CODE.ACCEPTED;
-				}
-				return isActionAllowed;
-			}
-
-			if (!allCompleted && hasPendingWithIncharge) {
-				const isActionAllowed = item.incharge_levels?.some(
-					(level: InchargeLevels) =>
-						[CHECKLIST_INCHARGE_STATUS.PENDING].includes(level.status || '') &&
-						(level?.incharge?.some(incharge => allowedRoles.includes(incharge)) || isSuperAdmin),
-				);
-				if (approvers?.length) {
-					return canUserAct && isActionAllowed;
-				}
-				return isActionAllowed;
-			}
-		}
-		/* ---------------- CURRENT APPROVER ---------------- */
-		if (approvers?.length) {
-			return this.isCurrentApproverActionAllowed({
-				item,
-				approvers,
-				allowedRoles,
-				canUserAct,
-				isCompletedActionsView,
-			});
-		}
-		/* ---------------- CAN CONFIRM ---------------- */
-		if (item?.can_confirm?.length && !isCompletedActionsView) {
-			const lastApprover = item.can_confirm[item.can_confirm.length - 1] as Approver;
-			const isActionAllowed = [
-				CHECKLIST_STATUS_CODE.PENDING,
-				CHECKLIST_STATUS_CODE.REJECTED,
-				CHECKLIST_STATUS_CODE.WAITING,
-			].includes(lastApprover.approved);
-			const isActionShowInSharedApplicants =
-				[CHECKLIST_STATUS_CODE.PENDING].includes(lastApprover.approved) &&
-				lastApprover.approvers.some(approver => allowedRoles.includes(approver));
-			if (approvers?.length) {
-				return (
-					(canUserAct && isActionAllowed && !isCompletedActionsView) ||
-					(isCompletedActionsView && !isActionShowInSharedApplicants)
-				);
-			}
-			return (
-				(isActionAllowed && !isCompletedActionsView) ||
-				(isCompletedActionsView && !isActionShowInSharedApplicants)
-			);
-		}
-		return false;
-	}
 
 	fillItems({
 		category,
@@ -546,7 +407,6 @@ export class ChecklistItemService {
 		checklistValues: ChecklistResponse[];
 		withFilteration?: boolean;
 		isCompletedActionsView?: boolean;
-		shouldCheckStatus?: boolean;
 		isPendingActionsView?: boolean;
 	}): ActionCategory {
 		const checkListWithCurrentApprover = category?.check_list?.map((checkListItem: CheckListItem) => {
