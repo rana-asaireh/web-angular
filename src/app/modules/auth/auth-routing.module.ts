@@ -45,8 +45,8 @@ const routes: Routes = [
 		component: ForgetPasswordComponent,
 		canActivate: [NewVersionNavigationGuard],
 	},
-	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
-	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent },
+	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent, canActivate: [NewVersionNavigationGuard] },
+	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent, canActivate: [NewVersionNavigationGuard] },
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
 	{
 		path: 'job-seeker',
