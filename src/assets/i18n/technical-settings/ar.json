@@ -42,6 +42,7 @@
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
+        "attach_inviews_report_to_successful_email" :"إرفاق تقرير انفيوز مع إشعار النجاح",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
         "advanced_ai_matching_threshold" :"الحد المتقدم لمطابقة الذكاء الاصطناعي",
