@@ -109,6 +109,9 @@ export const OLD_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/admin/job-templates',
 	STAGES_LIST: '/admin/stages-builder',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
 };
 
 export const NEW_PATHS = {
@@ -219,6 +222,9 @@ export const NEW_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/settings/job-templates',
 	STAGES_LIST: '/settings/stages',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -316,7 +322,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
 	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
-
 	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
 	// employer lookups
 	[OLD_PATHS.COMPANY_SIZE]: NEW_PATHS.COMPANY_SIZE,
@@ -330,4 +335,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
 	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
 	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
+
+	//System Admin
+	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
 };

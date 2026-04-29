@@ -19,7 +19,7 @@ const routes: Routes = [
 	{ path: 'landing', component: DynamicPagesSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
 	{ path: 'technical-support', component: TechnicalSupportSettingsComponent },
-	{ path: 'currency-rates', component: CurrencyExchangeRateComponent },
+	{ path: 'currency-rates', component: CurrencyExchangeRateComponent, canActivate: [NewVersionNavigationGuard] },
 	{ path: 'login-providers', component: LoginProvidersComponent },
 	{
 		path: 'form-builder',
