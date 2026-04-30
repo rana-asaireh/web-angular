@@ -143,6 +143,7 @@ export const OLD_PATHS = {
 	RESET_PASSWORD: '/auth/reset-password/:id/:token',
 	RESET_MFA: '/auth/reset-mfa/:id/:token',
 	PUBLIC_JOBS: '/jobs',
+	EMAIL_LOG: '/system-admin/email-log',
 };
 
 export const NEW_PATHS = {
@@ -282,6 +283,7 @@ export const NEW_PATHS = {
 	AGENCY_EMPLOYEE: '/agency/:id/employees',
 	DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
 	PUBLIC_JOBS: '/public/jobs',
+	EMAIL_LOG: '/system-admin/email-log',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
@@ -424,4 +426,5 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.AGENCY_ADMIN_EMPLOYEE]: NEW_PATHS.AGENCY_EMPLOYEE,
 	[OLD_PATHS.DASHBOARD_JOB_ANALYTICS]: NEW_PATHS.DASHBOARD_JOB_ANALYTICS,
 	[OLD_PATHS.PUBLIC_JOBS]: NEW_PATHS.PUBLIC_JOBS,
+	[OLD_PATHS.EMAIL_LOG]: NEW_PATHS.EMAIL_LOG,
 };

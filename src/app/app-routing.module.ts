@@ -281,6 +281,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'email-log',
+				canActivate: [NewVersionNavigationGuard],
 				loadChildren: () =>
 					import('./modules/technical-settings/email-log/email-log.module').then(m => m.EmailLogModule),
 			},
