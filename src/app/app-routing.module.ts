@@ -33,6 +33,7 @@ import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 import { IsAdminOrCompanyGuard } from '@modules/admin/guards/is-admin-or-company.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
