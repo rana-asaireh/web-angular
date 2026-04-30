@@ -109,7 +109,7 @@ export const OLD_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/admin/job-templates',
 	STAGES_LIST: '/admin/stages-builder',
-
+	EMAIL_LOG: '/system-admin/email-log',
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
 
@@ -233,7 +233,7 @@ export const NEW_PATHS = {
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/settings/job-templates',
 	STAGES_LIST: '/settings/stages',
-
+	EMAIL_LOG: '/system-admin/email-log',
 	//System Admin
 	CURRENCY_RATES: '/system-admin/currency-rates',
 
@@ -357,6 +357,7 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	//System Admin
 	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
+	[OLD_PATHS.EMAIL_LOG]: NEW_PATHS.EMAIL_LOG,
 
 	//System Admin
 	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,

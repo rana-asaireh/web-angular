@@ -33,6 +33,7 @@ import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -278,6 +279,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'email-log',
+				canActivate: [NewVersionNavigationGuard],
 				loadChildren: () =>
 					import('./modules/technical-settings/email-log/email-log.module').then(m => m.EmailLogModule),
 			},
