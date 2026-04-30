@@ -34,7 +34,9 @@
 						<hyr-dynamic-input-painter
 							[inputData]="excludedUserInputs[method.key]"
 							[formGroup]="getMethodFormGroup({ methodKey: method.key })"
-							(dropDownSearch)="loadExcludedUsers({ term: $event?.data?.term || '' })"
+							(dropDownSearch)="
+								loadExcludedUsers({ term: $event?.data?.term || '', methodKey: method.key })
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>

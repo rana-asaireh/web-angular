@@ -139,40 +139,29 @@ export class LoginMethodRestrictionsComponent implements OnInit {
 		}));
 	}
 
-	getExcludedUserOptions(selectedValues: string[] = []): DynamicInput['options'] {
-		const selectedOptions = selectedValues
-			.filter(value => !this.userEmailOptions?.some(option => option._id === value))
-			.map(value => ({
-				_id: value,
-				option: value,
-			}));
-
-		return [...(this.userEmailOptions || []), ...selectedOptions];
-	}
-
-	refreshExcludedUserInputsOptions({ options }: { options: DynamicInput['options'] }): void {
-		this.userEmailOptions = options;
-
-		this.loginMethodRows.forEach(({ key: methodKey }) => {
-			const selectedValues =
-				(this.getMethodFormGroup({ methodKey })?.get('allowed_users')?.value as string[]) ||
-				this.excludedUserInputs[methodKey].answer ||
-				[];
-
-			this.excludedUserInputs[methodKey] = {
-				...this.excludedUserInputs[methodKey],
-				options: this.getExcludedUserOptions(selectedValues),
-			};
-		});
+	refreshExcludedUserInputsOptions({
+		options,
+		methodKey,
+	}: {
+		options: DynamicInput['options'];
+		methodKey: string;
+	}): void {
+		this.excludedUserInputs[methodKey] = {
+			...this.excludedUserInputs[methodKey],
+			options,
+		};
 	}
 
 	getMethodFormGroup({ methodKey }: { methodKey: string }): FormGroup {
 		return this.formGroup.controls[methodKey] as FormGroup;
 	}
 
-	loadExcludedUsers({ term = '' }: { term: string }): void {
+	loadExcludedUsers({ term = '', methodKey }: { term: string; methodKey: string }): void {
 		this.technicalSettingsService.getSystemUsersEmails(term).subscribe((usersEmailsData: UsersEmailsData) => {
-			this.refreshExcludedUserInputsOptions({ options: this.mapUserEmailOptions(usersEmailsData.docs) });
+			this.refreshExcludedUserInputsOptions({
+				options: this.mapUserEmailOptions(usersEmailsData.docs),
+				methodKey,
+			});
 		});
 	}
 
