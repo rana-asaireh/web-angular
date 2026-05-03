@@ -6,7 +6,6 @@ import { catchError, filter, finalize, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
-import { SocketService } from '../services/socket/socket.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
@@ -85,9 +84,6 @@ export class AuthInterceptor implements HttpInterceptor {
 						this.token = res.token;
 						this.currentUserService?.setToken(res.token);
 						this.tokenSubject.next(res.token);
-						const socketService = this.injector.get(SocketService);
-						socketService.disconnectSocket();
-						socketService.initializeSocket();
 						// repeat failed request with new token
 						return next.handle(this.addAuthorizationHeader(request, res.token));
 					}),
