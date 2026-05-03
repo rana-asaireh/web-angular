@@ -221,6 +221,7 @@ export class JobPostSubmitService {
 			publishingDate,
 			hiring_program,
 			businessPartners,
+			paid_apply,
 		} = formData;
 
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -380,6 +381,14 @@ export class JobPostSubmitService {
 					admins: approvers,
 				};
 			}),
+			...(this.websiteSettings?.enable_paid_job_applications &&
+				paid_apply && {
+					paid_apply: {
+						enabled: !!paid_apply.enabled,
+						amount: Number(paid_apply.amount),
+						currency: paid_apply.currency,
+					},
+				}),
 		} as JobPost;
 	}
 
@@ -646,6 +655,16 @@ export class JobPostSubmitService {
 					? queryParams?.applicants_names?.length
 					: 1
 				: jobPost.basic_details.applicants_names?.length,
+			...(websiteSettings.enable_paid_job_applications && {
+				paid_apply: jobPost.paid_apply
+					? {
+							enabled: !!jobPost.paid_apply.enabled,
+							amount: jobPost.paid_apply.amount ?? null,
+							currency: jobPost.paid_apply.currency?._id ?? null,
+					  }
+					: { enabled: false, amount: null, currency: null },
+				paidApplyCurrencyItem: jobPost.paid_apply?.currency,
+			}),
 		};
 		if (websiteSettings?.inviews_settings?.enabled) {
 			if (jobPost?.extra_details?.job_country?.inviews_id) {

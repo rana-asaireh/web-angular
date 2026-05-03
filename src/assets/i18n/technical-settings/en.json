@@ -38,6 +38,7 @@
         "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "enable_advanced_ai_matching" : "Enable Advanced AI Matching",
+        "enable_paid_job_applications": "Enable Paid Job Applications",
         "advanced_ai_matching_threshold" :"Advanced AI Matching Threshold",
         "hiring_program_enabled":"Enable Hiring Programs",
         "on_hold_email_enabled": "Enable ''on Hold'' Email",

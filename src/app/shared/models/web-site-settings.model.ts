@@ -194,6 +194,8 @@ export interface WebsiteSettings {
 	enable_all_applicants_score_view: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_advanced_ai_matching: boolean;
+	enable_paid_job_applications: boolean;
+	moyasar_publishable_key: string;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	weighted_form_enabled: boolean;
