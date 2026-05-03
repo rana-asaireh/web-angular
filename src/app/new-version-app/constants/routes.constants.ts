@@ -92,7 +92,6 @@ export const OLD_PATHS = {
 	STAGES_BUILDER: '/admin/stages-builder/templates',
 	STAGES_TEMPLATE_UPDATE: '/admin/stages-builder/templates/update/:templateId',
 	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
-	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/admin/courses',
 	COMPANIES: '/admin/companies',
 
@@ -104,17 +103,17 @@ export const OLD_PATHS = {
 	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
 	ALERT_TEMPLATES: '/admin/alert-templates',
 
-	// System Admin
-	SYSTEM_LANGUAGES: '/system-admin/languages',
-	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/admin/job-templates',
 	STAGES_LIST: '/admin/stages-builder',
 
-	//System Admin
+	// System Admin
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	SYSTEM_LANGUAGES: '/system-admin/languages',
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	CURRENCY_RATES: '/system-admin/currency-rates',
-
-	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+	JOB_CUSTOMIZATION_ADD_JOB: '/system-admin/job-customization/add-job',
+	JOB_CUSTOMIZATION_SUGGEST_JOB: '/system-admin/job-customization/suggest-job',
 
 	// auth
 	FORGOT_PASSWORD: '/auth/forget-password/password',
@@ -216,7 +215,6 @@ export const NEW_PATHS = {
 	STAGES_BUILDER: '/settings/stages/templates',
 	STAGES_TEMPLATE_UPDATE: '/settings/stages/templates/update/:templateId',
 	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
-	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
 	COURSES: '/jobs/courses',
 	COMPANIES: '/settings/companies',
 
@@ -228,17 +226,17 @@ export const NEW_PATHS = {
 	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
 	ALERT_TEMPLATES: '/settings/alert-templates',
 
-	// System Admin
-	SYSTEM_LANGUAGES: '/system-admin/languages',
-	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	JOB_TEMPLATES: '/settings/job-templates',
 	STAGES_LIST: '/settings/stages',
 
 	//System Admin
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	SYSTEM_LANGUAGES: '/system-admin/languages',
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
 	CURRENCY_RATES: '/system-admin/currency-rates',
-
-	//System Admin
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+	JOB_CUSTOMIZATION_ADD_JOB: '/system-admin/job-customization/add-job',
+	JOB_CUSTOMIZATION_SUGGEST_JOB: '/system-admin/job-customization/suggest-job',
 
 	// auth
 	FORGOT_PASSWORD: '/auth/forget-password',
@@ -339,7 +337,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
 	[OLD_PATHS.STAGES_TEMPLATE_UPDATE]: NEW_PATHS.STAGES_TEMPLATE_UPDATE,
 	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
-	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
 	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
 	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
 	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
@@ -351,16 +348,17 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
 
 	// auth
-	[OLD_PATHS.SYSTEM_LANGUAGES]: NEW_PATHS.SYSTEM_LANGUAGES,
 	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
 	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
 
 	//System Admin
 	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
-
-	//System Admin
 	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
+	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
+	[OLD_PATHS.SYSTEM_LANGUAGES]: NEW_PATHS.SYSTEM_LANGUAGES,
+	[OLD_PATHS.JOB_CUSTOMIZATION_ADD_JOB]: NEW_PATHS.JOB_CUSTOMIZATION_ADD_JOB,
+	[OLD_PATHS.JOB_CUSTOMIZATION_SUGGEST_JOB]: NEW_PATHS.JOB_CUSTOMIZATION_SUGGEST_JOB,
 
 	// auth
 	[OLD_PATHS.FORGOT_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD,

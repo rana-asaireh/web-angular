@@ -38,6 +38,7 @@ const routes: Routes = [
 		path: 'job-customization',
 		component: JobCustomizationWrapperComponent,
 		children: [{ path: ':id', component: JobCustomizationComponent }],
+		canActivate: [NewVersionNavigationGuard],
 	},
 	{
 		path: 'filter-customization',
