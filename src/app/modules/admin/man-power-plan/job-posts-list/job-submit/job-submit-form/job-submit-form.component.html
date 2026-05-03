@@ -633,9 +633,10 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="getPaidApplyGroup()"
 					[inputData]="paidApplyEnabledSchema"
+					(change)="paidApplyEnabledChanged()"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="row">
+			<div class="row" *ngIf="getPaidApplyGroup()?.get('enabled')?.value">
 				<div class="col-md-6">
 					<hyr-dynamic-input-painter
 						[formGroup]="getPaidApplyGroup()"

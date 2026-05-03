@@ -386,7 +386,7 @@ export class JobPostSubmitService {
 					paid_apply: {
 						enabled: !!paid_apply.enabled,
 						amount: Number(paid_apply.amount),
-						currency: paid_apply.currency,
+						currency: paid_apply.currency || null,
 					},
 				}),
 		} as JobPost;
