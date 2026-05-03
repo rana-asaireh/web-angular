@@ -37,6 +37,7 @@
         "enable_banned_candidate_screen": "Enable Banned Candidates screen",
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
+        "attach_inviews_report_to_successful_email" :"Attach Inviews Report to Successful Notification",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "enable_advanced_ai_matching" : "Enable Advanced AI Matching",
         "advanced_ai_matching_threshold" :"Advanced AI Matching Threshold",
