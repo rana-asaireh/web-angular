@@ -1,3 +1,4 @@
+import { ApplicationPaymentState } from '@shared/constants/jobs';
 import { JobTemplate } from './job-template.model';
 import { Benefit } from './benefits.model';
 import { Country } from './countries-and-cities.model';
@@ -417,6 +418,10 @@ export interface JobPostGETModel {
 	job_code: string;
 	job_template: JobTemplate;
 	applied?: boolean;
+	my_application?: {
+		_id: string;
+		payment_state?: ApplicationPaymentState;
+	};
 	publishing_date?: Date;
 	requisition_date?: Date;
 	job_post_number: number;

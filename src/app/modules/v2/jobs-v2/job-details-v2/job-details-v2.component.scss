@@ -50,6 +50,14 @@
 	height: 55px;
 }
 
+.fee-card-wrapper {
+	width: 100%;
+
+	@media (min-width: 768px) {
+		width: 351.33px;
+	}
+}
+
 #job-details .border-bottom:last-child {
 	border-bottom: 0 !important;
 }

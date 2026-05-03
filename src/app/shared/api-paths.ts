@@ -887,6 +887,7 @@ export const apiPaths = {
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 		populateCv: `${environment.apiPath}/job-seeker/populate-cv`,
 		cancelPopulatingCv: `${environment.apiPath}/job-seeker/cancel-populating-cv`,
+		createApplicationPaymentInvoice: `${environment.apiPath}/job-application-payments/invoices`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

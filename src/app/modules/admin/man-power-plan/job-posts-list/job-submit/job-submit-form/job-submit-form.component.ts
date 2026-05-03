@@ -93,6 +93,7 @@ import { isEmptyValue } from '@shared/utilities/helpers';
 import { AI_TECHNICAL_INTERVIEW, MISK_ASSESMENT } from '@shared/constants/inviews';
 import { Params } from '@angular/router';
 import { BusinessPartner } from '@shared/models/job-post.model';
+import { Currency } from '@shared/models/currency.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1589,7 +1590,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
 		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
-			this.setPaidApplyCurrencyOptionsFromDocs({ docs: data?.docs || [] });
+			this.setPaidApplyCurrencyOptionsFromDocs({ docs: ((data?.docs as unknown) as Currency[]) || [] });
 			if (params.loadDefault) {
 				const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 				if (!this.form.value.salaryCurrency && websiteSettings.default_currency_obj) {
@@ -2082,21 +2083,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								]?.name || this.formInitialValue.salaryCurrencyItem.name,
 						});
 					}
-				}
-			}
-			if (this.formInitialValue?.paidApplyCurrencyItem && this.isPaidApplyEnabled()) {
-				const paidItem = this.formInitialValue.paidApplyCurrencyItem;
-				const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
-				const label = paidItem?.translations?.[lang]?.name || paidItem?.name || paidItem?.job_post || '';
-				const exists = this.paidApplyCurrencySchema.options?.some(o => o._id === paidItem?._id);
-				if (!exists && paidItem?._id) {
-					this.paidApplyCurrencySchema = {
-						...this.paidApplyCurrencySchema,
-						options: [
-							{ _id: paidItem._id, option: label },
-							...(this.paidApplyCurrencySchema.options || []),
-						],
-					};
 				}
 			}
 			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
@@ -3645,25 +3631,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			{
 				enabled: !!paidApplyValue.enabled,
 				amount: paidApplyValue.amount,
-				currency: paidApplyValue.currency,
+				currency: paidApplyValue.currency?._id,
 			},
 			{ emitEvent: false },
 		);
 	}
 
-	private setPaidApplyCurrencyOptionsFromDocs({ docs }: { docs: any[] }): void {
+	private setPaidApplyCurrencyOptionsFromDocs({ docs }: { docs: Currency[] }): void {
 		if (!this.isPaidApplyEnabled()) {
 			return;
 		}
-		const mapped = (docs || []).map((c: { _id: string; name?: string }) => ({
-			_id: c._id,
-			option: c.name || '',
+		const translatedCurrencyOptions = (docs || []).map((currency: Currency) => ({
+			_id: currency._id,
+			option: this.getFieldTranslation.transform(currency, 'name'),
 		}));
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const defaultCurrency = websiteSettings.default_currency_obj;
-		let options = mapped;
-		if (defaultCurrency?._id && !mapped.some(o => o._id === defaultCurrency._id)) {
-			options = [{ _id: defaultCurrency._id, option: defaultCurrency.name || '' }, ...mapped];
+		const isDefaultCurrencyExistsInOptions = translatedCurrencyOptions.some(
+			({ _id }) => _id === defaultCurrency?._id,
+		);
+		let options = translatedCurrencyOptions;
+		if (defaultCurrency?._id && !isDefaultCurrencyExistsInOptions) {
+			options = [
+				{ _id: defaultCurrency._id, option: this.getFieldTranslation.transform(defaultCurrency, 'name') },
+				...translatedCurrencyOptions,
+			];
 		}
 		this.paidApplyCurrencySchema = {
 			...this.paidApplyCurrencySchema,
@@ -3678,13 +3670,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const paidGroup = this.getPaidApplyGroup();
-		console.log('paidGroup', paidGroup);
 		const currentCurrencyValue = paidGroup?.get('currency')?.value;
-		console.log('currentCurrencyValue', currentCurrencyValue);
 		if (!paidGroup?.get('currency') || isNotNullable(currentCurrencyValue)) {
 			return;
 		}
-		console.log('defaultCurrency._id', defaultCurrency);
 		paidGroup.patchValue({ currency: defaultCurrency._id }, { emitEvent: false });
 	}
 
