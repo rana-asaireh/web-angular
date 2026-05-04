@@ -569,6 +569,17 @@ export class DashboardV2Service {
 	exportToExcel(data: { path: string; params: { [key: string]: string | number } }): Observable<any> {
 		return this.http.get<any>(`${data.path}`, { params: data.params });
 	}
+
+	exportToExcelBlob({
+		path,
+		params,
+	}: {
+		path: string;
+		params: { [key: string]: string | number | boolean | string[] };
+	}): Observable<Blob> {
+		return this.http.get(`${path}`, { params, responseType: 'blob' });
+	}
+
 	fetchMultiEmployerCompany({ filterParams, wantedKey }: { filterParams: any; wantedKey: string }) {
 		this.templateApi(apiPaths.multiEmployer.company.getAll, filterParams, wantedKey);
 	}
