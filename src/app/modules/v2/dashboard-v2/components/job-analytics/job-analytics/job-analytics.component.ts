@@ -37,6 +37,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { MultiEmployerService } from 'src/app/modules/v2/multi-Employer/service/multi-employer.service';
 import { SectionsParamsJobAnalytics } from '@shared/models/job-analytics-models'; // Import MultiEmployerService
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -324,6 +325,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	isSiteMangerSystem = false;
 	DASHBOARD_JOB_STATUS = DASHBOARD_JOB_STATUS;
 	DASHBOARD_JOB_SECTIONS = DASHBOARD_JOB_SECTIONS;
+	exportingFunnelAnalytics = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -954,6 +956,31 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		} else {
 			this.submitExportRequest();
 		}
+	}
+
+	exportFunnelAnalyticsToExcel(): void {
+		this.exportingFunnelAnalytics = true;
+		this.generateSectionsParams();
+		const params = objectWithoutNullableDataV2({
+			...this.generateDataAnalyticsParams({ params: { ...this.route.snapshot.queryParams } }),
+			...this.sectionsParams.funnelAnalytics,
+		});
+		this.dashboardV2Service.exportToExcelBlob({ path: apiPaths.dashboard.exportFunnelAnalytics, params }).subscribe(
+			(blob: Blob) => {
+				const datePart = new Date().toISOString().slice(0, 10);
+				downloadFileUsingBlob(`funnel-analytics-${datePart}.xlsx`, blob);
+				this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
+					classname: 'bg-success text-light',
+				});
+				this.exportingFunnelAnalytics = false;
+			},
+			() => {
+				this.toastService.show(this.translateService.instant('dashboard.data_loading_failed_pls_try_again'), {
+					classname: 'bg-danger text-light',
+				});
+				this.exportingFunnelAnalytics = false;
+			},
+		);
 	}
 
 	submitExportRequest(stageTemplates?: string[]): void {

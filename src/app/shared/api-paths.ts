@@ -954,6 +954,7 @@ export const apiPaths = {
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
 		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
+		exportFunnelAnalytics: `${environment.apiPath}/dashboard/export-funnel-analytics`,
 		getJobPostData: `${environment.apiPath}/dashboard/job-post-data`,
 		getJobApplicationData: `${environment.apiPath}/dashboard/job-application-data`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
