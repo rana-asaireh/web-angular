@@ -148,11 +148,14 @@
 		</div>
 	</ng-template>
 	<ng-template #headerTemplate>
-		<div class="border org-img-container rounded-lg d-flex justify-content-center align-items-center p-1">
-			<hyr-logo
-				[clickable]="false"
-				[logoUrl]="jobItem?.job_post?.basic_details?.org_structure?.logo?.translations?.[language] || jobItem?.job_post?.basic_details?.org_structure?.logo?.logo "
-			></hyr-logo>
+		<div class="d-flex gap-1 align-items-center">
+			<div class="border org-img-container rounded-lg d-flex justify-content-center align-items-center p-1">
+				<hyr-logo
+					[clickable]="false"
+					[logoUrl]="jobItem?.job_post?.basic_details?.org_structure?.logo?.translations?.[language] || jobItem?.job_post?.basic_details?.org_structure?.logo?.logo "
+				></hyr-logo>
+			</div>
+			<hyr-application-payment-status [paymentState]="jobItem?.payment_state"></hyr-application-payment-status>
 		</div>
 		<div class="d-flex flex-wrap flex-row-reverse flex-lg-row gap-1 align-items-baseline">
 			<hyr-job-render-action [actions]="userActions" (actionClicked)="actionClicked($event)">

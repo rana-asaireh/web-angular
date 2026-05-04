@@ -6,6 +6,7 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
 import { Admin, JobPostGETModel } from './job-post.model';
+import { ApplicationPaymentState } from '@shared/constants/jobs';
 import { Stage, StageAction, WeightedFormField } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
@@ -268,6 +269,7 @@ export interface Applicant {
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
 	application_reference_id?: string;
+	payment_state?: ApplicationPaymentState;
 	total_score?: number;
 	shl_integration?: ShlIntegrationItemResponse[];
 	advanced_matching_score: AdvancedMatchingScore;

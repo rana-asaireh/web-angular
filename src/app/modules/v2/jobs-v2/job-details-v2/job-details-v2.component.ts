@@ -132,7 +132,7 @@ export class JobDetailsV2Component implements OnInit {
 		return (
 			this.showPaymentBox &&
 			!!this.jobDetails?.applied &&
-			this.jobDetails?.my_application?.payment_state === APPLICATION_PAYMENT_STATE.PAYMENT_PENDING
+			this.jobDetails?.my_application?.payment_state !== APPLICATION_PAYMENT_STATE.VERIFIED
 		);
 	}
 
