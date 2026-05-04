@@ -47,6 +47,7 @@
         "attach_inviews_report_to_successful_email" :"إرفاق تقرير انفيوز مع إشعار النجاح",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
+        "enable_paid_job_applications": "تفعيل طلبات التوظيف المدفوعة",
         "advanced_ai_matching_threshold" :"الحد المتقدم لمطابقة الذكاء الاصطناعي",
         "on_hold_email_enabled": "تفعيل البريد الإلكتروني ''قيد الانتظار''",
         "terms_and_conditions": "الشروط والأحكام",

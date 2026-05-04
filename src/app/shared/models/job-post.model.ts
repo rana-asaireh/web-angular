@@ -1,3 +1,4 @@
+import { ApplicationPaymentState } from '@shared/constants/jobs';
 import { JobTemplate } from './job-template.model';
 import { Benefit } from './benefits.model';
 import { Country } from './countries-and-cities.model';
@@ -126,6 +127,19 @@ export interface SelectionCriteria {
 export type FieldsTranslations = {
 	[key in string]: { job_description?: string; job_requirements?: string; title?: string };
 };
+
+export interface PaidApplyResponse {
+	enabled: boolean;
+	amount?: number;
+	currency?: Currency;
+}
+
+export interface PaidApplyPayload {
+	enabled: boolean;
+	amount?: number;
+	currency?: string;
+}
+
 export interface JobPost {
 	_id?: string;
 	id: string;
@@ -143,6 +157,7 @@ export interface JobPost {
 	stages_clone?: string[];
 	job_post_number?: number;
 	job_vacancy_approvers?: FinalApprovers[];
+	paid_apply?: PaidApplyPayload;
 }
 
 export interface JobPostField {
@@ -408,6 +423,10 @@ export interface JobPostGETModel {
 	job_code: string;
 	job_template: JobTemplate;
 	applied?: boolean;
+	my_application?: {
+		_id: string;
+		payment_state?: ApplicationPaymentState;
+	};
 	publishing_date?: Date;
 	requisition_date?: Date;
 	job_post_number: number;
@@ -460,6 +479,7 @@ export interface JobPostGETModel {
 	suggested_by: CreatedBy;
 	job_vacancy_approvers?: FinalApprovers[];
 	type: 'Course' | 'JobPost';
+	paid_apply?: PaidApplyResponse;
 }
 
 export type InternalHiringType = 'yes' | 'no' | 'both';

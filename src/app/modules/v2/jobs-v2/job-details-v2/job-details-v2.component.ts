@@ -5,7 +5,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
+import { APPLICATION_PAYMENT_STATE, JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
@@ -27,7 +27,7 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
-
+import { MoyasarPaymentModalComponent } from '@shared/components/moyasar-payment-modal/moyasar-payment-modal.component';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
@@ -37,6 +37,8 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+
+import { decodeHtmlEntities } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-job-details-v2',
@@ -111,6 +113,29 @@ export class JobDetailsV2Component implements OnInit {
 	jobRequirements = '';
 	isHiringManager = false;
 	isJobPublished = false;
+
+	get showPaymentBox(): boolean {
+		return (
+			this.isJobSeeker &&
+			!!this.websiteSettingsData?.enable_paid_job_applications &&
+			!!this.jobDetails?.paid_apply?.enabled
+		);
+	}
+
+	get isAppliedAndPaid(): boolean {
+		return (
+			!!this.jobDetails?.applied &&
+			this.jobDetails?.my_application?.payment_state === APPLICATION_PAYMENT_STATE.VERIFIED
+		);
+	}
+
+	get isAppliedButNotPaid(): boolean {
+		return (
+			this.showPaymentBox &&
+			!!this.jobDetails?.applied &&
+			this.jobDetails?.my_application?.payment_state !== APPLICATION_PAYMENT_STATE.VERIFIED
+		);
+	}
 
 	init(): void {
 		this.setFormattedJobDetails();
@@ -415,6 +440,12 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(() => {
+			if (this.websiteSettingsData?.enable_paid_job_applications && this.jobDetails?.paid_apply?.enabled) {
+				this.sendApplyRequest(null, (response: { _id: string }) => {
+					this.openPaymentModal({ jobApplicationId: response._id });
+				});
+				return;
+			}
 			this.isLoading = true;
 			this.sendApplyRequest();
 		});
@@ -430,6 +461,12 @@ export class JobDetailsV2Component implements OnInit {
 		this.inputBuilderModalReference.componentInstance.questionnaires = this.jobDetails.questionnaires;
 		this.inputBuilderModalReference.result.then(
 			questionnairesAnswers => {
+				if (this.websiteSettingsData?.enable_paid_job_applications && this.jobDetails?.paid_apply?.enabled) {
+					this.sendApplyRequest(questionnairesAnswers, (response: { _id: string }) => {
+						this.openPaymentModal({ jobApplicationId: response._id });
+					});
+					return;
+				}
 				this.sendApplyRequest(questionnairesAnswers);
 			},
 			() => {},
@@ -442,6 +479,7 @@ export class JobDetailsV2Component implements OnInit {
 
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
+		onSuccess?: (response: { _id: string }) => void,
 	): void {
 		this.isLoading = true;
 		const source = this.getJobSource();
@@ -452,14 +490,42 @@ export class JobDetailsV2Component implements OnInit {
 				...(source && { source }),
 			})
 			.subscribe(
-				() => {
+				(response: { _id: string }) => {
 					this.jobDetails.applied = true;
 					this.isLoading = false;
+					if (onSuccess) {
+						onSuccess(response);
+					}
 				},
 				() => {
 					this.isLoading = false;
 				},
 			);
+	}
+
+	openPaymentModal({ jobApplicationId }: { jobApplicationId: string }): void {
+		const userData = this.currentUserService.getUserData()?.user;
+		const jobTitle =
+			this.jobDetails?.translations?.[this.currentUserLanguage]?.title || this.jobDetails?.basic_details?.title;
+		const modalReference = this.modalService.open(MoyasarPaymentModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.jobApplicationId = jobApplicationId;
+		modalReference.componentInstance.jobTitle = jobTitle;
+		modalReference.componentInstance.applicantName =
+			userData?.full_name || `${userData?.first_name || ''} ${userData?.last_name || ''}`.trim();
+		modalReference.componentInstance.email = userData?.email || '';
+		modalReference.componentInstance.amount = this.jobDetails?.paid_apply?.amount;
+		modalReference.componentInstance.currency = decodeHtmlEntities({
+			str: this.jobDetails?.paid_apply?.currency?.abbreviation || '',
+		});
+	}
+
+	payApplicationFee(): void {
+		if (!this.jobDetails?.my_application?._id) {
+			return;
+		}
+		this.openPaymentModal({ jobApplicationId: this.jobDetails.my_application._id });
 	}
 
 	openSocialSharePopup(): void {
@@ -599,5 +665,9 @@ export class JobDetailsV2Component implements OnInit {
 	setFormattedJobDetails(): void {
 		this.jobDescription = this.getFormattedJobDetail({ key: 'job_description' });
 		this.jobRequirements = this.getFormattedJobDetail({ key: 'job_requirements' });
+	}
+
+	get paidCurrency(): string {
+		return decodeHtmlEntities({ str: this.jobDetails?.paid_apply?.currency?.abbreviation || '' });
 	}
 }

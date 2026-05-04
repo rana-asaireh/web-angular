@@ -30,6 +30,7 @@ import { MyJobOfferOnsiteInvitationComponent } from '@modules/job-seeker/jobs/my
 import { MyCourseItemComponent } from '@modules/v2/jobs-v2/my-course-item/my-course-item.component';
 import { IconsModule } from 'src/app/tabler-icons.module';
 import { MyCoursesStatisticsComponent } from './my-jobs/my-courses-statistics/my-courses-statistics.component';
+import { MoyasarPaymentModalComponent } from '@shared/components/moyasar-payment-modal/moyasar-payment-modal.component';
 
 @NgModule({
 	declarations: [
@@ -52,6 +53,7 @@ import { MyCoursesStatisticsComponent } from './my-jobs/my-courses-statistics/my
 		PublicJobListItemComponent,
 		MyCourseItemComponent,
 		MyCoursesStatisticsComponent,
+		MoyasarPaymentModalComponent,
 	],
 	exports: [
 		JobListItemComponent,

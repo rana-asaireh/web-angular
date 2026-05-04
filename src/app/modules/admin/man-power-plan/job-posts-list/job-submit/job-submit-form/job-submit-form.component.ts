@@ -93,6 +93,7 @@ import { isEmptyValue } from '@shared/utilities/helpers';
 import { AI_TECHNICAL_INTERVIEW, MISK_ASSESMENT } from '@shared/constants/inviews';
 import { Params } from '@angular/router';
 import { BusinessPartner } from '@shared/models/job-post.model';
+import { Currency } from '@shared/models/currency.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -238,6 +239,48 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			labelSize: 'fs-15',
 		},
 	});
+	paidApplyEnabledSchema: DynamicInput = {
+		key: 'enabled',
+		label: '',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	paidApplyAmountSchema: DynamicInput = {
+		key: 'amount',
+		label: 'man_power_plan.paid_apply_amount',
+		placeholder: 'others.enter_v2',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+			isFloat: true,
+		},
+		config: {
+			classes: 'mb-3',
+			labelClasses: 'fs-15',
+			removeControllerOnDestroy: true,
+		},
+	};
+	paidApplyCurrencySchema: DynamicInput = {
+		key: 'currency',
+		label: 'man_power_plan.paid_apply_currency',
+		placeholder: 'others.select',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		validations: {
+			exists: true,
+		},
+		config: {
+			classes: 'mb-3',
+			labelClasses: 'fs-15',
+			isSearchable: true,
+			removeControllerOnDestroy: true,
+		},
+	};
 	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
 		value: false,
@@ -1553,11 +1596,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
 		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
-			if (params.loadDefault && !this.form.value.salaryCurrency) {
+			this.setPaidApplyCurrencyOptionsFromDocs({ docs: ((data?.docs as unknown) as Currency[]) || [] });
+			if (params.loadDefault) {
 				const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-				if (websiteSettings.default_currency_obj) {
+				if (!this.form.value.salaryCurrency && websiteSettings.default_currency_obj) {
 					this.assignDefaultCurrency(websiteSettings);
 				}
+				this.assignDefaultPaidApplyCurrencyIfEmpty({ websiteSettings });
 			}
 		});
 	}
@@ -1868,6 +1913,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				key: this.registrationFormsDropdown.key,
 				schema: this.registrationFormsDropdown,
 			});
+			this.registerPaidApplyFormGroup();
 			this.canShowExtraDetailsSection = this.jobExtraFields.some(jobExtraField => {
 				return this.visibilityFormStatus?.[jobExtraField.key];
 			});
@@ -2067,6 +2113,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.extraDetailsFields.splice(joiningDateIndex, 1, { ...joiningDate });
 					this.ref.detectChanges();
 				}
+			}
+			if (this.isPaidApplyEnabled()) {
+				this.patchPaidApplyGroupFromFormInitialValue();
 			}
 		}
 		if (changes.jobTemplatesList?.currentValue) {
@@ -3561,6 +3610,87 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	get benefitsFormGroup(): FormGroup {
 		return this.form.controls.benefitsFormGroup as FormGroup;
+	}
+
+	private isPaidApplyEnabled(): boolean {
+		return !!this.websiteSettings?.enable_paid_job_applications;
+	}
+
+	registerPaidApplyFormGroup(): void {
+		if (!this.isFullDetails || !this.isPaidApplyEnabled() || this.form.controls.paid_apply) {
+			return;
+		}
+		this.form.addControl('paid_apply', this.formBuilder.group({}));
+		this.patchPaidApplyGroupFromFormInitialValue();
+	}
+
+	getPaidApplyGroup(): FormGroup {
+		return this.form.get('paid_apply') as FormGroup;
+	}
+
+	private patchPaidApplyGroupFromFormInitialValue(): void {
+		const paidApplyGroup = this.getPaidApplyGroup();
+		const paidApplyValue = this.formInitialValue?.paid_apply;
+		if (!paidApplyGroup?.get('enabled') || !paidApplyValue) {
+			return;
+		}
+		paidApplyGroup.patchValue(
+			{
+				enabled: !!paidApplyValue.enabled,
+				amount: paidApplyValue.amount,
+				currency: paidApplyValue.currency?._id,
+			},
+			{ emitEvent: false },
+		);
+	}
+
+	paidApplyEnabledChanged(): void {
+		const inputValue = this.getPaidApplyGroup()?.get('enabled')?.value;
+		if (inputValue) {
+			this.getPaidApplyGroup()
+				?.get('currency')
+				?.patchValue(this.websiteSettings?.default_currency_obj?._id, { emitEvent: false });
+		}
+	}
+
+	private setPaidApplyCurrencyOptionsFromDocs({ docs }: { docs: Currency[] }): void {
+		if (!this.isPaidApplyEnabled()) {
+			return;
+		}
+		const translatedCurrencyOptions = (docs || []).map((currency: Currency) => ({
+			_id: currency._id,
+			option: this.getFieldTranslation.transform(currency, 'name'),
+		}));
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const defaultCurrency = websiteSettings.default_currency_obj;
+		const isDefaultCurrencyExistsInOptions = translatedCurrencyOptions.some(
+			({ _id }) => _id === defaultCurrency?._id,
+		);
+		let options = translatedCurrencyOptions;
+		if (defaultCurrency?._id && !isDefaultCurrencyExistsInOptions) {
+			options = [
+				{ _id: defaultCurrency._id, option: this.getFieldTranslation.transform(defaultCurrency, 'name') },
+				...translatedCurrencyOptions,
+			];
+		}
+		this.paidApplyCurrencySchema = {
+			...this.paidApplyCurrencySchema,
+			options,
+		};
+		this.ref.detectChanges();
+	}
+
+	private assignDefaultPaidApplyCurrencyIfEmpty({ websiteSettings }: { websiteSettings: WebsiteSettings }): void {
+		const defaultCurrency = websiteSettings.default_currency_obj;
+		if (!defaultCurrency?._id) {
+			return;
+		}
+		const paidGroup = this.getPaidApplyGroup();
+		const currentCurrencyValue = paidGroup?.get('currency')?.value;
+		if (!paidGroup?.get('currency') || isNotNullable(currentCurrencyValue)) {
+			return;
+		}
+		paidGroup.patchValue({ currency: defaultCurrency._id }, { emitEvent: false });
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {

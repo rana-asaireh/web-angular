@@ -1,0 +1,45 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" [isLoading]="isLoading" (submitClicked)="proceedToPayment()">
+	<ng-template #itemTemplate>
+		<div class="summary-card rounded p-3 mb-3 mt-4">
+			<div class="d-flex justify-content-between align-items-center py-2">
+				<span class="text-color fs-14">{{ 'job_seeker.job_title_label' | translate }}</span>
+				<span class="font-weight-bold text-right">{{ jobTitle }}</span>
+			</div>
+			<div class="d-flex justify-content-between align-items-center py-2">
+				<span class="text-color fs-14">{{ 'job_seeker.applicant_name' | translate }}</span>
+				<span class="font-weight-bold text-right">{{ applicantName }}</span>
+			</div>
+			<div class="d-flex justify-content-between align-items-center py-2">
+				<span class="text-color fs-14">{{ 'job_seeker.email_label' | translate }}</span>
+				<span class="font-weight-bold text-right">{{ email }}</span>
+			</div>
+			<div class="d-flex justify-content-between align-items-center py-2">
+				<span class="text-color fs-14">{{ 'job_seeker.application_fee' | translate }}</span>
+				<span class="font-weight-bold text-right">{{ amount | number: '1.2-2' }} {{ currency }}</span>
+			</div>
+			<div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+				<span class="text-color fs-14">{{ 'job_seeker.payment_window' | translate }}</span>
+				<span class="font-weight-bold text-right">{{ 'job_seeker.payment_window_value' | translate }}</span>
+			</div>
+			<div class="d-flex justify-content-between align-items-center pt-2">
+				<span class="font-weight-bolder">{{ 'job_seeker.total_to_pay' | translate }}</span>
+				<span class="font-weight-bolder text-primary fs-16">{{ amount | number: '1.2-2' }} {{ currency }}</span>
+			</div>
+		</div>
+
+		<div class="border rounded p-3 mb-3">
+			<hyr-dynamic-input-painter
+				[inputData]="acknowledgeInput"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+
+		<div class="bg-primary-100 rounded p-3 d-flex align-items-start gap-2">
+			<i class="ri-lock-line text-primary fs-16 flex-shrink-0 mt-1"></i>
+			<div>
+				<p class="font-weight-bolder mb-1 fs-14">{{ 'job_seeker.redirected_to_moyasar_title' | translate }}</p>
+				<p class="text-color fs-12 mb-0">{{ 'job_seeker.redirected_to_moyasar_subtitle' | translate }}</p>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>
