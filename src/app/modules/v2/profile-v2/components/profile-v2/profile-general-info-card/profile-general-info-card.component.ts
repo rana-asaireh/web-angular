@@ -4,7 +4,6 @@ import { JobSeeker, UploadedByAgency } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ApplicationPaymentState } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-profile-general-info-card',
@@ -17,7 +16,6 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 	@Input() showJobTitle = true;
 	@Input() canShowCv = false;
 	@Input() uploadedByAgency: UploadedByAgency | undefined;
-	@Input() paymentState?: ApplicationPaymentState;
 	currentCompany!: WorkExperience;
 
 	constructor(

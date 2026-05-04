@@ -103,12 +103,6 @@
 								<span class="text-primary">#{{ application?.application_reference_id }} </span>
 							</span>
 
-							<hyr-application-payment-status
-								*ngIf="!!application?.payment_state"
-								[paymentState]="application?.payment_state"
-								class="mb-1"
-							></hyr-application-payment-status>
-
 							<span
 								[ngbTooltip]="application?.jobseeker?.full_name"
 								class="font-weight-bold mb-1 text-truncate-md-one-line tooltip-md-none"
@@ -124,7 +118,6 @@
 								{{
 							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
 						application?.jobseeker?.current_city_of_residence?.job_post
-
 
 
 
