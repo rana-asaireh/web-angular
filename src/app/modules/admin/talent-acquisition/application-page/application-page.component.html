@@ -104,6 +104,7 @@
 							</span>
 
 							<hyr-application-payment-status
+								*ngIf="!!application?.payment_state"
 								[paymentState]="application?.payment_state"
 								class="mb-1"
 							></hyr-application-payment-status>
