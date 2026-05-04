@@ -37,6 +37,8 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { decodeHtmlEntities } from '@shared/utilities/string';
+
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -513,7 +515,9 @@ export class JobDetailsV2Component implements OnInit {
 			userData?.full_name || `${userData?.first_name || ''} ${userData?.last_name || ''}`.trim();
 		modalReference.componentInstance.email = userData?.email || '';
 		modalReference.componentInstance.amount = this.jobDetails?.paid_apply?.amount;
-		modalReference.componentInstance.currency = this.jobDetails?.paid_apply?.currency?.abbreviation || '';
+		modalReference.componentInstance.currency = decodeHtmlEntities({
+			str: this.jobDetails?.paid_apply?.currency?.abbreviation || '',
+		});
 	}
 
 	payApplicationFee(): void {
@@ -660,5 +664,9 @@ export class JobDetailsV2Component implements OnInit {
 	setFormattedJobDetails(): void {
 		this.jobDescription = this.getFormattedJobDetail({ key: 'job_description' });
 		this.jobRequirements = this.getFormattedJobDetail({ key: 'job_requirements' });
+	}
+
+	get paidCurrency(): string {
+		return decodeHtmlEntities({ str: this.jobDetails?.paid_apply?.currency?.abbreviation || '' });
 	}
 }
