@@ -152,6 +152,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 				[value],
 			);
 			if (this.addSignature) {
+				result.answer = [value];
 				const signatureModal = this.openSignatureModal();
 				signatureModal.componentInstance.formSubmitted.subscribe({
 					next: (signatureData: SignatureData) => {
