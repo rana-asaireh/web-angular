@@ -958,7 +958,8 @@
             "completed": "Completed",
             "shared_with_approvers": "Shared with approvers",
             "rejected_by_approvers": "Rejected by approvers",
-            "approved": "Approved by approvers"
+            "approved": "Approved by approvers",
+            "cancelled": "Cancelled"
         }
     }
 }
