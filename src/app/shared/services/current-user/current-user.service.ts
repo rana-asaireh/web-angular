@@ -384,10 +384,12 @@ export class CurrentUserService {
 		isLogoutClick = true,
 		withNavigationToAuth = true,
 		path = '/auth',
+		callback,
 	}: {
 		isLogoutClick?: boolean;
 		withNavigationToAuth?: boolean;
 		path?: string;
+		callback?: () => void;
 	}): void {
 		if (isLogoutClick) {
 			this.pushDataLayer({
@@ -403,6 +405,7 @@ export class CurrentUserService {
 						if (withNavigationToAuth) {
 							window.location.href = `${window.location.origin}${path}`;
 						}
+						callback?.();
 					}),
 				)
 				.subscribe();
