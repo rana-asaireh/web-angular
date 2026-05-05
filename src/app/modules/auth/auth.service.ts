@@ -529,6 +529,7 @@ export class AuthService {
 			showDebugInformation: true,
 			strictDiscoveryDocumentValidation: false,
 			loginUrl: ssoProvider.required_fields.login_url,
+			logoutUrl: ssoProvider.required_fields.logout_url,
 			skipIssuerCheck: true,
 			requireHttps: false,
 			postLogoutRedirectUri: ssoProvider.required_fields.post_logout_redirect_url,
@@ -557,12 +558,7 @@ export class AuthService {
 
 	ssoLogout({ ssoProvider }: { ssoProvider: ActiveService }): void {
 		this.configureSso({ ssoProvider });
-		this.oAuthService
-			.loadDiscoveryDocument()
-			.then(() => {
-				this.oAuthService.logOut();
-			})
-			.catch(() => {});
+		this.oAuthService.logOut();
 	}
 
 	/**
