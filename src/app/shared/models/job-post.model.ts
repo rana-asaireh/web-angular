@@ -1,4 +1,3 @@
-import { ApplicationPaymentState } from '@shared/constants/jobs';
 import { JobTemplate } from './job-template.model';
 import { Benefit } from './benefits.model';
 import { Country } from './countries-and-cities.model';
@@ -138,6 +137,15 @@ export interface PaidApplyPayload {
 	enabled: boolean;
 	amount?: number;
 	currency?: string;
+}
+
+export interface PendingPaidApply {
+	awaiting_payment: boolean;
+	invoice_id?: string;
+	checkout_url?: string;
+	invoice_status?: string;
+	expires_at?: string;
+	attempt_updated_at?: string;
 }
 
 export interface JobPost {
@@ -420,7 +428,6 @@ export interface JobPostGETModel {
 	applied?: boolean;
 	my_application?: {
 		_id: string;
-		payment_state?: ApplicationPaymentState;
 	};
 	publishing_date?: Date;
 	requisition_date?: Date;
@@ -475,6 +482,7 @@ export interface JobPostGETModel {
 	job_vacancy_approvers?: FinalApprovers[];
 	type: 'Course' | 'JobPost';
 	paid_apply?: PaidApplyResponse;
+	pending_paid_apply?: PendingPaidApply;
 }
 
 export type InternalHiringType = 'yes' | 'no' | 'both';

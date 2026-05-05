@@ -19,13 +19,6 @@ export const JOB_STATUS_LAN = {
 	[JOB_STATUS.REQUESTED_PENDING]: 'تم الطلب - في انتظار الموافقة',
 };
 
-export const APPLICATION_PAYMENT_STATE = {
-	VERIFIED: 'VERIFIED',
-	PAYMENT_PENDING: 'PAYMENT_PENDING',
-} as const;
-
-export type ApplicationPaymentState = typeof APPLICATION_PAYMENT_STATE[keyof typeof APPLICATION_PAYMENT_STATE];
-
 export const JOBS_TABS = {
 	JOB_REQUISITIONS: 'job_requisitions',
 	PUBLISHED_JOBS: 'published_jobs',

@@ -12,7 +12,11 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 	styleUrls: ['./moyasar-payment-modal.component.scss'],
 })
 export class MoyasarPaymentModalComponent implements OnInit {
-	@Input() jobApplicationId!: string;
+	@Input() applyPayload!: {
+		job_post: string | null;
+		questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
+		source?: string;
+	};
 	@Input() jobTitle!: string;
 	@Input() applicantName!: string;
 	@Input() email!: string;
@@ -58,15 +62,13 @@ export class MoyasarPaymentModalComponent implements OnInit {
 			return;
 		}
 		this.isLoading = true;
-		this.jobSeekerJobsService
-			.createApplicationPaymentInvoice({ jobApplicationId: this.jobApplicationId })
-			.subscribe({
-				next: (response: { url: string }) => {
-					window.location.href = response.url;
-				},
-				error: () => {
-					this.isLoading = false;
-				},
-			});
+		this.jobSeekerJobsService.createApplicationPaymentInvoice({ payload: this.applyPayload }).subscribe({
+			next: ({ url }) => {
+				window.location.href = url;
+			},
+			error: () => {
+				this.isLoading = false;
+			},
+		});
 	}
 }

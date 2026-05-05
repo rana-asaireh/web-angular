@@ -260,14 +260,7 @@
 								(clicked)="applyJob()"
 							></hyr-button>
 							<hyr-button
-								*ngIf="isAppliedButNotPaid"
-								label="job_seeker.pay_application_fee"
-								[loading]="isLoading"
-								[disabled]="isLoading || !canApply"
-								(clicked)="payApplicationFee()"
-							></hyr-button>
-							<hyr-button
-								*ngIf="isAppliedAndPaid"
+								*ngIf="jobDetails?.applied"
 								label="job_seeker.applied_v2"
 								icon="ri-checkbox-circle-fill"
 								type="btn-secondary"
