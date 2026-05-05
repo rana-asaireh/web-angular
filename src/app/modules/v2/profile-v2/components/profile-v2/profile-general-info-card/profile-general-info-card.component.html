@@ -103,7 +103,6 @@
 
 
 
-
 			}}<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
 				>{{ 'others.comma_v4' | translate }} </span
 			>{{ applicantData.current_country_of_residence?.translations?.[currentLanguage]?.job_post
@@ -117,7 +116,6 @@
 		</div>
 		<hyr-user-tag [profile]="applicantData" *ngIf="!applicantData.completed || applicantData?.uploaded_by">
 		</hyr-user-tag>
-		<hyr-application-payment-status [paymentState]="paymentState"></hyr-application-payment-status>
 		<span class="text-primary bg-primary-100 fit-width-content p-2 rounded fs-14" *ngIf="uploadedByAgency">
 			{{ 'job_seeker.agency' | translate }} - {{ uploadedByAgency?.name }}
 		</span>

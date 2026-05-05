@@ -188,7 +188,6 @@ import { RegistrationFormNameComponent } from './components/registration-form-na
 import { DecodeHtmlEntitiesPipe } from './pipes/decode-html-entities/decode-html-entities.pipe';
 import { OnHoldStatusComponent } from './components/on-hold-status/on-hold-status.component';
 import { OrgStructureDetailsComponent } from '@shared/components/org-structure-details/org-structure-details.component';
-import { ApplicationPaymentStatusComponent } from './components/application-payment-status/application-payment-status.component';
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
 import { IconsModule } from '../tabler-icons.module';
@@ -370,7 +369,6 @@ const components = [
 	OnHoldStatusComponent,
 	OrgStructureDetailsComponent,
 	FileUrlPipe,
-	ApplicationPaymentStatusComponent,
 ];
 
 @NgModule({

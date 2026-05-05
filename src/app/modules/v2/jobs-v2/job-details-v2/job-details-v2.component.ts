@@ -5,7 +5,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { APPLICATION_PAYMENT_STATE, JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
+import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
@@ -122,19 +122,8 @@ export class JobDetailsV2Component implements OnInit {
 		);
 	}
 
-	get isAppliedAndPaid(): boolean {
-		return (
-			!!this.jobDetails?.applied &&
-			this.jobDetails?.my_application?.payment_state === APPLICATION_PAYMENT_STATE.VERIFIED
-		);
-	}
-
-	get isAppliedButNotPaid(): boolean {
-		return (
-			this.showPaymentBox &&
-			!!this.jobDetails?.applied &&
-			this.jobDetails?.my_application?.payment_state !== APPLICATION_PAYMENT_STATE.VERIFIED
-		);
+	get isAwaitingPaidApply(): boolean {
+		return !!this.jobDetails?.pending_paid_apply?.awaiting_payment;
 	}
 
 	init(): void {
@@ -382,6 +371,10 @@ export class JobDetailsV2Component implements OnInit {
 				this.currentUserService.redirectToDefaultPage();
 				return;
 			}
+			if (this.isAwaitingPaidApply) {
+				this.openPaymentModal({ payload: { job_post: this.jobId } });
+				return;
+			}
 			this.openApplyingJobsProcessModal();
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
@@ -440,9 +433,13 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(() => {
-			if (this.websiteSettingsData?.enable_paid_job_applications && this.jobDetails?.paid_apply?.enabled) {
-				this.sendApplyRequest(null, (response: { _id: string }) => {
-					this.openPaymentModal({ jobApplicationId: response._id });
+			if (this.showPaymentBox) {
+				const source = this.getJobSource();
+				this.openPaymentModal({
+					payload: {
+						job_post: this.jobId,
+						...(source && { source }),
+					},
 				});
 				return;
 			}
@@ -461,9 +458,14 @@ export class JobDetailsV2Component implements OnInit {
 		this.inputBuilderModalReference.componentInstance.questionnaires = this.jobDetails.questionnaires;
 		this.inputBuilderModalReference.result.then(
 			questionnairesAnswers => {
-				if (this.websiteSettingsData?.enable_paid_job_applications && this.jobDetails?.paid_apply?.enabled) {
-					this.sendApplyRequest(questionnairesAnswers, (response: { _id: string }) => {
-						this.openPaymentModal({ jobApplicationId: response._id });
+				if (this.showPaymentBox) {
+					const source = this.getJobSource();
+					this.openPaymentModal({
+						payload: {
+							job_post: this.jobId,
+							questionnaires: questionnairesAnswers,
+							...(source && { source }),
+						},
 					});
 					return;
 				}
@@ -479,7 +481,6 @@ export class JobDetailsV2Component implements OnInit {
 
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
-		onSuccess?: (response: { _id: string }) => void,
 	): void {
 		this.isLoading = true;
 		const source = this.getJobSource();
@@ -490,12 +491,9 @@ export class JobDetailsV2Component implements OnInit {
 				...(source && { source }),
 			})
 			.subscribe(
-				(response: { _id: string }) => {
+				() => {
 					this.jobDetails.applied = true;
 					this.isLoading = false;
-					if (onSuccess) {
-						onSuccess(response);
-					}
 				},
 				() => {
 					this.isLoading = false;
@@ -503,14 +501,22 @@ export class JobDetailsV2Component implements OnInit {
 			);
 	}
 
-	openPaymentModal({ jobApplicationId }: { jobApplicationId: string }): void {
+	openPaymentModal({
+		payload,
+	}: {
+		payload: {
+			job_post: string | null;
+			questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
+			source?: string;
+		};
+	}): void {
 		const userData = this.currentUserService.getUserData()?.user;
 		const jobTitle =
 			this.jobDetails?.translations?.[this.currentUserLanguage]?.title || this.jobDetails?.basic_details?.title;
 		const modalReference = this.modalService.open(MoyasarPaymentModalComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.jobApplicationId = jobApplicationId;
+		modalReference.componentInstance.applyPayload = payload;
 		modalReference.componentInstance.jobTitle = jobTitle;
 		modalReference.componentInstance.applicantName =
 			userData?.full_name || `${userData?.first_name || ''} ${userData?.last_name || ''}`.trim();
@@ -519,13 +525,6 @@ export class JobDetailsV2Component implements OnInit {
 		modalReference.componentInstance.currency = decodeHtmlEntities({
 			str: this.jobDetails?.paid_apply?.currency?.abbreviation || '',
 		});
-	}
-
-	payApplicationFee(): void {
-		if (!this.jobDetails?.my_application?._id) {
-			return;
-		}
-		this.openPaymentModal({ jobApplicationId: this.jobDetails.my_application._id });
 	}
 
 	openSocialSharePopup(): void {

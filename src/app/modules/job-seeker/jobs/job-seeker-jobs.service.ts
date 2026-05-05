@@ -118,10 +118,16 @@ export class JobSeekerJobsService {
 		);
 	}
 
-	createApplicationPaymentInvoice({ jobApplicationId }: { jobApplicationId: string }): Observable<{ url: string }> {
-		return this.http.post<{ url: string }>(apiPaths.jobSeeker.createApplicationPaymentInvoice, {
-			job_application_id: jobApplicationId,
-		});
+	createApplicationPaymentInvoice({
+		payload,
+	}: {
+		payload: {
+			job_post: string | null;
+			questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
+			source?: string;
+		};
+	}): Observable<{ url: string }> {
+		return this.http.post<{ url: string }>(apiPaths.jobSeeker.createApplicationPaymentInvoice, payload);
 	}
 
 	resetMainInfoArray(): void {
