@@ -751,7 +751,6 @@ export class AuthService {
 					token_expiry_time: expiredTokenTime,
 					token_refresh_enabled: isHandleTokenRefresh,
 				}: WebsiteSettings) => {
-					this.localStorageService.removeSessionStorageItem('routeToRedirect');
 					if (isHandleTokenRefresh) {
 						localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 					}
