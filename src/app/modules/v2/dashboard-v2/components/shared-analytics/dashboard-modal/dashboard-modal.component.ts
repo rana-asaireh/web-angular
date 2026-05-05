@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DashboardTableColumn } from '@shared/models/dashboard-data.model';
+import { DashboardTableColumn, FilterPayload } from '@shared/models/dashboard-data.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -35,6 +35,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() inputsFilterSchema: DynamicInput[] = [];
 	@Output() pageChanged: EventEmitter<[number, string]> = new EventEmitter();
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
+	@Output() exportButtonClicked: EventEmitter<FilterPayload> = new EventEmitter();
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
 	@Input() defaultParams = {};
@@ -201,5 +202,10 @@ export class DashboardModalComponent implements OnInit {
 		if (this.isShowJobTitleInput && this.jobTitle) {
 			this.jobTitleList();
 		}
+	}
+
+	exportToExcel(): void {
+		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
+		this.exportButtonClicked.emit(searchParams);
 	}
 }

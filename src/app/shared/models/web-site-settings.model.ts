@@ -157,6 +157,8 @@ export interface WebsiteSettings {
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	/** When true, hide email/password on `/auth/admin` (SSO-only admin login). Defaults to false. */
+	admin_login_hide_email_password?: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
 	on_hold_email_enabled: boolean;
@@ -201,6 +203,8 @@ export interface WebsiteSettings {
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	disable_export_pdf_in_view_file?: boolean;
+	disable_print_pdf_in_view_file?: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
@@ -216,6 +220,7 @@ export interface WebsiteSettings {
 	selected_checklist_items_under_offer?: string[];
 	selected_evaluation_form_stages_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	restrict_stage_modification_for_recruiters: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;
 		excluded_days: number[];
@@ -225,6 +230,7 @@ export interface WebsiteSettings {
 	enable_recruiter_notification_on_offer_approval: boolean;
 	ai_job_description_generator_enabled?: boolean;
 	allowed_login_methods?: AllowedLoginMethod[];
+	sso_provider?: ActiveService;
 }
 
 export type ScreenVisibility = {

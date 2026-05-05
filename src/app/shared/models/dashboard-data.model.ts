@@ -271,6 +271,7 @@ export interface FilterPayload {
 	term?: string;
 	order?: string;
 	search?: string;
+	user_type?: string;
 }
 
 export interface LastStageJobsResponse {

@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
-import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
+import { DynamicDocument, DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -39,6 +39,9 @@ import { DynamicDocumentInputAnswer } from '@shared/models/dynamic-input.model';
 import { ChecklistItemService } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.service';
 import { DocumentHelperVariablesService } from '@shared/services/document-helper-variables.service';
 import { Translation } from '@shared/models/translations.model';
+import { UsersService } from '../users/services/users.service';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { DATE_WITH_SHORT_DAY_FORMAT } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
@@ -59,6 +62,8 @@ export class DynamicDocumentService {
 		private recaptchaService: RecaptchaService,
 		private checklistItemService: ChecklistItemService,
 		private documentHelperVariablesService: DocumentHelperVariablesService,
+		private usersService: UsersService,
+		private localizedDatePipe: LocalizedDatePipe,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -76,27 +81,6 @@ export class DynamicDocumentService {
 		return this.http.get(
 			apiPaths.admin.dynamicDocuments.getById.replace('{id}', id),
 		) as Observable<DynamicDocument>;
-	}
-
-	deleteDocument(id: string, restore: boolean): Observable<DynamicDocument> {
-		return this.http.delete(
-			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?_restore=' + restore,
-		) as Observable<DynamicDocument>;
-	}
-
-	createDocument(data: DynamicDocument): Observable<DynamicDocument> {
-		return this.http.post(apiPaths.admin.dynamicDocuments.create, data) as Observable<DynamicDocument>;
-	}
-
-	updateDocument(id: string, data: DynamicDocument): Observable<DynamicDocument> {
-		return this.http.put(
-			apiPaths.admin.dynamicDocuments.update.replace('{id}', id),
-			data,
-		) as Observable<DynamicDocument>;
-	}
-
-	getVariables(): Observable<DynamicDocumentVariable[]> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
 	}
 
 	getSignature({ inputAnswer }: { inputAnswer: DynamicDocumentInputAnswer[] }): string {
@@ -149,7 +133,15 @@ export class DynamicDocumentService {
 						const { jobseeker, job_post } = application;
 						const { basic_details, extra_details } = job_post;
 						let documentContent = data.content;
-						const { job_city, job_post_title, job_title_ar } = this.populateJobPostData(job_post);
+						const {
+							job_city,
+							job_post_title,
+							job_title_ar,
+							jobDiscriptionAr,
+							jobRequirementsAr,
+							jobRequirementsEn,
+							jobDiscriptionEn,
+						} = this.populateJobPostData(job_post);
 						const {
 							education_information,
 							custom_fields,
@@ -165,6 +157,10 @@ export class DynamicDocumentService {
 							date_of_birth,
 							marital_status,
 							visa_status,
+							first_name,
+							middle_name,
+							grandfather_name,
+							last_name,
 						} = jobseeker;
 						const { coordinator_name, coordinator_phone_number, translations } = hospital || {};
 						const {
@@ -197,11 +193,27 @@ export class DynamicDocumentService {
 								theme?.logo?.translations?.[lang] || theme?.logo?.logo,
 							);
 						}
-
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: job_post_title },
 							{ name: '${Job_Title_Ar}', value: job_title_ar },
+							{ name: '${Job_Description_Ar}', value: jobDiscriptionAr },
+							{ name: '${Job_Description_En}', value: jobDiscriptionEn },
+							{ name: '${Job_Requirements_Ar}', value: jobRequirementsAr },
+							{ name: '${Job_Requirements_En}', value: jobRequirementsEn },
 							{ name: '${Applicant_Name}', value: full_name },
+							{ name: '${First_Name}', value: first_name },
+							{
+								name: '${Religion}',
+								value: this.usersService.getUserReligion({ jobseeker: application?.jobseeker }),
+							},
+							{ name: '${Father_Name}', value: middle_name },
+							{ name: '${Grandfather_Name}', value: grandfather_name },
+							{ name: '${Last_Name}', value: last_name },
+							{
+								name: '${Full_Name}',
+								value: [first_name, middle_name, grandfather_name, last_name].filter(Boolean).join(' '),
+							},
+
 							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
 							{
 								name: '${Candidate_Nationality}',
@@ -356,6 +368,15 @@ export class DynamicDocumentService {
 								value: this.documentHelperVariablesService.generateSalaryScaleUnitsTable({
 									selectedSalaryScaleUnits: extra_details.salary_scale_units,
 								}),
+							},
+							{
+								name: '${Candidate_Joining_Date}',
+								value: application.joining_date
+									? this.localizedDatePipe.transform(
+											application.joining_date || new Date().toString(),
+											DATE_WITH_SHORT_DAY_FORMAT,
+									  )
+									: '',
 							},
 							{
 								name: '${Short_Candidate_Joining_Time}',
@@ -631,8 +652,20 @@ export class DynamicDocumentService {
 		basic_details?: { title?: string };
 		translations?: Translation;
 	} = {}) {
+		const { job_description: jobDiscriptionAr = '', job_requirements: jobRequirementsAr = '' } =
+			translations?.AR || {};
+		const { job_description: jobDiscriptionEn = '', job_requirements: jobRequirementsEn = '' } =
+			translations?.EN || {};
 		const job_title_ar = translations?.AR?.title || job_post_title;
-		return { job_city, job_post_title, job_title_ar };
+		return {
+			job_city,
+			job_post_title,
+			job_title_ar,
+			jobDiscriptionAr,
+			jobRequirementsAr,
+			jobRequirementsEn,
+			jobDiscriptionEn,
+		};
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {

@@ -14,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 	providedIn: 'root',
 })
 export class ServiceProviderService {
+	optionalFields = ['post_logout_redirect_url'];
 	inputsMap: {
 		[key: string]: ({ key, loginProvider }: { key: string; loginProvider: ServiceProvider }) => DynamicInput;
 	} = {
@@ -42,6 +43,10 @@ export class ServiceProviderService {
 				value: !!loginProvider[key],
 			};
 		},
+		use_backend_for_token_generation: ({ key, loginProvider }) =>
+			this.generateSwitchInput({ key, value: loginProvider.required_fields[key] }),
+		logout_from_sso: ({ key, loginProvider }) =>
+			this.generateSwitchInput({ key, value: loginProvider.required_fields[key] }),
 		default: ({ key, loginProvider }) => {
 			return {
 				key,
@@ -49,7 +54,7 @@ export class ServiceProviderService {
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				value: loginProvider.required_fields[key],
 				validations: {
-					exists: true,
+					exists: !this.optionalFields.includes(key),
 					isPassword: key === TEXT_BOX_INPUT_TYPE.PASSWORD,
 				},
 				answer: [loginProvider.required_fields[key]],

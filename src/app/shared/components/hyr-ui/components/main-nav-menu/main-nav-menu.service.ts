@@ -46,7 +46,7 @@ export class MainNavMenuService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
+			this.currentUserService.isBusinessPartner() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
@@ -119,6 +119,7 @@ export class MainNavMenuService {
 						hasPermission:
 							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
 							(this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isBusinessPartner() ||
 								this.currentUserService.isSiteEmployer() ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -131,7 +132,7 @@ export class MainNavMenuService {
 						link: '/admin/man-power-plan/published-jobs',
 						hasPermission:
 							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB_SCREEN }) &&
-							(this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key) ||
+							(this.currentUserService.isBusinessPartner() ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 								this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 								this.currentUserService.isSuperAdmin() ||
@@ -550,7 +551,9 @@ export class MainNavMenuService {
 					{
 						title: 'settings.admin.companies',
 						link: '/admin/companies',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
+						hasPermission:
+							isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.COMPANIES }) &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.COMPANIES_LIST),
 					},
 					{
 						title: 'settings.admin.access_requests.access_requests',
@@ -1441,7 +1444,6 @@ export class MainNavMenuService {
 	}
 
 	canBusinessPartnerViewSharedOffers(): boolean {
-		const isBusinessPartner = this.currentUserService.hasFixedRole(FIXED_ROLES.business_partner?.key);
 		const hasOtherRoles =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
@@ -1450,7 +1452,7 @@ export class MainNavMenuService {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
-		if (isBusinessPartner && !hasOtherRoles) {
+		if (this.currentUserService.isBusinessPartner() && !hasOtherRoles) {
 			return false;
 		}
 		return true;

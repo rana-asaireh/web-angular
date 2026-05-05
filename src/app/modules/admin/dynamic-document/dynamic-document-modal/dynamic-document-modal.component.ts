@@ -23,6 +23,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
 	@Input() addSignature = false;
+	@Input() allowSaveForLater = true;
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	@Input() isLoading = false;
@@ -151,6 +152,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 				[value],
 			);
 			if (this.addSignature) {
+				result.answer = [value];
 				const signatureModal = this.openSignatureModal();
 				signatureModal.componentInstance.formSubmitted.subscribe({
 					next: (signatureData: SignatureData) => {

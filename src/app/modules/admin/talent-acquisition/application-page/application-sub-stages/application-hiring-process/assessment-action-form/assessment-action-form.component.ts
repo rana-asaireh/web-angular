@@ -11,7 +11,7 @@ import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { combineLatest } from 'rxjs';
-import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
+import { AssessmentsService } from '@shared/services/assessments/assessments.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';

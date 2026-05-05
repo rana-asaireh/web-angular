@@ -4,7 +4,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AssessmentSubmission, AssessmentSubmissionAnswer } from '@shared/models/assessment.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
+import { AssessmentsService } from '@shared/services/assessments/assessments.service';
 
 import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 

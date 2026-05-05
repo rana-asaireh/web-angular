@@ -13,20 +13,25 @@ import { FilterCustomizationComponent } from './filter-customization/filter-cust
 import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 import { TechnicalSupportSettingsComponent } from './technical-support-settings/technical-support-settings.component';
 import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange-rate/currency-exchange-rate.component';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
 	{ path: 'landing', component: DynamicPagesSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
-	{ path: 'technical-support', component: TechnicalSupportSettingsComponent },
-	{ path: 'currency-rates', component: CurrencyExchangeRateComponent },
+	{
+		path: 'technical-support',
+		component: TechnicalSupportSettingsComponent,
+		canActivate: [NewVersionNavigationGuard],
+	},
+	{ path: 'currency-rates', component: CurrencyExchangeRateComponent, canActivate: [NewVersionNavigationGuard] },
 	{ path: 'login-providers', component: LoginProvidersComponent },
 	{ path: 'login-settings', component: LoginSettingsComponent },
 	{
 		path: 'form-builder',
 		loadChildren: () => import('./form-builder/form-builder.module').then(m => m.FormBuilderModule),
 	},
-	{ path: 'languages', component: SystemLanguagesComponent },
+	{ path: 'languages', component: SystemLanguagesComponent, canActivate: [NewVersionNavigationGuard] },
 	{
 		path: 'cv-customization',
 		component: CvCustomizationComponent,

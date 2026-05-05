@@ -626,6 +626,7 @@
         "application_ranked_successfully": "تم تصنيف الطلب بنجاح",
         "view_documents": "عرض الوثائق",
         "move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية",
+        "move_candidate_to_unsuccessful_stage": "نقل المرشح إلى المرحلة الغير الناجحة",
         "save_item": "احفظ العنصر",
         "questionnaires": "الاستبيانات",
         "current_stage": "المرحلة الحالية",

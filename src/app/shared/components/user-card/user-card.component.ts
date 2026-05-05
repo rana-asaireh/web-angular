@@ -14,6 +14,7 @@ import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
 import { GlobalSyncService } from '@shared/services/global-sync.service';
+import { LOGIN_SOURCE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -140,19 +141,32 @@ export class UserCardComponent implements OnInit {
 		const uaePassEnabledAndUserHasUaeProfileId = !!(
 			this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id
 		);
+		const logoutFromSso =
+			user.user.login_source === LOGIN_SOURCE.SSO &&
+			this.websiteSettings.sso_provider?.required_fields?.logout_from_sso;
 		this.socketService.disconnectSocket();
 		this.currentUserService.handleUserLoggingOut({
-			withNavigationToAuth: !uaePassEnabledAndUserHasUaeProfileId,
+			withNavigationToAuth: !uaePassEnabledAndUserHasUaeProfileId && !logoutFromSso,
 			path: this.currentUserService.getUserAuthenticationPage(),
 		});
 		if (uaePassEnabledAndUserHasUaeProfileId) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		}
+		if (logoutFromSso && this.websiteSettings.sso_provider) {
+			this.authService.ssoLogout({ ssoProvider: this.websiteSettings.sso_provider });
+		}
 	}
 
 	switchUser(): void {
-		this.authService.toggleUser().subscribe();
-		this.globalSync.broadcast('user-type-change');
+		this.authService.toggleUser().subscribe({
+			next: () => {
+				this.globalSync.broadcast('auth-change', {
+					redirectTo: this.currentUserService.getUserDefaultPage(),
+					userType: this.currentUserService.getUserType(),
+				});
+			},
+			error: err => console.error('Switch user failed', err),
+		});
 	}
 
 	dropDownButtonClicked(dropdown: NgbDropdown): void {

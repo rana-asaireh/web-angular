@@ -59,6 +59,7 @@ export const apiPaths = {
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
 		switchToUsersDelegations: environment.apiPath + '/admins/switch',
+		ssoTokenGeneration: `${environment.apiPath}/auth/generate-sso-token`,
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
 			login: environment.apiPath + '/auth/saml-login',
@@ -719,7 +720,7 @@ export const apiPaths = {
 			categories: `${environment.apiPath}/dictionary/categories`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
-			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			uploadTranslationsData: `${environment.apiPath}/v1/dictionary/upload-template`,
 			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {

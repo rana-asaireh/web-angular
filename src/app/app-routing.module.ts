@@ -30,11 +30,10 @@ import { TalentHubSubmissionComponent } from '@v2/static-pages/talent-hub-submis
 // import { DelegationFeatureGuard } from './app-guards/delegation-feature.guard';
 import { TalentHubEmployersComponent } from '@v2/static-pages/talent-hub-employers/talent-hub-employers.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
-import { BannedCandidatesGuard } from '@modules/admin/banned-candidates/banned-candidates.guard';
-import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 import { ScreenVisibilityGuard } from '@shared/guards/screen-visibility.guard';
 import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 import { HiringProgramGuard } from '@modules/v2/hiring-program/guards/hiring-program.guard';
+import { IsAdminOrCompanyGuard } from '@modules/admin/guards/is-admin-or-company.guard';
 
 const routes: Routes = [
 	{
@@ -83,89 +82,61 @@ const routes: Routes = [
 	{
 		path: 'admin',
 		component: AdminLayoutComponent,
-		canActivate: [AuthenticatedGuard, IsAdminGuard],
+		canActivate: [AuthenticatedGuard, IsAdminOrCompanyGuard],
 		children: [
 			{
 				path: 'dashboard',
 				loadChildren: () =>
 					import('./modules/v2/dashboard-v2/dashboard-v2.module').then(m => m.DashboardV2Module),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.DASHBOARD },
 			},
 			{
-				path: 'users',
-				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-
-			{
-				path: 'access-requests',
-				canActivate: [NewVersionNavigationGuard, ScreenVisibilityGuard],
-				loadChildren: () =>
-					import('src/app/modules/v2/admin-access-requests/admin-access-requests.module').then(
-						m => m.AdminAccessRequestsModule,
-					),
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
 				path: 'hiring-program',
-				canActivate: [HiringProgramGuard, ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, HiringProgramGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 				loadChildren: () =>
 					import('./modules/v2/hiring-program/hiring-program.module').then(m => m.HiringProgramModule),
 			},
 			{
-				path: 'roles',
-				loadChildren: () => import('./modules/admin/roles/roles.module').then(m => m.RolesModule),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
 				path: 'dropdown-values',
 				loadChildren: () =>
 					import('./modules/admin/dropdown-values/dropdown-values.module').then(m => m.DropdownValuesModule),
-				canActivate: [IsNotEmployerSystemGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'settings',
-				loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, IsNotEmployerSystemGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'org-structure',
 				loadChildren: () =>
 					import('./modules/admin/org-structure/org-structure.module').then(m => m.OrgStructureModule),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'evaluation-form',
 				loadChildren: () =>
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'inviews',
 				loadChildren: () => import('./modules/v2/inviews/inviews.module').then(m => m.InviewsModule),
-				canActivate: [InviewsGuard, ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, InviewsGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'survey-builder',
 				loadChildren: () =>
 					import('./modules/admin/survey-builder/survey-builder.module').then(m => m.SurveyBuilderModule),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'offer-settings',
 				loadChildren: () =>
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
@@ -179,21 +150,21 @@ const routes: Routes = [
 				path: 'job-templates',
 				loadChildren: () =>
 					import('./modules/admin/job-templates/job-templates.module').then(m => m.JobTemplatesModule),
-				canActivate: [IsNotSiteManagerSystemGuard, ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, IsNotSiteManagerSystemGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'stages-builder',
 				loadChildren: () =>
 					import('./modules/admin/stages-builder/stages-builder.module').then(m => m.StagesBuilderModule),
-				canActivate: [ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'man-power-plan',
 				loadChildren: () =>
 					import('./modules/admin/man-power-plan/man-power-plan.module').then(m => m.ManPowerPlanModule),
-				canActivate: [IsNotSiteManagerSystemGuard, ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, IsNotSiteManagerSystemGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.JOB },
 			},
 			{
@@ -202,39 +173,6 @@ const routes: Routes = [
 					import('./modules/admin/talent-acquisition/talent-acquisition.module').then(
 						m => m.TalentAcquisitionModule,
 					),
-			},
-			{
-				path: 'job-question-builder',
-				loadChildren: () =>
-					import('./modules/admin/job-questions-builder/job-questions-builder.module').then(
-						m => m.JobQuestionsBuilderModule,
-					),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'reminders',
-				loadChildren: () => import('./modules/v2/reminder-v2/reminder-v2.module').then(m => m.RemindersModule),
-				canActivate: [IsNotEmployerSystemGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'job-extra-fields',
-				loadChildren: () =>
-					import('./modules/admin/job-extra-fields/job-extra-fields.module').then(
-						m => m.JobExtraFieldsModule,
-					),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'exportable-fields',
-				loadChildren: () =>
-					import('./modules/admin/exportable-fields/exportable-fields.module').then(
-						m => m.JobExportableFieldsModule,
-					),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
 			},
 			{
 				path: 'dictionary',
@@ -246,18 +184,12 @@ const routes: Routes = [
 			{
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
-				canActivate: [IsDefaultSystemGuard, ScreenVisibilityGuard],
+				canActivate: [IsAdminGuard, IsDefaultSystemGuard, ScreenVisibilityGuard],
 				data: { screenKey: SCREEN_KEYS.AGENCIES },
 			},
 			{
-				path: 'visa-management',
-				loadChildren: () =>
-					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
 				path: 'internal-database',
+				canActivate: [IsAdminGuard],
 				loadChildren: () =>
 					import('./modules/admin/internal-database/internal-database.module').then(
 						m => m.InternalDatabaseModule,
@@ -265,71 +197,24 @@ const routes: Routes = [
 			},
 			{
 				path: 'internal-data-hub',
+				canActivate: [IsAdminGuard],
 				loadChildren: () =>
 					import('./modules/v2/internal-data-hub/internal-data-hub.module').then(
 						m => m.InternalDataHubModule,
 					),
 			},
 			{
-				path: 'dynamic-documents',
-				loadChildren: () =>
-					import('./modules/admin/dynamic-document/dynamic-documents.module').then(
-						m => m.DynamicDocumentsModule,
-					),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'assessment-builder',
-				loadChildren: () =>
-					import('./modules/admin/assessment-builder/assessment-builder.module').then(
-						m => m.AssessmentBuilderModule,
-					),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'sorting-criteria',
-				loadChildren: () =>
-					import('./modules/admin/sorting-criteria/sorting-criteria.module').then(
-						m => m.SortingCriteriaModule,
-					),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
-				path: 'audit-log',
-				loadChildren: () => import('./modules/admin/audit-log/audit-log.module').then(m => m.AuditLogModule),
-				canActivate: [IsNotEmployerSystemGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
 				path: 'career-fair-events',
 				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
-				canActivate: [CareerFairGuard],
-			},
-			{
-				path: 'banned-candidates',
-				loadChildren: () =>
-					import('./modules/admin/banned-candidates/banned-candidates.module').then(
-						m => m.BannedCandidatesModule,
-					),
-				canActivate: [BannedCandidatesGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
+				canActivate: [IsAdminGuard, CareerFairGuard],
 			},
 			{
 				path: 'multi-employer',
 				loadChildren: () =>
 					import('./modules/v2/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
-				canActivate: [IsSiteManagerGuard],
+				canActivate: [IsAdminGuard, IsSiteManagerGuard],
 			},
-			{
-				path: 'extra-fields',
-				loadChildren: () =>
-					import('./modules/v2/extra-fields-v2/extra-fields-v2.module').then(m => m.ExtraFieldsV2Module),
-				canActivate: [IsNotEmployerSystemGuard, ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
+
 			// TODO:Delegation Transactions
 			// {
 			// 	path: 'delegation-transactions',
@@ -341,14 +226,8 @@ const routes: Routes = [
 			// },
 
 			{
-				path: 'job-settings',
-				loadChildren: () =>
-					import('./modules/v2/jobs-v2/job-settings/job-settings.module').then(m => m.JobSettingsModule),
-				canActivate: [ScreenVisibilityGuard],
-				data: { screenKey: SCREEN_KEYS.SETTINGS },
-			},
-			{
 				path: 'no-permission',
+				canActivate: [IsAdminGuard],
 				component: PermissionWarningComponent,
 			},
 		],

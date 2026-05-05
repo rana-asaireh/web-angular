@@ -75,7 +75,7 @@ import { SocialButtonsContentComponent } from './components/social-buttons/socia
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
-import { ExportableFieldCardComponent } from '@modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
+import { ExportableFieldCardComponent } from './components/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { EditorModule, TINYMCE_SCRIPT_SRC } from '@tinymce/tinymce-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
 import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
@@ -191,6 +191,7 @@ import { OrgStructureDetailsComponent } from '@shared/components/org-structure-d
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
 import { IconsModule } from '../tabler-icons.module';
+import { OAuthModule } from 'angular-oauth2-oidc';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -390,6 +391,7 @@ const components = [
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
 		IconsModule,
+		OAuthModule.forRoot(),
 	],
 	providers: [
 		NgbActiveModal,

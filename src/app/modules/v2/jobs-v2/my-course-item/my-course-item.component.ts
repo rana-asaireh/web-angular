@@ -147,7 +147,7 @@ export class MyCourseItemComponent implements OnInit {
 	}
 
 	viewUploadedDocuments(): void {
-		this.talentAcquisitionService.viewUploadedDocuments({ applicationId: this.courseItem._id });
+		this.talentAcquisitionService.viewUploadedDocuments({ application: this.courseItem });
 	}
 
 	openUpdateJoiningDateModal(): void {
