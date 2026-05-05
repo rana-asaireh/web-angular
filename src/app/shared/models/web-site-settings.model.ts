@@ -229,6 +229,7 @@ export interface WebsiteSettings {
 	shl_settings: ActiveService;
 	enable_recruiter_notification_on_offer_approval: boolean;
 	ai_job_description_generator_enabled?: boolean;
+	allowed_login_methods?: AllowedLoginMethod[];
 	sso_provider?: ActiveService;
 }
 
@@ -272,4 +273,10 @@ export interface MaintenanceDetails {
 export interface MaintenanceDetailsMessage {
 	AR: string;
 	EN: string;
+}
+
+export interface AllowedLoginMethod {
+	user_types: string[];
+	method: string;
+	allowed_users: { _id: string; email: string }[];
 }

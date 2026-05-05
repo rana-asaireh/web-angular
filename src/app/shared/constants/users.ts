@@ -6,6 +6,9 @@ export const USER_TYPES = {
 	SYSTEM: 'SystemUser',
 	OFFICER: 'Officer',
 };
+
+export const CLIENT_USER_TYPE = 'Client';
+
 export const LOGIN_USER_TYPES = {
 	ADMIN: 'admin-login',
 };

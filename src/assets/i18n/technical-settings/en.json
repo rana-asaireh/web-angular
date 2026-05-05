@@ -229,6 +229,20 @@
             "logout_from_sso": "Logout from SSO",
             "post_logout_redirect_url": "Post Logout Redirect URL"
         },
+        "login_settings": {
+            "title": "Login Settings"
+        },
+        "login_method_restrictions": {
+            "title": "Login Method Restrictions",
+            "description": "Configure which login methods are allowed for each user type. Unchecking a method will prevent users of that type from using it to sign in.",
+            "user_type": "User Type",
+            "login_method": "Login Method",
+            "allowed_user_types": "Allowed User Types",
+            "allowed_users": "Allowed Users",
+            "methods": {
+                "email_password": "Email & Password"
+            }
+        },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
         "currency_exchange_url": "Currency Exchange Url",
