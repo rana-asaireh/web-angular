@@ -105,6 +105,7 @@ export const OLD_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	DASHBOARD_JOB_REQUISITION: '/admin/dashboard/job-requisitions',
 	DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
 };
 
@@ -212,6 +213,7 @@ export const NEW_PATHS = {
 
 	// System Admin
 	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	DASHBOARD_JOB_REQUISITION: '/dashboard/job-requisitions',
 	DASHBOARD_CANDIDATE_ANALYTICS: '/dashboard/candidate-analytics',
 };
 
@@ -320,5 +322,6 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 
 	// System Admin
 	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
+	[OLD_PATHS.DASHBOARD_JOB_REQUISITION]: NEW_PATHS.DASHBOARD_JOB_REQUISITION,
 	[OLD_PATHS.DASHBOARD_CANDIDATE_ANALYTICS]: NEW_PATHS.DASHBOARD_CANDIDATE_ANALYTICS,
 };

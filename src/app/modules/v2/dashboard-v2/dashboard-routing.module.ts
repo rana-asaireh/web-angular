@@ -24,7 +24,7 @@ const routes: Routes = [
 				path: 'job-requisitions',
 				loadChildren: () =>
 					import('./components/job-requisitions/job-requisitions.module').then(m => m.JobRequisitionsModule),
-				canActivate: [RequisitionDashboardGuard],
+				canActivate: [RequisitionDashboardGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'candidate-analytics',
