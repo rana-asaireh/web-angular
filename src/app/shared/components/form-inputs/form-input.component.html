@@ -204,17 +204,14 @@
 		<span>
 			{{ input.config?.hint | getFieldTranslation }}
 		</span>
-		<span>
 			<a
 				*ngIf="input.config?.hint?.link as hintLink"
 				[href]="hintLink"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="ml-1 fw-bold"
 			>
 				{{ 'settings.form_builder.hint_read_more' | translate }}
 			</a>
-		</span>
 	</div>
 	<!--Validation messages-->
 	<div *ngIf="!input.config?.isDisabled" class="fs-11">
