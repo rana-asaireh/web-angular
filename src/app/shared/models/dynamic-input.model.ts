@@ -296,4 +296,5 @@ export interface DynamicDocumentInputAnswer {
 export interface FieldHint {
 	name: string;
 	translations: Translation;
+	link?: string;
 }

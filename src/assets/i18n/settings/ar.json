@@ -1743,6 +1743,8 @@
         "form_builder": {
             "hint_ar":"تلميح الحقل بالعربية",
             "hint_en":"تلميح الحقل بالإنجليزية",
+            "hint_link":"رابط التلميح",
+            "hint_read_more":"اقرأ المزيد",
             "internal_data_hub":"مركز البيانات الداخلي",
             "visibility" : "الرؤية",
             "visible_to_internal_data_hub_view" : "مرئي لمركز البيانات الداخلي",

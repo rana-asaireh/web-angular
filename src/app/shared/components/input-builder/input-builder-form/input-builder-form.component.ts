@@ -42,6 +42,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JoiningDateModalComponent } from '@modules/admin/stages-builder/joining-date-modal/joining-date-modal.component';
 import { IJoiningDatesChanged } from '@shared/models/stages.model';
+import { HTTP_URL_PATTERN } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -177,6 +178,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	inputLabelEn: DynamicInput | undefined;
 	inputHintEn?: DynamicInput;
 	inputHintAr?: DynamicInput;
+	inputHintLink?: DynamicInput;
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
@@ -552,6 +554,21 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			label: 'settings.form_builder.hint_ar',
 			answer: AR.name || '',
 		});
+		this.inputHintLink = {
+			key: 'inputHintLink',
+			label: 'settings.form_builder.hint_link',
+			...(this.inputData?.config?.hint?.link && {
+				answer: [this.inputData?.config?.hint?.link],
+			}),
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			placeholder: 'others.enter_v2',
+			validations: {
+				pattern: HTTP_URL_PATTERN,
+			},
+			config: {
+				removeControllerOnDestroy: true,
+			},
+		};
 	}
 
 	get isJoiningDate(): boolean {
