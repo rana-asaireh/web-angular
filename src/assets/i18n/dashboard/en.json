@@ -343,6 +343,7 @@
         "no_of_applications": "{{noOfApplications}} Applications",
         "job_seekers": "Job seekers",
         "job_seekers_registration_analysis": "Job Seekers Registration Analysis",
-        "others": "others"
+        "others": "others",
+        "generating_report": "Generating report, it will be sent to your email"
 }
 }
