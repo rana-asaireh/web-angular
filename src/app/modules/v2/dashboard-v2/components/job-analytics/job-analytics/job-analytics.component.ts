@@ -324,6 +324,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	isSiteMangerSystem = false;
 	DASHBOARD_JOB_STATUS = DASHBOARD_JOB_STATUS;
 	DASHBOARD_JOB_SECTIONS = DASHBOARD_JOB_SECTIONS;
+	exportingFunnelAnalytics = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -954,6 +955,31 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		} else {
 			this.submitExportRequest();
 		}
+	}
+
+	exportFunnelAnalyticsToExcel(): void {
+		this.exportingFunnelAnalytics = true;
+		this.generateSectionsParams();
+		const params = objectWithoutNullableDataV2({
+			...this.generateDataAnalyticsParams({ params: { ...this.route.snapshot.queryParams } }),
+			...this.sectionsParams.funnelAnalytics,
+		});
+		this.dashboardV2Service
+			.exportToExcel({
+				path: apiPaths.dashboard.exportFunnelAnalytics,
+				params,
+			})
+			.subscribe(
+				() => {
+					this.toastService.showToastMessage({
+						message: this.translateService.instant('dashboard.generating_report'),
+					});
+					this.exportingFunnelAnalytics = false;
+				},
+				() => {
+					this.exportingFunnelAnalytics = false;
+				},
+			);
 	}
 
 	submitExportRequest(stageTemplates?: string[]): void {
