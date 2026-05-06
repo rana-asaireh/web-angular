@@ -970,12 +970,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				params,
 			})
 			.subscribe(
-				(res: any) => {
+				() => {
 					this.toastService.showToastMessage({
-						message:
-							res?.message ||
-							res?.msg ||
-							this.translateService.instant('dashboard.export_dashboard_to_excel'),
+						message: this.translateService.instant('dashboard.generating_report'),
 					});
 					this.exportingFunnelAnalytics = false;
 				},
