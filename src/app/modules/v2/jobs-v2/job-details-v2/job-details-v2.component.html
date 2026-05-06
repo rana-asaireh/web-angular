@@ -4,8 +4,8 @@
 		<hyr-back *ngIf="!isNewWindowTab"></hyr-back>
 	</div>
 
-	<div class="row row-gap-2">
-		<div [ngClass]="showPaymentBox ? 'col-12 col-md-8' : 'col-12'">
+	<div class="d-flex flex-wrap no-gutters row-gap-2 justify-content-between mx-n2">
+		<div class="px-2" [ngClass]="showPaymentBox ? 'col-12 col-md-8 p-0' : 'col-12'">
 			<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
@@ -229,7 +229,10 @@
 			</hyr-primary-card-wrapper>
 		</div>
 
-		<div class="col-12 col-md-4 pl-md-0" *ngIf="showPaymentBox">
+		<div
+			class="col-12 col-md-4 px-2"
+			*ngIf="showPaymentBox"
+		>
 			<hyr-primary-card-wrapper
 				[showHeader]="false"
 				[withPrimaryBorder]="true"
