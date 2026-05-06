@@ -196,16 +196,26 @@
 	</div>
 
 	<!-- Hint message -->
-	<div *ngIf="this.input.config?.custom_hint" class="text-secondary fs-11 mt-1">
-		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
+	<div *ngIf="input.config?.custom_hint" class="text-secondary fs-11 mt-1">
+		{{ input.config?.custom_hint | translate }} {{ input.config?.custom_hint_variable }}
 	</div>
 	<!-- Hint translations message -->
-	<hyr-text
-		*ngIf="this.input.config?.hint?.name"
-		[text]="this.input.config?.hint | getFieldTranslation"
-		[withTruncate]="false"
-		class="text-secondary fs-11 mt-1 text-pre-line"
-	></hyr-text>
+	<div *ngIf="input.config?.hint?.name" class="text-secondary fs-11 mt-1 text-pre-line">
+		<span>
+			{{ input.config?.hint | getFieldTranslation }}
+		</span>
+		<span>
+			<a
+				*ngIf="input.config?.hint?.link as hintLink"
+				[href]="hintLink"
+				rel="noopener noreferrer"
+				target="_blank"
+				class="ml-1 fw-bold"
+			>
+				{{ 'settings.form_builder.hint_read_more' | translate }}
+			</a>
+		</span>
+	</div>
 	<!--Validation messages-->
 	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div
