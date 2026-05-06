@@ -116,7 +116,7 @@ export class JobDetailsV2Component implements OnInit {
 
 	get showPaymentBox(): boolean {
 		return (
-			this.isJobSeeker &&
+			(this.isJobSeeker || !this.isCurrentUserLoggedIn) &&
 			!!this.websiteSettingsData?.enable_paid_job_applications &&
 			!!this.jobDetails?.paid_apply?.enabled
 		);
