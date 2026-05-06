@@ -6,6 +6,7 @@ import { DashboardV2WrapperComponent } from './dashboard-v2-wrapper/dashboard-v2
 import { AnalyticsDashboardGuard } from '../../admin/dashboard/guards/analytics-dashboard.guard';
 import { RequisitionDashboardGuard } from '../../admin/dashboard/guards/requisition-dashboard.guard';
 import { CandidateAnalyticsDashboardGuard } from '../../admin/dashboard/guards/candidate-analytics.guard';
+import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
 	{
@@ -23,7 +24,7 @@ const routes: Routes = [
 				path: 'job-requisitions',
 				loadChildren: () =>
 					import('./components/job-requisitions/job-requisitions.module').then(m => m.JobRequisitionsModule),
-				canActivate: [RequisitionDashboardGuard],
+				canActivate: [RequisitionDashboardGuard, NewVersionNavigationGuard],
 			},
 			{
 				path: 'candidate-analytics',
@@ -31,7 +32,7 @@ const routes: Routes = [
 					import('./components/candidate-analytics/candidate-analytics.module').then(
 						m => m.CandidateAnalyticsModule,
 					),
-				canActivate: [CandidateAnalyticsDashboardGuard],
+				canActivate: [CandidateAnalyticsDashboardGuard, NewVersionNavigationGuard],
 			},
 		],
 		canActivate: [DashboardGuard],
