@@ -27,7 +27,7 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
-
+import { MoyasarPaymentModalComponent } from '@shared/components/moyasar-payment-modal/moyasar-payment-modal.component';
 import { ExtraField } from '@shared/models/extra-field.model';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
@@ -37,6 +37,8 @@ import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pip
 import { DynamicPageService } from '@modules/v2/static-pages/services/dynamic-page.service';
 import { INTERNAL_HIRING_REFERENCES } from '@shared/constants/general';
 import { ProfileService } from '@modules/v2/profile-v2/services/profile.service';
+import { decodeHtmlEntities } from '@shared/utilities/string';
+
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -110,6 +112,18 @@ export class JobDetailsV2Component implements OnInit {
 	jobRequirements = '';
 	isHiringManager = false;
 	isJobPublished = false;
+
+	get showPaymentBox(): boolean {
+		return (
+			(this.isJobSeeker || !this.isCurrentUserLoggedIn) &&
+			!!this.websiteSettingsData?.enable_paid_job_applications &&
+			!!this.jobDetails?.paid_apply?.enabled
+		);
+	}
+
+	get isAwaitingPaidApply(): boolean {
+		return !!this.jobDetails?.pending_paid_apply?.awaiting_payment;
+	}
 
 	init(): void {
 		this.setFormattedJobDetails();
@@ -356,6 +370,10 @@ export class JobDetailsV2Component implements OnInit {
 				this.currentUserService.redirectToDefaultPage();
 				return;
 			}
+			if (this.isAwaitingPaidApply) {
+				this.openPaymentModal({ payload: { job_post: this.jobId } });
+				return;
+			}
 			this.openApplyingJobsProcessModal();
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
@@ -414,6 +432,16 @@ export class JobDetailsV2Component implements OnInit {
 		});
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(() => {
+			if (this.showPaymentBox) {
+				const source = this.getJobSource();
+				this.openPaymentModal({
+					payload: {
+						job_post: this.jobId,
+						...(source && { source }),
+					},
+				});
+				return;
+			}
 			this.isLoading = true;
 			this.sendApplyRequest();
 		});
@@ -429,6 +457,17 @@ export class JobDetailsV2Component implements OnInit {
 		this.inputBuilderModalReference.componentInstance.questionnaires = this.jobDetails.questionnaires;
 		this.inputBuilderModalReference.result.then(
 			questionnairesAnswers => {
+				if (this.showPaymentBox) {
+					const source = this.getJobSource();
+					this.openPaymentModal({
+						payload: {
+							job_post: this.jobId,
+							questionnaires: questionnairesAnswers,
+							...(source && { source }),
+						},
+					});
+					return;
+				}
 				this.sendApplyRequest(questionnairesAnswers);
 			},
 			() => {},
@@ -459,6 +498,32 @@ export class JobDetailsV2Component implements OnInit {
 					this.isLoading = false;
 				},
 			);
+	}
+
+	openPaymentModal({
+		payload,
+	}: {
+		payload: {
+			job_post: string | null;
+			questionnaires?: { _id: string; name: string; questions: DynamicInput[] }[];
+			source?: string;
+		};
+	}): void {
+		const userData = this.currentUserService.getUserData()?.user;
+		const jobTitle =
+			this.jobDetails?.translations?.[this.currentUserLanguage]?.title || this.jobDetails?.basic_details?.title;
+		const modalReference = this.modalService.open(MoyasarPaymentModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.applyPayload = payload;
+		modalReference.componentInstance.jobTitle = jobTitle;
+		modalReference.componentInstance.applicantName =
+			userData?.full_name || `${userData?.first_name || ''} ${userData?.last_name || ''}`.trim();
+		modalReference.componentInstance.email = userData?.email || '';
+		modalReference.componentInstance.amount = this.jobDetails?.paid_apply?.amount;
+		modalReference.componentInstance.currency = decodeHtmlEntities({
+			str: this.jobDetails?.paid_apply?.currency?.abbreviation || '',
+		});
 	}
 
 	openSocialSharePopup(): void {
@@ -598,5 +663,9 @@ export class JobDetailsV2Component implements OnInit {
 	setFormattedJobDetails(): void {
 		this.jobDescription = this.getFormattedJobDetail({ key: 'job_description' });
 		this.jobRequirements = this.getFormattedJobDetail({ key: 'job_requirements' });
+	}
+
+	get paidCurrency(): string {
+		return decodeHtmlEntities({ str: this.jobDetails?.paid_apply?.currency?.abbreviation || '' });
 	}
 }

@@ -44,7 +44,17 @@ export class NextJsIntegrationService {
 		rememberMe: boolean;
 	}): Observable<void> {
 		const { token, refresh_token, user } = userData;
-		const { _id: id, email, first_name, last_name, full_name, profile_picture, type, completed, login_source } = user;
+		const {
+			_id: id,
+			email,
+			first_name,
+			last_name,
+			full_name,
+			profile_picture,
+			type,
+			completed,
+			login_source,
+		} = user;
 		return this.setCookie({
 			cookieName: 'CURRENT_USER',
 			cookieValue: {

@@ -4,209 +4,283 @@
 		<hyr-back *ngIf="!isNewWindowTab"></hyr-back>
 	</div>
 
-	<hyr-primary-card-wrapper [showHeader]="false">
-		<ng-template #itemTemplate>
-			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
-				<div *ngIf="!isLoadingData" class="mb-3 mb-md-0">
-					<div
-						class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
-						*ngIf="!isMultiEmployer"
-					>
-						<hyr-logo
-							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
-							[clickable]="false"
-						></hyr-logo>
-					</div>
-					<div class="mt-2">
-						<hyr-job-post-number
-							*ngIf="jobDetails?.job_post_number"
-							[jobPostNumber]="jobDetails?.job_post_number"
-						></hyr-job-post-number>
-					</div>
+	<div class="d-flex flex-wrap no-gutters row-gap-2 justify-content-between mx-n2">
+		<div class="px-2" [ngClass]="showPaymentBox ? 'col-12 col-md-8' : 'col-12'">
+			<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
+						<div *ngIf="!isLoadingData" class="mb-3 mb-md-0">
+							<div
+								class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
+								*ngIf="!isMultiEmployer"
+							>
+								<hyr-logo
+									[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
+									[clickable]="false"
+								></hyr-logo>
+							</div>
+							<div class="mt-2">
+								<hyr-job-post-number
+									*ngIf="jobDetails?.job_post_number"
+									[jobPostNumber]="jobDetails?.job_post_number"
+								></hyr-job-post-number>
+							</div>
 
-					<div
-						class="mb-2 text-color fs-24 text-wrap text-capitalize"
-						[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"
-						placement="top"
-					>
-						{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
-					</div>
-					<div *ngIf="isJobSeeker" class="mb-1">
-						<ng-container *ngIf="jobDetails?.basic_details?.org_structure as orgStructure">
-							<span
-								class="font-weight-bold fs-14 text-primary text-truncate-one-line text-capitalize"
-								[ngbTooltip]="orgStructure | getFieldTranslation"
+							<div
+								class="mb-2 text-color fs-24 text-wrap text-capitalize"
+								[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"
 								placement="top"
 							>
-								{{ orgStructure | getFieldTranslation }}
-							</span>
-						</ng-container>
+								{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
+							</div>
+							<div *ngIf="isJobSeeker" class="mb-1">
+								<ng-container *ngIf="jobDetails?.basic_details?.org_structure as orgStructure">
+									<span
+										class="font-weight-bold fs-14 text-primary text-truncate-one-line text-capitalize"
+										[ngbTooltip]="orgStructure | getFieldTranslation"
+										placement="top"
+									>
+										{{ orgStructure | getFieldTranslation }}
+									</span>
+								</ng-container>
 
-						<span class="fs-14 text-color text-capitalize" *ngIf="orgStructureUnitsName">
-							{{ orgStructureUnitsName }}
-						</span>
-					</div>
+								<span class="fs-14 text-color text-capitalize" *ngIf="orgStructureUnitsName">
+									{{ orgStructureUnitsName }}
+								</span>
+							</div>
 
-					<div
-						*ngIf="jobDetails?.extra_details?.job_city || jobDetails?.extra_details?.job_country?.job_post"
-						class="d-flex"
-					>
-						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
-
-						<span class="text-color ml-1">
-							{{
-								jobDetails?.extra_details?.job_city?.length
-									? (jobDetails?.extra_details?.job_city | joinArray) +
-									  ('others.comma_v4' | translate) +
-									  (jobDetails?.extra_details?.job_country?.job_post || '')
-									: jobDetails?.extra_details?.job_country?.job_post ||
-									  ('others.not_found' | translate)
-							}}
-						</span>
-					</div>
-					<div *ngIf="canShowDetails" class="d-flex mt-2">
-						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
-						<span class="text-color mx-1 text-color">
-							{{ 'man_power_plan.posted_by' | translate }}
-						</span>
-						<span class="text-color">
-							<hyr-user-full-name
-								*ngIf="jobDetails?.created_by"
-								[user]="jobDetails?.created_by"
-								[delegatee]="jobDetails?.created_by?.delegatee"
-							></hyr-user-full-name>
-							<span *ngIf="!jobDetails?.created_by">{{ 'others.not_found' | translate }}</span>
-						</span>
-					</div>
-
-					<div *ngIf="canShowDetails" class="mt-2">
-						<div class="d-flex align-items-center" *ngIf="jobDetails?.basic_details?.requisition_type">
-							<i class="ri-grid-line text-primary"></i>
-							<span class="mx-1 text-color"> {{ 'man_power_plan.requisition_type' | translate }}:</span>
-							<span class="text-color">
-								{{ 'man_power_plan.' + jobDetails?.basic_details?.requisition_type | translate }}
-							</span>
-						</div>
-						<div class="d-flex mt-2" *ngIf="jobDetails?.shared_with?.length && agencies">
-							<i class="ri-building-2-fill text-primary"></i>
-							<span class="mx-1 text-color">{{ 'agency.agencies' | translate }}: {{ agencies }}</span>
-						</div>
-					</div>
-
-					<div
-						*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
-						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-3"
-						[ngClass]="statusBackground"
-					>
-						<span>{{ 'others.status' | translate }}:</span>
-						<hyr-job-post-pretty-status
-							[status]="jobDetails?.latest_status?.status"
-							[showInRow]="true"
-							[showLeftLabel]="false"
-						></hyr-job-post-pretty-status>
-					</div>
-					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval && !isMultiEmployer">
-						<hyr-button
-							label="job_seeker.apply_now"
-							[loading]="isLoading"
-							[disabled]="isLoading || !canApply"
-							(clicked)="applyJob()"
-							*ngIf="
-								!this.isCurrentUserLoggedIn ||
-								(!jobDetails?.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
-							"
-						></hyr-button>
-
-						<hyr-button
-							*ngIf="jobDetails?.applied"
-							label="job_seeker.applied_v2"
-							icon="ri-checkbox-circle-fill"
-							type="btn-secondary"
-							class="pointer-events-none"
-						>
-						</hyr-button>
-
-						<hyr-button
-							*ngIf="canUpdateJob"
-							[label]="
-								isHiringManager && isJobPublished
-									? 'man_power_plan.view_details'
-									: 'man_power_plan.update_job'
-							"
-							type="btn-outline-dark"
-							(clicked)="openJobPostSubmit()"
-						>
-						</hyr-button>
-
-						<hyr-button
-							*ngIf="canShare"
-							type="btn-outline-dark"
-							icon="ri-share-forward-line"
-							(clicked)="openSocialSharePopup()"
-						></hyr-button>
-					</div>
-					<div class="d-flex flex-column mt-3" *ngIf="isMultiEmployer">
-						<div
-							class="d-flex mb-2"
-							*ngIf="
-								jobDetails?.site_manager_approval?.status?.status?.name ===
-									JOB_STATUS.REQUESTED_PENDING && daysToClose > 0
-							"
-						>
-							<hyr-button
-								class="ml-2"
-								type="btn-pink-light"
-								label="talent_acquisition.reject"
-								(clicked)="openRejectModal()"
-								[disabled]="isLoading"
+							<div
+								*ngIf="
+									jobDetails?.extra_details?.job_city ||
+									jobDetails?.extra_details?.job_country?.job_post
+								"
+								class="d-flex"
 							>
-							</hyr-button>
-							<hyr-button
-								type="btn-green-light"
-								label="talent_acquisition.approve"
-								(clicked)="approveJob()"
-								[disabled]="isLoading"
-							>
-							</hyr-button>
-						</div>
-						<hyr-job-post-pretty-status
-							*ngIf="jobDetails?.site_manager_approval?.status?.status"
-							class="d-md-flex justify-content-md-start"
-							[status]="jobDetails.site_manager_approval.status.status"
-							[reason]="jobDetails.site_manager_approval.status.reason"
-							[showInRow]="true"
-						></hyr-job-post-pretty-status>
-					</div>
-				</div>
+								<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
 
-				<div
-					class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap flex-md-nowrap"
-					*ngIf="canShowDetails"
-				>
-					<div
-						class="info-card border d-flex justify-content-center align-items-center flex-column rounded-lg"
-					>
-						<span class="fs-24">{{ jobDetails?.basic_details?.number_of_vacancies }}</span>
-						<span class="text-color mt-2">{{ 'man_power_plan.number_of_vacancies' | translate }}</span>
-					</div>
-					<div
-						class="info-card border d-flex justify-content-center align-items-center flex-column position-relative rounded-lg"
-					>
-						<span class="fs-24">{{ jobDetails?.applicants_count }}</span>
-						<span class="text-color mt-2">{{ 'man_power_plan.no_of_applicants' | translate }}</span>
+								<span class="text-color ml-1">
+									{{
+										jobDetails?.extra_details?.job_city?.length
+											? (jobDetails?.extra_details?.job_city | joinArray) +
+											  ('others.comma_v4' | translate) +
+											  (jobDetails?.extra_details?.job_country?.job_post || '')
+											: jobDetails?.extra_details?.job_country?.job_post ||
+											  ('others.not_found' | translate)
+									}}
+								</span>
+							</div>
+							<div *ngIf="canShowDetails" class="d-flex mt-2">
+								<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+								<span class="text-color mx-1 text-color">
+									{{ 'man_power_plan.posted_by' | translate }}
+								</span>
+								<span class="text-color">
+									<hyr-user-full-name
+										*ngIf="jobDetails?.created_by"
+										[user]="jobDetails?.created_by"
+										[delegatee]="jobDetails?.created_by?.delegatee"
+									></hyr-user-full-name>
+									<span *ngIf="!jobDetails?.created_by">{{ 'others.not_found' | translate }}</span>
+								</span>
+							</div>
+
+							<div *ngIf="canShowDetails" class="mt-2">
+								<div
+									class="d-flex align-items-center"
+									*ngIf="jobDetails?.basic_details?.requisition_type"
+								>
+									<i class="ri-grid-line text-primary"></i>
+									<span class="mx-1 text-color">
+										{{ 'man_power_plan.requisition_type' | translate }}:</span
+									>
+									<span class="text-color">
+										{{
+											'man_power_plan.' + jobDetails?.basic_details?.requisition_type | translate
+										}}
+									</span>
+								</div>
+								<div class="d-flex mt-2" *ngIf="jobDetails?.shared_with?.length && agencies">
+									<i class="ri-building-2-fill text-primary"></i>
+									<span class="mx-1 text-color"
+										>{{ 'agency.agencies' | translate }}: {{ agencies }}</span
+									>
+								</div>
+							</div>
+
+							<div
+								*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
+								class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-3"
+								[ngClass]="statusBackground"
+							>
+								<span>{{ 'others.status' | translate }}:</span>
+								<hyr-job-post-pretty-status
+									[status]="jobDetails?.latest_status?.status"
+									[showInRow]="true"
+									[showLeftLabel]="false"
+								></hyr-job-post-pretty-status>
+							</div>
+							<div
+								class="d-flex align-items-center mt-3 gap-1"
+								*ngIf="!showPaymentBox && !isEasyApproval && !isMultiEmployer"
+							>
+								<hyr-button
+									label="job_seeker.apply_now"
+									[loading]="isLoading"
+									[disabled]="isLoading || !canApply"
+									(clicked)="applyJob()"
+									*ngIf="
+										!this.isCurrentUserLoggedIn ||
+										(!jobDetails?.applied &&
+											currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
+									"
+								></hyr-button>
+
+								<hyr-button
+									*ngIf="jobDetails?.applied"
+									label="job_seeker.applied_v2"
+									icon="ri-checkbox-circle-fill"
+									type="btn-secondary"
+									class="pointer-events-none"
+								>
+								</hyr-button>
+
+								<hyr-button
+									*ngIf="canUpdateJob"
+									[label]="
+										isHiringManager && isJobPublished
+											? 'man_power_plan.view_details'
+											: 'man_power_plan.update_job'
+									"
+									type="btn-outline-dark"
+									(clicked)="openJobPostSubmit()"
+								>
+								</hyr-button>
+
+								<hyr-button
+									*ngIf="canShare"
+									type="btn-outline-dark"
+									icon="ri-share-forward-line"
+									(clicked)="openSocialSharePopup()"
+								></hyr-button>
+							</div>
+							<div class="d-flex flex-column mt-3" *ngIf="isMultiEmployer">
+								<div
+									class="d-flex mb-2"
+									*ngIf="
+										jobDetails?.site_manager_approval?.status?.status?.name ===
+											JOB_STATUS.REQUESTED_PENDING && daysToClose > 0
+									"
+								>
+									<hyr-button
+										class="ml-2"
+										type="btn-pink-light"
+										label="talent_acquisition.reject"
+										(clicked)="openRejectModal()"
+										[disabled]="isLoading"
+									>
+									</hyr-button>
+									<hyr-button
+										type="btn-green-light"
+										label="talent_acquisition.approve"
+										(clicked)="approveJob()"
+										[disabled]="isLoading"
+									>
+									</hyr-button>
+								</div>
+								<hyr-job-post-pretty-status
+									*ngIf="jobDetails?.site_manager_approval?.status?.status"
+									class="d-md-flex justify-content-md-start"
+									[status]="jobDetails.site_manager_approval.status.status"
+									[reason]="jobDetails.site_manager_approval.status.reason"
+									[showInRow]="true"
+								></hyr-job-post-pretty-status>
+							</div>
+						</div>
+
 						<div
-							*ngIf="jobDetails?.applicants_count && canSeeApplications"
-							class="text-primary fs-12 position-absolute link cursor-pointer text-underlined"
-							(click)="routeToViewApplicants()"
+							class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap flex-md-nowrap"
+							*ngIf="canShowDetails"
 						>
-							{{ 'man_power_plan.view_applicants' | translate }}
+							<div
+								class="info-card border d-flex justify-content-center align-items-center flex-column rounded-lg"
+							>
+								<span class="fs-24">{{ jobDetails?.basic_details?.number_of_vacancies }}</span>
+								<span class="text-color mt-2">{{
+									'man_power_plan.number_of_vacancies' | translate
+								}}</span>
+							</div>
+							<div
+								class="info-card border d-flex justify-content-center align-items-center flex-column position-relative rounded-lg"
+							>
+								<span class="fs-24">{{ jobDetails?.applicants_count }}</span>
+								<span class="text-color mt-2">{{ 'man_power_plan.no_of_applicants' | translate }}</span>
+								<div
+									*ngIf="jobDetails?.applicants_count && canSeeApplications"
+									class="text-primary fs-12 position-absolute link cursor-pointer text-underlined"
+									(click)="routeToViewApplicants()"
+								>
+									{{ 'man_power_plan.view_applicants' | translate }}
+								</div>
+							</div>
+						</div>
+						<hyr-skeleton-loader *ngIf="isLoadingData" class="w-100"></hyr-skeleton-loader>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+
+		<div
+			class="col-12 col-md-4 px-2"
+			*ngIf="showPaymentBox"
+		>
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[withPrimaryBorder]="true"
+				background="bg-primary-100"
+				[withH100]="true"
+				[withW100]="true"
+			>
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column gap-2 h-100 justify-content-between">
+						<div>
+							<p class="text-uppercase text-color fs-12 font-weight-bolder mb-0">
+								{{ 'job_seeker.application_fee' | translate }}
+							</p>
+							<p class="text-primary fs-24 font-weight-bolder mb-1">
+								{{ jobDetails?.paid_apply?.amount | number: '1.2-2' }}
+								{{ paidCurrency }}
+							</p>
+							<p class="text-color fs-12 mb-0">
+								{{ 'job_seeker.application_fee_subtitle' | translate }}
+							</p>
+						</div>
+						<div class="d-flex align-items-center gap-1 mt-2">
+							<hyr-button
+								*ngIf="!jobDetails?.applied"
+								label="job_seeker.apply_now"
+								[loading]="isLoading"
+								[disabled]="isLoading || !canApply"
+								(clicked)="applyJob()"
+							></hyr-button>
+							<hyr-button
+								*ngIf="jobDetails?.applied"
+								label="job_seeker.applied_v2"
+								icon="ri-checkbox-circle-fill"
+								type="btn-secondary"
+								class="pointer-events-none"
+							></hyr-button>
+							<hyr-button
+								*ngIf="canShare"
+								type="btn-outline-dark"
+								icon="ri-share-forward-line"
+								(clicked)="openSocialSharePopup()"
+							></hyr-button>
 						</div>
 					</div>
-				</div>
-				<hyr-skeleton-loader *ngIf="isLoadingData" class="w-100"></hyr-skeleton-loader>
-			</div>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
 
 	<div class="d-flex flex-wrap flex-grow-all-children mx-n2 my-2">
 		<div class="col-12 col-lg-3 p-2" *ngIf="canShowDetails">

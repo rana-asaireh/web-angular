@@ -950,6 +950,8 @@
         "q2": "Q2",
         "q3": "Q3",
         "q4": "Q4",
+        "payment_status": "Payment status",
+        "paid": "Paid",
         "application_status": {
             "pending": "Pending",
             "accepted": "Accepted by Jobseeker",

@@ -948,6 +948,8 @@
         "q2": "Q2",
         "q3": "Q3",
         "q4": "Q4",
+        "payment_status": "حالة الدفع",
+        "paid": "مدفوع",
         "application_status": {
             "pending": "قيد الانتظار",
             "accepted": "تم القبول من قبل المرشح",
