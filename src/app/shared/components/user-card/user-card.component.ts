@@ -148,13 +148,15 @@ export class UserCardComponent implements OnInit {
 		this.currentUserService.handleUserLoggingOut({
 			withNavigationToAuth: !uaePassEnabledAndUserHasUaeProfileId && !logoutFromSso,
 			path: this.currentUserService.getUserAuthenticationPage(),
+			callback: () => {
+				if (uaePassEnabledAndUserHasUaeProfileId) {
+					this.authService.uaePassLogout(this.websiteSettings);
+				}
+				if (logoutFromSso && this.websiteSettings.sso_provider) {
+					this.authService.ssoLogout({ ssoProvider: this.websiteSettings.sso_provider });
+				}
+			},
 		});
-		if (uaePassEnabledAndUserHasUaeProfileId) {
-			this.authService.uaePassLogout(this.websiteSettings);
-		}
-		if (logoutFromSso && this.websiteSettings.sso_provider) {
-			this.authService.ssoLogout({ ssoProvider: this.websiteSettings.sso_provider });
-		}
 	}
 
 	switchUser(): void {

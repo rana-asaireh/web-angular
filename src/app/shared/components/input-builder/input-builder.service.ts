@@ -27,7 +27,7 @@ export class InputBuilderService {
 		defaultLanguage = LANGUAGE.EN,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
-		const { inputHintEN, inputHintAR } = formValues;
+		const { inputHintEN, inputHintAR, inputHintLink } = formValues;
 		const label = isWithTranslations
 			? defaultLanguage === LANGUAGE.EN
 				? formValues.inputLabelEN
@@ -126,6 +126,7 @@ export class InputBuilderService {
 								name: inputHintEN || '',
 							},
 						},
+						...(inputHintLink && { link: inputHintLink }),
 					},
 				}),
 				...(isNotNullable(formValues.is_disabled_from_integration) && {

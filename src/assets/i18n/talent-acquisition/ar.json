@@ -949,6 +949,16 @@
         "q3": "Q3",
         "q4": "Q4",
         "payment_status": "حالة الدفع",
-        "paid": "مدفوع"
+        "paid": "مدفوع",
+        "application_status": {
+            "pending": "قيد الانتظار",
+            "accepted": "تم القبول من قبل المرشح",
+            "rejected": "تم الرفض من قبل المرشح",
+            "completed": "مكتمل",
+            "shared_with_approvers": "تمت المشاركة مع المعتمدين",
+            "rejected_by_approvers": "تم الرفض بواسطة المعتمدين",
+            "approved": "تمت الموافقة بواسطة المعتمدين",
+            "cancelled": "تم الإلغاء"
+        }
     }
 }

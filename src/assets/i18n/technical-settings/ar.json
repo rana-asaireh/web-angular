@@ -42,6 +42,7 @@
         "enable_banned_candidate_screen": "تفعيل شاشة المرشحين المحظورين",
         "enable_internal_candidates_as_admin_users" :"تفعيل إضافة المرشحين الداخليين كمستخدمين إداريين",
         "attach_inviews_report_to_regret_email" :"إرفاق تقرير انفيوز مع بريد الرفض",
+        "attach_inviews_report_to_successful_email" :"إرفاق تقرير انفيوز مع إشعار النجاح",
         "enable_salary_scale_on_shortlist_candidate" : "اختيار المرشحين بناءً على نطاق الراتب",
         "enable_advanced_ai_matching" : "تفعيل المطابقة المتقدمة للذكاء الاصطناعي",
         "enable_paid_job_applications": "تفعيل طلبات التوظيف المدفوعة",
@@ -229,6 +230,20 @@
             "use_backend_for_token_generation": "استخدام الباك اند لتوليد الرمز",
             "logout_from_sso": "تسجيل الخروج من SSO",
             "post_logout_redirect_url": "رابط إعادة التوجيه بعد تسجيل الخروج"
+        },
+        "login_settings": {
+            "title": "إعدادات تسجيل الدخول"
+        },
+        "login_method_restrictions": {
+            "title": "قيود طريقة تسجيل الدخول",
+            "description": "حدد طرق تسجيل الدخول المسموح بها لكل نوع من أنواع المستخدمين. إلغاء تحديد طريقة ما سيمنع مستخدمي هذا النوع من استخدامها لتسجيل الدخول.",
+            "user_type": "نوع المستخدم",
+            "login_method": "طريقة تسجيل الدخول",
+            "allowed_user_types": "أنواع المستخدمين المسموح لهم",
+            "allowed_users": "المستخدمون المسموح لهم",
+            "methods": {
+                "email_password": "البريد الإلكتروني وكلمة المرور"
+            }
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",

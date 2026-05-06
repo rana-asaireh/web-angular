@@ -4,6 +4,7 @@ import { SettingsFormComponent } from './settings-form/settings-form.component';
 import { DynamicPagesSettingsComponent } from './landing-settings/dynamic-pages-settings.component';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
+import { LoginSettingsComponent } from './login-settings/login-settings.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { JobCustomizationComponent } from './job-customization/job-customization.component';
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
@@ -25,6 +26,7 @@ const routes: Routes = [
 	},
 	{ path: 'currency-rates', component: CurrencyExchangeRateComponent, canActivate: [NewVersionNavigationGuard] },
 	{ path: 'login-providers', component: LoginProvidersComponent },
+	{ path: 'login-settings', component: LoginSettingsComponent },
 	{
 		path: 'form-builder',
 		loadChildren: () => import('./form-builder/form-builder.module').then(m => m.FormBuilderModule),

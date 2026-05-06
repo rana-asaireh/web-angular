@@ -256,6 +256,7 @@
             "Admin": "Admin",
             "Agency": "Agency",
             "SystemUser": "System User",
+            "Client": "Company",
             "Company":"Company"
         }
     }

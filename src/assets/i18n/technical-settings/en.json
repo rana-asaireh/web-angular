@@ -36,6 +36,7 @@
         "enable_banned_candidate_screen": "Enable Banned Candidates screen",
         "enable_internal_candidates_as_admin_users" :"Enable Adding Internal Candidates as Admin Users",
         "attach_inviews_report_to_regret_email" :"Attach Inviews Report to Regret Email",
+        "attach_inviews_report_to_successful_email" :"Attach Inviews Report to Successful Notification",
         "enable_salary_scale_on_shortlist_candidate" : "Shortlist Candidates Based on Salary Scale",
         "enable_advanced_ai_matching" : "Enable Advanced AI Matching",
         "enable_paid_job_applications": "Enable Paid Job Applications",
@@ -229,6 +230,20 @@
             "use_backend_for_token_generation": "Use backend for token generation",
             "logout_from_sso": "Logout from SSO",
             "post_logout_redirect_url": "Post Logout Redirect URL"
+        },
+        "login_settings": {
+            "title": "Login Settings"
+        },
+        "login_method_restrictions": {
+            "title": "Login Method Restrictions",
+            "description": "Configure which login methods are allowed for each user type. Unchecking a method will prevent users of that type from using it to sign in.",
+            "user_type": "User Type",
+            "login_method": "Login Method",
+            "allowed_user_types": "Allowed User Types",
+            "allowed_users": "Allowed Users",
+            "methods": {
+                "email_password": "Email & Password"
+            }
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",

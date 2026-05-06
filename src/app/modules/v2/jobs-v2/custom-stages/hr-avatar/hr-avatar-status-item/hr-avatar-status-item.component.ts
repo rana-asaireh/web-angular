@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { Summary } from '../models/hr-avatar.interface';
 import { FilesService } from '@shared/services/files.service';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
@@ -8,7 +8,7 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 	templateUrl: './hr-avatar-status-item.component.html',
 	styleUrls: ['./hr-avatar-status-item.component.scss'],
 })
-export class HrAvatarStatusItemComponent implements OnInit {
+export class HrAvatarStatusItemComponent implements OnChanges {
 	@Input() hrAvatarStatusItemName?: string = '';
 	@Input() hrAvatarStatusItem?: Summary;
 	@Input() hrAvatarStatusPercent?: string = '0';
@@ -18,7 +18,7 @@ export class HrAvatarStatusItemComponent implements OnInit {
 
 	constructor(private filesService: FilesService) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		this.completionPercentString = `${this.hrAvatarStatusPercent}%`;
 		this.scoreString = this.hrAvatarStatusItem?.battery_overall_score as number;
 	}

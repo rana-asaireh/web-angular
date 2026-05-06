@@ -51,6 +51,7 @@ export interface WebsiteSettings {
 	job_seeker_can_see_stages: boolean;
 	job_seeker_can_see_current_process_stage: boolean;
 	can_assign_recruiter: boolean;
+	attach_inviews_report_to_successful_email: boolean;
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
@@ -231,6 +232,7 @@ export interface WebsiteSettings {
 	shl_settings: ActiveService;
 	enable_recruiter_notification_on_offer_approval: boolean;
 	ai_job_description_generator_enabled?: boolean;
+	allowed_login_methods?: AllowedLoginMethod[];
 	sso_provider?: ActiveService;
 }
 
@@ -274,4 +276,10 @@ export interface MaintenanceDetails {
 export interface MaintenanceDetailsMessage {
 	AR: string;
 	EN: string;
+}
+
+export interface AllowedLoginMethod {
+	user_types: string[];
+	method: string;
+	allowed_users: { _id: string; email: string }[];
 }

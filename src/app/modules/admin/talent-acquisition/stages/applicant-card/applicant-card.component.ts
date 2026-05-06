@@ -13,13 +13,14 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
-import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { APPLICATION_STAGES, STAGE_ACTIONS } from '@shared/constants/stages';
 import { InternalDataHubFormFetcherService } from '@modules/v2/internal-data-hub/services/internal-data-hub-form-fetcher.service';
 import { getFieldTranslationPipe } from '@shared/pipes/get-field-translation.pipe';
 import { decodeHtmlEntities } from '@shared/utilities/string';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { Router } from '@angular/router';
 import { WeightedActionFormService } from '../../application-page/application-sub-stages/application-hiring-process/weighted-action-form/weighted-action-form.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -66,6 +67,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	canViewInternalDatabaseDetails = false;
 	weightedFormTotalScore = '';
 	isAdvancedAIMatchingEnabled = false;
+	interviewAverageScore = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -77,6 +79,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private getFieldTranslation: getFieldTranslationPipe,
 		private router: Router,
 		private weightedActionFormService: WeightedActionFormService,
+		private translateService: TranslateService,
 	) {}
 
 	get currentStageDisplayName(): string {
@@ -117,6 +120,12 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
 			this.setWeightedFormTotalScore();
+			if (
+				this.activeStage?.actions?.[0]?.name === STAGE_ACTIONS.INTERVIEW &&
+				this.applicantData?.interview?.evaluation?.length
+			) {
+				this.setInterviewAverageScore();
+			}
 		}
 
 		if (simpleChanges?.isSelected?.currentValue !== undefined) {
@@ -133,6 +142,17 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	setWeightedFormTotalScore(): void {
 		this.weightedFormTotalScore = this.applicantData?.total_score?.toString() ?? '';
+	}
+
+	setInterviewAverageScore(): void {
+		const submittedEvaluations =
+			this.applicantData?.interview?.evaluation?.filter(({ submitted }) => submitted) || [];
+		const averageScore =
+			submittedEvaluations.reduce((acc, { score }) => {
+				return acc + score;
+			}, 0) / (submittedEvaluations.length || 1);
+		this.interviewAverageScore =
+			this.translateService.instant('talent_acquisition.average_score') + ' ' + averageScore;
 	}
 
 	formatTags(tagsToFormat: Tag[]): void {

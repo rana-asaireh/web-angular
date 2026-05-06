@@ -951,6 +951,16 @@
         "q3": "Q3",
         "q4": "Q4",
         "payment_status": "Payment status",
-        "paid": "Paid"
+        "paid": "Paid",
+        "application_status": {
+            "pending": "Pending",
+            "accepted": "Accepted by Jobseeker",
+            "rejected": "Rejected by Jobseeker",
+            "completed": "Completed",
+            "shared_with_approvers": "Shared with approvers",
+            "rejected_by_approvers": "Rejected by approvers",
+            "approved": "Approved by approvers",
+            "cancelled": "Cancelled"
+        }
     }
 }
