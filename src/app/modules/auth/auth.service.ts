@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { finalize, map } from 'rxjs/operators';
+import { Observable, of, throwError } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
@@ -20,7 +20,7 @@ import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import * as crypto from 'crypto';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
 import { SocketService } from '@shared/services/socket/socket.service';
@@ -38,6 +38,7 @@ import { ApiResponse } from '@shared/models/api-response';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { isRememberMe } from '@shared/utilities/helpers';
 import { GlobalSyncService } from '@shared/services/global-sync.service';
+import { NEW_VERSION_ROUTES_MAPPER } from '@new-version-app/constants/routes.constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -71,6 +72,7 @@ export class AuthService {
 		private toastService: ToastService,
 		private nextJsIntegrationService: NextJsIntegrationService,
 		private globalSync: GlobalSyncService,
+		private activatedRoute: ActivatedRoute,
 	) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -407,8 +409,31 @@ export class AuthService {
 		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
-	getSsoAccessToken(): string {
-		return this.oAuthService?.getAccessToken();
+	getSsoAccessToken({ ssoProvider }: { ssoProvider: ActiveService }): Observable<string | null> {
+		if (ssoProvider.required_fields?.use_backend_for_token_generation) {
+			const { code } = this.activatedRoute.snapshot.queryParams;
+			if (!code) {
+				return of(null);
+			}
+			const code_verifier = sessionStorage.getItem('PKCE_verifier') || localStorage.getItem('PKCE_verifier');
+			return this.http
+				.post<{ access_token: string }>(`${apiPaths.auth.ssoTokenGeneration}`, {
+					code,
+					code_verifier,
+				})
+				.pipe(map(({ access_token }) => access_token));
+		} else {
+			return new Observable(subscriber => {
+				this.oAuthService
+					.tryLogin()
+					.then(() => {
+						subscriber.next(this.oAuthService?.getAccessToken());
+					})
+					.catch(err => {
+						subscriber.error(err);
+					});
+			});
+		}
 	}
 
 	/**
@@ -418,10 +443,8 @@ export class AuthService {
 	 */
 	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
 		return new Observable(subscriber => {
-			this.oAuthService
-				.tryLogin()
-				.then(() => {
-					const accessToken = this.getSsoAccessToken();
+			this.getSsoAccessToken({ ssoProvider }).subscribe(
+				(accessToken: string | null) => {
 					if (!accessToken) {
 						subscriber.next(null);
 						return;
@@ -433,21 +456,29 @@ export class AuthService {
 							error => subscriber.error(error),
 						);
 					} else {
-						this.ssoUserExists({ accessToken }).subscribe((userExists: Boolean) => {
-							if (userExists) {
-								this.submitSsoLoginRequest({ accessToken }).subscribe(
-									userData => subscriber.next(userData),
-									error => subscriber.error(error),
-								);
-							} else {
-								this.router.navigate(['/auth/sso/signup']);
-							}
-						});
+						this.ssoUserExists({ accessToken }).subscribe(
+							(userExists: Boolean) => {
+								if (userExists) {
+									this.submitSsoLoginRequest({ accessToken }).subscribe(
+										userData => subscriber.next(userData),
+										error => subscriber.error(error),
+									);
+								} else {
+									this.router.navigate(['/auth/sso/signup'], {
+										queryParams: {
+											accessToken,
+										},
+									});
+								}
+							},
+							error => subscriber.error(error),
+						);
 					}
-				})
-				.catch(err => {
-					subscriber.error(err);
-				});
+				},
+				error => {
+					subscriber.error(error);
+				},
+			);
 		});
 	}
 
@@ -480,34 +511,40 @@ export class AuthService {
 		return this.http.post<Boolean>(apiPaths.auth.ssoCheck, { access_token: accessToken });
 	}
 
+	configureSso({ ssoProvider }: { ssoProvider: ActiveService }): void {
+		if (!this.oAuthService) {
+			this.oAuthService = this.injector.get(OAuthService);
+		}
+
+		const authCodeFlowConfig: AuthConfig = {
+			issuer: ssoProvider.required_fields.issuer,
+			redirectUri:
+				window.location.origin +
+				`/auth/${
+					this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
+				}sso`,
+			clientId: ssoProvider.required_fields.client_id,
+			responseType: 'code',
+			scope: ssoProvider.required_fields.scope || 'openid profile email offline_access api',
+			showDebugInformation: true,
+			strictDiscoveryDocumentValidation: false,
+			loginUrl: ssoProvider.required_fields.login_url,
+			logoutUrl: ssoProvider.required_fields.logout_url,
+			skipIssuerCheck: true,
+			requireHttps: false,
+			postLogoutRedirectUri: ssoProvider.required_fields.post_logout_redirect_url,
+		};
+		this.oAuthService.configure(authCodeFlowConfig);
+	}
+
 	/**
 	 * Initialize the SSO configuration
 	 * @param ssoProvider SSO Provider
 	 * @returns Observable
 	 */
 	initSso(ssoProvider: ActiveService): Observable<void> {
-		if (!this.oAuthService) {
-			this.oAuthService = this.injector.get(OAuthService);
-		}
+		this.configureSso({ ssoProvider });
 		return new Observable(subscriber => {
-			const authCodeFlowConfig: AuthConfig = {
-				issuer: ssoProvider.required_fields.issuer,
-				redirectUri:
-					window.location.origin +
-					`/auth/${
-						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
-					}sso`,
-				clientId: ssoProvider.required_fields.client_id,
-				responseType: 'code',
-				scope: 'openid profile email offline_access api',
-				showDebugInformation: true,
-				strictDiscoveryDocumentValidation: false,
-				loginUrl: ssoProvider.required_fields.login_url,
-				logoutUrl: ssoProvider.required_fields.logout_url,
-				skipIssuerCheck: true,
-				requireHttps: false,
-			};
-			this.oAuthService.configure(authCodeFlowConfig);
 			this.oAuthService
 				.loadDiscoveryDocument()
 				.then(() => {
@@ -517,6 +554,11 @@ export class AuthService {
 					subscriber.error(error);
 				});
 		});
+	}
+
+	ssoLogout({ ssoProvider }: { ssoProvider: ActiveService }): void {
+		this.configureSso({ ssoProvider });
+		this.oAuthService.logOut();
 	}
 
 	/**
@@ -699,7 +741,9 @@ export class AuthService {
 	onLoginPassed(returnUrl?: string): void {
 		this.socketService.initializeSocket();
 		this.translateService = this.injector.get(TranslateService);
-		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		const sessionStorageRouteToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		const urlParams = new URLSearchParams(window.location.search);
+		const routeToRedirect = returnUrl || urlParams.get('routeToRedirect') || sessionStorageRouteToRedirect;
 		this.websiteSettingsService
 			.loadWebsiteSettings()
 			.subscribe(
@@ -718,10 +762,12 @@ export class AuthService {
 						expiredTokenTime,
 						isHandleTokenRefresh,
 					});
+
 					this.globalSync.broadcast('auth-change', {
 						redirectTo: this.currentUserService.getUserDefaultPage(),
 					});
 					this.showLoginSuccessMessage();
+
 					if (returnUrl) {
 						this.router.navigateByUrl(returnUrl).then(
 							success => {
@@ -765,27 +811,29 @@ export class AuthService {
 
 	toggleUser(): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
-			map((userData: EncryptedUserData | UserData) => {
+			switchMap((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				const refresh_token = userData.refresh_token;
 				const decryptedUserData = this.prepareUserData(userData);
 				const rememberMe = isRememberMe();
-				// i did finalize to make sure that the current user data is set even if the set cookie request fails
-				this.nextJsIntegrationService
+				return this.nextJsIntegrationService
 					.setCurrentUserCookie({
 						userData: { ...decryptedUserData, refresh_token, token },
 						rememberMe,
 					})
 					.pipe(
-						finalize(() => {
+						map(() => {
 							this.currentUserService.setUserData(decryptedUserData, true, false);
 							this.currentUserService?.setToken(token);
-							location.replace(this.currentUserService.getUserDefaultPage());
+							return { user: decryptedUserData.user, token, refresh_token };
 						}),
-					)
-					.subscribe();
-
-				return { user: decryptedUserData.user, token, refresh_token };
+					);
+			}),
+			map(userData => {
+				queueMicrotask(() => {
+					this.handleHybridRedirect({ redirectPath: this.currentUserService.getUserDefaultPage() });
+				});
+				return userData;
 			}),
 		);
 	}
@@ -961,37 +1009,53 @@ export class AuthService {
 				params: { [SUPPRESS_ERRORS_FLAG]: suppressError },
 			})
 			.pipe(
-				map((userData: EncryptedUserData | UserData) => {
+				switchMap((userData: EncryptedUserData | UserData) => {
 					const token = userData.token;
 					const refresh_token = userData.refresh_token;
 					const decryptedUserData = this.prepareUserData(userData);
 					const rememberMe = isRememberMe();
-					// i did finalize to make sure that the current user data is set even if the set cookie request fails
-					this.nextJsIntegrationService
+					return this.nextJsIntegrationService
 						.setCurrentUserCookie({
 							userData: { ...decryptedUserData, refresh_token, token },
 							rememberMe,
 						})
 						.pipe(
-							finalize(() => {
+							map(() => {
 								this.currentUserService.setUserData(decryptedUserData, rememberMe, false);
 								this.currentUserService?.setToken(token);
-								const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
-
-								if (withDelay) {
-									setTimeout(() => location.replace(redirectPath), SWITCH_TO_DELEGATED_USER_DELAY);
-								} else {
-									location.replace(redirectPath);
-								}
+								return { user: decryptedUserData.user, token, refresh_token };
 							}),
-						)
-						.subscribe();
-
-					return { user: decryptedUserData.user, token, refresh_token };
+						);
+				}),
+				map(userData => {
+					queueMicrotask(() => {
+						const redirectPath = redirect ?? this.currentUserService.getUserDefaultPage();
+						if (withDelay) {
+							setTimeout(() => {
+								this.handleHybridRedirect({ redirectPath });
+							}, SWITCH_TO_DELEGATED_USER_DELAY);
+						} else {
+							this.handleHybridRedirect({ redirectPath });
+						}
+					});
+					return userData;
 				}),
 			);
 	}
 
+	/**
+	 * Redirects to the given path using the appropriate navigation method.
+	 * Uses handelNavigation for new version (Next.js/nginx) routes, otherwise falls back to location.replace.
+	 *
+	 * @param redirectPath - The path to redirect to.
+	 */
+	handleHybridRedirect({ redirectPath }: { redirectPath: string }): void {
+		if (NEW_VERSION_ROUTES_MAPPER[redirectPath]) {
+			this.currentUserService.handelNavigation({ route: redirectPath });
+		} else {
+			location.replace(redirectPath);
+		}
+	}
 	// Initiates Google Meet OAuth2 authentication, and Opens a Google OAuth2 login popup
 	googleMeetAuth({ clientId }: { clientId: string }): Observable<string> {
 		try {

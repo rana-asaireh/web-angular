@@ -69,6 +69,7 @@ export interface JobSeeker {
 	visa_status: Item;
 	first_name: string;
 	middle_name: string;
+	grandfather_name: string;
 	last_name: string;
 	full_name: string;
 	email: string;
@@ -245,7 +246,7 @@ export interface Applicant {
 	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
-	interview?: { _id: string; interviewers: Interviewer[] };
+	interview?: { _id: string; interviewers: Interviewer[]; evaluation: { score: number; submitted: boolean }[] };
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
@@ -272,6 +273,8 @@ export interface Applicant {
 	advanced_matching_score: AdvancedMatchingScore;
 	on_hold?: OnHold;
 	salary_scale_units: SalaryScaleUnit[];
+	psychometric_assessment_score?: number;
+	application_status?: string;
 }
 
 export interface SharedWithAgency {

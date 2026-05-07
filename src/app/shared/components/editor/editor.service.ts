@@ -13,12 +13,10 @@ import { EditorConfig } from '@shared/models/editor.model';
 })
 export class EditorService {
 	toolbar =
-		'code   image  link  undo redo   bold italic underline strikethrough   pagebreak  fullscreen  alignleft aligncenter alignright alignjustify  bullist numlist outdent indent  removeformat  ltr rtl | sizeselect | fontselect  fontsizeselect| table ';
+		'code image link undo redo bold italic underline strikethrough pagebreak fullscreen alignleft aligncenter alignright alignjustify bullist numlist outdent indent removeformat ltr rtl fontfamily fontsize table';
 	language = LANGUAGE.EN;
 	lastScrollPosition = 0;
-	plugins =
-		'lists link image table code help wordcount code image pagebreak fullscreen directionality table fullpage';
-
+	plugins = 'lists link image table code wordcount pagebreak fullscreen directionality';
 	constructor(private httpClient: HttpClient, private currentUserService: CurrentUserService) {
 		this.language = this.currentUserService.getCurrentLanguage();
 	}
@@ -32,8 +30,10 @@ export class EditorService {
 			license_key: 'gpl',
 			plugins: this.getPlugins({ excludedPlugins: editorConfig?.excludedPlugins }),
 			toolbar: this.getToolbar({ excludedButtons: editorConfig?.excludedButtons }),
+			promotion: false,
 			menubar: false,
 			branding: false,
+			cache_suffix: '?v=6.8.4',
 			relative_urls: false,
 			remove_script_host: removeScriptHost ?? true,
 			document_base_url: window.location.origin,
@@ -41,8 +41,7 @@ export class EditorService {
 			...(this.language === LANGUAGE.AR && { language: 'ar' }),
 			elementpath: false,
 			init_instance_callback: editor => this.onReady({ editor }),
-			images_upload_handler: (blobInfo, success, failure) =>
-				this.getImagesUploadHandler({ blobInfo, success, failure }),
+			images_upload_handler: (blobInfo): Promise<string> => this.getImagesUploadHandler({ blobInfo }),
 			urlconverter_callback: (url: string, node: any) => {
 				if (node === 'img' && shouldConvertUrl) {
 					if (!url.startsWith('http')) {
@@ -57,24 +56,16 @@ export class EditorService {
 		};
 	}
 
-	getImagesUploadHandler({
-		blobInfo,
-		success,
-		failure,
-	}: {
-		blobInfo: { blob: () => Blob; filename: () => string };
-		success: (url: string) => void;
-		failure: (err: string) => void;
-	}): Promise<string> {
+	getImagesUploadHandler({ blobInfo }: { blobInfo: { blob: () => Blob; filename: () => string } }): Promise<string> {
 		const file = new File([blobInfo.blob()], blobInfo.filename());
-		return new Promise(() => {
+		return new Promise((success, reject) => {
 			const form = new FormData();
 			form.append('file', file);
 			form.append('persist', String(true));
 			const api = apiPaths.files.upload;
 			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 			const request = this.httpClient.request<{ file_key: string }>(req);
-			this.getImageFileRequest({ request, resolve: success, reject: failure });
+			this.getImageFileRequest({ request, resolve: success, reject });
 		});
 	}
 

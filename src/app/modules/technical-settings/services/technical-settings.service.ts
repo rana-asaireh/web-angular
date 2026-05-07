@@ -4,8 +4,8 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { UsersEmailsData } from '@shared/models/system-users.model';
-import { TechnicalSettings } from '@shared/models/technical-settings';
 import { ExportableField, IncludedExecludedFieldsList } from '@shared/models/exportable-fields.model';
+import { AllowedLoginMethod } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,18 +31,6 @@ export class TechnicalSettingsService {
 					return data;
 				}),
 			);
-	}
-
-	renewSystemRemainingDays({
-		system_remaining_days,
-	}: {
-		system_remaining_days: number;
-	}): Observable<TechnicalSettings> {
-		return this.http.patch(apiPaths.technical_settings.systemRemainingDays, { system_remaining_days }).pipe(
-			map((data: any) => {
-				return data as TechnicalSettings;
-			}),
-		);
 	}
 
 	getFieldsTemplate({
@@ -143,6 +131,16 @@ export class TechnicalSettingsService {
 	deleteIdsFromModule({ model, ids, password }: { model: string; ids: string[]; password: string }): Observable<{}> {
 		return this.http.delete(apiPaths.technicalSupport.deleteIdsFromModule.replace('{id}', model), {
 			body: { ids, password },
+		});
+	}
+
+	updateAllowedLoginMethods({
+		allowed_login_methods,
+	}: {
+		allowed_login_methods: AllowedLoginMethod[];
+	}): Observable<AllowedLoginMethod[]> {
+		return this.http.put<AllowedLoginMethod[]>(apiPaths.technical_settings.updateAllowedLoginMethods, {
+			allowed_login_methods,
 		});
 	}
 }

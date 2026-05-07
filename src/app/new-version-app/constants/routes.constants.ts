@@ -75,6 +75,7 @@ export const OLD_PATHS = {
 	SURVEY_BUILDER_LIST: '/admin/survey-builder/survey-builder-list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/admin/extra-fields/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/admin/org-structure',
+	ALL_COURSES: '/job-seeker/courses/all-courses',
 	SALARY_SCALE_STRUCTURE: '/admin/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/admin/offer-settings/salary-scale/units',
 	SALARY_RANGE: '/admin/offer-settings/salary-scale/salary-range',
@@ -86,9 +87,42 @@ export const OLD_PATHS = {
 	FOLDERS: '/admin/talent-acquisition/folders',
 	AGENCY_LIST: '/admin/agency/list',
 	SURVEY_BUILDER_LAYOUT: '/admin/survey-builder/layout',
-	EVALUATION_FORM_THEME: '/admin/evaluation-forms/theme',
+	EVALUATION_FORM_THEME: '/admin/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/admin/survey-builder/theme',
 	STAGES_BUILDER: '/admin/stages-builder/templates',
+	STAGES_TEMPLATE_UPDATE: '/admin/stages-builder/templates/update/:templateId',
+	EVALUATION_FORM_LIST: '/admin/evaluation-form/list',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/admin/courses',
+	COMPANIES: '/admin/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
+	// employer lookups
+	COMPANY_SIZE: '/admin/dropdown-values/multi-employer/company-sizes',
+	COMPANY_CLASSIFICATION: '/admin/dropdown-values/multi-employer/company-classifications',
+	COMPANY_TYPE: '/admin/dropdown-values/multi-employer/company-types',
+	BENEFITS_AND_DEDUCTIONS: '/admin/offer-settings/salary-scale/benefits',
+	ALERT_TEMPLATES: '/admin/alert-templates',
+
+	// System Admin
+	SYSTEM_LANGUAGES: '/system-admin/languages',
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	JOB_TEMPLATES: '/admin/job-templates',
+	STAGES_LIST: '/admin/stages-builder',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
+
+	//System Admin
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+
+	// auth
+	FORGOT_PASSWORD: '/auth/forget-password/password',
+	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
+
+	//auth
+	RESET_PASSWORD: '/auth/reset-password/:id/:token',
+	RESET_MFA: '/auth/reset-mfa/:id/:token',
 };
 
 export const NEW_PATHS = {
@@ -166,6 +200,7 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LIST: '/settings/survey-builder/list',
 	INTERVIEW_SETTINGS_FACE_TO_FACE: '/settings/interview-settings/face-to-face-interview',
 	ORG_STRUCTURE_SETTINGS: '/settings/org-structure',
+	ALL_COURSES: '/jobseeker/courses/all-courses',
 	SALARY_SCALE_STRUCTURE: '/settings/offer-settings/salary-scale/structure',
 	SALARY_SCALE_UNITS: '/settings/offer-settings/salary-scale/units',
 	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
@@ -178,10 +213,42 @@ export const NEW_PATHS = {
 	SURVEY_BUILDER_LAYOUT: '/settings/survey-builder/layout',
 	EVALUATION_FORM_THEME: '/settings/evaluation-form/theme',
 	SURVEY_BUILDER_THEME: '/settings/survey-builder/theme',
-	STAGES_BUILDER: '/settings/stages-builder',
+	STAGES_BUILDER: '/settings/stages/templates',
+	STAGES_TEMPLATE_UPDATE: '/settings/stages/templates/update/:templateId',
+	EVALUATION_FORM_LIST: '/settings/evaluation-form/list',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	COURSES: '/jobs/courses',
+	COMPANIES: '/settings/companies',
+
+	GRADUATE_SEARCH: '/graduates/search',
+	// employer lookups
+	COMPANY_SIZE: '/settings/lookups/employer/company-sizes',
+	COMPANY_CLASSIFICATION: '/settings/lookups/employer/company-classifications',
+	COMPANY_TYPE: '/settings/lookups/employer/company-types',
+	BENEFITS_AND_DEDUCTIONS: '/settings/offer-settings/salary-scale/benefits',
+	ALERT_TEMPLATES: '/settings/alert-templates',
+
+	// System Admin
+	SYSTEM_LANGUAGES: '/system-admin/languages',
+	SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	JOB_TEMPLATES: '/settings/job-templates',
+	STAGES_LIST: '/settings/stages',
+
+	//System Admin
+	CURRENCY_RATES: '/system-admin/currency-rates',
+
+	//System Admin
+	TECHNICAL_SUPPORT: '/system-admin/technical-support',
+
+	// auth
+	FORGOT_PASSWORD: '/auth/forget-password',
+	FORGOT_PASSWORD_MFA: '/auth/forget-password/mfa',
+	RESET_PASSWORD: '/auth/reset-password/:id/:token',
+	RESET_MFA: '/auth/reset-mfa/:id/:token',
 };
 
 export const NEW_VERSION_ROUTES_MAPPER = {
+	[OLD_PATHS.ALL_COURSES]: NEW_PATHS.ALL_COURSES,
 	[OLD_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT]: NEW_PATHS.EVALUATION_FORM_LAYOUT_LAYOUT,
 	[OLD_PATHS.LIST_DYNAMIC_DOCUMENTS]: NEW_PATHS.LIST_DYNAMIC_DOCUMENTS,
 	[OLD_PATHS.BRANDING_THEME]: NEW_PATHS.BRANDING_THEME,
@@ -270,4 +337,34 @@ export const NEW_VERSION_ROUTES_MAPPER = {
 	[OLD_PATHS.EVALUATION_FORM_THEME]: NEW_PATHS.EVALUATION_FORM_THEME,
 	[OLD_PATHS.SURVEY_BUILDER_THEME]: NEW_PATHS.SURVEY_BUILDER_THEME,
 	[OLD_PATHS.STAGES_BUILDER]: NEW_PATHS.STAGES_BUILDER,
+	[OLD_PATHS.STAGES_TEMPLATE_UPDATE]: NEW_PATHS.STAGES_TEMPLATE_UPDATE,
+	[OLD_PATHS.EVALUATION_FORM_LIST]: NEW_PATHS.EVALUATION_FORM_LIST,
+	[OLD_PATHS.SCREEN_VISIBILITY]: NEW_PATHS.SCREEN_VISIBILITY,
+	[OLD_PATHS.COURSES]: NEW_PATHS.COURSES,
+	[OLD_PATHS.COMPANIES]: NEW_PATHS.COMPANIES,
+	[OLD_PATHS.GRADUATE_SEARCH]: NEW_PATHS.GRADUATE_SEARCH,
+	// employer lookups
+	[OLD_PATHS.COMPANY_SIZE]: NEW_PATHS.COMPANY_SIZE,
+	[OLD_PATHS.COMPANY_CLASSIFICATION]: NEW_PATHS.COMPANY_CLASSIFICATION,
+	[OLD_PATHS.COMPANY_TYPE]: NEW_PATHS.COMPANY_TYPE,
+	[OLD_PATHS.BENEFITS_AND_DEDUCTIONS]: NEW_PATHS.BENEFITS_AND_DEDUCTIONS,
+	[OLD_PATHS.ALERT_TEMPLATES]: NEW_PATHS.ALERT_TEMPLATES,
+
+	// auth
+	[OLD_PATHS.SYSTEM_LANGUAGES]: NEW_PATHS.SYSTEM_LANGUAGES,
+	[OLD_PATHS.JOB_TEMPLATES]: NEW_PATHS.JOB_TEMPLATES,
+	[OLD_PATHS.STAGES_LIST]: NEW_PATHS.STAGES_LIST,
+
+	//System Admin
+	[OLD_PATHS.CURRENCY_RATES]: NEW_PATHS.CURRENCY_RATES,
+
+	//System Admin
+	[OLD_PATHS.TECHNICAL_SUPPORT]: NEW_PATHS.TECHNICAL_SUPPORT,
+	[OLD_PATHS.SUBSCRIPTION_EXPIRY]: NEW_PATHS.SUBSCRIPTION_EXPIRY,
+
+	// auth
+	[OLD_PATHS.FORGOT_PASSWORD]: NEW_PATHS.FORGOT_PASSWORD,
+	[OLD_PATHS.FORGOT_PASSWORD_MFA]: NEW_PATHS.FORGOT_PASSWORD_MFA,
+	[OLD_PATHS.RESET_PASSWORD]: NEW_PATHS.RESET_PASSWORD,
+	[OLD_PATHS.RESET_MFA]: NEW_PATHS.RESET_MFA,
 };

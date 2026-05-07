@@ -198,7 +198,6 @@
         "pm":"PM",
         "am":"AM",
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
-        "renew":"Renew",
         "continue":"Continue",
         "warning": "Warning",
         "switch_to_jobseeker" :"Switch to Jobseeker",
@@ -256,7 +255,9 @@
             "Jobseeker": "Jobseeker",
             "Admin": "Admin",
             "Agency": "Agency",
-            "SystemUser": "System User"
+            "SystemUser": "System User",
+            "Client": "Company",
+            "Company":"Company"
         }
     }
 }

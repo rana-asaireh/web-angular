@@ -178,6 +178,11 @@ export const CAUSED_BY = {
 	RECRUITER: 'recruiter',
 	HIRING_MANAGER: 'hiring_manager',
 };
+
+export const CAUSED_BY_FOR_COURSES = {
+	APPLICANT: 'applicant',
+	RECRUITER: 'recruiter',
+};
 export const ASSESSMENT_ACTIONS = {
 	ACCEPT: 'accept',
 	REJECT: 'reject',

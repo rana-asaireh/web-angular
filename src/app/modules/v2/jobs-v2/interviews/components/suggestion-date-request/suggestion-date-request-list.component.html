@@ -9,8 +9,20 @@
 		[websiteSettings]="websiteSettings"
 		[showSearchHint]="true"
 	>
+		<ng-template #item>
+			<div class="dropdown-size-alignment w-lg-100" *ngIf="applicationTypeInput">
+				<hyr-dynamic-input-painter
+					[inputData]="applicationTypeInput"
+					[formGroup]="formGroup"
+					(dropDownChanged)="applicationTypeChanged({ value: $event?.event?.id })"
+				></hyr-dynamic-input-painter>
+			</div>
+		</ng-template>
 	</hyr-page-header-wrapper>
-
+	<hyr-interview-counter
+		[count]="suggestionDateRequestList?.totalDocs || 0"
+		title="talent_acquisition.suggested_dates_requests"
+	></hyr-interview-counter>
 	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	</div>
@@ -18,7 +30,7 @@
 		<hyr-spinner></hyr-spinner>
 	</div>
 
-	<div *ngIf="suggestionDateRequestList" class="mt-4">
+	<div *ngIf="suggestionDateRequestList" class="mt-3">
 		<div *ngFor="let interview of suggestionDateRequestList.docs; let last = last" [ngClass]="{ 'mb-3': !last }">
 			<hyr-interview-item
 				[interview]="interview"

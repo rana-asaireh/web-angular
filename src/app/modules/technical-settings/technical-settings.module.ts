@@ -8,6 +8,8 @@ import { DynamicPagesSettingsComponent } from './landing-settings/dynamic-pages-
 import { NgbCollapseModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
+import { LoginMethodRestrictionsComponent } from './login-method-restrictions/login-method-restrictions.component';
+import { LoginSettingsComponent } from './login-settings/login-settings.component';
 import { SocialMediaSettingsComponent } from './settings-form/social-media-settings/social-media-settings.component';
 import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meeting-interview-default-values-form/meeting-interview-default-values-form/meeting-interview-default-values-form.component';
 import { ZoomSettingsComponent } from './settings-form/zoom-settings/zoom-settings.component';
@@ -15,7 +17,6 @@ import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-t
 import { MicrosoftSettingsComponent } from './settings-form/microsoft-settings/microsoft-settings.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
-import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.component';
 import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
 import { JobCustomizationComponent } from './job-customization/job-customization.component';
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
@@ -38,6 +39,8 @@ import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.
 		DynamicPagesSettingsComponent,
 		SmsSettingsComponent,
 		LoginProvidersComponent,
+		LoginMethodRestrictionsComponent,
+		LoginSettingsComponent,
 		SocialMediaSettingsComponent,
 		MeetingInterviewDefaultValuesFormComponent,
 		ZoomSettingsComponent,
@@ -45,7 +48,6 @@ import { ShlSettingsComponent } from './settings-form/shl-settings/shl-settings.
 		MicrosoftSettingsComponent,
 		SystemLanguagesComponent,
 		AddUpdateSettingsLanguageModalComponent,
-		RenewModalComponent,
 		InviewsSettingsComponent,
 		JobCustomizationComponent,
 		JobCustomizationWrapperComponent,

@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ARABIC_ENGLISH_ALPHANUMERIC_REGEX } from '@shared/constants/regex';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,7 +27,7 @@ export class InputBuilderService {
 		defaultLanguage = LANGUAGE.EN,
 	): DynamicInput {
 		const formValues = formGroup.getRawValue();
-		const { inputHintEN, inputHintAR } = formValues;
+		const { inputHintEN, inputHintAR, inputHintLink } = formValues;
 		const label = isWithTranslations
 			? defaultLanguage === LANGUAGE.EN
 				? formValues.inputLabelEN
@@ -49,8 +50,8 @@ export class InputBuilderService {
 								  (formValues.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST && formValues.multiple
 										? ' multiple'
 										: '')),
-				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
-				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
+				  )?.replace(ARABIC_ENGLISH_ALPHANUMERIC_REGEX, '')
+				: snakeCase(formValues.inputKey)?.replace(ARABIC_ENGLISH_ALPHANUMERIC_REGEX, ''),
 			label,
 			...(isWithTranslations && {
 				translations: {
@@ -125,6 +126,7 @@ export class InputBuilderService {
 								name: inputHintEN || '',
 							},
 						},
+						...(inputHintLink && { link: inputHintLink }),
 					},
 				}),
 				...(isNotNullable(formValues.is_disabled_from_integration) && {

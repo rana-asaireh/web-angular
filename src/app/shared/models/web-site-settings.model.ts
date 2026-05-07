@@ -7,6 +7,8 @@ import { UserEmail } from './system-users.model';
 import { TranslationDropdownValue } from './translations.model';
 import { ENABLE_SHARE_WTIH_CLIENT_KEY } from '@shared/constants/website-settings';
 import { SelectedDate } from '@shared/models/dynamic-input.model';
+import { Translations } from './job-post.model';
+import { SubscriptionExpiry } from './subscription-expiry.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -49,6 +51,7 @@ export interface WebsiteSettings {
 	job_seeker_can_see_stages: boolean;
 	job_seeker_can_see_current_process_stage: boolean;
 	can_assign_recruiter: boolean;
+	attach_inviews_report_to_successful_email: boolean;
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
@@ -123,8 +126,7 @@ export interface WebsiteSettings {
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_through_email_user_types?: string[];
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
-	enable_expired_system: boolean;
-	system_remaining_days: number;
+	subscription_expiry?: SubscriptionExpiry;
 	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
 	hide_evaluation_question_weight: boolean;
@@ -156,6 +158,8 @@ export interface WebsiteSettings {
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
 	separate_users_login_enabled: boolean;
+	/** When true, hide email/password on `/auth/admin` (SSO-only admin login). Defaults to false. */
+	admin_login_hide_email_password?: boolean;
 	form_builder_email_trigger: boolean;
 	picture_size: string;
 	on_hold_email_enabled: boolean;
@@ -191,6 +195,8 @@ export interface WebsiteSettings {
 	enable_all_applicants_score_view: boolean;
 	enable_salary_scale_on_shortlist_candidate: boolean;
 	enable_advanced_ai_matching: boolean;
+	enable_paid_job_applications: boolean;
+	moyasar_publishable_key: string;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	weighted_form_enabled: boolean;
@@ -200,6 +206,8 @@ export interface WebsiteSettings {
 	enable_auto_bcc_recruiters_on_candidate_emails: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	disable_export_pdf_in_view_file?: boolean;
+	disable_print_pdf_in_view_file?: boolean;
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	sso_enabled: boolean;
@@ -209,11 +217,13 @@ export interface WebsiteSettings {
 	hide_salary_expectations_in_shared_applicants: boolean;
 	display_salary_scale_in_shared_applications: boolean;
 	rejected_offers_reshare_enabled: boolean;
+	screen_visibility: Record<string, boolean>;
 	display_selected_documents_under_offer_enabled: boolean;
 	selected_documents_under_offer: string[];
 	selected_checklist_items_under_offer?: string[];
 	selected_evaluation_form_stages_under_offer?: string[];
 	share_rejection_reason_enabled: boolean;
+	restrict_stage_modification_for_recruiters: boolean;
 	reminder_working_days_management: {
 		enabled: boolean;
 		excluded_days: number[];
@@ -221,7 +231,18 @@ export interface WebsiteSettings {
 	};
 	shl_settings: ActiveService;
 	enable_recruiter_notification_on_offer_approval: boolean;
+	ai_job_description_generator_enabled?: boolean;
+	allowed_login_methods?: AllowedLoginMethod[];
+	sso_provider?: ActiveService;
 }
+
+export type ScreenVisibility = {
+	_id: string;
+	key: string;
+	translations: Translations;
+	visible: boolean;
+	sub_screens: ScreenVisibility[];
+};
 
 export type WebsiteSettingsTranslationsFields = {
 	[key in string]: { company_name: string };
@@ -255,4 +276,10 @@ export interface MaintenanceDetails {
 export interface MaintenanceDetailsMessage {
 	AR: string;
 	EN: string;
+}
+
+export interface AllowedLoginMethod {
+	user_types: string[];
+	method: string;
+	allowed_users: { _id: string; email: string }[];
 }

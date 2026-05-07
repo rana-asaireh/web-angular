@@ -50,6 +50,7 @@ export interface Stage {
 	cc_stakeholders_on_reject?: boolean;
 	weighted_form_fields?: WeightedFormField[];
 	stage_template?: StageTemplate;
+	use_as_variable?: boolean;
 }
 
 export interface CustomEmail {
@@ -261,6 +262,7 @@ export interface StageDto {
 	bcc_stakeholders_roles: string[];
 	weighted_form_fields?: WeightedFormField[];
 	selected_joining_dates?: SelectedDate[];
+	use_as_variable?: boolean;
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;

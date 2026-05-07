@@ -124,8 +124,30 @@ export interface SelectionCriteria {
 	language: boolean;
 }
 export type FieldsTranslations = {
-	[key in string]: { job_description: string; job_requirements: string; title: string };
+	[key in string]: { job_description?: string; job_requirements?: string; title?: string };
 };
+
+export interface PaidApplyResponse {
+	enabled: boolean;
+	amount?: number;
+	currency?: Currency;
+}
+
+export interface PaidApplyPayload {
+	enabled: boolean;
+	amount?: number;
+	currency?: string;
+}
+
+export interface PendingPaidApply {
+	awaiting_payment: boolean;
+	invoice_id?: string;
+	checkout_url?: string;
+	invoice_status?: string;
+	expires_at?: string;
+	attempt_updated_at?: string;
+}
+
 export interface JobPost {
 	_id?: string;
 	id: string;
@@ -143,6 +165,7 @@ export interface JobPost {
 	stages_clone?: string[];
 	job_post_number?: number;
 	job_vacancy_approvers?: FinalApprovers[];
+	paid_apply?: PaidApplyPayload;
 }
 
 export interface JobPostField {
@@ -269,7 +292,7 @@ export interface BusinessPartner {
 
 export interface BasicDetailsPopulated {
 	org_structure_units: OrgStructureUnit[];
-	recruiters: Recruiter[];
+	recruiters: Admin[];
 	_id: string;
 	approvers: Approver[];
 	hiring_managers: HiringManager[];
@@ -283,6 +306,12 @@ export interface BasicDetailsPopulated {
 	requisition_type?: string;
 	applicants_names?: string[];
 	hiringManagers?: string[];
+	training_partner?: string;
+	program_duration?: string;
+	description?: string;
+	key_features?: string;
+	main_objectives?: string;
+	location_type?: string;
 }
 
 export interface ExtraDetailsPopulated {
@@ -397,6 +426,9 @@ export interface JobPostGETModel {
 	job_code: string;
 	job_template: JobTemplate;
 	applied?: boolean;
+	my_application?: {
+		_id: string;
+	};
 	publishing_date?: Date;
 	requisition_date?: Date;
 	job_post_number: number;
@@ -448,6 +480,9 @@ export interface JobPostGETModel {
 	closing_date?: Date;
 	suggested_by: CreatedBy;
 	job_vacancy_approvers?: FinalApprovers[];
+	type: 'Course' | 'JobPost';
+	paid_apply?: PaidApplyResponse;
+	pending_paid_apply?: PendingPaidApply;
 }
 
 export type InternalHiringType = 'yes' | 'no' | 'both';

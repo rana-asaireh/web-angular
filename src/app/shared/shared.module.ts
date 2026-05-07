@@ -75,7 +75,7 @@ import { SocialButtonsContentComponent } from './components/social-buttons/socia
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
-import { ExportableFieldCardComponent } from '@modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
+import { ExportableFieldCardComponent } from './components/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { EditorModule, TINYMCE_SCRIPT_SRC } from '@tinymce/tinymce-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
 import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
@@ -117,6 +117,7 @@ import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/upd
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
 import { RegistrationFormSectionFormComponent } from '@modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { HelpPanelComponent } from './components/help-panel/help-panel.component';
+import { SubscriptionExpiryComponent } from './components/subscription-expiry/subscription-expiry.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
 import { AgencyCandidateModalComponent } from '@modules/agency/agency-candidate-modal/agency-candidate-modal.component';
@@ -190,6 +191,7 @@ import { OrgStructureDetailsComponent } from '@shared/components/org-structure-d
 import { AdminFullNamePipe } from './pipes/admin-full-name';
 import { FileUrlPipe } from './services/cache/file-url.pipe';
 import { IconsModule } from '../tabler-icons.module';
+import { OAuthModule } from 'angular-oauth2-oidc';
 
 const components = [
 	RegistrationFormNameComponent,
@@ -311,6 +313,7 @@ const components = [
 	ProfileImageComponent,
 	AgencyApplicantInfoComponent,
 	HelpPanelComponent,
+	SubscriptionExpiryComponent,
 	LanguagesTabsComponent,
 	SignatureFormComponent,
 	FilesViewerComponent,
@@ -388,6 +391,7 @@ const components = [
 		AngularSignaturePadModule,
 		NgxDocViewerModule,
 		IconsModule,
+		OAuthModule.forRoot(),
 	],
 	providers: [
 		NgbActiveModal,

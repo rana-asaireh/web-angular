@@ -280,7 +280,8 @@ export class PermissionsService {
 			this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_DETAILS) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER) ||
+			this.currentUserService.getUserType() === USER_TYPES.COMPANY
 		);
 	}
 }

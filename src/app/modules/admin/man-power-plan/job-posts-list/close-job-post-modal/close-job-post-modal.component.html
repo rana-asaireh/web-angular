@@ -22,7 +22,14 @@
 		<div class="mt-2" *ngIf="formGroup.controls['send_to_unsuccessful']?.value">
 			<hyr-dynamic-input-painter [inputData]="sendEmail" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 		</div>
-		<div class="mt-2" *ngIf="formGroup.value?.send_to_unsuccessful && formGroup.value?.send_email">
+		<div
+			class="mt-2"
+			*ngIf="
+				formGroup.value?.send_to_unsuccessful &&
+				formGroup.value?.send_email &&
+				websiteSettings.share_rejection_reason_enabled
+			"
+		>
 			<hyr-dynamic-input-painter [inputData]="sendRejectionReasonInput" [formGroup]="formGroup">
 			</hyr-dynamic-input-painter>
 		</div>

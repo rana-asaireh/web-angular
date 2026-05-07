@@ -142,7 +142,7 @@ export class DocumentHelperVariablesService {
 		cellBorder?: string;
 		className?: string;
 	}): string {
-		if (!selectedSalaryScaleUnits.length) {
+		if (!selectedSalaryScaleUnits?.length) {
 			return '';
 		}
 

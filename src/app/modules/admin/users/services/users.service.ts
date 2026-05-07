@@ -27,6 +27,7 @@ import { EMAIL_REGEX } from '@shared/constants/regex';
 import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { INTERVIEW_GROUP_TYPE } from '@shared/constants/interviews';
+import { JobSeeker } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -210,8 +211,9 @@ export class UsersService {
 
 	//TODO : move it to dynamic input service
 	validateEmail(email: string): Promise<string> {
-		if (EMAIL_REGEX.test(email?.toLowerCase())) {
-			return Promise.resolve(email);
+		const sanitizedEmail = email?.trim();
+		if (EMAIL_REGEX.test(sanitizedEmail?.toLowerCase())) {
+			return Promise.resolve(sanitizedEmail);
 		}
 
 		return Promise.reject();
@@ -287,5 +289,11 @@ export class UsersService {
 		});
 
 		return { hiringManagers, hiringManagersOptions };
+	}
+
+	getUserReligion({ jobseeker }: { jobseeker: JobSeeker }): string {
+		const religion =
+			jobseeker?.custom_fields?._religion_dropdown_list || jobseeker?.custom_fields?._religion_dropdown_values;
+		return religion?.job_seeker || religion?.name || religion || '';
 	}
 }

@@ -129,6 +129,14 @@
 							[inputData]="bannedCandidateScreen"
 							[formGroup]="formGroup"
 						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="disableExportPdfInViewFile"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="disablePrintPdfInViewFile"
+							[formGroup]="formGroup"
+						></hyr-dynamic-input-painter>
 					</div>
 					<div class="mb-2">
 						<hyr-dynamic-input-painter
@@ -374,6 +382,10 @@
 						[inputData]="advancedAiMatchingEnabled"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="enablePaidJobApplications"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 				</div>
 				<div class="d-flex flex-column gap-1">
 					<h6 class="fs-16">{{ 'technical_settings.job_post' | translate }}:</h6>
@@ -514,6 +526,10 @@
 						>
 						</hyr-dynamic-input-painter>
 					</div>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="aiJobDescriptionGeneratorEnabledInput"
+					></hyr-dynamic-input-painter>
 					<h6 class="fs-16">{{ 'technical_settings.job_template' | translate }}:</h6>
 					<div>
 						<hyr-dynamic-input-painter
@@ -755,6 +771,12 @@
 				</div>
 				<div class="d-flex w-100 my-3">
 					<hyr-dynamic-input-painter
+						[inputData]="restrictStageModificationForRecruiters"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="d-flex w-100 my-3">
+					<hyr-dynamic-input-painter
 						[inputData]="customEmails"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -804,6 +826,12 @@
 				</div>
 				<div class="my-3">
 					<hyr-dynamic-input-painter
+						[inputData]="enableAttachInviewsReportToSuccessfulEmail"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="my-3">
+					<hyr-dynamic-input-painter
 						[inputData]="enableMultiPeriodJoiningDateCalendar"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
@@ -822,6 +850,12 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="enableForceSeparatedLoginPageForAdmin"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="d-flex w-100 my-3" *ngIf="formGroup.value?.separate_users_login_enabled">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="adminLoginHideEmailPassword"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100 my-3">
@@ -1142,38 +1176,6 @@
 				</div>
 
 				<div class="my-3">
-					<h6 class="fs-16">
-						{{ 'technical_settings.system_expiration_date' | translate }}
-					</h6>
-
-					<div class="d-flex">
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="enableExpiredSystem"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="my-3 align-items-end">
-						<hyr-dynamic-input-painter
-							*ngIf="
-								systemRemainingDays &&
-								(formGroup?.value.enable_expired_system || websiteSettings.enable_expired_system)
-							"
-							[formGroup]="formGroup"
-							[inputData]="systemRemainingDays"
-						></hyr-dynamic-input-painter>
-						<div
-							class="mx-2 d-flex py-2 fs-18"
-							*ngIf="expiredDate && websiteSettings.enable_expired_system"
-						>
-							{{ expiredDate }}
-						</div>
-						<hyr-button
-							label="others.renew"
-							(clicked)="renewSystemRemainingDays()"
-							[disabled]="!formGroup?.value.enable_expired_system"
-							*ngIf="websiteSettings.enable_expired_system"
-						></hyr-button>
-					</div>
 					<hyr-dynamic-input-painter
 						[inputData]="enabletestingMode"
 						[formGroup]="formGroup"

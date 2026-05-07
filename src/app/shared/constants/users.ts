@@ -2,9 +2,13 @@ export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
+	COMPANY: 'Company',
 	SYSTEM: 'SystemUser',
 	OFFICER: 'Officer',
 };
+
+export const CLIENT_USER_TYPE = 'Client';
+
 export const LOGIN_USER_TYPES = {
 	ADMIN: 'admin-login',
 };

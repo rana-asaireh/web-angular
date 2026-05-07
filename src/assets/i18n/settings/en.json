@@ -255,7 +255,8 @@
             "admin_access_request_rejected_confirm_msg": "Are you sure you want to reject this admin request?",
             "admin_access_request_accepted": "Admin access request accepted successfully!",
             "admin_access_request_rejected": "Admin access request rejected successfully!"
-        }
+        },
+        "companies": "Companies"
     },
     "dropdown_values": {
         "nationality_AR":"Nationality (Arabic)",
@@ -1512,6 +1513,8 @@
     },
     "stages_builder": {
         "add_e_signature": "Add E-Signature",
+        "enable_assessment_result_variable": "Enable Assessment Result Variable",
+        "use_as_variable_hint": "Use the assessment result as a dynamic variable in offer and routing documents.",
         "multi_levels_incharge" :"Multi Levels In Charge",
         "static_incharge" :"Static In Charge",
         "number_of_incharge" :"Number of In charge",
@@ -1740,6 +1743,8 @@
     "form_builder": {
         "hint_ar":"Field Hint in Arabic",
         "hint_en":"Field Hint in English",
+        "hint_link":"Link hint",
+        "hint_read_more":"Read more",
         "internal_data_hub":"Internal Data Hub",
         "visibility" : "Visibility",
         "visible_to_internal_data_hub_view" : "Visible for Internal Data Hub View",
@@ -2181,5 +2186,11 @@
     "copied":"Copied",
     "unable_to_copy_link":"Unable to copy link",
     "unable_to_copy":"Unable to copy",
-    "update": "Update"
+    "update": "Update",
+    "subscription_details": "Subscription Details",
+    "expiry_date": "Expiry Date",
+    "phone": "Mob",
+    "account_manager": "Account Manager",
+    "start_date": "Start Date",
+    "value_days_remaining": "{{value}} Days Remaining"
 }}

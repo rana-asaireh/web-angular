@@ -11,17 +11,26 @@
 			[showSearchHint]="true"
 		>
 			<ng-template #item>
-				<hyr-button
-					class="align-self-end"
-					label="talent_acquisition.export_to_excel"
-					icon="ri-file-excel-2-fill fs-20"
-					size="btn-lg"
-					(clicked)="exportExcel()"
-					type="btn-outline-primary"
-				></hyr-button>
+				<div class="d-flex flex-wrap align-items-center gap-1 no-gutters w-lg-100">
+					<div class="dropdown-size-alignment w-lg-100" *ngIf="applicationTypeInput">
+						<hyr-dynamic-input-painter
+							[inputData]="applicationTypeInput"
+							[formGroup]="formGroup"
+							(dropDownChanged)="applicationTypeChanged({ value: $event?.event?.id })"
+						></hyr-dynamic-input-painter>
+					</div>
+					<hyr-button
+						class="align-self-end"
+						label="talent_acquisition.export_to_excel"
+						icon="ri-file-excel-2-fill fs-20"
+						size="btn-lg"
+						(clicked)="exportExcel()"
+						type="btn-outline-primary"
+					></hyr-button>
+				</div>
 			</ng-template>
 		</hyr-page-header-wrapper>
-
+		<hyr-interview-counter [count]="numberOfInterviews" [title]="interviewTitleKey"></hyr-interview-counter>
 		<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		</div>
@@ -29,7 +38,7 @@
 			<hyr-spinner></hyr-spinner>
 		</div>
 
-		<div *ngIf="interviewList" class="mt-4">
+		<div *ngIf="interviewList" class="mt-3">
 			<div *ngFor="let interview of interviewList.docs; let last = last" [ngClass]="{ 'mb-3': !last }">
 				<hyr-interview-item
 					[interview]="interview"

@@ -144,6 +144,7 @@
         "rejected_by_v2": "رفض من قِبل",
         "rejection_date": "تاريخ الرفض",
         "rejection_reason": "سبب الرفض",
+        "caused_by": "تمت بسبب",
         "rejected_offers": "العروض المرفوضة",
         "shared_offer_v2": "العرض المُشارَك",
         "published-active_jobs": "الوظائف الشاغرة",
@@ -342,6 +343,7 @@
         "no_of_applications": "{{noOfApplications}} طلبات",
         "job_seekers": "الباحثين عن العمل",
         "job_seekers_registration_analysis": "تحليل تسجيل الباحثين عن عمل",
-        "others": "أخرى"
+        "others": "أخرى",
+        "generating_report": "جار إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني"
     }
 }
