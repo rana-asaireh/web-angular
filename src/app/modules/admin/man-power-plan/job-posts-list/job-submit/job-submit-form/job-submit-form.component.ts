@@ -3641,10 +3641,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	paidApplyEnabledChanged(): void {
 		const inputValue = this.getPaidApplyGroup()?.get('enabled')?.value;
-		if(inputValue) {
-				this.getPaidApplyGroup()?.get('currency')?.patchValue(this.websiteSettings?.default_currency_obj?._id, { emitEvent: false });
+		if (inputValue) {
+			this.getPaidApplyGroup()
+				?.get('currency')
+				?.patchValue(this.websiteSettings?.default_currency_obj?._id, { emitEvent: false });
 		}
-
 	}
 
 	private setPaidApplyCurrencyOptionsFromDocs({ docs }: { docs: Currency[] }): void {
