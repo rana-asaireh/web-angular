@@ -15,7 +15,11 @@ import { CurrencyExchangeRateComponent } from './settings-form/currency-exchange
 import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
 
 const routes: Routes = [
-	{ path: 'website-settings', component: SettingsFormComponent },
+	{
+		path: 'website-settings',
+		component: SettingsFormComponent,
+		canActivate: [NewVersionNavigationGuard],
+	},
 	{ path: 'landing', component: DynamicPagesSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
 	{
