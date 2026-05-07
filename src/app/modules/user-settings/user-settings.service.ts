@@ -50,13 +50,14 @@ export class UserSettingsService {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const userType = this.currentUserService.getUserType();
+		const isUserCanChangePassword = this.websiteSettingsService.isUserCanChangePassword();
 
 		return [
 			{
 				id: '/user-settings/change-password',
 				label: 'user_settings.change_password_v1',
 				route: 'change-password',
-				showCondition: !!websiteSettings?.login_and_signup_section_visibility,
+				showCondition: isUserCanChangePassword,
 			},
 			{
 				id: '/user-settings/change-profile-picture',

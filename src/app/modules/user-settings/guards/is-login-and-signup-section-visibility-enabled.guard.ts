@@ -8,7 +8,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class IsLoginAndSignupSectionVisibilityEnabledGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
+
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.websiteSettingsService.getWebsiteSettings().login_and_signup_section_visibility;
+		return this.websiteSettingsService.isUserCanChangePassword();
 	}
 }

@@ -12,6 +12,7 @@ import { Theme } from '@shared/models/theme.model';
 import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { MaintenanceBannerService } from '@modules/v2/alerts/services/maintenance-banner.service';
 import { MetaService } from '@shared/services/meta.service';
+import { CLIENT_USER_TYPE, USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -144,5 +145,25 @@ export class WebsiteSettingsService {
 			return false;
 		}
 		return false;
+	}
+
+	isUserCanChangePassword(): boolean {
+		const {
+			login_and_signup_section_visibility,
+			separate_users_login_enabled,
+			admin_login_hide_email_password,
+		} = this.getWebsiteSettings();
+		const userType = this.currentUserService.getUserType();
+
+		const forbiddenUsersToChangePassword = [];
+		if (!login_and_signup_section_visibility) {
+			forbiddenUsersToChangePassword.push(USER_TYPES.JOB_SEEKER, USER_TYPES.AGENCY, CLIENT_USER_TYPE);
+		}
+
+		if ((separate_users_login_enabled && admin_login_hide_email_password) || !separate_users_login_enabled) {
+			forbiddenUsersToChangePassword.push(USER_TYPES.ADMIN, USER_TYPES.SYSTEM);
+		}
+
+		return !forbiddenUsersToChangePassword.includes(userType);
 	}
 }
