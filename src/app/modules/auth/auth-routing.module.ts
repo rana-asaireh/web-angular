@@ -21,38 +21,56 @@ import { SsoSignupTypeComponent } from './sso-signup-type/sso-signup-type.compon
 import { SsoLoginComponent } from './sso-login/sso-login.component';
 import { GuestGuard } from './guards/guest.guard';
 import { NewVersionNavigationGuard } from '@new-version-app/guards/new-version-navigation-guard';
+import { SsoComponent } from './sso/sso.component';
+import { AuthLayoutComponent } from 'src/app/layout/auth-layout/auth-layout.component';
 
 const routes: Routes = [
-	{ path: '', component: LoginComponent },
 	{
-		path: 'consent-confirmation',
-		component: UserConsentConfirmationComponent,
-		canActivate: [ConsentConfirmationGuard],
+		path: '',
+		component: AuthLayoutComponent,
+		children: [
+			{ path: '', component: LoginComponent },
+			{
+				path: 'consent-confirmation',
+				component: UserConsentConfirmationComponent,
+				canActivate: [ConsentConfirmationGuard],
+			},
+			{ path: 'sso-login', component: SsoLoginComponent, canActivate: [GuestGuard] },
+			{ path: 'uae-pass', component: LoginComponent },
+			{ path: 'admin', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
+			{ path: 'saml', component: LoginComponent },
+			{ path: 'confirm/:confirmation-token', component: LoginComponent },
+			{ path: 'signup', component: SignupTypeComponent, canActivate: [IsMultiEmployerSystemGuard] },
+			{ path: 'employer/signup', component: EmployerSignupComponent, canActivate: [IsMultiEmployerSystemGuard] },
+			{ path: 'jobseeker/signup', component: SignupFormComponent },
+			{ path: ':type/signup', component: SsoSignupTypeComponent },
+			{
+				path: 'forget-password/:type',
+				component: ForgetPasswordComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{
+				path: 'reset-password/:id/:token',
+				component: ResetPasswordComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{
+				path: 'reset-mfa/:id/:token',
+				component: MultiFactorAuthComponent,
+				canActivate: [NewVersionNavigationGuard],
+			},
+			{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
+			{
+				path: 'job-seeker',
+				component: RegistrationFormComponent,
+				canActivate: [IsRegistrationCompletedGuard],
+				canDeactivate: [CanDeactivateGuard],
+			},
+		],
 	},
-	{ path: 'sso-login', component: SsoLoginComponent, canActivate: [GuestGuard] },
-	{ path: 'sso', component: LoginComponent },
-	{ path: 'uae-pass', component: LoginComponent },
-	{ path: 'admin', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
-	{ path: 'admin/sso', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
-	{ path: 'saml', component: LoginComponent },
-	{ path: 'confirm/:confirmation-token', component: LoginComponent },
-	{ path: 'signup', component: SignupTypeComponent, canActivate: [IsMultiEmployerSystemGuard] },
-	{ path: 'employer/signup', component: EmployerSignupComponent, canActivate: [IsMultiEmployerSystemGuard] },
-	{ path: 'jobseeker/signup', component: SignupFormComponent },
-	{ path: ':type/signup', component: SsoSignupTypeComponent },
 	{
-		path: 'forget-password/:type',
-		component: ForgetPasswordComponent,
-		canActivate: [NewVersionNavigationGuard],
-	},
-	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent, canActivate: [NewVersionNavigationGuard] },
-	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent, canActivate: [NewVersionNavigationGuard] },
-	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
-	{
-		path: 'job-seeker',
-		component: RegistrationFormComponent,
-		canActivate: [IsRegistrationCompletedGuard],
-		canDeactivate: [CanDeactivateGuard],
+		path: 'sso',
+		component: SsoComponent,
 	},
 ];
 

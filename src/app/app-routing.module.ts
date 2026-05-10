@@ -43,7 +43,6 @@ const routes: Routes = [
 	},
 	{
 		path: 'auth',
-		component: AuthLayoutComponent,
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{

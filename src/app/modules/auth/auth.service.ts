@@ -29,6 +29,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { GenerateAccessTokenResponse } from '@shared/models/virtual-meeting-platforms-integration.model';
 import {
+	LOGIN_PROVIDERS,
 	REGISTRARTION_REDIRECT_ROUTE,
 	SUPPRESS_ERRORS_FLAG,
 	SWITCH_TO_DELEGATED_USER_DELAY,
@@ -441,7 +442,13 @@ export class AuthService {
 	 *
 	 * @returns Logged in user
 	 */
-	ssoLogin({ ssoProvider }: { ssoProvider: ActiveService }): Observable<UserData | null> {
+	ssoLogin({
+		ssoProvider,
+		websiteSettings,
+	}: {
+		ssoProvider: ActiveService;
+		websiteSettings: WebsiteSettings;
+	}): Observable<UserData | null> {
 		return new Observable(subscriber => {
 			this.getSsoAccessToken({ ssoProvider }).subscribe(
 				(accessToken: string | null) => {
@@ -450,7 +457,10 @@ export class AuthService {
 						return;
 					}
 
-					if (ssoProvider.required_fields?.allowed_user_types?.length === 1) {
+					const ssoLoginMethod = websiteSettings.allowed_login_methods?.find(
+						({ method }) => method === LOGIN_PROVIDERS.SSO,
+					);
+					if (ssoLoginMethod?.user_types?.length === 1) {
 						this.submitSsoLoginRequest({ accessToken }).subscribe(
 							userData => subscriber.next(userData),
 							error => subscriber.error(error),
