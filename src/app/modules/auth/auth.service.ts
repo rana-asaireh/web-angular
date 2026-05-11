@@ -528,11 +528,7 @@ export class AuthService {
 
 		const authCodeFlowConfig: AuthConfig = {
 			issuer: ssoProvider.required_fields.issuer,
-			redirectUri:
-				window.location.origin +
-				`/auth/${
-					this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
-				}sso`,
+			redirectUri: `${window.location.origin}/auth/sso`,
 			clientId: ssoProvider.required_fields.client_id,
 			responseType: 'code',
 			scope: ssoProvider.required_fields.scope || 'openid profile email offline_access api',
