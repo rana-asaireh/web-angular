@@ -91,7 +91,7 @@ export class DynamicDocumentService {
 		// its important to add img tag with alt Signature
 		// because document content will be parsed as html and set the new signature and send it to BE
 		const isHidden = !signatureSrc;
-		const style = isHidden ? 'style="display:none"' : '';
+		const style = isHidden ? 'style="display:none"' : 'style="width:150px;height:100px;object-fit:contain"';
 
 		return `<img class="signature-img" src="${signatureSrc}" alt="Signature" ${style}/>`;
 	}
