@@ -51,9 +51,8 @@ export class PublicJobListItemComponent implements OnInit {
 	initializeJobData(): void {
 		this.jobTitle =
 			this.jobPost?.translations?.[this.currentUserLanguage]?.title || this.jobPost?.basic_details?.title;
-		if (this.isOrgStructureUnitsVisible) {
-			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
-		}
+		this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
+
 		this.orgStructureName = this.getFieldTranslation.transform(this.jobPost.basic_details.org_structure);
 		this.jobCountry = this.jobPost?.extra_details?.job_country?.job_post || '';
 	}

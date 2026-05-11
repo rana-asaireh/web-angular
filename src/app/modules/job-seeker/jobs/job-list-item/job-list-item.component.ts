@@ -27,7 +27,6 @@ export class JobListItemComponent implements OnInit {
 	monthlySalaryRange = '';
 	convertedMonthlySalaryRange = '';
 	orgStructureUnitsName = '';
-	canDisplayMonthlySalaryRange = false;
 	shouldShowReferCandidateButton = false;
 	decodedCurrencyAbbreviation = '';
 
@@ -45,15 +44,9 @@ export class JobListItemComponent implements OnInit {
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getMonthlySalaryRange();
-		this.canDisplayMonthlySalaryRange = !!(
-			this.jobPost?.hidden_fields?.monthly_salary_range &&
-			!this.websiteSettingsService.isHiddenField('monthly_salary_range') &&
-			(this.monthlySalaryRange || this.convertedMonthlySalaryRange)
-		);
 		this.shouldShowReferCandidateButton = this.jobSeekerJobsService.shouldDisplayReferredCandidates();
-		if (this.isOrgStructureUnitsVisible) {
-			this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
-		}
+		this.orgStructureUnitsName = this.jobSeekerJobsService.getOrgStructureUnitsName({ jobPost: this.jobPost });
+
 		this.decodedCurrencyAbbreviation = decodeHtmlEntities({
 			str: this.jobPost?.extra_details?.salary_currency?.abbreviation,
 		});

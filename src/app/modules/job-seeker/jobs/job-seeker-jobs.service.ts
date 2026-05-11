@@ -260,12 +260,9 @@ export class JobSeekerJobsService {
 	}
 
 	getOrgStructureUnitsName({ jobPost }: { jobPost: JobPostGETModel }): string {
-		const hiddenUnits = new Set(jobPost.hidden_fields?.org_structure_units || []);
-
 		const orgStructureUnits =
-			jobPost.basic_details?.org_structure_units
-				?.filter(({ _id }) => hiddenUnits.has(_id))
-				.map(unit => this.getFieldTranslation.transform(unit)?.trim()) || [];
+			jobPost.basic_details?.org_structure_units.map(unit => this.getFieldTranslation.transform(unit)?.trim()) ||
+			[];
 
 		return orgStructureUnits.join(this.translateService.instant('others.comma_v4'));
 	}
