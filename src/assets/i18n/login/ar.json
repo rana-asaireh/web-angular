@@ -74,6 +74,9 @@
         "submit_login_request": "إرسال طلب تسجيل الدخول",
         "new_user_created_please_confirm": "تم إنشاء مستخدم جديد بنجاح، يرجى تأكيد بريدك الإلكتروني لإكمال التسجيل",
         "new_user_email_needed": "ليس لدينا حسابك، يرجى إدخال بريدك الإلكتروني لإنشاء حساب جديد",
-        "no_sso_provider_enabled": "لا يوجد موفر تسجيل الدخول الأحادي مفعل"
+        "no_sso_provider_enabled": "لا يوجد موفر تسجيل الدخول الأحادي مفعل",
+        "connecting_securely": "جارٍ الاتصال بشكل آمن",
+        "signing_you_in": "جارٍ تسجيل دخولك",
+        "please_wait_while_we_process_your_request": "يرجى الانتظار بينما نقوم بمعالجة طلبك"
     }
 }

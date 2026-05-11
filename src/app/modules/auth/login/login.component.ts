@@ -216,27 +216,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	}
 
 	initializeSSO(ssoProvider: ActiveService): void {
-		this.authService.initSso(ssoProvider).subscribe(() => {
-			if (
-				this.activatedRoute.routeConfig?.path === 'sso' ||
-				this.activatedRoute.routeConfig?.path === 'admin/sso'
-			) {
-				this.isLoading = true;
-				this.errorMsg = '';
-				this.authService.ssoLogin({ ssoProvider }).subscribe(
-					(userData: UserData | null) => {
-						this.isLoading = false;
-						if (userData) {
-							this.authService.onLoginPassed(this.returnUrl);
-						}
-					},
-					error => {
-						this.isLoading = false;
-						this.errorMsg = this.checkAndModifyErrorMessageTranslation(error?.error?.message);
-					},
-				);
-			}
-		});
+		this.authService.initSso(ssoProvider).subscribe(() => {});
 	}
 
 	initUaePass(): void {

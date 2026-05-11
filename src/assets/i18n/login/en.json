@@ -75,6 +75,9 @@
     "submit_login_request": "Submit Login Request",
     "new_user_created_please_confirm": "New user created successfully, Please confirm your email to complete the registration",
     "new_user_email_needed": "We dont have your account, please enter your email to create a new account",
-    "no_sso_provider_enabled": "No SSO provider is enabled"
+    "no_sso_provider_enabled": "No SSO provider is enabled",
+    "connecting_securely": "Connecting securely",
+    "signing_you_in": "Signing you in",
+    "please_wait_while_we_process_your_request": "Please wait while we process your request"
 }
 }
