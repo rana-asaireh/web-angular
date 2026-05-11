@@ -108,7 +108,7 @@
 </hyr-primary-card-wrapper>
 
 <ng-template #salary>
-	<div class="d-flex flex-column" *ngIf="canDisplayMonthlySalaryRange; else noSalary">
+	<div class="d-flex flex-column" *ngIf="monthlySalaryRange; else noSalary">
 		<div class="d-flex align-items-baseline justify-content-end fs-14">
 			<span class="font-weight-bold">
 				{{ decodedCurrencyAbbreviation }}
