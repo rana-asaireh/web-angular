@@ -15,6 +15,7 @@ import { environment } from '../environments/environment';
 import { MetaService } from '@shared/services/meta.service';
 import { NextJsIntegrationService } from '@new-version-app/services/next-js-integration.service';
 import { AppSyncListenerService } from '@shared/services/app-sync-listener.service';
+import { SocketService } from '@shared/services/socket/socket.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -39,6 +40,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 		private meta: MetaService,
 		private nextJsIntegrationService: NextJsIntegrationService,
 		private appSync: AppSyncListenerService,
+		private socketService: SocketService,
 	) {}
 
 	ngAfterViewInit(): void {
@@ -105,6 +107,9 @@ export class AppComponent implements OnInit, AfterViewInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
+			if (this.currentUserService.isCurrentUserLoggedIn()) {
+				this.socketService.initializeSocket();
+			}
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage(), {
 				sync: false,
 			});

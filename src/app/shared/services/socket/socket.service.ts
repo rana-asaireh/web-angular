@@ -28,9 +28,7 @@ export class SocketService {
 		private aiCvParsingService: AiCvParsingService,
 		private maintenanceBannerService: MaintenanceBannerService,
 		private socketEventsService: SocketEventsService,
-	) {
-		this.initializeSocket();
-	}
+	) {}
 
 	takeActionsDependingOnQueueActionType = {
 		[QUEUE_JOB_ACTION_TYPE.CV_POPULATING]: ({
