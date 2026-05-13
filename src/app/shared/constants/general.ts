@@ -256,11 +256,11 @@ export enum EXTERNAL_PAGES_CONSTANTS {
 }
 
 export const SVG_PATH = {
-	ZOOM: 'assets/svg/zoom-meet.svg',
-	MICROSOFT_TEAMS: 'assets/svg/microsoft-teams.svg',
-	GOOGLE_MEET: 'assets/svg/google-meet.svg',
-	WEBEX: 'assets/images/meeting-links-logo/webex-logo.png',
-	GOOGLE_MAPS: 'assets/svg/map.svg',
+	ZOOM: '/assets/svg/zoom-meet.svg',
+	MICROSOFT_TEAMS: '/assets/svg/microsoft-teams.svg',
+	GOOGLE_MEET: '/assets/svg/google-meet.svg',
+	WEBEX: '/assets/images/meeting-links-logo/webex-logo.png',
+	GOOGLE_MAPS: '/assets/svg/map.svg',
 };
 
 export const INTERVIEW_TYPES = {

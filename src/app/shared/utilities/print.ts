@@ -81,6 +81,25 @@ export async function downloadPdf({ areaIdName }: { areaIdName: string }): Promi
 			logging: false,
 			windowWidth: DESKTOP_WIDTH,
 			width: DESKTOP_WIDTH,
+			ignoreElements: (el: any) => {
+				// Skip elements known to use color() in Safari
+				const style = window.getComputedStyle(el);
+				return style.color.startsWith('color(') || style.backgroundColor.startsWith('color(');
+			},
+			onclone: (doc: any) => {
+				// Sanitize all colors in the cloned document
+				doc.querySelectorAll('*').forEach((el: Element) => {
+					const htmlEl = el as HTMLElement;
+					const computed = window.getComputedStyle(htmlEl);
+
+					if (computed.color.startsWith('color(')) {
+						htmlEl.style.color = '#000000';
+					}
+					if (computed.backgroundColor.startsWith('color(')) {
+						htmlEl.style.backgroundColor = 'transparent';
+					}
+				});
+			},
 		});
 	} finally {
 		// Always restore original styles, even if html2canvas fails
