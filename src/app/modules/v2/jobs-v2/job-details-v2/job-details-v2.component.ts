@@ -376,12 +376,17 @@ export class JobDetailsV2Component implements OnInit {
 			}
 			this.openApplyingJobsProcessModal();
 		} else {
+			let params = this.getSearchParams({});
+			// auto apply if payment box is shown
+			if (this.showPaymentBox) {
+				params = this.getSearchParams({ withAutoApply: true });
+			}
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
-					returnUrl: `/jobs/details/${this.jobId}${window.location.search}`,
+					returnUrl: `/jobs/details/${this.jobId}${params}`,
 				},
 			});
-			this.setRedirectUrlAfterRegistration();
+			this.setRedirectUrlAfterRegistration({ params });
 			this.router.navigateByUrl(urlTree.toString());
 		}
 	}
@@ -418,8 +423,8 @@ export class JobDetailsV2Component implements OnInit {
 		}
 	}
 
-	setRedirectUrlAfterRegistration(): void {
-		this.authService.setRedirectUrlAfterRegistration(`${window.location.pathname}${window.location.search}`);
+	setRedirectUrlAfterRegistration({ params }: { params?: string } = { params: window.location.search }): void {
+		this.authService.setRedirectUrlAfterRegistration(`${window.location.pathname}${params}`);
 	}
 
 	openConfirmationModal(): void {
@@ -585,6 +590,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 				this.isJobPublished = this.jobDetails?.latest_status?.status?.name?.includes('Published');
+				this.checkIfAutoApplyAndOpenApplyModal();
 			},
 			() => {
 				this.isLoadingData = false;
@@ -667,5 +673,23 @@ export class JobDetailsV2Component implements OnInit {
 
 	get paidCurrency(): string {
 		return decodeHtmlEntities({ str: this.jobDetails?.paid_apply?.currency?.abbreviation || '' });
+	}
+
+	checkIfAutoApplyAndOpenApplyModal(): void {
+		if (this.route.snapshot.queryParamMap.get('autoApply') !== '1') {
+			return;
+		}
+		if (!this.isCurrentUserLoggedIn || !this.canApply) {
+			return;
+		}
+		this.applyJob();
+	}
+
+	private getSearchParams({ withAutoApply }: { withAutoApply?: boolean }): string {
+		const params = new URLSearchParams(window.location.search);
+		if (withAutoApply) {
+			params.set('autoApply', '1');
+		}
+		return `?${params.toString()}`;
 	}
 }
