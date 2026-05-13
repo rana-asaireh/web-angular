@@ -558,7 +558,12 @@ export class CurrentUserService {
 				if (!userData.confirmation_date) {
 					return 'auth/consent-confirmation';
 				} else if (userData.completed) {
-					return 'job-seeker/profile';
+					const screenVisibility = this.websiteSettings?.screen_visibility;
+					return isScreenVisible({ screenVisibility, key: SCREEN_KEYS.MY_PROFILE })
+						? 'job-seeker/profile'
+						: `job-seeker/jobs/${
+								this.websiteSettings?.hide_jobs_from_candidate_side ? 'my-jobs' : 'all-jobs'
+						  }`;
 				} else {
 					//TODO:: to be removed later
 					const path = switchToClassicUi ? 'job-seeker/' : 'auth/';

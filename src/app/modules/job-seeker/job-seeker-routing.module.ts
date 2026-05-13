@@ -16,7 +16,12 @@ const routes: Routes = [
 		data: { screenKey: SCREEN_KEYS.JOB_SCREEN },
 		children: [{ path: '', loadChildren: () => import('./jobs/jobs.module').then(m => m.JobsModule) }],
 	},
-	{ path: 'profile', component: ProfileV2Component, canActivate: [IsProfileCompletedGuard] },
+	{
+		path: 'profile',
+		component: ProfileV2Component,
+		data: { screenKey: SCREEN_KEYS.MY_PROFILE },
+		canActivate: [IsProfileCompletedGuard, ScreenVisibilityGuard],
+	},
 	{
 		path: 'courses',
 		children: [{ path: 'my-courses', component: MyCoursesComponent, canActivate: [isCourseScreenVisibleGuard] }],
