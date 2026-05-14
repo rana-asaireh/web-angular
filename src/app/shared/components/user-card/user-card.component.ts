@@ -15,6 +15,8 @@ import { SocketService } from '@shared/services/socket/socket.service';
 import { RolesService } from '@modules/admin/roles/services/roles.service';
 import { GlobalSyncService } from '@shared/services/global-sync.service';
 import { LOGIN_SOURCE } from '@shared/constants/website-settings';
+import { isScreenVisible } from '@shared/utilities/screen-visibility.util';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -42,6 +44,7 @@ export class UserCardComponent implements OnInit {
 	isUserOnSettingsPage = false;
 	userFullName = '';
 	userSettingsRoute = '';
+	isJobSeekerProfileVisible = false;
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -91,6 +94,10 @@ export class UserCardComponent implements OnInit {
 		this.checkIfCanShowJobseekerViewButton();
 		this.router.events.subscribe(() => {
 			this.checkCurrentUserPath();
+		});
+		this.isJobSeekerProfileVisible = isScreenVisible({
+			key: SCREEN_KEYS.MY_PROFILE,
+			screenVisibility: this.websiteSettings.screen_visibility,
 		});
 	}
 

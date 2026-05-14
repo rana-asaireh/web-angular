@@ -145,7 +145,7 @@
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-2 py-3 border-bottom"
 		[ngClass]="actionsClass"
-		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER && !isJobseekerOnSystemOrRegistration"
+		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER && !isJobseekerOnSystemOrRegistration && isJobSeekerProfileVisible"
 		(click)="redirectUserToDefaultPage()"
 	>
 		<i class="ri-user-3-fill fs-16 px-2" [ngClass]="iconClass"></i>
