@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { SCREEN_KEYS } from '@shared/constants/screen-visibility';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { BurgerMenuModel } from '@shared/models/burger-menu.model';
@@ -9,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { GlobalSyncService } from '@shared/services/global-sync.service';
 import { SocketService } from '@shared/services/socket/socket.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { isScreenVisible } from '@shared/utilities/screen-visibility.util';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Component({
@@ -29,6 +31,7 @@ export class BurgerMenuComponent implements OnInit {
 	isUserLoggedIn = false;
 	isJobseeker = false;
 	isJobseekerCompletedProfile = false;
+	isJobseekerProfileVisible = false;
 	userSettingsRoute = '';
 
 	constructor(
@@ -44,6 +47,10 @@ export class BurgerMenuComponent implements OnInit {
 		this.userInit();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.userSettingsRoute = this.authService.getUserSettingsDefaultRoute();
+		this.isJobseekerProfileVisible = isScreenVisible({
+			key: SCREEN_KEYS.MY_PROFILE,
+			screenVisibility: this.websiteSettings.screen_visibility,
+		});
 	}
 
 	/*
