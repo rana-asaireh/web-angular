@@ -319,7 +319,7 @@ export class MainNavMenuService {
 				children: [],
 				link: '/job-seeker/profile',
 				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
+				hasPermission: isScreenVisible({ screenVisibility: screen_visibility, key: SCREEN_KEYS.MY_PROFILE }),
 			},
 			{
 				section: 'jobs',

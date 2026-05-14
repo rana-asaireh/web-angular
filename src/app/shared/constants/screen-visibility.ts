@@ -16,6 +16,7 @@ export const SCREEN_KEYS = {
 	JOB_SCREEN: 'job_screen',
 	COURSES: 'courses_screen',
 	COMPANIES: 'companies',
+	MY_PROFILE: 'my_profile',
 } as const;
 
 /**
